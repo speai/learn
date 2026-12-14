@@ -17,7 +17,16 @@
 <script src="/brand.js"></script>
 <link href="/brand.css" rel="stylesheet"/>
 <link href="/learn.css" rel="stylesheet"/>
-<style>:root { --accent: var(--cyan); }</style>
+<style>:root { --accent: var(--cyan); }
+.course-hero-card{display:grid;gap:8px;margin:18px 0 14px;padding:18px 20px;border:1px solid var(--brand-line,rgba(139,124,248,.36));border-radius:16px;background:linear-gradient(135deg,var(--brand-soft,rgba(139,124,248,.10)),transparent 60%);color:var(--ink);text-decoration:none;transition:border-color .18s,transform .18s,box-shadow .18s;max-width:640px}
+.course-hero-card:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.course-hero-badge{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:4px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:650;letter-spacing:.04em}
+.course-hero-card b{font-size:19px;font-weight:650;line-height:1.35}
+.course-hero-card small{color:var(--ink-mid);font-size:13px;line-height:1.55}
+.course-hero-go{justify-self:start;color:var(--brand);font-size:13.5px;font-weight:600}
+.course-hero-card:hover .course-hero-go{text-decoration:underline}
+@media(max-width:620px){.course-hero-card{padding:14px 15px}.course-hero-card b{font-size:16.5px}.course-hero-card small{font-size:12px}}
+</style>
 <!-- B5（2026-10-09）：名词地图的结构性数据。
        用 DefinedTermSet（术语集）—— 与每个词条页的 DefinedTerm 对应；
        词条数量从数据算不出来（这里是手写页），所以写静态的 260 并由 content-freshness 探针核对
@@ -93,10 +102,7 @@
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="container">
-<section class="site-hero">
-<h1>Learn AI</h1>
-<p class="site-hero-deck">300 terms, 16 routes: look one up, or follow a route.</p>
-</section>
+<section class="site-hero"> <h1>Learn AI</h1> <a class="course-hero-card" href="course/"> <span class="course-hero-badge">Most recommended</span> <b>Learn AI systematically: 159 lessons</b> <small>Seven main stages plus six specialist tracks — follow a route to master AI systematically.</small> <span class="course-hero-go">Start learning →</span> </a> <p class="site-hero-deck">300 terms, 16 routes: look one up, or follow a route.</p> </section>
 <section id="reading-start"><p><a href="/en/path/quick-start/">Start with the half-hour primer →</a></p><p><a href="/en/course/">Learn AI systematically: 159 lessons, full course (7 main stages + 6 tracks) →</a></p></section>
 <!-- SPECUL:VIZ:LEARN:START -->
 <section class="vz-section" id="map">
