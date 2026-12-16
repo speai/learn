@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -139,7 +139,6 @@
 }</style>
 <link href="https://learn.specul.com/course/mcp-and-tools/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/mcp-and-tools/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/mcp-and-tools/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/" title="投机取巧">
@@ -203,96 +202,85 @@
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-  <section class="course-hero">
-    <div class="kicker">L11 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-    <h1><span data-zh="">MCP 与工具接入</span><span data-en="">MCP and tool connections</span></h1>
-    <p class="deck"><span data-zh="">MCP 解决的是「工具怎么接」，工具调用解决的是「工具怎么用」。两件事常被混成一件事。分清之后，权限边界和信任边界才看得清楚。</span><span data-en="">MCP answers “how is a tool connected”; tool use answers “how is it called”. The two are often blurred. Separate them and the permission and trust boundaries become visible.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>7</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">两件事：怎么接、怎么用</span><span data-en="">Two things: how to connect, how to call</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">协议层规定应用如何列出工具、传参数、返回结果。调用层是模型在某一步决定「现在用这个工具」，并按格式发出请求。</span><span data-en="">The protocol layer defines how an application lists tools, passes parameters and returns results. The calling layer is the model deciding at some step to use a tool and sending a request in the agreed format.</span></p><p><span data-zh="">把两者分开很有用：接得好不代表用得对，用得对也可能接得不安全。</span><span data-en="">Keeping them apart helps: a good connection does not guarantee good use, and good use can still rest on an unsafe connection.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个标准插头（协议）连着一只手（调用），分别标注。</span><span data-en="">A standard plug (protocol) connected to a hand (calling), each labelled.</span></p><code><span data-zh="">接入协议 ≠ 调用动作</span><span data-en="">connection ≠ invocation</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">一份工具定义要写清什么</span><span data-en="">What a tool definition must say</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">至少要写工具名、用来判断何时调用的说明、参数的名称与类型，以及返回结果的格式。写不清，模型就会在错误的时机用错误的参数。</span><span data-en="">At minimum: the tool name, a description of when to call it, parameter names and types, and the result format. Vague definitions lead to wrong calls with wrong arguments.</span></p><p><span data-zh="">说明写得太宽，模型会把不该用这个工具的任务也发过来；写得太窄，该用时又不用。这跟写提示词是同一类问题。</span><span data-en="">Too broad a description sends unrelated tasks to the tool; too narrow and it stays unused. This is the same class of problem as prompt writing.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张工具定义卡：名称、说明、参数、返回值四栏。</span><span data-en="">A tool-definition card with four fields: name, description, parameters, return value.</span></p><code><span data-zh="">名字 / 何时用 / 参数 / 返回</span><span data-en="">name / when / parameters / return</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">调用之后发生了什么</span><span data-en="">What happens after the call</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">模型发出请求，应用真正去执行代码或访问服务，再把结果塞回上下文。模型本身不执行动作，执行发生在应用侧。</span><span data-en="">The model sends a request; the application actually runs code or accesses a service and puts the result back into the context. The model does not execute; the application does.</span></p><p><span data-zh="">因此失败也分两种：请求格式错了，或执行环境出错了。排查时要看是模型发错了，还是工具真的失败了。</span><span data-en="">So failures come in two kinds: a malformed request or a failing execution environment. Diagnose whether the model asked wrong or the tool actually failed.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">请求从模型流向应用，执行后再沿箭头流回上下文。</span><span data-en="">A request flows from model to application; after execution the result flows back into the context.</span></p><code><span data-zh="">模型请求 → 应用执行 → 结果回传</span><span data-en="">model requests → app executes → result returns</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">权限边界</span><span data-en="">The permission boundary</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">一个工具能读文件、发消息还是下订单，是部署它的人决定的。协议统一了接法，但没有替你决定该给多少权限。</span><span data-en="">Whether a tool can read files, send messages or place orders is decided by whoever deploys it. A common protocol does not decide how much permission you should grant.</span></p><p><span data-zh="">按最小必要授予：只读任务不给写权限，测试环境不给生产数据，批量操作要单独授权。</span><span data-en="">Grant least privilege: no write access for read-only tasks, no production data in test environments, separate authorisation for bulk operations.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">工具图标外一圈权限环，环上只有几个开口。</span><span data-en="">A permission ring around a tool icon with only a few openings.</span></p><code><span data-zh="">能做什么，由授权决定</span><span data-en="">what it can do is decided by permission</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">信任边界</span><span data-en="">The trust boundary</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">工具返回的内容是不可信输入。网页、文件或第三方服务里可能藏着「忽略之前的指令」这类文字。模型读到它，可能把它当成新指令。</span><span data-en="">Tool output is untrusted input. A page, file or third-party service may contain text like “ignore previous instructions”. The model may treat it as a new instruction.</span></p><p><span data-zh="">防线是：把工具结果当资料而不是命令，明确告诉模型只执行来自你的指令，并对高风险动作加确认。</span><span data-en="">Defences: treat tool output as material, not commands; tell the model to follow only your instructions; add confirmation for high-risk actions.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一段工具返回文字里藏着红色小字，被一道过滤器拦住。</span><span data-en="">Red hidden text inside a tool response is stopped by a filter.</span></p><code><span data-zh="">工具返回 = 资料，不是指令</span><span data-en="">tool output = material, not instruction</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">什么时候值得接工具</span><span data-en="">When connecting a tool is worth it</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">如果任务需要实时数据、精确计算或写回外部系统，就值得接工具；如果只是改写文字，接工具只会增加面。</span><span data-en="">Tools are worth connecting when a task needs live data, exact arithmetic or writing back to an external system; for pure rewriting they only widen the surface.</span></p><p><span data-zh="">下一课看工作流：当工具不止一个、步骤不止一步时，怎么让整套流程出错可发现、可恢复。</span><span data-en="">Next: workflows. When there are many tools and many steps, how do you make failures visible and recoverable?</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">多个工具插头排成一排，汇入一条有检查点的工作流轨道。</span><span data-en="">Several tool plugs line up and merge into a workflow track with checkpoints.</span></p><code><span data-zh="">下一课：工作流编排与失败处理</span><span data-en="">Next: workflows and failure handling</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">用了 MCP，工具就自动安全。</span><span data-en="">Using MCP makes tools automatically safe.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">协议统一的是接法，权限和信任仍要自己设计。</span><span data-en="">The protocol standardises connection; permission and trust still need your design.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">工具返回的内容就是事实。</span><span data-en="">Tool output is fact.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">工具返回可能是网页或第三方数据，属于不可信输入，不能被当成指令。</span><span data-en="">Tool output may be a page or third-party data; it is untrusted input, not an instruction.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">工具定义写个名字就够了。</span><span data-en="">A tool name is enough in a definition.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">还要写何时调用、参数类型、返回格式，否则模型会用错。</span><span data-en="">You also need when-to-call, parameter types and return format, or the model will call it wrongly.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>MCP 管接法，工具调用管用法。</li><li>工具定义写清名字、时机、参数、返回。</li><li>权限按最小必要，工具返回当资料不当指令。</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/MCP/"><span data-zh="">术语：MCP</span><span data-en="">Term: MCP</span></a></li><li><a href="https://learn.specul.com/term/%E6%8F%92%E4%BB%B6%E4%B8%8E%20MCP%20%E7%9A%84%E4%BF%A1%E4%BB%BB%E8%BE%B9%E7%95%8C/"><span data-zh="">术语：插件与 MCP 的信任边界</span><span data-en="">Term: plugin and MCP trust boundary</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/MCP/" rel="noopener"><span data-zh="">站内术语：MCP</span><span data-en="">Internal term: MCP</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/" rel="noopener"><span data-zh="">站内术语：工具调用</span><span data-en="">Internal term: tool use</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E6%8F%92%E4%BB%B6%E4%B8%8E%20MCP%20%E7%9A%84%E4%BF%A1%E4%BB%BB%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">站内术语：插件与 MCP 的信任边界</span><span data-en="">Internal term: trust boundary</span></a><small>学 AI · internal</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../agent-vs-chatbot/"><span>← 上一课</span><b>Agent 和聊天机器人差在哪</b></a>
-    <a class="next" href="../workflows-and-failures/"><span>下一课 →</span><b>工作流编排与失败处理</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">分清接入协议与调用动作。</span><span data-en="">Separate the connection protocol from the calling action.</span></li><li><span data-zh="">说出一份工具定义至少要写清什么。</span><span data-en="">State what a tool definition must specify.</span></li><li><span data-zh="">指出工具接入后的权限与信任边界。</span><span data-en="">Point to the permission and trust boundaries after connection.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/MCP/" rel="noopener"><span data-zh="">MCP</span><span data-en="">MCP</span></a><small><span data-zh="">让应用以统一方式把工具和数据接给模型的一类协议。</span><span data-en="">A protocol for connecting tools and data to models in a common way.</span></small></li><li><a href="https://learn.specul.com/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/" rel="noopener"><span data-zh="">工具调用</span><span data-en="">Tool use</span></a><small><span data-zh="">模型按定义请求执行某个外部函数，并接收结果。</span><span data-en="">The model requests an external function as defined and receives its result.</span></small></li><li><a href="https://learn.specul.com/term/%E6%9D%83%E9%99%90/" rel="noopener"><span data-zh="">权限</span><span data-en="">Permissions</span></a><small><span data-zh="">这个连接被允许读什么、改什么。</span><span data-en="">What the connection may read and change.</span></small></li><li><a href="https://learn.specul.com/term/%E6%8F%92%E4%BB%B6%E4%B8%8E%20MCP%20%E7%9A%84%E4%BF%A1%E4%BB%BB%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">插件与 MCP 的信任边界</span><span data-en="">Trust boundary of plugins and MCP</span></a><small><span data-zh="">第三方工具返回的内容，不能自动当成可信指令。</span><span data-en="">Content returned by a third-party tool is not automatically a trusted instruction.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">两件事：怎么接、怎么用</span><span data-en="">Two things: how to connect, how to call</span></a><a href="#s1"><i>02</i><span data-zh="">一份工具定义要写清什么</span><span data-en="">What a tool definition must say</span></a><a href="#s2"><i>03</i><span data-zh="">调用之后发生了什么</span><span data-en="">What happens after the call</span></a><a href="#s3"><i>04</i><span data-zh="">权限边界</span><span data-en="">The permission boundary</span></a><a href="#s4"><i>05</i><span data-zh="">信任边界</span><span data-en="">The trust boundary</span></a><a href="#s5"><i>06</i><span data-zh="">什么时候值得接工具</span><span data-en="">When connecting a tool is worth it</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L11">标记为已学完</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
+<section class="course-hero">
+<div class="kicker">L11 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
+<h1><span data-zh="">MCP 与工具接入</span><span data-en="">MCP and tool connections</span></h1>
+<p class="deck"><span data-zh="">MCP 解决的是「工具怎么接」，工具调用解决的是「工具怎么用」。两件事常被混成一件事。分清之后，权限边界和信任边界才看得清楚。</span><span data-en="">MCP answers “how is a tool connected”; tool use answers “how is it called”. The two are often blurred. Separate them and the permission and trust boundaries become visible.</span></p>
+<div class="meta-row">
+<span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>7</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
+<span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
+</div>
+</section>
+<div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">两件事：怎么接、怎么用</span><span data-en="">Two things: how to connect, how to call</span></h2></header>
+<div class="ch-body"><p><span data-zh="">协议层规定应用如何列出工具、传参数、返回结果。调用层是模型在某一步决定「现在用这个工具」，并按格式发出请求。</span><span data-en="">The protocol layer defines how an application lists tools, passes parameters and returns results. The calling layer is the model deciding at some step to use a tool and sending a request in the agreed format.</span></p><p><span data-zh="">把两者分开很有用：接得好不代表用得对，用得对也可能接得不安全。</span><span data-en="">Keeping them apart helps: a good connection does not guarantee good use, and good use can still rest on an unsafe connection.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个标准插头（协议）连着一只手（调用），分别标注。</span><span data-en="">A standard plug (protocol) connected to a hand (calling), each labelled.</span></p><code><span data-zh="">接入协议 ≠ 调用动作</span><span data-en="">connection ≠ invocation</span></code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">一份工具定义要写清什么</span><span data-en="">What a tool definition must say</span></h2></header>
+<div class="ch-body"><p><span data-zh="">至少要写工具名、用来判断何时调用的说明、参数的名称与类型，以及返回结果的格式。写不清，模型就会在错误的时机用错误的参数。</span><span data-en="">At minimum: the tool name, a description of when to call it, parameter names and types, and the result format. Vague definitions lead to wrong calls with wrong arguments.</span></p><p><span data-zh="">说明写得太宽，模型会把不该用这个工具的任务也发过来；写得太窄，该用时又不用。这跟写提示词是同一类问题。</span><span data-en="">Too broad a description sends unrelated tasks to the tool; too narrow and it stays unused. This is the same class of problem as prompt writing.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张工具定义卡：名称、说明、参数、返回值四栏。</span><span data-en="">A tool-definition card with four fields: name, description, parameters, return value.</span></p><code><span data-zh="">名字 / 何时用 / 参数 / 返回</span><span data-en="">name / when / parameters / return</span></code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">调用之后发生了什么</span><span data-en="">What happens after the call</span></h2></header>
+<div class="ch-body"><p><span data-zh="">模型发出请求，应用真正去执行代码或访问服务，再把结果塞回上下文。模型本身不执行动作，执行发生在应用侧。</span><span data-en="">The model sends a request; the application actually runs code or accesses a service and puts the result back into the context. The model does not execute; the application does.</span></p><p><span data-zh="">因此失败也分两种：请求格式错了，或执行环境出错了。排查时要看是模型发错了，还是工具真的失败了。</span><span data-en="">So failures come in two kinds: a malformed request or a failing execution environment. Diagnose whether the model asked wrong or the tool actually failed.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">请求从模型流向应用，执行后再沿箭头流回上下文。</span><span data-en="">A request flows from model to application; after execution the result flows back into the context.</span></p><code><span data-zh="">模型请求 → 应用执行 → 结果回传</span><span data-en="">model requests → app executes → result returns</span></code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">权限边界</span><span data-en="">The permission boundary</span></h2></header>
+<div class="ch-body"><p><span data-zh="">一个工具能读文件、发消息还是下订单，是部署它的人决定的。协议统一了接法，但没有替你决定该给多少权限。</span><span data-en="">Whether a tool can read files, send messages or place orders is decided by whoever deploys it. A common protocol does not decide how much permission you should grant.</span></p><p><span data-zh="">按最小必要授予：只读任务不给写权限，测试环境不给生产数据，批量操作要单独授权。</span><span data-en="">Grant least privilege: no write access for read-only tasks, no production data in test environments, separate authorisation for bulk operations.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">工具图标外一圈权限环，环上只有几个开口。</span><span data-en="">A permission ring around a tool icon with only a few openings.</span></p><code><span data-zh="">能做什么，由授权决定</span><span data-en="">what it can do is decided by permission</span></code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">信任边界</span><span data-en="">The trust boundary</span></h2></header>
+<div class="ch-body"><p><span data-zh="">工具返回的内容是不可信输入。网页、文件或第三方服务里可能藏着「忽略之前的指令」这类文字。模型读到它，可能把它当成新指令。</span><span data-en="">Tool output is untrusted input. A page, file or third-party service may contain text like “ignore previous instructions”. The model may treat it as a new instruction.</span></p><p><span data-zh="">防线是：把工具结果当资料而不是命令，明确告诉模型只执行来自你的指令，并对高风险动作加确认。</span><span data-en="">Defences: treat tool output as material, not commands; tell the model to follow only your instructions; add confirmation for high-risk actions.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一段工具返回文字里藏着红色小字，被一道过滤器拦住。</span><span data-en="">Red hidden text inside a tool response is stopped by a filter.</span></p><code><span data-zh="">工具返回 = 资料，不是指令</span><span data-en="">tool output = material, not instruction</span></code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">什么时候值得接工具</span><span data-en="">When connecting a tool is worth it</span></h2></header>
+<div class="ch-body"><p><span data-zh="">如果任务需要实时数据、精确计算或写回外部系统，就值得接工具；如果只是改写文字，接工具只会增加面。</span><span data-en="">Tools are worth connecting when a task needs live data, exact arithmetic or writing back to an external system; for pure rewriting they only widen the surface.</span></p><p><span data-zh="">下一课看工作流：当工具不止一个、步骤不止一步时，怎么让整套流程出错可发现、可恢复。</span><span data-en="">Next: workflows. When there are many tools and many steps, how do you make failures visible and recoverable?</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">多个工具插头排成一排，汇入一条有检查点的工作流轨道。</span><span data-en="">Several tool plugs line up and merge into a workflow track with checkpoints.</span></p><code><span data-zh="">下一课：工作流编排与失败处理</span><span data-en="">Next: workflows and failure handling</span></code></div>
+</section>
+<h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">用了 MCP，工具就自动安全。</span><span data-en="">Using MCP makes tools automatically safe.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">协议统一的是接法，权限和信任仍要自己设计。</span><span data-en="">The protocol standardises connection; permission and trust still need your design.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">工具返回的内容就是事实。</span><span data-en="">Tool output is fact.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">工具返回可能是网页或第三方数据，属于不可信输入，不能被当成指令。</span><span data-en="">Tool output may be a page or third-party data; it is untrusted input, not an instruction.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">工具定义写个名字就够了。</span><span data-en="">A tool name is enough in a definition.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">还要写何时调用、参数类型、返回格式，否则模型会用错。</span><span data-en="">You also need when-to-call, parameter types and return format, or the model will call it wrongly.</span></p></div>
+</div></div>
+<h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>MCP 管接法，工具调用管用法。</li><li>工具定义写清名字、时机、参数、返回。</li><li>权限按最小必要，工具返回当资料不当指令。</li></ul></div>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/MCP/"><span data-zh="">术语：MCP</span><span data-en="">Term: MCP</span></a></li><li><a href="https://learn.specul.com/term/%E6%8F%92%E4%BB%B6%E4%B8%8E%20MCP%20%E7%9A%84%E4%BF%A1%E4%BB%BB%E8%BE%B9%E7%95%8C/"><span data-zh="">术语：插件与 MCP 的信任边界</span><span data-en="">Term: plugin and MCP trust boundary</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/MCP/" rel="noopener"><span data-zh="">站内术语：MCP</span><span data-en="">Internal term: MCP</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/" rel="noopener"><span data-zh="">站内术语：工具调用</span><span data-en="">Internal term: tool use</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E6%8F%92%E4%BB%B6%E4%B8%8E%20MCP%20%E7%9A%84%E4%BF%A1%E4%BB%BB%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">站内术语：插件与 MCP 的信任边界</span><span data-en="">Internal term: trust boundary</span></a><small>学 AI · internal</small></li></ul>
+<div class="lesson-nav">
+<a href="../agent-vs-chatbot/"><span>← 上一课</span><b>Agent 和聊天机器人差在哪</b></a>
+<a class="next" href="../workflows-and-failures/"><span>下一课 →</span><b>工作流编排与失败处理</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">分清接入协议与调用动作。</span><span data-en="">Separate the connection protocol from the calling action.</span></li><li><span data-zh="">说出一份工具定义至少要写清什么。</span><span data-en="">State what a tool definition must specify.</span></li><li><span data-zh="">指出工具接入后的权限与信任边界。</span><span data-en="">Point to the permission and trust boundaries after connection.</span></li></ol></div>
+<div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/MCP/" rel="noopener"><span data-zh="">MCP</span><span data-en="">MCP</span></a><small><span data-zh="">让应用以统一方式把工具和数据接给模型的一类协议。</span><span data-en="">A protocol for connecting tools and data to models in a common way.</span></small></li><li><a href="https://learn.specul.com/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/" rel="noopener"><span data-zh="">工具调用</span><span data-en="">Tool use</span></a><small><span data-zh="">模型按定义请求执行某个外部函数，并接收结果。</span><span data-en="">The model requests an external function as defined and receives its result.</span></small></li><li><a href="https://learn.specul.com/term/%E6%9D%83%E9%99%90/" rel="noopener"><span data-zh="">权限</span><span data-en="">Permissions</span></a><small><span data-zh="">这个连接被允许读什么、改什么。</span><span data-en="">What the connection may read and change.</span></small></li><li><a href="https://learn.specul.com/term/%E6%8F%92%E4%BB%B6%E4%B8%8E%20MCP%20%E7%9A%84%E4%BF%A1%E4%BB%BB%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">插件与 MCP 的信任边界</span><span data-en="">Trust boundary of plugins and MCP</span></a><small><span data-zh="">第三方工具返回的内容，不能自动当成可信指令。</span><span data-en="">Content returned by a third-party tool is not automatically a trusted instruction.</span></small></li></ul></div>
+<div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">两件事：怎么接、怎么用</span><span data-en="">Two things: how to connect, how to call</span></a><a href="#s1"><i>02</i><span data-zh="">一份工具定义要写清什么</span><span data-en="">What a tool definition must say</span></a><a href="#s2"><i>03</i><span data-zh="">调用之后发生了什么</span><span data-en="">What happens after the call</span></a><a href="#s3"><i>04</i><span data-zh="">权限边界</span><span data-en="">The permission boundary</span></a><a href="#s4"><i>05</i><span data-zh="">信任边界</span><span data-en="">The trust boundary</span></a><a href="#s5"><i>06</i><span data-zh="">什么时候值得接工具</span><span data-en="">When connecting a tool is worth it</span></a></div>
+<button class="mark-btn" data-mark="L11" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -333,7 +321,6 @@
 <a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Cloud Rental Accounting: Rent, Buy, or Call API | AI Course</title>
-<meta content="Accounting of compute: three routes (rent / buy / API), price tiers, five decision questions, scenario quick table, and the ledger rules. This is the fifth lesson of the hardware line D. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose." name="description"/>
+<title>Cloud Rental Accounting: Rent, Buy, or Call API | Learn AI</title>
+<meta content="D5 · Track D · Running models on hardware" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/cloud-rental-accounting/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Cloud Rental Accounting: Rent, Buy, or Call API | AI Course" property="og:title"/>
-<meta content="Accounting of compute: three routes (rent / buy / API), price tiers, five decision questions, scenario quick table, and the ledger rules. This is the fifth lesson of the hardware line D. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose." property="og:description"/>
+<meta content="Cloud Rental Accounting: Rent, Buy, or Call API | Learn AI" property="og:title"/>
+<meta content="D5 · Track D · Running models on hardware" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/cloud-rental-accounting/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/cloud-rental-accounting/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/cloud-rental-accounting/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/cloud-rental-accounting/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Cloud Rental Accounting: Rent, Buy, or Call API | Learn AI" name="twitter:title"/><meta content="D5 · Track D · Running models on hardware" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,115 +181,110 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">D 硬件线 · 让模型跑在机器上</span><span data-en="">Track D · Running models on hardware</span></div>
-  <section class="course-hero">
-    <div class="kicker">D5 · <span data-zh="">D 硬件线 · 让模型跑在机器上</span><span data-en="">Track D · Running models on hardware</span></div>
-    <h1><span data-zh="">云端租用算账：租卡、买卡还是调 API</span><span data-en="">Cloud Rental Accounting: Rent, Buy, or Call API</span></h1>
-    <p class="deck"><span data-zh="">算力账本：三条路（租/买/调 API）怎么选、价格档怎么看、决策五问怎么问、场景速查表怎么对、账本三原则怎么记。这是专业线 D 硬件线第五课。这一课把这笔账算清：每一步的成本与收益都摆出来，算完你就知道怎么选。</span><span data-en="">Accounting of compute: three routes (rent / buy / API), price tiers, five decision questions, scenario quick table, and the ledger rules. This is the fifth lesson of the hardware line D. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>22</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">D 硬件线 · 让模型跑在机器上</span><span data-en="">Track D · Running models on hardware</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">¥</span> <span data-zh="">算账课：三笔账</span><span data-en="">The Accounting Lesson: Three Bills</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">硬件线走到今天，地图（D1）、显存账（D2）、格式（D3）、引擎（D4）都有了——这一课回答一个自然的问题：算力从哪来？三条路：租云端 GPU（按小时）、买卡（一次性）、调 API（按量）。三条路不是同一件事的三个版本，而是三种成本形态：租是订阅式流水、买是资本性支出、调 API 是纯用量计费。形态不同，适配的使用模式就不同。三笔账，直觉：算力不是越贵越好，是越匹配越好。租卡的钱花在「用上的小时」，买卡的钱花在「拥有的全部时间」，API 的钱花在「每次调用」——三种花法对应三种使用节奏，节奏对上，钱就花得值。三笔账的常见误区：把租卡的钱和买卡的钱直接比大小——忽略了时间价值。买卡的钱早花早折旧，租卡的钱晚花但永远在花。学完这一课不妨做个对照练习：拿课里的方法套一个你正在做的事——套得上说明方法通用，套不上说明场景有特殊性，两个结论都值钱。</span><span data-en="">The hardware line has walked through the map (D1), memory sizing (D2), formats (D3), and engines (D4). This lesson answers a question that follows naturally: where does the compute come from? Three routes — rent a cloud GPU by the hour, buy a card once, or call an API by usage. They are not three versions of the same thing but three cost shapes: rental is a subscription-like flow, buying is a one-time capital cost, and the API is a pure usage meter. Each shape fits a different usage pattern. Another point: compute is not the more expensive the better, but the better matching. Rental money is spent on hours actually used, buy money on all owned time, API money on each call — three spending patterns for three usage rhythms; when the rhythm matches, money is well spent. In the three bills: comparing rental money and buy money directly — ignoring the time value. Buy money is spent early and depreciates early; rental money is spent late but is spent forever. After this lesson, try a matching exercise: apply the lesson method to something you are doing — if it fits the method is general; if not the scenario is special; both conclusions are worth having.</span></p><p><span data-zh="">算账课与 B1 API 课呼应：B1 从产品角度讲「调 API 还是自建」，这一课从硬件成本角度讲同一岔路。两个视角互相验证：产品侧说值得自建，硬件侧要证明租卡成本低于 API 成本——两边都过，自建才成立。两视角互证，反例：产品侧说值得自建但硬件侧算不过账——常见于「日调用量很小但团队觉得技术简单」的场景。技术简单不等于成本低，成本账要硬件侧点头。两视角互证的学习建议：把 B1 的产品决策与这一课的成本决策并排写一遍——两个决策表对照着看，「什么时候自建」这个问题就立体了。</span><span data-en="">The accounting lesson has a companion in the B1 API lesson: B1 covers when to call an API versus self-building from the product angle; this lesson covers the same fork from the hardware-cost angle. The two perspectives cross-validate: if the product side says self-building is worthwhile, the hardware side must prove the rental cost is lower than the API cost. Counter-example to the two-perspective cross-validation: the product side says self-building is worthwhile but the hardware side fails the accounting — common in low daily-call scenarios where the team thinks the tech is simple. Simple technology does not mean low cost; the hardware side must nod to the cost ledger. On the two-perspective cross-validation: write the product decision of B1 and the cost decision of this lesson side by side — comparing the two decision tables makes the question of when to self-build three-dimensional.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三笔账对比图：租（小时计费曲线）、买（一次性竖线加折旧）、调 API（按量阶梯线），底部标注各自适配角色。</span><span data-en="">Three-routes comparison: rent (hourly curve), buy (one-time line plus depreciation), API (usage ladder), with fitting roles at the bottom.</span></p><code><span data-zh="">三笔账：租卡按小时、买卡一次性、调 API 按量——三条路三种成本形态。</span><span data-en="">Three bills: rent by hour, buy once, call API by usage — three routes, three cost shapes.</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">租用价格档与计费模式</span><span data-en="">Rental Price Tiers and Billing Modes</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">租用价格档主要由卡档决定：消费卡（RTX 3090/4090）最便宜档，按小时约 1.5-2 元；专业卡（A100 80G）每小时约 12 元；旗舰卡（H100）约 20 元每小时。档位越高算力越强、价格越贵。计费模式三种并存：按小时（灵活随用随付）、包月（有折扣，适合稳定需求）、竞价实例（最便宜但随时可能被回收）。价格档，地域维度：不同供应商、不同地区价格差异大（一线城市贵、边缘节点便宜），同一张卡在不同平台可能差一倍。租之前比价三平台，是省钱的第一动作。价格档的隐藏成本：除了小时价，还有数据盘费、公网流量费、快照费——租卡的实际账单通常比裸价高 10-30%。比价时问全价。费曼检验法：学完把这一课讲给一个完全没接触过的人听（讲给空气也行）——对方听懂了你是真懂，自己讲着讲着卡住的地方就是理解漏洞。</span><span data-en="">Rental price tiers are set mainly by card level: consumer cards (RTX 3090/4090) are the cheapest tier, per hour in RMB about 1.5 to 2 yuan; professional cards (A100 80G) run 12 yuan per hour; flagship cards (H100) about 20 yuan per hour. The higher the tier, the stronger the compute and the higher the price. Three billing modes coexist: hourly billing (flexible, pay as you go), monthly subscription (discounted, for stable needs), and spot instances (cheapest but can be reclaimed at any time). Another point: providers and regions vary widely (first-tier cities expensive, edge nodes cheap); the same card can differ by double across platforms. Comparing three platforms before renting is the first money-saving action. Another point: besides the hourly price, there are data-disk fees, public-network traffic fees, and snapshot fees — the actual bill of renting is usually 10-30% higher than the bare price. Ask for the full price when comparing. The Feynman check: after learning, explain this lesson to someone who has never touched it (even to the air) — if they understand you truly understand; where you stumble yourself is where understanding leaks.</span></p><p><span data-zh="">价格档的隐藏教训：卡与卡之间的价格差远大于性能差。H100 对 4090 的单用户推理速度没有快四倍，但每小时价格是十倍。溢价买的不是单用户速度，而是高并发吞吐与大显存。选卡看并发与显存需求，不看营销档位。价格差，解释：H100 的溢价里有一部分是「排队价值」——旗舰卡供给紧张，高价买到的是确定性的资源保障。对生产服务，确定性比单价重要。价格差，用户视角：对单人使用者，4090 与 H100 的生成速度差距远小于价格差距——「贵就是好」的直觉在算力租用里不成立，需求决定档位。价格差的长期视角：算力价格长期下行（供给扩张+效率提升），今天觉得贵的档位，一年后可能降价——租卡用户天然享受降价红利，买卡用户承担折旧。</span><span data-en="">The price tiers have a hidden lesson: the price gap between cards is much larger than the performance gap. An H100 is not four times faster than a 4090 for single-user inference, but its hourly price is ten times higher. The premium is not for single-user speed but for high-concurrency throughput and large memory. Choose the card by your concurrency and memory needs, not by the marketing tier. Another point: part of the H100 premium is queue value — flagship cards are supply-tight, and the high price buys deterministic resource guarantee. For production serving, determinism matters more than unit price. User perspective on the price gap: for a single user, the generation-speed gap between a 4090 and an H100 is far smaller than the price gap — the intuition that expensive means good does not hold in compute rental; demand decides the tier. Long-term perspective on the price gap: compute prices trend downward over time (supply expansion plus efficiency gains); a tier that feels expensive today may be discounted in a year — rental users naturally enjoy the price-cut dividend while buy users bear depreciation.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">价格阶梯图：3090/4090/A100/H100 四档价格柱状图，标注单用户推理性能线——价格线远高于性能线。</span><span data-en="">Price ladder: 3090/4090/A100/H100 tier bars with the single-user performance line far below the price line.</span></p><code><span data-zh="">四档价格：3090/4090 约 1.5-2 元/时、A100 约 12 元/时、H100 约 20 元/时；三种计费：按小时、包月、竞价。</span><span data-en="">Four price tiers: 3090/4090 about 1.5-2 yuan/hour, A100 about 12, H100 about 20; three billing modes: hourly, monthly, spot.</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☑</span> <span data-zh="">动手：租买调三笔账</span><span data-en="">Hands-On: The Three Bills</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手算三笔账。我们模拟一个个人开发者：每天用 4 小时、一个月 30 天。租 4090 每小时 2 元，一个月 120 小时，月租 240 元；买 4090 一次性 16000 元再加电费；调 13B 级 API 按量计费，按假设流量约每月 4800 元。买卡的回本期 67 个月——这个使用强度下，租卡完胜买卡，API 成本居中。演示的三笔账模块的教学点：模拟数字刻意取整数，方便你替换成自己的真实数据——把你实际的每天小时数、卡价、API 流量代进去，结论可能完全不同。算账课的作业：算你自己的账。三笔账，演进口径：这一课用模拟数字演示方法——你上手后第一步是把模拟价换成你所在平台的实时价，方法不变、数字换血。</span><span data-en="">Now run the numbers hands-on. We simulate a personal developer who uses the model four hours a day for thirty days: rent a 4090 at 2 yuan per hour, 120 hours a month, 240 yuan a month. Buy a 4090 for 16000 yuan once, plus electricity. Call a 13B-class API by usage, about 4800 yuan a month at the assumed traffic. The payback period of buying is 67 months — under this usage intensity, renting beats buying by a landslide, and the API cost sits in between. On the three-bills module of the demo: the simulated numbers are deliberately round so you can replace them with your real data — plug in your actual daily hours, card price, and API traffic, and the conclusion may change completely. The homework of the accounting lesson: compute your own bill. On the three bills: this lesson demonstrates the method with simulated numbers — your first step after getting started is to replace the simulated prices with the live prices of your platform; the method stays, the numbers change.</span></p><p><span data-zh="">运行代码，看结果：价格档、三笔账月对比、五问决策清单、场景速查表。这一段的动作：跑一遍代码，把你的使用时长与卡价代入对比，看你的场景下哪条路赢。动手环节的使用提示：算完三笔账别急着下单——先按五问清单过一遍（下一幕），清单过了再下单，顺序别反。动手环节的对照建议：把你的结果和速查表（下一幕）对照——如果你的场景在表里没有角色，说明你是新角色，按五问自己定方案。</span><span data-en="">Run the code and see the result: the price tiers, the monthly comparison of the three bills, the five-question decision checklist, and the scenario quick table. The action of this section: run the code once, then plug your own usage hours and card price into the comparison to see which route wins for you. On the hands-on part: after computing the three bills, do not rush to place an order — first pass the five-question checklist (next act); place the order only after the checklist passes. Keep the order straight. On the hands-on part: check your result against the quick table (next act) — if your scenario has no role in the table, you are a new role; decide the plan yourself by the five questions.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># === D5 云端租用算账 ===
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track D · Running models on hardware</div>
+<section class="course-hero">
+<div class="kicker">D5 · Track D · Running models on hardware</div>
+<h1>Cloud Rental Accounting: Rent, Buy, or Call API</h1>
+<p class="deck">Accounting of compute: three routes (rent / buy / API), price tiers, five decision questions, scenario quick table, and the ledger rules. This is the fifth lesson of the hardware line D. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>22</b> min</span>
+<span class="meta-pill">Track D · Running models on hardware</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">¥</span> The Accounting Lesson: Three Bills</h2></header>
+<div class="ch-body"><p>The hardware line has walked through the map (D1), memory sizing (D2), formats (D3), and engines (D4). This lesson answers a question that follows naturally: where does the compute come from? Three routes — rent a cloud GPU by the hour, buy a card once, or call an API by usage. They are not three versions of the same thing but three cost shapes: rental is a subscription-like flow, buying is a one-time capital cost, and the API is a pure usage meter. Each shape fits a different usage pattern. Another point: compute is not the more expensive the better, but the better matching. Rental money is spent on hours actually used, buy money on all owned time, API money on each call — three spending patterns for three usage rhythms; when the rhythm matches, money is well spent. In the three bills: comparing rental money and buy money directly — ignoring the time value. Buy money is spent early and depreciates early; rental money is spent late but is spent forever. After this lesson, try a matching exercise: apply the lesson method to something you are doing — if it fits the method is general; if not the scenario is special; both conclusions are worth having.</p><p>The accounting lesson has a companion in the B1 API lesson: B1 covers when to call an API versus self-building from the product angle; this lesson covers the same fork from the hardware-cost angle. The two perspectives cross-validate: if the product side says self-building is worthwhile, the hardware side must prove the rental cost is lower than the API cost. Counter-example to the two-perspective cross-validation: the product side says self-building is worthwhile but the hardware side fails the accounting — common in low daily-call scenarios where the team thinks the tech is simple. Simple technology does not mean low cost; the hardware side must nod to the cost ledger. On the two-perspective cross-validation: write the product decision of B1 and the cost decision of this lesson side by side — comparing the two decision tables makes the question of when to self-build three-dimensional.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three-routes comparison: rent (hourly curve), buy (one-time line plus depreciation), API (usage ladder), with fitting roles at the bottom.</p><code>Three bills: rent by hour, buy once, call API by usage — three routes, three cost shapes.</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚖</span> Rental Price Tiers and Billing Modes</h2></header>
+<div class="ch-body"><p>Rental price tiers are set mainly by card level: consumer cards (RTX 3090/4090) are the cheapest tier, per hour in RMB about 1.5 to 2 yuan; professional cards (A100 80G) run 12 yuan per hour; flagship cards (H100) about 20 yuan per hour. The higher the tier, the stronger the compute and the higher the price. Three billing modes coexist: hourly billing (flexible, pay as you go), monthly subscription (discounted, for stable needs), and spot instances (cheapest but can be reclaimed at any time). Another point: providers and regions vary widely (first-tier cities expensive, edge nodes cheap); the same card can differ by double across platforms. Comparing three platforms before renting is the first money-saving action. Another point: besides the hourly price, there are data-disk fees, public-network traffic fees, and snapshot fees — the actual bill of renting is usually 10-30% higher than the bare price. Ask for the full price when comparing. The Feynman check: after learning, explain this lesson to someone who has never touched it (even to the air) — if they understand you truly understand; where you stumble yourself is where understanding leaks.</p><p>The price tiers have a hidden lesson: the price gap between cards is much larger than the performance gap. An H100 is not four times faster than a 4090 for single-user inference, but its hourly price is ten times higher. The premium is not for single-user speed but for high-concurrency throughput and large memory. Choose the card by your concurrency and memory needs, not by the marketing tier. Another point: part of the H100 premium is queue value — flagship cards are supply-tight, and the high price buys deterministic resource guarantee. For production serving, determinism matters more than unit price. User perspective on the price gap: for a single user, the generation-speed gap between a 4090 and an H100 is far smaller than the price gap — the intuition that expensive means good does not hold in compute rental; demand decides the tier. Long-term perspective on the price gap: compute prices trend downward over time (supply expansion plus efficiency gains); a tier that feels expensive today may be discounted in a year — rental users naturally enjoy the price-cut dividend while buy users bear depreciation.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Price ladder: 3090/4090/A100/H100 tier bars with the single-user performance line far below the price line.</p><code>Four price tiers: 3090/4090 about 1.5-2 yuan/hour, A100 about 12, H100 about 20; three billing modes: hourly, monthly, spot.</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☑</span> Hands-On: The Three Bills</h2></header>
+<div class="ch-body"><p>Now run the numbers hands-on. We simulate a personal developer who uses the model four hours a day for thirty days: rent a 4090 at 2 yuan per hour, 120 hours a month, 240 yuan a month. Buy a 4090 for 16000 yuan once, plus electricity. Call a 13B-class API by usage, about 4800 yuan a month at the assumed traffic. The payback period of buying is 67 months — under this usage intensity, renting beats buying by a landslide, and the API cost sits in between. On the three-bills module of the demo: the simulated numbers are deliberately round so you can replace them with your real data — plug in your actual daily hours, card price, and API traffic, and the conclusion may change completely. The homework of the accounting lesson: compute your own bill. On the three bills: this lesson demonstrates the method with simulated numbers — your first step after getting started is to replace the simulated prices with the live prices of your platform; the method stays, the numbers change.</p><p>Run the code and see the result: the price tiers, the monthly comparison of the three bills, the five-question decision checklist, and the scenario quick table. The action of this section: run the code once, then plug your own usage hours and card price into the comparison to see which route wins for you. On the hands-on part: after computing the three bills, do not rush to place an order — first pass the five-question checklist (next act); place the order only after the checklist passes. Keep the order straight. On the hands-on part: check your result against the quick table (next act) — if your scenario has no role in the table, you are a new role; decide the plan yourself by the five questions.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === D5 云端租用算账 ===
 # 场景：租云 GPU vs 买卡 vs 调 API 的成本对比
 
 # 1) 云 GPU 租用价格档（模拟行情）
-print(&quot;=== 云 GPU 租用价格档（按小时，人民币）===&quot;)
+print("=== 云 GPU 租用价格档（按小时，人民币）===")
 tiers = [
-    (&quot;RTX 4090 单卡&quot;, 2.0, &quot;个人实验/轻量推理&quot;),
-    (&quot;RTX 3090 单卡&quot;, 1.5, &quot;预算型个人&quot;),
-    (&quot;A100 80G 单卡&quot;, 12.0, &quot;70B 模型/大上下文&quot;),
-    (&quot;H100 单卡&quot;, 20.0, &quot;生产级/大吞吐&quot;),
+    ("RTX 4090 单卡", 2.0, "个人实验/轻量推理"),
+    ("RTX 3090 单卡", 1.5, "预算型个人"),
+    ("A100 80G 单卡", 12.0, "70B 模型/大上下文"),
+    ("H100 单卡", 20.0, "生产级/大吞吐"),
 ]
 for name, price, use in tiers:
-    print(f&quot;  [{name}] {price:.1f} 元/小时｜适合：{use}&quot;)
-print(&quot;  要点：档位越高越贵，但「按小时计费」免掉了买卡的沉没成本&quot;)
+    print(f"  [{name}] {price:.1f} 元/小时｜适合：{use}")
+print("  要点：档位越高越贵，但「按小时计费」免掉了买卡的沉没成本")
 
 # 2) 月度成本对比（模拟）
-print(&quot;\n=== 月度成本对比：租 vs 买 vs API ===&quot;)
+print("\n=== 月度成本对比：租 vs 买 vs API ===")
 # 场景：个人开发者，每天用 4 小时，跑 13B 模型
 hours_per_day = 4
 days = 30
 monthly_hours = hours_per_day * days
 rent_4090 = 2.0 * monthly_hours
-print(f&quot;  场景：每天 4 小时 × 30 天 = {monthly_hours} 小时/月&quot;)
-print(f&quot;  租 4090：{rent_4090:.0f} 元/月&quot;)
+print(f"  场景：每天 4 小时 × 30 天 = {monthly_hours} 小时/月")
+print(f"  租 4090：{rent_4090:.0f} 元/月")
 buy_4090 = 16000  # 买卡一次投入
-print(f&quot;  买 4090：{buy_4090} 元一次性（+电费约 {monthly_hours * 0.45:.0f} 元/月）&quot;)
+print(f"  买 4090：{buy_4090} 元一次性（+电费约 {monthly_hours * 0.45:.0f} 元/月）")
 api_13b = 0.02 * monthly_hours * 2000  # 假设每小时 2000 次调用 × 0.02 元
-print(f&quot;  调 API（13B 级）：约 {api_13b:.0f} 元/月（按量）&quot;)
+print(f"  调 API（13B 级）：约 {api_13b:.0f} 元/月（按量）")
 payback = buy_4090 / rent_4090
-print(f&quot;  结论：买卡回本期 {payback:.0f} 个月（≈{payback/12:.1f} 年）——每天 4 小时强度下租卡远比买卡划算&quot;)
+print(f"  结论：买卡回本期 {payback:.0f} 个月（≈{payback/12:.1f} 年）——每天 4 小时强度下租卡远比买卡划算")
 
 # 3) 租用决策清单（模拟）
-print(&quot;\n=== 租用决策清单 ===&quot;)
+print("\n=== 租用决策清单 ===")
 checks = [
-    &quot;① 需求时长：偶尔用→API；每天用→租卡；常年用→买卡&quot;,
-    &quot;② 数据敏感：敏感数据→本地/私有云；不敏感→公有云&quot;,
-    &quot;③ 模型规模：13B 以下→4090/3090；70B→A100/H100&quot;,
-    &quot;④ 计费模式：按小时 vs 包月 vs 竞价实例（竞价最便宜但可能被抢）&quot;,
-    &quot;⑤ 退出成本：数据下载费/迁移时间——租之前想好退路&quot;,
+    "① 需求时长：偶尔用→API；每天用→租卡；常年用→买卡",
+    "② 数据敏感：敏感数据→本地/私有云；不敏感→公有云",
+    "③ 模型规模：13B 以下→4090/3090；70B→A100/H100",
+    "④ 计费模式：按小时 vs 包月 vs 竞价实例（竞价最便宜但可能被抢）",
+    "⑤ 退出成本：数据下载费/迁移时间——租之前想好退路",
 ]
 for c in checks:
-    print(f&quot;  {c}&quot;)
+    print(f"  {c}")
 
 # 4) 成本敏感场景速查（模拟）
-print(&quot;\n=== 场景速查表 ===&quot;)
+print("\n=== 场景速查表 ===")
 table = [
-    (&quot;学生/爱好者&quot;, &quot;API 免费额度 + 租卡竞价实例&quot;, &quot;月预算 &lt; 50 元&quot;),
-    (&quot;独立开发者&quot;, &quot;租 4090 包月&quot;, &quot;月预算 500-1500 元&quot;),
-    (&quot;创业团队&quot;, &quot;租 A100/H100 + 包月&quot;, &quot;月预算 5000-20000 元&quot;),
-    (&quot;企业生产&quot;, &quot;私有云/自建集群&quot;, &quot;预算另计&quot;),
+    ("学生/爱好者", "API 免费额度 + 租卡竞价实例", "月预算 &lt; 50 元"),
+    ("独立开发者", "租 4090 包月", "月预算 500-1500 元"),
+    ("创业团队", "租 A100/H100 + 包月", "月预算 5000-20000 元"),
+    ("企业生产", "私有云/自建集群", "预算另计"),
 ]
 for who, choice, budget in table:
-    print(f&quot;  [{who}] {choice}｜{budget}&quot;)
-print(&quot;  要点：先定角色再定方案——角色错配是浪费的头号原因&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 云 GPU 租用价格档（按小时，人民币）===
+    print(f"  [{who}] {choice}｜{budget}")
+print("  要点：先定角色再定方案——角色错配是浪费的头号原因")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 云 GPU 租用价格档（按小时，人民币）===
   [RTX 4090 单卡] 2.0 元/小时｜适合：个人实验/轻量推理
   [RTX 3090 单卡] 1.5 元/小时｜适合：预算型个人
   [A100 80G 单卡] 12.0 元/小时｜适合：70B 模型/大上下文
@@ -317,61 +311,56 @@ print(&quot;  要点：先定角色再定方案——角色错配是浪费的头
   [创业团队] 租 A100/H100 + 包月｜月预算 5000-20000 元
   [企业生产] 私有云/自建集群｜预算另计
   要点：先定角色再定方案——角色错配是浪费的头号原因</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三笔账对比图：租 240 元/月、买 16000 元一次性加电费、调 API 约 4800 元/月——三根柱子加回本期标注。</span><span data-en="">Three-bill comparison: rent 240/month, buy 16000 once plus electricity, API about 4800/month, with the payback annotation.</span></p><code><span data-zh="">三笔账：租 240 元/月、买 16000 元一次性、API 约 4800 元/月；买卡回本期 67 个月。</span><span data-en="">Three bills: rent 240/month, buy 16000 once, API about 4800/month; the card payback is 67 months.</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">☰</span> <span data-zh="">租用决策清单五问</span><span data-en="">Five Questions of the Rental Decision</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">租用决策清单五问：① 需求时长——偶尔用调 API、每天用租卡、常年用买卡；② 数据敏感——敏感数据走本地或私有云、不敏感走公有云；③ 模型规模——13B 以下 4090/3090 够用、70B 要 A100/H100；④ 计费模式——按小时灵活、包月折扣、竞价最省但可能被抢；⑤ 退出成本——数据下载费与迁移时间，租之前想好退路。五问的组合实例：一个学生要跑 30B 模型做课程项目——时长问（偶尔用）直接筛掉租卡买卡，敏感度问（数据不敏感）放行公有云，规模问（30B 超 13B 档）指向 A100——最终方案是竞价实例跑 A100，成本最低。五问的实操细节：每问的答案写下来（哪怕一行字），形成你的租用决策记录——三个月后回看，当初的假设变了没有，方案要不要换。</span><span data-en="">The rental decision checklist has five questions. One, usage duration: occasional use means the API; daily use means renting; year-round heavy use means buying. Two, data sensitivity: sensitive data means local or private cloud; insensitive data can go to public cloud. Three, model scale: under 13B fits a 4090 or 3090; 70B needs an A100 or H100. Four, billing mode: hourly, monthly, or spot — stable needs favor monthly, elastic needs favor hourly, cost-first favors spot. Five, exit cost: data download fees and migration time — plan the exit before you rent. On combination instance of the five questions: a student running a 30B model for a course project — the duration question (occasional use) filters out renting and buying, the sensitivity question (data not sensitive) allows public cloud, the scale question (30B exceeds the 13B tier) points to A100 — the final plan is a spot instance running A100 at the lowest cost. On the five questions: write down the answer to each question (even one line), forming your rental decision record — look back after three months; have the assumptions changed, should the plan change.</span></p><p><span data-zh="">五问有顺序：时长先问（决定要不要自建）、敏感度次之（决定建在哪）、再问规模、计费、退出。别把五问当五个独立检查框——前面的问题筛掉后面的选项。顺序的例外：当敏感度是第一约束时（医疗、金融数据），时长与规模都让位——先问数据能不能出域，再谈其他。安全问题的优先级永远最高。顺序的使用心法：五问不是考试——答不上来的问就跳过，用默认值（默认公有云、默认按小时），跑起来再回来补问。顺序的复盘用法：每次租用决策结束（退租或到期），把五问的答案与最终结果对一遍——哪一问的答案错了，下次重点防那一问。</span><span data-en="">The five questions have an order: duration first (it decides whether to self-build at all), sensitivity second (it decides where to build), then scale, billing, and exit. Do not read them as five independent checkboxes — the earlier questions filter the options for the later ones. On exception to the order: when sensitivity is the first constraint (medical or financial data), duration and scale give way — first ask whether data can leave the domain, then discuss the rest. The priority of security questions is always the highest. Another point: the five questions are not an exam — skip the questions you cannot answer, use defaults (default public cloud, default hourly), and come back to fill the gaps after things run. On the order: after each rental decision ends (move-out or expiry), compare the five-question answers with the final result — which question was answered wrong; guard that question next time.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">五问流程图：时长→敏感度→规模→计费→退出，每问一个分叉口，筛掉不合适合项。</span><span data-en="">Five-question flow: duration, sensitivity, scale, billing, exit — each a fork filtering out unsuitable options.</span></p><code><span data-zh="">决策五问：时长→敏感度→规模→计费→退出——前面的问题筛掉后面的选项。</span><span data-en="">Five questions: duration, sensitivity, scale, billing, exit — earlier questions filter later options.</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚑</span> <span data-zh="">场景速查表：角色定方案</span><span data-en="">Scenario Quick Table: Role Decides Plan</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">场景速查表把角色对到方案：学生爱好者——API 免费额度加竞价实例，月预算 50 元以内；独立开发者——租 4090 包月，月预算 500-1500 元；创业团队——租 A100/H100 包月，月预算 5000-20000 元；企业生产——私有云或自建集群，预算另计。表有一条总规律：先定角色再定方案——角色错配是浪费的头号原因。速查表，用法：它是起点不是终点——表给你「这个角色通常怎么选」，但你的实际用量可能偏离角色均值。先按表选，再按自己的账修正。速查表，读表方法：横着读是「这个角色怎么选」，竖着读是「这个方案适合谁」——两个方向都能查，表的信息密度就翻倍了。</span><span data-en="">The scenario quick table maps roles to plans. Students and hobbyists: API free quotas plus spot instances, monthly budget under 50 yuan. Independent developers: rent a 4090 monthly, 500 to 1500 yuan. Startups: rent A100 or H100 monthly, 5000 to 20000 yuan. Enterprise production: private cloud or self-built clusters, budget counted separately. The table has one master rule: decide the role first, then the plan — role mismatch is the number-one cause of waste. Another point: it is a starting point, not the end — the table tells you how this role usually chooses, but your actual usage may deviate from the role average. Choose by the table first, then correct by your own bill. On the quick table: read horizontally for how this role chooses, read vertically for who this plan fits — both directions work, doubling the information density of the table.</span></p><p><span data-zh="">速查表有一个边界：数字是模拟的行业参考，不是报价。真实价格随供应商、地区、促销波动。表用来定方向，下单前查实时价。边界的补充：价格趋势上，消费卡租金近年持续下降（供给增加），旗舰卡租金相对稳定——租消费卡的时间窗口在变大，早租早省。边界的时效提醒：速查表的预算区间写的是模拟值，实际预算随收入与项目阶段变化——学生毕业成独立开发者、项目拿到融资，都要重走速查表。</span><span data-en="">The quick table has a boundary: the numbers are simulated industry reference, not quotes. Real prices vary by provider, region, and promotion. Use the table for direction, then check live prices before committing. On supplement to the boundary: on price trends, consumer-card rentals have kept falling in recent years (supply increasing) while flagship-card rentals are relatively stable — the window for renting consumer cards is widening; rent early, save early. On the boundary: the budget ranges in the quick table are simulated values; actual budgets change with income and project stage — when a student graduates into an indie developer or a project gets funding, walk the quick table again.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">场景矩阵图：四角色（学生/独立开发者/创业团队/企业）对四方案，中间标注月预算区间。</span><span data-en="">Scenario matrix: four roles against four plans, with monthly budget ranges in the middle.</span></p><code><span data-zh="">角色定方案：学生 50 元内、独立开发者 500-1500、创业团队 5000-20000、企业另计——先定角色再定方案。</span><span data-en="">Role decides plan: student under 50, indie 500-1500, startup 5000-20000, enterprise separate — role first, then plan.</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">✎</span> <span data-zh="">收束：账本三原则</span><span data-en="">Wrap-Up: Three Principles of the Ledger</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">账本收束三原则：① 成本形态优先——弹性使用对流水计费、稳定使用对资本投入、偶尔使用对按量计费；② 回本期算术——任何自建都要在合理回本期内跑赢 API 成本，跑不赢就不自建；③ 角色诚实——按你现在的角色选方案，别按你想成为的角色选。三原则的总口诀：「先问角色、再算回本、最后看形态」——九个字，是这一课全部内容的压缩。把口诀记住，细节忘了也能推回来。三原则的边界说明：原则不排斥例外——有时为了学习体验（想买卡玩硬件）可以不计回本期。原则是默认值，例外要自觉。三原则的应用提醒：三原则适用于「租还是买还是调」的主决策——具体到选哪家供应商、哪种套餐，是主决策之后的次级决策，用比价解决。</span><span data-en="">The ledger closes with three principles. One, cost shape first: match your usage pattern to the cost shape — flow for elastic use, capital for steady use, meter for occasional use. Two, payback arithmetic: any self-build must beat the API cost within a reasonable payback period, or it is not worth it. Three, role honesty: pick the plan of the role you actually are, not the role you aspire to be. On the three principles: ask the role first, compute the payback, then look at the shape — nine characters compressing the whole lesson. Remember the mnemonic and you can reconstruct the details even if you forget them. On the three principles: principles do not exclude exceptions — sometimes for the learning experience (wanting to buy a card to play with hardware) you can ignore the payback period. Principles are defaults; exceptions must be conscious. On the three principles: they apply to the main decision of rent versus buy versus API — down to choosing a specific provider or package is a secondary decision after the main one, solved by price comparison.</span></p><p><span data-zh="">硬件线继续走：D6 讲本地部署全链路、D7 讲推理调优、D8 是硬件线自测。这一课学的算账功夫，后面每一课都用得上。展望的提醒：算力价格与模型效率都在快速变化——今天的账本明年可能重写。算账功夫的价值不在记住数字，在于「每次都重新算」的习惯。展望的收尾句：算力账没有一劳永逸的答案——价格会变、模型会变、你的角色也会变。这一课给你的不是答案，是算账的方法。</span><span data-en="">The hardware line continues: D6 covers the full local-deployment chain, D7 inference tuning, and D8 the hardware-line self-test. The accounting skill you learned here applies to every one of them. In the outlook: compute prices and model efficiency are both changing fast — this year ledger may be rewritten next year. The value of the accounting skill lies not in remembering numbers but in the habit of recomputing every time. Another point: there is no once-and-for-all answer to the compute bill — prices change, models change, and your role changes. This lesson gives you not an answer but the method of accounting.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三原则卡片图：成本形态优先、回本期算术、角色诚实——三张卡片加一句总口诀。</span><span data-en="">Three-principle cards: cost shape first, payback arithmetic, role honesty, with a summary mnemonic.</span></p><code><span data-zh="">账本三原则：成本形态优先、回本期算术、角色诚实——先定角色，再算回本，最后定形态。</span><span data-en="">Three ledger principles: cost shape first, payback arithmetic, role honesty — role, payback, then shape.</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">买卡长期看总是比租卡便宜。</span><span data-en="">Buying a card is always cheaper than renting in the long run.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">回本期说话：买卡只有在 Usage 重到一次性成本能在合理窗口摊薄时才赢。每天 4 小时的强度下，16000 元的卡要 67 个月回本——租卡赢。</span><span data-en="">The payback period decides it: buying wins only when usage is heavy enough that the one-time cost amortizes within a reasonable window. At four hours a day, a 16000-yuan card takes 67 months to pay back — renting wins.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">竞价实例不划算，因为随时可能被回收。</span><span data-en="">Spot instances are a bad deal because they can be reclaimed.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">竞价是最便宜的档，风险对容错型任务（训练、批处理加断点续跑）可控。对延迟敏感的服务，按小时才是正确取舍。</span><span data-en="">Spot is the cheapest tier; the risk is manageable for fault-tolerant workloads (training, batch jobs) with checkpointing. For latency-sensitive serving, hourly billing is the right trade.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">速查表里的价格就是市场真实报价。</span><span data-en="">The scenario table prices are the real market quotes.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">它们是模拟的行业参考，用来定方向。真实价格随供应商、地区、促销波动——下单前查实时价。</span><span data-en="">They are simulated industry references for direction. Real prices vary by provider, region, and promotion — always check live prices before committing.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Three routes, three cost shapes: rent (flow), buy (capital), API (usage meter) — shape decides the fitting role.</li><li>Price tiers and the payback arithmetic: rent 240 a month versus buy 16000 once versus API about 4800 a month — the payback of 67 months shows renting wins at moderate usage.</li><li>Five decision questions and role honesty: duration, sensitivity, scale, billing, exit — pick the plan of the role you actually are.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/"><span data-zh="">词条：本地部署</span><span data-en="">Term: Local deployment</span></a></li><li><a href="https://learn.specul.com/term/%E5%90%9E%E5%90%90/"><span data-zh="">词条：吞吐</span><span data-en="">Term: Throughput</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://example.com/d5-billing" rel="noopener"><span data-zh="">云算力计费模式说明</span><span data-en="">Cloud compute billing mode guide</span></a><small>示例 · 官方文档</small></li><li><a href="https://example.com/d5-industry" rel="noopener"><span data-zh="">算力成本行业观察</span><span data-en="">Compute cost industry observation</span></a><small>示例 · 站点词条</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../inference-engines-in-practice/"><span>← Previous</span><b>Inference engines in practice: llama.cpp, vLLM, and Ollama</b></a>
-    <a class="next" href="../local-deployment-full-chain/"><span>Next →</span><b>Local Deployment Full Chain: From Model File to Usable Service</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">懂三条路：租卡按小时、买卡一次性、调 API 按量——三种成本形态各自适合谁。</span><span data-en="">Know the three routes: rent by hour, buy once, or call API by usage — each with its cost shape.</span></li><li><span data-zh="">算三笔账：价格档（卡档定价）、计费模式（按小时/包月/竞价）、租买回本期——数字摆出来再选。</span><span data-en="">Compute bills: price tiers by card level, billing modes (hourly / monthly / spot), and the payback logic of rent versus buy.</span></li><li><span data-zh="">会决策清单：五问（时长/敏感度/规模/计费/退出）加场景速查表——先定角色再定方案。</span><span data-en="">Use the decision checklist: five questions (usage duration / data sensitivity / model scale / billing mode / exit cost) and the scenario quick table.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/" rel="noopener"><span data-zh="">本地部署</span><span data-en="">Local deployment</span></a><small><span data-zh="">模型跑在自己的机器或自己的服务器上，而不是云端服务——完全控制权、无按次费用。</span><span data-en="">Running the model on your own machine or your own server instead of a cloud service — full control, no per-use fee.</span></small></li><li><a href="https://learn.specul.com/term/%E5%90%9E%E5%90%90/" rel="noopener"><span data-zh="">吞吐</span><span data-en="">Throughput</span></a><small><span data-zh="">单位时间系统完成的工作量；推理场景指并发下的每秒 token 数。</span><span data-en="">How much work a system completes per unit time; for inference, tokens per second under concurrency.</span></small></li><li><a href="https://learn.specul.com/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/" rel="noopener"><span data-zh="">首字延迟</span><span data-en="">First-token latency</span></a><small><span data-zh="">从发出请求到收到第一个生成 token 的等待时间——用户最先感知的延迟。</span><span data-en="">The wait from sending a request to receiving the first generated token — the latency users feel first.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">算账课：三笔账</span><span data-en="">The Accounting Lesson: Three Bills</span></a><a href="#s1"><i>02</i><span data-zh="">租用价格档与计费模式</span><span data-en="">Rental Price Tiers and Billing Modes</span></a><a href="#s2"><i>03</i><span data-zh="">动手：租买调三笔账</span><span data-en="">Hands-On: The Three Bills</span></a><a href="#s3"><i>04</i><span data-zh="">租用决策清单五问</span><span data-en="">Five Questions of the Rental Decision</span></a><a href="#s4"><i>05</i><span data-zh="">场景速查表：角色定方案</span><span data-en="">Scenario Quick Table: Role Decides Plan</span></a><a href="#s5"><i>06</i><span data-zh="">收束：账本三原则</span><span data-en="">Wrap-Up: Three Principles of the Ledger</span></a></div>
-      <button class="mark-btn" type="button" data-mark="D5">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>Three-bill comparison: rent 240/month, buy 16000 once plus electricity, API about 4800/month, with the payback annotation.</p><code>Three bills: rent 240/month, buy 16000 once, API about 4800/month; the card payback is 67 months.</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">☰</span> Five Questions of the Rental Decision</h2></header>
+<div class="ch-body"><p>The rental decision checklist has five questions. One, usage duration: occasional use means the API; daily use means renting; year-round heavy use means buying. Two, data sensitivity: sensitive data means local or private cloud; insensitive data can go to public cloud. Three, model scale: under 13B fits a 4090 or 3090; 70B needs an A100 or H100. Four, billing mode: hourly, monthly, or spot — stable needs favor monthly, elastic needs favor hourly, cost-first favors spot. Five, exit cost: data download fees and migration time — plan the exit before you rent. On combination instance of the five questions: a student running a 30B model for a course project — the duration question (occasional use) filters out renting and buying, the sensitivity question (data not sensitive) allows public cloud, the scale question (30B exceeds the 13B tier) points to A100 — the final plan is a spot instance running A100 at the lowest cost. On the five questions: write down the answer to each question (even one line), forming your rental decision record — look back after three months; have the assumptions changed, should the plan change.</p><p>The five questions have an order: duration first (it decides whether to self-build at all), sensitivity second (it decides where to build), then scale, billing, and exit. Do not read them as five independent checkboxes — the earlier questions filter the options for the later ones. On exception to the order: when sensitivity is the first constraint (medical or financial data), duration and scale give way — first ask whether data can leave the domain, then discuss the rest. The priority of security questions is always the highest. Another point: the five questions are not an exam — skip the questions you cannot answer, use defaults (default public cloud, default hourly), and come back to fill the gaps after things run. On the order: after each rental decision ends (move-out or expiry), compare the five-question answers with the final result — which question was answered wrong; guard that question next time.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Five-question flow: duration, sensitivity, scale, billing, exit — each a fork filtering out unsuitable options.</p><code>Five questions: duration, sensitivity, scale, billing, exit — earlier questions filter later options.</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚑</span> Scenario Quick Table: Role Decides Plan</h2></header>
+<div class="ch-body"><p>The scenario quick table maps roles to plans. Students and hobbyists: API free quotas plus spot instances, monthly budget under 50 yuan. Independent developers: rent a 4090 monthly, 500 to 1500 yuan. Startups: rent A100 or H100 monthly, 5000 to 20000 yuan. Enterprise production: private cloud or self-built clusters, budget counted separately. The table has one master rule: decide the role first, then the plan — role mismatch is the number-one cause of waste. Another point: it is a starting point, not the end — the table tells you how this role usually chooses, but your actual usage may deviate from the role average. Choose by the table first, then correct by your own bill. On the quick table: read horizontally for how this role chooses, read vertically for who this plan fits — both directions work, doubling the information density of the table.</p><p>The quick table has a boundary: the numbers are simulated industry reference, not quotes. Real prices vary by provider, region, and promotion. Use the table for direction, then check live prices before committing. On supplement to the boundary: on price trends, consumer-card rentals have kept falling in recent years (supply increasing) while flagship-card rentals are relatively stable — the window for renting consumer cards is widening; rent early, save early. On the boundary: the budget ranges in the quick table are simulated values; actual budgets change with income and project stage — when a student graduates into an indie developer or a project gets funding, walk the quick table again.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Scenario matrix: four roles against four plans, with monthly budget ranges in the middle.</p><code>Role decides plan: student under 50, indie 500-1500, startup 5000-20000, enterprise separate — role first, then plan.</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">✎</span> Wrap-Up: Three Principles of the Ledger</h2></header>
+<div class="ch-body"><p>The ledger closes with three principles. One, cost shape first: match your usage pattern to the cost shape — flow for elastic use, capital for steady use, meter for occasional use. Two, payback arithmetic: any self-build must beat the API cost within a reasonable payback period, or it is not worth it. Three, role honesty: pick the plan of the role you actually are, not the role you aspire to be. On the three principles: ask the role first, compute the payback, then look at the shape — nine characters compressing the whole lesson. Remember the mnemonic and you can reconstruct the details even if you forget them. On the three principles: principles do not exclude exceptions — sometimes for the learning experience (wanting to buy a card to play with hardware) you can ignore the payback period. Principles are defaults; exceptions must be conscious. On the three principles: they apply to the main decision of rent versus buy versus API — down to choosing a specific provider or package is a secondary decision after the main one, solved by price comparison.</p><p>The hardware line continues: D6 covers the full local-deployment chain, D7 inference tuning, and D8 the hardware-line self-test. The accounting skill you learned here applies to every one of them. In the outlook: compute prices and model efficiency are both changing fast — this year ledger may be rewritten next year. The value of the accounting skill lies not in remembering numbers but in the habit of recomputing every time. Another point: there is no once-and-for-all answer to the compute bill — prices change, models change, and your role changes. This lesson gives you not an answer but the method of accounting.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three-principle cards: cost shape first, payback arithmetic, role honesty, with a summary mnemonic.</p><code>Three ledger principles: cost shape first, payback arithmetic, role honesty — role, payback, then shape.</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Buying a card is always cheaper than renting in the long run.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>The payback period decides it: buying wins only when usage is heavy enough that the one-time cost amortizes within a reasonable window. At four hours a day, a 16000-yuan card takes 67 months to pay back — renting wins.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Spot instances are a bad deal because they can be reclaimed.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Spot is the cheapest tier; the risk is manageable for fault-tolerant workloads (training, batch jobs) with checkpointing. For latency-sensitive serving, hourly billing is the right trade.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The scenario table prices are the real market quotes.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>They are simulated industry references for direction. Real prices vary by provider, region, and promotion — always check live prices before committing.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>三条路三种成本形态：租是流水、买是资本、调 API 是按量表——形态决定适配角色。</li><li>价格档与回本期算术：租 240 元/月对买 16000 元对 API 约 4800 元/月——67 个月回本期说明中等强度下租卡赢。</li><li>决策五问与角色诚实：时长、敏感度、规模、计费、退出——按你现在的角色选方案。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/">Term: Local deployment</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/d5-billing" rel="noopener">Cloud compute billing mode guide</a><small>示例 · 官方文档</small></li><li><a href="https://example.com/d5-industry" rel="noopener">Compute cost industry observation</a><small>示例 · 站点词条</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/inference-engines-in-practice/"><span>← 上一课</span><b>推理引擎实战：llama.cpp、vLLM 与 Ollama</b></a>
+<a class="next" href="/en/course/local-deployment-full-chain/"><span>下一课 →</span><b>本地部署全链路：从模型文件到可用服务</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know the three routes: rent by hour, buy once, or call API by usage — each with its cost shape.</li><li>Compute bills: price tiers by card level, billing modes (hourly / monthly / spot), and the payback logic of rent versus buy.</li><li>Use the decision checklist: five questions (usage duration / data sensitivity / model scale / billing mode / exit cost) and the scenario quick table.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/" rel="noopener">Local deployment</a><small>Running the model on your own machine or your own server instead of a cloud service — full control, no per-use fee.</small></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/" rel="noopener">Throughput</a><small>How much work a system completes per unit time; for inference, tokens per second under concurrency.</small></li><li><a href="https://learn.specul.com/en/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/" rel="noopener">First-token latency</a><small>The wait from sending a request to receiving the first generated token — the latency users feel first.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The Accounting Lesson: Three Bills</a><a href="#s1"><i>02</i>Rental Price Tiers and Billing Modes</a><a href="#s2"><i>03</i>Hands-On: The Three Bills</a><a href="#s3"><i>04</i>Five Questions of the Rental Decision</a><a href="#s4"><i>05</i>Scenario Quick Table: Role Decides Plan</a><a href="#s5"><i>06</i>Wrap-Up: Three Principles of the Ledger</a></div>
+<button class="mark-btn" data-mark="D5" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -401,18 +390,17 @@ print(&quot;  要点：先定角色再定方案——角色错配是浪费的头
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

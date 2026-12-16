@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Reproducing a result: from paper to code to matching numbers | AI Course</title>
-<meta content="Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. From reading the paper (copying formulas) to writing code (creating data and fitting) to matching numbers (extrapolation verification), plus the common pitfalls of reproduction — alpha is a fitted value, Nc couples with alpha, seeds must be fixed. This is the capstone lesson of the L5 training recipe group." name="description"/>
+<title>Reproducing a result: from paper to code to matching…</title>
+<meta content="Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. From reading the paper (copying formulas)…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/reproducing-a-result/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Reproducing a result: from paper to code to matching numbers | AI Course" property="og:title"/>
-<meta content="Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. From reading the paper (copying formulas) to writing code (creating data and fitting) to matching numbers (extrapolation verification), plus the common pitfalls of reproduction — alpha is a fitted value, Nc couples with alpha, seeds must be fixed. This is the capstone lesson of the L5 training recipe group." property="og:description"/>
+<meta content="Reproducing a result: from paper to code to matching…" property="og:title"/>
+<meta content="Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. From reading the paper (copying formulas)…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/reproducing-a-result/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/reproducing-a-result/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/reproducing-a-result/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/reproducing-a-result/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Reproducing a result: from paper to code to matching…" name="twitter:title"/><meta content="Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. From reading the paper (copying formulas)…" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,62 +181,57 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></div>
-  <section class="course-hero">
-    <div class="kicker">L5-16 · <span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></div>
-    <h1><span data-zh="">复现一个结果：从论文到代码到数字对上</span><span data-en="">Reproducing a result: from paper to code to matching numbers</span></h1>
-    <p class="deck"><span data-zh="">学了 15 课架构与配方，这一课把它们串起来：复现一个结果。从读论文（抄公式）到写代码（造数据拟合）到数字对上（外推验证），再讲复现的常见坑——alpha 是拟合值、Nc 与 alpha 耦合、种子要固定。这是 L5 训练配方组的收官课。</span><span data-en="">Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. From reading the paper (copying formulas) to writing code (creating data and fitting) to matching numbers (extrapolation verification), plus the common pitfalls of reproduction — alpha is a fitted value, Nc couples with alpha, seeds must be fixed. This is the capstone lesson of the L5 training recipe group.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>17</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">为什么要复现</span><span data-en="">Why reproduce</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">学了 15 课架构与配方，这一课把它们串起来：复现一个结果。复现不是「照着论文重跑一遍」，而是「把论文的数字用代码跑出来、并且对上」——对不上说明你没真懂，或者论文有坑。复现是检验理解的金标准。复现与 L3-20 结段自测课的呼应：结段自测考「讲清」，复现考「跑通」——讲清是语言理解，跑通是代码理解。两者都过，知识才算真正内化。复现是比自测更狠的检验。复现与 L2-08 调试课的呼应：调试是「找 bug」，复现是「找差异」——数字对不上时，差异在哪一步？种子、口径、环境、数据，逐一排查。复现的排查思路与调试一脉相承。把这一课的方法用在你身上：找一件正在做的事套一套课中步骤——套得顺说明你上手了，套不顺的地方就是还要练的地方。</span><span data-en="">Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. Reproduction is not running the paper again as written, but running the paper numbers with code and matching them — a mismatch means you did not truly understand, or the paper has pitfalls. Reproduction is the gold standard for verifying understanding. This echoes the L3-20 end-of-section self-test: the self-test tests explaining clearly, reproduction tests running through — explaining clearly is language understanding, running through is code understanding. Only when both pass is knowledge truly internalized. Reproduction is a harsher test than the self-test. Cross-reference with the L2-08 debugging: debugging is finding bugs, reproduction is finding differences — when numbers do not match, at which step is the difference? Seeds, conventions, environment, data; check them one by one. The troubleshooting idea of reproduction is of one lineage with debugging. Apply this lesson method to yourself: find something in progress and try the lesson steps — if they fit you have got started; where they do not fit is where more practice is needed.</span></p><p><span data-zh="">复现与 L3-17 缩放定律课的呼应：L3 的缩放定律课已经做过幂律拟合（alpha=0.1、Nc=1e9）——这一课把那个口径拿来完整复现：读论文抄公式、造数据拟合、外推验证，一次走通。旧知识在新场景里落地。复现与 L5-10 设计练习课的呼应：设计练习是「从约束到方案」，复现是「从方案到数字」——设计练的是决策能力，复现练的是执行能力。设计得再好，跑不出数字就是纸上谈兵。复现与 L4-03 预训练工程课的呼应：预训练的断点续训要「完整状态一致」，复现要「完整口径一致」——数据、超参、种子、环境全对齐，数字才对得上。复现是「全局一致性」的极限测试。</span><span data-en="">This pairs with the L3-17 scaling laws: the L3 scaling laws lesson already did a power-law fit (alpha=0.1, Nc=1e9) — this lesson takes that convention for a complete reproduction: read the paper and copy formulas, create data and fit, extrapolate to verify, walking through it once. Old knowledge lands in a new scenario. See also the L5-10 design exercise: the design exercise is from constraints to solutions, reproduction is from solutions to numbers — design practices decision ability, reproduction practices execution ability. No matter how well designed, if it cannot produce numbers it is armchair strategy. The connection with the L4-03 pretraining engineering: pretraining checkpoint resumption requires complete state consistency, and reproduction requires complete convention consistency — data, hyperparameters, seeds, and environment all aligned for the numbers to match. Reproduction is the extreme test of global consistency.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">流程图：读论文 → 抄公式 → 写代码 → 跑数字 → 对上论文</span><span data-en="">A flowchart: read the paper → copy formulas → write code → run numbers → match the paper</span></p><code><span data-zh="">复现 = 把论文的数字用代码跑出来——对上才算真懂</span><span data-en="">Reproduction = running the paper numbers with code — only matching counts as truly understanding</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">复现三步法</span><span data-en="">The three-step reproduction method</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">复现三步法：第一步读论文抄公式——把关键公式、参数、数据口径抄下来（不是全文精读，是「提取可执行的部分」）；第二步造数据拟合——按论文口径造数据、写代码拟合、得到参数；第三步外推验证——用论文没给的点检验拟合是否可信。三步走完，数字对上才算复现成功。三步法与 L4-18 评测集课的呼应：读论文抄公式时要「提取判分口径」——论文怎么算 loss、怎么取参数、怎么定义成功，都要抄清楚。口径没抄清，后面全白做。三步法与 L4-01 数据工程课的呼应：造数据时要「口径一致」——论文的 N 是参数量还是数据量、loss 是单卡还是全模型，都要按论文口径。数据口径错，复现全错。隔日重讲：今天学完明天再讲一遍给自己听——隔天还讲得出来的是真懂了，隔天讲不出的说明今天只是眼熟，回去重学那一幕。</span><span data-en="">The three-step reproduction method: step one, read the paper and copy formulas — write down the key formulas, parameters, and data conventions (not full close reading, but extracting the executable part); step two, create data and fit — create data per the paper convention, write code to fit, get parameters; step three, extrapolate to verify — test whether the fit is credible with points the paper did not give. After the three steps, only matching numbers counts as successful reproduction. This echoes the L4-18 evaluation set: when reading the paper and copying formulas, extract the scoring convention — how the paper computes loss, how it takes parameters, how it defines success; all must be copied clearly. If the convention is not copied clearly, everything after is wasted. Cross-reference with the L4-01 data engineering: when creating data, keep the convention consistent — whether the paper N is parameter count or data count, whether loss is single-card or full-model, all must follow the paper convention. A wrong data convention means the whole reproduction is wrong. Next-day retelling: explain it to yourself again the day after learning — still able to explain means truly understood; unable means today was only familiarity; re-learn that act.</span></p><p><span data-zh="">三步法与 L4-18 评测集课的呼应：外推验证就是「评测」——用新点检验拟合质量，和评测集检验模型质量是同一思想。复现的第三步本质上是给自己的拟合做评测。三步法与 L5-11 超参数课的呼应：造数据拟合时要按论文口径设超参数——学习率、迭代步数、拟合方法都要对齐。超参数口径不同，拟合结果就不同，数字就对不上。三步法与 L5-09 长上下文课的呼应：外推验证的本质是「检验模型在训练分布外的表现」——长上下文的外推难（训练只见短位置）与复现的外推验证（拟合区间外不可信）是同一个问题：分布外要小心。</span><span data-en="">This pairs with the L4-18 evaluation set: extrapolation verification is evaluation — using new points to test fit quality, the same idea as evaluation sets testing model quality. The third step of reproduction is essentially doing evaluation on your own fit. See also the L5-11 hyperparameter: when creating data and fitting, set hyperparameters per the paper convention — learning rate, iteration steps, and fitting method must all align. Different hyperparameter conventions give different fit results, and the numbers will not match. The connection with the L5-09 long-context: the essence of extrapolation verification is testing model performance outside the training distribution — the difficulty of long-context extrapolation (training only saw short positions) and the untrustworthiness of reproduction extrapolation outside the fitting range are the same problem: be careful outside the distribution.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三步图：读论文抄公式 → 造数据拟合 → 外推验证</span><span data-en="">A three-step diagram: read the paper and copy formulas → create data and fit → extrapolate to verify</span></p><code><span data-zh="">复现三步：读论文抄公式、造数据拟合、外推验证——一步都不能少</span><span data-en="">Three reproduction steps: read the paper and copy formulas, create data and fit, extrapolate to verify — no step can be skipped</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：拟合缩放定律</span><span data-en="">Hands-on: fitting the scaling law</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手复现缩放定律。我们按论文口径：loss = (Nc/N)^alpha，Nc=1e9、alpha=0.1。第一步造数据（20 个参数点 + 噪声），第二步 log-log 拟合（线性拟合反推 alpha 与 Nc），第三步外推验证（用论文没给的 N=5e9 点检验）。看拟合参数与论文真值差多少、外推误差多大。演示的教学点：log-log 拟合的「线性化」思想——幂律 loss = (Nc/N)^alpha 取对数后变成 log(loss) = 常数 - alpha·log(N)，非线性拟合转成线性拟合（polyfit 一步到位）。这是复现里最常用的技巧之一。演示与 L2-10 矩阵乘法课的呼应：polyfit 的线性拟合本质是最小二乘——让拟合线与散点的距离平方和最小。复现里的很多拟合都是最小二乘，L2 的数学是复现的地基。</span><span data-en="">Now let us reproduce the scaling law hands-on. We follow the paper convention: loss = (Nc/N)^alpha, Nc=1e9, alpha=0.1. Step one, create data (20 parameter points + noise); step two, log-log fit (linear fit to back out alpha and Nc); step three, extrapolate to verify (test with the N=5e9 point the paper did not give). See how far the fitted parameters are from the paper values and how large the extrapolation error is. On the demo: the linearization idea of log-log fitting — taking the logarithm of the power law loss = (Nc/N)^alpha gives log(loss) = constant - alpha·log(N), turning nonlinear fitting into linear fitting (polyfit in one step). This is one of the most commonly used techniques in reproduction. This echoes the L2-10 matrix multiplication: the linear fitting of polyfit is essentially least squares — minimizing the sum of squared distances between the fit line and the scatter points. Many fits in reproduction are least squares; the L2 math is the foundation of reproduction.</span></p><p><span data-zh="">运行代码，看结果：拟合 alpha = 0.1012（论文真值 0.1，差 0.0012）、拟合 Nc = 9.82e8（论文真值 1e9，差 1.8%）——数字对上了。外推验证：N=5e9 真值 0.8513、预测 0.8481，误差 0.38%——拟合可信。这一段的动作：跑一遍代码，加噪声看拟合参数怎么漂。演示与 L2-17 信息论课的呼应：loss 用 nat 还是 bit 取决于对数底数——论文的 loss 口径要抄清（nat 还是 bit），否则拟合出来的 alpha 会差一个系数。单位口径是复现的隐形坑。演示与 L3-17 缩放定律课的呼应：L3 的幂律拟合用 log-log 斜率，这一课复现也是 log-log 拟合——同一个方法，L3 是原理课、这一课是复现课。原理课给直觉、复现课给操作。</span><span data-en="">Run the code and look at the results: fitted alpha = 0.1012 (paper value 0.1, off by 0.0012), fitted Nc = 9.82e8 (paper value 1e9, off by 1.8%) — the numbers match. Extrapolation verification: N=5e9 true value 0.8513, prediction 0.8481, error 0.38% — the fit is credible. The action for this segment: run the code once, then add noise to see how the fitted parameters drift. Cross-reference with the L2-17 information theory: whether loss uses nat or bit depends on the logarithm base — the paper loss convention must be copied clearly (nat or bit), otherwise the fitted alpha will differ by a coefficient. Unit convention is a hidden pitfall of reproduction. This pairs with the L3-17 scaling laws: the L3 power-law fit uses the log-log slope, and this lesson reproduction is also a log-log fit — the same method; L3 is the principle lesson, this is the reproduction lesson. The principle lesson gives intuition, the reproduction lesson gives operations.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code>import numpy as np
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<section class="course-hero">
+<div class="kicker">L5-16 · L5 · Model design and research</div>
+<h1>Reproducing a result: from paper to code to matching numbers</h1>
+<p class="deck">Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. From reading the paper (copying formulas) to writing code (creating data and fitting) to matching numbers (extrapolation verification), plus the common pitfalls of reproduction — alpha is a fitted value, Nc couples with alpha, seeds must be fixed. This is the capstone lesson of the L5 training recipe group.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>17</b> min</span>
+<span class="meta-pill">L5 · Model design and research</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Why reproduce</h2></header>
+<div class="ch-body"><p>Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. Reproduction is not running the paper again as written, but running the paper numbers with code and matching them — a mismatch means you did not truly understand, or the paper has pitfalls. Reproduction is the gold standard for verifying understanding. This echoes the L3-20 end-of-section self-test: the self-test tests explaining clearly, reproduction tests running through — explaining clearly is language understanding, running through is code understanding. Only when both pass is knowledge truly internalized. Reproduction is a harsher test than the self-test. Cross-reference with the L2-08 debugging: debugging is finding bugs, reproduction is finding differences — when numbers do not match, at which step is the difference? Seeds, conventions, environment, data; check them one by one. The troubleshooting idea of reproduction is of one lineage with debugging. Apply this lesson method to yourself: find something in progress and try the lesson steps — if they fit you have got started; where they do not fit is where more practice is needed.</p><p>This pairs with the L3-17 scaling laws: the L3 scaling laws lesson already did a power-law fit (alpha=0.1, Nc=1e9) — this lesson takes that convention for a complete reproduction: read the paper and copy formulas, create data and fit, extrapolate to verify, walking through it once. Old knowledge lands in a new scenario. See also the L5-10 design exercise: the design exercise is from constraints to solutions, reproduction is from solutions to numbers — design practices decision ability, reproduction practices execution ability. No matter how well designed, if it cannot produce numbers it is armchair strategy. The connection with the L4-03 pretraining engineering: pretraining checkpoint resumption requires complete state consistency, and reproduction requires complete convention consistency — data, hyperparameters, seeds, and environment all aligned for the numbers to match. Reproduction is the extreme test of global consistency.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A flowchart: read the paper → copy formulas → write code → run numbers → match the paper</p><code>Reproduction = running the paper numbers with code — only matching counts as truly understanding</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> The three-step reproduction method</h2></header>
+<div class="ch-body"><p>The three-step reproduction method: step one, read the paper and copy formulas — write down the key formulas, parameters, and data conventions (not full close reading, but extracting the executable part); step two, create data and fit — create data per the paper convention, write code to fit, get parameters; step three, extrapolate to verify — test whether the fit is credible with points the paper did not give. After the three steps, only matching numbers counts as successful reproduction. This echoes the L4-18 evaluation set: when reading the paper and copying formulas, extract the scoring convention — how the paper computes loss, how it takes parameters, how it defines success; all must be copied clearly. If the convention is not copied clearly, everything after is wasted. Cross-reference with the L4-01 data engineering: when creating data, keep the convention consistent — whether the paper N is parameter count or data count, whether loss is single-card or full-model, all must follow the paper convention. A wrong data convention means the whole reproduction is wrong. Next-day retelling: explain it to yourself again the day after learning — still able to explain means truly understood; unable means today was only familiarity; re-learn that act.</p><p>This pairs with the L4-18 evaluation set: extrapolation verification is evaluation — using new points to test fit quality, the same idea as evaluation sets testing model quality. The third step of reproduction is essentially doing evaluation on your own fit. See also the L5-11 hyperparameter: when creating data and fitting, set hyperparameters per the paper convention — learning rate, iteration steps, and fitting method must all align. Different hyperparameter conventions give different fit results, and the numbers will not match. The connection with the L5-09 long-context: the essence of extrapolation verification is testing model performance outside the training distribution — the difficulty of long-context extrapolation (training only saw short positions) and the untrustworthiness of reproduction extrapolation outside the fitting range are the same problem: be careful outside the distribution.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A three-step diagram: read the paper and copy formulas → create data and fit → extrapolate to verify</p><code>Three reproduction steps: read the paper and copy formulas, create data and fit, extrapolate to verify — no step can be skipped</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: fitting the scaling law</h2></header>
+<div class="ch-body"><p>Now let us reproduce the scaling law hands-on. We follow the paper convention: loss = (Nc/N)^alpha, Nc=1e9, alpha=0.1. Step one, create data (20 parameter points + noise); step two, log-log fit (linear fit to back out alpha and Nc); step three, extrapolate to verify (test with the N=5e9 point the paper did not give). See how far the fitted parameters are from the paper values and how large the extrapolation error is. On the demo: the linearization idea of log-log fitting — taking the logarithm of the power law loss = (Nc/N)^alpha gives log(loss) = constant - alpha·log(N), turning nonlinear fitting into linear fitting (polyfit in one step). This is one of the most commonly used techniques in reproduction. This echoes the L2-10 matrix multiplication: the linear fitting of polyfit is essentially least squares — minimizing the sum of squared distances between the fit line and the scatter points. Many fits in reproduction are least squares; the L2 math is the foundation of reproduction.</p><p>Run the code and look at the results: fitted alpha = 0.1012 (paper value 0.1, off by 0.0012), fitted Nc = 9.82e8 (paper value 1e9, off by 1.8%) — the numbers match. Extrapolation verification: N=5e9 true value 0.8513, prediction 0.8481, error 0.38% — the fit is credible. The action for this segment: run the code once, then add noise to see how the fitted parameters drift. Cross-reference with the L2-17 information theory: whether loss uses nat or bit depends on the logarithm base — the paper loss convention must be copied clearly (nat or bit), otherwise the fitted alpha will differ by a coefficient. Unit convention is a hidden pitfall of reproduction. This pairs with the L3-17 scaling laws: the L3 power-law fit uses the log-log slope, and this lesson reproduction is also a log-log fit — the same method; L3 is the principle lesson, this is the reproduction lesson. The principle lesson gives intuition, the reproduction lesson gives operations.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
 
 rng = np.random.default_rng(7)
 
@@ -255,9 +249,9 @@ true_points = [
     (1e9, loss_of(1e9)),
     (1e10, loss_of(1e10)),
 ]
-print(&quot;=== 论文真值（loss = (Nc/N)^alpha）===&quot;)
+print("=== 论文真值（loss = (Nc/N)^alpha）===")
 for n, l in true_points:
-    print(f&quot;  N={n:.0e}: loss={l:.4f}&quot;)
+    print(f"  N={n:.0e}: loss={l:.4f}")
 
 # 2) 复现第一步：读论文 + 抄公式
 # 常见坑：论文里 alpha 是「拟合值」，不是精确值；Nc 是「常数」
@@ -275,25 +269,25 @@ log_l = np.log(losses)
 coef = np.polyfit(log_n, log_l, 1)
 alpha_fit = -coef[0]  # 斜率取负
 Nc_fit = np.exp(coef[1]) ** (1 / alpha_fit)  # 反推 Nc
-print(f&quot;\n=== 复现拟合结果 ===&quot;)
-print(f&quot;  拟合 alpha = {alpha_fit:.4f}（论文真值 0.1）&quot;)
-print(f&quot;  拟合 Nc = {Nc_fit:.2e}（论文真值 1e9）&quot;)
+print(f"\n=== 复现拟合结果 ===")
+print(f"  拟合 alpha = {alpha_fit:.4f}（论文真值 0.1）")
+print(f"  拟合 Nc = {Nc_fit:.2e}（论文真值 1e9）")
 
 # 4) 数字对上了吗？外推一个论文没给的点
 n_test = 5e9
 true_test = loss_of(n_test)
 pred_test = (Nc_fit / n_test) ** alpha_fit
-print(f&quot;\n=== 外推验证（论文没给的点 N=5e9）===&quot;)
-print(f&quot;  真值: {true_test:.4f}&quot;)
-print(f&quot;  预测: {pred_test:.4f}&quot;)
-print(f&quot;  误差: {abs(pred_test-true_test)/true_test:.2%}&quot;)
+print(f"\n=== 外推验证（论文没给的点 N=5e9）===")
+print(f"  真值: {true_test:.4f}")
+print(f"  预测: {pred_test:.4f}")
+print(f"  误差: {abs(pred_test-true_test)/true_test:.2%}")
 
 # 5) 复现的坑（教学点）
-print(f&quot;\n=== 复现常见坑 ===&quot;)
-print(f&quot;  1. 论文 alpha 是拟合值，不同实验会差 0.01-0.03&quot;)
-print(f&quot;  2. Nc 与 alpha 强耦合，单独对 Nc 没意义&quot;)
-print(f&quot;  3. 噪声大时外推不可信——先检查拟合区间&quot;)
-print(f&quot;  4. 随机种子不同，结果差一点——复现要固定种子&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 论文真值（loss = (Nc/N)^alpha）===
+print(f"\n=== 复现常见坑 ===")
+print(f"  1. 论文 alpha 是拟合值，不同实验会差 0.01-0.03")
+print(f"  2. Nc 与 alpha 强耦合，单独对 Nc 没意义")
+print(f"  3. 噪声大时外推不可信——先检查拟合区间")
+print(f"  4. 随机种子不同，结果差一点——复现要固定种子")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 论文真值（loss = (Nc/N)^alpha）===
   N=1e+08: loss=1.2589
   N=1e+09: loss=1.0000
   N=1e+10: loss=0.7943
@@ -312,61 +306,56 @@ print(f&quot;  4. 随机种子不同，结果差一点——复现要固定种�
   2. Nc 与 alpha 强耦合，单独对 Nc 没意义
   3. 噪声大时外推不可信——先检查拟合区间
   4. 随机种子不同，结果差一点——复现要固定种子</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">log-log 拟合图：横轴参数 N、纵轴 loss，散点加拟合线；外推点验证误差 0.38%</span><span data-en="">A log-log fit chart: horizontal axis N, vertical axis loss, scatter plus fit line; extrapolation point verification error 0.38%</span></p><code><span data-zh="">拟合 alpha 0.1012 vs 论文 0.1、外推误差 0.38%——数字对上了</span><span data-en="">Fitted alpha 0.1012 vs paper 0.1, extrapolation error 0.38% — the numbers match</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">复现的常见坑</span><span data-en="">Common pitfalls of reproduction</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">复现的常见坑：① 论文参数是拟合值——alpha 0.1 是论文作者的拟合结果，你复现出 0.1012 就是对的，不是 0.1 才对；② 参数强耦合——Nc 与 alpha 强耦合，单独对 Nc 没意义（Nc 偏 1.8% 但 alpha 几乎没偏，因为两者互相补偿）；③ 随机种子要固定——种子不同结果差一点，复现必须固定种子。复现的坑与 L4-19 回归测试课的呼应：种子固定就是回归测试的「可复现性」要求——同样输入同样输出。复现不固定种子，今天对上明天对不上，等于没复现。复现的坑与 L4-07 领域适配课的呼应：论文口径与你的场景可能不同——论文的 alpha 0.1 是通用语料拟合的，你的领域数据可能完全不同。复现前先问：这个结果适用于我的场景吗？</span><span data-en="">Common pitfalls of reproduction: ① paper parameters are fitted values — alpha 0.1 is the author fitting result; reproducing 0.1012 is right, not that it must be 0.1; ② parameters strongly couple — Nc and alpha strongly couple; matching Nc alone is meaningless (Nc off by 1.8% but alpha almost unchanged, because the two compensate each other); ③ random seeds must be fixed — different seeds give slightly different results; reproduction must fix the seed. See also the L4-19 regression testing: fixing seeds is the reproducibility requirement of regression testing — same input, same output. Reproduction without fixed seeds matches today and not tomorrow, which is the same as not reproducing. The connection with the L4-07 domain adaptation: the paper convention may differ from your scenario — the paper alpha 0.1 is fitted on general corpora; your domain data may be completely different. Before reproducing, ask: does this result apply to my scenario?</span></p><p><span data-zh="">复现的坑：④ 外推要先查拟合区间——拟合只在数据覆盖的区间可信，外推到区间外误差会放大。演示里 N=5e9 在拟合区间内（1e8 到 1e10），误差 0.38%；如果外推到 1e12，误差可能大到没意义。外推前先看区间。复现的坑与 L3-18 算力三本账课的呼应：复现前要算「算力账」——论文用了多少卡时、你的硬件够不够、要不要降规模复现。复现不是硬扛，是按预算选口径。复现的坑与 L5-02 注意力变体课的呼应：论文的参数（heads、layers）是「特定配置下的结果」——换个配置数字就变。复现时不能只抄参数，要理解参数背后的配置依赖。</span><span data-en="">There is another pitfall of reproduction: ④ check the fitting range before extrapolating — a fit is only credible within the data coverage range; extrapolating outside the range amplifies error. In the demo, N=5e9 is within the fitting range (1e8 to 1e10), error 0.38%; extrapolating to 1e12 might give an error too large to be meaningful. Check the range before extrapolating. This echoes the L3-18 compute ledgers: before reproducing, compute the compute ledger — how many card-hours the paper used, whether your hardware is enough, whether to reproduce at a smaller scale. Reproduction is not brute force but choosing the convention by budget. Cross-reference with the L5-02 attention variants: paper parameters (heads, layers) are results under specific configurations — changing the configuration changes the numbers. When reproducing, do not just copy parameters; understand the configuration dependency behind them.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">警示牌：alpha 是拟合值、Nc 与 alpha 耦合、种子要固定、外推先查区间</span><span data-en="">Warning signs: alpha is a fitted value, Nc couples with alpha, seeds must be fixed, check the range before extrapolating</span></p><code><span data-zh="">四个坑：参数是拟合值、参数强耦合、种子要固定、外推先查区间</span><span data-en="">Four pitfalls: parameters are fitted values, parameters strongly couple, seeds must be fixed, check the range before extrapolating</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">复现的工程化</span><span data-en="">Engineering reproduction</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">复现的工程化：① 固定种子——所有随机操作固定种子，结果可复现；② 记录环境——Python 版本、库版本、硬件都记录（不同环境浮点结果可能差一点）；③ 保存中间值——每步的 loss、参数都保存，数字对不上时能定位是哪一步偏的。工程化与 L5-12 训练稳定性课的呼应：保存中间值就是训练监控的复现版——训练时监控 loss 曲线防发散，复现时保存 loss 序列防「数字对不上」。两者都是「记录让问题可追溯」。工程化与 L4-13 推理引擎课的呼应：复现环境要「版本锁定」——Python 3.14 与 3.13 的浮点行为可能差一点，复现时锁版本。就像推理引擎锁版本一样，环境漂移是复现的隐形杀手。</span><span data-en="">Engineering reproduction: ① fix seeds — fix seeds for all random operations so results are reproducible; ② record the environment — Python version, library versions, and hardware are all recorded (different environments may give slightly different floating-point results); ③ save intermediate values — save the loss and parameters of each step so you can locate which step drifted when numbers do not match. This pairs with the L5-12 training stability: saving intermediate values is the reproduction version of training monitoring — training monitors the loss curve to prevent divergence, reproduction saves the loss sequence to prevent numbers not matching. Both are recording to make problems traceable. See also the L4-13 inference engine: the reproduction environment must have version locking — Python 3.14 and 3.13 may differ slightly in floating-point behavior; lock versions when reproducing. Just like locking inference engine versions, environment drift is a hidden killer of reproduction.</span></p><p><span data-zh="">工程化与 L4-19 可观测性课的呼应：保存中间值就是可观测性在复现里的应用——记录每一步，出问题能追溯。复现笔记（怎么做的、数字多少、坑在哪）要写下来，三个月后自己都忘了怎么复现的。工程化与 L4-15 服务化课的呼应：复现笔记就是「文档化服务」——把复现过程写成别人能照着跑的文档。三个月后自己忘了、换人接手看不懂，都是文档没写好的锅。工程化与 L5-14 数据配方课的呼应：保存中间值就是「数据飞轮的复现版」——记录每一步输入输出，复现时能回放。复现的中间值保存，比训练更重要：训练丢了能续，复现丢了要重做。</span><span data-en="">The connection with the L4-19 observability: saving intermediate values is the application of observability to reproduction — record every step so problems can be traced. Reproduction notes (how you did it, what the numbers were, where the pitfalls are) must be written down; three months later you will forget how you reproduced it yourself. This echoes the L4-15 serving: reproduction notes are documented service — writing the reproduction process into a document others can follow. Forgetting three months later or a new person not understanding are both the fault of poor documentation. Cross-reference with the L5-14 data recipe: saving intermediate values is the reproduction version of the data flywheel — recording every step input and output so you can replay during reproduction. Saving intermediate values matters more in reproduction than in training: training can resume if lost, reproduction must be redone if lost.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">工程图：固定种子、记录环境、保存中间值、写复现笔记</span><span data-en="">An engineering diagram: fix seeds, record the environment, save intermediate values, write reproduction notes</span></p><code><span data-zh="">复现要工程化：固定种子、记录环境、保存中间值——让数字可追溯</span><span data-en="">Reproduction must be engineered: fix seeds, record the environment, save intermediate values — make numbers traceable</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：L5 收官与下一步</span><span data-en="">Wrap-up: L5 capstone and next step</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">这一课我们走完了复现，也是 L5 训练配方组的收官。先问三个收束问题。第一：复现三步？答案是——读论文抄公式、造数据拟合、外推验证。第二：常见的坑？答案是——参数是拟合值、参数强耦合、种子要固定、外推先查区间。第三：工程化？答案是——固定种子、记录环境、保存中间值、写复现笔记。三问的深层价值：复现把「读了论文」变成「做了研究」——读论文是输入，复现是输出。能复现说明你理解了公式、会写代码、能对上数字；不能复现说明还差一口气。这口气，就是研究与使用的分界线。三问的学习建议：把复现三步与 L3-19 实战课串起来——L3 的字符级模型是「从零训一个」，这一课是「复现一个」。从零训练全流程、复现练一致性，两课合起来是完整的动手能力。</span><span data-en="">This lesson walked through reproduction, and it is also the capstone of the L5 training recipe group. First, three wrap-up questions. Question one: the three reproduction steps? Answer — read the paper and copy formulas, create data and fit, extrapolate to verify. Question two: common pitfalls? Answer — parameters are fitted values, parameters strongly couple, seeds must be fixed, check the range before extrapolating. Question three: engineering? Answer — fix seeds, record the environment, save intermediate values, write reproduction notes. The deep value of the three questions: reproduction turns reading papers into doing research — reading papers is input, reproduction is output. Being able to reproduce means you understand the formulas, can write code, and can match numbers; not being able to means you are one breath short. That breath is the boundary between research and use. On the three questions: string the three reproduction steps with the L3-19 hands-on lesson — the L3 character-level model is training from scratch, this lesson is reproducing one. Training from scratch practices the whole process, reproduction practices consistency; together the two lessons make complete hands-on ability.</span></p><p><span data-zh="">再往前看一步。L5 还剩四课：论文精读法、建立信息源、追发布与自建评测、毕业设计（5.17-5.20）——训练配方组之后是前沿跟踪与毕业组。这一课的复现能力，正是毕业设计的地基。复现，未来趋势：复现正在从「个人技能」走向「团队流程」——论文复现基准（如 papers with code）、复现报告模板、复现 CI 流水线。学完复现，你就掌握了研究流程的最后一公里。复现，毕业预告：L5 毕业设计（5.20）要求「端到端训一个 GPT-2 级小模型或复现已发表结果」——这一课的复现能力正是毕业设计的地基。学完复现，毕业设计就不慌了。</span><span data-en="">One step further. L5 has four lessons left: paper close reading, building information sources, tracking releases and building your own evaluation, and the graduation project (5.17-5.20) — after the training recipe group comes the frontier tracking and graduation group. The reproduction ability of this lesson is exactly the foundation of the graduation project. On reproduction: reproduction is moving from individual skill to team process — paper reproduction benchmarks (such as papers with code), reproduction report templates, and reproduction CI pipelines. After learning reproduction, you have grasped the last mile of the research process. On reproduction: the L5 graduation project (5.20) requires end-to-end training a GPT-2 level small model or reproducing a published result — the reproduction ability of this lesson is exactly the foundation of the graduation project. After learning reproduction, the graduation project will not panic you.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">全景图：L5 五组知识（架构/训练/数据/蒸馏/对齐）串成复现一条线</span><span data-en="">A panorama: L5 five knowledge groups (architecture/training/data/distillation/alignment) strung into one reproduction line</span></p><code><span data-zh="">收束 + 预告：L5 收官，下一批进前沿跟踪与毕业（5.17-5.20）</span><span data-en="">Wrap-up + preview: L5 capstone; the next batch enters frontier tracking and graduation (5.17-5.20)</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">复现就是照着论文重跑一遍代码。</span><span data-en="">Reproduction is just running the code again as the paper writes.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。复现是「用代码把论文数字跑出来并对上」——要理解公式、造数据、拟合、外推验证。照着跑不出论文效果，说明没懂或论文有坑。</span><span data-en="">No. Reproduction is running the paper numbers with code and matching them — understanding formulas, creating data, fitting, and extrapolating to verify. Running it as written without the paper effect means you did not understand or the paper has pitfalls.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">拟合参数必须和论文完全一致才算复现成功。</span><span data-en="">Fitted parameters must exactly match the paper to count as successful reproduction.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。论文参数本身是拟合值，有噪声、有口径差——差 1-2% 且外推可信就是复现成功。完全一致反而可疑（可能抄了答案）。</span><span data-en="">No. Paper parameters are themselves fitted values, with noise and convention differences — being off by 1-2% with credible extrapolation is successful reproduction. Exact matching is actually suspicious (maybe the answer was copied).</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">复现一次成功就行，不用写笔记。</span><span data-en="">Reproducing successfully once is enough — no need to write notes.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不行。三个月后自己都忘了怎么复现的——复现笔记（步骤、数字、坑）要写下来。工程化复现靠固定种子、记录环境、保存中间值。</span><span data-en="">No. Three months later you will forget how you reproduced it yourself — reproduction notes (steps, numbers, pitfalls) must be written down. Engineered reproduction relies on fixed seeds, recorded environment, and saved intermediate values.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Three reproduction steps: read the paper and copy formulas, create data and fit, extrapolate to verify — only matching counts as truly understanding.</li><li>Four pitfalls: parameters are fitted values, parameters strongly couple, seeds must be fixed, check the fitting range before extrapolating.</li><li>Engineering: fix seeds, record the environment, save intermediate values, write reproduction notes — make numbers traceable.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/"><span data-zh="">词条：损失函数</span><span data-en="">Term: Loss function</span></a></li><li><a href="https://learn.specul.com/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/"><span data-zh="">词条：梯度下降</span><span data-en="">Term: Gradient descent</span></a></li><li><a href="https://learn.specul.com/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/"><span data-zh="">词条：学习率</span><span data-en="">Term: Learning Rate</span></a></li><li><a href="https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/"><span data-zh="">词条：可观测性</span><span data-en="">Term: Observability</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2001.08361" rel="noopener"><span data-zh="">Scaling Laws for Neural Language Models（Kaplan 缩放定律）</span><span data-en="">Scaling Laws for Neural Language Models</span></a><small>arXiv:2001.08361 · 论文</small></li><li><a href="https://numpy.org/doc/stable/reference/random/generator.html" rel="noopener"><span data-zh="">NumPy 随机种子文档</span><span data-en="">NumPy random seed documentation</span></a><small>NumPy · 官方文档</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../alignment-recipe/"><span>← Previous</span><b>Alignment recipe: the proportion of SFT and RL, and forgetting</b></a>
-    <a class="next" href="../paper-reading-method/"><span>Next →</span><b>Paper reading method: structural reading and evidence checking</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">会走复现三步：读论文抄公式 → 造数据拟合 → 外推验证数字对上。</span><span data-en="">Walk through the three steps of reproduction: read the paper and copy formulas → create data and fit → extrapolate to verify matching numbers.</span></li><li><span data-zh="">说清复现的坑：论文参数是拟合值、参数间强耦合、随机种子要固定、外推要先查拟合区间。</span><span data-en="">Explain the pitfalls of reproduction: paper parameters are fitted values, parameters strongly couple, random seeds must be fixed, and extrapolation must first check the fitting range.</span></li><li><span data-zh="">把 L5 知识串成线：架构（config）+ 数据（配方）+ 训练（超参）+ 评测（对数）一起用于复现。</span><span data-en="">String L5 knowledge into a line: architecture (config) + data (recipe) + training (hyperparameters) + evaluation (logs) all used together for reproduction.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener"><span data-zh="">损失函数</span><span data-en="">Loss function</span></a><small><span data-zh="">衡量模型输出与期望差距的函数，复现就是让代码的 loss 与论文的数字对上。</span><span data-en="">A function measuring the gap between model output and expectation — reproduction is making the code loss match the paper numbers.</span></small></li><li><a href="https://learn.specul.com/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener"><span data-zh="">梯度下降</span><span data-en="">Gradient descent</span></a><small><span data-zh="">沿着损失下降最快的方向更新参数的优化方法，拟合就是梯度下降的过程。</span><span data-en="">An optimization method that updates parameters along the direction of fastest loss decrease — fitting is the process of gradient descent.</span></small></li><li><a href="https://learn.specul.com/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/" rel="noopener"><span data-zh="">学习率</span><span data-en="">Learning Rate</span></a><small><span data-zh="">控制每次参数更新的步长，复现时按论文口径设置。</span><span data-en="">Controlling the step size of each parameter update — set it per the paper convention when reproducing.</span></small></li><li><a href="https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener"><span data-zh="">可观测性</span><span data-en="">Observability</span></a><small><span data-zh="">记录每步输入输出与中间值，复现时靠它定位数字对不上的原因。</span><span data-en="">Record each step input, output, and intermediate values — during reproduction, use it to locate why numbers do not match.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">为什么要复现</span><span data-en="">Why reproduce</span></a><a href="#s1"><i>02</i><span data-zh="">复现三步法</span><span data-en="">The three-step reproduction method</span></a><a href="#s2"><i>03</i><span data-zh="">动手：拟合缩放定律</span><span data-en="">Hands-on: fitting the scaling law</span></a><a href="#s3"><i>04</i><span data-zh="">复现的常见坑</span><span data-en="">Common pitfalls of reproduction</span></a><a href="#s4"><i>05</i><span data-zh="">复现的工程化</span><span data-en="">Engineering reproduction</span></a><a href="#s5"><i>06</i><span data-zh="">收束：L5 收官与下一步</span><span data-en="">Wrap-up: L5 capstone and next step</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L5-16">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A log-log fit chart: horizontal axis N, vertical axis loss, scatter plus fit line; extrapolation point verification error 0.38%</p><code>Fitted alpha 0.1012 vs paper 0.1, extrapolation error 0.38% — the numbers match</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚠</span> Common pitfalls of reproduction</h2></header>
+<div class="ch-body"><p>Common pitfalls of reproduction: ① paper parameters are fitted values — alpha 0.1 is the author fitting result; reproducing 0.1012 is right, not that it must be 0.1; ② parameters strongly couple — Nc and alpha strongly couple; matching Nc alone is meaningless (Nc off by 1.8% but alpha almost unchanged, because the two compensate each other); ③ random seeds must be fixed — different seeds give slightly different results; reproduction must fix the seed. See also the L4-19 regression testing: fixing seeds is the reproducibility requirement of regression testing — same input, same output. Reproduction without fixed seeds matches today and not tomorrow, which is the same as not reproducing. The connection with the L4-07 domain adaptation: the paper convention may differ from your scenario — the paper alpha 0.1 is fitted on general corpora; your domain data may be completely different. Before reproducing, ask: does this result apply to my scenario?</p><p>There is another pitfall of reproduction: ④ check the fitting range before extrapolating — a fit is only credible within the data coverage range; extrapolating outside the range amplifies error. In the demo, N=5e9 is within the fitting range (1e8 to 1e10), error 0.38%; extrapolating to 1e12 might give an error too large to be meaningful. Check the range before extrapolating. This echoes the L3-18 compute ledgers: before reproducing, compute the compute ledger — how many card-hours the paper used, whether your hardware is enough, whether to reproduce at a smaller scale. Reproduction is not brute force but choosing the convention by budget. Cross-reference with the L5-02 attention variants: paper parameters (heads, layers) are results under specific configurations — changing the configuration changes the numbers. When reproducing, do not just copy parameters; understand the configuration dependency behind them.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Warning signs: alpha is a fitted value, Nc couples with alpha, seeds must be fixed, check the range before extrapolating</p><code>Four pitfalls: parameters are fitted values, parameters strongly couple, seeds must be fixed, check the range before extrapolating</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚙</span> Engineering reproduction</h2></header>
+<div class="ch-body"><p>Engineering reproduction: ① fix seeds — fix seeds for all random operations so results are reproducible; ② record the environment — Python version, library versions, and hardware are all recorded (different environments may give slightly different floating-point results); ③ save intermediate values — save the loss and parameters of each step so you can locate which step drifted when numbers do not match. This pairs with the L5-12 training stability: saving intermediate values is the reproduction version of training monitoring — training monitors the loss curve to prevent divergence, reproduction saves the loss sequence to prevent numbers not matching. Both are recording to make problems traceable. See also the L4-13 inference engine: the reproduction environment must have version locking — Python 3.14 and 3.13 may differ slightly in floating-point behavior; lock versions when reproducing. Just like locking inference engine versions, environment drift is a hidden killer of reproduction.</p><p>The connection with the L4-19 observability: saving intermediate values is the application of observability to reproduction — record every step so problems can be traced. Reproduction notes (how you did it, what the numbers were, where the pitfalls are) must be written down; three months later you will forget how you reproduced it yourself. This echoes the L4-15 serving: reproduction notes are documented service — writing the reproduction process into a document others can follow. Forgetting three months later or a new person not understanding are both the fault of poor documentation. Cross-reference with the L5-14 data recipe: saving intermediate values is the reproduction version of the data flywheel — recording every step input and output so you can replay during reproduction. Saving intermediate values matters more in reproduction than in training: training can resume if lost, reproduction must be redone if lost.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>An engineering diagram: fix seeds, record the environment, save intermediate values, write reproduction notes</p><code>Reproduction must be engineered: fix seeds, record the environment, save intermediate values — make numbers traceable</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: L5 capstone and next step</h2></header>
+<div class="ch-body"><p>This lesson walked through reproduction, and it is also the capstone of the L5 training recipe group. First, three wrap-up questions. Question one: the three reproduction steps? Answer — read the paper and copy formulas, create data and fit, extrapolate to verify. Question two: common pitfalls? Answer — parameters are fitted values, parameters strongly couple, seeds must be fixed, check the range before extrapolating. Question three: engineering? Answer — fix seeds, record the environment, save intermediate values, write reproduction notes. The deep value of the three questions: reproduction turns reading papers into doing research — reading papers is input, reproduction is output. Being able to reproduce means you understand the formulas, can write code, and can match numbers; not being able to means you are one breath short. That breath is the boundary between research and use. On the three questions: string the three reproduction steps with the L3-19 hands-on lesson — the L3 character-level model is training from scratch, this lesson is reproducing one. Training from scratch practices the whole process, reproduction practices consistency; together the two lessons make complete hands-on ability.</p><p>One step further. L5 has four lessons left: paper close reading, building information sources, tracking releases and building your own evaluation, and the graduation project (5.17-5.20) — after the training recipe group comes the frontier tracking and graduation group. The reproduction ability of this lesson is exactly the foundation of the graduation project. On reproduction: reproduction is moving from individual skill to team process — paper reproduction benchmarks (such as papers with code), reproduction report templates, and reproduction CI pipelines. After learning reproduction, you have grasped the last mile of the research process. On reproduction: the L5 graduation project (5.20) requires end-to-end training a GPT-2 level small model or reproducing a published result — the reproduction ability of this lesson is exactly the foundation of the graduation project. After learning reproduction, the graduation project will not panic you.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A panorama: L5 five knowledge groups (architecture/training/data/distillation/alignment) strung into one reproduction line</p><code>Wrap-up + preview: L5 capstone; the next batch enters frontier tracking and graduation (5.17-5.20)</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Reproduction is just running the code again as the paper writes.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Reproduction is running the paper numbers with code and matching them — understanding formulas, creating data, fitting, and extrapolating to verify. Running it as written without the paper effect means you did not understand or the paper has pitfalls.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Fitted parameters must exactly match the paper to count as successful reproduction.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Paper parameters are themselves fitted values, with noise and convention differences — being off by 1-2% with credible extrapolation is successful reproduction. Exact matching is actually suspicious (maybe the answer was copied).</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Reproducing successfully once is enough — no need to write notes.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Three months later you will forget how you reproduced it yourself — reproduction notes (steps, numbers, pitfalls) must be written down. Engineered reproduction relies on fixed seeds, recorded environment, and saved intermediate values.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>复现三步：读论文抄公式、造数据拟合、外推验证——对上才算真懂。</li><li>四个坑：参数是拟合值、参数强耦合、种子要固定、外推先查拟合区间。</li><li>工程化：固定种子、记录环境、保存中间值、写复现笔记——让数字可追溯。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: Learning Rate</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2001.08361" rel="noopener">Scaling Laws for Neural Language Models</a><small>arXiv:2001.08361 · 论文</small></li><li><a href="https://numpy.org/doc/stable/reference/random/generator.html" rel="noopener">NumPy random seed documentation</a><small>NumPy · 官方文档</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/alignment-recipe/"><span>← 上一课</span><b>对齐配方：SFT 与 RL 的配比与遗忘</b></a>
+<a class="next" href="/en/course/paper-reading-method/"><span>下一课 →</span><b>论文精读法：结构读法与证据检查</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Walk through the three steps of reproduction: read the paper and copy formulas → create data and fit → extrapolate to verify matching numbers.</li><li>Explain the pitfalls of reproduction: paper parameters are fitted values, parameters strongly couple, random seeds must be fixed, and extrapolation must first check the fitting range.</li><li>String L5 knowledge into a line: architecture (config) + data (recipe) + training (hyperparameters) + evaluation (logs) all used together for reproduction.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Loss function</a><small>A function measuring the gap between model output and expectation — reproduction is making the code loss match the paper numbers.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Gradient descent</a><small>An optimization method that updates parameters along the direction of fastest loss decrease — fitting is the process of gradient descent.</small></li><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/" rel="noopener">Learning Rate</a><small>Controlling the step size of each parameter update — set it per the paper convention when reproducing.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener">Observability</a><small>Record each step input, output, and intermediate values — during reproduction, use it to locate why numbers do not match.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why reproduce</a><a href="#s1"><i>02</i>The three-step reproduction method</a><a href="#s2"><i>03</i>Hands-on: fitting the scaling law</a><a href="#s3"><i>04</i>Common pitfalls of reproduction</a><a href="#s4"><i>05</i>Engineering reproduction</a><a href="#s5"><i>06</i>Wrap-up: L5 capstone and next step</a></div>
+<button class="mark-btn" data-mark="L5-16" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -396,18 +385,17 @@ print(f&quot;  4. 随机种子不同，结果差一点——复现要固定种�
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

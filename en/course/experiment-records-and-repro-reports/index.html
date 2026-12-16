@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Experiment Records and Repro Reports: The Culture of Reproducibility | AI Course</title>
-<meta content="Experiment records and repro reports: five record elements (purpose, setup, results, conclusions, environment versions), the five-section repro report, three difference types, and the six-item checklist. This is the fourth lesson of the research line G." name="description"/>
+<title>Experiment Records and Repro Reports: The Culture of…</title>
+<meta content="： 、 、 、 、 —— 。 ： 、 、 、 、 —— 。 ： 、 、 —— 。" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/experiment-records-and-repro-reports/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Experiment Records and Repro Reports: The Culture of Reproducibility | AI Course" property="og:title"/>
-<meta content="Experiment records and repro reports: five record elements (purpose, setup, results, conclusions, environment versions), the five-section repro report, three difference types, and the six-item checklist. This is the fourth lesson of the research line G." property="og:description"/>
+<meta content="Experiment Records and Repro Reports: The Culture of…" property="og:title"/>
+<meta content="： 、 、 、 、 —— 。 ： 、 、 、 、 —— 。 ： 、 、 —— 。" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/experiment-records-and-repro-reports/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/experiment-records-and-repro-reports/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/experiment-records-and-repro-reports/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/experiment-records-and-repro-reports/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Experiment Records and Repro Reports: The Culture of…" name="twitter:title"/><meta content="： 、 、 、 、 —— 。 ： 、 、 、 、 —— 。 ： 、 、 —— 。" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,116 +181,111 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">G 研究线 · 论文与前沿</span><span data-en="">Track G · Papers and frontiers</span></div>
-  <section class="course-hero">
-    <div class="kicker">G4 · <span data-zh="">G 研究线 · 论文与前沿</span><span data-en="">Track G · Papers and frontiers</span></div>
-    <h1><span data-zh="">实验记录与 repro 报告：可复现文化</span><span data-en="">Experiment Records and Repro Reports: The Culture of Reproducibility</span></h1>
-    <p class="deck"><span data-zh="">实验记录与 repro 报告：记录五要素（目的/设置/结果/结论/环境版本）、repro 报告五段式、复现差异三类型、检查清单六项。这是专业线 G 研究线第四课——复现是研究的底线，记录是复现的载体。</span><span data-en="">Experiment records and repro reports: five record elements (purpose, setup, results, conclusions, environment versions), the five-section repro report, three difference types, and the six-item checklist. This is the fourth lesson of the research line G.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>22</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">G 研究线 · 论文与前沿</span><span data-en="">Track G · Papers and frontiers</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚒</span> <span data-zh="">开篇课：复现是研究的底线</span><span data-en="">Opening Lesson: Reproducibility Is the Research Bottom Line</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">repro 课开篇先摆一个事实：复现是研究的底线——没人能复现的结果是轶事不是科学。但多数实验记录不完整：目的缺、设置不全、版本漂移。三个月后连作者自己都看不懂自己的实验。这一课讲记录五要素、repro 报告五段式、差异三类型、检查清单。开篇原则：记录是复现的载体。复现是研究的底线这句话还有工程含义：研究不是一次性活动是累积性活动——三个月后的你、接手的同事、复现的同行，都靠你的记录理解你的实验。记录是研究的时间胶囊。复现危机的行业数据的参考：多项大规模复现研究发现，相当比例的可复现性研究结论站不住——原因多数不是造假而是记录不完整。记录不完整的代价是结论不可信。复现的日常提醒：记录习惯要趁早养——从第一个实验开始就记，别等实验多了再补。补记的记录失真度高，实时记录才有时间胶囊的价值。把这一课的方法用在你身上：找一件正在做的事套一套课中步骤——套得顺说明你上手了，套不顺的地方就是还要练的地方。</span><span data-en="">The repro lesson opens with a blunt fact: reproducibility is the bottom line of research — a result nobody can reproduce is an anecdote, not science. Yet most experiment records are incomplete: purpose missing, setup partial, versions drifting. Three months later even the author cannot understand their own experiment. This lesson covers five record elements, the five-section repro report, three difference types, and the checklist. The opening principle: records are the carrier of reproducibility. The bottom-line claim also carries an engineering meaning: research is not a one-off activity but an accumulating one — future-you three months later, colleagues who take over, and peers who reproduce all rely on your records to understand your experiments. Records are time capsules of research. On the reproducibility crisis: many large-scale reproduction studies find a considerable share of reproducible research conclusions do not hold — most causes are not fraud but incomplete records. The cost of incomplete records is untrustworthy conclusions. Reproduction also has a daily reminder: build the recording habit early — record from the first experiment; do not wait until experiments pile up to backfill. Backfilled records are highly distorted; real-time recording carries the time-capsule value. Apply this lesson method to yourself: find something in progress and try the lesson steps — if they fit you have got started; where they do not fit is where more practice is needed.</span></p><p><span data-zh="">repro 课与研究线全程呼应：G2 讲实验可信度（五查），这一课讲实验文档化（记录与报告）。可信度决定信不信，文档化决定能不能重跑。两课构成「信了再跑」的配对。repro 课视角：记录是「写给未来读者」的文档——读者是三个月后的你与复现的同行。写给未来自己的文档最诚实：不用修饰、不用包装，只有「当时怎么想的、做了什么、得到什么」。配对关系的定位说明：G1 教你读论文（输入端）、G2 教你设计实验（生产端）、G3 教你读懂公式（解码端）、G4 教你记录与报告（输出端）——四课组成研究全流程闭环。</span><span data-en="">The repro lesson has companions across the research line: G2 covers experiment credibility (five checks), this lesson covers experiment documentation (records and reports). Credibility decides whether to trust; documentation decides whether to rerun. The two lessons form a trust-then-rerun pair. Another point: records are documents written for future readers — the readers are future-you three months later and reproducing peers. Documents for future-you are the most honest: no polish, no packaging, only what you thought, did, and got at the time. On the pairing: G1 teaches reading papers (input end), G2 teaches designing experiments (production end), G3 teaches reading formulas (decoding end), G4 teaches recording and reporting (output end) — the four lessons form a closed loop of the full research process.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">底线图：实验结果下面垫着记录档案，档案缺角结果就塌——记录是复现的地基。</span><span data-en="">A bottom-line diagram: experiment results rest on record archives; a missing corner collapses the result — records are the foundation of reproducibility.</span></p><code><span data-zh="">复现是研究的底线：记录是复现的载体——缺一项三个月后自己都看不懂。</span><span data-en="">Reproducibility is the bottom line: records are its carrier — miss one and future-you cannot understand.</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☰</span> <span data-zh="">实验记录五要素</span><span data-en="">Five Elements of Experiment Records</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">记录五要素：① 实验目的——为什么做这个实验（验证假设/对比/调试），目的不明记录白记；② 实验设置——数据/模型/超参/环境全记录，设置不全复现不了。五要素的完整性判据：要素之间有依赖链——目的决定设置（为什么做决定怎么做）、设置决定结果（设置变了结果变）、结果决定结论（结论从结果出）、环境贯穿始终。链条断了档案就不可信。记录五要素的时效维度：实验记录要趁热记——实验结束后立即记录（记忆还新鲜），拖到第二天细节就模糊了。记录时效与记录质量正相关，趁热打铁是记录的基本纪律。</span><span data-en="">Five elements form the experiment record. One, purpose: why run this experiment (verify hypothesis, compare, debug) — unclear purpose means wasted records. Two, setup: data, model, hyperparameters, environment fully recorded — incomplete setup means no reproduction. On the five elements: the elements have a dependency chain — purpose decides setup (why it is done decides how it is done), setup decides results (setup changes change results), results decide conclusions (conclusions come from results), environment runs throughout. A broken chain makes the archive untrustworthy. On the five record elements: experiment records should be written while hot — record immediately after the experiment ends (memory is still fresh); delayed to the next day details blur. Record timeliness correlates positively with record quality; striking while the iron is hot is the basic discipline of recording.</span></p><p><span data-zh="">③ 实验结果——指标数值加原始输出（日志/曲线），结果要可追溯；④ 结论与判断——结果说明什么、下一步做什么，结论连着决策；⑤ 环境与版本——代码版本/数据版本/依赖版本，版本漂移是复现杀手。五要素是实验的完整档案——缺一项三个月后自己都看不懂。环境版本的记录习惯：环境信息最容易漏记——实验当时觉得「版本号无所谓」，三个月后重跑发现库版本变了结果对不上。养成随手记版本号的习惯（依赖清单定期导出），是低成本高回报的小动作。结果记录的原始性原则：除了指标数值还要保留原始输出（日志、曲线、中间结果）——原始输出可回溯可复查，指标是加工的结论。原始性让结果可审计。</span><span data-en="">Three, results: metric numbers plus raw output (logs, curves) — results must be traceable. Four, conclusions and judgments: what the results show, what to do next — conclusions connect to decisions. Five, environment and versions: code version, data version, dependency version — version drift is the reproduction killer. The five elements are the complete archive of an experiment — miss one and three months later even you cannot understand it. Another point: environment information is the easiest to miss — at experiment time the version number feels unimportant; three months later rerunning finds the library version changed and results do not match. Developing the habit of noting version numbers casually (periodic dependency-list export) is a low-cost high-return small action. Another point: besides metric values keep raw outputs (logs, curves, intermediate results) — raw outputs are traceable and reviewable; metrics are processed conclusions. Rawness makes results auditable.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">五要素档案图：五张要素卡片排成实验档案夹，每张标要点，缺角卡片标红。</span><span data-en="">A five-element archive: five element cards as an experiment folder, each with key points; missing-corner cards marked red.</span></p><code><span data-zh="">记录五要素：目的、设置、结果、结论、环境版本——完整档案是复现的地基。</span><span data-en="">Five record elements: purpose, setup, results, conclusions, versions — the complete archive is the foundation.</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> <span data-zh="">动手：记录与报告</span><span data-en="">Hands-On: Records and Reports</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">动手环节跑文档化实战：我们模拟了四件事——五要素记录（带要点标注）、五段式 repro 报告结构（摘要、环境、步骤、结果对比、结论）、三种差异类型（随机、环境、实质）各自处理、六项报告清单。动手环节的模拟数据是教学样例——真实实验的记录比样例复杂（多次迭代、多个分支、多次重跑），但结构相同：目的、设置、结果、结论、环境五要素不变，变的是内容体量。动手环节的收尾动作：模拟代码跑完后把四样东西（要素、报告结构、差异类型、清单）写进你自己的实验笔记——模拟是演练，笔记才是资产。</span><span data-en="">Now run the documentation hands-on. We simulate four things: the five record elements (with key points); the five-section repro report structure (summary, environment, steps, result comparison, conclusion); three difference types (random, environmental, substantive) with handling; and the six-item report checklist. The simulated data in the hands-on part is a teaching sample — real experiment records are more complex than samples (multiple iterations, multiple branches, multiple reruns), but the structure is the same: purpose, setup, results, conclusions, environment — five elements unchanged, only the content volume changes. Run the simulated code and write the four things (elements, report structure, difference types, checklist) into your own experiment notebook — simulation is rehearsal; the notebook is the asset.</span></p><p><span data-zh="">运行代码，看结果：要素、报告结构、差异类型、清单。这一段的动作：打开你上一个实验记录查五要素——缺了哪些。动手环节的自查动作：对照模拟报告检查你的上一个实验报告——摘要一句话吗、环境全吗、步骤能照做吗、对比有差异分析吗、结论可信吗。五项自查，缺项就是文档债。动手环节的对照练习：把你的实验记录与模拟报告逐段对照——记录缺哪段、报告缺哪段，缺口清单就是你的文档补完计划。对照出缺口是动手的产出。</span><span data-en="">Run the code and see the result: the elements, the report structure, the difference types, and the checklist. The action of this section: open your last experiment record and check the five elements — which are missing. On self-check action for the hands-on part: compare the simulated report against your last experiment report — summary one sentence, environment complete, steps followable, comparison with difference analysis, conclusion credible. Five-item self-check; missing items are documentation debt. On comparison exercise for the hands-on part: compare your experiment records with the simulated report section by section — which section is missing in records, which in report; the gap list is your documentation-completion plan. Comparing out gaps is the output of the hands-on part.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># === G4 实验记录与 repro 报告 ===
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track G · Papers and frontiers</div>
+<section class="course-hero">
+<div class="kicker">G4 · Track G · Papers and frontiers</div>
+<h1>Experiment Records and Repro Reports: The Culture of Reproducibility</h1>
+<p class="deck">Experiment records and repro reports: five record elements (purpose, setup, results, conclusions, environment versions), the five-section repro report, three difference types, and the six-item checklist. This is the fourth lesson of the research line G.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>22</b> min</span>
+<span class="meta-pill">Track G · Papers and frontiers</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚒</span> Opening Lesson: Reproducibility Is the Research Bottom Line</h2></header>
+<div class="ch-body"><p>The repro lesson opens with a blunt fact: reproducibility is the bottom line of research — a result nobody can reproduce is an anecdote, not science. Yet most experiment records are incomplete: purpose missing, setup partial, versions drifting. Three months later even the author cannot understand their own experiment. This lesson covers five record elements, the five-section repro report, three difference types, and the checklist. The opening principle: records are the carrier of reproducibility. The bottom-line claim also carries an engineering meaning: research is not a one-off activity but an accumulating one — future-you three months later, colleagues who take over, and peers who reproduce all rely on your records to understand your experiments. Records are time capsules of research. On the reproducibility crisis: many large-scale reproduction studies find a considerable share of reproducible research conclusions do not hold — most causes are not fraud but incomplete records. The cost of incomplete records is untrustworthy conclusions. Reproduction also has a daily reminder: build the recording habit early — record from the first experiment; do not wait until experiments pile up to backfill. Backfilled records are highly distorted; real-time recording carries the time-capsule value. Apply this lesson method to yourself: find something in progress and try the lesson steps — if they fit you have got started; where they do not fit is where more practice is needed.</p><p>The repro lesson has companions across the research line: G2 covers experiment credibility (five checks), this lesson covers experiment documentation (records and reports). Credibility decides whether to trust; documentation decides whether to rerun. The two lessons form a trust-then-rerun pair. Another point: records are documents written for future readers — the readers are future-you three months later and reproducing peers. Documents for future-you are the most honest: no polish, no packaging, only what you thought, did, and got at the time. On the pairing: G1 teaches reading papers (input end), G2 teaches designing experiments (production end), G3 teaches reading formulas (decoding end), G4 teaches recording and reporting (output end) — the four lessons form a closed loop of the full research process.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A bottom-line diagram: experiment results rest on record archives; a missing corner collapses the result — records are the foundation of reproducibility.</p><code>Reproducibility is the bottom line: records are its carrier — miss one and future-you cannot understand.</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☰</span> Five Elements of Experiment Records</h2></header>
+<div class="ch-body"><p>Five elements form the experiment record. One, purpose: why run this experiment (verify hypothesis, compare, debug) — unclear purpose means wasted records. Two, setup: data, model, hyperparameters, environment fully recorded — incomplete setup means no reproduction. On the five elements: the elements have a dependency chain — purpose decides setup (why it is done decides how it is done), setup decides results (setup changes change results), results decide conclusions (conclusions come from results), environment runs throughout. A broken chain makes the archive untrustworthy. On the five record elements: experiment records should be written while hot — record immediately after the experiment ends (memory is still fresh); delayed to the next day details blur. Record timeliness correlates positively with record quality; striking while the iron is hot is the basic discipline of recording.</p><p>Three, results: metric numbers plus raw output (logs, curves) — results must be traceable. Four, conclusions and judgments: what the results show, what to do next — conclusions connect to decisions. Five, environment and versions: code version, data version, dependency version — version drift is the reproduction killer. The five elements are the complete archive of an experiment — miss one and three months later even you cannot understand it. Another point: environment information is the easiest to miss — at experiment time the version number feels unimportant; three months later rerunning finds the library version changed and results do not match. Developing the habit of noting version numbers casually (periodic dependency-list export) is a low-cost high-return small action. Another point: besides metric values keep raw outputs (logs, curves, intermediate results) — raw outputs are traceable and reviewable; metrics are processed conclusions. Rawness makes results auditable.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A five-element archive: five element cards as an experiment folder, each with key points; missing-corner cards marked red.</p><code>Five record elements: purpose, setup, results, conclusions, versions — the complete archive is the foundation.</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Records and Reports</h2></header>
+<div class="ch-body"><p>Now run the documentation hands-on. We simulate four things: the five record elements (with key points); the five-section repro report structure (summary, environment, steps, result comparison, conclusion); three difference types (random, environmental, substantive) with handling; and the six-item report checklist. The simulated data in the hands-on part is a teaching sample — real experiment records are more complex than samples (multiple iterations, multiple branches, multiple reruns), but the structure is the same: purpose, setup, results, conclusions, environment — five elements unchanged, only the content volume changes. Run the simulated code and write the four things (elements, report structure, difference types, checklist) into your own experiment notebook — simulation is rehearsal; the notebook is the asset.</p><p>Run the code and see the result: the elements, the report structure, the difference types, and the checklist. The action of this section: open your last experiment record and check the five elements — which are missing. On self-check action for the hands-on part: compare the simulated report against your last experiment report — summary one sentence, environment complete, steps followable, comparison with difference analysis, conclusion credible. Five-item self-check; missing items are documentation debt. On comparison exercise for the hands-on part: compare your experiment records with the simulated report section by section — which section is missing in records, which in report; the gap list is your documentation-completion plan. Comparing out gaps is the output of the hands-on part.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === G4 实验记录与 repro 报告 ===
 # 场景：可复现文化
 
 # 1) 实验记录五要素（模拟）
-print(&quot;=== 实验记录五要素 ===&quot;)
+print("=== 实验记录五要素 ===")
 elements = [
-    (&quot;① 实验目的&quot;, &quot;为什么做这个实验（验证假设/对比/调试）&quot;, &quot;目的不明记录白记&quot;),
-    (&quot;② 实验设置&quot;, &quot;数据/模型/超参/环境全记录&quot;, &quot;设置不全复现不了&quot;),
-    (&quot;③ 实验结果&quot;, &quot;指标数值+原始输出（日志/曲线）&quot;, &quot;结果要可追溯&quot;),
-    (&quot;④ 结论与判断&quot;, &quot;结果说明什么、下一步做什么&quot;, &quot;结论连着决策&quot;),
-    (&quot;⑤ 环境与版本&quot;, &quot;代码版本/数据版本/依赖版本&quot;, &quot;版本漂移是复现杀手&quot;),
+    ("① 实验目的", "为什么做这个实验（验证假设/对比/调试）", "目的不明记录白记"),
+    ("② 实验设置", "数据/模型/超参/环境全记录", "设置不全复现不了"),
+    ("③ 实验结果", "指标数值+原始输出（日志/曲线）", "结果要可追溯"),
+    ("④ 结论与判断", "结果说明什么、下一步做什么", "结论连着决策"),
+    ("⑤ 环境与版本", "代码版本/数据版本/依赖版本", "版本漂移是复现杀手"),
 ]
 for name, what, note in elements:
-    print(f&quot;  [{name}] {what}&quot;)
-    print(f&quot;       要点：{note}&quot;)
-print(&quot;  要点：五要素是实验的完整档案——缺一项三个月后自己都看不懂&quot;)
+    print(f"  [{name}] {what}")
+    print(f"       要点：{note}")
+print("  要点：五要素是实验的完整档案——缺一项三个月后自己都看不懂")
 
 # 2) repro 报告结构模拟（模拟模板）
-print(&quot;\n=== repro 报告结构（五段式）===&quot;)
+print("\n=== repro 报告结构（五段式）===")
 report = [
-    (&quot;① 摘要&quot;, &quot;一句话：复现了什么、结论是什么、与原论文差异&quot;),
-    (&quot;② 环境&quot;, &quot;硬件/软件/依赖版本/数据版本——可重跑的前提&quot;),
-    (&quot;③ 步骤&quot;, &quot;复现步骤清单（命令级）——照做能跑出同样结果&quot;),
-    (&quot;④ 结果对比&quot;, &quot;复现结果 vs 论文结果（表格）——差异与原因分析&quot;),
-    (&quot;⑤ 结论&quot;, &quot;复现成功/部分成功/失败——可信度评价&quot;),
+    ("① 摘要", "一句话：复现了什么、结论是什么、与原论文差异"),
+    ("② 环境", "硬件/软件/依赖版本/数据版本——可重跑的前提"),
+    ("③ 步骤", "复现步骤清单（命令级）——照做能跑出同样结果"),
+    ("④ 结果对比", "复现结果 vs 论文结果（表格）——差异与原因分析"),
+    ("⑤ 结论", "复现成功/部分成功/失败——可信度评价"),
 ]
 for name, content in report:
-    print(f&quot;  [{name}] {content}&quot;)
-print(&quot;  要点：五段式报告——摘要给结论、环境保重跑、步骤可照做、对比见差异、结论定可信&quot;)
+    print(f"  [{name}] {content}")
+print("  要点：五段式报告——摘要给结论、环境保重跑、步骤可照做、对比见差异、结论定可信")
 
 # 3) 复现差异类型模拟（模拟分类）
-print(&quot;\n=== 复现差异三类型 ===&quot;)
+print("\n=== 复现差异三类型 ===")
 diffs = [
-    (&quot;随机差异&quot;, &quot;种子不同导致的小波动（±1% 内正常）&quot;, &quot;可接受——报告方差即可&quot;),
-    (&quot;环境差异&quot;, &quot;库版本/硬件不同导致的系统偏差&quot;, &quot;要记录——版本锁定或说明&quot;),
-    (&quot;实质差异&quot;, &quot;结果显著不同（超 5%）或方向相反&quot;, &quot;要追查——论文有误或复现有误&quot;),
+    ("随机差异", "种子不同导致的小波动（±1% 内正常）", "可接受——报告方差即可"),
+    ("环境差异", "库版本/硬件不同导致的系统偏差", "要记录——版本锁定或说明"),
+    ("实质差异", "结果显著不同（超 5%）或方向相反", "要追查——论文有误或复现有误"),
 ]
 for name, what, action in diffs:
-    print(f&quot;  [{name}] {what}&quot;)
-    print(f&quot;       处理：{action}&quot;)
-print(&quot;  要点：差异不是失败是信息——随机差异正常、环境差异记录、实质差异追查&quot;)
+    print(f"  [{name}] {what}")
+    print(f"       处理：{action}")
+print("  要点：差异不是失败是信息——随机差异正常、环境差异记录、实质差异追查")
 
 # 4) repro 报告检查清单（模拟）
-print(&quot;\n=== repro 报告检查清单 ===&quot;)
+print("\n=== repro 报告检查清单 ===")
 checks = [
-    &quot;① 摘要一句话能说清吗（复现了什么+差异）&quot;,
-    &quot;② 环境版本全吗（代码/数据/依赖三版本）&quot;,
-    &quot;③ 步骤命令级吗（照做能跑吗）&quot;,
-    &quot;④ 结果对比有表吗（复现 vs 论文）&quot;,
-    &quot;⑤ 差异原因分析了吗（随机/环境/实质分类）&quot;,
-    &quot;⑥ 结论可信度定了吗（成功/部分/失败）&quot;,
+    "① 摘要一句话能说清吗（复现了什么+差异）",
+    "② 环境版本全吗（代码/数据/依赖三版本）",
+    "③ 步骤命令级吗（照做能跑吗）",
+    "④ 结果对比有表吗（复现 vs 论文）",
+    "⑤ 差异原因分析了吗（随机/环境/实质分类）",
+    "⑥ 结论可信度定了吗（成功/部分/失败）",
 ]
 for c in checks:
-    print(f&quot;  {c}&quot;)
-print(&quot;  要点：六项检查全过报告才可交付——repro 报告是复现文化的载体&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 实验记录五要素 ===
+    print(f"  {c}")
+print("  要点：六项检查全过报告才可交付——repro 报告是复现文化的载体")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 实验记录五要素 ===
   [① 实验目的] 为什么做这个实验（验证假设/对比/调试）
        要点：目的不明记录白记
   [② 实验设置] 数据/模型/超参/环境全记录
@@ -329,61 +323,56 @@ print(&quot;  要点：六项检查全过报告才可交付——repro 报告是
   ⑤ 差异原因分析了吗（随机/环境/实质分类）
   ⑥ 结论可信度定了吗（成功/部分/失败）
   要点：六项检查全过报告才可交付——repro 报告是复现文化的载体</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">报告五段图：摘要/环境/步骤/对比/结论五段排成报告版式，每段标作用。</span><span data-en="">A five-section report: summary, environment, steps, comparison, conclusion in report layout, each section labeled with role.</span></p><code><span data-zh="">五段式报告：摘要给结论、环境保重跑、步骤可照做、对比见差异、结论定可信。</span><span data-en="">Five-section report: summary conclusion, environment rerun, steps followable, comparison difference, conclusion credibility.</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚑</span> <span data-zh="">repro 报告五段式</span><span data-en="">Five-Section Repro Report</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">报告五段各有职责，① 摘要——一句话：复现了什么、结论是什么、与原论文差异；② 环境——硬件/软件/依赖版本/数据版本，可重跑的前提；③ 步骤——命令级复现步骤，照做能跑出同样结果。五段式的顺序逻辑：摘要最先写（但最后写——写完全文才知道摘要写什么）、环境紧随（重跑者最需要）、步骤居中（照做指南）、对比与结论收尾（判断依据）。顺序按读者需求排不按作者思路排。五段式的环境段深化：环境段要写到「可安装」程度——依赖清单带版本号、数据带获取方式、硬件带关键配置（显存、核数）。写到能照着装才是环境段的合格线。</span><span data-en="">The five-section report has clear roles. One, summary: one sentence — what was reproduced, what is the conclusion, what differs from the paper. Two, environment: hardware, software, dependency versions, data versions — the premise of rerunning. Three, steps: command-level reproduction steps — following them produces the same result. On order logic for the five-section report: summary written first (but last — only after finishing the full text do you know what the summary says), environment next (rerunners need it most), steps in the middle (follow-along guide), comparison and conclusion at the end (judgment basis). Order follows reader needs, not author thought flow. On environment-section deepening for the five-section report: the environment section must be written to installable level — dependency lists with version numbers, data with acquisition method, hardware with key configurations (memory, cores). Writable to the level of being installable is the passing line of the environment section.</span></p><p><span data-zh="">④ 结果对比——复现结果 vs 论文结果（表格），差异与原因分析；⑤ 结论——复现成功/部分成功/失败，可信度评价。报告原则：摘要给忙人看、环境与步骤给重跑的人看、对比与结论给判断的人看。报告的受众分层用法：给同行看全文（五段完整）、给领导看摘要加结论（两段）、给重跑者看环境加步骤（两段）——一份报告三个出口，各取所需。分层让报告价值最大化。结果对比段的表格规范：对比表格列出指标名、论文值、复现值、差异、差异原因分析——五列规范表。差异原因分析是对比段的灵魂：数字差异没有解释等于没对比。</span><span data-en="">Four, result comparison: reproduced results versus paper results (table) — differences and cause analysis. Five, conclusion: reproduction success, partial success, or failure — credibility evaluation. The report principle: summary for the busy reader, environment and steps for the rerunner, comparison and conclusion for the judge. On audience-layering usage for the report: give peers the full text (all five sections), give managers summary plus conclusion (two sections), give rerunners environment plus steps (two sections) — one report, three exits, each takes what it needs. Layering maximizes report value. On table standard for the result-comparison section: the comparison table lists metric name, paper value, reproduced value, difference, and difference-reason analysis — five-column standard table. Difference-reason analysis is the soul of the comparison section: numerical differences without explanation equal no comparison.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">五段职责图：五段卡片各标服务读者（忙人/重跑者/判断者），箭头连到对应角色。</span><span data-en="">A five-section roles diagram: five cards each labeled with served reader (busy/rerunner/judge), arrows to corresponding roles.</span></p><code><span data-zh="">五段职责：摘要给忙人、环境步骤给重跑者、对比结论给判断者——各服务各的读者。</span><span data-en="">Five-section roles: summary for busy, environment steps for rerunner, comparison conclusion for judge.</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">☑</span> <span data-zh="">差异分类与检查清单</span><span data-en="">Difference Classification and Checklist</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">差异三类型各有处理：① 随机差异——种子不同导致的小波动（正负 1% 内正常），可接受，报告方差即可；② 环境差异——库版本/硬件不同导致的系统偏差，要记录，版本锁定或说明。差异处理的记录义务：无论哪种差异都要写进报告——随机差异报告方差、环境差异报告版本、实质差异报告追查结论。差异不写等于没发现，记录差异是研究者的诚实义务。差异分类的追溯用法：实质差异追查时记录追查过程——查了什么、怎么查的、结论是什么。追查过程本身也是记录，可复查可复盘。追查不记录等于白追。</span><span data-en="">Another point: every type of difference must be written into the report — random differences report variance, environmental differences report versions, substantive differences report investigation conclusions. Unrecorded difference equals undiscovered difference; recording differences is the researcher duty of honesty. On difference classification: when investigating substantive differences, record the investigation process — what was checked, how it was checked, what the conclusion is. The investigation process is itself a record, reviewable and retrospective. Investigation without records is investigation in vain.</span></p><p><span data-zh="">③ 实质差异——结果显著不同（超 5%）或方向相反，要追查，论文有误或复现有误。清单六项：摘要一句话能说清吗、环境版本全吗（代码/数据/依赖三版本）、步骤命令级吗（照做能跑吗）、结果对比有表吗、差异原因分析了吗（三类型分类）、结论可信度定了吗（成功/部分/失败）。六项全过报告才可交付——repro 报告是复现文化的载体。清单的团队复用价值：清单模板团队共享——新人入职照单写报告、老手换项目照单检查、跨团队协作照单对齐。清单是文档化的标准化载体，标准化让质量可复制。清单的演进机制：清单不是固定六项——项目特点会加项（如医疗项目加隐私项、金融项目加合规项）。清单是活的：核心六项加项目扩展项，扩展让清单适配场景。</span><span data-en="">Three, substantive difference: results significantly different (over five percent) or opposite direction — investigate; the paper has an error or the reproduction has one. The checklist has six items: can the summary be said in one sentence, are environment versions complete (code/data/deps), are steps command-level (followable), is there a result comparison table, are difference causes analyzed (three-type classification), is the credibility verdict set (success/partial/failure). All six pass means the report is deliverable — the repro report is the carrier of reproducible culture. On team-reuse value for the checklist: the checklist template is shared by the team — newcomers write reports per list, veterans check per list when switching projects, cross-team collaboration aligns per list. The checklist is the standardized carrier of documentation; standardization makes quality replicable. Another point: the checklist is not fixed at six items — project characteristics add items (e.g., medical projects add privacy items, financial projects add compliance items). The checklist is living: core six items plus project extension items; extension adapts the checklist to scenarios.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">差异分类图：三类型卡片（随机绿/环境黄/实质红）各标处理，清单六项旁挂。</span><span data-en="">A difference-classification diagram: three type cards (random green/environmental yellow/substantive red) each with handling; six-item checklist attached.</span></p><code><span data-zh="">差异三类型：随机可接受、环境要记录、实质要追查；清单六项全过才交付。</span><span data-en="">Three difference types: random acceptable, environmental recorded, substantive investigated; six items all pass before delivery.</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：复现三原则</span><span data-en="">Wrap-Up: Three Reproducibility Principles</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">收束复现三原则：① 边做边记——五要素在实验时记不是事后回忆，记录是写不是背；② 版本即一切——代码/数据/依赖版本锁定，版本漂移杀死复现；③ 差异是信息——随机/环境/实质先分类再判断，差异不是失败是数据。三原则的落地检查：学完这一课自查你的实验记录——五要素全吗、版本锁定吗、差异分类了吗。三项自查就是三原则的落地检验，检验不达标就回补记录。三原则的反向价值：记录与报告不只是复现工具也是思考工具——写记录的过程就是整理思路的过程，写报告的过程就是提炼结论的过程。文档化反哺研究质量。</span><span data-en="">On the three principles: after this lesson self-check your experiment records — are the five elements complete, are versions locked, are differences classified. Three-item self-check is the landing test of the three principles; failing means going back to fill records. On the three principles: records and reports are not only reproduction tools but thinking tools — the process of writing records is the process of organizing thoughts; the process of writing reports is the process of distilling conclusions. Documentation feeds back research quality.</span></p><p><span data-zh="">研究线继续：G5 讲开源复现工程（读代码/跑通/改动）、G6 讲综述写法。这一课学的文档化功夫让你的工作可复现可引用。G5 开源复现的预告：开源复现工程是这一课的延伸——G4 教你记录自己的实验、G5 教你复现别人的工程（读代码、跑通、改动）。从「可复现的自己」到「能复现的他人」，复现能力完整闭环。G5工程预告：开源复现工程会用到这一课的功夫——复现别人项目时，你既要读别人的记录（五要素齐全吗）、也要写自己的复现记录（五段式报告），读写双修。</span><span data-en="">The research line continues: G5 covers open-source reproduction engineering (read code, run through, modify), G6 survey writing. The documentation skills you learned here make your work reproducible and citable. Preview for G5 open-source reproduction engineering: it is an extension of this lesson — G4 teaches recording your own experiments, G5 teaches reproducing others engineering (reading code, running through, modifying). From reproducible-self to reproducing-others, the reproduction capability closes the loop. On engineering preview for G5: open-source reproduction engineering will use the skills of this lesson — when reproducing others projects you read others records (are the five elements complete) and write your own reproduction records (five-section report); reading and writing both practiced.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三原则卡片图：边做边记、版本即一切、差异是信息——三张卡片加一句口诀。</span><span data-en="">Three-principle cards: record as you go, versions are everything, differences are information — three cards with a summary mnemonic.</span></p><code><span data-zh="">复现三原则：边做边记、版本即一切、差异是信息——记录是写不是背。</span><span data-en="">Three principles: record as you go, versions are everything, differences are information — written not remembered.</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">实验记录是可选的——论文就是记录。</span><span data-en="">Experiment records are optional — the paper is the record.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">论文是打磨后的结果，记录是过程档案（失败运行、部分设置、版本状态）。没记录三个月后分不清试过什么——论文藏了路径。记录是过程，论文是产品。</span><span data-en="">The paper is the polished result; records are the process archive (failed runs, partial setups, version states). Without records, three months later you cannot tell what you tried — the paper hides the path. Records are the process; the paper is the product.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">结果对上了版本就不重要。</span><span data-en="">If the result matches, versions do not matter.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">今天结果对上不等于明天可复现：依赖更新、硬件变化、种子漂移。版本锁定（代码/数据/依赖）才让复现持久——对上一次是运气，一直对上才是工程。</span><span data-en="">A matching result today does not guarantee reproducibility tomorrow: dependencies update, hardware changes, seeds vary. Version locking (code/data/deps) is what makes reproduction durable — matching once is luck; matching always is engineering.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">复现有差异说明论文有误。</span><span data-en="">A reproduction difference means the paper is wrong.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">差异有三来源：随机（种子）、环境（版本）、实质（真错误）。先分类——随机与环境差异正常，只有实质差异（超 5% 或反向）才指向论文有误或复现有误。先查再怪。</span><span data-en="">Differences have three sources: random (seeds), environmental (versions), substantive (real error). Classify first — random and environmental differences are normal; only substantive differences (over five percent or opposite direction) suggest paper error or reproduction error. Investigate before blaming.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Five record elements: purpose, setup, results, conclusions, environment versions — the complete archive is the foundation of reproducibility.</li><li>Five-section report: summary, environment, steps, comparison, conclusion — each section serves its reader.</li><li>Three difference types: random acceptable, environmental recorded, substantive investigated — differences are information, not failure.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%BC%95%E7%94%A8%E4%B8%8E%E5%8F%AF%E8%BF%BD%E6%BA%AF/"><span data-zh="">词条：引用与可追溯</span><span data-en="">Term: Citations and traceability</span></a></li><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/"><span data-zh="">词条：训练数据溯源</span><span data-en="">Term: Training data provenance</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://example.com/g4-repro" rel="noopener"><span data-zh="">可复现研究共识</span><span data-en="">Reproducible research consensus</span></a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/g4-provenance" rel="noopener"><span data-zh="">训练数据溯源词条</span><span data-en="">Training data provenance entry</span></a><small>Specul 词条库 · 站点词条</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../math-notation-speedrun/"><span>← Previous</span><b>Math Notation Speed-Run: Paper Formulas No Longer Discourage</b></a>
-    <a class="next" href="../oss-reproduction-engineering/"><span>Next →</span><b>Open-Source Reproduction Engineering: Read Code, Run It, Modify It</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">懂记录五要素：目的（为什么）、设置（数据/模型/超参/环境）、结果（数值加原始输出）、结论（下一步）、环境版本（代码/数据/依赖）——缺一项三个月后自己都看不懂。</span><span data-en="">Know five record elements: purpose (why), setup (data/model/hyperparams/env), results (numbers plus raw output), conclusions (next steps), environment versions (code/data/deps) — miss one and future-you cannot understand.</span></li><li><span data-zh="">会写五段式 repro 报告：摘要（一句话）、环境（重跑前提）、步骤（命令级）、结果对比（表格）、结论（可信度判定）。</span><span data-en="">Write the five-section repro report: summary (one sentence), environment (rerun premise), steps (command-level), result comparison (table), conclusion (credibility verdict).</span></li><li><span data-zh="">会把差异分三类：随机差异（可接受报方差）、环境差异（记录版本）、实质差异（要追查——论文有误或复现有误）。</span><span data-en="">Classify differences into three types: random (acceptable, report variance), environmental (record versions), substantive (investigate — paper error or reproduction error).</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%BC%95%E7%94%A8%E4%B8%8E%E5%8F%AF%E8%BF%BD%E6%BA%AF/" rel="noopener"><span data-zh="">引用与可追溯</span><span data-en="">Citations and traceability</span></a><small><span data-zh="">让回答里每句话能倒查回来源、版本和原文位置。</span><span data-en="">Every sentence in an answer can be traced back to its source, version, and original position.</span></small></li><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/" rel="noopener"><span data-zh="">训练数据溯源</span><span data-en="">Training data provenance</span></a><small><span data-zh="">记录一条训练样本从哪来、经过哪些清洗、进了哪个训练集。</span><span data-en="">Recording where a training sample came from, what cleaning it went through, and which training set it entered.</span></small></li><li><a href="https://learn.specul.com/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener"><span data-zh="">基准测试</span><span data-en="">Benchmark</span></a><small><span data-zh="">衡量模型能力的标准化测试集与协议——可比评测的基础。</span><span data-en="">Standardized test sets and protocols for measuring model capability — the basis of comparable evaluation.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">开篇课：复现是研究的底线</span><span data-en="">Opening Lesson: Reproducibility Is the Research Bottom Line</span></a><a href="#s1"><i>02</i><span data-zh="">实验记录五要素</span><span data-en="">Five Elements of Experiment Records</span></a><a href="#s2"><i>03</i><span data-zh="">动手：记录与报告</span><span data-en="">Hands-On: Records and Reports</span></a><a href="#s3"><i>04</i><span data-zh="">repro 报告五段式</span><span data-en="">Five-Section Repro Report</span></a><a href="#s4"><i>05</i><span data-zh="">差异分类与检查清单</span><span data-en="">Difference Classification and Checklist</span></a><a href="#s5"><i>06</i><span data-zh="">收束：复现三原则</span><span data-en="">Wrap-Up: Three Reproducibility Principles</span></a></div>
-      <button class="mark-btn" type="button" data-mark="G4">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A five-section report: summary, environment, steps, comparison, conclusion in report layout, each section labeled with role.</p><code>Five-section report: summary conclusion, environment rerun, steps followable, comparison difference, conclusion credibility.</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚑</span> Five-Section Repro Report</h2></header>
+<div class="ch-body"><p>The five-section report has clear roles. One, summary: one sentence — what was reproduced, what is the conclusion, what differs from the paper. Two, environment: hardware, software, dependency versions, data versions — the premise of rerunning. Three, steps: command-level reproduction steps — following them produces the same result. On order logic for the five-section report: summary written first (but last — only after finishing the full text do you know what the summary says), environment next (rerunners need it most), steps in the middle (follow-along guide), comparison and conclusion at the end (judgment basis). Order follows reader needs, not author thought flow. On environment-section deepening for the five-section report: the environment section must be written to installable level — dependency lists with version numbers, data with acquisition method, hardware with key configurations (memory, cores). Writable to the level of being installable is the passing line of the environment section.</p><p>Four, result comparison: reproduced results versus paper results (table) — differences and cause analysis. Five, conclusion: reproduction success, partial success, or failure — credibility evaluation. The report principle: summary for the busy reader, environment and steps for the rerunner, comparison and conclusion for the judge. On audience-layering usage for the report: give peers the full text (all five sections), give managers summary plus conclusion (two sections), give rerunners environment plus steps (two sections) — one report, three exits, each takes what it needs. Layering maximizes report value. On table standard for the result-comparison section: the comparison table lists metric name, paper value, reproduced value, difference, and difference-reason analysis — five-column standard table. Difference-reason analysis is the soul of the comparison section: numerical differences without explanation equal no comparison.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A five-section roles diagram: five cards each labeled with served reader (busy/rerunner/judge), arrows to corresponding roles.</p><code>Five-section roles: summary for busy, environment steps for rerunner, comparison conclusion for judge.</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">☑</span> Difference Classification and Checklist</h2></header>
+<div class="ch-body"><p>Another point: every type of difference must be written into the report — random differences report variance, environmental differences report versions, substantive differences report investigation conclusions. Unrecorded difference equals undiscovered difference; recording differences is the researcher duty of honesty. On difference classification: when investigating substantive differences, record the investigation process — what was checked, how it was checked, what the conclusion is. The investigation process is itself a record, reviewable and retrospective. Investigation without records is investigation in vain.</p><p>Three, substantive difference: results significantly different (over five percent) or opposite direction — investigate; the paper has an error or the reproduction has one. The checklist has six items: can the summary be said in one sentence, are environment versions complete (code/data/deps), are steps command-level (followable), is there a result comparison table, are difference causes analyzed (three-type classification), is the credibility verdict set (success/partial/failure). All six pass means the report is deliverable — the repro report is the carrier of reproducible culture. On team-reuse value for the checklist: the checklist template is shared by the team — newcomers write reports per list, veterans check per list when switching projects, cross-team collaboration aligns per list. The checklist is the standardized carrier of documentation; standardization makes quality replicable. Another point: the checklist is not fixed at six items — project characteristics add items (e.g., medical projects add privacy items, financial projects add compliance items). The checklist is living: core six items plus project extension items; extension adapts the checklist to scenarios.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A difference-classification diagram: three type cards (random green/environmental yellow/substantive red) each with handling; six-item checklist attached.</p><code>Three difference types: random acceptable, environmental recorded, substantive investigated; six items all pass before delivery.</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-Up: Three Reproducibility Principles</h2></header>
+<div class="ch-body"><p>On the three principles: after this lesson self-check your experiment records — are the five elements complete, are versions locked, are differences classified. Three-item self-check is the landing test of the three principles; failing means going back to fill records. On the three principles: records and reports are not only reproduction tools but thinking tools — the process of writing records is the process of organizing thoughts; the process of writing reports is the process of distilling conclusions. Documentation feeds back research quality.</p><p>The research line continues: G5 covers open-source reproduction engineering (read code, run through, modify), G6 survey writing. The documentation skills you learned here make your work reproducible and citable. Preview for G5 open-source reproduction engineering: it is an extension of this lesson — G4 teaches recording your own experiments, G5 teaches reproducing others engineering (reading code, running through, modifying). From reproducible-self to reproducing-others, the reproduction capability closes the loop. On engineering preview for G5: open-source reproduction engineering will use the skills of this lesson — when reproducing others projects you read others records (are the five elements complete) and write your own reproduction records (five-section report); reading and writing both practiced.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three-principle cards: record as you go, versions are everything, differences are information — three cards with a summary mnemonic.</p><code>Three principles: record as you go, versions are everything, differences are information — written not remembered.</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Experiment records are optional — the paper is the record.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>The paper is the polished result; records are the process archive (failed runs, partial setups, version states). Without records, three months later you cannot tell what you tried — the paper hides the path. Records are the process; the paper is the product.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× If the result matches, versions do not matter.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>A matching result today does not guarantee reproducibility tomorrow: dependencies update, hardware changes, seeds vary. Version locking (code/data/deps) is what makes reproduction durable — matching once is luck; matching always is engineering.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× A reproduction difference means the paper is wrong.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Differences have three sources: random (seeds), environmental (versions), substantive (real error). Classify first — random and environmental differences are normal; only substantive differences (over five percent or opposite direction) suggest paper error or reproduction error. Investigate before blaming.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>记录五要素：目的、设置、结果、结论、环境版本——完整档案是复现地基。</li><li>五段式报告：摘要、环境、步骤、对比、结论——每段服务它的读者。</li><li>差异三类型：随机可接受、环境要记录、实质要追查——差异是信息不是失败。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%BC%95%E7%94%A8%E4%B8%8E%E5%8F%AF%E8%BF%BD%E6%BA%AF/">Term: Citations and traceability</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/">Term: Training data provenance</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g4-repro" rel="noopener">Reproducible research consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/g4-provenance" rel="noopener">Training data provenance entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/math-notation-speedrun/"><span>← 上一课</span><b>数学 notation 速通：论文公式不再劝退</b></a>
+<a class="next" href="/en/course/oss-reproduction-engineering/"><span>下一课 →</span><b>开源复现工程：读代码→跑通→改动</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know five record elements: purpose (why), setup (data/model/hyperparams/env), results (numbers plus raw output), conclusions (next steps), environment versions (code/data/deps) — miss one and future-you cannot understand.</li><li>Write the five-section repro report: summary (one sentence), environment (rerun premise), steps (command-level), result comparison (table), conclusion (credibility verdict).</li><li>Classify differences into three types: random (acceptable, report variance), environmental (record versions), substantive (investigate — paper error or reproduction error).</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%BC%95%E7%94%A8%E4%B8%8E%E5%8F%AF%E8%BF%BD%E6%BA%AF/" rel="noopener">Citations and traceability</a><small>Every sentence in an answer can be traced back to its source, version, and original position.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/" rel="noopener">Training data provenance</a><small>Recording where a training sample came from, what cleaning it went through, and which training set it entered.</small></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener">Benchmark</a><small>Standardized test sets and protocols for measuring model capability — the basis of comparable evaluation.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Opening Lesson: Reproducibility Is the Research Bottom Line</a><a href="#s1"><i>02</i>Five Elements of Experiment Records</a><a href="#s2"><i>03</i>Hands-On: Records and Reports</a><a href="#s3"><i>04</i>Five-Section Repro Report</a><a href="#s4"><i>05</i>Difference Classification and Checklist</a><a href="#s5"><i>06</i>Wrap-Up: Three Reproducibility Principles</a></div>
+<button class="mark-btn" data-mark="G4" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -413,18 +402,17 @@ print(&quot;  要点：六项检查全过报告才可交付——repro 报告是
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

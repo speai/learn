@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Build your own eval set: representative questions and scoring rules | AI Course</title>
-<meta content="Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated. This lesson explains how to build your own eval set: where questions come from, what the scoring basis is, how inputs map, whether to use rules or a model as judge, plus a toy demo of how to read version comparisons." name="description"/>
+<title>Build your own eval set: representative questions and…</title>
+<meta content="： 、 、 ， 。 ： （ ）、 （ ）、 、 （ 30-50 ）。 ： 、 ； 、 ， 。" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/build-your-own-eval-set/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Build your own eval set: representative questions and scoring rules | AI Course" property="og:title"/>
-<meta content="Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated. This lesson explains how to build your own eval set: where questions come from, what the scoring basis is, how inputs map, whether to use rules or a model as judge, plus a toy demo of how to read version comparisons." property="og:description"/>
+<meta content="Build your own eval set: representative questions and…" property="og:title"/>
+<meta content="： 、 、 ， 。 ： （ ）、 （ ）、 、 （ 30-50 ）。 ： 、 ； 、 ， 。" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/build-your-own-eval-set/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/build-your-own-eval-set/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/build-your-own-eval-set/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/build-your-own-eval-set/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Build your own eval set: representative questions and…" name="twitter:title"/><meta content="： 、 、 ， 。 ： （ ）、 （ ）、 、 （ 30-50 ）。 ： 、 ； 、 ， 。" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,62 +181,57 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-  <section class="course-hero">
-    <div class="kicker">L4-18 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-    <h1><span data-zh="">自建评测集：代表性题目与评分口径</span><span data-en="">Build your own eval set: representative questions and scoring rules</span></h1>
-    <p class="deck"><span data-zh="">榜单分数不代表你的实际效果——公开评测难以覆盖你的具体任务，还可能过时或被污染。这一课讲怎么自建评测集：题目从哪来、判分依据是什么、输入怎么映射、用规则还是模型当裁判，再用玩具演示看版本对比怎么读。</span><span data-en="">Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated. This lesson explains how to build your own eval set: where questions come from, what the scoring basis is, how inputs map, whether to use rules or a model as judge, plus a toy demo of how to read version comparisons.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">☀</span> <span data-zh="">榜单分数不等于你的效果</span><span data-en="">Benchmark scores do not equal your effect</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">你选模型时一定看过榜单：MMLU 多少分、HumanEval 多少分、SWE-bench 多少分。分数高的模型看起来更好——但等你把它用到自己的任务上，才发现分数高不代表适合你。为什么？因为公开评测测的是「通用能力」，你的任务可能是「特定领域 + 特定格式 + 特定约束」——榜单根本没测这些。更麻烦的是，榜单分数还会误导选型决策。两个模型榜单差 2 分，你可能选高分的——但到你的任务上，低分的那个可能反而更好，因为榜单测的能力维度与你的任务不匹配。所以评测集的第一课就是：别信榜单，信自己的题。实战一步：拿一个真实小需求按本课流程走完整——完整走通一次比看十遍都管用，走不通处就是理解缺口。</span><span data-en="">When you choose a model you will surely look at benchmarks: MMLU score, HumanEval score, SWE-bench score. A model with a high score looks better — but when you use it on your own task, you find a high score does not mean it suits you. Why? Because public evaluations test &#39;general capability&#39;, while your task may be &#39;specific domain + specific format + specific constraints&#39; — the benchmarks did not test these at all. What is more troublesome is that benchmark scores can mislead selection decisions. Two models differ by 2 points on the leaderboard, and you may choose the higher one — but on your task, the lower one may actually be better, because the capability dimensions the benchmark tests do not match your task. So the first lesson of eval sets is: do not trust the leaderboard, trust your own questions. One real step: take a real small need and walk the whole lesson process — one full walk beats ten readings; where it breaks is the understanding gap.</span></p><p><span data-zh="">公开评测还有三个更隐蔽的风险。一是数据污染：评测题可能早已混进训练数据，模型「背过答案」，分数虚高。二是过时：模型迭代快，去年的榜单今年可能完全变样。三是覆盖不足：你的任务可能是多轮对话、长文档、工具调用——这些公开评测要么没有、要么很少。所以「榜单分数 ≠ 你的效果」不是吓唬人，是实测结论。所以自建评测集不是「可选项」而是「必选项」：你想让自己的模型选型、版本对比、上线决策有依据，就得有一套自己的题。榜单是参考，不是答案。</span><span data-en="">Public evaluations also have three more hidden risks. First, data contamination: eval questions may have long been mixed into training data, the model &#39;memorized the answers&#39;, and scores are inflated. Second, obsolescence: models iterate fast, last year&#39;s leaderboard may look completely different this year. Third, insufficient coverage: your task may be multi-turn dialogue, long documents, tool calls — public evaluations either lack these or have very few. So &#39;benchmark score ≠ your effect&#39; is not scare talk but an empirical conclusion. So building your own eval set is not optional but mandatory: if you want your model selection, version comparison, and launch decisions to have a basis, you need your own set of questions. The leaderboard is a reference, not the answer.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张榜单截图旁边打问号：分数高不代表适合你的任务</span><span data-en="">A benchmark screenshot with a question mark: a high score does not mean it suits your task</span></p><code><span data-zh="">榜单分数 ≠ 你的实际效果；公开评测有污染、过时、覆盖不足三大风险</span><span data-en="">Benchmark score ≠ your actual effect; public evaluations have three risks: contamination, obsolescence, insufficient coverage</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">评测集四要素</span><span data-en="">Four elements of an eval set</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">自建评测集的核心是把「感觉变好了」变成「能重复跑的题集 + 明确的判分规则」。一份合格的评测集要写清四件事。第一，题目从哪来：从真实任务抽样，别凭空编——编的题不代表真实分布。第二，判分依据是什么：规则判分（答案对不对、格式合不合）还是模型裁判（用另一个模型打分）？规则客观但覆盖窄，模型裁判覆盖广但主观。题目来源的细节：要从「真实分布」抽样，而不是「容易出的题」。容易出的题往往简单、模式固定，测不出真实能力；真实分布里的难题、怪题、边界题才是评测集的价值所在。还要补一句：评测集的判分规则要「写下来」，不能只存在脑子里——写下来的规则才能被团队共享、被版本管理、被重复执行。</span><span data-en="">The core of building your own eval set is turning &#39;feels better&#39; into &#39;a repeatable question set + clear scoring rules&#39;. A qualified eval set must clarify four things. First, where questions come from: sample from real tasks, do not make them up — made-up questions do not represent the real distribution. Second, what the scoring basis is: rule-based scoring (is the answer right, is the format correct) or model judge (another model scores)? Rules are objective but narrow; model judges are broad but subjective. In question sourcing: sample from the real distribution, not from easy questions. Easy questions are often simple and pattern-fixed, unable to test real capability; the hard, weird, and boundary questions in the real distribution are where the value of an eval set lies. One more thing to add: the scoring rules of an eval set must be written down, not just kept in your head — only written rules can be shared by the team, version-controlled, and executed repeatedly.</span></p><p><span data-zh="">第三，输入字段怎么映射：评测集里的字段（问题、上下文、约束）怎么喂给模型？映射错了，测的就不是你想测的。第四，样本量多少：太少（十几题）随机性大，一次运气好就以为变好了；太多（几千题）成本高。经验值：每个能力维度至少 30-50 题，总分才有参考意义。四要素齐了，评测集才能叫「评测集」，否则只是一堆题目。输入映射的常见错误：把评测集字段直接拼成提示词，忘了模型的系统提示、格式要求等上下文。映射要完整——评测时怎么喂，上线时就怎么喂，否则测的不是上线形态。</span><span data-en="">Third, how input fields map: how are the fields in the eval set (question, context, constraints) fed to the model? If the mapping is wrong, what is tested is not what you want to test. Fourth, how many samples: too few (a dozen) has high randomness — one lucky run and you think it improved; too many (thousands) is expensive. Rule of thumb: at least 30-50 questions per capability dimension for the total score to be meaningful. With the four elements in place, a question set can be called an &#39;eval set&#39; — otherwise it is just a pile of questions. Another point: concatenating eval set fields directly into the prompt, forgetting the model system prompt, format requirements, and other context. The mapping must be complete — however you feed it during evaluation is how you feed it at launch; otherwise what is tested is not the launch form.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">四块拼图：题目来源、判分依据、输入映射、裁判方式</span><span data-en="">Four puzzle pieces: question source, scoring basis, input mapping, judging method</span></p><code><span data-zh="">评测集四要素：题目从哪来、判分依据、输入映射、规则还是模型裁判</span><span data-en="">Four elements: where questions come from, scoring basis, input mapping, rules or model judge</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：版本对比怎么读</span><span data-en="">Hands-on: how to read version comparisons</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看版本对比怎么读。我们模拟一个 30 题的评测集（10 简单/10 中等/10 难），两个版本各跑一次：版本 A 是基线，版本 B 是改进版。看总分和分层得分——改进集中在哪、有没有退化，一眼就能看出来。这个演示的模拟口径要认清楚：30 题是教学规模，真实评测集通常几百题；准确率是模拟的，真实场景要实际跑模型。但「总分 + 分层」的读法不变——这是评测集设计的通用方法。模拟口径虽然简化，但「同一批题、同一套判分、两个版本对比」的流程与真实评测完全一致——这就是评测集的核心价值：可重复。</span><span data-en="">Now let&#39;s see hands-on how to read version comparisons. We simulate a 30-question eval set (10 easy / 10 medium / 10 hard), run two versions once each: version A is the baseline, version B is the improved version. Look at the total and stratified scores — where improvements concentrate and whether there are regressions — you can see it at a glance. The simulation approach of this demo must be understood clearly: 30 questions is a teaching scale; real eval sets usually have hundreds; accuracy is simulated — real scenarios require actually running the model. But the reading method of total + stratification is unchanged — this is the universal method of eval set design. Although the simulation approach is simplified, the process of the same batch of questions, the same scoring, and comparing two versions is exactly the same as real evaluation — this is the core value of an eval set: reproducibility.</span></p><p><span data-zh="">运行代码，看结果：版本 A 总分 70.0%（简单 8/10、中等 8/10、难 5/10），版本 B 总分 76.7%（简单 10/10、中等 8/10、难 5/10），改进 +6.7%。注意分层：改进全部集中在简单题（8→10），中等和难都没变——这说明改进可能是「针对简单题调优」，复杂能力没动。这一段的动作：跑一遍代码，改改各层准确率，看总分和分层怎么变。运行代码时还要注意一个细节：版本 A 和版本 B 用的是同一个种子（11），所以「同配置重跑」结果一致——这正是评测集要的可复现性。如果种子不同，同一版本两次跑分不一样，对比就失去意义了。</span><span data-en="">Run the code and look at the results: version A total 70.0% (easy 8/10, medium 8/10, hard 5/10), version B total 76.7% (easy 10/10, medium 8/10, hard 5/10), improvement +6.7%. Note the stratification: improvements all concentrate in easy questions (8→10), medium and hard unchanged — this suggests the improvement may be &#39;tuned for easy questions&#39;, with complex capability untouched. The action for this segment: run the code once, then change the per-level accuracy and watch how the total and stratification change. When running the code, note another detail: versions A and B use the same seed (11), so a same-config rerun gives consistent results — this is exactly the reproducibility an eval set requires. If the seeds differed, the same version would score differently on two runs, and the comparison would lose its meaning.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># L4-18 自建评测集：代表性题目 + 评分口径
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<section class="course-hero">
+<div class="kicker">L4-18 · L4 · The LLM stack</div>
+<h1>Build your own eval set: representative questions and scoring rules</h1>
+<p class="deck">Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated. This lesson explains how to build your own eval set: where questions come from, what the scoring basis is, how inputs map, whether to use rules or a model as judge, plus a toy demo of how to read version comparisons.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">L4 · The LLM stack</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">☀</span> Benchmark scores do not equal your effect</h2></header>
+<div class="ch-body"><p>When you choose a model you will surely look at benchmarks: MMLU score, HumanEval score, SWE-bench score. A model with a high score looks better — but when you use it on your own task, you find a high score does not mean it suits you. Why? Because public evaluations test 'general capability', while your task may be 'specific domain + specific format + specific constraints' — the benchmarks did not test these at all. What is more troublesome is that benchmark scores can mislead selection decisions. Two models differ by 2 points on the leaderboard, and you may choose the higher one — but on your task, the lower one may actually be better, because the capability dimensions the benchmark tests do not match your task. So the first lesson of eval sets is: do not trust the leaderboard, trust your own questions. One real step: take a real small need and walk the whole lesson process — one full walk beats ten readings; where it breaks is the understanding gap.</p><p>Public evaluations also have three more hidden risks. First, data contamination: eval questions may have long been mixed into training data, the model 'memorized the answers', and scores are inflated. Second, obsolescence: models iterate fast, last year's leaderboard may look completely different this year. Third, insufficient coverage: your task may be multi-turn dialogue, long documents, tool calls — public evaluations either lack these or have very few. So 'benchmark score ≠ your effect' is not scare talk but an empirical conclusion. So building your own eval set is not optional but mandatory: if you want your model selection, version comparison, and launch decisions to have a basis, you need your own set of questions. The leaderboard is a reference, not the answer.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A benchmark screenshot with a question mark: a high score does not mean it suits your task</p><code>Benchmark score ≠ your actual effect; public evaluations have three risks: contamination, obsolescence, insufficient coverage</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Four elements of an eval set</h2></header>
+<div class="ch-body"><p>The core of building your own eval set is turning 'feels better' into 'a repeatable question set + clear scoring rules'. A qualified eval set must clarify four things. First, where questions come from: sample from real tasks, do not make them up — made-up questions do not represent the real distribution. Second, what the scoring basis is: rule-based scoring (is the answer right, is the format correct) or model judge (another model scores)? Rules are objective but narrow; model judges are broad but subjective. In question sourcing: sample from the real distribution, not from easy questions. Easy questions are often simple and pattern-fixed, unable to test real capability; the hard, weird, and boundary questions in the real distribution are where the value of an eval set lies. One more thing to add: the scoring rules of an eval set must be written down, not just kept in your head — only written rules can be shared by the team, version-controlled, and executed repeatedly.</p><p>Third, how input fields map: how are the fields in the eval set (question, context, constraints) fed to the model? If the mapping is wrong, what is tested is not what you want to test. Fourth, how many samples: too few (a dozen) has high randomness — one lucky run and you think it improved; too many (thousands) is expensive. Rule of thumb: at least 30-50 questions per capability dimension for the total score to be meaningful. With the four elements in place, a question set can be called an 'eval set' — otherwise it is just a pile of questions. Another point: concatenating eval set fields directly into the prompt, forgetting the model system prompt, format requirements, and other context. The mapping must be complete — however you feed it during evaluation is how you feed it at launch; otherwise what is tested is not the launch form.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Four puzzle pieces: question source, scoring basis, input mapping, judging method</p><code>Four elements: where questions come from, scoring basis, input mapping, rules or model judge</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: how to read version comparisons</h2></header>
+<div class="ch-body"><p>Now let's see hands-on how to read version comparisons. We simulate a 30-question eval set (10 easy / 10 medium / 10 hard), run two versions once each: version A is the baseline, version B is the improved version. Look at the total and stratified scores — where improvements concentrate and whether there are regressions — you can see it at a glance. The simulation approach of this demo must be understood clearly: 30 questions is a teaching scale; real eval sets usually have hundreds; accuracy is simulated — real scenarios require actually running the model. But the reading method of total + stratification is unchanged — this is the universal method of eval set design. Although the simulation approach is simplified, the process of the same batch of questions, the same scoring, and comparing two versions is exactly the same as real evaluation — this is the core value of an eval set: reproducibility.</p><p>Run the code and look at the results: version A total 70.0% (easy 8/10, medium 8/10, hard 5/10), version B total 76.7% (easy 10/10, medium 8/10, hard 5/10), improvement +6.7%. Note the stratification: improvements all concentrate in easy questions (8→10), medium and hard unchanged — this suggests the improvement may be 'tuned for easy questions', with complex capability untouched. The action for this segment: run the code once, then change the per-level accuracy and watch how the total and stratification change. When running the code, note another detail: versions A and B use the same seed (11), so a same-config rerun gives consistent results — this is exactly the reproducibility an eval set requires. If the seeds differed, the same version would score differently on two runs, and the comparison would lose its meaning.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-18 自建评测集：代表性题目 + 评分口径
 # 口径：从真实任务抽样构造评测集，用规则判分，看不同「版本」的得分
 import numpy as np
 
@@ -246,15 +240,15 @@ rng = np.random.default_rng(7)
 # 模拟真实任务：问答（有标准答案）。构造 30 道题（10 简单/10 中等/10 难）
 tasks = []
 for i in range(30):
-    level = &#39;easy&#39; if i &lt; 10 else (&#39;medium&#39; if i &lt; 20 else &#39;hard&#39;)
-    tasks.append({&#39;id&#39;: i, &#39;level&#39;: level, &#39;q&#39;: f&#39;问题{i}&#39;, &#39;a&#39;: f&#39;答案{i}&#39;})
+    level = 'easy' if i &lt; 10 else ('medium' if i &lt; 20 else 'hard')
+    tasks.append({'id': i, 'level': level, 'q': f'问题{i}', 'a': f'答案{i}'})
 
 # 模拟两个模型版本的回答（版本 A 基线、版本 B 改进）
 def simulate_answers(tasks, acc_easy, acc_med, acc_hard, seed):
     r = np.random.default_rng(seed)
     out = []
     for t in tasks:
-        acc = {&#39;easy&#39;: acc_easy, &#39;medium&#39;: acc_med, &#39;hard&#39;: acc_hard}[t[&#39;level&#39;]]
+        acc = {'easy': acc_easy, 'medium': acc_med, 'hard': acc_hard}[t['level']]
         ok = r.random() &lt; acc
         out.append((t, ok))
     return out
@@ -269,74 +263,69 @@ def score(ver):
     correct = sum(1 for _, ok in ver if ok)
     by_level = {}
     for t, ok in ver:
-        by_level.setdefault(t[&#39;level&#39;], [0, 0])
-        by_level[t[&#39;level&#39;]][1] += 1
+        by_level.setdefault(t['level'], [0, 0])
+        by_level[t['level']][1] += 1
         if ok:
-            by_level[t[&#39;level&#39;]][0] += 1
-    return correct / total, {k: f&quot;{v[0]}/{v[1]}&quot; for k, v in by_level.items()}
+            by_level[t['level']][0] += 1
+    return correct / total, {k: f"{v[0]}/{v[1]}" for k, v in by_level.items()}
 
 sa, la = score(ver_a)
 sb, lb = score(ver_b)
-print(f&quot;版本 A 总分: {sa:.1%} | 分层: {la}&quot;)
-print(f&quot;版本 B 总分: {sb:.1%} | 分层: {lb}&quot;)
-print(f&quot;改进: {(sb - sa):+.1%}&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>版本 A 总分: 70.0% | 分层: {&#39;easy&#39;: &#39;8/10&#39;, &#39;medium&#39;: &#39;8/10&#39;, &#39;hard&#39;: &#39;5/10&#39;}
-版本 B 总分: 76.7% | 分层: {&#39;easy&#39;: &#39;10/10&#39;, &#39;medium&#39;: &#39;8/10&#39;, &#39;hard&#39;: &#39;5/10&#39;}
+print(f"版本 A 总分: {sa:.1%} | 分层: {la}")
+print(f"版本 B 总分: {sb:.1%} | 分层: {lb}")
+print(f"改进: {(sb - sa):+.1%}")</code></pre><div class="code-expected"><b>Expected output</b><code>版本 A 总分: 70.0% | 分层: {'easy': '8/10', 'medium': '8/10', 'hard': '5/10'}
+版本 B 总分: 76.7% | 分层: {'easy': '10/10', 'medium': '8/10', 'hard': '5/10'}
 改进: +6.7%</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">对比表：版本 A/B 的总分与分层得分，改进集中在简单题</span><span data-en="">A comparison table: version A/B total and stratified scores, improvement concentrated in easy questions</span></p><code><span data-zh="">版本对比读法：总分看整体、分层看分布、退化要警惕</span><span data-en="">How to read version comparison: total for overall, stratification for distribution, regressions to watch</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">离线与在线：两种评测的分工</span><span data-en="">Offline and online: the division of two evaluations</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">评测分两种：离线评测和在线评测，分工不同。离线评测是在固定题集上重跑同一批输入——可复现、适合比较版本先后（「这版比上版好吗」）。在线评测是对已经发生的真实交互打分——看的是线上分布有没有变（「用户实际用得怎么样」）。离线评测证明「能力没退化」，在线评测证明「真实体验没变差」——两个缺一不可。离线评测的容易被忽略的价值：它是「版本间的唯一公平裁判」。模型换了、提示词改了、参数调了——只有固定题集能告诉你到底哪个改动起了作用，在线数据做不到这一点。这个演示的版本对比的启示：改进 +6.7% 看着不小，但分层看全是简单题改进——如果真实任务是复杂题，这个改进毫无意义。所以「总分提升」必须配合「分层看分布」才有意义。</span><span data-en="">There are two kinds of evaluation: offline and online, with different divisions of labor. Offline evaluation re-runs the same batch of inputs on a fixed question set — reproducible, suitable for comparing versions (&#39;is this version better than the last&#39;). Online evaluation scores real interactions that have already happened — it watches whether the online distribution has changed (&#39;how are users actually using it&#39;). Offline evaluation proves &#39;capability has not regressed&#39;; online evaluation proves &#39;real experience has not worsened&#39; — both are indispensable. Offline evaluation has another easily overlooked value: it is the only fair judge between versions. The model changed, the prompt changed, the parameters were tuned — only a fixed question set can tell you which change actually took effect; online data cannot do this. The version comparison in this demo has another insight: an improvement of +6.7% looks significant, but stratified it is all easy-question improvement — if the real task is complex questions, this improvement is meaningless. So a total-score increase must be paired with stratified distribution reading to be meaningful.</span></p><p><span data-zh="">还要说清一个常见错误：拿在线评测当离线评测用。线上数据受用户分布影响——今天用户问的多、明天问的少，分数波动可能只是分布变了，不是模型变了。所以比较版本要用离线（固定题集），监控体验要用在线（真实流量）。两个混着用，结论就乱了。离线评测的局限也要认：固定题集覆盖不了真实世界的多样性。用户会问出题人想不到的问题，离线分数好不代表线上一定好——所以要离线在线配合，不能只信一个。</span><span data-en="">One more common mistake to clarify: using online evaluation as offline evaluation. Online data is affected by user distribution — today users ask more, tomorrow fewer; score fluctuations may just be distribution changes, not model changes. So use offline (fixed question set) for version comparison, and online (real traffic) for experience monitoring. Mixing the two makes conclusions messy. The limitations of offline evaluation must also be acknowledged: a fixed question set cannot cover the diversity of the real world. Users ask questions the question-setter never imagined; a good offline score does not guarantee online success — so offline and online must work together; do not trust only one.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两个场景：上线前固定题集（离线）vs 上线后真实流量（在线）</span><span data-en="">Two scenarios: fixed question set before launch (offline) vs real traffic after launch (online)</span></p><code><span data-zh="">离线评测可复现、比版本；在线评测看真实分布——两个都要</span><span data-en="">Offline evaluation is reproducible and compares versions; online evaluation watches real distribution — you need both</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">自建评测集的坑</span><span data-en="">Pitfalls of building your own eval set</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">自建评测集有四个坑。第一个：题目太简单——全是简单题，分数 95% 看着漂亮，但区分不出好坏；要按真实分布配难度。第二个：判分太主观——「我觉得这个回答好」不是判分规则；规则要客观可重复，模型裁判也要给明确标准。第三个：样本太少——十几题的评测集，一次运气好就以为变好了；至少几十题起步。第四个：覆盖太偏——只测一种能力，其他能力悄悄退化也不知道。还有第五个坑（常见但隐蔽）：评测集被过拟合。团队盯着评测集调模型，调到分数很高——但评测集本身被刷了，不代表真实能力。解法：评测集定期换题、留一部分盲测集不参与调优。覆盖太偏的坑尤其隐蔽：团队往往只测自己擅长的能力（比如知识问答），忽略不擅长的（比如拒答、格式、长文本）。评测集的覆盖要按「用户实际会问什么」来配，不是按「团队会做什么」来配。</span><span data-en="">There are four pitfalls in building your own eval set. First: questions too easy — all easy questions, a 95% score looks nice but cannot distinguish good from bad; match difficulty to the real distribution. Second: scoring too subjective — &#39;I think this answer is good&#39; is not a scoring rule; rules must be objective and repeatable, and model judges need clear criteria. Third: samples too few — a dozen-question eval set, one lucky run and you think it improved; start with at least dozens. Fourth: coverage too biased — testing only one capability, other capabilities quietly regress without you knowing. There is a fifth pitfall (common but hidden): the eval set is overfitted. The team tunes the model against the eval set until the score is high — but the eval set itself has been gamed, not representing real capability. Solution: rotate eval questions periodically, keep a blind test set that is not used for tuning. The pitfall of biased coverage is especially hidden: teams often only test the capabilities they are good at (such as knowledge Q&amp;A) and ignore those they are not (such as refusal, format, long text). Eval set coverage should be allocated by what users actually ask, not by what the team can do.</span></p><p><span data-zh="">怎么避坑？题目从真实任务抽样（用户日志、工单、客服记录），按难度分层；判分规则写清楚（答案匹配、格式校验、关键字段），能自动化的别靠人；样本量按维度算（每维度 30-50 题）；覆盖按能力清单走（知识、推理、格式、拒答都要测）。评测集不是一次性的——模型迭代、任务变化，评测集也要跟着更新。判分方式的选择也有讲究：能规则判分的尽量规则（客观、可重复、便宜），规则覆盖不了的用模型裁判（覆盖广、但要有明确标准并抽检）。混着用是最常见的实践。</span><span data-en="">How to avoid the pitfalls? Sample questions from real tasks (user logs, tickets, customer service records), stratify by difficulty; write scoring rules clearly (answer matching, format validation, key fields), automate what can be automated; compute sample size by dimension (30-50 questions per dimension); cover by capability checklist (knowledge, reasoning, format, refusal all tested). An eval set is not one-time — as models iterate and tasks change, the eval set must be updated too. The choice of scoring method also matters: use rules whenever possible (objective, repeatable, cheap); for what rules cannot cover, use a model judge (broad coverage, but with clear criteria and spot checks). Mixing is the most common practice.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">警示牌：题目太简单、判分太主观、样本太少、覆盖太偏</span><span data-en="">Warning signs: questions too easy, scoring too subjective, samples too few, coverage too biased</span></p><code><span data-zh="">四个坑：题目太简单、判分太主观、样本太少、覆盖太偏</span><span data-en="">Four pitfalls: questions too easy, scoring too subjective, samples too few, coverage too biased</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and the next step</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">这一课我们走完了自建评测集。先问三个收束问题。第一：为什么要自建？答案是——榜单分数不等于实际效果，公开评测有污染、过时、覆盖不足三大风险。第二：四要素是什么？答案是——题目来源、判分依据、输入映射、裁判方式，四样齐了才叫评测集。第三：怎么读对比？答案是——总分看整体、分层看分布、退化要警惕，离线比版本、在线看体验。这一课的评测集设计可以浓缩成一句话：真实抽样、规则判分、固定题集、分层对比——四件事做对了，评测集才有资格叫评测集。把这一课的框架带走：真实抽样建题集、四要素定规则、固定题集比版本、分层读分看分布。以后每次评估模型，按这四步走，就不会被榜单带偏。</span><span data-en="">This lesson walked through building your own eval set. First, three wrap-up questions. Question one: why build your own? Answer — benchmark scores do not equal actual effect; public evaluations have three risks: contamination, obsolescence, insufficient coverage. Question two: what are the four elements? Answer — question source, scoring basis, input mapping, judging method; with all four in place it is an eval set. Question three: how to read comparisons? Answer — total for overall, stratification for distribution, regressions to watch; offline for versions, online for experience. The eval set design of this lesson can be condensed into one sentence: real sampling, rule scoring, fixed question set, stratified comparison — do these four things right and the question set earns the right to be called an eval set. Take away the framework of this lesson: real sampling to build the question set, four elements to set rules, fixed question set to compare versions, stratified reading to see distribution. Every time you evaluate a model in the future, follow these four steps and you will not be misled by the leaderboard.</span></p><p><span data-zh="">再往前看一步。这一课讲的是「怎么建评测集」，下一课讲「怎么用评测集做回归测试与可观测性」——评测集建好了，每次改动都要跑一遍，看有没有退化；线上出了问题，要靠可观测性记录追溯。这一段的动作：把三个收束问题用自己的话各说一遍，说不清的回第 2、3 幕重读。还要提醒一句：评测集是活文档，不是一次性产物。模型迭代、任务变化、用户分布变化，评测集都要跟着更新——每年不更新评测集的团队，评测结果会悄悄失真。最后把三问再浓缩一次：为什么自建（榜单不可信）、四要素（来源/判分/映射/裁判）、怎么读对比（总分+分层）。这三问是评测集设计的骨架，骨架立住了，细节才有意义。延伸阅读：参见 L4-19 课、参见 C5 课——同一知识链条上的上下游课。</span><span data-en="">One step further: this lesson is about &#39;how to build an eval set&#39;; the next lesson is about &#39;how to use an eval set for regression testing and observability&#39; — once the eval set is built, run it on every change to see if there are regressions; when problems occur online, observability records are needed for tracing. The action for this segment: say the three wrap-up questions in your own words; if any is unclear, re-read sections two and three. One more reminder: an eval set is a living document, not a one-time product. As models iterate, tasks change, and user distributions shift, the eval set must be updated too — teams that do not update their eval set yearly will see their evaluation results quietly distort. Finally, condense the three questions once more: why build your own (the leaderboard is not trustworthy), the four elements (source/scoring/mapping/judge), how to read comparisons (total + stratification). These three questions are the skeleton of eval set design — when the skeleton stands, details make sense. Further reading: see lesson L4-19 and lesson C5 — upstream and downstream lessons on the same knowledge chain.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个问题卡片：为什么自建、四要素、怎么读对比</span><span data-en="">Three question cards: why build your own, the four elements, how to read comparisons</span></p><code><span data-zh="">收束三问 + 预告：下一课讲回归测试与可观测性</span><span data-en="">Three wrap-up questions + preview: the next lesson covers regression testing and observability</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">榜单分数高的模型，用到我的任务上一定好。</span><span data-en="">A model with a high benchmark score will definitely be good on my task.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不一定。公开评测测通用能力，你的任务可能是特定领域 + 特定格式 + 特定约束——榜单没测这些。正确做法是拿真实任务小样本实测，而不是只看榜单。</span><span data-en="">Not necessarily. Public evaluations test general capability; your task may be a specific domain + format + constraints — the benchmarks did not test these. The correct approach is to test with real tasks on a small sample, not just look at the leaderboard.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">评测集题目越多越好，几千题才够。</span><span data-en="">The more eval questions the better — thousands are needed.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。太少（十几题）随机性大，太多（几千题）成本高。经验值是每个能力维度 30-50 题，总分才有参考意义；按维度配样本，不是盲目堆量。</span><span data-en="">No. Too few (a dozen) has high randomness; too many (thousands) is expensive. Rule of thumb: 30-50 questions per capability dimension for the total to be meaningful; allocate samples by dimension, not pile up blindly.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">线上分数波动就是模型变差了。</span><span data-en="">Online score fluctuations mean the model got worse.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不一定。线上数据受用户分布影响——今天问的多、明天问的少，分数波动可能只是分布变了。比较版本要用离线固定题集，监控体验才用在线。</span><span data-en="">Not necessarily. Online data is affected by user distribution — today more questions, tomorrow fewer; score fluctuations may just be distribution changes. Use offline fixed question sets for version comparison, online only for experience monitoring.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Benchmark scores do not equal actual effect: public evaluations have three risks — contamination, obsolescence, insufficient coverage — so build your own eval set.</li><li>Four elements of an eval set: question source (real sampling), scoring basis (rules or judge), input mapping, sample size (30-50 per dimension).</li><li>How to read version comparison: total for overall, stratification for distribution; offline for versions, online for experience — both are indispensable.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/"><span data-zh="">词条：评测集设计</span><span data-en="">Term: Eval Set Design</span></a></li><li><a href="https://learn.specul.com/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><span data-zh="">词条：基准测试</span><span data-en="">Term: Benchmark</span></a></li><li><a href="https://learn.specul.com/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/"><span data-zh="">词条：模型评测的局限</span><span data-en="">Term: Evaluation Limits</span></a></li><li><a href="https://learn.specul.com/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/"><span data-zh="">词条：离线评测与在线评测</span><span data-en="">Term: Offline vs Online Evaluation</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2304.15004" rel="noopener"><span data-zh="">涌现能力是幻象？（评测局限的实证研究）</span><span data-en="">Are Emergent Abilities of Large Language Models a Mirage?</span></a><small>arXiv:2304.15004 · 论文</small></li><li><a href="https://platform.openai.com/docs/guides/evals" rel="noopener"><span data-zh="">OpenAI 评估指南（评测集设计参考）</span><span data-en="">OpenAI evals guide</span></a><small>OpenAI · 官方文档</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../serving-from-one-to-a-thousand/"><span>← Previous</span><b>Serving: from one user to a thousand</b></a>
-    <a class="next" href="../regression-testing-and-observability/"><span>Next →</span><b>Regression testing and observability: did the change make it better</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说清为什么要自建评测集：榜单分数不等于实际效果，公开评测有污染与过时风险。</span><span data-en="">Explain why to build your own eval set: benchmark scores do not equal actual effect; public evaluations risk contamination and obsolescence.</span></li><li><span data-zh="">会设计评测集四要素：题目来源、判分依据、输入映射、裁判方式。</span><span data-en="">Design the four elements of an eval set: question source, scoring basis, input mapping, and judging method.</span></li><li><span data-zh="">会读版本对比：总分 + 分层，看改进集中在哪、有没有退化。</span><span data-en="">Read version comparisons: total score + stratification, see where improvements concentrate and whether there are regressions.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/" rel="noopener"><span data-zh="">评测集设计</span><span data-en="">Eval Set Design</span></a><small><span data-zh="">把「感觉变好了」变成一份能重复跑的题集，加上明确的判分规则。</span><span data-en="">Turning &#39;feels better&#39; into a repeatable question set with clear scoring rules.</span></small></li><li><a href="https://learn.specul.com/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener"><span data-zh="">基准测试</span><span data-en="">Benchmark</span></a><small><span data-zh="">用统一的题库横向比较模型强弱。</span><span data-en="">Using a unified question set to compare models horizontally.</span></small></li><li><a href="https://learn.specul.com/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/" rel="noopener"><span data-zh="">模型评测的局限</span><span data-en="">Evaluation Limits</span></a><small><span data-zh="">知道榜单分数不等于你的实际效果，这点很重要。</span><span data-en="">Knowing that benchmark scores do not equal your actual effect is very important.</span></small></li><li><a href="https://learn.specul.com/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/" rel="noopener"><span data-zh="">离线评测与在线评测</span><span data-en="">Offline vs Online Evaluation</span></a><small><span data-zh="">分清上线前跑固定题集和上线后看真实流量，各自能证明什么、证明不了什么。</span><span data-en="">Distinguish running a fixed question set before launch and watching real traffic after launch — what each can and cannot prove.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">榜单分数不等于你的效果</span><span data-en="">Benchmark scores do not equal your effect</span></a><a href="#s1"><i>02</i><span data-zh="">评测集四要素</span><span data-en="">Four elements of an eval set</span></a><a href="#s2"><i>03</i><span data-zh="">动手：版本对比怎么读</span><span data-en="">Hands-on: how to read version comparisons</span></a><a href="#s3"><i>04</i><span data-zh="">离线与在线：两种评测的分工</span><span data-en="">Offline and online: the division of two evaluations</span></a><a href="#s4"><i>05</i><span data-zh="">自建评测集的坑</span><span data-en="">Pitfalls of building your own eval set</span></a><a href="#s5"><i>06</i><span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and the next step</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L4-18">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A comparison table: version A/B total and stratified scores, improvement concentrated in easy questions</p><code>How to read version comparison: total for overall, stratification for distribution, regressions to watch</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Offline and online: the division of two evaluations</h2></header>
+<div class="ch-body"><p>There are two kinds of evaluation: offline and online, with different divisions of labor. Offline evaluation re-runs the same batch of inputs on a fixed question set — reproducible, suitable for comparing versions ('is this version better than the last'). Online evaluation scores real interactions that have already happened — it watches whether the online distribution has changed ('how are users actually using it'). Offline evaluation proves 'capability has not regressed'; online evaluation proves 'real experience has not worsened' — both are indispensable. Offline evaluation has another easily overlooked value: it is the only fair judge between versions. The model changed, the prompt changed, the parameters were tuned — only a fixed question set can tell you which change actually took effect; online data cannot do this. The version comparison in this demo has another insight: an improvement of +6.7% looks significant, but stratified it is all easy-question improvement — if the real task is complex questions, this improvement is meaningless. So a total-score increase must be paired with stratified distribution reading to be meaningful.</p><p>One more common mistake to clarify: using online evaluation as offline evaluation. Online data is affected by user distribution — today users ask more, tomorrow fewer; score fluctuations may just be distribution changes, not model changes. So use offline (fixed question set) for version comparison, and online (real traffic) for experience monitoring. Mixing the two makes conclusions messy. The limitations of offline evaluation must also be acknowledged: a fixed question set cannot cover the diversity of the real world. Users ask questions the question-setter never imagined; a good offline score does not guarantee online success — so offline and online must work together; do not trust only one.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Two scenarios: fixed question set before launch (offline) vs real traffic after launch (online)</p><code>Offline evaluation is reproducible and compares versions; online evaluation watches real distribution — you need both</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> Pitfalls of building your own eval set</h2></header>
+<div class="ch-body"><p>There are four pitfalls in building your own eval set. First: questions too easy — all easy questions, a 95% score looks nice but cannot distinguish good from bad; match difficulty to the real distribution. Second: scoring too subjective — 'I think this answer is good' is not a scoring rule; rules must be objective and repeatable, and model judges need clear criteria. Third: samples too few — a dozen-question eval set, one lucky run and you think it improved; start with at least dozens. Fourth: coverage too biased — testing only one capability, other capabilities quietly regress without you knowing. There is a fifth pitfall (common but hidden): the eval set is overfitted. The team tunes the model against the eval set until the score is high — but the eval set itself has been gamed, not representing real capability. Solution: rotate eval questions periodically, keep a blind test set that is not used for tuning. The pitfall of biased coverage is especially hidden: teams often only test the capabilities they are good at (such as knowledge Q&amp;A) and ignore those they are not (such as refusal, format, long text). Eval set coverage should be allocated by what users actually ask, not by what the team can do.</p><p>How to avoid the pitfalls? Sample questions from real tasks (user logs, tickets, customer service records), stratify by difficulty; write scoring rules clearly (answer matching, format validation, key fields), automate what can be automated; compute sample size by dimension (30-50 questions per dimension); cover by capability checklist (knowledge, reasoning, format, refusal all tested). An eval set is not one-time — as models iterate and tasks change, the eval set must be updated too. The choice of scoring method also matters: use rules whenever possible (objective, repeatable, cheap); for what rules cannot cover, use a model judge (broad coverage, but with clear criteria and spot checks). Mixing is the most common practice.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Warning signs: questions too easy, scoring too subjective, samples too few, coverage too biased</p><code>Four pitfalls: questions too easy, scoring too subjective, samples too few, coverage too biased</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: three questions and the next step</h2></header>
+<div class="ch-body"><p>This lesson walked through building your own eval set. First, three wrap-up questions. Question one: why build your own? Answer — benchmark scores do not equal actual effect; public evaluations have three risks: contamination, obsolescence, insufficient coverage. Question two: what are the four elements? Answer — question source, scoring basis, input mapping, judging method; with all four in place it is an eval set. Question three: how to read comparisons? Answer — total for overall, stratification for distribution, regressions to watch; offline for versions, online for experience. The eval set design of this lesson can be condensed into one sentence: real sampling, rule scoring, fixed question set, stratified comparison — do these four things right and the question set earns the right to be called an eval set. Take away the framework of this lesson: real sampling to build the question set, four elements to set rules, fixed question set to compare versions, stratified reading to see distribution. Every time you evaluate a model in the future, follow these four steps and you will not be misled by the leaderboard.</p><p>One step further: this lesson is about 'how to build an eval set'; the next lesson is about 'how to use an eval set for regression testing and observability' — once the eval set is built, run it on every change to see if there are regressions; when problems occur online, observability records are needed for tracing. The action for this segment: say the three wrap-up questions in your own words; if any is unclear, re-read sections two and three. One more reminder: an eval set is a living document, not a one-time product. As models iterate, tasks change, and user distributions shift, the eval set must be updated too — teams that do not update their eval set yearly will see their evaluation results quietly distort. Finally, condense the three questions once more: why build your own (the leaderboard is not trustworthy), the four elements (source/scoring/mapping/judge), how to read comparisons (total + stratification). These three questions are the skeleton of eval set design — when the skeleton stands, details make sense. Further reading: see lesson L4-19 and lesson C5 — upstream and downstream lessons on the same knowledge chain.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three question cards: why build your own, the four elements, how to read comparisons</p><code>Three wrap-up questions + preview: the next lesson covers regression testing and observability</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× A model with a high benchmark score will definitely be good on my task.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. Public evaluations test general capability; your task may be a specific domain + format + constraints — the benchmarks did not test these. The correct approach is to test with real tasks on a small sample, not just look at the leaderboard.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The more eval questions the better — thousands are needed.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Too few (a dozen) has high randomness; too many (thousands) is expensive. Rule of thumb: 30-50 questions per capability dimension for the total to be meaningful; allocate samples by dimension, not pile up blindly.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Online score fluctuations mean the model got worse.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. Online data is affected by user distribution — today more questions, tomorrow fewer; score fluctuations may just be distribution changes. Use offline fixed question sets for version comparison, online only for experience monitoring.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>榜单分数不等于实际效果：公开评测有污染、过时、覆盖不足三大风险，要自建评测集。</li><li>评测集四要素：题目来源（真实抽样）、判分依据（规则或裁判）、输入映射、样本量（每维度 30-50 题）。</li><li>版本对比读法：总分看整体、分层看分布；离线比版本、在线看体验，两个缺一不可。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval Set Design</a></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Evaluation Limits</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline vs Online Evaluation</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2304.15004" rel="noopener">Are Emergent Abilities of Large Language Models a Mirage?</a><small>arXiv:2304.15004 · 论文</small></li><li><a href="https://platform.openai.com/docs/guides/evals" rel="noopener">OpenAI evals guide</a><small>OpenAI · 官方文档</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/serving-from-one-to-a-thousand/"><span>← 上一课</span><b>服务化：一人用到千人用</b></a>
+<a class="next" href="/en/course/regression-testing-and-observability/"><span>下一课 →</span><b>回归测试与可观测性：改动有没有变好</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain why to build your own eval set: benchmark scores do not equal actual effect; public evaluations risk contamination and obsolescence.</li><li>Design the four elements of an eval set: question source, scoring basis, input mapping, and judging method.</li><li>Read version comparisons: total score + stratification, see where improvements concentrate and whether there are regressions.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/" rel="noopener">Eval Set Design</a><small>Turning 'feels better' into a repeatable question set with clear scoring rules.</small></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener">Benchmark</a><small>Using a unified question set to compare models horizontally.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/" rel="noopener">Evaluation Limits</a><small>Knowing that benchmark scores do not equal your actual effect is very important.</small></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/" rel="noopener">Offline vs Online Evaluation</a><small>Distinguish running a fixed question set before launch and watching real traffic after launch — what each can and cannot prove.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Benchmark scores do not equal your effect</a><a href="#s1"><i>02</i>Four elements of an eval set</a><a href="#s2"><i>03</i>Hands-on: how to read version comparisons</a><a href="#s3"><i>04</i>Offline and online: the division of two evaluations</a><a href="#s4"><i>05</i>Pitfalls of building your own eval set</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
+<button class="mark-btn" data-mark="L4-18" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -366,18 +355,17 @@ print(f&quot;改进: {(sb - sa):+.1%}&quot;)</code></pre><div class="code-expect
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

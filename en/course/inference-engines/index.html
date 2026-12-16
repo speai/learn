@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Inference engines: how to choose llama.cpp / vLLM / Ollama | AI Course</title>
-<meta content="Once the model is compressed, an engine is needed to run it. llama.cpp, vLLM, Ollama — three names, three positions: local lightweight, server high-concurrency, one-click start. This lesson explains the differences and selection logic of the three, plus a toy demo matching engines by requirement." name="description"/>
+<title>Inference engines: how to choose llama.cpp / vLLM / Ollama…</title>
+<meta content="：llama.cpp 、vLLM 、Ollama 。 ： Ollama/llama.cpp， API vLLM。 ：GGUF llama.cpp/Ollama，fp8 vLLM， 。" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/inference-engines/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Inference engines: how to choose llama.cpp / vLLM / Ollama | AI Course" property="og:title"/>
-<meta content="Once the model is compressed, an engine is needed to run it. llama.cpp, vLLM, Ollama — three names, three positions: local lightweight, server high-concurrency, one-click start. This lesson explains the differences and selection logic of the three, plus a toy demo matching engines by requirement." property="og:description"/>
+<meta content="Inference engines: how to choose llama.cpp / vLLM / Ollama…" property="og:title"/>
+<meta content="：llama.cpp 、vLLM 、Ollama 。 ： Ollama/llama.cpp， API vLLM。 ：GGUF llama.cpp/Ollama，fp8 vLLM， 。" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/inference-engines/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/inference-engines/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/inference-engines/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/inference-engines/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Inference engines: how to choose llama.cpp / vLLM / Ollama…" name="twitter:title"/><meta content="：llama.cpp 、vLLM 、Ollama 。 ： Ollama/llama.cpp， API vLLM。 ：GGUF llama.cpp/Ollama，fp8 vLLM， 。" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,82 +181,76 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-  <section class="course-hero">
-    <div class="kicker">L4-13 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-    <h1><span data-zh="">推理引擎：llama.cpp / vLLM / Ollama 怎么选</span><span data-en="">Inference engines: how to choose llama.cpp / vLLM / Ollama</span></h1>
-    <p class="deck"><span data-zh="">模型压好了，还得有引擎跑起来。llama.cpp、vLLM、Ollama——三个名字背后是三种定位：本地轻量、服务器高并发、一键上手。这一课讲清三者的区别与选型逻辑，再用玩具演示按需求匹配引擎。</span><span data-en="">Once the model is compressed, an engine is needed to run it. llama.cpp, vLLM, Ollama — three names, three positions: local lightweight, server high-concurrency, one-click start. This lesson explains the differences and selection logic of the three, plus a toy demo matching engines by requirement.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">三个名字，三种定位</span><span data-en="">Three names, three positions</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">模型压好了，还得有引擎把它跑起来。推理引擎就是干这个的：加载模型、处理请求、生成回答。名字听起来玄乎，其实就三件事：怎么装（模型格式）、怎么跑（计算优化）、怎么服务（并发处理）。llama.cpp、vLLM、Ollama——这三个名字你在本地部署和大模型服务里一定会遇到，它们各自解决不同的问题。推理引擎这个词听起来离普通用户很远，其实你每次用本地模型、每次调模型 API，背后都是它在干活。它决定了模型能不能跑起来、跑多快、能服务多少人。还要补一个背景：大模型生态里「引擎」这个词出现得越来越早，因为模型本身越来越同质化——同样的架构、同样的权重，跑得快不快、稳不稳，全看引擎。</span><span data-en="">Once the model is compressed, an engine is needed to run it. An inference engine does exactly this: load the model, handle requests, generate answers. The name sounds mystical, but it is really three things: how to load (model format), how to run (computation optimization), how to serve (concurrency handling). llama.cpp, vLLM, Ollama — you will surely encounter these three names in local deployment and large-model serving; each solves a different problem. The term inference engine sounds far from ordinary users, but every time you use a local model or call a model API, it is working behind the scenes. It determines whether the model can run, how fast, and how many people it can serve. One more background to add: in the large-model ecosystem the term &quot;engine&quot; appears earlier and earlier, because models themselves are becoming more homogeneous — the same architecture, the same weights; whether it runs fast and stable depends entirely on the engine.</span></p><p><span data-zh="">三个引擎的定位差别很大：llama.cpp 是「在普通电脑上跑模型」的底座，轻量、跨平台、CPU 也能跑；vLLM 是「在服务器上高并发服务」的引擎，为生产环境设计；Ollama 是「一条命令跑起模型」的工具，把下载、量化、运行打包成一个命令。选哪个，取决于你要解决什么问题，而不是哪个更「高级」。选引擎的常见错误是「追新」或「追大」：听说 vLLM 火就用 vLLM，结果个人电脑上跑不起来；听说 llama.cpp 轻就用 llama.cpp，结果服务几十个用户就卡死。正确顺序是先定场景。还要提醒一句：引擎选型没有「标准答案」，只有「场景答案」。同一个团队，研发用 llama.cpp 验证、生产用 vLLM 服务，两个都选对——因为它们服务的场景不同。</span><span data-en="">The three engines have very different positions: llama.cpp is the foundation for &#39;running models on ordinary computers&#39; — lightweight, cross-platform, CPU works too; vLLM is the engine for &#39;high-concurrency serving on servers&#39;, designed for production; Ollama is the tool for &#39;running models with one command&#39;, packaging download, quantization, and running into one command. Which to choose depends on what problem you need to solve, not which is more &#39;advanced&#39;. A common mistake in choosing engines is &quot;chasing new&quot; or &quot;chasing big&quot;: hearing vLLM is hot and using it, only to find it cannot run on a personal computer; hearing llama.cpp is light and using it, only to find it freezes when serving dozens of users. The correct order is to fix the scenario first. One more reminder: there is no &quot;standard answer&quot; in engine selection, only &quot;scenario answers&quot;. The same team uses llama.cpp for R&amp;D verification and vLLM for production serving — both are right, because they serve different scenarios.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三扇门：llama.cpp 的轻量门、vLLM 的服务器门、Ollama 的一键门</span><span data-en="">Three doors: llama.cpp&#39;s lightweight door, vLLM&#39;s server door, Ollama&#39;s one-click door</span></p><code><span data-zh="">llama.cpp 本地轻量 / vLLM 服务器高并发 / Ollama 一键上手</span><span data-en="">llama.cpp local lightweight / vLLM server high-concurrency / Ollama one-click start</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☕</span> <span data-zh="">llama.cpp：本地部署的底座</span><span data-en="">llama.cpp: the foundation of local deployment</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">llama.cpp 是本地部署生态的底座。它是用 C/C++ 写的推理引擎，强调轻量与跨平台：Windows、macOS、Linux 都能跑，CPU + GPU 混合推理，甚至纯 CPU 也能跑小模型。它的最大贡献是定义了 GGUF 格式——社区里绝大多数量化版本都是 GGUF，下载即用。选 llama.cpp 意味着你能用上最多的量化版本和社区支持。llama.cpp容易被忽略的优点：它对硬件的包容性最强。没有独立显卡？CPU 也能跑。显存只有 4GB？量化到 int4 也能跑。这种「什么破机器都能跑」的包容性，是它成为本地底座的根本原因。llama.cpp 的另一个优势是「可移植」：同一个 GGUF 文件，在 Windows 上能跑、在 Mac 上能跑、在树莓派上也能跑。这种跨平台一致性，让本地部署的门槛降到了最低。</span><span data-en="">llama.cpp is the foundation of the local-deployment ecosystem. It is an inference engine written in C/C++, emphasizing lightweight and cross-platform: Windows, macOS, and Linux all work, CPU + GPU hybrid inference, and even pure CPU can run small models. Its biggest contribution is defining the GGUF format — most quantized versions in the community are GGUF, download and use. Choosing llama.cpp means you can use the most quantized versions and community support. llama.cpp has another easily overlooked advantage: its tolerance for hardware is the strongest. No discrete GPU? CPU can run it. Only 4GB of VRAM? Quantize to int4 and it can run. This &quot;runs on any broken machine&quot; tolerance is the fundamental reason it became the local foundation. Another advantage of llama.cpp is &quot;portability&quot;: the same GGUF file runs on Windows, on Mac, and even on a Raspberry Pi. This cross-platform consistency has lowered the threshold of local deployment to the minimum.</span></p><p><span data-zh="">llama.cpp 适合什么场景？个人用户想在本地跑模型试试、开发者想快速验证一个模型、或者硬件有限（只有 CPU 或入门显卡）——这些场景 llama.cpp 都是首选。它不适合什么场景？高并发服务——它的并发能力有限，一个人用没问题，几十人同时用就吃力了。所以 llama.cpp 的定位是「本地轻量」，不是「生产服务」。llama.cpp 的社区生态也很繁荣：Hugging Face 上大量模型都有 GGUF 版本，社区还会持续更新量化档。你下载一个 GGUF 文件，llama.cpp 就能加载运行，中间不需要任何转换步骤——这是「下载即用」的体验。llama.cpp 的局限也要认：它不擅长长上下文高并发。如果你要服务几十个用户同时长对话，llama.cpp 会力不从心——这时该换 vLLM 了，不是 llama.cpp 不好，是场景变了。</span><span data-en="">What scenarios does llama.cpp suit? A personal user wanting to run a model locally, a developer wanting to quickly verify a model, or limited hardware (only CPU or an entry-level GPU) — in these scenarios llama.cpp is the first choice. What scenarios does it not suit? High-concurrency serving — its concurrency capability is limited; one person is fine, but dozens of users simultaneously is a stretch. So llama.cpp&#39;s position is &#39;local lightweight&#39;, not &#39;production serving&#39;. The community ecosystem of llama.cpp is also thriving: many models on Hugging Face have GGUF versions, and the community continues to update quantization tiers. You download a GGUF file and llama.cpp can load and run it — no conversion steps needed in between — this is the &quot;download and use&quot; experience. The limitations of llama.cpp must also be acknowledged: it is not good at long-context high concurrency. If you need to serve dozens of users in long conversations simultaneously, llama.cpp will be overwhelmed — then it is time to switch to vLLM; not because llama.cpp is bad, but because the scenario has changed.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一台普通笔记本电脑上跑着模型，旁边堆着各种 GGUF 量化版本</span><span data-en="">A model running on an ordinary laptop, with various GGUF quantized versions piled beside it</span></p><code><span data-zh="">llama.cpp：C/C++ 写的轻量引擎，CPU + GPU 混合，GGUF 生态底座</span><span data-en="">llama.cpp: a lightweight engine written in C/C++, CPU + GPU hybrid, the GGUF ecosystem foundation</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">vLLM：服务器上的高并发</span><span data-en="">vLLM: high concurrency on servers</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">vLLM 是给服务器用的。它的目标是高吞吐：让一张或几张 GPU 同时服务很多用户，每个用户的请求都能快速响应。核心手段是连续批处理——不同时刻到达的请求拼在一起算，而不是排队等。还有分页注意力、前缀缓存等一堆优化。vLLM 是开源里最流行的服务引擎，很多公司的模型 API 背后就是它。vLLM 的名字来自它的核心创新：PagedAttention——把注意力计算像操作系统管理内存一样分页管理。这个创新让 KV 缓存的显存利用率大幅提升，同样显存能服务更多请求。后来 vLLM 又加了连续批处理、前缀缓存等优化，成了服务引擎的事实标准。vLLM 的社区也很活跃：它的文档、示例、issue 响应速度都是开源里数一数二的。遇到部署问题，大概率有人踩过坑并写了答案——这也是选它而不是自研的理由。</span><span data-en="">vLLM is for servers. Its goal is high throughput: letting one or several GPUs serve many users simultaneously, each user&#39;s request responded to quickly. The core means is continuous batching — requests arriving at different times are batched together instead of queuing. There are also paged attention, prefix caching, and a bunch of other optimizations. vLLM is the most popular open-source serving engine; behind many companies&#39; model APIs is exactly it. The name vLLM comes from its core innovation: PagedAttention — managing attention computation like an operating system manages memory, paging it. This innovation greatly improves the VRAM utilization of the KV cache, letting the same VRAM serve more requests. Later vLLM added optimizations like continuous batching and prefix caching, becoming the de facto standard serving engine. The vLLM community is also very active: its documentation, examples, and issue response speed are among the best in open source. When you encounter deployment problems, there is a high chance someone has stepped into the pit and written the answer — this is also the reason to choose it instead of self-developing.</span></p><p><span data-zh="">vLLM 适合什么场景？团队内部要提供模型 API、公司要对外提供模型服务、生产环境要稳定高并发——这些场景 vLLM 是首选。它不适合什么场景？个人本地跑——它要 GPU、要配置、要部署，个人用户用 Ollama 或 llama.cpp 更省事。所以 vLLM 的定位是「服务器高并发」，不是「个人本地」。vLLM 的代价是复杂：它要 GPU、要 CUDA 环境、要配置参数，部署一个 vLLM 服务比装个 Ollama 麻烦得多。所以它只适合「值得复杂」的场景——高并发、生产级、有运维能力。个人用户别碰它，不是不好，是用不上。vLLM 也不是完美无缺：它的显存占用比 llama.cpp 大得多（要存完整的 KV 缓存池），小显存机器跑不动；配置参数多，调优需要经验。所以「上 vLLM」之前，先确认你的硬件和运维跟得上。</span><span data-en="">What scenarios does vLLM suit? A team wanting to provide a model API, a company wanting to provide model services externally, a production environment wanting stable high concurrency — in these scenarios vLLM is the first choice. What scenarios does it not suit? Personal local running — it requires GPU, configuration, and deployment; personal users find Ollama or llama.cpp easier. So vLLM&#39;s position is &#39;server high-concurrency&#39;, not &#39;personal local&#39;. The cost of vLLM is complexity: it requires GPU, CUDA environment, and parameter configuration; deploying a vLLM service is much more troublesome than installing Ollama. So it only suits scenarios &quot;worth the complexity&quot; — high concurrency, production-grade, with ops capability. Personal users should not touch it — not because it is bad, but because it is not applicable. vLLM is also not perfect: its VRAM usage is much larger than llama.cpp (it must store a complete KV cache pool), small-VRAM machines cannot run it; it has many configuration parameters, tuning requires experience. So before &quot;going vLLM&quot;, first confirm your hardware and ops can keep up.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">机房里一排服务器，同时处理几百个请求</span><span data-en="">A row of servers in a data center handling hundreds of requests simultaneously</span></p><code><span data-zh="">vLLM：面向生产的高吞吐引擎，连续批处理，服务化首选</span><span data-en="">vLLM: a high-throughput engine for production, continuous batching, the first choice for serving</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：按需求匹配引擎</span><span data-en="">Hands-on: match engines by requirement</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看怎么按需求匹配引擎。我们给三个引擎打标签：支不支持 CPU、支持什么量化格式、并发能力、资源占用、生态定位。然后给三个典型需求场景，按标签匹配度打分，看每个场景推荐哪个引擎。这个演示是规则打分，不是真实评测——但「按需求选引擎」的思路是对的。这个演示的标签是教学用简化：真实选型要考虑的因素多得多——硬件型号、模型大小、预算、团队技术栈、社区支持。但「先列需求，再对标签，最后选引擎」的流程是对的。这个演示还有个隐藏教学点：匹配度相同时怎么选？看生态——Ollama 和 llama.cpp 匹配度接近时，优先 Ollama（更容易上手），除非你需要更细的控制。运行代码时注意：这个演示的匹配度只是相对排序，不是绝对分数。Ollama 得 3 分不代表它比 llama.cpp 好三倍，只代表它更符合这个场景的标签。</span><span data-en="">Now let&#39;s see hands-on how to match engines by requirement. We tag the three engines: CPU support, supported quantization formats, concurrency capability, resource footprint, ecosystem positioning. Then we give three typical requirement scenarios, score by tag match, and see which engine each scenario recommends. This demo is rule scoring, not real evaluation — but the idea of &#39;choose engine by requirement&#39; is right. The tags in this demo are teaching simplifications: real selection considers many more factors — hardware model, model size, budget, team tech stack, community support. But the process of &quot;first list requirements, then match tags, finally choose engine&quot; is right. This demo has a hidden teaching point: how to choose when match degrees are equal? Look at the ecosystem — when Ollama and llama.cpp match closely, prefer Ollama (easier to start), unless you need finer control. When running the code, note: the match degree in this demo is only a relative ranking, not an absolute score. Ollama getting 3 points does not mean it is three times better than llama.cpp, only that it better matches the tags of this scenario.</span></p><p><span data-zh="">运行代码，看结果：个人笔记本想跑 7B 模型试试，Ollama 匹配度最高（3 分）；团队内部 API 服务，vLLM 最高（1 分，因为标签少）；生产环境高并发，vLLM 最高（3 分）。这个演示的标签是简化的，真实选型还要看硬件、模型、预算——但「先定场景，再看引擎」的顺序不会错。运行结果还透露一个信息：标签越全的场景，匹配度越高——因为区分度大。真实选型也是这样：需求列得越清楚，选型越准；需求含糊，选出来的引擎大概率不合适。</span><span data-en="">Run the code and look at the results: for a personal laptop wanting to run a 7B model, Ollama has the highest match (3 points); for a team internal API service, vLLM is highest (1 point, because few tags); for production high-concurrency, vLLM is highest (3 points). The tags in this demo are simplified; real selection also depends on hardware, model, and budget — but the order of &#39;first fix the scenario, then look at engines&#39; will not be wrong. The results also reveal one piece of information: the more complete the tags, the higher the match degree — because the discrimination is greater. Real selection is the same: the clearer the requirements, the more accurate the choice; vague requirements will likely produce an unsuitable engine.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># L4-13 推理引擎：llama.cpp / vLLM / Ollama 怎么选
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<section class="course-hero">
+<div class="kicker">L4-13 · L4 · The LLM stack</div>
+<h1>Inference engines: how to choose llama.cpp / vLLM / Ollama</h1>
+<p class="deck">Once the model is compressed, an engine is needed to run it. llama.cpp, vLLM, Ollama — three names, three positions: local lightweight, server high-concurrency, one-click start. This lesson explains the differences and selection logic of the three, plus a toy demo matching engines by requirement.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">L4 · The LLM stack</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Three names, three positions</h2></header>
+<div class="ch-body"><p>Once the model is compressed, an engine is needed to run it. An inference engine does exactly this: load the model, handle requests, generate answers. The name sounds mystical, but it is really three things: how to load (model format), how to run (computation optimization), how to serve (concurrency handling). llama.cpp, vLLM, Ollama — you will surely encounter these three names in local deployment and large-model serving; each solves a different problem. The term inference engine sounds far from ordinary users, but every time you use a local model or call a model API, it is working behind the scenes. It determines whether the model can run, how fast, and how many people it can serve. One more background to add: in the large-model ecosystem the term "engine" appears earlier and earlier, because models themselves are becoming more homogeneous — the same architecture, the same weights; whether it runs fast and stable depends entirely on the engine.</p><p>The three engines have very different positions: llama.cpp is the foundation for 'running models on ordinary computers' — lightweight, cross-platform, CPU works too; vLLM is the engine for 'high-concurrency serving on servers', designed for production; Ollama is the tool for 'running models with one command', packaging download, quantization, and running into one command. Which to choose depends on what problem you need to solve, not which is more 'advanced'. A common mistake in choosing engines is "chasing new" or "chasing big": hearing vLLM is hot and using it, only to find it cannot run on a personal computer; hearing llama.cpp is light and using it, only to find it freezes when serving dozens of users. The correct order is to fix the scenario first. One more reminder: there is no "standard answer" in engine selection, only "scenario answers". The same team uses llama.cpp for R&amp;D verification and vLLM for production serving — both are right, because they serve different scenarios.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three doors: llama.cpp's lightweight door, vLLM's server door, Ollama's one-click door</p><code>llama.cpp local lightweight / vLLM server high-concurrency / Ollama one-click start</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☕</span> llama.cpp: the foundation of local deployment</h2></header>
+<div class="ch-body"><p>llama.cpp is the foundation of the local-deployment ecosystem. It is an inference engine written in C/C++, emphasizing lightweight and cross-platform: Windows, macOS, and Linux all work, CPU + GPU hybrid inference, and even pure CPU can run small models. Its biggest contribution is defining the GGUF format — most quantized versions in the community are GGUF, download and use. Choosing llama.cpp means you can use the most quantized versions and community support. llama.cpp has another easily overlooked advantage: its tolerance for hardware is the strongest. No discrete GPU? CPU can run it. Only 4GB of VRAM? Quantize to int4 and it can run. This "runs on any broken machine" tolerance is the fundamental reason it became the local foundation. Another advantage of llama.cpp is "portability": the same GGUF file runs on Windows, on Mac, and even on a Raspberry Pi. This cross-platform consistency has lowered the threshold of local deployment to the minimum.</p><p>What scenarios does llama.cpp suit? A personal user wanting to run a model locally, a developer wanting to quickly verify a model, or limited hardware (only CPU or an entry-level GPU) — in these scenarios llama.cpp is the first choice. What scenarios does it not suit? High-concurrency serving — its concurrency capability is limited; one person is fine, but dozens of users simultaneously is a stretch. So llama.cpp's position is 'local lightweight', not 'production serving'. The community ecosystem of llama.cpp is also thriving: many models on Hugging Face have GGUF versions, and the community continues to update quantization tiers. You download a GGUF file and llama.cpp can load and run it — no conversion steps needed in between — this is the "download and use" experience. The limitations of llama.cpp must also be acknowledged: it is not good at long-context high concurrency. If you need to serve dozens of users in long conversations simultaneously, llama.cpp will be overwhelmed — then it is time to switch to vLLM; not because llama.cpp is bad, but because the scenario has changed.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A model running on an ordinary laptop, with various GGUF quantized versions piled beside it</p><code>llama.cpp: a lightweight engine written in C/C++, CPU + GPU hybrid, the GGUF ecosystem foundation</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> vLLM: high concurrency on servers</h2></header>
+<div class="ch-body"><p>vLLM is for servers. Its goal is high throughput: letting one or several GPUs serve many users simultaneously, each user's request responded to quickly. The core means is continuous batching — requests arriving at different times are batched together instead of queuing. There are also paged attention, prefix caching, and a bunch of other optimizations. vLLM is the most popular open-source serving engine; behind many companies' model APIs is exactly it. The name vLLM comes from its core innovation: PagedAttention — managing attention computation like an operating system manages memory, paging it. This innovation greatly improves the VRAM utilization of the KV cache, letting the same VRAM serve more requests. Later vLLM added optimizations like continuous batching and prefix caching, becoming the de facto standard serving engine. The vLLM community is also very active: its documentation, examples, and issue response speed are among the best in open source. When you encounter deployment problems, there is a high chance someone has stepped into the pit and written the answer — this is also the reason to choose it instead of self-developing.</p><p>What scenarios does vLLM suit? A team wanting to provide a model API, a company wanting to provide model services externally, a production environment wanting stable high concurrency — in these scenarios vLLM is the first choice. What scenarios does it not suit? Personal local running — it requires GPU, configuration, and deployment; personal users find Ollama or llama.cpp easier. So vLLM's position is 'server high-concurrency', not 'personal local'. The cost of vLLM is complexity: it requires GPU, CUDA environment, and parameter configuration; deploying a vLLM service is much more troublesome than installing Ollama. So it only suits scenarios "worth the complexity" — high concurrency, production-grade, with ops capability. Personal users should not touch it — not because it is bad, but because it is not applicable. vLLM is also not perfect: its VRAM usage is much larger than llama.cpp (it must store a complete KV cache pool), small-VRAM machines cannot run it; it has many configuration parameters, tuning requires experience. So before "going vLLM", first confirm your hardware and ops can keep up.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A row of servers in a data center handling hundreds of requests simultaneously</p><code>vLLM: a high-throughput engine for production, continuous batching, the first choice for serving</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Hands-on: match engines by requirement</h2></header>
+<div class="ch-body"><p>Now let's see hands-on how to match engines by requirement. We tag the three engines: CPU support, supported quantization formats, concurrency capability, resource footprint, ecosystem positioning. Then we give three typical requirement scenarios, score by tag match, and see which engine each scenario recommends. This demo is rule scoring, not real evaluation — but the idea of 'choose engine by requirement' is right. The tags in this demo are teaching simplifications: real selection considers many more factors — hardware model, model size, budget, team tech stack, community support. But the process of "first list requirements, then match tags, finally choose engine" is right. This demo has a hidden teaching point: how to choose when match degrees are equal? Look at the ecosystem — when Ollama and llama.cpp match closely, prefer Ollama (easier to start), unless you need finer control. When running the code, note: the match degree in this demo is only a relative ranking, not an absolute score. Ollama getting 3 points does not mean it is three times better than llama.cpp, only that it better matches the tags of this scenario.</p><p>Run the code and look at the results: for a personal laptop wanting to run a 7B model, Ollama has the highest match (3 points); for a team internal API service, vLLM is highest (1 point, because few tags); for production high-concurrency, vLLM is highest (3 points). The tags in this demo are simplified; real selection also depends on hardware, model, and budget — but the order of 'first fix the scenario, then look at engines' will not be wrong. The results also reveal one piece of information: the more complete the tags, the higher the match degree — because the discrimination is greater. Real selection is the same: the clearer the requirements, the more accurate the choice; vague requirements will likely produce an unsuitable engine.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-13 推理引擎：llama.cpp / vLLM / Ollama 怎么选
 # 口径：三个引擎的适用场景与关键特性对比（用规则打分演示选型逻辑）
 # 场景：个人本地 / 团队 API 服务 / 高并发生产
 
 engines = {
-    &quot;llama.cpp&quot;: {&quot;cpu&quot;: True, &quot;gpu_hybrid&quot;: True, &quot;quant_format&quot;: &quot;GGUF&quot;, &quot;concurrency&quot;: &quot;low&quot;, &quot;footprint&quot;: &quot;tiny&quot;, &quot;ecosystem&quot;: &quot;quant-heavy&quot;},
-    &quot;vLLM&quot;: {&quot;cpu&quot;: False, &quot;gpu_hybrid&quot;: False, &quot;quant_format&quot;: &quot;fp16/int8/fp8&quot;, &quot;concurrency&quot;: &quot;high&quot;, &quot;footprint&quot;: &quot;large&quot;, &quot;ecosystem&quot;: &quot;serving&quot;},
-    &quot;Ollama&quot;: {&quot;cpu&quot;: True, &quot;gpu_hybrid&quot;: True, &quot;quant_format&quot;: &quot;GGUF&quot;, &quot;concurrency&quot;: &quot;low&quot;, &quot;footprint&quot;: &quot;small&quot;, &quot;ecosystem&quot;: &quot;easy-start&quot;},
+    "llama.cpp": {"cpu": True, "gpu_hybrid": True, "quant_format": "GGUF", "concurrency": "low", "footprint": "tiny", "ecosystem": "quant-heavy"},
+    "vLLM": {"cpu": False, "gpu_hybrid": False, "quant_format": "fp16/int8/fp8", "concurrency": "high", "footprint": "large", "ecosystem": "serving"},
+    "Ollama": {"cpu": True, "gpu_hybrid": True, "quant_format": "GGUF", "concurrency": "low", "footprint": "small", "ecosystem": "easy-start"},
 }
 
 # 三个典型需求场景，按需求匹配引擎
 scenarios = [
-    (&quot;个人笔记本，想跑 7B 模型试试&quot;, {&quot;cpu&quot;: True, &quot;quant_format&quot;: &quot;GGUF&quot;, &quot;footprint&quot;: &quot;small&quot;}),
-    (&quot;团队内部 API 服务，十几个人用&quot;, {&quot;cpu&quot;: False, &quot;concurrency&quot;: &quot;medium&quot;, &quot;footprint&quot;: &quot;medium&quot;}),
-    (&quot;生产环境高并发，几百人同时用&quot;, {&quot;cpu&quot;: False, &quot;concurrency&quot;: &quot;high&quot;, &quot;footprint&quot;: &quot;large&quot;}),
+    ("个人笔记本，想跑 7B 模型试试", {"cpu": True, "quant_format": "GGUF", "footprint": "small"}),
+    ("团队内部 API 服务，十几个人用", {"cpu": False, "concurrency": "medium", "footprint": "medium"}),
+    ("生产环境高并发，几百人同时用", {"cpu": False, "concurrency": "high", "footprint": "large"}),
 ]
 
 for name, req in scenarios:
@@ -269,62 +262,58 @@ for name, req in scenarios:
                 s += 1
         scores[eng] = s
     best = max(scores, key=scores.get)
-    print(f&quot;场景: {name}&quot;)
-    print(f&quot;  匹配度: {scores} | 推荐: {best}&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>场景: 个人笔记本，想跑 7B 模型试试
-  匹配度: {&#39;llama.cpp&#39;: 2, &#39;vLLM&#39;: 0, &#39;Ollama&#39;: 3} | 推荐: Ollama
+    print(f"场景: {name}")
+    print(f"  匹配度: {scores} | 推荐: {best}")</code></pre><div class="code-expected"><b>Expected output</b><code>场景: 个人笔记本，想跑 7B 模型试试
+  匹配度: {'llama.cpp': 2, 'vLLM': 0, 'Ollama': 3} | 推荐: Ollama
 场景: 团队内部 API 服务，十几个人用
-  匹配度: {&#39;llama.cpp&#39;: 0, &#39;vLLM&#39;: 1, &#39;Ollama&#39;: 0} | 推荐: vLLM
+  匹配度: {'llama.cpp': 0, 'vLLM': 1, 'Ollama': 0} | 推荐: vLLM
 场景: 生产环境高并发，几百人同时用
-  匹配度: {&#39;llama.cpp&#39;: 0, &#39;vLLM&#39;: 3, &#39;Ollama&#39;: 0} | 推荐: vLLM</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">匹配表：三个场景各自的最优引擎与匹配度</span><span data-en="">A matching table: the best engine and match degree for each of the three scenarios</span></p><code><span data-zh="">个人本地 → Ollama / llama.cpp；团队 API → vLLM；生产高并发 → vLLM</span><span data-en="">Personal local → Ollama / llama.cpp; team API → vLLM; production high-concurrency → vLLM</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">引擎与量化：格式绑定</span><span data-en="">Engines and quantization: format binding</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">选引擎也选了量化格式。llama.cpp 和 Ollama 都绑 GGUF——社区量化版本绝大多数是 GGUF，下载即用；vLLM 绑 fp16/int8/fp8——服务场景 usually 用全精度或低比特量化，不用 GGUF。所以「选引擎」和「选量化格式」是绑定的：你要 GGUF 生态，就得用 llama.cpp/Ollama；你要 fp8 高并发，就得用 vLLM。还要说清一个常见 confusion：GGUF 不是「量化算法」，是「文件格式」。它把模型结构、量化参数、词表打包在一个文件里，llama.cpp 读它就能跑。所以 GGUF 和 llama.cpp 是「格式与引擎」的绑定关系，不是竞争关系。还要说清一个趋势：格式绑定的墙正在变低。vLLM 社区开始支持 GGUF 导入，llama.cpp 也在探索更多格式——但现阶段，「GGUF 归 llama.cpp、fp8 归 vLLM」仍然是最稳的选型口径。</span><span data-en="">Choosing an engine also chooses the quantization format. Both llama.cpp and Ollama bind GGUF — most community quantized versions are GGUF, download and use; vLLM binds fp16/int8/fp8 — serving scenarios usually use full precision or low-bit quantization, not GGUF. So &#39;choosing an engine&#39; and &#39;choosing a quantization format&#39; are bound: if you want the GGUF ecosystem, you must use llama.cpp/Ollama; if you want fp8 high concurrency, you must use vLLM. One more common confusion to clarify: GGUF is not a &quot;quantization algorithm&quot; but a &quot;file format&quot;. It packages model structure, quantization parameters, and vocabulary in one file; llama.cpp reads it and runs. So GGUF and llama.cpp are a &quot;format and engine&quot; binding relationship, not a competitive one. One more trend to clarify: the wall of format binding is becoming lower. The vLLM community has started to support GGUF import, and llama.cpp is also exploring more formats — but at this stage, &quot;GGUF belongs to llama.cpp, fp8 belongs to vLLM&quot; is still the most stable selection guideline.</span></p><p><span data-zh="">这也是为什么本地部署和大模型服务是两套生态：本地部署围绕 GGUF + llama.cpp/Ollama，下载量化版本就能跑；大模型服务围绕 fp16/fp8 + vLLM，要自己部署、自己管并发。两套生态的工具链、模型来源、优化方向都不同——选引擎之前先想清楚你在哪套生态里。vLLM 这边也一样：它主要吃 fp16/int8/fp8 的模型，这些格式来自 Hugging Face 的原版模型或专门的量化发布。两套生态的模型来源不同：GGUF 来自社区量化，fp16/fp8 来自官方或半官方——下载渠道都不一样。还要说清一个实际问题：如果你下载的模型只有 GGUF 版，而你只能用 vLLM——那就得找 fp16 原版自己量化，或者换引擎。格式不匹配时，要么换格式，要么换引擎，没有第三条路。</span><span data-en="">This is also why local deployment and large-model serving are two ecosystems: local deployment revolves around GGUF + llama.cpp/Ollama, download a quantized version and run; large-model serving revolves around fp16/fp8 + vLLM, deploy yourself and manage concurrency yourself. The two ecosystems&#39; toolchains, model sources, and optimization directions all differ — before choosing an engine, think clearly about which ecosystem you are in. The same applies on the vLLM side: it mainly consumes fp16/int8/fp8 models, these formats come from original Hugging Face models or dedicated quantization releases. The two ecosystems have different model sources: GGUF from community quantization, fp16/fp8 from official or semi-official — even the download channels differ. One more practical issue to clarify: if the model you downloaded only has a GGUF version, but you can only use vLLM — then you must find the original fp16 version and quantize it yourself, or switch engines. When formats do not match, either switch formats or switch engines — there is no third path.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">锁链图：llama.cpp 绑定 GGUF，vLLM 绑定 fp16/int8/fp8，Ollama 绑定 GGUF</span><span data-en="">A chain diagram: llama.cpp bound to GGUF, vLLM bound to fp16/int8/fp8, Ollama bound to GGUF</span></p><code><span data-zh="">选引擎也选量化格式：GGUF 生态绑 llama.cpp/Ollama，fp8 生态绑 vLLM</span><span data-en="">Choosing an engine also chooses the quantization format: the GGUF ecosystem binds llama.cpp/Ollama, the fp8 ecosystem binds vLLM</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and the next step</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">这一课我们走完了推理引擎选型。先问三个收束问题。第一：三个引擎各是什么？答案是——llama.cpp 本地轻量底座、vLLM 服务器高并发、Ollama 一键上手。第二：怎么选？答案是——先定场景：个人本地用 Ollama/llama.cpp，团队 API 和生产高并发用 vLLM。第三：格式怎么绑？答案是——GGUF 生态绑 llama.cpp/Ollama，fp8 生态绑 vLLM，选引擎也选格式。这一课的选型逻辑可以浓缩成一句话：场景定引擎，引擎定格式，格式定下载渠道。个人本地、团队 API、生产高并发——三个场景三个答案，没有万能引擎。最后把三问再浓缩一次：三个引擎各管一段——llama.cpp 管本地、vLLM 管服务、Ollama 管上手；格式各绑一段——GGUF 绑本地、fp8 绑服务；场景各选一段——个人、团队、生产。把这一课的框架带走：场景 → 引擎 → 格式 → 渠道。以后每次选型，按这四步走一遍，就不会选错。框架比具体名字重要——名字会换，框架不会。</span><span data-en="">This lesson walked through inference-engine selection. First, three wrap-up questions. Question one: what are the three engines? Answer — llama.cpp local lightweight foundation, vLLM server high-concurrency, Ollama one-click start. Question two: how to choose? Answer — first fix the scenario: personal local uses Ollama/llama.cpp, team API and production high-concurrency use vLLM. Question three: how do formats bind? Answer — the GGUF ecosystem binds llama.cpp/Ollama, the fp8 ecosystem binds vLLM; choosing an engine also chooses the format. The selection logic of this lesson can be condensed into one sentence: scenario determines engine, engine determines format, format determines download channel. Personal local, team API, production high-concurrency — three scenarios, three answers, no universal engine. Finally, condense the three questions once more: the three engines each manage a segment — llama.cpp manages local, vLLM manages serving, Ollama manages getting started; the formats each bind a segment — GGUF binds local, fp8 binds serving; the scenarios each choose a segment — personal, team, production. Take away the framework of this lesson: scenario → engine → format → channel. Every time you select in the future, walk through these four steps and you will not choose wrong. The framework is more important than specific names — names change, the framework does not.</span></p><p><span data-zh="">再往前看一步。这一课讲的是「选哪个引擎」，下一课讲「引擎快不起来怎么办」——投机解码与批处理。同一个引擎，用对优化手段，吞吐能翻几倍；用错手段，反而更慢。这一段的动作：把三个收束问题用自己的话各说一遍，说不清的回第 2、3 幕重读。还要提醒一句：引擎生态在快速变化。今天 llama.cpp 支持的格式、明天 vLLM 支持的引擎，都可能更新——选型时查最新文档，别用两年前的经验。这一课的框架（场景→引擎→格式）不会变，具体细节会变。延伸阅读：参见 L4-14 课、参见 D4 课——同一知识链条上的上下游课。</span><span data-en="">One step further: this lesson is about &#39;which engine to choose&#39;; the next lesson is about &#39;what to do when the engine cannot go faster&#39; — speculative decoding and batching. With the same engine, using the right optimization techniques can multiply throughput several times; using the wrong means makes it slower instead. The action for this segment: say the three wrap-up questions in your own words; if any is unclear, re-read sections two and three. One more reminder: the engine ecosystem is changing fast. The formats llama.cpp supports today, the engines vLLM supports tomorrow, may all update — check the latest documentation when selecting, do not use experience from two years ago. The framework of this lesson (scenario → engine → format) will not change; specific details will. Further reading: see lesson L4-14 and lesson D4 — upstream and downstream lessons on the same knowledge chain.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个问题卡片：三个引擎各是什么、怎么选、格式怎么绑</span><span data-en="">Three question cards: what the three engines are, how to choose, how formats bind</span></p><code><span data-zh="">收束三问 + 预告：下一课讲投机解码与批处理，吞吐怎么提</span><span data-en="">Three wrap-up questions + preview: the next lesson covers speculative decoding and batching — how to raise throughput</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">vLLM 比 llama.cpp 高级，所以随便选 vLLM 就行。</span><span data-en="">vLLM is more advanced than llama.cpp, so just choose vLLM.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是高级不高级，是定位不同。vLLM 要 GPU、要部署、要管并发，个人本地跑用 Ollama 或 llama.cpp 更省事。选引擎看场景，不看「高级」。</span><span data-en="">It is not about advanced or not, but different positions. vLLM requires GPU, deployment, and concurrency management; for personal local running, Ollama or llama.cpp is easier. Choose engines by scenario, not by &#39;advanced&#39;.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">GGUF 格式的模型可以用 vLLM 跑。</span><span data-en="">GGUF-format models can run with vLLM.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">GGUF 是 llama.cpp/Ollama 生态的格式，vLLM 主要支持 fp16/int8/fp8。想用 GGUF 就用 llama.cpp/Ollama；想用 vLLM 就找 fp16/fp8 版本。</span><span data-en="">GGUF is the format of the llama.cpp/Ollama ecosystem; vLLM mainly supports fp16/int8/fp8. To use GGUF, use llama.cpp/Ollama; to use vLLM, find fp16/fp8 versions.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">引擎选对了，模型就跑得快，不用管其他优化。</span><span data-en="">If the engine is chosen right, the model runs fast — no need to care about other optimizations.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">引擎只是基础。同一个引擎，投机解码、连续批处理、前缀缓存等优化手段用对了，吞吐能翻几倍；用错了反而更慢。引擎选对只是第一步。</span><span data-en="">The engine is only the foundation. With the same engine, using optimization means like speculative decoding, continuous batching, and prefix caching correctly can multiply throughput several times; using them wrongly makes it slower. Choosing the engine right is only the first step.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Three engines, three positions: llama.cpp local lightweight, vLLM server high-concurrency, Ollama one-click start.</li><li>Choose by scenario first: personal local uses Ollama/llama.cpp, team API and production high-concurrency use vLLM.</li><li>Choosing an engine also chooses the format: the GGUF ecosystem binds llama.cpp/Ollama, the fp8 ecosystem binds vLLM — the two ecosystems have different toolchains.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/llama.cpp/"><span data-zh="">词条：llama.cpp</span><span data-en="">Term: llama.cpp</span></a></li><li><a href="https://learn.specul.com/term/vLLM/"><span data-zh="">词条：vLLM</span><span data-en="">Term: vLLM</span></a></li><li><a href="https://learn.specul.com/term/Ollama/"><span data-zh="">词条：Ollama</span><span data-en="">Term: Ollama</span></a></li><li><a href="https://learn.specul.com/term/GGUF/"><span data-zh="">词条：GGUF</span><span data-en="">Term: GGUF</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener"><span data-zh="">llama.cpp 官方仓库</span><span data-en="">llama.cpp official repository</span></a><small>GitHub · 官方文档</small></li><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener"><span data-zh="">vLLM 官方文档</span><span data-en="">vLLM official documentation</span></a><small>vLLM · 官方文档</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../quantization-i-principles/"><span>← Previous</span><b>Quantization I: principles — how INT8 / INT4 / FP8 compress</b></a>
-    <a class="next" href="../speculative-decoding-and-batching/"><span>Next →</span><b>Speculative decoding and batching: intuition for throughput optimization</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说清三个引擎的定位：llama.cpp 本地轻量、vLLM 服务器高并发、Ollama 一键上手。</span><span data-en="">Explain the positioning of the three engines: llama.cpp local lightweight, vLLM server high-concurrency, Ollama one-click start.</span></li><li><span data-zh="">会按场景选引擎：个人本地、团队 API、生产高并发各选什么。</span><span data-en="">Choose engines by scenario: personal local, team API, production high-concurrency — what to choose for each.</span></li><li><span data-zh="">说清引擎与量化的关系：GGUF 格式与 llama.cpp 生态绑定，选引擎也影响量化格式。</span><span data-en="">Explain the relationship between engines and quantization: the GGUF format is tied to the llama.cpp ecosystem; choosing an engine also affects the quantization format.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/llama.cpp/" rel="noopener"><span data-zh="">llama.cpp</span><span data-en="">llama.cpp</span></a><small><span data-zh="">在普通电脑上跑大模型的主流开源引擎，CPU 也能跑。</span><span data-en="">The mainstream open-source engine for running large models on ordinary computers; CPU works too.</span></small></li><li><a href="https://learn.specul.com/term/vLLM/" rel="noopener"><span data-zh="">vLLM</span><span data-en="">vLLM</span></a><small><span data-zh="">在服务器上高并发跑模型的服务引擎。</span><span data-en="">A serving engine for running models with high concurrency on servers.</span></small></li><li><a href="https://learn.specul.com/term/Ollama/" rel="noopener"><span data-zh="">Ollama</span><span data-en="">Ollama</span></a><small><span data-zh="">一条命令就在自己电脑上跑起开源模型的工具。</span><span data-en="">A tool that runs open-source models on your own computer with one command.</span></small></li><li><a href="https://learn.specul.com/term/GGUF/" rel="noopener"><span data-zh="">GGUF</span><span data-en="">GGUF</span></a><small><span data-zh="">本地跑模型的事实标准文件格式，llama.cpp 生态几乎只认它。</span><span data-en="">The de facto standard file format for running models locally; the llama.cpp ecosystem almost only recognizes it.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">三个名字，三种定位</span><span data-en="">Three names, three positions</span></a><a href="#s1"><i>02</i><span data-zh="">llama.cpp：本地部署的底座</span><span data-en="">llama.cpp: the foundation of local deployment</span></a><a href="#s2"><i>03</i><span data-zh="">vLLM：服务器上的高并发</span><span data-en="">vLLM: high concurrency on servers</span></a><a href="#s3"><i>04</i><span data-zh="">动手：按需求匹配引擎</span><span data-en="">Hands-on: match engines by requirement</span></a><a href="#s4"><i>05</i><span data-zh="">引擎与量化：格式绑定</span><span data-en="">Engines and quantization: format binding</span></a><a href="#s5"><i>06</i><span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and the next step</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L4-13">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+  匹配度: {'llama.cpp': 0, 'vLLM': 3, 'Ollama': 0} | 推荐: vLLM</code></div></div>
+<div class="ch-visual"><b>Visual cue</b><p>A matching table: the best engine and match degree for each of the three scenarios</p><code>Personal local → Ollama / llama.cpp; team API → vLLM; production high-concurrency → vLLM</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚙</span> Engines and quantization: format binding</h2></header>
+<div class="ch-body"><p>Choosing an engine also chooses the quantization format. Both llama.cpp and Ollama bind GGUF — most community quantized versions are GGUF, download and use; vLLM binds fp16/int8/fp8 — serving scenarios usually use full precision or low-bit quantization, not GGUF. So 'choosing an engine' and 'choosing a quantization format' are bound: if you want the GGUF ecosystem, you must use llama.cpp/Ollama; if you want fp8 high concurrency, you must use vLLM. One more common confusion to clarify: GGUF is not a "quantization algorithm" but a "file format". It packages model structure, quantization parameters, and vocabulary in one file; llama.cpp reads it and runs. So GGUF and llama.cpp are a "format and engine" binding relationship, not a competitive one. One more trend to clarify: the wall of format binding is becoming lower. The vLLM community has started to support GGUF import, and llama.cpp is also exploring more formats — but at this stage, "GGUF belongs to llama.cpp, fp8 belongs to vLLM" is still the most stable selection guideline.</p><p>This is also why local deployment and large-model serving are two ecosystems: local deployment revolves around GGUF + llama.cpp/Ollama, download a quantized version and run; large-model serving revolves around fp16/fp8 + vLLM, deploy yourself and manage concurrency yourself. The two ecosystems' toolchains, model sources, and optimization directions all differ — before choosing an engine, think clearly about which ecosystem you are in. The same applies on the vLLM side: it mainly consumes fp16/int8/fp8 models, these formats come from original Hugging Face models or dedicated quantization releases. The two ecosystems have different model sources: GGUF from community quantization, fp16/fp8 from official or semi-official — even the download channels differ. One more practical issue to clarify: if the model you downloaded only has a GGUF version, but you can only use vLLM — then you must find the original fp16 version and quantize it yourself, or switch engines. When formats do not match, either switch formats or switch engines — there is no third path.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A chain diagram: llama.cpp bound to GGUF, vLLM bound to fp16/int8/fp8, Ollama bound to GGUF</p><code>Choosing an engine also chooses the quantization format: the GGUF ecosystem binds llama.cpp/Ollama, the fp8 ecosystem binds vLLM</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: three questions and the next step</h2></header>
+<div class="ch-body"><p>This lesson walked through inference-engine selection. First, three wrap-up questions. Question one: what are the three engines? Answer — llama.cpp local lightweight foundation, vLLM server high-concurrency, Ollama one-click start. Question two: how to choose? Answer — first fix the scenario: personal local uses Ollama/llama.cpp, team API and production high-concurrency use vLLM. Question three: how do formats bind? Answer — the GGUF ecosystem binds llama.cpp/Ollama, the fp8 ecosystem binds vLLM; choosing an engine also chooses the format. The selection logic of this lesson can be condensed into one sentence: scenario determines engine, engine determines format, format determines download channel. Personal local, team API, production high-concurrency — three scenarios, three answers, no universal engine. Finally, condense the three questions once more: the three engines each manage a segment — llama.cpp manages local, vLLM manages serving, Ollama manages getting started; the formats each bind a segment — GGUF binds local, fp8 binds serving; the scenarios each choose a segment — personal, team, production. Take away the framework of this lesson: scenario → engine → format → channel. Every time you select in the future, walk through these four steps and you will not choose wrong. The framework is more important than specific names — names change, the framework does not.</p><p>One step further: this lesson is about 'which engine to choose'; the next lesson is about 'what to do when the engine cannot go faster' — speculative decoding and batching. With the same engine, using the right optimization techniques can multiply throughput several times; using the wrong means makes it slower instead. The action for this segment: say the three wrap-up questions in your own words; if any is unclear, re-read sections two and three. One more reminder: the engine ecosystem is changing fast. The formats llama.cpp supports today, the engines vLLM supports tomorrow, may all update — check the latest documentation when selecting, do not use experience from two years ago. The framework of this lesson (scenario → engine → format) will not change; specific details will. Further reading: see lesson L4-14 and lesson D4 — upstream and downstream lessons on the same knowledge chain.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three question cards: what the three engines are, how to choose, how formats bind</p><code>Three wrap-up questions + preview: the next lesson covers speculative decoding and batching — how to raise throughput</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× vLLM is more advanced than llama.cpp, so just choose vLLM.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>It is not about advanced or not, but different positions. vLLM requires GPU, deployment, and concurrency management; for personal local running, Ollama or llama.cpp is easier. Choose engines by scenario, not by 'advanced'.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× GGUF-format models can run with vLLM.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>GGUF is the format of the llama.cpp/Ollama ecosystem; vLLM mainly supports fp16/int8/fp8. To use GGUF, use llama.cpp/Ollama; to use vLLM, find fp16/fp8 versions.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× If the engine is chosen right, the model runs fast — no need to care about other optimizations.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>The engine is only the foundation. With the same engine, using optimization means like speculative decoding, continuous batching, and prefix caching correctly can multiply throughput several times; using them wrongly makes it slower. Choosing the engine right is only the first step.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>三个引擎三种定位：llama.cpp 本地轻量、vLLM 服务器高并发、Ollama 一键上手。</li><li>选型先看场景：个人本地用 Ollama/llama.cpp，团队 API 与生产高并发用 vLLM。</li><li>选引擎也选格式：GGUF 生态绑 llama.cpp/Ollama，fp8 生态绑 vLLM，两套生态工具链不同。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/llama.cpp/">Term: llama.cpp</a></li><li><a href="https://learn.specul.com/en/term/vLLM/">Term: vLLM</a></li><li><a href="https://learn.specul.com/en/term/Ollama/">Term: Ollama</a></li><li><a href="https://learn.specul.com/en/term/GGUF/">Term: GGUF</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp official repository</a><small>GitHub · 官方文档</small></li><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener">vLLM official documentation</a><small>vLLM · 官方文档</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/quantization-i-principles/"><span>← 上一课</span><b>量化 I：原理——INT8 / INT4 / FP8 怎么压</b></a>
+<a class="next" href="/en/course/speculative-decoding-and-batching/"><span>下一课 →</span><b>投机解码与批处理：吞吐优化直觉</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the positioning of the three engines: llama.cpp local lightweight, vLLM server high-concurrency, Ollama one-click start.</li><li>Choose engines by scenario: personal local, team API, production high-concurrency — what to choose for each.</li><li>Explain the relationship between engines and quantization: the GGUF format is tied to the llama.cpp ecosystem; choosing an engine also affects the quantization format.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/llama.cpp/" rel="noopener">llama.cpp</a><small>The mainstream open-source engine for running large models on ordinary computers; CPU works too.</small></li><li><a href="https://learn.specul.com/en/term/vLLM/" rel="noopener">vLLM</a><small>A serving engine for running models with high concurrency on servers.</small></li><li><a href="https://learn.specul.com/en/term/Ollama/" rel="noopener">Ollama</a><small>A tool that runs open-source models on your own computer with one command.</small></li><li><a href="https://learn.specul.com/en/term/GGUF/" rel="noopener">GGUF</a><small>The de facto standard file format for running models locally; the llama.cpp ecosystem almost only recognizes it.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Three names, three positions</a><a href="#s1"><i>02</i>llama.cpp: the foundation of local deployment</a><a href="#s2"><i>03</i>vLLM: high concurrency on servers</a><a href="#s3"><i>04</i>Hands-on: match engines by requirement</a><a href="#s4"><i>05</i>Engines and quantization: format binding</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
+<button class="mark-btn" data-mark="L4-13" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -354,18 +343,17 @@ for name, req in scenarios:
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

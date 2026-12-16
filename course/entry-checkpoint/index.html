@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -137,9 +137,8 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/entry-checkpoint/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/entry-checkpoint/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/entry-checkpoint/" hreflang="x-default" rel="alternate"/></head>
+</head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/" title="投机取巧">
@@ -203,96 +202,86 @@
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
-  <section class="course-hero">
-    <div class="kicker">L04 · <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
-    <h1><span data-zh="">进门自测：十道题分清概念</span><span data-en="">Entry checkpoint: ten questions to sort out the basics</span></h1>
-    <p class="deck"><span data-zh="">前四课讲完了分层、分词和提示。这里用站内「半小时入门」的十道原题做一次自检：先自己答，再看参考答案和回看的词条。</span><span data-en="">The first four lessons covered layers, tokens and prompts. Here are the ten questions from the site&#39;s Half-Hour Primer: answer them first, then read the reference answers and the linked terms.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>10</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">怎么用这一课</span><span data-en="">How to use this lesson</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">先不要翻答案。把十道题当作口头题，用自己的话说一遍；说不清的地方，就是还没真正学会的地方。</span><span data-en="">Do not peek at the answers first. Treat the ten questions as oral prompts and answer them out loud in your own words. Where you stumble is where the learning has not landed yet.</span></p><p><span data-zh="">这份自测直接取自站内「半小时入门」路线，答案和回看词条也保持一致，方便你把课程和原有路线对上。</span><span data-en="">This check is taken directly from the site&#39;s Half-Hour Primer route, with the same answers and review links, so you can line the course up with the existing route.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张十格答题卡，前几格已勾选。</span><span data-en="">A ten-cell answer sheet with a few cells already ticked.</span></p><code><span data-zh="">先自己答，再看答案</span><span data-en="">answer first, then check</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">第一组：它怎么学会的</span><span data-en="">Group one: how it learned</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">机器学习、深度学习、大模型是包含关系，不是并列关系。模型通过训练调整参数，推理时再根据输入生成输出。</span><span data-en="">Machine learning, deep learning and large models nest inside one another; they are not peers. Training adjusts parameters; inference generates output from input.</span></p><p><span data-zh="">生成式模型的输出是新生成的 token 序列，分类模型只在固定标签里选。输出目标不同，风险也不同。</span><span data-en="">A generative model emits a newly sampled token sequence; a classifier picks from fixed labels. Different output goals bring different risks.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个同心圆：机器学习、深度学习、大模型。</span><span data-en="">Three concentric circles: machine learning, deep learning, large models.</span></p><code><span data-zh="">训练改参数，推理用参数</span><span data-en="">training changes parameters; inference uses them</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">第二组：长度与账单</span><span data-en="">Group two: length and billing</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">长度和账单通常按 token 算，而不是按中文字数或提问次数。服务商一般把输入与输出分开统计，具体规则看产品说明。</span><span data-en="">Length and billing usually count tokens, not characters or question count. Providers commonly count input and output separately; the product defines the exact rules.</span></p><p><span data-zh="">把窗口从 8k 扩到 128k，能放进去的内容变多，但计算与缓存的存储也随长度增长，成本和延迟通常上升。</span><span data-en="">Growing a window from 8k to 128k lets more text fit, but computation and cache storage grow with length, so cost and latency usually rise.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两根预算条，8k 与 128k 对比，后者明显更宽也更重。</span><span data-en="">Two budget bars, 8k and 128k; the latter is wider and heavier.</span></p><code><span data-zh="">窗口更大 ≠ 每行都更有效</span><span data-en="">bigger window ≠ every line used well</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">第三组：模型与产品</span><span data-en="">Group three: model and product</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">模型是生成内容的部件，产品还包括界面、检索、存储和权限。聊天网站是产品，它接入的语言模型只是其中一个部件。</span><span data-en="">The model is the content-generating part; the product also has an interface, retrieval, storage and permissions. A chat site is a product; its language model is one component.</span></p><p><span data-zh="">聊天机器人主要生成回答；Agent 还会规划步骤、调用工具、读取结果并继续行动，并可能产生副作用。</span><span data-en="">A chatbot mainly produces replies; an agent plans steps, calls tools, reads results and keeps acting, and can produce side effects.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左侧一个回答气泡，右侧一条带工具图标的多步路径。</span><span data-en="">A single answer bubble on the left, a multi-step path with tool icons on the right.</span></p><code><span data-zh="">会回答 ≠ 会行动</span><span data-en="">answering ≠ acting</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">第四组：边界与核对</span><span data-en="">Group four: boundaries and checking</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">流畅只说明预测下一个 token 做得好，不保证每个断言有来源。数字、日期、引文和承诺要回到原始资料核对。</span><span data-en="">Fluency shows skill at predicting the next token, not that every claim has a source. Numbers, dates, quotations and commitments need checking against original material.</span></p><p><span data-zh="">同一句提示两次输出可能不同：温度、随机种子、服务端批处理、模型版本和上下文变化都会影响结果。要复现就得固定设置并记录版本。</span><span data-en="">One prompt can produce different outputs: temperature, seeds, server batching, model version and context all matter. Reproducibility needs pinned settings and recorded versions.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一个问题分出两条略有不同的答案路径，旁边列出影响因素。</span><span data-en="">One question leads to two slightly different answers, with influencing factors listed beside them.</span></p><code><span data-zh="">流畅 ≠ 正确，同提示 ≠ 同输出</span><span data-en="">fluent ≠ correct; same prompt ≠ same output</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">对完答案之后</span><span data-en="">After checking your answers</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">答错的题不要只是看一遍答案，点进每题对应的术语页，把那一段读完，再用自己的话复述一次。</span><span data-en="">For a wrong answer, do not just read the answer: open the linked term page, read that section and restate it in your own words.</span></p><p><span data-zh="">四道关卡走完，你就具备进入第二段的资格：知道它什么时候会错，也知道怎么核对。</span><span data-en="">Clear these four gates and you are ready for stage two: knowing when it can be wrong and how to check.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">四道门依次点亮，最后一扇通往下一段。</span><span data-en="">Four gates light up in turn; the last opens onto the next stage.</span></p><code><span data-zh="">下一课：它为什么会一本正经地错</span><span data-en="">Next: why it sounds right while being wrong</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">自测只是背名词，答不出来不影响使用。</span><span data-en="">The check is just memorising terms; failing it does not matter.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">概念混淆会直接导致误用：把产品能力当模型能力，或把流畅当正确。</span><span data-en="">Confused concepts cause real misuse: treating product features as model abilities, or fluency as correctness.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">机器学习、深度学习、大模型是三种并列方案。</span><span data-en="">Machine learning, deep learning and large models are three parallel options.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">它们是层层包含的关系：大模型属于深度学习，深度学习属于机器学习。</span><span data-en="">They nest: large models are a kind of deep learning, which is a kind of machine learning.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">窗口越大越好，成本不变。</span><span data-en="">A bigger window is always better and costs the same.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">更长输入带来更多计算与缓存开销，且不是每个位置都被有效利用。</span><span data-en="">Longer inputs cost more computation and cache, and not every position is used equally well.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>机器学习 ⊃ 深度学习 ⊃ 大模型，三者不是并列。</li><li>长度与计费看 token；窗口变长，成本和延迟通常上升。</li><li>流畅不等于正确，同提示也不保证同输出。</li></ul></div>
-      <h2 class="block-title">自测</h2><details class="quiz"><summary>1. 向外行解释：大模型是怎么「学会」的，为什么按 Token 计费</summary><p>训练用样本调整模型参数，推理时依据输入生成输出。Token 是处理文本的单位；服务商通常分别统计输入与输出的用量，具体收费规则看产品说明。</p><small>回看：Token</small></details><details class="quiz"><summary>2. 说清「AI 产品」和「AI 模型」的区别，各举一个例子</summary><p>模型是生成或处理内容的核心；产品还包括界面、检索、存储和权限。例如，一个聊天网站是产品，它接入的语言模型是其中一个部件。</p><small>回看：AI 产品 vs AI 模型</small></details><details class="quiz"><summary>3. 说出大模型至少一件明确做不到的事</summary><p>没有可靠资料或相应工具时，模型不能保证给出最新事实，也不能仅凭流畅的回答证明内容正确。可举一个需要核对原始出处的例子。</p><small>回看：能力边界</small></details><details class="quiz"><summary>4. 机器学习、深度学习、大模型三者是什么关系？</summary><p>机器学习是让模型从数据中找规律的总称；深度学习是用多层神经网络做这件事；大模型通常指参数规模很大、以 Transformer 为主的深度学习模型。大模型不是机器学习的全部，也不等于某个产品。</p><small>回看：机器学习</small></details><details class="quiz"><summary>5. 把上下文窗口从 8k 扩到 128k，为什么成本和延迟通常会上升？</summary><p>模型要处理更多 token，注意力和缓存的计算/存储随长度增长；服务端还要为更长请求预留显存与带宽。窗口变大只说明能放更多输入，不代表每个位置都同样被有效利用。</p><small>回看：上下文窗口</small></details><details class="quiz"><summary>6. 生成式 AI 与只做分类的模型，输出目标有什么根本不同？</summary><p>分类模型输出有限标签上的概率；生成式模型输出 token 序列的分布，需要逐词采样。后者能写新内容，也带来事实不一致和不可复现的风险。</p><small>回看：生成式 AI</small></details><details class="quiz"><summary>7. AI Agent 与聊天机器人最大的区别是什么？各举一个任务。</summary><p>聊天机器人主要生成回答；Agent 还会规划步骤、调用工具、读取结果并继续行动。比如问答是聊天；查库存、改工单、发邮件则是 Agent 任务。是否自主调用工具与承担副作用，是分界线。</p><small>回看：AI Agent 与聊天机器人的区别</small></details><details class="quiz"><summary>8. 为什么「回答很流畅」不能当作正确性的证据？</summary><p>流畅只说明语言模型在预测下一个 token 上表现好，不保证每个断言有来源。核对要回到原始资料，尤其是数字、日期、引文和承诺。</p><small>回看：能力边界</small></details><details class="quiz"><summary>9. 同一句提示，为什么两次输出可能不同？</summary><p>生成时通常按概率采样，温度、随机种子和服务端批处理都会影响结果；模型版本或上下文变化也会改变输出。需要可复现时，要固定设置并记录版本。</p><small>回看：生成式 AI</small></details><details class="quiz"><summary>10. 拿到一个 AI 产品页，先用哪三个问题判断它是否适合？</summary><p>一问任务与验收标准是否能被它覆盖；二问数据去哪里、是否留存或跨境；三问总成本、许可和退出方式。先答这三题，再看演示效果。</p><small>回看：AI 产品 vs AI 模型</small></details>
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/path/quick-start/"><span data-zh="">路线：半小时入门</span><span data-en="">Route: The Half-Hour Primer</span></a></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%90%91%20AI%20%E6%8F%90%E9%97%AE/"><span data-zh="">指南：怎么向 AI 提问</span><span data-en="">Guide: how to ask AI</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/path/quick-start/" rel="noopener"><span data-zh="">站内路线：半小时入门（原题与答案）</span><span data-en="">Internal route: Half-Hour Primer (questions and answers)</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/Token/" rel="noopener"><span data-zh="">站内术语：Token</span><span data-en="">Internal term: Token</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">站内术语：能力边界</span><span data-en="">Internal term: capability boundary</span></a><small>学 AI · internal</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../clear-prompts/"><span>← 上一课</span><b>提示词怎么把话说清楚</b></a>
-    <a class="next" href="../confident-errors/"><span>下一课 →</span><b>它为什么会一本正经地错</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">向外行解释大模型怎么学会、为什么按 token 计费。</span><span data-en="">Explain to a newcomer how a large model learns and why billing counts tokens.</span></li><li><span data-zh="">分清模型、产品、能力边界这三个概念。</span><span data-en="">Tell apart model, product and capability boundary.</span></li><li><span data-zh="">找出自己还没弄清的概念，回到对应词条补齐。</span><span data-en="">Find the concepts you are still shaky on and go back to the matching term pages.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/Token/" rel="noopener"><span data-zh="">Token</span><span data-en="">Token</span></a><small><span data-zh="">文本被切成的片段，长度与计费按它算。</span><span data-en="">Pieces of text; length and billing are measured in them.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/" rel="noopener"><span data-zh="">上下文窗口</span><span data-en="">Context window</span></a><small><span data-zh="">一次能看见的 token 上限。</span><span data-en="">The token ceiling for one look.</span></small></li><li><a href="https://learn.specul.com/term/AI%20Agent%20%E4%B8%8E%E8%81%8A%E5%A4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="noopener"><span data-zh="">AI Agent 与聊天机器人的区别</span><span data-en="">Agent vs chatbot</span></a><small><span data-zh="">会不会规划、调用工具并承担副作用，是分界线。</span><span data-en="">Planning, tool use and side effects draw the line.</span></small></li><li><a href="https://learn.specul.com/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">能力边界</span><span data-en="">Capability boundary</span></a><small><span data-zh="">给定条件下确实做不到或不能保证的部分。</span><span data-en="">What cannot be done or guaranteed under given conditions.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">怎么用这一课</span><span data-en="">How to use this lesson</span></a><a href="#s1"><i>02</i><span data-zh="">第一组：它怎么学会的</span><span data-en="">Group one: how it learned</span></a><a href="#s2"><i>03</i><span data-zh="">第二组：长度与账单</span><span data-en="">Group two: length and billing</span></a><a href="#s3"><i>04</i><span data-zh="">第三组：模型与产品</span><span data-en="">Group three: model and product</span></a><a href="#s4"><i>05</i><span data-zh="">第四组：边界与核对</span><span data-en="">Group four: boundaries and checking</span></a><a href="#s5"><i>06</i><span data-zh="">对完答案之后</span><span data-en="">After checking your answers</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L04">标记为已学完</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
+<section class="course-hero">
+<div class="kicker">L04 · <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
+<h1><span data-zh="">进门自测：十道题分清概念</span><span data-en="">Entry checkpoint: ten questions to sort out the basics</span></h1>
+<p class="deck"><span data-zh="">前四课讲完了分层、分词和提示。这里用站内「半小时入门」的十道原题做一次自检：先自己答，再看参考答案和回看的词条。</span><span data-en="">The first four lessons covered layers, tokens and prompts. Here are the ten questions from the site's Half-Hour Primer: answer them first, then read the reference answers and the linked terms.</span></p>
+<div class="meta-row">
+<span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>10</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
+<span class="meta-pill"><span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></span>
+</div>
+</section>
+<div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">怎么用这一课</span><span data-en="">How to use this lesson</span></h2></header>
+<div class="ch-body"><p><span data-zh="">先不要翻答案。把十道题当作口头题，用自己的话说一遍；说不清的地方，就是还没真正学会的地方。</span><span data-en="">Do not peek at the answers first. Treat the ten questions as oral prompts and answer them out loud in your own words. Where you stumble is where the learning has not landed yet.</span></p><p><span data-zh="">这份自测直接取自站内「半小时入门」路线，答案和回看词条也保持一致，方便你把课程和原有路线对上。</span><span data-en="">This check is taken directly from the site's Half-Hour Primer route, with the same answers and review links, so you can line the course up with the existing route.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张十格答题卡，前几格已勾选。</span><span data-en="">A ten-cell answer sheet with a few cells already ticked.</span></p><code><span data-zh="">先自己答，再看答案</span><span data-en="">answer first, then check</span></code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">第一组：它怎么学会的</span><span data-en="">Group one: how it learned</span></h2></header>
+<div class="ch-body"><p><span data-zh="">机器学习、深度学习、大模型是包含关系，不是并列关系。模型通过训练调整参数，推理时再根据输入生成输出。</span><span data-en="">Machine learning, deep learning and large models nest inside one another; they are not peers. Training adjusts parameters; inference generates output from input.</span></p><p><span data-zh="">生成式模型的输出是新生成的 token 序列，分类模型只在固定标签里选。输出目标不同，风险也不同。</span><span data-en="">A generative model emits a newly sampled token sequence; a classifier picks from fixed labels. Different output goals bring different risks.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个同心圆：机器学习、深度学习、大模型。</span><span data-en="">Three concentric circles: machine learning, deep learning, large models.</span></p><code><span data-zh="">训练改参数，推理用参数</span><span data-en="">training changes parameters; inference uses them</span></code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">第二组：长度与账单</span><span data-en="">Group two: length and billing</span></h2></header>
+<div class="ch-body"><p><span data-zh="">长度和账单通常按 token 算，而不是按中文字数或提问次数。服务商一般把输入与输出分开统计，具体规则看产品说明。</span><span data-en="">Length and billing usually count tokens, not characters or question count. Providers commonly count input and output separately; the product defines the exact rules.</span></p><p><span data-zh="">把窗口从 8k 扩到 128k，能放进去的内容变多，但计算与缓存的存储也随长度增长，成本和延迟通常上升。</span><span data-en="">Growing a window from 8k to 128k lets more text fit, but computation and cache storage grow with length, so cost and latency usually rise.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两根预算条，8k 与 128k 对比，后者明显更宽也更重。</span><span data-en="">Two budget bars, 8k and 128k; the latter is wider and heavier.</span></p><code><span data-zh="">窗口更大 ≠ 每行都更有效</span><span data-en="">bigger window ≠ every line used well</span></code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">第三组：模型与产品</span><span data-en="">Group three: model and product</span></h2></header>
+<div class="ch-body"><p><span data-zh="">模型是生成内容的部件，产品还包括界面、检索、存储和权限。聊天网站是产品，它接入的语言模型只是其中一个部件。</span><span data-en="">The model is the content-generating part; the product also has an interface, retrieval, storage and permissions. A chat site is a product; its language model is one component.</span></p><p><span data-zh="">聊天机器人主要生成回答；Agent 还会规划步骤、调用工具、读取结果并继续行动，并可能产生副作用。</span><span data-en="">A chatbot mainly produces replies; an agent plans steps, calls tools, reads results and keeps acting, and can produce side effects.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左侧一个回答气泡，右侧一条带工具图标的多步路径。</span><span data-en="">A single answer bubble on the left, a multi-step path with tool icons on the right.</span></p><code><span data-zh="">会回答 ≠ 会行动</span><span data-en="">answering ≠ acting</span></code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">第四组：边界与核对</span><span data-en="">Group four: boundaries and checking</span></h2></header>
+<div class="ch-body"><p><span data-zh="">流畅只说明预测下一个 token 做得好，不保证每个断言有来源。数字、日期、引文和承诺要回到原始资料核对。</span><span data-en="">Fluency shows skill at predicting the next token, not that every claim has a source. Numbers, dates, quotations and commitments need checking against original material.</span></p><p><span data-zh="">同一句提示两次输出可能不同：温度、随机种子、服务端批处理、模型版本和上下文变化都会影响结果。要复现就得固定设置并记录版本。</span><span data-en="">One prompt can produce different outputs: temperature, seeds, server batching, model version and context all matter. Reproducibility needs pinned settings and recorded versions.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一个问题分出两条略有不同的答案路径，旁边列出影响因素。</span><span data-en="">One question leads to two slightly different answers, with influencing factors listed beside them.</span></p><code><span data-zh="">流畅 ≠ 正确，同提示 ≠ 同输出</span><span data-en="">fluent ≠ correct; same prompt ≠ same output</span></code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">对完答案之后</span><span data-en="">After checking your answers</span></h2></header>
+<div class="ch-body"><p><span data-zh="">答错的题不要只是看一遍答案，点进每题对应的术语页，把那一段读完，再用自己的话复述一次。</span><span data-en="">For a wrong answer, do not just read the answer: open the linked term page, read that section and restate it in your own words.</span></p><p><span data-zh="">四道关卡走完，你就具备进入第二段的资格：知道它什么时候会错，也知道怎么核对。</span><span data-en="">Clear these four gates and you are ready for stage two: knowing when it can be wrong and how to check.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">四道门依次点亮，最后一扇通往下一段。</span><span data-en="">Four gates light up in turn; the last opens onto the next stage.</span></p><code><span data-zh="">下一课：它为什么会一本正经地错</span><span data-en="">Next: why it sounds right while being wrong</span></code></div>
+</section>
+<h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">自测只是背名词，答不出来不影响使用。</span><span data-en="">The check is just memorising terms; failing it does not matter.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">概念混淆会直接导致误用：把产品能力当模型能力，或把流畅当正确。</span><span data-en="">Confused concepts cause real misuse: treating product features as model abilities, or fluency as correctness.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">机器学习、深度学习、大模型是三种并列方案。</span><span data-en="">Machine learning, deep learning and large models are three parallel options.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">它们是层层包含的关系：大模型属于深度学习，深度学习属于机器学习。</span><span data-en="">They nest: large models are a kind of deep learning, which is a kind of machine learning.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">窗口越大越好，成本不变。</span><span data-en="">A bigger window is always better and costs the same.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">更长输入带来更多计算与缓存开销，且不是每个位置都被有效利用。</span><span data-en="">Longer inputs cost more computation and cache, and not every position is used equally well.</span></p></div>
+</div></div>
+<h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>机器学习 ⊃ 深度学习 ⊃ 大模型，三者不是并列。</li><li>长度与计费看 token；窗口变长，成本和延迟通常上升。</li><li>流畅不等于正确，同提示也不保证同输出。</li></ul></div>
+<h2 class="block-title">自测</h2><details class="quiz"><summary>1. 向外行解释：大模型是怎么「学会」的，为什么按 Token 计费</summary><p>训练用样本调整模型参数，推理时依据输入生成输出。Token 是处理文本的单位；服务商通常分别统计输入与输出的用量，具体收费规则看产品说明。</p><small>回看：Token</small></details><details class="quiz"><summary>2. 说清「AI 产品」和「AI 模型」的区别，各举一个例子</summary><p>模型是生成或处理内容的核心；产品还包括界面、检索、存储和权限。例如，一个聊天网站是产品，它接入的语言模型是其中一个部件。</p><small>回看：AI 产品 vs AI 模型</small></details><details class="quiz"><summary>3. 说出大模型至少一件明确做不到的事</summary><p>没有可靠资料或相应工具时，模型不能保证给出最新事实，也不能仅凭流畅的回答证明内容正确。可举一个需要核对原始出处的例子。</p><small>回看：能力边界</small></details><details class="quiz"><summary>4. 机器学习、深度学习、大模型三者是什么关系？</summary><p>机器学习是让模型从数据中找规律的总称；深度学习是用多层神经网络做这件事；大模型通常指参数规模很大、以 Transformer 为主的深度学习模型。大模型不是机器学习的全部，也不等于某个产品。</p><small>回看：机器学习</small></details><details class="quiz"><summary>5. 把上下文窗口从 8k 扩到 128k，为什么成本和延迟通常会上升？</summary><p>模型要处理更多 token，注意力和缓存的计算/存储随长度增长；服务端还要为更长请求预留显存与带宽。窗口变大只说明能放更多输入，不代表每个位置都同样被有效利用。</p><small>回看：上下文窗口</small></details><details class="quiz"><summary>6. 生成式 AI 与只做分类的模型，输出目标有什么根本不同？</summary><p>分类模型输出有限标签上的概率；生成式模型输出 token 序列的分布，需要逐词采样。后者能写新内容，也带来事实不一致和不可复现的风险。</p><small>回看：生成式 AI</small></details><details class="quiz"><summary>7. AI Agent 与聊天机器人最大的区别是什么？各举一个任务。</summary><p>聊天机器人主要生成回答；Agent 还会规划步骤、调用工具、读取结果并继续行动。比如问答是聊天；查库存、改工单、发邮件则是 Agent 任务。是否自主调用工具与承担副作用，是分界线。</p><small>回看：AI Agent 与聊天机器人的区别</small></details><details class="quiz"><summary>8. 为什么「回答很流畅」不能当作正确性的证据？</summary><p>流畅只说明语言模型在预测下一个 token 上表现好，不保证每个断言有来源。核对要回到原始资料，尤其是数字、日期、引文和承诺。</p><small>回看：能力边界</small></details><details class="quiz"><summary>9. 同一句提示，为什么两次输出可能不同？</summary><p>生成时通常按概率采样，温度、随机种子和服务端批处理都会影响结果；模型版本或上下文变化也会改变输出。需要可复现时，要固定设置并记录版本。</p><small>回看：生成式 AI</small></details><details class="quiz"><summary>10. 拿到一个 AI 产品页，先用哪三个问题判断它是否适合？</summary><p>一问任务与验收标准是否能被它覆盖；二问数据去哪里、是否留存或跨境；三问总成本、许可和退出方式。先答这三题，再看演示效果。</p><small>回看：AI 产品 vs AI 模型</small></details>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/path/quick-start/"><span data-zh="">路线：半小时入门</span><span data-en="">Route: The Half-Hour Primer</span></a></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%90%91%20AI%20%E6%8F%90%E9%97%AE/"><span data-zh="">指南：怎么向 AI 提问</span><span data-en="">Guide: how to ask AI</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/path/quick-start/" rel="noopener"><span data-zh="">站内路线：半小时入门（原题与答案）</span><span data-en="">Internal route: Half-Hour Primer (questions and answers)</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/Token/" rel="noopener"><span data-zh="">站内术语：Token</span><span data-en="">Internal term: Token</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">站内术语：能力边界</span><span data-en="">Internal term: capability boundary</span></a><small>学 AI · internal</small></li></ul>
+<div class="lesson-nav">
+<a href="../clear-prompts/"><span>← 上一课</span><b>提示词怎么把话说清楚</b></a>
+<a class="next" href="../confident-errors/"><span>下一课 →</span><b>它为什么会一本正经地错</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">向外行解释大模型怎么学会、为什么按 token 计费。</span><span data-en="">Explain to a newcomer how a large model learns and why billing counts tokens.</span></li><li><span data-zh="">分清模型、产品、能力边界这三个概念。</span><span data-en="">Tell apart model, product and capability boundary.</span></li><li><span data-zh="">找出自己还没弄清的概念，回到对应词条补齐。</span><span data-en="">Find the concepts you are still shaky on and go back to the matching term pages.</span></li></ol></div>
+<div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/Token/" rel="noopener"><span data-zh="">Token</span><span data-en="">Token</span></a><small><span data-zh="">文本被切成的片段，长度与计费按它算。</span><span data-en="">Pieces of text; length and billing are measured in them.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/" rel="noopener"><span data-zh="">上下文窗口</span><span data-en="">Context window</span></a><small><span data-zh="">一次能看见的 token 上限。</span><span data-en="">The token ceiling for one look.</span></small></li><li><a href="https://learn.specul.com/term/AI%20Agent%20%E4%B8%8E%E8%81%8A%E5%A4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="noopener"><span data-zh="">AI Agent 与聊天机器人的区别</span><span data-en="">Agent vs chatbot</span></a><small><span data-zh="">会不会规划、调用工具并承担副作用，是分界线。</span><span data-en="">Planning, tool use and side effects draw the line.</span></small></li><li><a href="https://learn.specul.com/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">能力边界</span><span data-en="">Capability boundary</span></a><small><span data-zh="">给定条件下确实做不到或不能保证的部分。</span><span data-en="">What cannot be done or guaranteed under given conditions.</span></small></li></ul></div>
+<div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">怎么用这一课</span><span data-en="">How to use this lesson</span></a><a href="#s1"><i>02</i><span data-zh="">第一组：它怎么学会的</span><span data-en="">Group one: how it learned</span></a><a href="#s2"><i>03</i><span data-zh="">第二组：长度与账单</span><span data-en="">Group two: length and billing</span></a><a href="#s3"><i>04</i><span data-zh="">第三组：模型与产品</span><span data-en="">Group three: model and product</span></a><a href="#s4"><i>05</i><span data-zh="">第四组：边界与核对</span><span data-en="">Group four: boundaries and checking</span></a><a href="#s5"><i>06</i><span data-zh="">对完答案之后</span><span data-en="">After checking your answers</span></a></div>
+<button class="mark-btn" data-mark="L04" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -333,7 +322,6 @@
 <a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

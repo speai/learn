@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Data recipe: mixing, synthesis, and the data flywheel | AI Course</title>
-<meta content="The architecture is set and hyperparameters tuned — how to allocate the data? This lesson covers three data-recipe things: data mixing (general + domain proportions), synthetic data (using large models to create training data), and the data flywheel (data backflow after launch) — plus a toy demo of mixing proportions, synthetic scale, and flywheel effects." name="description"/>
+<title>Data recipe: mixing, synthesis, and the data flywheel |…</title>
+<meta content="： 、 ，10-30% ， —— 。 ： 、 ， —— 、 、 。 ： 、 、 —— ， 。" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/data-recipe/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Data recipe: mixing, synthesis, and the data flywheel | AI Course" property="og:title"/>
-<meta content="The architecture is set and hyperparameters tuned — how to allocate the data? This lesson covers three data-recipe things: data mixing (general + domain proportions), synthetic data (using large models to create training data), and the data flywheel (data backflow after launch) — plus a toy demo of mixing proportions, synthetic scale, and flywheel effects." property="og:description"/>
+<meta content="Data recipe: mixing, synthesis, and the data flywheel |…" property="og:title"/>
+<meta content="： 、 ，10-30% ， —— 。 ： 、 ， —— 、 、 。 ： 、 、 —— ， 。" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/data-recipe/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/data-recipe/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/data-recipe/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/data-recipe/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Data recipe: mixing, synthesis, and the data flywheel |…" name="twitter:title"/><meta content="： 、 ，10-30% ， —— 。 ： 、 ， —— 、 、 。 ： 、 、 —— ， 。" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,62 +181,57 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></div>
-  <section class="course-hero">
-    <div class="kicker">L5-14 · <span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></div>
-    <h1><span data-zh="">数据配方：混合、合成与数据飞轮</span><span data-en="">Data recipe: mixing, synthesis, and the data flywheel</span></h1>
-    <p class="deck"><span data-zh="">架构定了、超参调了，数据怎么配？这一课讲数据配方三件事：数据混合（通用 + 领域的比例）、合成数据（用大模型造训练数据）、数据飞轮（上线后数据回流），再用玩具演示看混合比例、合成规模与飞轮效应。</span><span data-en="">The architecture is set and hyperparameters tuned — how to allocate the data? This lesson covers three data-recipe things: data mixing (general + domain proportions), synthetic data (using large models to create training data), and the data flywheel (data backflow after launch) — plus a toy demo of mixing proportions, synthetic scale, and flywheel effects.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">数据是配出来的</span><span data-en="">Data is allocated, not collected</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">架构定了、超参调了，数据怎么配？数据配方是模型生产的第三组：混合（通用 + 领域的比例）、合成（用大模型造训练数据）、飞轮（上线后数据回流）。数据不是越多越好，是配得越准越好——比例对了，小数据也能训出好模型；比例错了，大数据也训不出。数据配方与 L3-17 缩放定律课的呼应：Chinchilla 说「数据与参数等比例扩展」——但那是「数据够多」的前提。数据受限（或质量受限）时，配方就比数量重要：配比、合成、飞轮都是「在有限数据里榨出最大价值」的手段。数据配方的认知转变：从「数据是喂给模型的」到「数据是塑造模型的」。同样的数据，喂法不同，模型能力结构就不同——配方就是喂法。这是数据工程从「量」到「质」的升级。</span><span data-en="">The architecture is set and hyperparameters tuned — how to allocate the data? The data recipe is the third group of model production: mixing (general + domain proportions), synthesis (using large models to create training data), and the flywheel (data backflow after launch). Data is not the more the better, but the more accurately allocated the better — with the right proportions, small data can still train a good model; with wrong proportions, large data cannot train a good one. See also the L3-17 scaling laws: Chinchilla says &quot;data and parameters scale proportionally&quot; — but that assumes &quot;enough data&quot;. When data is constrained (or quality is constrained), the recipe matters more than quantity: mixing, synthesis, and the flywheel are all means of &quot;squeezing the most value from limited data&quot;. On the data recipe: from &quot;data is fed to the model&quot; to &quot;data shapes the model&quot;. With the same data, a different feeding method gives a different capability structure — the recipe is the feeding method. This is the upgrade of data engineering from quantity to quality.</span></p><p><span data-zh="">数据配方与 L4-01 数据工程课的呼应：L4 讲「怎么采怎么洗」（采集、清洗、去重），L5 讲「怎么配怎么飞」（混合、合成、飞轮）。采集清洗是基础、配方飞轮是进阶——两课合起来是完整的数据工程。数据配方与 L5-11 超参数课的呼应：超参数是「训练前调好的旋钮」，数据配方是「训练前配好的料」——旋钮和料都要调好，模型才训得出。训练配方 = 超参数 + 数据配方，缺一不可。数据配方的学习建议：先学会读「数据分布报告」——训练集里各类数据占比多少、来源分布如何、质量分层如何。读分布是配方的基本功，就像读 config 是架构的基本功。</span><span data-en="">The connection with the L4-01 data engineering: L4 covers how to collect and clean (collection, cleaning, deduplication), L5 covers how to allocate and flywheel (mixing, synthesis, flywheel). Collection and cleaning are the foundation, recipe and flywheel are the advanced — together the two lessons make complete data engineering. This echoes the L5-11 hyperparameter: hyperparameters are &quot;knobs tuned before training&quot;, and the data recipe is &quot;ingredients allocated before training&quot; — both knobs and ingredients must be tuned well before the model can be trained. Training recipe = hyperparameters + data recipe; neither can be missing. On the data recipe: first learn to read the &quot;data distribution report&quot; — what proportion of each type of data is in the training set, what the source distribution is, how quality is stratified. Reading distributions is the basic skill of the recipe, just as reading config is the basic skill of architecture.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">配方图：一锅训练数据里通用语料、领域语料、合成数据各占多少比例</span><span data-en="">A recipe diagram: in a pot of training data, what proportions do general corpora, domain corpora, and synthetic data each take</span></p><code><span data-zh="">数据不是堆出来的，是配出来的——比例决定能力结构</span><span data-en="">Data is not piled up but allocated — proportions determine the capability structure</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">数据混合：通用与领域的比例</span><span data-en="">Data mixing: the general-domain proportion</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">数据混合的核心是比例：通用语料保基础能力（语法、常识、多任务），领域语料提专业能力（行业词、行业知识）。比例怎么定？没有标准答案——通用占比太高，领域能力上不去；领域占比太高，通用能力被挤占（灾难性遗忘的温床）。混合比例与 L4-07 领域适配课的呼应：L4 讲「继续预训练」的领域语料占比（10%/30%/50% 的领域词变化）——那是「基座上加领域」的混合，这一课是「从头配数据」的混合。两者都是比例问题，场景不同。混合比例与 L2-13 概率分布课的呼应：数据混合本质是「构造训练分布」——通用语料与领域语料的比例决定了模型学到的分布。分布配好了，模型的行为才可预测。</span><span data-en="">The core of data mixing is the proportion: general corpora keep basic capability (grammar, common sense, multi-task), domain corpora boost professional capability (industry words, industry knowledge). How to set the proportion? There is no standard answer — if the general share is too high, domain capability cannot rise; if the domain share is too high, general capability is crowded out (the breeding ground of catastrophic forgetting). Cross-reference with the L4-07 domain adaptation: L4 covers the domain corpus share of &quot;continued pretraining&quot; (domain word changes at 10%/30%/50% shares) — that is mixing &quot;adding domain on top of a base&quot;, while this lesson is mixing &quot;allocating data from scratch&quot;. Both are proportion problems, in different scenarios. This pairs with the L2-13 probability distribution: data mixing is essentially &quot;constructing the training distribution&quot; — the proportion of general and domain corpora determines the distribution the model learns. With the distribution allocated well, model behavior becomes predictable.</span></p><p><span data-zh="">比例的经验起点：领域占比 10-30% 是常见起步区间（领域词开始多、通用词还没被挤占）。但这只是起点——真正的平衡点要靠评测找：领域评测升、通用评测守，两个都达标才算配准。评测集是配方的裁判。混合比例的实践技巧：先按 10% 领域起步训一版，评测领域能力与通用能力；领域不够就加到 20%，通用掉了就退回——用评测当指南针，逐步逼近平衡点。不要一上来就赌 30% 或 50%。混合比例的工程细节：配比要「分批混」而不是「一次混」——训练过程中动态调整（前期多通用打基础、后期多领域提专业），比固定比例更灵活。这叫课程式混合，是配比的高级玩法。</span><span data-en="">The empirical starting point for the proportion: a domain share of 10-30% is the common starting range (domain words start to rise while general words are not yet crowded out). But this is only a starting point — the real balance point must be found by evaluation: domain evaluation rises, general evaluation holds; only when both meet the bar is the allocation accurate. The evaluation set is the judge of the recipe. On the mixing proportion: start at 10% domain and train a version, evaluate domain and general capabilities; if domain is not enough, increase to 20%; if general drops, back off — use evaluation as a compass, gradually approaching the balance point. Do not gamble on 30% or 50% from the start. On the mixing proportion: the proportion should be &quot;mixed in batches&quot; rather than &quot;mixed at once&quot; — dynamically adjusting during training (more general early to build the foundation, more domain later to boost professionalism) is more flexible than a fixed proportion. This is called curriculum-style mixing, an advanced way of playing with proportions.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">柱状图：不同领域占比下，领域词上升、通用词被挤占</span><span data-en="">A bar chart: at different domain shares, domain words rise while general words are crowded out</span></p><code><span data-zh="">领域占比越高，领域词越多、通用词被挤占越多——平衡点靠评测找</span><span data-en="">The higher the domain share, the more domain words and the more general words are crowded out — the balance point is found by evaluation</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：混合比例与合成规模</span><span data-en="">Hands-on: mixing proportions and synthetic scale</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看混合比例与合成规模的效应。我们模拟一个法律领域模型：通用词与领域词各 5 个，对比纯通用、10%、30%、50% 领域占比下的词数变化；再模拟数据规模：真实 20 条（全对）vs 合成 80 条（70% 对），看合成怎么扩规模、飞轮怎么回流。演示的混合部分的教学点：领域词与通用词的「占比」是相对数——占比 30% 时领域词 30 个、通用词 70 个（示例口径），改占比就是改这个相对比例。真实数据里占比按 token 数算，不是按文档数。演示的可观察细节：领域占比从 10% 到 50%，领域词从 10 涨到 50、通用词从 90 降到 50——「挤占效应」是线性的。真实数据里挤占是隐性的（通用词还在，但相对频率降了），要看评测才知道。</span><span data-en="">Now let&#39;s see hands-on the effects of mixing proportions and synthetic scale. We simulate a legal-domain model: 5 general words and 5 domain words each, comparing word-count changes at pure-general, 10%, 30%, and 50% domain shares; then simulate data scale: 20 real items (all correct) vs 80 synthetic items (70% correct), seeing how synthesis expands scale and how the flywheel backflows. On the mixing part of the demo: the share of domain words and general words is a relative number — at a 30% share there are 30 domain words and 70 general words (example convention); changing the share is changing this relative proportion. In real data the share is computed by token count, not document count. On the demo: from a domain share of 10% to 50%, domain words rise from 10 to 50 and general words fall from 90 to 50 — the &quot;crowding-out effect&quot; is linear. In real data, crowding out is hidden (general words are still there, but relative frequency drops); you only know from evaluation.</span></p><p><span data-zh="">运行代码，看结果：领域占比 10%/30%/50% 下领域词上升（10%→30%→50%），通用词被挤占；数据规模上合成 80 条是真实 20 条的 4 倍，但合成里 30% 跑偏（24 条）——可用 56 条、跑偏 24 条。飞轮：回流 30 条真实问题，训练集从 100 涨到 130（+30%）。这一段的动作：跑一遍代码，改改领域占比看词数怎么变。演示的合成部分的教学点：合成数据 80 条里 70% 对（56 条）、30% 跑偏（24 条）——「可用率」是合成数据的关键指标。真实项目里合成可用率可能只有 50-70%，所以合成数据要配过滤管线，不能直接用。演示的飞轮部分的教学点：回流 30 条真实问题让训练集 +30%——但「量」不是飞轮的全部。回流数据的质量（真实用户问题）比合成数据高，所以同样 +30%，飞轮回流的 30 条比合成的 30 条值钱。</span><span data-en="">Run the code and look at the results: at domain shares 10%/30%/50% domain words rise (10%→30%→50%) while general words are crowded out; on data scale, 80 synthetic items are 4 times the 20 real items, but 30% of the synthetic ones drift (24 items) — 56 usable, 24 drifting. Flywheel: backflowing 30 real questions grows the training set from 100 to 130 (+30%). The action for this segment: run the code once, then change the domain share to see how word counts change. On the synthetic part of the demo: of 80 synthetic items, 70% are correct (56) and 30% drift (24) — &quot;usable rate&quot; is the key metric of synthetic data. In real projects the synthetic usable rate may be only 50-70%, so synthetic data must be paired with a filtering pipeline and cannot be used directly. On the flywheel part of the demo: backflowing 30 real questions grows the training set by +30% — but &quot;quantity&quot; is not the whole flywheel. The quality of backflow data (real user questions) is higher than synthetic data, so for the same +30%, the 30 backflow items are worth more than the 30 synthetic items.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code>import numpy as np
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<section class="course-hero">
+<div class="kicker">L5-14 · L5 · Model design and research</div>
+<h1>Data recipe: mixing, synthesis, and the data flywheel</h1>
+<p class="deck">The architecture is set and hyperparameters tuned — how to allocate the data? This lesson covers three data-recipe things: data mixing (general + domain proportions), synthetic data (using large models to create training data), and the data flywheel (data backflow after launch) — plus a toy demo of mixing proportions, synthetic scale, and flywheel effects.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">L5 · Model design and research</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Data is allocated, not collected</h2></header>
+<div class="ch-body"><p>The architecture is set and hyperparameters tuned — how to allocate the data? The data recipe is the third group of model production: mixing (general + domain proportions), synthesis (using large models to create training data), and the flywheel (data backflow after launch). Data is not the more the better, but the more accurately allocated the better — with the right proportions, small data can still train a good model; with wrong proportions, large data cannot train a good one. See also the L3-17 scaling laws: Chinchilla says "data and parameters scale proportionally" — but that assumes "enough data". When data is constrained (or quality is constrained), the recipe matters more than quantity: mixing, synthesis, and the flywheel are all means of "squeezing the most value from limited data". On the data recipe: from "data is fed to the model" to "data shapes the model". With the same data, a different feeding method gives a different capability structure — the recipe is the feeding method. This is the upgrade of data engineering from quantity to quality.</p><p>The connection with the L4-01 data engineering: L4 covers how to collect and clean (collection, cleaning, deduplication), L5 covers how to allocate and flywheel (mixing, synthesis, flywheel). Collection and cleaning are the foundation, recipe and flywheel are the advanced — together the two lessons make complete data engineering. This echoes the L5-11 hyperparameter: hyperparameters are "knobs tuned before training", and the data recipe is "ingredients allocated before training" — both knobs and ingredients must be tuned well before the model can be trained. Training recipe = hyperparameters + data recipe; neither can be missing. On the data recipe: first learn to read the "data distribution report" — what proportion of each type of data is in the training set, what the source distribution is, how quality is stratified. Reading distributions is the basic skill of the recipe, just as reading config is the basic skill of architecture.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A recipe diagram: in a pot of training data, what proportions do general corpora, domain corpora, and synthetic data each take</p><code>Data is not piled up but allocated — proportions determine the capability structure</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Data mixing: the general-domain proportion</h2></header>
+<div class="ch-body"><p>The core of data mixing is the proportion: general corpora keep basic capability (grammar, common sense, multi-task), domain corpora boost professional capability (industry words, industry knowledge). How to set the proportion? There is no standard answer — if the general share is too high, domain capability cannot rise; if the domain share is too high, general capability is crowded out (the breeding ground of catastrophic forgetting). Cross-reference with the L4-07 domain adaptation: L4 covers the domain corpus share of "continued pretraining" (domain word changes at 10%/30%/50% shares) — that is mixing "adding domain on top of a base", while this lesson is mixing "allocating data from scratch". Both are proportion problems, in different scenarios. This pairs with the L2-13 probability distribution: data mixing is essentially "constructing the training distribution" — the proportion of general and domain corpora determines the distribution the model learns. With the distribution allocated well, model behavior becomes predictable.</p><p>The empirical starting point for the proportion: a domain share of 10-30% is the common starting range (domain words start to rise while general words are not yet crowded out). But this is only a starting point — the real balance point must be found by evaluation: domain evaluation rises, general evaluation holds; only when both meet the bar is the allocation accurate. The evaluation set is the judge of the recipe. On the mixing proportion: start at 10% domain and train a version, evaluate domain and general capabilities; if domain is not enough, increase to 20%; if general drops, back off — use evaluation as a compass, gradually approaching the balance point. Do not gamble on 30% or 50% from the start. On the mixing proportion: the proportion should be "mixed in batches" rather than "mixed at once" — dynamically adjusting during training (more general early to build the foundation, more domain later to boost professionalism) is more flexible than a fixed proportion. This is called curriculum-style mixing, an advanced way of playing with proportions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A bar chart: at different domain shares, domain words rise while general words are crowded out</p><code>The higher the domain share, the more domain words and the more general words are crowded out — the balance point is found by evaluation</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: mixing proportions and synthetic scale</h2></header>
+<div class="ch-body"><p>Now let's see hands-on the effects of mixing proportions and synthetic scale. We simulate a legal-domain model: 5 general words and 5 domain words each, comparing word-count changes at pure-general, 10%, 30%, and 50% domain shares; then simulate data scale: 20 real items (all correct) vs 80 synthetic items (70% correct), seeing how synthesis expands scale and how the flywheel backflows. On the mixing part of the demo: the share of domain words and general words is a relative number — at a 30% share there are 30 domain words and 70 general words (example convention); changing the share is changing this relative proportion. In real data the share is computed by token count, not document count. On the demo: from a domain share of 10% to 50%, domain words rise from 10 to 50 and general words fall from 90 to 50 — the "crowding-out effect" is linear. In real data, crowding out is hidden (general words are still there, but relative frequency drops); you only know from evaluation.</p><p>Run the code and look at the results: at domain shares 10%/30%/50% domain words rise (10%→30%→50%) while general words are crowded out; on data scale, 80 synthetic items are 4 times the 20 real items, but 30% of the synthetic ones drift (24 items) — 56 usable, 24 drifting. Flywheel: backflowing 30 real questions grows the training set from 100 to 130 (+30%). The action for this segment: run the code once, then change the domain share to see how word counts change. On the synthetic part of the demo: of 80 synthetic items, 70% are correct (56) and 30% drift (24) — "usable rate" is the key metric of synthetic data. In real projects the synthetic usable rate may be only 50-70%, so synthetic data must be paired with a filtering pipeline and cannot be used directly. On the flywheel part of the demo: backflowing 30 real questions grows the training set by +30% — but "quantity" is not the whole flywheel. The quality of backflow data (real user questions) is higher than synthetic data, so for the same +30%, the 30 backflow items are worth more than the 30 synthetic items.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
 
 rng = np.random.default_rng(7)
 
@@ -245,42 +239,42 @@ rng = np.random.default_rng(7)
 
 # 1) 混合比例：通用语料 vs 领域语料
 # 场景：训练一个法律领域模型
-general = [&quot;合同&quot;, &quot;条款&quot;, &quot;违约&quot;, &quot;赔偿&quot;, &quot;诉讼&quot;]  # 通用词
-domain = [&quot;判例&quot;, &quot;案由&quot;, &quot;举证&quot;, &quot;质证&quot;, &quot;辩护&quot;]    # 法律领域词
+general = ["合同", "条款", "违约", "赔偿", "诉讼"]  # 通用词
+domain = ["判例", "案由", "举证", "质证", "辩护"]    # 法律领域词
 
 # 不同混合比例下，模型「见过」的领域词 vs 通用词比例
 mixes = [
-    (&quot;纯通用&quot;, 1.0, 0.0),
-    (&quot;10% 领域&quot;, 0.9, 0.1),
-    (&quot;30% 领域&quot;, 0.7, 0.3),
-    (&quot;50% 领域&quot;, 0.5, 0.5),
+    ("纯通用", 1.0, 0.0),
+    ("10% 领域", 0.9, 0.1),
+    ("30% 领域", 0.7, 0.3),
+    ("50% 领域", 0.5, 0.5),
 ]
-print(&quot;=== 混合比例：领域词占比 ===&quot;)
+print("=== 混合比例：领域词占比 ===")
 for name, g, d in mixes:
-    print(f&quot;  {name}: 通用 {g:.0%} / 领域 {d:.0%}&quot;)
+    print(f"  {name}: 通用 {g:.0%} / 领域 {d:.0%}")
 
 # 2) 合成数据：用大模型造训练数据
 # 玩具：造一批「问答对」，合成数据比真实数据多，但质量参差
 def make_qa(count, quality):
-    &quot;&quot;&quot;quality 越高，答案越接近标准&quot;&quot;&quot;
+    """quality 越高，答案越接近标准"""
     out = []
     for i in range(count):
-        q = f&quot;问题 {i}: 什么是 {rng.choice(general)}?&quot;
+        q = f"问题 {i}: 什么是 {rng.choice(general)}?"
         # 真实答案 = 领域词
-        a_real = f&quot;答案: 与 {rng.choice(domain)} 相关&quot;
+        a_real = f"答案: 与 {rng.choice(domain)} 相关"
         # 合成答案：按 quality 加噪声
         if rng.random() &lt; quality:
             a = a_real
         else:
-            a = f&quot;答案: {rng.choice(general)} 相关（可能跑偏）&quot;
+            a = f"答案: {rng.choice(general)} 相关（可能跑偏）"
         out.append((q, a))
     return out
 
 real_qa = make_qa(20, 1.0)      # 真实数据：20 条全对
 syn_qa = make_qa(80, 0.7)       # 合成数据：80 条，70% 对
-print(f&quot;\n=== 数据规模 ===&quot;)
-print(f&quot;  真实: {len(real_qa)} 条（100% 准确）&quot;)
-print(f&quot;  合成: {len(syn_qa)} 条（70% 准确，30% 跑偏）&quot;)
+print(f"\n=== 数据规模 ===")
+print(f"  真实: {len(real_qa)} 条（100% 准确）")
+print(f"  合成: {len(syn_qa)} 条（70% 准确，30% 跑偏）")
 
 # 3) 数据飞轮：上线后数据回流
 # 玩具：第一版模型线上收集用户问题，回流后扩充训练集
@@ -288,19 +282,19 @@ round1 = len(real_qa) + len(syn_qa)
 # 飞轮：回流 30 条真实用户问题（质量高）
 feedback = make_qa(30, 1.0)
 round2 = round1 + len(feedback)
-print(f&quot;\n=== 数据飞轮 ===&quot;)
-print(f&quot;  第 1 轮训练集: {round1} 条&quot;)
-print(f&quot;  回流真实问题: {len(feedback)} 条&quot;)
-print(f&quot;  第 2 轮训练集: {round2} 条（+{len(feedback)/round1:.0%}）&quot;)
+print(f"\n=== 数据飞轮 ===")
+print(f"  第 1 轮训练集: {round1} 条")
+print(f"  回流真实问题: {len(feedback)} 条")
+print(f"  第 2 轮训练集: {round2} 条（+{len(feedback)/round1:.0%}）")
 
 # 4) 配方决策：合成数据 vs 真实数据的配比
 # 场景：合成数据量大但 30% 跑偏，真实数据少但全对
 syn_good = int(len(syn_qa) * 0.7)   # 合成数据里对的
 syn_bad = len(syn_qa) - syn_good    # 跑偏的
-print(f&quot;\n=== 配方决策 ===&quot;)
-print(f&quot;  合成可用: {syn_good} 条 | 合成跑偏: {syn_bad} 条&quot;)
-print(f&quot;  真实保底: {len(real_qa)} 条&quot;)
-print(f&quot;  策略: 合成扩规模 + 真实保质量，跑偏数据要过滤或降权&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 混合比例：领域词占比 ===
+print(f"\n=== 配方决策 ===")
+print(f"  合成可用: {syn_good} 条 | 合成跑偏: {syn_bad} 条")
+print(f"  真实保底: {len(real_qa)} 条")
+print(f"  策略: 合成扩规模 + 真实保质量，跑偏数据要过滤或降权")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 混合比例：领域词占比 ===
   纯通用: 通用 100% / 领域 0%
   10% 领域: 通用 90% / 领域 10%
   30% 领域: 通用 70% / 领域 30%
@@ -319,61 +313,56 @@ print(f&quot;  策略: 合成扩规模 + 真实保质量，跑偏数据要过滤
   合成可用: 56 条 | 合成跑偏: 24 条
   真实保底: 20 条
   策略: 合成扩规模 + 真实保质量，跑偏数据要过滤或降权</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">表格：纯通用/10%/30%/50% 领域占比下的词数对比；真实 20 条 vs 合成 80 条的规模对比</span><span data-en="">A table: word counts at pure-general/10%/30%/50% domain shares; scale comparison of 20 real vs 80 synthetic items</span></p><code><span data-zh="">合成扩规模、真实保质量——跑偏数据要过滤或降权</span><span data-en="">Synthetic expands scale, real preserves quality — drifting data must be filtered or down-weighted</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">合成数据：省钱的代价</span><span data-en="">Synthetic data: the cost of saving money</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">合成数据是用大模型（或程序）造出来的训练数据：省标注钱、能造极端场景（罕见病、罕见事故）、能快速扩规模。它兴起于视觉领域——3D 渲染能造出像素级标注，省下数十万美元人工。但合成数据有自己的毛病。合成数据与 L5-13 蒸馏课的呼应：蒸馏用大模型造「软目标」训练小模型，合成数据用大模型造「训练数据」训练模型——两者都是「用大模型产数据」，只是产物不同：蒸馏产分布、合成产样本。合成数据与 L5-06 词表课的呼应：合成数据的词表覆盖要与目标一致——造中文数据用英文词表的分词器，切出来的 token 是乱的。合成前先确认分词器与数据语言匹配。</span><span data-en="">Synthetic data is training data created by a large model (or program): it saves annotation money, can create extreme scenarios (rare diseases, rare accidents), and can quickly expand scale. It rose in the vision field — 3D rendering can create pixel-level annotations, saving hundreds of thousands of dollars of manual work. But synthetic data has its own flaws. See also the L5-13 distillation: distillation uses a large model to create &quot;soft targets&quot; to train a small model, and synthetic data uses a large model to create &quot;training data&quot; to train a model — both use the large model to produce data, only the products differ: distillation produces distributions, synthesis produces samples. The connection with the L5-06 vocabulary: the vocabulary coverage of synthetic data must match the target — using an English tokenizer to create Chinese data produces messy tokens. Before synthesizing, confirm the tokenizer matches the data language.</span></p><p><span data-zh="">合成数据的两个毛病：① 合成到真实的迁移——合成数据的分布与真实数据有偏差，模型在合成数据上训得好、在真实数据上翻车（域偏移）；② 跑偏数据——合成的内容可能错误、重复、无意义，混进训练集拉低质量。所以合成数据要过滤（查重、查质量）、要降权（别让它淹没真实数据）、要抽检（人工看一部分）。合成数据与 L4-18 评测集课的呼应：合成数据不能当评测集用——合成数据本身是「造出来的」，用它评测等于「自己出题自己答」。评测集要真实抽样，合成数据只进训练集。合成数据与 L4-19 可观测性课的呼应：合成数据的「跑偏」要靠观测发现——合成管线要记录每条数据的来源、生成参数、质检结果，跑偏了能追溯到是哪一步出的问题。</span><span data-en="">The two flaws of synthetic data: ① the synthetic-to-real shift — the distribution of synthetic data deviates from real data, the model trains well on synthetic data but crashes on real data (domain shift); ② drifting data — the synthesized content may be wrong, repetitive, or meaningless, mixed into the training set lowering quality. So synthetic data must be filtered (dedup, quality check), down-weighted (do not let it drown real data), and spot-checked (manually review a part). This echoes the L4-18 evaluation set: synthetic data cannot be used as an evaluation set — synthetic data is itself &quot;made up&quot;, using it for evaluation is &quot;setting your own questions and answering them yourself&quot;. Evaluation sets must be sampled from reality; synthetic data only enters the training set. Cross-reference with the L4-19 observability: &quot;drift&quot; in synthetic data must be discovered by observation — the synthesis pipeline must record the source, generation parameters, and quality-check results of each item, so drift can be traced back to which step went wrong.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">对比图：真实数据全对但少、合成数据多但 30% 跑偏</span><span data-en="">A comparison: real data all correct but few, synthetic data many but 30% drifting</span></p><code><span data-zh="">合成数据省标注钱，但要防「合成到真实」迁移与跑偏数据</span><span data-en="">Synthetic data saves annotation money, but guards against the synthetic-to-real shift and drifting data</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">数据飞轮：上线不是终点</span><span data-en="">Data flywheel: launch is not the end</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">数据飞轮：模型上线不是终点，是数据回流的起点。用户提问 → 记录真实问题 → 扩充训练集 → 模型再训 → 能力更强 → 更多用户来问 → 更多数据回流。这个循环转起来，数据越用越多、模型越用越强——这是大模型时代的核心竞争优势。飞轮与 L4-06 推理模型课的呼应：推理模型的训练靠「可验证奖励」——用户问题回流后，能自动验证的（数学、代码）可以直接当训练信号。飞轮的回流数据要挑「可验证」的用，价值最大。飞轮与 L4-20 结段自测课的呼应：飞轮转起来的标志是「数据回流闭环」——从上线到回流到再训到上线，全流程打通。闭环转一圈，模型就进化一次；转不动的飞轮是死循环。</span><span data-en="">Data flywheel: model launch is not the end but the starting point of data backflow. User questions → record real questions → expand the training set → retrain the model → stronger capability → more users come to ask → more data backflows. When this loop turns, the more data is used the more there is, the more the model is used the stronger it gets — this is the core competitive advantage of the large-model era. This pairs with the L4-06 reasoning model: reasoning model training relies on &quot;verifiable rewards&quot; — after user questions backflow, those that can be auto-verified (math, code) can directly serve as training signals. Among flywheel backflow data, pick the &quot;verifiable&quot; ones; they have the most value. See also the L4-20 end-of-section self-test: the sign of the flywheel turning is the &quot;data backflow closed loop&quot; — from launch to backflow to retraining to launch, the whole process connected. Each full loop of the flywheel evolves the model once; a flywheel that cannot turn is a dead cycle.</span></p><p><span data-zh="">飞轮与 L4-19 可观测性课的呼应：飞轮靠「记录」——用户的提问、模型的回应、用户的反馈都要记录（可观测性），没有记录就没有回流。所以可观测性不只是排查工具，还是数据飞轮的入口。上线前先想好记什么、怎么记。飞轮与 L4-15 服务化课的呼应：飞轮的「回流」靠服务化基建——请求日志、用户反馈、调用链记录都是服务化的标准组件。没有服务化，就没有回流入口；服务化做得好，飞轮转得快。飞轮与 L5-10 设计练习课的呼应：设计阶段就要想「飞轮入口」——模型上线时预留数据记录点（用户反馈、调用日志），否则上线后想回流才发现没地方记。飞轮是设计出来的，不是上线后补的。</span><span data-en="">The connection with the L4-19 observability: the flywheel relies on recording — user questions, model responses, and user feedback must all be recorded (observability); without recording there is no backflow. So observability is not only a troubleshooting tool but also the entrance of the data flywheel. Think ahead about what to record and how to record before launch. This echoes the L4-15 serving: the flywheel backflow relies on serving infrastructure — request logs, user feedback, and call-chain records are all standard components of serving. Without serving there is no backflow entrance; good serving makes the flywheel turn fast. Cross-reference with the L5-10 design exercise: think about the &quot;flywheel entrance&quot; at the design stage — reserve data recording points at model launch (user feedback, call logs), otherwise after launch you find nowhere to record when you want to backflow. The flywheel is designed, not patched after launch.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">飞轮图：模型上线 → 用户提问回流 → 数据扩充 → 模型再训 → 更好 → 更多用户</span><span data-en="">A flywheel diagram: model launches → user questions backflow → data expands → model retrains → better → more users</span></p><code><span data-zh="">上线不是终点：回流真实数据、扩充训练集、再迭代——数据越用越多</span><span data-en="">Launch is not the end: backflow real data, expand the training set, re-iterate — the more data is used, the more there is</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and next step</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">这一课我们走完了数据配方。先问三个收束问题。第一：混合比例怎么定？答案是——通用保基础、领域提专业，10-30% 起步，评测找平衡。第二：合成数据怎么用？答案是——省标注钱、扩规模，但要过滤、降权、抽检防跑偏。第三：飞轮怎么转？答案是——上线回流真实数据、扩充训练集、再迭代，可观测性是入口。三问的深层价值：数据配方把「数据」从原料变成资产——同样的数据，配得好是资产、配得差是负债。混合比例、合成质量、飞轮转速，三件事决定数据资产的价值。数据工程师的核心技能就是配方。三问的学习建议：把数据配方与 L4-01 数据工程课串起来记——L4 是「采集清洗」（原料采购）、L5 是「配方飞轮」（厨房烹饪）。两课合起来，从原料到成品一条龙。</span><span data-en="">This lesson walked through the data recipe. First, three wrap-up questions. Question one: how to set the mixing proportion? Answer — general keeps the foundation, domain boosts the professional, start at 10-30%, find the balance by evaluation. Question two: how to use synthetic data? Answer — saves annotation money and expands scale, but filter, down-weight, and spot-check to prevent drift. Question three: how to turn the flywheel? Answer — backflow real data after launch, expand the training set, re-iterate; observability is the entrance. The deep value of the three questions: the data recipe turns &quot;data&quot; from raw material into asset — the same data, well allocated is an asset, poorly allocated is a liability. Mixing proportion, synthetic quality, and flywheel speed — three things determine the value of the data asset. The core skill of a data engineer is the recipe. On the three questions: memorize the data recipe alongside the L4-01 data engineering lesson — L4 is &quot;collection and cleaning&quot; (raw material procurement), L5 is &quot;recipe and flywheel&quot; (kitchen cooking). Together the two lessons are a one-stop from raw material to finished product.</span></p><p><span data-zh="">再往前看一步。数据配方解决「喂什么」，下一课讲对齐配方：SFT 与 RL 的配比、灾难性遗忘的缓解——数据配好了，还要「教得对」。架构 + 训练 + 数据 + 蒸馏 + 对齐，五组合起来才是完整的模型生产。数据配方，未来趋势：数据飞轮正在从「模型能力」走向「产品能力」——用户反馈不只回流训练数据，还回流产品定义（用户要什么功能、抱怨什么体验）。数据是产品与模型的共同血液。数据配方，前沿方向：数据代理（用大模型当「数据策展人」）——自动筛选、合成、质检训练数据，人只做最终抽检。数据工程正在从「手工」走向「自动化」，但配方思想不变。</span><span data-en="">One step further: the data recipe solves what to feed; the next lesson covers the alignment recipe: the proportion of SFT and RL, and mitigating catastrophic forgetting — after the data is allocated, you must also teach correctly. Architecture + training + data + distillation + alignment — five groups together make complete model production. On the data recipe: the data flywheel is moving from &quot;model capability&quot; to &quot;product capability&quot; — user feedback backflows not only training data but also product definition (what features users want, what experiences they complain about). Data is the shared blood of product and model. On the data recipe: data agents (using large models as &quot;data curators&quot;) — automatically filtering, synthesizing, and quality-checking training data, with humans only doing final spot-checks. Data engineering is moving from &quot;manual&quot; to &quot;automated&quot;, but the recipe idea does not change.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个问题卡片：混合比例怎么定、合成数据怎么用、飞轮怎么转</span><span data-en="">Three question cards: how to set the mixing proportion, how to use synthetic data, how to turn the flywheel</span></p><code><span data-zh="">收束三问 + 预告：下一课对齐配方</span><span data-en="">Three wrap-up questions + preview: the next lesson, alignment recipe</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">数据越多越好，堆量就行。</span><span data-en="">The more data the better — just pile it up.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。数据是配出来的：比例错了，大数据也训不出好模型。通用与领域的比例、真实与合成的比例，都要按任务调，评测找平衡。</span><span data-en="">No. Data is allocated: with wrong proportions, large data cannot train a good model. The general-domain proportion and the real-synthetic proportion must both be tuned by task, balance found by evaluation.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">合成数据可以直接用，不用过滤。</span><span data-en="">Synthetic data can be used directly — no filtering needed.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不行。合成数据有「合成到真实」的迁移偏差，还有跑偏数据（错误、重复、无意义）。不过滤直接训，模型在合成上训得好、在真实上翻车。</span><span data-en="">No. Synthetic data has the synthetic-to-real shift bias, plus drifting data (wrong, repetitive, meaningless). Training directly without filtering means the model trains well on synthetic data but crashes on real data.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">模型上线就是终点，不用管数据回流。</span><span data-en="">Model launch is the end — no need to manage data backflow.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。上线是飞轮的起点：回流真实问题、扩充训练集、再迭代，数据越用越多、模型越强。不回流，模型会慢慢落后于用户分布的变化。</span><span data-en="">No. Launch is the starting point of the flywheel: backflow real questions, expand the training set, re-iterate — the more data is used the more there is, the stronger the model. Without backflow, the model slowly falls behind changes in user distribution.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Data mixing: general keeps the foundation, domain boosts the professional; start at 10-30%, find the balance by evaluation — data is allocated.</li><li>Synthetic data: saves annotation money and expands scale, but guard against the synthetic-to-real shift and drift — filter, down-weight, spot-check.</li><li>Data flywheel: backflow real data after launch, expand the training set, re-iterate — observability is the entrance; the more data is used, the more there is.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%90%88%E6%88%90%E6%95%B0%E6%8D%AE/"><span data-zh="">词条：合成数据</span><span data-en="">Term: Synthetic data</span></a></li><li><a href="https://learn.specul.com/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/"><span data-zh="">词条：批大小与轮次</span><span data-en="">Term: Batch size and epochs</span></a></li><li><a href="https://learn.specul.com/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/"><span data-zh="">词条：损失函数</span><span data-en="">Term: Loss function</span></a></li><li><a href="https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/"><span data-zh="">词条：可观测性</span><span data-en="">Term: Observability</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2306.11644" rel="noopener"><span data-zh="">Textbooks Are All You Need（合成数据教材质量）</span><span data-en="">Textbooks Are All You Need</span></a><small>arXiv:2306.11644 · 论文</small></li><li><a href="https://arxiv.org/abs/2305.16264" rel="noopener"><span data-zh="">Scaling Data-Constrained Language Models（数据配比与重复）</span><span data-en="">Scaling Data-Constrained Language Models</span></a><small>arXiv:2305.16264 · 论文</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../knowledge-distillation/"><span>← Previous</span><b>Distillation: how large-model capability sinks into a small model</b></a>
-    <a class="next" href="../alignment-recipe/"><span>Next →</span><b>Alignment recipe: the proportion of SFT and RL, and forgetting</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说清数据混合：通用语料保基础能力、领域语料提专业能力，比例按任务调。</span><span data-en="">Explain data mixing: general corpora keep basic capability, domain corpora boost professional capability, and the proportion is tuned by task.</span></li><li><span data-zh="">说清合成数据：用大模型造训练数据省标注钱，但要防「合成到真实」的迁移默化与跑偏数据。</span><span data-en="">Explain synthetic data: using large models to create training data saves annotation money, but guards against the silent shift of synthetic-to-real and drifting data.</span></li><li><span data-zh="">说清数据飞轮：上线后回流真实数据、扩充训练集、模型再迭代——数据越用越多、模型越用越强。</span><span data-en="">Explain the data flywheel: real data backflow after launch, expanding the training set, and re-iterating the model — the more data is used, the more there is; the more the model is used, the stronger it gets.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%90%88%E6%88%90%E6%95%B0%E6%8D%AE/" rel="noopener"><span data-zh="">合成数据</span><span data-en="">Synthetic data</span></a><small><span data-zh="">用程序或模型造出来喂训练的数据：省标注钱，但有自己的毛病。</span><span data-en="">Data created by programs or models to feed training: saves annotation money, but has its own flaws.</span></small></li><li><a href="https://learn.specul.com/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/" rel="noopener"><span data-zh="">批大小与轮次</span><span data-en="">Batch size and epochs</span></a><small><span data-zh="">每步看多少样本、整个数据集看几遍——数据配方要配合训练配置。</span><span data-en="">How many samples per step, how many times over the whole dataset — the data recipe must fit the training configuration.</span></small></li><li><a href="https://learn.specul.com/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener"><span data-zh="">损失函数</span><span data-en="">Loss function</span></a><small><span data-zh="">衡量模型输出与期望差距的函数，数据质量直接影响 loss 曲线。</span><span data-en="">A function measuring the gap between model output and expectation — data quality directly affects the loss curve.</span></small></li><li><a href="https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener"><span data-zh="">可观测性</span><span data-en="">Observability</span></a><small><span data-zh="">记录调用链、输入输出、token 消耗和耗时，让问题可追溯；飞轮靠它回流数据。</span><span data-en="">Record the call chain, input and output, token consumption, and latency so problems can be traced; the flywheel relies on it to backflow data.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">数据是配出来的</span><span data-en="">Data is allocated, not collected</span></a><a href="#s1"><i>02</i><span data-zh="">数据混合：通用与领域的比例</span><span data-en="">Data mixing: the general-domain proportion</span></a><a href="#s2"><i>03</i><span data-zh="">动手：混合比例与合成规模</span><span data-en="">Hands-on: mixing proportions and synthetic scale</span></a><a href="#s3"><i>04</i><span data-zh="">合成数据：省钱的代价</span><span data-en="">Synthetic data: the cost of saving money</span></a><a href="#s4"><i>05</i><span data-zh="">数据飞轮：上线不是终点</span><span data-en="">Data flywheel: launch is not the end</span></a><a href="#s5"><i>06</i><span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and next step</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L5-14">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A table: word counts at pure-general/10%/30%/50% domain shares; scale comparison of 20 real vs 80 synthetic items</p><code>Synthetic expands scale, real preserves quality — drifting data must be filtered or down-weighted</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚠</span> Synthetic data: the cost of saving money</h2></header>
+<div class="ch-body"><p>Synthetic data is training data created by a large model (or program): it saves annotation money, can create extreme scenarios (rare diseases, rare accidents), and can quickly expand scale. It rose in the vision field — 3D rendering can create pixel-level annotations, saving hundreds of thousands of dollars of manual work. But synthetic data has its own flaws. See also the L5-13 distillation: distillation uses a large model to create "soft targets" to train a small model, and synthetic data uses a large model to create "training data" to train a model — both use the large model to produce data, only the products differ: distillation produces distributions, synthesis produces samples. The connection with the L5-06 vocabulary: the vocabulary coverage of synthetic data must match the target — using an English tokenizer to create Chinese data produces messy tokens. Before synthesizing, confirm the tokenizer matches the data language.</p><p>The two flaws of synthetic data: ① the synthetic-to-real shift — the distribution of synthetic data deviates from real data, the model trains well on synthetic data but crashes on real data (domain shift); ② drifting data — the synthesized content may be wrong, repetitive, or meaningless, mixed into the training set lowering quality. So synthetic data must be filtered (dedup, quality check), down-weighted (do not let it drown real data), and spot-checked (manually review a part). This echoes the L4-18 evaluation set: synthetic data cannot be used as an evaluation set — synthetic data is itself "made up", using it for evaluation is "setting your own questions and answering them yourself". Evaluation sets must be sampled from reality; synthetic data only enters the training set. Cross-reference with the L4-19 observability: "drift" in synthetic data must be discovered by observation — the synthesis pipeline must record the source, generation parameters, and quality-check results of each item, so drift can be traced back to which step went wrong.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A comparison: real data all correct but few, synthetic data many but 30% drifting</p><code>Synthetic data saves annotation money, but guards against the synthetic-to-real shift and drifting data</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚙</span> Data flywheel: launch is not the end</h2></header>
+<div class="ch-body"><p>Data flywheel: model launch is not the end but the starting point of data backflow. User questions → record real questions → expand the training set → retrain the model → stronger capability → more users come to ask → more data backflows. When this loop turns, the more data is used the more there is, the more the model is used the stronger it gets — this is the core competitive advantage of the large-model era. This pairs with the L4-06 reasoning model: reasoning model training relies on "verifiable rewards" — after user questions backflow, those that can be auto-verified (math, code) can directly serve as training signals. Among flywheel backflow data, pick the "verifiable" ones; they have the most value. See also the L4-20 end-of-section self-test: the sign of the flywheel turning is the "data backflow closed loop" — from launch to backflow to retraining to launch, the whole process connected. Each full loop of the flywheel evolves the model once; a flywheel that cannot turn is a dead cycle.</p><p>The connection with the L4-19 observability: the flywheel relies on recording — user questions, model responses, and user feedback must all be recorded (observability); without recording there is no backflow. So observability is not only a troubleshooting tool but also the entrance of the data flywheel. Think ahead about what to record and how to record before launch. This echoes the L4-15 serving: the flywheel backflow relies on serving infrastructure — request logs, user feedback, and call-chain records are all standard components of serving. Without serving there is no backflow entrance; good serving makes the flywheel turn fast. Cross-reference with the L5-10 design exercise: think about the "flywheel entrance" at the design stage — reserve data recording points at model launch (user feedback, call logs), otherwise after launch you find nowhere to record when you want to backflow. The flywheel is designed, not patched after launch.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A flywheel diagram: model launches → user questions backflow → data expands → model retrains → better → more users</p><code>Launch is not the end: backflow real data, expand the training set, re-iterate — the more data is used, the more there is</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: three questions and next step</h2></header>
+<div class="ch-body"><p>This lesson walked through the data recipe. First, three wrap-up questions. Question one: how to set the mixing proportion? Answer — general keeps the foundation, domain boosts the professional, start at 10-30%, find the balance by evaluation. Question two: how to use synthetic data? Answer — saves annotation money and expands scale, but filter, down-weight, and spot-check to prevent drift. Question three: how to turn the flywheel? Answer — backflow real data after launch, expand the training set, re-iterate; observability is the entrance. The deep value of the three questions: the data recipe turns "data" from raw material into asset — the same data, well allocated is an asset, poorly allocated is a liability. Mixing proportion, synthetic quality, and flywheel speed — three things determine the value of the data asset. The core skill of a data engineer is the recipe. On the three questions: memorize the data recipe alongside the L4-01 data engineering lesson — L4 is "collection and cleaning" (raw material procurement), L5 is "recipe and flywheel" (kitchen cooking). Together the two lessons are a one-stop from raw material to finished product.</p><p>One step further: the data recipe solves what to feed; the next lesson covers the alignment recipe: the proportion of SFT and RL, and mitigating catastrophic forgetting — after the data is allocated, you must also teach correctly. Architecture + training + data + distillation + alignment — five groups together make complete model production. On the data recipe: the data flywheel is moving from "model capability" to "product capability" — user feedback backflows not only training data but also product definition (what features users want, what experiences they complain about). Data is the shared blood of product and model. On the data recipe: data agents (using large models as "data curators") — automatically filtering, synthesizing, and quality-checking training data, with humans only doing final spot-checks. Data engineering is moving from "manual" to "automated", but the recipe idea does not change.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three question cards: how to set the mixing proportion, how to use synthetic data, how to turn the flywheel</p><code>Three wrap-up questions + preview: the next lesson, alignment recipe</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× The more data the better — just pile it up.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Data is allocated: with wrong proportions, large data cannot train a good model. The general-domain proportion and the real-synthetic proportion must both be tuned by task, balance found by evaluation.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Synthetic data can be used directly — no filtering needed.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Synthetic data has the synthetic-to-real shift bias, plus drifting data (wrong, repetitive, meaningless). Training directly without filtering means the model trains well on synthetic data but crashes on real data.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Model launch is the end — no need to manage data backflow.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Launch is the starting point of the flywheel: backflow real questions, expand the training set, re-iterate — the more data is used the more there is, the stronger the model. Without backflow, the model slowly falls behind changes in user distribution.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>数据混合：通用保基础、领域提专业，10-30% 起步，评测找平衡——数据是配出来的。</li><li>合成数据：省标注钱、扩规模，但防合成到真实迁移与跑偏——过滤、降权、抽检。</li><li>数据飞轮：上线回流真实数据、扩充训练集、再迭代——可观测性是入口，数据越用越多。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%90%88%E6%88%90%E6%95%B0%E6%8D%AE/">Term: Synthetic data</a></li><li><a href="https://learn.specul.com/en/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/">Term: Batch size and epochs</a></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2306.11644" rel="noopener">Textbooks Are All You Need</a><small>arXiv:2306.11644 · 论文</small></li><li><a href="https://arxiv.org/abs/2305.16264" rel="noopener">Scaling Data-Constrained Language Models</a><small>arXiv:2305.16264 · 论文</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/knowledge-distillation/"><span>← 上一课</span><b>蒸馏：大模型能力怎么下沉到小模型</b></a>
+<a class="next" href="/en/course/alignment-recipe/"><span>下一课 →</span><b>对齐配方：SFT 与 RL 的配比与遗忘</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain data mixing: general corpora keep basic capability, domain corpora boost professional capability, and the proportion is tuned by task.</li><li>Explain synthetic data: using large models to create training data saves annotation money, but guards against the silent shift of synthetic-to-real and drifting data.</li><li>Explain the data flywheel: real data backflow after launch, expanding the training set, and re-iterating the model — the more data is used, the more there is; the more the model is used, the stronger it gets.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%90%88%E6%88%90%E6%95%B0%E6%8D%AE/" rel="noopener">Synthetic data</a><small>Data created by programs or models to feed training: saves annotation money, but has its own flaws.</small></li><li><a href="https://learn.specul.com/en/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/" rel="noopener">Batch size and epochs</a><small>How many samples per step, how many times over the whole dataset — the data recipe must fit the training configuration.</small></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Loss function</a><small>A function measuring the gap between model output and expectation — data quality directly affects the loss curve.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener">Observability</a><small>Record the call chain, input and output, token consumption, and latency so problems can be traced; the flywheel relies on it to backflow data.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Data is allocated, not collected</a><a href="#s1"><i>02</i>Data mixing: the general-domain proportion</a><a href="#s2"><i>03</i>Hands-on: mixing proportions and synthetic scale</a><a href="#s3"><i>04</i>Synthetic data: the cost of saving money</a><a href="#s4"><i>05</i>Data flywheel: launch is not the end</a><a href="#s5"><i>06</i>Wrap-up: three questions and next step</a></div>
+<button class="mark-btn" data-mark="L5-14" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -403,18 +392,17 @@ print(f&quot;  策略: 合成扩规模 + 真实保质量，跑偏数据要过滤
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html data-lang="en" data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>AI primer on screen: from one sentence to one decision |…</title>
+<meta content="noindex,follow" name="robots"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script src="/brand.js?v=2348e91866d3"></script>
+<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<style>
+:root{
+  --warn:#fbbf24;--warn-soft:rgba(251,191,36,.15);--stop:#f87171;--stop-soft:rgba(248,113,113,.14);
+  --cyan-on:#04121a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:var(--fs-sm)}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+.site-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:500}
+.brand-dot{width:12px;height:12px;border-radius:50%;background:var(--brand);display:inline-block}
+.brand-sub{font-size:12px;color:var(--ink-dim);font-weight:400}
+.nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:var(--fs-xs);margin-left:auto}
+.nav-links a{color:var(--ink-mid)}
+.nav-links a[aria-current]{color:var(--ink);border-bottom:2px solid var(--brand)}
+.icon-btn{background:var(--bg-panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 11px;cursor:pointer;font-size:13px}
+.icon-btn:hover{border-color:var(--brand-line)}
+.hero{padding:38px 0 22px}
+.kicker{font-size:13px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight:500}
+.lede{color:var(--ink-mid);max-width:68ch;margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}
+.tab{background:var(--bg-panel);border:1px solid var(--line);color:var(--ink-mid);border-radius:10px;padding:9px 15px;cursor:pointer;font-size:var(--fs-xs)}
+.tab[aria-selected="true"]{border-color:var(--brand-line);background:var(--brand-soft);color:var(--ink)}
+.lesson{display:none}
+.lesson.is-on{display:block}
+/* ===== 卡通动画舞台：恒亮的画面，不随明暗主题变，像一段儿童动画 ===== */
+.stage{position:relative;aspect-ratio:16/9;max-width:800px;margin:0 auto;border-radius:22px;overflow:hidden;
+  background:linear-gradient(170deg,#8fd3ff 0%,#cdeaff 44%,#eaf7ff 68%,#fff3d6 100%);
+  border:3px solid #fff;box-shadow:0 12px 34px rgba(24,78,158,.22),0 0 0 1px rgba(24,78,158,.08)}
+.scene{position:absolute;inset:0;padding:40px 46px 60px;opacity:0;visibility:hidden;transform:translateY(12px) scale(.98);
+  transition:opacity .45s ease,transform .45s cubic-bezier(.34,1.56,.64,1),visibility .45s;
+  display:flex;flex-direction:column;justify-content:center;color:#18294a;text-align:center;z-index:1}
+.scene.is-active{opacity:1;visibility:visible;transform:none}
+.scene-tag{position:absolute;top:14px;left:20px;font-size:12px;font-weight:800;color:#2b6cb0;background:rgba(255,255,255,.82);padding:3px 12px;border-radius:20px}
+.scene-n{position:absolute;top:14px;right:20px;font-size:12px;font-weight:800;color:#2b6cb0;background:rgba(255,255,255,.82);padding:3px 12px;border-radius:20px}
+.scene h2{font-size:clamp(19px,2.4vw,25px);font-weight:800;margin:0 0 10px;line-height:1.35;color:#16335e;text-shadow:0 1px 0 #fff}
+.scene .sub{color:#35507a;font-size:14px;margin:12px 0 0;font-weight:600}
+.caption{position:absolute;left:14px;right:14px;bottom:12px;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:7px 18px;background:rgba(22,40,74,.9);border-radius:16px;font-size:14px;color:#fff;font-weight:600;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+/* 漂浮装饰 */
+.deco{position:absolute;pointer-events:none;user-select:none;font-size:22px;opacity:.9;animation:floaty 4.5s ease-in-out infinite;z-index:0}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+/* 吉祥物：小拓 */
+.buddy{position:absolute;right:16px;bottom:54px;width:66px;height:86px;z-index:2;animation:hop 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.buddy .ant{position:absolute;top:0;left:50%;width:2px;height:14px;background:#4a6fa5;transform:translateX(-50%);animation:sway 2.4s ease-in-out infinite;transform-origin:bottom}
+.buddy .ant i{position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:#ff6b81;box-shadow:0 0 0 3px rgba(255,107,129,.25)}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-50%) rotate(8deg)}}
+.buddy .head{position:absolute;top:12px;left:3px;right:3px;height:50px;border-radius:20px;background:linear-gradient(160deg,#7cc4ff,#4a86e8);border:3px solid #fff;box-shadow:0 4px 10px rgba(28,72,140,.3)}
+.buddy .face{position:absolute;inset:5px 6px}
+.buddy .eye{position:absolute;top:12px;width:11px;height:13px;background:#fff;border-radius:50%;animation:blink 4.2s infinite}
+.buddy .eye:after{content:"";position:absolute;top:4px;left:4px;width:5px;height:6px;background:#18335e;border-radius:50%}
+.buddy .eye.l{left:8px}.buddy .eye.r{right:8px}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.buddy .cheek{position:absolute;top:24px;width:8px;height:5px;background:#ff8fa8;border-radius:50%;opacity:.85}
+.buddy .cheek.l{left:3px}.buddy .cheek.r{right:3px}
+.buddy .mouth{position:absolute;top:25px;left:50%;width:16px;height:9px;transform:translateX(-50%);border-bottom:3px solid #18335e;border-radius:0 0 12px 12px}
+.buddy .body{position:absolute;bottom:0;left:9px;right:9px;height:30px;border-radius:14px 14px 18px 18px;background:linear-gradient(160deg,#9fd8ff,#5b93ec);border:3px solid #fff;box-shadow:0 4px 10px rgba(28,72,140,.25)}
+.buddy .body span{position:absolute;top:7px;left:0;right:0;text-align:center;font-size:11px;font-weight:900;color:#fff;letter-spacing:.05em}
+.buddy .arm{position:absolute;bottom:20px;width:12px;height:22px;background:#5b93ec;border:3px solid #fff;border-radius:10px}
+.buddy .arm.l{left:-2px;transform:rotate(18deg)}.buddy .arm.r{right:-2px;transform:rotate(-18deg)}
+.buddy.mood-wow .mouth{width:14px;height:14px;border:3px solid #18335e;border-radius:50%;top:24px}
+.buddy.mood-think .eye.l{transform:scaleY(.3)}
+.buddy.mood-think .mouth{width:9px;height:9px;border:3px solid #18335e;border-radius:50%;top:26px}
+.buddy.mood-alert .mouth{border-bottom:none;border-top:3px solid #18335e;border-radius:12px 12px 0 0;top:30px}
+.buddy.mood-alert .eye{animation:none;transform:scale(.8)}
+.buddy.mood-cheer .eye{height:5px;top:15px;border-radius:5px}
+.buddy.mood-cheer .arm{animation:wave .5s ease-in-out infinite alternate}
+@keyframes wave{to{transform:rotate(52deg)}}
+/* 大 emoji 场景主角 */
+.bigemoji{font-size:38px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.14));animation:floaty 3s ease-in-out infinite;margin-bottom:4px}
+.emoji-row{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:4px 0;font-size:26px}
+/* chips 彩色积木 */
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:14px 0}
+.chip{border:2px solid #fff;border-radius:14px;padding:9px 14px;font-size:15px;font-weight:800;color:#16335e;opacity:0;transform:translateY(10px) rotate(-3deg);box-shadow:0 4px 0 rgba(0,0,0,.12);background:#ffd166}
+.chip:nth-child(3n){background:#8ce99a}.chip:nth-child(3n+1){background:#ffd166}.chip:nth-child(3n+2){background:#a5d8ff}
+.is-active .chip{animation:popin .5s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:var(--d,0s)}
+@keyframes popin{to{opacity:1;transform:none}}
+.chip-id{display:block;font-size:11px;color:#0b4a8f;margin-top:3px;font-family:ui-monospace,monospace;font-weight:700}
+/* flow 糖果块 */
+.flow{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.box{border:2px solid #fff;border-radius:16px;padding:12px 18px;font-size:14px;font-weight:700;text-align:center;color:#16335e;background:#fff;box-shadow:0 4px 0 rgba(24,78,158,.15)}
+.box.brand{background:#ffd166}.box.cyan{background:#8ce99a}
+.arrow{color:#2b6cb0;font-size:22px;font-weight:900}
+/* meter 彩色进度 */
+.meter{margin:14px auto 0;width:min(100%,500px)}
+.meter-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px;font-weight:700;color:#24406b}
+.meter-row .lbl{width:80px;flex:none;text-align:left}
+.bar{flex:1;height:16px;border-radius:10px;background:rgba(255,255,255,.75);overflow:hidden;border:2px solid #fff}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4dd4ac,#2fb98a);width:0;transition:width .9s ease}
+.is-active .bar i{width:var(--w)}
+.bar i.warn{background:linear-gradient(90deg,#ffd166,#ffa94d)}
+.bar i.stop{background:linear-gradient(90deg,#ff8787,#f03e3e)}
+.meter-row .val{width:76px;text-align:right;font-family:ui-monospace,monospace;color:#24406b;flex:none}
+/* window 魔法盒 */
+.window{position:relative;border:3px dashed #4a86e8;border-radius:18px;background:rgba(255,255,255,.85);padding:14px;margin:12px auto 0;width:min(100%,520px);display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 rgba(74,134,232,.18)}
+.window-head{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#2b6cb0}
+.seg{border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;color:#16335e;background:#ffd166;width:var(--w);transition:width .9s ease;min-width:96px;border:2px solid #fff}
+.seg.doc{background:#8ce99a}.seg.out{background:#e9ecef;color:#5c6f8a}
+.overflow{background:#ff8787 !important;color:#7a0c0c !important;animation:shake .5s ease-in-out infinite alternate}
+.flash{animation:glow 1s ease-in-out infinite alternate}
+@keyframes shake{to{transform:translateX(5px) rotate(2deg)}}
+@keyframes glow{to{box-shadow:0 0 0 6px rgba(240,62,62,.3)}}
+/* split2 对比卡 */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.split2 .box{min-height:88px}
+.split2 b{font-weight:900;color:#16335e;font-size:16px}
+.ctrl{max-width:800px;margin:12px auto 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{background:var(--bg-panel);border:1px solid var(--line-mid);color:var(--ink);border-radius:9px;padding:8px 13px;cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--brand-line)}
+.btn.main{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-on);min-width:82px}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--line-mid);background:transparent;cursor:pointer;padding:0}
+.dot.on{background:var(--brand);border-color:var(--brand)}
+.time{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink-dim)}
+.note{margin:26px auto 0;max-width:800px;border:1px solid var(--line);background:var(--bg-panel);border-radius:12px;padding:18px 20px}
+.note h3{font-size:var(--fs-lg);font-weight:500;margin:0 0 8px}
+.note p{margin:6px 0;color:var(--ink-mid);font-size:var(--fs-xs)}
+.note ul{margin:8px 0;padding-left:20px;color:var(--ink-mid);font-size:var(--fs-xs)}
+.quiz{max-width:800px;margin:14px auto 0;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:12px;padding:16px 20px}
+.quiz h3{font-size:var(--fs-sm);font-weight:500;margin:0 0 8px}
+.quiz .opt{display:block;width:100%;text-align:left;background:var(--bg-panel);border:1px solid var(--line);color:var(--ink-mid);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:var(--fs-xs)}
+.quiz .fb{display:none;margin-top:8px;font-size:var(--fs-xs);color:var(--ink-mid);border-left:2px solid var(--cyan);padding-left:10px}
+.quiz .fb.show{display:block}
+.src{max-width:800px;margin:14px auto 0;font-size:13px;color:var(--ink-dim)}
+.next{max-width:800px;margin:26px auto 60px;display:flex;justify-content:flex-end}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:620px){.scene{padding:34px 20px 60px}.split2{grid-template-columns:1fr}.nav-links{display:none}}
+.player{position:relative;max-width:800px;margin:0 auto}
+.player .stage{cursor:pointer}
+.player:fullscreen{background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:20px}
+.player:fullscreen .stage{width:100%;max-width:none;height:calc(100vh - 110px);aspect-ratio:auto}
+.player:fullscreen .player-bar{max-width:none}
+.player-bar{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pbtn{background:var(--bg-panel);border:1px solid var(--line-mid);color:var(--ink);border-radius:8px;min-width:36px;height:34px;cursor:pointer;font-size:13px;padding:0 8px}
+.pbtn:hover{border-color:var(--brand-line)}
+.pbtn.main{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-on);font-size:15px;min-width:44px}
+.ptime{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink-dim);min-width:42px;text-align:center}
+.seek{flex:1;min-width:130px;height:24px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.seek-track{position:relative;width:100%;height:5px;border-radius:3px;background:var(--bg-inset);border:1px solid var(--line)}
+.seek-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cyan);border-radius:3px}
+.seek-knob{position:absolute;left:0;top:50%;width:11px;height:11px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
+.seek:hover .seek-track{height:7px}
+.toast{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;padding:6px 15px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6;white-space:nowrap}
+.toast.show{opacity:1}
+.player-bar .dots{margin-left:auto}
+
+/* ===== 移动端播放体验优化（手机 / 平板） ===== */
+@media (max-width: 900px){
+  .wrap{padding-inline:14px}
+  .hero{padding:22px 0 12px}
+  .tabs{margin:18px 0 12px;gap:7px}
+  .tab{padding:9px 12px;font-size:13px}
+  .stage{border-radius:16px}
+  .scene{padding:30px 18px 56px}
+  .scene h2{font-size:clamp(16px,3.6vw,21px)}
+  .scene .sub{font-size:12px;margin-top:9px}
+  .caption{font-size:12px;min-height:34px;left:8px;right:8px;bottom:8px;padding:5px 12px;border-radius:12px}
+  .bigemoji{font-size:28px}
+  .buddy{width:50px;height:66px;right:8px;bottom:44px}
+  .buddy .head{height:38px;top:9px;border-width:2px}
+  .buddy .face{inset:4px}
+  .buddy .eye{width:8px;height:10px;top:9px}
+  .buddy .eye:after{width:4px;height:5px;top:3px;left:3px}
+  .buddy .cheek{top:19px;width:6px;height:4px}
+  .buddy .mouth{top:19px;width:12px;height:7px;border-width:2px}
+  .buddy .body{height:23px;left:6px;right:6px;border-width:2px}
+  .buddy .body span{font-size:9px;top:5px}
+  .buddy .arm{width:9px;height:17px;border-width:2px}
+  .buddy .ant{height:11px}.buddy .ant i{width:8px;height:8px;left:-3px}
+  .chips{gap:6px;margin:9px 0}
+  .chip{font-size:13px;padding:7px 10px;border-radius:11px}
+  .box{font-size:12px;padding:9px 12px;border-radius:13px}
+  .flow{gap:8px}
+  .split2{gap:9px}
+  .split2 .box{min-height:70px;padding:9px 10px}
+  .split2 b{font-size:14px}
+  .meter,.window{width:100%}
+  .meter-row .lbl{width:62px;font-size:12px}
+  .meter-row .val{width:58px;font-size:12px}
+  .seg{font-size:12px;padding:8px 9px;min-width:80px}
+  .window-head{font-size:11px}
+  .player-bar{gap:6px;margin-top:10px}
+  .pbtn{min-width:40px;height:40px}
+  .pbtn.main{min-width:46px}
+  .seek{min-width:90px}
+  .note,.quiz{padding:14px 15px}
+  .src{font-size:12px;line-height:1.7}
+}
+@media (max-width: 620px){
+  /* 16:9 在 390px 宽只有 204px 高，emoji/标题/字幕会挤成一团；改 4:3 给内容留空间 */
+  .stage{aspect-ratio:4/3}
+  .scene{padding:30px 14px 54px}
+  .scene-tag,.scene-n{font-size:10px;top:9px;padding:2px 9px}
+  .scene-tag{left:10px}.scene-n{right:10px}
+  .scene h2{font-size:16px;margin-bottom:7px;line-height:1.3}
+  .emoji-row{font-size:19px;gap:7px}
+  .bigemoji{font-size:21px;margin-bottom:2px}
+  .buddy{width:42px;height:56px;right:5px;bottom:40px}
+  .buddy .head{height:32px;top:7px}
+  .buddy .eye{top:7px}
+  .buddy .body{height:18px}
+  .buddy .arm{height:13px}
+  .split2{grid-template-columns:1fr 1fr;gap:7px}
+  .split2 .box{min-height:64px;font-size:11px}
+  .split2 b{font-size:13px}
+  .flow{gap:5px}
+  .box{font-size:11px;padding:7px 9px}
+  .arrow{font-size:16px}
+  .chips{gap:5px}
+  .chip{font-size:12px;padding:6px 8px}
+  .chip-id{font-size:10px}
+  /* 控件：进度条独占一行（绝对定位到按钮行上方），按钮保持单行 flex */
+  .player-bar{gap:5px;position:relative;padding-top:16px;flex-wrap:nowrap}
+  .player-bar .seek{position:absolute;left:0;right:0;top:2px;width:auto;min-width:0;height:14px}
+  .player-bar [data-total]{display:none}
+  .player-bar .dots{display:none}
+  .pbtn{min-width:34px;height:40px;padding:0 5px;font-size:12px;flex:0 0 auto}
+  .pbtn.main{min-width:42px}
+  .ptime{font-size:11px;min-width:34px;flex:0 0 auto}
+  /* 底部固定快捷栏不遮挡正文 */
+  .note,.quiz,.src,.next{margin-bottom:8px}
+  main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .toast{top:12%;font-size:12px;padding:5px 11px}
+  /* 移动端点画面更应切播放/暂停还是倍速？保留倍速，但给个明显提示 */
+  .player .stage{cursor:pointer}
+  .note{margin-top:20px}
+  .next{margin-bottom:32px}
+}
+/* 平板横屏：舞台更高一点、控件更宽松 */
+@media (min-width: 621px) and (max-width: 1024px) and (orientation: landscape){
+  .stage{max-width:860px}
+  .scene{padding:30px 34px 58px}
+  .pbtn{min-height:42px}
+}
+/* 触摸设备：加大点击热区 */
+@media (hover: none) and (pointer: coarse){
+  .pbtn{min-height:44px}
+  .dot{width:13px;height:13px}
+  .tab{min-height:44px}
+  .icon-btn{min-width:44px;min-height:44px}
+}
+/* 全屏时控件贴底、字幕更大 */
+.player:fullscreen .caption{font-size:clamp(13px,2vw,17px)}
+.player:fullscreen .player-bar{padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ===== 开场 / 结尾：蒲公英精灵飘散动画 ===== */
+.fx{position:absolute;inset:0;z-index:5;display:none;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 44%,#3b3168 0%,#1d1a44 55%,#0a0820 100%)}
+.fx.is-on{display:block}
+.fx .fx-sky{position:absolute;inset:0;background:linear-gradient(170deg,#8fd3ff 0%,#cdeaff 44%,#fff3d6 100%);opacity:0}
+/* 蒲公英本体：放射绒丝（每根=一颗带绒毛的小种子）+ 笑脸花心 + 茎 */
+.floret{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:50% 50%}
+.floret .petal{position:absolute;left:-9px;top:-40px;width:18px;height:40px;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+  filter:drop-shadow(0 0 3px rgba(199,154,245,.35));transform-origin:9px 40px;will-change:transform,opacity}
+.floret .face{position:absolute;left:-25px;top:-25px;width:50px;height:50px;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#fff8e8,#f6e3b8);box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.floret .eye{position:absolute;top:19px;width:9px;height:11px;border-bottom:3px solid #4a3b6e;border-radius:0 0 9px 9px}
+.floret .eye.l{left:10px}.floret .eye.r{right:10px}
+.floret .smile{position:absolute;top:23px;left:50%;width:15px;height:9px;transform:translateX(-50%);
+  border-bottom:3px solid #4a3b6e;border-radius:0 0 12px 12px}
+.floret .cheek{position:absolute;top:28px;width:7px;height:4px;border-radius:50%;background:#f5a9c0;opacity:.75}
+.floret .cheek.l{left:4px}.floret .cheek.r{right:4px}
+.floret .stem{position:absolute;left:-3px;top:22px;width:6px;height:120px;border-radius:6px;
+  background:linear-gradient(#2f5f8a,#1d3d63);transform-origin:50% 0;clip-path:polygon(42% 0,58% 0,60% 100%,40% 100%)}
+/* 飘散的蒲公英种子：一根细柄 + 顶端放射绒毛的小降落伞，背景图由 JS 注入 */
+.fx .seed{position:absolute;left:50%;top:50%;width:16px;height:22px;background-repeat:no-repeat;
+  background-position:center;background-size:contain;opacity:0;will-change:transform,opacity}
+/* 组字时的辅助描边文字，让种子组成的课名更易读 */
+.fx .wordguide{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96%;text-align:center;
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:900;font-size:clamp(22px,5vw,46px);letter-spacing:0;color:rgba(233,220,255,.14);
+  -webkit-text-stroke:1.6px rgba(214,186,255,.75);text-shadow:0 0 22px rgba(155,199,255,.35);
+  opacity:0;pointer-events:none;white-space:nowrap}
+.fx .wordguide [data-en]{display:none}
+html[data-lang="en"] .fx .wordguide [data-en]{display:inline}
+html[data-lang="en"] .fx .wordguide [data-zh]{display:none}
+/* 结尾品牌字 */
+.fx .brandcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;white-space:nowrap}
+.fx .brandcard{max-width:94%}
+.fx .brandcard .cn{font-size:clamp(20px,3.4vw,32px);font-weight:900;letter-spacing:.1em;color:#fff;line-height:1.25;
+  text-shadow:0 3px 18px rgba(155,199,255,.65),0 0 40px rgba(199,154,245,.5)}
+.fx .brandcard .url{margin-top:10px;font-size:clamp(13px,2vw,17px);font-weight:700;letter-spacing:.18em;color:#9bc7ff}
+.fx .brandcard .tag{margin-top:12px;font-size:clamp(10px,1.4vw,12px);color:#e6dcff;opacity:.85;letter-spacing:.03em}
+/* 结尾页按语言只显示一种品牌名，避免中英叠加溢出 */
+.fx .brandcard [data-en]{display:none}
+html[data-lang="en"] .fx .brandcard [data-en]{display:inline}
+html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
+.fx .fin-seed{position:absolute;left:50%;top:50%;font-size:15px;opacity:0;will-change:transform,opacity}
+@media (max-width:620px){
+  .floret{transform-origin:50% 50%}
+  .floret .petal{width:14px;height:32px;left:-7px;top:-32px;transform-origin:7px 32px}
+  .floret .face{width:40px;height:40px;left:-20px;top:-20px}
+  .floret .eye{top:15px;width:7px;height:9px}.floret .eye.l{left:8px}.floret .eye.r{right:8px}
+  .floret .smile{top:19px;width:12px;height:7px}.floret .cheek{top:22px;width:6px;height:3px}
+  .floret .stem{height:74px}
+  .fx .seed{width:13px;height:18px}
+  .fx .wordguide{font-size:clamp(17px,6vw,26px)}
+}
+
+</style>
+<meta content="The six-stage route, broken into short animated lessons. Each runs 60–90 seconds and ends with something you can do. These two come from existing…" name="description"/><meta content="Learn AI" property="og:site_name"/><meta content="AI primer on screen: from one sentence to one decision |…" property="og:title"/><meta content="The six-stage route, broken into short animated lessons. Each runs 60–90 seconds and ends with something you can do. These two come from existing…" property="og:description"/><meta content="https://learn.specul.com/en/course-demo/" property="og:url"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="AI primer on screen: from one sentence to one decision |…" name="twitter:title"/><meta content="The six-stage route, broken into short animated lessons. Each runs 60–90 seconds and ends with something you can do. These two come from existing…" name="twitter:description"/><link href="https://learn.specul.com/en/course-demo/" rel="canonical"/></head>
+<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
+<a class="t-skip" href="#main">Skip to main content</a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="demoThemeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch to Chinese" class="icon-btn" id="demoLangBtn" title="Switch to English" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<!-- SPECUL:HEADER:END -->
+<div class="wrap">
+<main id="main">
+<section class="hero">
+<p class="kicker">Learn AI · animated sample</p>
+<h1>AI primer on screen: from one sentence to one decision</h1>
+<p class="lede">The six-stage route, broken into short animated lessons. Each runs 60–90 seconds and ends with something you can do. These two come from existing glossary entries and guides.</p>
+</section>
+<div class="tabs" role="tablist">
+<button aria-selected="true" class="tab" data-lesson="1" role="tab" type="button">Lesson 1 · Getting in · How a sentence becomes tokens</button>
+<button aria-selected="false" class="tab" data-lesson="2" role="tab" type="button">Lesson 2 · Getting in · When the context window overflows</button>
+</div>
+<section aria-label="Lesson 1" class="lesson is-on" data-panel="1">
+<div class="player"><div class="stage" title="点击画面切换倍速">
+<div aria-hidden="true" class="fx intro" data-fx="intro">
+<div class="fx-sky" data-fx-sky=""></div>
+<div class="floret" data-floret=""><div data-petals=""></div><div class="stem"></div><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i></div></div>
+<div class="wordguide" data-wordguide="">How a sentence becomes tokens</div>
+<div data-seeds=""></div>
+</div>
+<div aria-hidden="true" class="fx outro" data-fx="outro">
+<div class="fx-sky" data-fx-sky=""></div>
+<div data-fin-seeds=""></div>
+<div class="brandcard" data-brandcard="">
+<div class="cn">Speculative Speculation</div>
+<div class="url">specul.com</div>
+<div class="tag">AI, made simple</div>
+</div>
+</div>
+<div class="scene-tag">Getting in · Token</div>
+<div class="scene-n">01 / 06</div>
+<div class="scene is-active" data-mood="happy" data-scene="0">
+<div class="bigemoji">💬</div>
+<h2>You type a sentence.</h2>
+<div class="flow"><div class="box brand" style="font-size:17px">Summarize this report in 300 words.</div><span class="arrow">→</span><div class="box">LLM</div></div>
+<p class="sub">The model does not read characters or letters directly.</p>
+<div class="caption">Send the sentence in, then look at what happens inside.</div>
+</div>
+<div class="scene" data-mood="think" data-scene="1">
+<div class="bigemoji">✂️</div>
+<h2>Step one: split it into pieces.</h2>
+<div class="chips">
+Please
+summarize
+this
+report
+in
+300
+words
+</div>
+<p class="sub">These pieces are tokens. Roughly a quarter of an English word, or one to two Chinese characters.</p>
+<div class="caption">The split follows the vocabulary, not simple spaces or punctuation.</div>
+</div>
+<div class="scene" data-mood="think" data-scene="2">
+<div class="bigemoji">🔢</div>
+<h2>Step two: map each piece to an integer ID.</h2>
+<div class="chips">
+<span class="chip" style="--d:.1s">Please<span class="chip-id">1024</span></span>
+<span class="chip" style="--d:.22s">summarize<span class="chip-id">6681</span></span>
+<span class="chip" style="--d:.34s">this<span class="chip-id">2317</span></span>
+<span class="chip" style="--d:.46s">report<span class="chip-id">9042</span></span>
+<span class="chip" style="--d:.58s">words<span class="chip-id">775</span></span>
+</div>
+<p class="sub">IDs come from the vocabulary. A different model may split and number the same sentence differently.</p>
+<div class="caption">What the model actually processes is this string of numbers.</div>
+</div>
+<div class="scene" data-mood="happy" data-scene="3">
+<div class="bigemoji">🎁</div>
+<h2>Instructions, sources and the answer share one window.</h2>
+<div class="flow">
+<div class="box">Your instruction</div><span class="arrow">+</span>
+<div class="box">The source material</div><span class="arrow">+</span>
+<div class="box">Its answer</div>
+</div>
+<div class="meter">
+<div class="meter-row">Input tokens<span class="bar"><i style="--w:22%"></i></span><span class="val">12</span></div>
+<div class="meter-row">Output tokens<span class="bar"><i style="--w:72%"></i></span><span class="val">86</span></div>
+</div>
+<div class="caption">A long answer also consumes budget, not just the source material.</div>
+</div>
+<div class="scene" data-mood="happy" data-scene="4">
+<div class="bigemoji">🧾</div>
+<h2>That is why billing and length limits count tokens.</h2>
+<div class="flow">
+<div class="box brand">Context length limit</div>
+<div class="box cyan">API input / output price</div>
+</div>
+<p class="sub">Providers usually count input and output usage separately; the product defines the exact billing rules.</p>
+<div class="caption">Not by character count, and not by the number of questions.</div>
+</div>
+<div class="scene" data-mood="cheer" data-scene="5">
+<div class="bigemoji">🏅</div>
+<h2>After this lesson, you can explain two things.</h2>
+<div class="split2">
+<div class="box">what a token is<br/>the unit text is cut into</div>
+<div class="box">why billing uses it<br/>window capacity and usage both count it</div>
+</div>
+<div class="caption">Next: what actually happens when the window does not fit.</div>
+</div>
+</div>
+<div class="player-bar">
+<button class="pbtn main" data-act="play" title="播放 / 暂停" type="button">▶</button>
+<button class="pbtn" data-act="back" title="回退 5 秒" type="button">↶5</button>
+<button class="pbtn" data-act="fwd" title="快进 5 秒" type="button">5↷</button>
+<span class="ptime" data-cur="">00:00</span>
+<div aria-label="播放进度" class="seek" data-seek="" role="slider" tabindex="0"><div class="seek-track"><div class="seek-fill" data-fill=""></div><div class="seek-knob" data-knob=""></div></div></div>
+<span class="ptime" data-total="">01:06</span>
+<button class="pbtn" data-act="rate" title="倍速" type="button">1×</button>
+<button class="pbtn" data-act="voice" title="语音开关" type="button">🔊</button>
+<button class="pbtn" data-act="full" title="全屏" type="button">⛶</button>
+<div class="dots" data-dots=""></div>
+</div>
+<div class="toast" data-toast=""></div>
+</div>
+<div class="note">
+<h3>What this lesson covers</h3>
+<p>A token is a piece of text the model cuts into. Context length and API prices are both measured in tokens — easy to overlook, and the word that most affects your bill.</p>
+</div>
+<div class="quiz" data-quiz="1">
+<h3>Check: why can the same prompt cost differently on another model?</h3>
+<button class="opt" data-ok="0" type="button">A. Only the price changed; token count cannot change</button>
+<button class="opt" data-ok="1" type="button">B. Vocabularies differ, so splitting and counting can differ — and so can price</button>
+<div class="fb">B. Splitting follows the vocabulary, so the input token count changes; add different prices and the bill changes.</div>
+</div>
+<div class="src">Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Anthropic · Token counting</a> · <a href="https://learn.specul.com/en/term/Token/">词条：Token</a></div>
+</section>
+<section aria-label="Lesson 2" class="lesson" data-panel="2">
+<div class="player"><div class="stage" title="点击画面切换倍速">
+<div aria-hidden="true" class="fx intro" data-fx="intro">
+<div class="fx-sky" data-fx-sky=""></div>
+<div class="floret" data-floret=""><div data-petals=""></div><div class="stem"></div><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i></div></div>
+<div class="wordguide" data-wordguide="">When the context window overflows</div>
+<div data-seeds=""></div>
+</div>
+<div aria-hidden="true" class="fx outro" data-fx="outro">
+<div class="fx-sky" data-fx-sky=""></div>
+<div data-fin-seeds=""></div>
+<div class="brandcard" data-brandcard="">
+<div class="cn">Speculative Speculation</div>
+<div class="url">specul.com</div>
+<div class="tag">AI, made simple</div>
+</div>
+</div>
+<div class="scene-tag">Getting in · Context window</div>
+<div class="scene-n">01 / 07</div>
+<div class="scene is-active" data-mood="happy" data-scene="0">
+<div class="bigemoji">📦</div>
+<h2>The window is the maximum tokens the model can see at once.</h2>
+<div class="window" style="width:min(100%,520px)">
+<div class="window-head">One requestlimit 8,000 tokens</div>
+<div class="seg" style="--w:30%">Instruction</div>
+<div class="seg doc" style="--w:45%">Sources</div>
+<div class="seg out" style="--w:25%">Room for answer</div>
+</div>
+<div class="caption">Instructions, sources and the answer together must stay under the line.</div>
+</div>
+<div class="scene" data-mood="happy" data-scene="1">
+<div class="bigemoji">✅</div>
+<h2>This example just fits.</h2>
+<div class="meter">
+<div class="meter-row">Instruction<span class="bar"><i style="--w:5%"></i></span><span class="val">200</span></div>
+<div class="meter-row">Sources<span class="bar"><i style="--w:75%"></i></span><span class="val">6,000</span></div>
+<div class="meter-row">Answer<span class="bar"><i style="--w:10%"></i></span><span class="val">800</span></div>
+</div>
+<p class="sub">7,000 tokens total, inside the 8,000-token window.</p>
+<div class="caption">Reserve room for the answer — do not fill the window with sources alone.</div>
+</div>
+<div class="scene" data-mood="alert" data-scene="2">
+<div class="bigemoji">💥</div>
+<h2>Sources grow to 9,000 tokens: overflow.</h2>
+<div class="window flash" style="width:min(100%,520px)">
+<div class="window-head">One requestlimit 8,000</div>
+<div class="seg" style="--w:25%">Instruction 200</div>
+<div class="seg doc overflow" style="--w:75%">Sources 9,000 → truncated</div>
+</div>
+<p class="sub">The truncated part never entered the model in this request.</p>
+<div class="caption">Not "forgot" — "not seen this time".</div>
+</div>
+<div class="scene" data-mood="think" data-scene="3">
+<div class="bigemoji">🙈</div>
+<h2>These two claims mean different things.</h2>
+<div class="split2">
+<div class="box">Truncation<br/>Over-limit content is absent from this request</div>
+<div class="box">Persistence<br/>Whether it returns next time depends on a separate storage mechanism</div>
+</div>
+<div class="caption">A long context window does not mean it remembers you next conversation.</div>
+</div>
+<div class="scene" data-mood="think" data-scene="4">
+<div class="bigemoji">🕵️</div>
+<h2>"Fed 500 pages and got no answer" — check here first.</h2>
+<div class="flow">
+<div class="box">500-page document</div><span class="arrow">→</span>
+<div class="box cyan">Did it all actually fit?</div><span class="arrow">→</span>
+<div class="box">Then discuss capability</div>
+</div>
+<p class="sub">Overflow is one of the easiest ways to misjudge what a model can do.</p>
+<div class="caption">Rule out the input problem before blaming the model.</div>
+</div>
+<div class="scene" data-mood="happy" data-scene="5">
+<div class="bigemoji">🛠️</div>
+<h2>Three ways to deal with overflow.</h2>
+<div class="split2">
+<div class="box">Select<br/>Only include relevant chunks</div>
+<div class="box">Retrieve<br/>Use RAG to fetch chunks by question</div>
+<div class="box">Compress<br/>Summarize first, keep the source</div>
+<div class="box">Persist<br/>Persistence needs a separate mechanism</div>
+</div>
+<div class="caption">These solve different problems — keep them apart.</div>
+</div>
+<div class="scene" data-mood="cheer" data-scene="6">
+<div class="bigemoji">🎯</div>
+<h2>After this lesson, you can make one call.</h2>
+<div class="split2">
+<div class="box">Tell apart<br/>truncated / not persisted / not retrieved</div>
+<div class="box">Check first<br/>what this request actually carried</div>
+</div>
+<div class="caption">Coming up: going deeper — the concrete practices that put AI in your workflow.</div>
+</div>
+</div>
+<div class="player-bar">
+<button class="pbtn main" data-act="play" title="播放 / 暂停" type="button">▶</button>
+<button class="pbtn" data-act="back" title="回退 5 秒" type="button">↶5</button>
+<button class="pbtn" data-act="fwd" title="快进 5 秒" type="button">5↷</button>
+<span class="ptime" data-cur="">00:00</span>
+<div aria-label="播放进度" class="seek" data-seek="" role="slider" tabindex="0"><div class="seek-track"><div class="seek-fill" data-fill=""></div><div class="seek-knob" data-knob=""></div></div></div>
+<span class="ptime" data-total="">01:07</span>
+<button class="pbtn" data-act="rate" title="倍速" type="button">1×</button>
+<button class="pbtn" data-act="voice" title="语音开关" type="button">🔊</button>
+<button class="pbtn" data-act="full" title="全屏" type="button">⛶</button>
+<div class="dots" data-dots=""></div>
+</div>
+<div class="toast" data-toast=""></div>
+</div>
+<div class="note">
+<h3>What this lesson covers</h3>
+<p>The context window is the maximum tokens per request, covering instructions, sources and the answer. Overflow is truncated — not "forgotten", just "not seen this time".</p>
+<ul>
+<li>Check what was actually passed in before judging capability.</li>
+<li>Persistence across conversations depends on a separate mechanism.</li>
+</ul>
+</div>
+<div class="quiz" data-quiz="2">
+<h3>Check: does a long context window mean it remembers you next time?</h3>
+<button class="opt" data-ok="0" type="button">A. Yes, bigger window means longer memory</button>
+<button class="opt" data-ok="1" type="button">B. No — inspect the next request and any separate persistence mechanism</button>
+<div class="fb">B. Capacity, this request's content, and cross-request persistence are three different questions.</div>
+</div>
+<div class="src">Sources: <a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic · Contextual Retrieval</a> · <a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/">词条：上下文窗口</a></div>
+</section>
+<div class="next"><button class="btn" onclick="alert('样章只有两节；正式版会接第 3 节：用深。')" type="button">Next: going deeper →</button></div>
+</main>
+</div>
+<!-- SPECUL:FOOTER:START -->
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/en/">Papers</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/en/">Chain</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/correct.html">Corrections</a>
+</nav>
+</div>
+</footer>
+<!-- SPECUL:FOOTER:END -->
+<!-- SPECUL:TABBAR:START -->
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
+</nav>
+<!-- SPECUL:TABBAR:END -->
+<audio id="narrator" preload="auto"></audio>
+<script>
+(function(){
+  var root=document.documentElement;
+  var narrator=document.getElementById('narrator');
+  var langBtn=document.getElementById('demoLangBtn');
+  var themeBtn=document.getElementById('demoThemeBtn');
+  var voiceOn=true;
+  var durations=null;
+  var RATES=[1,1.25,1.5,2,0.75];
+  var INTRO=8.5, OUTRO=5.8;
+  // 真正的蒲公英种子：细柄 + 顶端放射绒毛的小降落伞（SVG，零外部资源）
+  var SEED_SVG='data:image/svg+xml;utf8,'+encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='44' viewBox='0 0 32 44'>"+
+    "<g stroke='#f2e9ff' stroke-width='1.1' stroke-linecap='round' fill='none'>"+
+    "<path d='M16 13 L3 5 M16 13 L8 2 M16 13 L16 1 M16 13 L24 2 M16 13 L29 5 M16 13 L2 12 M16 13 L30 12'/>"+
+    "<path d='M16 13 L16 39' stroke='#cbb6f7'/></g>"+
+    "<g fill='#fff'><circle cx='3' cy='5' r='1.5'/><circle cx='8' cy='2' r='1.5'/><circle cx='16' cy='1' r='1.5'/>"+
+    "<circle cx='24' cy='2' r='1.5'/><circle cx='29' cy='5' r='1.5'/><circle cx='2' cy='12' r='1.3'/><circle cx='30' cy='12' r='1.3'/></g>"+
+    "<ellipse cx='16' cy='41' rx='2.2' ry='3' fill='#b79ae9'/></svg>");
+  var AC=null, introBuf=null, outroBuf=null, musicSrc=null, musicGain=null;
+  // 程序化配乐：音乐盒主旋律 + 和弦垫 + 琶音 + 低音 + 混响，四声部 C-G-Am-F，零外部文件无版权
+  function renderTune(kind,dur){
+    var sr=44100,off=new OfflineAudioContext(2,Math.ceil(sr*dur),sr);
+    // 混响（合成的脉冲响应，让声音空灵不干硬）
+    var conv=off.createConvolver(),irl=Math.floor(sr*1.5),ir=off.createBuffer(2,irl,sr);
+    for(var c=0;c<2;c++){var ch=ir.getChannelData(c);for(var i=0;i<irl;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/irl,2.8);}
+    conv.buffer=ir;
+    var wet=off.createGain();wet.gain.value=.20;conv.connect(wet);wet.connect(off.destination);
+    // 总线 + 压缩器，防止多声部叠加削波
+    var bus=off.createGain(),comp=off.createDynamicsCompressor();
+    comp.threshold.value=-16;comp.knee.value=14;comp.ratio.value=3;comp.attack.value=.004;comp.release.value=.24;
+    bus.connect(comp);comp.connect(off.destination);comp.connect(conv);
+    // 单个音符：多泛音叠加出温暖音色；pad 慢起、bell 快起
+    function note(freq,t,dur,vol,timbre,panv){
+      var dest=bus;
+      if(off.createStereoPanner){var pn=off.createStereoPanner();pn.pan.value=panv||0;pn.connect(bus);dest=pn;}
+      var parts=timbre==='pad'?[[1,1],[2,.25],[3,.08]]:
+                timbre==='bass'?[[1,1],[2,.16]]:[[1,1],[2,.4],[3,.16],[4,.06]];
+      var atk=timbre==='pad'?.5:.006;
+      parts.forEach(function(q){
+        var o=off.createOscillator(),g=off.createGain();
+        o.type='sine';o.frequency.value=freq*q[0];
+        g.gain.setValueAtTime(.0001,t);
+        g.gain.linearRampToValueAtTime(vol*q[1],t+atk);
+        if(timbre==='pad')g.gain.setValueAtTime(vol*q[1],t+dur*.55);
+        g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+        o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.03);
+      });
+    }
+    var F={C3:130.81,G3:196,A3:220,B3:246.94,F3:174.61,
+      C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,
+      C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880,C6:1046.5,E6:1318.5};
+    function bar(t,chord,bassNote,arp,mel){
+      chord.forEach(function(f){note(f,t,2.05,.030,'pad',-.05);});
+      note(bassNote,t,1.7,.075,'bass',0);
+      note(bassNote*1.5,t+1.0,.7,.045,'bass',0);
+      arp.forEach(function(f,i){note(f,t+.12+i*.45,1.0,.040,'bell',-.25);});
+      mel.forEach(function(m){note(m[0],t+m[1],m[2],m[3]||.10,'bell',.18);});
+    }
+    if(kind==='intro'){
+      bar(0,[F.C4,F.E4,F.G4],F.C3,[F.G4,F.C5,F.E5,F.C5],[[F.E5,.05,.7],[F.G5,.55,.8],[F.C6,1.15,1.1,.11]]);
+      bar(2,[F.G3,F.B3,F.D4],F.G3,[F.B4,F.D5,F.G5,F.D5],[[F.D5,2.05,.7],[F.B4,2.55,.8],[F.G5,3.15,1.1,.11]]);
+      bar(4,[F.A3,F.C4,F.E4],F.A3,[F.C5,F.E5,F.A5,F.E5],[[F.E5,4.05,.7],[F.C5,4.55,.8],[F.A4,5.15,1.1,.11]]);
+      bar(6,[F.F3,F.A3,F.C4],F.F3,[F.A4,F.C5,F.G5,F.C5],[[F.A4,6.05,.6],[F.C5,6.5,.7],[F.G5,7.0,.7],[F.C6,7.5,.85,.12]]);
+    }else{
+      bar(0,[F.F3,F.A3,F.C4],F.F3,[F.A4,F.C5,F.A4,F.C5],[[F.C5,.05,.8],[F.A4,.6,.8],[F.F4,1.15,1.0]]);
+      bar(1.9,[F.G3,F.B3,F.D4],F.G3,[F.B4,F.D5,F.B4,F.D5],[[F.D5,1.95,.8],[F.B4,2.5,.8],[F.G4,3.05,1.0]]);
+      [F.C4,F.E4,F.G4].forEach(function(f){note(f,3.9,1.8,.038,'pad',0);});
+      note(F.C3,3.9,1.75,.08,'bass',0);
+      [[F.C5,3.9,.8],[F.E5,4.3,.85],[F.G5,4.65,.9],[F.C6,5.0,.72,.12]].forEach(function(m){note(m[0],m[1],m[2],m[3]||.10,'bell',.12);});
+    }
+    return off.startRendering();
+  }
+  function initMusic(){
+    try{
+      AC=new (window.AudioContext||window.webkitAudioContext)();
+      musicGain=AC.createGain();musicGain.gain.value=.8;musicGain.connect(AC.destination);
+      renderTune('intro',INTRO).then(function(b){introBuf=b;window.__introBuf=b;});
+      renderTune('outro',OUTRO).then(function(b){outroBuf=b;window.__outroBuf=b;});
+    }catch(e){AC=null;}
+  }
+  function stopMusic(){if(musicSrc){try{musicSrc.onended=null;musicSrc.stop();}catch(e){}musicSrc=null;}}
+  function playMusic(kind,off,rate,isPlaying){
+    if(!AC||!isPlaying)return;
+    var buf=kind==='intro'?introBuf:outroBuf;
+    if(!buf)return;
+    stopMusic();
+    musicSrc=AC.createBufferSource();musicSrc.buffer=buf;
+    musicSrc.playbackRate.value=rate||1;
+    musicSrc.connect(musicGain);
+    try{var p=AC.resume();if(p&&p.catch)p.catch(function(){});}catch(e){}
+    try{musicSrc.start(0,Math.max(0,Math.min(off||0,buf.duration-.05)));}catch(e){}
+  }
+  var FALLBACK={
+    '1':{zh:[8.952,14.52,13.392,8.064,14.016,7.752],en:[9.696,15.384,14.736,9,14.448,7.92]},
+    '2':{zh:[9.264,11.04,10.896,8.136,12.312,6.408,9.12],en:[9.12,11.688,10.896,7.632,12.6,6.144,8.616]}
+  };
+  var state={};
+  function lang(){return root.getAttribute('data-lang')==='en'?'en':'zh';}
+  function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+  function toast(el,msg){el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1100);}
+
+  function initLesson(panel){
+    var key=panel.getAttribute('data-panel');
+    var scenes=[].slice.call(panel.querySelectorAll('.scene'));
+    var player=panel.querySelector('.player');
+    var stage=panel.querySelector('.stage');
+    var playBtn=panel.querySelector('[data-act="play"]');
+    var rateBtn=panel.querySelector('[data-act="rate"]');
+    var voiceBtn=panel.querySelector('[data-act="voice"]');
+    var seekEl=panel.querySelector('[data-seek]');
+    var fill=panel.querySelector('[data-fill]');
+    var knob=panel.querySelector('[data-knob]');
+    var curEl=panel.querySelector('[data-cur]');
+    var totalEl=panel.querySelector('[data-total]');
+    var dotsWrap=panel.querySelector('[data-dots]');
+    var toastEl=panel.querySelector('[data-toast]');
+    var timeline=[],total=0,t=0,sceneIdx=0,playing=false,dragging=false,rateIdx=0,last=0,raf=null,gen=0;
+
+    var fxIntro=panel.querySelector('[data-fx="intro"]'),fxOutro=panel.querySelector('[data-fx="outro"]');
+    var petalsWrap=fxIntro.querySelector('[data-petals]'),seedsWrap=fxIntro.querySelector('[data-seeds]');
+    var finSeedsWrap=fxOutro.querySelector('[data-fin-seeds]'),brandcard=fxOutro.querySelector('[data-brandcard]');
+    var floret=fxIntro.querySelector('[data-floret]'),introSky=fxIntro.querySelector('[data-fx-sky]'),outroSky=fxOutro.querySelector('[data-fx-sky]');
+    var wordguide=fxIntro.querySelector('[data-wordguide]');
+    var PETALS=40,SEEDS=150,FIN=14;
+    var SEED_URL='url("'+SEED_SVG+'")';
+    for(var q=0;q<PETALS;q++){var e=document.createElement('i');e.className='petal';e.style.backgroundImage=SEED_URL;petalsWrap.appendChild(e);}
+    var petals=[].slice.call(petalsWrap.children);
+    for(var q=0;q<SEEDS;q++){var e=document.createElement('i');e.className='seed';e.style.backgroundImage=SEED_URL;seedsWrap.appendChild(e);}
+    var seeds=[].slice.call(seedsWrap.children);
+    var finSeeds=[];
+    for(var q=0;q<FIN;q++){var e=document.createElement('i');e.className='fin-seed';e.textContent=['✨','🌸','💫','⭐'][q%4];finSeedsWrap.appendChild(e);finSeeds.push(e);}
+    function clamp01(x){return x<0?0:x>1?1:x;}
+    function ease(x){return 1-Math.pow(1-clamp01(x),3);}
+    // 把「本课标题」采样成点阵，让蒲公英种子汇聚成这一课的名字
+    var LESSON_TITLES={
+      '1':{zh:'一句话怎么被切成 Token',en:'How a sentence becomes tokens'},
+      '2':{zh:'上下文窗口装不下时发生什么',en:'When the context window overflows'}
+    };
+    var wordPts=[],wordW=0,wordH=0,wordFont=56;
+    function sampleWord(){
+      var en=lang()==='en';
+      var text=(LESSON_TITLES[key]||LESSON_TITLES['1'])[en?'en':'zh'];
+      var c=document.createElement('canvas'),W=760,H=132;c.width=W;c.height=H;
+      var x=c.getContext('2d');
+      var fam='system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      var font=en?58:64;
+      x.font='900 '+font+'px '+fam;
+      var m=x.measureText(text).width;
+      if(m>W*.94){font=Math.max(26,Math.floor(font*W*.94/m));}
+      wordFont=font;
+      x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+      x.font='900 '+font+'px '+fam;
+      x.fillText(text,W/2,H/2);
+      var d=x.getImageData(0,0,W,H).data,pts=[];
+      for(var yy=2;yy<H;yy+=4)for(var xx=2;xx<W;xx+=4){if(d[(yy*W+xx)*4+3]>90)pts.push([xx,yy]);}
+      wordPts=pts;wordW=W;wordH=H;
+    }
+    // 让辅助描边文字跟随本课标题与语言
+    function setWordGuide(){
+      var t=LESSON_TITLES[key]||LESSON_TITLES['1'];
+      wordguide.querySelector('[data-zh]').textContent=t.zh;
+      wordguide.querySelector('[data-en]').textContent=t.en;
+    }
+    setWordGuide();
+    sampleWord();
+
+    dotsWrap.innerHTML='';
+    scenes.forEach(function(_,i){
+      var b=document.createElement('button');
+      b.className='dot';
+      b.type='button';b.title='第 '+(i+1)+' 段';
+      b.addEventListener('click',function(){seek(timeline[i+1].start);if(toastEl)toast(toastEl,'第 '+(i+1)+' 段');});
+      dotsWrap.appendChild(b);
+    });
+    var dots=[].slice.call(dotsWrap.children);
+
+    function build(){
+      var arr=((durations&&durations[key])||FALLBACK[key])[lang()]||[];
+      timeline=[];var acc=0;
+      timeline.push({type:'intro',start:0,end:INTRO,d:INTRO});acc=INTRO;
+      arr.forEach(function(d,i){timeline.push({type:'scene',i:i,start:acc,end:acc+d,d:d});acc+=d;});
+      timeline.push({type:'outro',start:acc,end:acc+OUTRO,d:OUTRO});acc+=OUTRO;
+      total=acc;totalEl.textContent=fmt(total);
+    }
+    function findScene(time){
+      for(var j=0;j<timeline.length;j++){if(time<timeline[j].end||j===timeline.length-1)return j;}
+      return 0;
+    }
+    // 逐帧绘制开场/结尾动画：完全由时间轴驱动，可拖动、可倍速、可暂停
+    function paintFx(type,off){
+      var fx=type==='intro'?fxIntro:fxOutro;
+      if(type==='intro'){
+        if(!playing&&off<0.35)off=1.5; // 静止时显示完整蒲公英作为封面
+        var bloom=clamp01(off/1.5),fade=clamp01((off-7.1)/1.4);
+        var sc=.7+1.05*ease(bloom); // 封面绒球放大到 1.75 倍，更醒目
+        floret.style.transform='translate(-50%,-50%) scale('+sc+') rotate('+(Math.sin(bloom*4)*3)+'deg)';
+        floret.style.opacity=String(bloom*(1-clamp01((off-3.1)/1.0)));
+        petals.forEach(function(el,i){
+          var delay=(i%8)*.075+Math.floor(i/8)*.03;
+          var f=ease((off-1.6-delay)/2.0);
+          var ang=i*(360/PETALS)+f*50;
+          var rad=bloom*9+f*(150+(i%5)*24); // 先展开成蓬松球，再飞散
+          el.style.transform='rotate('+ang.toFixed(1)+'deg) translateY('+(-rad).toFixed(1)+'px) scale('+(1-f*.35).toFixed(2)+')';
+          el.style.opacity=String((1-f)*bloom);
+        });
+        // 阶段一 2.3-4.3s：种子散开飘满屏；阶段二 4.4-6.3s：汇聚成课程名
+        var scale=Math.min(1.1,(stage.clientWidth||760)/wordW);
+        wordguide.style.fontSize=(wordFont*scale).toFixed(1)+'px';
+        seeds.forEach(function(el,i){
+          var s=ease(clamp01((off-2.3-i*.012)/2.0));
+          var ang=(i*137)%360,rad=30+s*(150+(i%5)*34);
+          var sx=Math.cos(ang*Math.PI/180)*rad+Math.sin(s*7+i)*16;
+          var sy=Math.sin(ang*Math.PI/180)*rad-s*30;
+          var pt=wordPts.length?wordPts[Math.min(wordPts.length-1,Math.floor(i*wordPts.length/SEEDS))]:[300,60];
+          var tx=(pt[0]-wordW/2)*scale,ty=(pt[1]-wordH/2)*scale;
+          var g=ease(clamp01((off-4.4-i*.006)/1.9));
+          var x=sx+(tx-sx)*g,y=sy+(ty-sy)*g;
+          var rot=s*(180+i*17)+(1-g)*(i%7)*9;
+          var sz=g>.5?(.5+.5*(1-g)):1;
+          el.style.transform='translate('+(x-8).toFixed(1)+'px,'+(y-11).toFixed(1)+'px) rotate('+rot.toFixed(0)+'deg) scale('+sz.toFixed(2)+')';
+          var vis=Math.sin(clamp01(s)*Math.PI)*.9;
+          el.style.opacity=String(g>0?Math.max(vis*.7,g*.9):vis);
+        });
+        var wordOn=clamp01((off-5.3)/.9);
+        wordguide.style.opacity=String(wordOn*.9*(1-fade));
+        introSky.style.opacity=String(ease((off-7.0)/1.4));
+        fx.style.opacity=String(1-fade);
+      }else{
+        var gather=clamp01(off/2.2),show=clamp01((off-1.5)/1.4),outroFade=clamp01((off-4.5)/1.3);
+        outroSky.style.opacity='0';
+        finSeeds.forEach(function(el,i){
+          var ang=(i*137)%360,dist=230-gather*(205+(i%4)*22);
+          var x=Math.cos(ang*Math.PI/180)*dist,y=Math.sin(ang*Math.PI/180)*dist*.7;
+          el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+(gather*i*12).toFixed(0)+'deg)';
+          el.style.opacity=String(Math.sin(clamp01(gather)*Math.PI)*.85*(1-outroFade));
+        });
+        brandcard.style.opacity=String(show*(1-outroFade));
+        brandcard.style.transform='translate(-50%,-50%) scale('+(.86+.14*ease(show)).toFixed(3)+')';
+        fx.style.opacity=String(1-outroFade*.9);
+      }
+    }
+    function setScene(i,offset){
+      if(!timeline.length)return;
+      i=Math.max(0,Math.min(timeline.length-1,i));
+      var changed=i!==sceneIdx,seg=timeline[i];
+      sceneIdx=i;
+      if(changed){
+        fxIntro.classList.toggle('is-on',seg.type==='intro');
+        fxOutro.classList.toggle('is-on',seg.type==='outro');
+        scenes.forEach(function(el,n){el.classList.toggle('is-active',seg.type==='scene'&&n===seg.i);});
+        dots.forEach(function(el,n){el.classList.toggle('on',seg.type==='scene'&&n===seg.i);});
+        panel.querySelector('.scene-n').textContent=seg.type==='scene'
+          ? String(seg.i+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0')
+          : (seg.type==='intro'?'00':'✨')+' / '+String(scenes.length).padStart(2,'0');
+      }
+      if(seg.type!=='scene'){
+        narrator.pause();gen++;
+        if(playing)playMusic(seg.type,offset||0,RATES[rateIdx],playing);
+        paintFx(seg.type,offset||0);
+        return;
+      }
+      stopMusic();
+      if(voiceOn){
+        gen++;
+        var myGen=gen;
+        var src='audio/l'+key+'-s'+seg.i+'-'+lang()+'.mp3';
+        var off=Math.max(0,Math.min(offset||0,seg.d-0.08));
+        narrator.pause();
+        if(narrator.getAttribute('src')!==src)narrator.src=src;
+        narrator.playbackRate=RATES[rateIdx];
+        var apply=function(){
+          if(myGen!==gen)return;
+          try{narrator.currentTime=off;}catch(e){}
+          if(playing){var p=narrator.play();if(p&&p.catch)p.catch(function(){});}
+        };
+        if(narrator.readyState>=3)apply();
+        else narrator.addEventListener('canplay',apply,{once:true});
+      }
+    }
+    function render(){
+      curEl.textContent=fmt(t);
+      var pct=total?Math.min(100,t/total*100):0;
+      fill.style.width=pct+'%';knob.style.left=pct+'%';
+      seekEl.setAttribute('aria-valuenow',String(Math.floor(t)));
+      seekEl.setAttribute('aria-valuemax',String(Math.floor(total)));
+      var seg=timeline[sceneIdx];
+      if(seg&&seg.type!=='scene')paintFx(seg.type,t-seg.start);
+    }
+    function loop(ts){
+      if(!playing)return;
+      if(!last)last=ts;
+      var dt=(ts-last)/1000;last=ts;
+      if(!dragging){
+        t+=dt*RATES[rateIdx];
+        if(t>=total){t=total;pause();render();return;}
+        var want=findScene(t);
+        if(want!==sceneIdx)setScene(want,t-timeline[want].start);
+        render();
+      }
+      raf=requestAnimationFrame(loop);
+    }
+    function play(){
+      if(playing)return;
+      if(t>=total-0.1){t=0;sceneIdx=-1;setScene(0,0);}
+      playing=true;last=0;playBtn.textContent='❚❚';
+      setScene(sceneIdx,t-timeline[sceneIdx].start);
+      raf=requestAnimationFrame(loop);
+    }
+    function pause(){
+      playing=false;cancelAnimationFrame(raf);raf=null;
+      narrator.pause();stopMusic();playBtn.textContent='▶';
+    }
+    function seek(time){
+      t=Math.max(0,Math.min(total,time));
+      var i=findScene(t);
+      setScene(i,t-timeline[i].start);
+      last=0;render();
+    }
+    function cycleRate(){
+      rateIdx=(rateIdx+1)%RATES.length;
+      narrator.playbackRate=RATES[rateIdx];
+      if(musicSrc)musicSrc.playbackRate=RATES[rateIdx];
+      rateBtn.textContent=RATES[rateIdx]+'×';
+      if(toastEl)toast(toastEl,'倍速 '+RATES[rateIdx]+'×');
+    }
+    function setVoice(){
+      voiceOn=!voiceOn;
+      voiceBtn.textContent=voiceOn?'🔊':'🔇';
+      if(!voiceOn)narrator.pause();
+      else if(playing)setScene(sceneIdx,t-timeline[sceneIdx].start);
+      if(toastEl)toast(toastEl,voiceOn?'语音开':'语音关');
+    }
+    function full(){
+      if(document.fullscreenElement)document.exitFullscreen();
+      else if(player.requestFullscreen)player.requestFullscreen();
+    }
+    function relang(){
+      var off=timeline.length?t-timeline[sceneIdx].start:0;
+      var i=sceneIdx;
+      sampleWord();
+      build();sceneIdx=-1;
+      setScene(Math.min(i,timeline.length-1),off);render();
+    }
+    function seekFromEvent(e){
+      var r=seekEl.getBoundingClientRect();
+      var x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+      return Math.max(0,Math.min(1,x/r.width))*total;
+    }
+    seekEl.addEventListener('pointerdown',function(e){
+      dragging=true;narrator.pause();
+      if(seekEl.setPointerCapture)seekEl.setPointerCapture(e.pointerId);
+      t=seekFromEvent(e);render();
+    });
+    seekEl.addEventListener('pointermove',function(e){if(dragging){t=seekFromEvent(e);render();}});
+    seekEl.addEventListener('pointerup',function(e){
+      if(!dragging)return;
+      dragging=false;t=seekFromEvent(e);seek(t);last=0;
+    });
+    seekEl.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();seek(t+5);}
+      if(e.key==='ArrowLeft'){e.preventDefault();seek(t-5);}
+    });
+    playBtn.addEventListener('click',function(){playing?pause():play();});
+    panel.querySelector('[data-act="back"]').addEventListener('click',function(){seek(t-5);if(toastEl)toast(toastEl,'回退 5 秒');});
+    panel.querySelector('[data-act="fwd"]').addEventListener('click',function(){seek(t+5);if(toastEl)toast(toastEl,'快进 5 秒');});
+    rateBtn.addEventListener('click',cycleRate);
+    stage.addEventListener('click',cycleRate);
+    voiceBtn.addEventListener('click',setVoice);
+    panel.querySelector('[data-act="full"]').addEventListener('click',full);
+
+    build();setScene(0,0);render();
+    state[key]={play:play,pause:pause,toggle:function(){playing?pause():play();},seek:seek,time:function(){return t;},toast:function(m){if(toastEl)toast(toastEl,m);},relang:relang};
+    // 首次交互后激活音频上下文（浏览器自动播放策略）
+    if(!AC)initMusic();
+  }
+
+
+  // 注入吉祥物小拓与漂浮装饰（纯视觉，不影响播放器逻辑）
+  [].slice.call(document.querySelectorAll('.scene')).forEach(function(sc){
+    if(sc.querySelector('.buddy'))return;
+    var b=document.createElement('div');
+    b.className='buddy mood-'+(sc.getAttribute('data-mood')||'happy');
+    b.setAttribute('aria-hidden','true');
+    b.innerHTML='<div class="ant"><i></i></div><div class="head"><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="mouth"></i></div></div><div class="body"><span>AI</span></div><div class="arm l"></div><div class="arm r"></div>';
+    sc.appendChild(b);
+  });
+  [].slice.call(document.querySelectorAll('.stage')).forEach(function(st){
+    if(st.querySelector('.deco'))return;
+    [['☁️','5%','24%','0s'],['⭐','15%','62%','.8s'],['☁️','78%','30%','1.4s'],['✨','88%','64%','.4s'],['🌈','48%','4%','2s']].forEach(function(d){
+      var e=document.createElement('div');e.className='deco';e.textContent=d[0];
+      e.style.left=d[1];e.style.top=d[2];e.style.animationDelay=d[3];
+      st.insertBefore(e,st.firstChild);
+    });
+  });
+
+  var lessons=[].slice.call(document.querySelectorAll('.lesson'));
+  lessons.forEach(initLesson);
+  fetch('durations.json').then(function(r){return r.json();}).then(function(j){durations=j;Object.keys(state).forEach(function(k){state[k].relang();});}).catch(function(){});
+
+  langBtn.addEventListener('click',function(){
+    var en=root.getAttribute('data-lang')==='en';
+    root.setAttribute('data-lang',en?'zh':'en');
+    root.lang=en?'zh-CN':'en';
+    langBtn.textContent=en?'EN':'中';
+    langBtn.setAttribute('aria-label',en?'Switch to English':'切换到英文');
+    document.title=en?'AI primer on screen: from one sentence to one decision | Learn AI':'AI 入门动画课 · 样章 | 学 AI';
+    var p=document.querySelector('.lesson.is-on');
+    if(p)state[p.getAttribute('data-panel')].relang();
+  });
+  themeBtn.addEventListener('click',function(){
+    var light=root.getAttribute('data-theme')==='light';
+    root.setAttribute('data-theme',light?'dark':'light');
+    themeBtn.textContent=light?'☾':'☀';
+  });
+  // 与全站偏好系统对齐：brand.js 在 head 里按 localStorage 设定 data-lang/data-theme。
+  function syncPrefs(){
+    var en=root.getAttribute('data-lang')==='en';
+    langBtn.textContent=en?'中':'EN';
+    langBtn.setAttribute('aria-label',en?'Switch to Chinese':'切换到英文');
+    themeBtn.textContent=root.getAttribute('data-theme')==='light'?'☀':'☾';
+    if(en)document.title='AI primer on screen: from one sentence to one decision | Learn AI';
+  }
+  syncPrefs();
+  document.addEventListener('specul:preferences',function(e){
+    var l=e.detail&&e.detail.lang, th=e.detail&&e.detail.theme;
+    if(l&&l!==root.getAttribute('data-lang')){
+      root.setAttribute('data-lang',l);root.lang=l==='en'?'en':'zh-CN';
+      Object.keys(state).forEach(function(k){state[k].relang();});
+    }
+    if(th){if(th==='light')root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');}
+    syncPrefs();
+  });
+
+  [].slice.call(document.querySelectorAll('.tab')).forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var key=tab.getAttribute('data-lesson');
+      [].slice.call(document.querySelectorAll('.tab')).forEach(function(t){t.setAttribute('aria-selected',String(t===tab));});
+      lessons.forEach(function(p){p.classList.toggle('is-on',p.getAttribute('data-panel')===key);});
+      Object.keys(state).forEach(function(k){if(k!==key)state[k].pause();});
+    });
+  });
+
+  [].slice.call(document.querySelectorAll('.quiz')).forEach(function(q){
+    [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+      o.addEventListener('click',function(){q.querySelector('.fb').classList.add('show');});
+    });
+  });
+
+  document.addEventListener('keydown',function(e){
+    var p=document.querySelector('.lesson.is-on');
+    var api=state[p.getAttribute('data-panel')];
+    if(e.key===' '){e.preventDefault();api.toggle();}
+    else if(e.key==='ArrowRight'){e.preventDefault();api.seek(api.time()+5);api.toast('快进 5 秒');}
+    else if(e.key==='ArrowLeft'){e.preventDefault();api.seek(api.time()-5);api.toast('回退 5 秒');}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Multimodal access: how the visual encoder connects to the language model | AI Course</title>
-<meta content="The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved? This lesson covers how the visual encoder turns images into tokens and projects them into the language model embedding space, plus a toy demo of image patching and access." name="description"/>
+<title>Multimodal access: how the visual encoder connects to the…</title>
+<meta content="： token、 ， token 。 token ： token = ； token， 。 ： vs token vs ， ； ， 。" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/multimodal-access/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Multimodal access: how the visual encoder connects to the language model | AI Course" property="og:title"/>
-<meta content="The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved? This lesson covers how the visual encoder turns images into tokens and projects them into the language model embedding space, plus a toy demo of image patching and access." property="og:description"/>
+<meta content="Multimodal access: how the visual encoder connects to the…" property="og:title"/>
+<meta content="： token、 ， token 。 token ： token = ； token， 。 ： vs token vs ， ； ， 。" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/multimodal-access/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/multimodal-access/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/multimodal-access/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/multimodal-access/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Multimodal access: how the visual encoder connects to the…" name="twitter:title"/><meta content="： token、 ， token 。 token ： token = ； token， 。 ： vs token vs ， ； ， 。" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,62 +181,57 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></div>
-  <section class="course-hero">
-    <div class="kicker">L5-07 · <span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></div>
-    <h1><span data-zh="">多模态接入：视觉编码器怎么接进语言模型</span><span data-en="">Multimodal access: how the visual encoder connects to the language model</span></h1>
-    <p class="deck"><span data-zh="">模型不只能读字，还能看图、听声音、生成图像——多模态是怎么做到的？这一课讲视觉编码器把图像转成 token、投影进语言模型嵌入空间的过程，再用玩具演示看图像切块与接入。</span><span data-en="">The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved? This lesson covers how the visual encoder turns images into tokens and projects them into the language model embedding space, plus a toy demo of image patching and access.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">多模态：模型长出眼睛耳朵</span><span data-en="">Multimodal: the model grows eyes and ears</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">语言模型只认文字——但用户想发截图、想听语音、想让它看图说话。多模态怎么做到？答案不是给语言模型换脑子，而是给模型接上「感官」：视觉编码器把图像转成 token、音频编码器把声音转成 token，然后这些 token 与文字 token 一起进语言模型。语言模型还是那个语言模型，只是输入端多了几路「翻译官」。多模态的历史也值得一句：早期多模态是「各模态各建模型再拼接」（图像模型 + 语言模型 + 融合层），现在主流是「模态编码器 + 统一语言模型」——图像声音都翻译成 token 进同一个模型。统一范式让多模态更简单、更强。多模态的应用场景也值得记：截图问答（发界面截图问怎么操作）、文档理解（发扫描件问内容）、图表分析（发图表问趋势）、工业质检（发产品图问缺陷）——多模态让模型从「读字」扩展到「看世界」。练一遍就知道：挑你工作里最像本课的一件事，照课中步骤做一次——做顺了方法就熟了，做卡的地方记下来回头补。</span><span data-en="">The language model only recognizes text — but users want to send screenshots, listen to voice, and have it describe images. How is multimodal achieved? The answer is not to replace the language model&#39;s brain but to attach senses to the model: the visual encoder turns images into tokens, the audio encoder turns sound into tokens, and then these tokens enter the language model together with text tokens. The language model is still the same language model — only the input end has more translators. The history of multimodal is also worth a word: early multimodal was separate models per modality stitched together (image model + language model + fusion layer); now the mainstream is modality encoders + a unified language model — images and sound are all translated into tokens entering the same model. The unified paradigm makes multimodal simpler and stronger. The application scenarios of multimodal are also worth remembering: screenshot Q&amp;A (send an interface screenshot and ask how to operate), document understanding (send a scan and ask about content), chart analysis (send a chart and ask about trends), industrial quality inspection (send a product image and ask about defects) — multimodal extends the model from reading words to seeing the world. Practice reveals: pick the thing in your work most like this lesson and do it once per the steps — smooth means mastered; stuck points go on the list to revisit.</span></p><p><span data-zh="">多模态的关键洞察：所有模态最终都变成 token、都进同一个嵌入空间。图像块是 token、声音片段是 token、文字也是 token——语言模型不区分它们，一律当 token 处理。这就是为什么多模态模型能「看图说话」：图被翻译成了模型认识的 token。多模态与 L5-06 词表课的呼应：词表课讲「文字怎么变 token」，这一课讲「图像声音怎么变 token」——都是「模态 → token → 向量」的同一范式。学完这两课，模型的输入端就完整了。</span><span data-en="">The key insight of multimodal: all modalities eventually become tokens and enter the same embedding space. Image patches are tokens, audio segments are tokens, text is also tokens — the language model does not distinguish them and treats them all as tokens. This is why multimodal models can describe images: images are translated into tokens the model recognizes. Cross-reference with the L5-06 vocabulary: the vocabulary lesson covers how text becomes tokens, and this lesson covers how images and sound become tokens — both are the same paradigm of modality → token → vector. After learning these two lessons, the input end of the model is complete.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个语言模型旁边接上视觉编码器、音频编码器，图像声音都变成 token 进模型</span><span data-en="">A language model with visual and audio encoders attached; images and sound all become tokens entering the model</span></p><code><span data-zh="">多模态 = 视觉/音频编码器把模态转成 token，接入语言模型</span><span data-en="">Multimodal = visual/audio encoders turn modalities into tokens, connecting to the language model</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">视觉编码器：图像切块成 token</span><span data-en="">Visual encoder: patching images into tokens</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">视觉编码器的做法：把图像切成块（patch），每块压成一个 token。比如 8×8 的图切成 4 个 4×4 大块，每块取均值得到一个视觉 token。真实模型更精细：ViT（Vision Transformer）把图切成 16×16 的小块，每块经过线性投影 + 位置编码，变成与文本 token 同维度的向量。视觉编码器的切块粒度是核心超参：块越大（32×32）token 越少但细节越丢；块越小（8×8）token 越多但细节越好。ViT 用 16×16 是平衡点；现代多模态模型常用动态粒度（按内容复杂度调整块大小）。视觉编码器的训练方式也值得说：ViT 在图像分类上预训练（学会看图像块），然后接入语言模型做指令微调（学会看图说话）。两段训练让视觉编码器既看得懂图、又说得出话。</span><span data-en="">The approach of the visual encoder: cut the image into patches, compress each patch into a token. For example, an 8×8 image cut into 4 large 4×4 blocks, each block averaged to get a visual token. Real models are more refined: ViT (Vision Transformer) cuts the image into 16×16 small blocks, each block goes through linear projection + positional encoding, becoming a vector of the same dimension as text tokens. The patch granularity of the visual encoder is the core hyperparameter: larger blocks (32×32) mean fewer tokens but lost details; smaller blocks (8×8) mean more tokens but better details. ViT uses 16×16 as the balance point; modern multimodal models often use dynamic granularity (adjusting block size by content complexity). The training method of the visual encoder is also worth saying: ViT is pretrained on image classification (learning to see image patches), then connected to the language model for instruction tuning (learning to describe images). Two-stage training lets the visual encoder both understand images and speak about them.</span></p><p><span data-zh="">视觉 token 还要投影进语言模型的嵌入空间：视觉编码器输出的维度（比如 768）与语言模型 hidden（比如 4096）不同，要经过一个投影矩阵对齐。投影之后，视觉 token 与文本 token 在同一个空间里——语言模型分不清哪个是图哪个是字，一视同仁。视觉编码器的与注意力变体课的呼应：ViT 内部就是 Transformer（自注意力处理图像块）——所以 L5-02 的注意力知识在视觉编码器里同样适用。多模态不是新范式，是 Transformer 范式的跨模态扩展。投影层的设计的细节：有的模型用单层线性投影（简单快），有的用多层 MLP（更强但慢）。LLaVA 用单层线性投影就够好——投影层的复杂度不是多模态的瓶颈，编码器的质量才是。</span><span data-en="">Visual tokens must also be projected into the language model embedding space: the dimension output by the visual encoder (such as 768) differs from the language model hidden (such as 4096), and must go through a projection matrix to align. After projection, visual tokens and text tokens are in the same space — the language model cannot tell which is image and which is text, treating them equally. This pairs with the attention variants: ViT internally is a Transformer (self-attention processing image patches) — so the attention knowledge of L5-02 also applies in the visual encoder. Multimodal is not a new paradigm but a cross-modal extension of the Transformer paradigm. In the design of the projection layer: some models use a single linear projection (simple and fast), and some use multi-layer MLPs (stronger but slower). LLaVA uses a single linear projection and it is good enough — the complexity of the projection layer is not the bottleneck of multimodal; the quality of the encoder is.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张图被切成小块，每块压成一个视觉 token</span><span data-en="">An image cut into small blocks, each block compressed into a visual token</span></p><code><span data-zh="">视觉编码器 = 图像 → 切块 → 每块一个 token → 投影进嵌入空间</span><span data-en="">Visual encoder = image → patching → one token per block → projected into embedding space</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：图像切块与接入</span><span data-en="">Hands-on: image patching and access</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看图像切块与接入。我们模拟一个 8×8 的图：切成 4 个 4×4 大块、每块取均值得到 4 个视觉 token；再把视觉 token 投影到 16 维（与语言模型 hidden 对齐）；最后与 3 个文本 token 拼成 7 个 token 的序列。这个演示的口径要认清楚：8×8 图、4 个大块、16 维 hidden 是教学规模；真实模型图像几百上千像素、块几千个、hidden 几千维。但「切块 → token → 投影 → 拼序列」的流程一致——玩具版足够看懂原理。演示的教学点：视觉 token 与文本 token 拼成序列后，语言模型用同一套注意力处理——图块之间、图块与文字之间都能互相看。这就是「看图说话」的机制：注意力跨模态连接。</span><span data-en="">Now let&#39;s see image patching and access hands-on. We simulate an 8×8 image: cut into 4 large 4×4 blocks, average each block to get 4 visual tokens; then project the visual tokens to 16 dimensions (aligned with the language model hidden); finally concatenate with 3 text tokens into a sequence of 7 tokens. The approach of this demo must be understood clearly: 8×8 image, 4 large blocks, and 16-dimensional hidden are teaching scale; real models have images of hundreds or thousands of pixels, thousands of blocks, and hidden in thousands of dimensions. But the process of patching → token → projection → concatenation is consistent — the toy version is enough to understand the principle. The demo also has a teaching point: after visual tokens and text tokens are concatenated into a sequence, the language model processes them with the same attention — blocks can see each other, and blocks and text can see each other. This is the mechanism of describing images: attention connects across modalities.</span></p><p><span data-zh="">运行代码，看结果：8×8 图 → 4 个视觉 token（每 token 由 4×4 块均值而来）→ 投影到 16 维 → 与 3 个文本 token 拼成 7 token 序列。真实多模态：图像分辨率越高（比如 1024×1024）、切块越多（16×16 块 → 4096 个视觉 token）、占上下文越多。这一段的动作：跑一遍代码，改改图像尺寸或块大小，看 token 数怎么变。运行代码时注意：演示的投影是玩具（标量×向量），真实投影是矩阵乘法（视觉维度 × hidden 的投影矩阵）。但「对齐维度」的目的相同——让视觉 token 与文本 token 在同一空间。演示的序列拼装的细节：视觉 token 与文本 token 的位置编码要区分（视觉块有自己位置、文字有自己位置），否则模型分不清哪个 token 在图的哪里、哪个在字的哪里。</span><span data-en="">Run the code and look at the results: 8×8 image → 4 visual tokens (each token from the average of a 4×4 block) → projected to 16 dimensions → concatenated with 3 text tokens into a 7-token sequence. Real multimodal: the higher the image resolution (such as 1024×1024), the more patches (16×16 blocks → 4096 visual tokens), the more context occupied. The action for this segment: run the code once, then change the image size or block size and watch how the token count changes. When running the code, note: the projection in the demo is a toy (scalar × vector); the real projection is matrix multiplication (a projection matrix of visual dimension × hidden). But the purpose of aligning dimensions is the same — letting visual tokens and text tokens be in the same space. In the sequence assembly of the demo: the positional encoding of visual tokens and text tokens must be distinguished (visual blocks have their own positions, text has its own positions), otherwise the model cannot tell which token is where in the image and which is where in the text.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># L5-07 多模态接入：视觉编码器怎么接进语言模型
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<section class="course-hero">
+<div class="kicker">L5-07 · L5 · Model design and research</div>
+<h1>Multimodal access: how the visual encoder connects to the language model</h1>
+<p class="deck">The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved? This lesson covers how the visual encoder turns images into tokens and projects them into the language model embedding space, plus a toy demo of image patching and access.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">L5 · Model design and research</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Multimodal: the model grows eyes and ears</h2></header>
+<div class="ch-body"><p>The language model only recognizes text — but users want to send screenshots, listen to voice, and have it describe images. How is multimodal achieved? The answer is not to replace the language model's brain but to attach senses to the model: the visual encoder turns images into tokens, the audio encoder turns sound into tokens, and then these tokens enter the language model together with text tokens. The language model is still the same language model — only the input end has more translators. The history of multimodal is also worth a word: early multimodal was separate models per modality stitched together (image model + language model + fusion layer); now the mainstream is modality encoders + a unified language model — images and sound are all translated into tokens entering the same model. The unified paradigm makes multimodal simpler and stronger. The application scenarios of multimodal are also worth remembering: screenshot Q&amp;A (send an interface screenshot and ask how to operate), document understanding (send a scan and ask about content), chart analysis (send a chart and ask about trends), industrial quality inspection (send a product image and ask about defects) — multimodal extends the model from reading words to seeing the world. Practice reveals: pick the thing in your work most like this lesson and do it once per the steps — smooth means mastered; stuck points go on the list to revisit.</p><p>The key insight of multimodal: all modalities eventually become tokens and enter the same embedding space. Image patches are tokens, audio segments are tokens, text is also tokens — the language model does not distinguish them and treats them all as tokens. This is why multimodal models can describe images: images are translated into tokens the model recognizes. Cross-reference with the L5-06 vocabulary: the vocabulary lesson covers how text becomes tokens, and this lesson covers how images and sound become tokens — both are the same paradigm of modality → token → vector. After learning these two lessons, the input end of the model is complete.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A language model with visual and audio encoders attached; images and sound all become tokens entering the model</p><code>Multimodal = visual/audio encoders turn modalities into tokens, connecting to the language model</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Visual encoder: patching images into tokens</h2></header>
+<div class="ch-body"><p>The approach of the visual encoder: cut the image into patches, compress each patch into a token. For example, an 8×8 image cut into 4 large 4×4 blocks, each block averaged to get a visual token. Real models are more refined: ViT (Vision Transformer) cuts the image into 16×16 small blocks, each block goes through linear projection + positional encoding, becoming a vector of the same dimension as text tokens. The patch granularity of the visual encoder is the core hyperparameter: larger blocks (32×32) mean fewer tokens but lost details; smaller blocks (8×8) mean more tokens but better details. ViT uses 16×16 as the balance point; modern multimodal models often use dynamic granularity (adjusting block size by content complexity). The training method of the visual encoder is also worth saying: ViT is pretrained on image classification (learning to see image patches), then connected to the language model for instruction tuning (learning to describe images). Two-stage training lets the visual encoder both understand images and speak about them.</p><p>Visual tokens must also be projected into the language model embedding space: the dimension output by the visual encoder (such as 768) differs from the language model hidden (such as 4096), and must go through a projection matrix to align. After projection, visual tokens and text tokens are in the same space — the language model cannot tell which is image and which is text, treating them equally. This pairs with the attention variants: ViT internally is a Transformer (self-attention processing image patches) — so the attention knowledge of L5-02 also applies in the visual encoder. Multimodal is not a new paradigm but a cross-modal extension of the Transformer paradigm. In the design of the projection layer: some models use a single linear projection (simple and fast), and some use multi-layer MLPs (stronger but slower). LLaVA uses a single linear projection and it is good enough — the complexity of the projection layer is not the bottleneck of multimodal; the quality of the encoder is.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>An image cut into small blocks, each block compressed into a visual token</p><code>Visual encoder = image → patching → one token per block → projected into embedding space</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: image patching and access</h2></header>
+<div class="ch-body"><p>Now let's see image patching and access hands-on. We simulate an 8×8 image: cut into 4 large 4×4 blocks, average each block to get 4 visual tokens; then project the visual tokens to 16 dimensions (aligned with the language model hidden); finally concatenate with 3 text tokens into a sequence of 7 tokens. The approach of this demo must be understood clearly: 8×8 image, 4 large blocks, and 16-dimensional hidden are teaching scale; real models have images of hundreds or thousands of pixels, thousands of blocks, and hidden in thousands of dimensions. But the process of patching → token → projection → concatenation is consistent — the toy version is enough to understand the principle. The demo also has a teaching point: after visual tokens and text tokens are concatenated into a sequence, the language model processes them with the same attention — blocks can see each other, and blocks and text can see each other. This is the mechanism of describing images: attention connects across modalities.</p><p>Run the code and look at the results: 8×8 image → 4 visual tokens (each token from the average of a 4×4 block) → projected to 16 dimensions → concatenated with 3 text tokens into a 7-token sequence. Real multimodal: the higher the image resolution (such as 1024×1024), the more patches (16×16 blocks → 4096 visual tokens), the more context occupied. The action for this segment: run the code once, then change the image size or block size and watch how the token count changes. When running the code, note: the projection in the demo is a toy (scalar × vector); the real projection is matrix multiplication (a projection matrix of visual dimension × hidden). But the purpose of aligning dimensions is the same — letting visual tokens and text tokens be in the same space. In the sequence assembly of the demo: the positional encoding of visual tokens and text tokens must be distinguished (visual blocks have their own positions, text has its own positions), otherwise the model cannot tell which token is where in the image and which is where in the text.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-07 多模态接入：视觉编码器怎么接进语言模型
 # 口径：多模态 = 视觉编码器把图像转成 token，接入语言模型的嵌入空间
 import numpy as np
 
@@ -248,25 +242,25 @@ rng = np.random.default_rng(7)
 img = rng.integers(0, 255, (8, 8))
 patches = img.reshape(2, 4, 2, 4)  # 2×2 个大块，每块 4×4
 visual_tokens = patches.reshape(4, 16).mean(axis=1)  # 每块平均 → 4 个 token
-print(&quot;=== 视觉编码玩具 ===&quot;)
-print(f&quot;图像 8×8 → 2×2 个大块（每块 4×4）→ 4 个视觉 token&quot;)
-print(f&quot;视觉 token 示例: {[round(float(v), 1) for v in visual_tokens]}&quot;)
+print("=== 视觉编码玩具 ===")
+print(f"图像 8×8 → 2×2 个大块（每块 4×4）→ 4 个视觉 token")
+print(f"视觉 token 示例: {[round(float(v), 1) for v in visual_tokens]}")
 
 # 接入语言模型：视觉 token 与文本 token 共享嵌入空间
 # 玩具：语言模型 hidden 16 维，视觉 token（4 个标量）投影到 16 维
 proj = rng.normal(0, 1, (4, 16))
 visual_embedded = np.array([visual_tokens[i] * proj[i] for i in range(4)])  # 玩具：标量×向量
-print(f&quot;\n=== 接入语言模型 ===&quot;)
-print(f&quot;视觉 token 投影到 16 维（与语言模型 hidden 对齐）&quot;)
+print(f"\n=== 接入语言模型 ===")
+print(f"视觉 token 投影到 16 维（与语言模型 hidden 对齐）")
 
 # 多模态输入序列：[文本 token] [视觉 token] [文本 token]
 # 玩具：文本 3 个 token + 视觉 4 个 token = 7 个 token 进语言模型
 text_tokens = 3
 visual_token_count = 4
 total = text_tokens + visual_token_count
-print(f&quot;\n=== 多模态序列 ===&quot;)
-print(f&quot;文本 {text_tokens} + 视觉 {visual_token_count} = {total} 个 token 进语言模型&quot;)
-print(f&quot;（真实多模态：图像分辨率越高、切块越多，视觉 token 越多——占上下文）&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 视觉编码玩具 ===
+print(f"\n=== 多模态序列 ===")
+print(f"文本 {text_tokens} + 视觉 {visual_token_count} = {total} 个 token 进语言模型")
+print(f"（真实多模态：图像分辨率越高、切块越多，视觉 token 越多——占上下文）")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 视觉编码玩具 ===
 图像 8×8 → 2×2 个大块（每块 4×4）→ 4 个视觉 token
 视觉 token 示例: [147.9, 123.6, 144.0, 128.6]
 
@@ -276,61 +270,56 @@ print(f&quot;（真实多模态：图像分辨率越高、切块越多，视觉 
 === 多模态序列 ===
 文本 3 + 视觉 4 = 7 个 token 进语言模型
 （真实多模态：图像分辨率越高、切块越多，视觉 token 越多——占上下文）</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">流程图：8×8 图 → 4 个大块 → 4 个视觉 token → 投影 16 维 → 与文本 token 拼序列</span><span data-en="">A flowchart: 8×8 image → 4 large blocks → 4 visual tokens → projected to 16 dimensions → concatenated with text tokens</span></p><code><span data-zh="">多模态序列 = 文本 token + 视觉 token，一起进语言模型</span><span data-en="">Multimodal sequence = text tokens + visual tokens, entering the language model together</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">多模态的 token 账</span><span data-en="">The multimodal token ledger</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">多模态的 token 账要会算。视觉 token 数 = 图像块数 = (图像宽/块宽) × (图像高/块高)。1024×1024 的图、16×16 的块 → 64×64 = 4096 个视觉 token——相当于 4096 个字的上下文！所以多模态模型的上下文预算要连图像一起算：一张高清图可能吃掉几千 token。token 账隐藏维度：多图对话。用户发 5 张图，每张几千 token——25 个 token 就没了。所以多图场景要算总账：图数 × 每图 token 数 + 文字 token 数 ≤ 窗口。超了就丢图或降分辨率。token 账与 KV 缓存课的呼应：视觉 token 也要存 KV 缓存——4096 个视觉 token 的 KV 缓存与 4096 个文字 token 一样贵。所以多图对话的显存压力来自视觉 token 的 KV 缓存。</span><span data-en="">The multimodal token ledger must be computable. Number of visual tokens = number of image blocks = (image width / block width) × (image height / block height). A 1024×1024 image with 16×16 blocks → 64×64 = 4096 visual tokens — equivalent to 4096 words of context! So the context budget of multimodal models must be computed together with images: a single high-resolution image may eat thousands of tokens. On hidden dimension to the token ledger: multi-image conversations. A user sends 5 images, each with thousands of tokens — 25 tokens and they are gone. So multi-image scenarios require computing the total ledger: number of images × tokens per image + text tokens ≤ window. If exceeded, drop images or reduce resolution. See also the KV cache: visual tokens also need KV cache storage — the KV cache of 4096 visual tokens is as expensive as 4096 text tokens. So the VRAM pressure of multi-image conversations comes from the KV cache of visual tokens.</span></p><p><span data-zh="">token 账的工程意义：多模态模型的「上下文窗口」不是文字窗口，是文字 + 图像 + 音频的总窗口。一张图占几千 token，意味着多图对话很快吃满窗口。解法：降低图像分辨率（省 token 但丢细节）、图像摘要（先压缩再进模型）、动态分辨率（按内容复杂度分配 token）。token 账的工程解法还有：图像去重（相似图只进一张）、关键区域裁剪（只进重要部分）、渐进式分辨率（先低清看懂再高清细节）。这些技巧都在 token 与质量之间找平衡。token 账的未来趋势：视觉 token 压缩。研究热点是把 4096 个视觉 token 压成几百个（池化、投影、摘要），保留关键信息、省 token——这是多模态效率的研究方向。</span><span data-en="">The engineering significance of the token ledger: the context window of multimodal models is not a text window but a total window of text + image + audio. An image occupying thousands of tokens means multi-image conversations quickly fill the window. Solutions: reduce image resolution (save tokens but lose details), image summarization (compress before entering the model), dynamic resolution (allocate tokens by content complexity). Engineering solutions for the token ledger also include: image deduplication (only one of similar images enters), key region cropping (only the important part enters), progressive resolution (first understand in low resolution then details in high resolution). These techniques all find a balance between tokens and quality. In the token ledger: visual token compression. The research hotspot is compressing 4096 visual tokens into hundreds (pooling, projection, summarization), retaining key information and saving tokens — this is the research direction of multimodal efficiency.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">账本：图像分辨率越高、切块越多、视觉 token 越多、占上下文越多</span><span data-en="">A ledger: the higher the image resolution, the more patches, the more visual tokens, the more context occupied</span></p><code><span data-zh="">视觉 token 数 = 图像块数；分辨率越高 token 越多越占上下文</span><span data-en="">Number of visual tokens = number of image blocks; the higher the resolution, the more tokens and the more context occupied</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">多模态的取舍与边界</span><span data-en="">Trade-offs and limits of multimodal</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">多模态的取舍核心是分辨率 vs token 数 vs 质量。分辨率高：图像细节好、模型看得清，但 token 多、上下文贵。分辨率低：省 token，但小字、细节、纹理丢失——模型「看不清」。所以多模态模型常做动态分辨率：简单图低分辨率、复杂图高分辨率，在 token 与质量之间平衡。多模态的取舍的时间维度：早期多模态（LLaVA）用固定分辨率，现在主流动态分辨率（按内容分配 token）。趋势是「该看的细看、不该看的粗看」——token 花在刀刃上。多模态的取舍的工程实践：分辨率自适应。模型先看低分辨率图（省 token），发现关键区域再切高分辨率细看——像人先看全貌再看细节。动态分辨率让 token 花在刀刃上。</span><span data-en="">The core trade-off of multimodal is resolution vs token count vs quality. High resolution: good image details, the model sees clearly, but many tokens and expensive context. Low resolution: saves tokens, but small text, details, and textures are lost — the model cannot see clearly. So multimodal models often use dynamic resolution: simple images low resolution, complex images high resolution, balancing tokens and quality. On temporal dimension to the multimodal trade-off: early multimodal (LLaVA) used fixed resolution; now the mainstream is dynamic resolution (allocating tokens by content). The trend is see details where needed, coarse elsewhere — tokens spent on the blade edge. On the multimodal trade-off: resolution adaptation. The model first looks at a low-resolution image (saving tokens), finds key regions and then cuts high resolution for a closer look — like humans first seeing the whole picture then details. Dynamic resolution lets tokens be spent on the blade edge.</span></p><p><span data-zh="">多模态的边界要提醒：多模态不保证「看得准」。模型看图说话可能产生幻觉——把图里没有的东西说成有。所以多模态输出要人工核对关键信息（数字、名称、位置），不能全信。这也是 L4 评测课讲的「评测边界」在多模态的延伸。多模态的边界还要说透：模型看图的能力取决于视觉编码器的训练——编码器没见过的图（医学影像、卫星图、手写体）可能认不出。所以多模态模型的「看得准」是分领域的：自然图像强、专业图像弱。选型要看任务领域。多模态的边界的与评测课的呼应：多模态评测要分领域（自然图像/专业图像/图表/手写），不能只看总分。模型在自然图像上强不代表专业图像也强——领域评测才是选型依据。</span><span data-en="">Another point: multimodal does not guarantee seeing accurately. The model describing images may produce hallucinations — saying things not in the image as if they are there. So multimodal output requires manual verification of key information (numbers, names, positions) — do not trust everything. This is also the extension of the evaluation boundary taught in the L4 evaluation lesson to multimodal. The boundary of multimodal must also be explained thoroughly: the model ability to see images depends on the visual encoder training — images the encoder has not seen (medical imaging, satellite images, handwriting) may not be recognized. So the seeing accurately of multimodal models is domain-specific: strong on natural images, weak on professional images. Selection depends on the task domain. The connection with the evaluation: multimodal evaluation must be divided by domain (natural images/professional images/charts/handwriting), not just looking at the total score. A model strong on natural images does not mean it is also strong on professional images — domain evaluation is the basis for selection.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">天平：分辨率高（细节好、token 多）vs 分辨率低（省 token、细节丢）</span><span data-en="">A balance: high resolution (good details, many tokens) vs low resolution (saves tokens, loses details)</span></p><code><span data-zh="">取舍：分辨率 vs token 数 vs 质量；多模态不保证「看得准」</span><span data-en="">Trade-off: resolution vs token count vs quality; multimodal does not guarantee seeing accurately</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and the next step</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">这一课我们走完了多模态接入。先问三个收束问题。第一：接入核心？答案是——视觉编码器把图像转成 token、投影进嵌入空间，与文本 token 一起进语言模型。第二：token 账？答案是——视觉 token 数 = 图像块数；高清图吃掉几千 token，上下文要连图像一起算。第三：取舍？答案是——分辨率 vs token 数 vs 质量，动态分辨率平衡；多模态不保证看得准。这一课的多模态框架带走：接入（编码器 → token → 投影 → 拼序列）、token 账（块数决定 token 数）、取舍（分辨率 vs token vs 质量）。以后看任何多模态模型，先问三个问题：什么编码器、什么粒度、什么分辨率策略。三问的深层价值：多模态不是魔法，是「模态 → token → 向量」范式的跨模态扩展。学完词表课与多模态课，你就懂了模型输入端的完整设计：文字、图像、声音都走同一条路。</span><span data-en="">This lesson walked through multimodal access. First, three wrap-up questions. Question one: the core of access? Answer — the visual encoder turns images into tokens, projects them into the embedding space, and enters the language model together with text tokens. Question two: the token ledger? Answer — number of visual tokens = number of image blocks; high-resolution images eat thousands of tokens, and context must be computed together with images. Question three: the trade-off? Answer — resolution vs token count vs quality, dynamic resolution balances; multimodal does not guarantee seeing accurately. Take away the multimodal framework of this lesson: access (encoder → token → projection → concatenation), token ledger (block count determines token count), trade-off (resolution vs token vs quality). When looking at any multimodal model in the future, first ask three questions: what encoder, what granularity, what resolution strategy. The deep value of the three questions: multimodal is not magic but a cross-modal extension of the modality → token → vector paradigm. After learning the vocabulary lesson and the multimodal lesson, you understand the complete design of the model input end: text, images, and sound all take the same path.</span></p><p><span data-zh="">再往前看一步。这一课讲的是「多模态怎么进模型」，下一课讲「不用 Transformer 行不行」——非 Transformer 路线：状态空间模型（Mamba）、混合架构。Transformer 不是唯一选择，这一课讲讲别的路。下一课的非 Transformer 路线会回答一个根本问题：Transformer 是唯一选择吗？状态空间模型（Mamba）用另一种数学（递归状态 + 并行训练）挑战 Transformer 的注意力范式——学完这一课，你对模型架构的理解就完整了。下一课的非 Transformer 路线还会回答一个架构根本问题：注意力是唯一的序列建模方式吗？Mamba 用状态空间模型给出另一种答案——学完两课，你对序列建模的全景就完整了。</span><span data-en="">One step further: this lesson is about how multimodal enters the model; the next lesson is about whether it works without Transformer — non-Transformer routes: state space models (Mamba), hybrid architectures. Transformer is not the only choice; this lesson covers other paths. The non-Transformer route of the next lesson will answer a fundamental question: is Transformer the only choice? State space models (Mamba) use another math (recursive state + parallel training) to challenge the Transformer attention paradigm — after learning this lesson, your understanding of model architecture is complete. The non-Transformer route of the next lesson will also answer a fundamental architecture question: is attention the only way of sequence modeling? Mamba gives another answer with state space models — after learning both lessons, your panoramic view of sequence modeling is complete.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个问题卡片：接入核心、token 账、取舍</span><span data-en="">Three question cards: the core of access, the token ledger, the trade-off</span></p><code><span data-zh="">收束三问 + 预告：下一课讲非 Transformer 路线（Mamba/SSM）</span><span data-en="">Three wrap-up questions + preview: the next lesson covers non-Transformer routes (Mamba/SSM)</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">多模态模型是真的「看懂」了图。</span><span data-en="">Multimodal models really understand images.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。模型是把图翻译成 token 再处理——它处理的是 token 不是图像本身。而且多模态可能产生幻觉（把图里没有的说成有），关键信息要人工核对。</span><span data-en="">No. The model translates the image into tokens and then processes them — it processes tokens, not the image itself. Moreover, multimodal may produce hallucinations (saying things not in the image as if they are there); key information requires manual verification.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">多模态模型的上下文窗口就是文字窗口，图像不占。</span><span data-en="">The context window of multimodal models is the text window; images do not occupy it.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。图像切成视觉 token 后与文字 token 一起占窗口——一张高清图可能吃掉几千 token。上下文预算要连图像一起算。</span><span data-en="">No. After images are cut into visual tokens, they occupy the window together with text tokens — a single high-resolution image may eat thousands of tokens. The context budget must be computed together with images.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">图像分辨率越高，多模态模型一定越准。</span><span data-en="">The higher the image resolution, the more accurate the multimodal model must be.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不一定。分辨率高细节好但 token 多、上下文贵；分辨率低省 token 但丢细节。要在 token 与质量之间平衡——动态分辨率是主流做法。</span><span data-en="">Not necessarily. High resolution means good details but many tokens and expensive context; low resolution saves tokens but loses details. Balance must be struck between tokens and quality — dynamic resolution is the mainstream approach.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Multimodal access: the visual encoder turns images into tokens, projects them into the embedding space, and enters the language model together with text tokens.</li><li>Token ledger: number of visual tokens = number of image blocks; high-resolution images eat thousands of tokens, and the context budget must be computed together with images.</li><li>Trade-off: resolution vs token count vs quality, dynamic resolution balances; multimodal does not guarantee seeing accurately — key information requires manual verification.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%A4%9A%E6%A8%A1%E6%80%81/"><span data-zh="">词条：多模态</span><span data-en="">Term: Multimodal</span></a></li><li><a href="https://learn.specul.com/term/%E5%B5%8C%E5%85%A5%E5%B1%82/"><span data-zh="">词条：嵌入层</span><span data-en="">Term: Embedding Layer</span></a></li><li><a href="https://learn.specul.com/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/"><span data-zh="">词条：向量 / 嵌入</span><span data-en="">Term: Embedding / Vector</span></a></li><li><a href="https://learn.specul.com/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/"><span data-zh="">词条：多头注意力</span><span data-en="">Term: Multi-Head Attention</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2010.11929" rel="noopener"><span data-zh="">ViT：用于图像识别的 Transformer（视觉编码器代表）</span><span data-en="">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</span></a><small>arXiv:2010.11929 · 论文</small></li><li><a href="https://arxiv.org/abs/2304.08485" rel="noopener"><span data-zh="">LLaVA：视觉指令微调（多模态接入参考）</span><span data-en="">Visual Instruction Tuning</span></a><small>arXiv:2304.08485 · 论文</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../vocabulary-and-embedding-design/"><span>← Previous</span><b>Vocabulary and embedding design: multilingual vocabularies and embedding sharing</b></a>
-    <a class="next" href="../beyond-transformer/"><span>Next →</span><b>Beyond Transformer: state space models and hybrid architectures</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说清多模态接入的核心：视觉编码器把图像转成 token，接入语言模型嵌入空间。</span><span data-en="">Explain the core of multimodal access: the visual encoder turns images into tokens and connects them to the language model embedding space.</span></li><li><span data-zh="">会算多模态的 token 账：图像切块越多、视觉 token 越多、占上下文越多。</span><span data-en="">Compute the multimodal token ledger: more image patches mean more visual tokens, occupying more context.</span></li><li><span data-zh="">说清多模态的取舍：分辨率 vs token 数 vs 质量。</span><span data-en="">Explain the trade-off of multimodal: resolution vs token count vs quality.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%A4%9A%E6%A8%A1%E6%80%81/" rel="noopener"><span data-zh="">多模态</span><span data-en="">Multimodal</span></a><small><span data-zh="">能同时看图、读文档、听声音、生成图像，不只是处理文字。</span><span data-en="">Able to see images, read documents, hear sound, and generate images — not just process text.</span></small></li><li><a href="https://learn.specul.com/term/%E5%B5%8C%E5%85%A5%E5%B1%82/" rel="noopener"><span data-zh="">嵌入层</span><span data-en="">Embedding Layer</span></a><small><span data-zh="">把词变成数字向量的第一步，模型内部只认数字。</span><span data-en="">The first step of turning words into numeric vectors — the model internally only recognizes numbers.</span></small></li><li><a href="https://learn.specul.com/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener"><span data-zh="">向量 / 嵌入</span><span data-en="">Embedding / Vector</span></a><small><span data-zh="">把一段文字变成一串数字，机器于是能按「意思相近」来检索。</span><span data-en="">Turning a piece of text into a string of numbers, so the machine can retrieve by similar meaning.</span></small></li><li><a href="https://learn.specul.com/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/" rel="noopener"><span data-zh="">多头注意力</span><span data-en="">Multi-Head Attention</span></a><small><span data-zh="">让模型同时从好几个角度去看一句话，而不是只盯一种关系。</span><span data-en="">Letting the model look at a sentence from several angles at once, instead of only one kind of relation.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">多模态：模型长出眼睛耳朵</span><span data-en="">Multimodal: the model grows eyes and ears</span></a><a href="#s1"><i>02</i><span data-zh="">视觉编码器：图像切块成 token</span><span data-en="">Visual encoder: patching images into tokens</span></a><a href="#s2"><i>03</i><span data-zh="">动手：图像切块与接入</span><span data-en="">Hands-on: image patching and access</span></a><a href="#s3"><i>04</i><span data-zh="">多模态的 token 账</span><span data-en="">The multimodal token ledger</span></a><a href="#s4"><i>05</i><span data-zh="">多模态的取舍与边界</span><span data-en="">Trade-offs and limits of multimodal</span></a><a href="#s5"><i>06</i><span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and the next step</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L5-07">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A flowchart: 8×8 image → 4 large blocks → 4 visual tokens → projected to 16 dimensions → concatenated with text tokens</p><code>Multimodal sequence = text tokens + visual tokens, entering the language model together</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> The multimodal token ledger</h2></header>
+<div class="ch-body"><p>The multimodal token ledger must be computable. Number of visual tokens = number of image blocks = (image width / block width) × (image height / block height). A 1024×1024 image with 16×16 blocks → 64×64 = 4096 visual tokens — equivalent to 4096 words of context! So the context budget of multimodal models must be computed together with images: a single high-resolution image may eat thousands of tokens. On hidden dimension to the token ledger: multi-image conversations. A user sends 5 images, each with thousands of tokens — 25 tokens and they are gone. So multi-image scenarios require computing the total ledger: number of images × tokens per image + text tokens ≤ window. If exceeded, drop images or reduce resolution. See also the KV cache: visual tokens also need KV cache storage — the KV cache of 4096 visual tokens is as expensive as 4096 text tokens. So the VRAM pressure of multi-image conversations comes from the KV cache of visual tokens.</p><p>The engineering significance of the token ledger: the context window of multimodal models is not a text window but a total window of text + image + audio. An image occupying thousands of tokens means multi-image conversations quickly fill the window. Solutions: reduce image resolution (save tokens but lose details), image summarization (compress before entering the model), dynamic resolution (allocate tokens by content complexity). Engineering solutions for the token ledger also include: image deduplication (only one of similar images enters), key region cropping (only the important part enters), progressive resolution (first understand in low resolution then details in high resolution). These techniques all find a balance between tokens and quality. In the token ledger: visual token compression. The research hotspot is compressing 4096 visual tokens into hundreds (pooling, projection, summarization), retaining key information and saving tokens — this is the research direction of multimodal efficiency.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A ledger: the higher the image resolution, the more patches, the more visual tokens, the more context occupied</p><code>Number of visual tokens = number of image blocks; the higher the resolution, the more tokens and the more context occupied</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> Trade-offs and limits of multimodal</h2></header>
+<div class="ch-body"><p>The core trade-off of multimodal is resolution vs token count vs quality. High resolution: good image details, the model sees clearly, but many tokens and expensive context. Low resolution: saves tokens, but small text, details, and textures are lost — the model cannot see clearly. So multimodal models often use dynamic resolution: simple images low resolution, complex images high resolution, balancing tokens and quality. On temporal dimension to the multimodal trade-off: early multimodal (LLaVA) used fixed resolution; now the mainstream is dynamic resolution (allocating tokens by content). The trend is see details where needed, coarse elsewhere — tokens spent on the blade edge. On the multimodal trade-off: resolution adaptation. The model first looks at a low-resolution image (saving tokens), finds key regions and then cuts high resolution for a closer look — like humans first seeing the whole picture then details. Dynamic resolution lets tokens be spent on the blade edge.</p><p>Another point: multimodal does not guarantee seeing accurately. The model describing images may produce hallucinations — saying things not in the image as if they are there. So multimodal output requires manual verification of key information (numbers, names, positions) — do not trust everything. This is also the extension of the evaluation boundary taught in the L4 evaluation lesson to multimodal. The boundary of multimodal must also be explained thoroughly: the model ability to see images depends on the visual encoder training — images the encoder has not seen (medical imaging, satellite images, handwriting) may not be recognized. So the seeing accurately of multimodal models is domain-specific: strong on natural images, weak on professional images. Selection depends on the task domain. The connection with the evaluation: multimodal evaluation must be divided by domain (natural images/professional images/charts/handwriting), not just looking at the total score. A model strong on natural images does not mean it is also strong on professional images — domain evaluation is the basis for selection.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A balance: high resolution (good details, many tokens) vs low resolution (saves tokens, loses details)</p><code>Trade-off: resolution vs token count vs quality; multimodal does not guarantee seeing accurately</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: three questions and the next step</h2></header>
+<div class="ch-body"><p>This lesson walked through multimodal access. First, three wrap-up questions. Question one: the core of access? Answer — the visual encoder turns images into tokens, projects them into the embedding space, and enters the language model together with text tokens. Question two: the token ledger? Answer — number of visual tokens = number of image blocks; high-resolution images eat thousands of tokens, and context must be computed together with images. Question three: the trade-off? Answer — resolution vs token count vs quality, dynamic resolution balances; multimodal does not guarantee seeing accurately. Take away the multimodal framework of this lesson: access (encoder → token → projection → concatenation), token ledger (block count determines token count), trade-off (resolution vs token vs quality). When looking at any multimodal model in the future, first ask three questions: what encoder, what granularity, what resolution strategy. The deep value of the three questions: multimodal is not magic but a cross-modal extension of the modality → token → vector paradigm. After learning the vocabulary lesson and the multimodal lesson, you understand the complete design of the model input end: text, images, and sound all take the same path.</p><p>One step further: this lesson is about how multimodal enters the model; the next lesson is about whether it works without Transformer — non-Transformer routes: state space models (Mamba), hybrid architectures. Transformer is not the only choice; this lesson covers other paths. The non-Transformer route of the next lesson will answer a fundamental question: is Transformer the only choice? State space models (Mamba) use another math (recursive state + parallel training) to challenge the Transformer attention paradigm — after learning this lesson, your understanding of model architecture is complete. The non-Transformer route of the next lesson will also answer a fundamental architecture question: is attention the only way of sequence modeling? Mamba gives another answer with state space models — after learning both lessons, your panoramic view of sequence modeling is complete.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three question cards: the core of access, the token ledger, the trade-off</p><code>Three wrap-up questions + preview: the next lesson covers non-Transformer routes (Mamba/SSM)</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Multimodal models really understand images.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. The model translates the image into tokens and then processes them — it processes tokens, not the image itself. Moreover, multimodal may produce hallucinations (saying things not in the image as if they are there); key information requires manual verification.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The context window of multimodal models is the text window; images do not occupy it.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. After images are cut into visual tokens, they occupy the window together with text tokens — a single high-resolution image may eat thousands of tokens. The context budget must be computed together with images.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The higher the image resolution, the more accurate the multimodal model must be.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. High resolution means good details but many tokens and expensive context; low resolution saves tokens but loses details. Balance must be struck between tokens and quality — dynamic resolution is the mainstream approach.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>多模态接入：视觉编码器把图像转成 token、投影进嵌入空间，与文本 token 一起进语言模型。</li><li>token 账：视觉 token 数 = 图像块数；高清图吃掉几千 token，上下文预算要连图像一起算。</li><li>取舍：分辨率 vs token 数 vs 质量，动态分辨率平衡；多模态不保证看得准，关键信息要人工核对。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/">Term: Multimodal</a></li><li><a href="https://learn.specul.com/en/term/%E5%B5%8C%E5%85%A5%E5%B1%82/">Term: Embedding Layer</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/">Term: Embedding / Vector</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2010.11929" rel="noopener">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a><small>arXiv:2010.11929 · 论文</small></li><li><a href="https://arxiv.org/abs/2304.08485" rel="noopener">Visual Instruction Tuning</a><small>arXiv:2304.08485 · 论文</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/vocabulary-and-embedding-design/"><span>← 上一课</span><b>词表与嵌入设计：多语言词表与嵌入共享</b></a>
+<a class="next" href="/en/course/beyond-transformer/"><span>下一课 →</span><b>非 Transformer 路线：状态空间模型与混合架构</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the core of multimodal access: the visual encoder turns images into tokens and connects them to the language model embedding space.</li><li>Compute the multimodal token ledger: more image patches mean more visual tokens, occupying more context.</li><li>Explain the trade-off of multimodal: resolution vs token count vs quality.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/" rel="noopener">Multimodal</a><small>Able to see images, read documents, hear sound, and generate images — not just process text.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B5%8C%E5%85%A5%E5%B1%82/" rel="noopener">Embedding Layer</a><small>The first step of turning words into numeric vectors — the model internally only recognizes numbers.</small></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener">Embedding / Vector</a><small>Turning a piece of text into a string of numbers, so the machine can retrieve by similar meaning.</small></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/" rel="noopener">Multi-Head Attention</a><small>Letting the model look at a sentence from several angles at once, instead of only one kind of relation.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Multimodal: the model grows eyes and ears</a><a href="#s1"><i>02</i>Visual encoder: patching images into tokens</a><a href="#s2"><i>03</i>Hands-on: image patching and access</a><a href="#s3"><i>04</i>The multimodal token ledger</a><a href="#s4"><i>05</i>Trade-offs and limits of multimodal</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
+<button class="mark-btn" data-mark="L5-07" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -360,18 +349,17 @@ print(f&quot;（真实多模态：图像分辨率越高、切块越多，视觉 
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

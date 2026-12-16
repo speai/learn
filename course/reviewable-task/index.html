@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -139,7 +139,6 @@
 }</style>
 <link href="https://learn.specul.com/course/reviewable-task/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/reviewable-task/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/reviewable-task/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/" title="投机取巧">
@@ -203,96 +202,85 @@
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-  <section class="course-hero">
-    <div class="kicker">L07 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-    <h1><span data-zh="">把一次提问写成可验收的任务</span><span data-en="">Turning a question into a reviewable task</span></h1>
-    <p class="deck"><span data-zh="">「帮我整理一下」没法验收，「把下面 12 条反馈按三类归好，逐条标出原文位置」就可以。这一课把提问升级成有输入、有交付物、有失败条件的任务。</span><span data-en="">“Tidy this up” cannot be reviewed; “sort these 12 pieces of feedback into three groups and mark the source location for each” can. This lesson turns a question into a task with inputs, a deliverable and failure conditions.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>7</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">聊天和交付是两种用法</span><span data-en="">Chatting and delivering are two different uses</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">聊天时，模糊一点没关系，你可以接着追问。交付时，模糊就意味着没法判断做没做完，也没法复用。</span><span data-en="">In conversation, vagueness is fine because you can follow up. In delivery, vagueness means you cannot tell whether the job is done or repeat it.</span></p><p><span data-zh="">把「帮我看看」改成可验收任务，核心是补三样：输入是什么、交付物长什么样、什么情况算失败。</span><span data-en="">To turn “take a look” into a reviewable task, add three things: what the input is, what the deliverable looks like and what counts as failure.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左侧一个气泡问句，右侧一张带勾选栏的任务卡。</span><span data-en="">A chat bubble on the left, a task card with checkboxes on the right.</span></p><code><span data-zh="">聊天 → 交付</span><span data-en="">chat → delivery</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">写清输入和交付物</span><span data-en="">State the input and the deliverable</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">输入要写明来源和范围：是下面贴的 12 条反馈，还是某个文档里的章节。交付物要写明结构：三列表格、每列的含义、总共几行。</span><span data-en="">The input needs a source and a scope: the 12 feedback items pasted below, or a chapter in a document. The deliverable needs a structure: a three-column table, the meaning of each column and the row count.</span></p><p><span data-zh="">结构越具体，你检查时越省事。要求「逐条标出原文位置」，你就不用逐句怀疑它是不是编的。</span><span data-en="">The more concrete the structure, the faster your review. Ask it to mark the original location for each item and you no longer have to wonder whether it invented something.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">原始反馈条目逐条连到表格行，每行带来源编号。</span><span data-en="">Raw feedback items connect to table rows, each row carrying a source ID.</span></p><code><span data-zh="">输入范围 + 交付结构</span><span data-en="">input scope + output structure</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">写明失败条件</span><span data-en="">Write the failure conditions</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">告诉它：资料没提到就标「未提及」，不要猜；三类分不清就单列「待判断」；出现自相矛盾的地方要指出来。这样失败是可见的，而不是藏在流畅的文字里。</span><span data-en="">Tell it: if the source does not say, mark “not mentioned” instead of guessing; if a category is unclear, put it in “needs judgement”; flag contradictions. Failures then become visible instead of hiding in fluent text.</span></p><p><span data-zh="">失败条件也 protects 你：拿到结果先扫这些标记，有异常就停下来处理，而不是直接往下用。</span><span data-en="">Failure conditions protect you too: scan those markers first, and stop to handle anomalies instead of carrying them forward.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">表格中出现「未提及」「待判断」两种醒目标记。</span><span data-en="">The table shows two visible markers: “not mentioned” and “needs judgement”.</span></p><code><span data-zh="">不会就说不会</span><span data-en="">unclear means flagged</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">算一下这次任务要花多少</span><span data-en="">Count what this task will cost</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">单次调用成本主要由输入 token 和输出 token 决定。资料越长、历史越多、要求输出越长，费用越高。先估算范围，再决定要不要精简输入。</span><span data-en="">Per-call cost mainly follows input and output tokens. Longer sources, more history and longer answers all raise it. Estimate the range first, then decide whether to trim the input.</span></p><p><span data-zh="">这不是让你抠门，而是让你知道这笔钱买到了什么。一个能一次做对的任务，往往比反复追问更便宜。</span><span data-en="">This is not about being stingy; it is about knowing what you are buying. A task that gets it right once is often cheaper than repeated follow-ups.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张费用小票：输入 token 一行、输出 token 一行、合计一行。</span><span data-en="">A small receipt: one line for input tokens, one for output tokens, one total.</span></p><code><span data-zh="">输入 + 输出 = 一次成本</span><span data-en="">input + output = one call</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">复用：把任务卡存下来</span><span data-en="">Reuse: keep the task card</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">写得好的任务值得存成模板：下次换一份资料，只替换输入部分，交付结构和失败条件不动。这样每次结果都在同一个口径上。</span><span data-en="">A well-written task deserves to become a template: next time swap the input and keep the output structure and failure conditions fixed. Results then stay comparable.</span></p><p><span data-zh="">如果换了模型或改了格式，记得一起记录版本，否则两次结果没法比较。</span><span data-en="">If you change the model or the format, record the version too, otherwise two runs cannot be compared.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张任务卡被复制成多张，只有输入区内容不同。</span><span data-en="">One task card is copied into several; only the input area changes.</span></p><code><span data-zh="">固定结构，替换输入</span><span data-en="">fix the structure, swap the input</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">有了任务，再看演示</span><span data-en="">With a task in hand, look at demos</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">当你能写出验收条件，看产品演示时就会自然地问：它做的这件事，有没有输入范围、有没有可检查的交付物、失败时会不会告诉我。</span><span data-en="">Once you can write acceptance criteria, you naturally ask of any demo: does it state the input scope, is there a reviewable deliverable, and will it tell me when it fails?</span></p><p><span data-zh="">下一课就用这三个问题做一次上手自测，学会不被演示骗。</span><span data-en="">Next, use those three questions in a hands-on check: learning not to be fooled by a demo.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个问号浮在一个演示画面前。</span><span data-en="">Three question marks float in front of a demo screen.</span></p><code><span data-zh="">下一课：上手自测：不被演示骗</span><span data-en="">Next: hands-on check, don&#39;t be fooled by demos</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">任务写得越细，模型越不好发挥。</span><span data-en="">The more detailed the task, the less room the model has.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">细节约束的是格式和边界，不是限制了有用能力。对交付型任务，细一点反而更稳。</span><span data-en="">Detail constrains format and boundaries, not useful ability. For delivery work, more detail is usually steadier.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">把失败条件写进去会显得不信任模型。</span><span data-en="">Writing failure conditions shows distrust.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">失败条件是验收标准的一部分，目的是让异常可见，不是情绪上的不信任。</span><span data-en="">Failure conditions are part of the acceptance criteria; they make anomalies visible, not express distrust.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">成本按次数算，跟资料长短无关。</span><span data-en="">Cost is per question and independent of source length.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">输入和输出 token 都会计入，资料、历史和回答长度都会影响一次调用的成本。</span><span data-en="">Input and output tokens both count; sources, history and answer length all affect one call.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>交付型任务要有输入范围、交付结构和失败条件。</li><li>让模型标注来源和「未提及」，异常才看得见。</li><li>成本按输入与输出 token 算，写得好往往更省。</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%86%99%E4%B8%80%E4%BB%BD%E8%83%BD%E8%A2%AB%E5%A4%8D%E6%A0%B8%E7%9A%84%E4%BB%BB%E5%8A%A1%E6%8C%87%E4%BB%A4/"><span data-zh="">指南：怎么写一份能被复核的任务指令</span><span data-en="">Guide: writing a reviewable task instruction</span></a></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%90%91%20AI%20%E6%8F%90%E9%97%AE/"><span data-zh="">指南：怎么向 AI 提问</span><span data-en="">Guide: how to ask AI</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%86%99%E4%B8%80%E4%BB%BD%E8%83%BD%E8%A2%AB%E5%A4%8D%E6%A0%B8%E7%9A%84%E4%BB%BB%E5%8A%A1%E6%8C%87%E4%BB%A4/" rel="noopener"><span data-zh="">站内指南：怎么写一份能被复核的任务指令</span><span data-en="">Internal guide: a reviewable task instruction</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">站内术语：单次调用成本</span><span data-en="">Internal term: per-call cost</span></a><small>学 AI · internal</small></li><li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" rel="noopener"><span data-zh="">Anthropic 文档：提示工程</span><span data-en="">Anthropic docs: prompt engineering</span></a><small>Anthropic · official</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../retrieval-and-rag/"><span>← 上一课</span><b>联网和检索怎么把资料接进来</b></a>
-    <a class="next" href="../hands-on-checkpoint/"><span>下一课 →</span><b>上手自测：不被演示骗</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">把一句模糊请求改写成带验收条件的任务。</span><span data-en="">Rewrite a vague request as a task with acceptance criteria.</span></li><li><span data-zh="">写出任务失败时该怎么处理。</span><span data-en="">Write what should happen when the task fails.</span></li><li><span data-zh="">估算一次任务的 token 与成本范围。</span><span data-en="">Estimate the token and cost range for one task.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%90%91%20AI%20%E6%8F%90%E9%97%AE/" rel="noopener"><span data-zh="">怎么向 AI 提问</span><span data-en="">How to ask AI</span></a><small><span data-zh="">把目标、资料、格式和边界一次说清的提问方法。</span><span data-en="">A way of asking that states goal, sources, format and boundaries at once.</span></small></li><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">单次调用成本</span><span data-en="">Per-call cost</span></a><small><span data-zh="">一次请求的输入与输出 token 用量折算出的费用。</span><span data-en="">The cost derived from input and output tokens in one request.</span></small></li><li><a href="https://learn.specul.com/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/" rel="noopener"><span data-zh="">提示词</span><span data-en="">Prompt</span></a><small><span data-zh="">交给模型的输入，决定它看到什么、要做什么。</span><span data-en="">The input given to the model, deciding what it sees and does.</span></small></li><li><a href="https://learn.specul.com/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">能力边界</span><span data-en="">Capability boundary</span></a><small><span data-zh="">哪些结果无法保证，需要人来判断。</span><span data-en="">Which outcomes cannot be guaranteed and need human judgement.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">聊天和交付是两种用法</span><span data-en="">Chatting and delivering are two different uses</span></a><a href="#s1"><i>02</i><span data-zh="">写清输入和交付物</span><span data-en="">State the input and the deliverable</span></a><a href="#s2"><i>03</i><span data-zh="">写明失败条件</span><span data-en="">Write the failure conditions</span></a><a href="#s3"><i>04</i><span data-zh="">算一下这次任务要花多少</span><span data-en="">Count what this task will cost</span></a><a href="#s4"><i>05</i><span data-zh="">复用：把任务卡存下来</span><span data-en="">Reuse: keep the task card</span></a><a href="#s5"><i>06</i><span data-zh="">有了任务，再看演示</span><span data-en="">With a task in hand, look at demos</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L07">标记为已学完</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
+<section class="course-hero">
+<div class="kicker">L07 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
+<h1><span data-zh="">把一次提问写成可验收的任务</span><span data-en="">Turning a question into a reviewable task</span></h1>
+<p class="deck"><span data-zh="">「帮我整理一下」没法验收，「把下面 12 条反馈按三类归好，逐条标出原文位置」就可以。这一课把提问升级成有输入、有交付物、有失败条件的任务。</span><span data-en="">“Tidy this up” cannot be reviewed; “sort these 12 pieces of feedback into three groups and mark the source location for each” can. This lesson turns a question into a task with inputs, a deliverable and failure conditions.</span></p>
+<div class="meta-row">
+<span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>7</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
+<span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
+</div>
+</section>
+<div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">聊天和交付是两种用法</span><span data-en="">Chatting and delivering are two different uses</span></h2></header>
+<div class="ch-body"><p><span data-zh="">聊天时，模糊一点没关系，你可以接着追问。交付时，模糊就意味着没法判断做没做完，也没法复用。</span><span data-en="">In conversation, vagueness is fine because you can follow up. In delivery, vagueness means you cannot tell whether the job is done or repeat it.</span></p><p><span data-zh="">把「帮我看看」改成可验收任务，核心是补三样：输入是什么、交付物长什么样、什么情况算失败。</span><span data-en="">To turn “take a look” into a reviewable task, add three things: what the input is, what the deliverable looks like and what counts as failure.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左侧一个气泡问句，右侧一张带勾选栏的任务卡。</span><span data-en="">A chat bubble on the left, a task card with checkboxes on the right.</span></p><code><span data-zh="">聊天 → 交付</span><span data-en="">chat → delivery</span></code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">写清输入和交付物</span><span data-en="">State the input and the deliverable</span></h2></header>
+<div class="ch-body"><p><span data-zh="">输入要写明来源和范围：是下面贴的 12 条反馈，还是某个文档里的章节。交付物要写明结构：三列表格、每列的含义、总共几行。</span><span data-en="">The input needs a source and a scope: the 12 feedback items pasted below, or a chapter in a document. The deliverable needs a structure: a three-column table, the meaning of each column and the row count.</span></p><p><span data-zh="">结构越具体，你检查时越省事。要求「逐条标出原文位置」，你就不用逐句怀疑它是不是编的。</span><span data-en="">The more concrete the structure, the faster your review. Ask it to mark the original location for each item and you no longer have to wonder whether it invented something.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">原始反馈条目逐条连到表格行，每行带来源编号。</span><span data-en="">Raw feedback items connect to table rows, each row carrying a source ID.</span></p><code><span data-zh="">输入范围 + 交付结构</span><span data-en="">input scope + output structure</span></code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">写明失败条件</span><span data-en="">Write the failure conditions</span></h2></header>
+<div class="ch-body"><p><span data-zh="">告诉它：资料没提到就标「未提及」，不要猜；三类分不清就单列「待判断」；出现自相矛盾的地方要指出来。这样失败是可见的，而不是藏在流畅的文字里。</span><span data-en="">Tell it: if the source does not say, mark “not mentioned” instead of guessing; if a category is unclear, put it in “needs judgement”; flag contradictions. Failures then become visible instead of hiding in fluent text.</span></p><p><span data-zh="">失败条件也 protects 你：拿到结果先扫这些标记，有异常就停下来处理，而不是直接往下用。</span><span data-en="">Failure conditions protect you too: scan those markers first, and stop to handle anomalies instead of carrying them forward.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">表格中出现「未提及」「待判断」两种醒目标记。</span><span data-en="">The table shows two visible markers: “not mentioned” and “needs judgement”.</span></p><code><span data-zh="">不会就说不会</span><span data-en="">unclear means flagged</span></code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">算一下这次任务要花多少</span><span data-en="">Count what this task will cost</span></h2></header>
+<div class="ch-body"><p><span data-zh="">单次调用成本主要由输入 token 和输出 token 决定。资料越长、历史越多、要求输出越长，费用越高。先估算范围，再决定要不要精简输入。</span><span data-en="">Per-call cost mainly follows input and output tokens. Longer sources, more history and longer answers all raise it. Estimate the range first, then decide whether to trim the input.</span></p><p><span data-zh="">这不是让你抠门，而是让你知道这笔钱买到了什么。一个能一次做对的任务，往往比反复追问更便宜。</span><span data-en="">This is not about being stingy; it is about knowing what you are buying. A task that gets it right once is often cheaper than repeated follow-ups.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张费用小票：输入 token 一行、输出 token 一行、合计一行。</span><span data-en="">A small receipt: one line for input tokens, one for output tokens, one total.</span></p><code><span data-zh="">输入 + 输出 = 一次成本</span><span data-en="">input + output = one call</span></code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">复用：把任务卡存下来</span><span data-en="">Reuse: keep the task card</span></h2></header>
+<div class="ch-body"><p><span data-zh="">写得好的任务值得存成模板：下次换一份资料，只替换输入部分，交付结构和失败条件不动。这样每次结果都在同一个口径上。</span><span data-en="">A well-written task deserves to become a template: next time swap the input and keep the output structure and failure conditions fixed. Results then stay comparable.</span></p><p><span data-zh="">如果换了模型或改了格式，记得一起记录版本，否则两次结果没法比较。</span><span data-en="">If you change the model or the format, record the version too, otherwise two runs cannot be compared.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张任务卡被复制成多张，只有输入区内容不同。</span><span data-en="">One task card is copied into several; only the input area changes.</span></p><code><span data-zh="">固定结构，替换输入</span><span data-en="">fix the structure, swap the input</span></code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">有了任务，再看演示</span><span data-en="">With a task in hand, look at demos</span></h2></header>
+<div class="ch-body"><p><span data-zh="">当你能写出验收条件，看产品演示时就会自然地问：它做的这件事，有没有输入范围、有没有可检查的交付物、失败时会不会告诉我。</span><span data-en="">Once you can write acceptance criteria, you naturally ask of any demo: does it state the input scope, is there a reviewable deliverable, and will it tell me when it fails?</span></p><p><span data-zh="">下一课就用这三个问题做一次上手自测，学会不被演示骗。</span><span data-en="">Next, use those three questions in a hands-on check: learning not to be fooled by a demo.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个问号浮在一个演示画面前。</span><span data-en="">Three question marks float in front of a demo screen.</span></p><code><span data-zh="">下一课：上手自测：不被演示骗</span><span data-en="">Next: hands-on check, don't be fooled by demos</span></code></div>
+</section>
+<h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">任务写得越细，模型越不好发挥。</span><span data-en="">The more detailed the task, the less room the model has.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">细节约束的是格式和边界，不是限制了有用能力。对交付型任务，细一点反而更稳。</span><span data-en="">Detail constrains format and boundaries, not useful ability. For delivery work, more detail is usually steadier.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">把失败条件写进去会显得不信任模型。</span><span data-en="">Writing failure conditions shows distrust.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">失败条件是验收标准的一部分，目的是让异常可见，不是情绪上的不信任。</span><span data-en="">Failure conditions are part of the acceptance criteria; they make anomalies visible, not express distrust.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">成本按次数算，跟资料长短无关。</span><span data-en="">Cost is per question and independent of source length.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">输入和输出 token 都会计入，资料、历史和回答长度都会影响一次调用的成本。</span><span data-en="">Input and output tokens both count; sources, history and answer length all affect one call.</span></p></div>
+</div></div>
+<h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>交付型任务要有输入范围、交付结构和失败条件。</li><li>让模型标注来源和「未提及」，异常才看得见。</li><li>成本按输入与输出 token 算，写得好往往更省。</li></ul></div>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%86%99%E4%B8%80%E4%BB%BD%E8%83%BD%E8%A2%AB%E5%A4%8D%E6%A0%B8%E7%9A%84%E4%BB%BB%E5%8A%A1%E6%8C%87%E4%BB%A4/"><span data-zh="">指南：怎么写一份能被复核的任务指令</span><span data-en="">Guide: writing a reviewable task instruction</span></a></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%90%91%20AI%20%E6%8F%90%E9%97%AE/"><span data-zh="">指南：怎么向 AI 提问</span><span data-en="">Guide: how to ask AI</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%86%99%E4%B8%80%E4%BB%BD%E8%83%BD%E8%A2%AB%E5%A4%8D%E6%A0%B8%E7%9A%84%E4%BB%BB%E5%8A%A1%E6%8C%87%E4%BB%A4/" rel="noopener"><span data-zh="">站内指南：怎么写一份能被复核的任务指令</span><span data-en="">Internal guide: a reviewable task instruction</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">站内术语：单次调用成本</span><span data-en="">Internal term: per-call cost</span></a><small>学 AI · internal</small></li><li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" rel="noopener"><span data-zh="">Anthropic 文档：提示工程</span><span data-en="">Anthropic docs: prompt engineering</span></a><small>Anthropic · official</small></li></ul>
+<div class="lesson-nav">
+<a href="../retrieval-and-rag/"><span>← 上一课</span><b>联网和检索怎么把资料接进来</b></a>
+<a class="next" href="../hands-on-checkpoint/"><span>下一课 →</span><b>上手自测：不被演示骗</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">把一句模糊请求改写成带验收条件的任务。</span><span data-en="">Rewrite a vague request as a task with acceptance criteria.</span></li><li><span data-zh="">写出任务失败时该怎么处理。</span><span data-en="">Write what should happen when the task fails.</span></li><li><span data-zh="">估算一次任务的 token 与成本范围。</span><span data-en="">Estimate the token and cost range for one task.</span></li></ol></div>
+<div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%90%91%20AI%20%E6%8F%90%E9%97%AE/" rel="noopener"><span data-zh="">怎么向 AI 提问</span><span data-en="">How to ask AI</span></a><small><span data-zh="">把目标、资料、格式和边界一次说清的提问方法。</span><span data-en="">A way of asking that states goal, sources, format and boundaries at once.</span></small></li><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">单次调用成本</span><span data-en="">Per-call cost</span></a><small><span data-zh="">一次请求的输入与输出 token 用量折算出的费用。</span><span data-en="">The cost derived from input and output tokens in one request.</span></small></li><li><a href="https://learn.specul.com/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/" rel="noopener"><span data-zh="">提示词</span><span data-en="">Prompt</span></a><small><span data-zh="">交给模型的输入，决定它看到什么、要做什么。</span><span data-en="">The input given to the model, deciding what it sees and does.</span></small></li><li><a href="https://learn.specul.com/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener"><span data-zh="">能力边界</span><span data-en="">Capability boundary</span></a><small><span data-zh="">哪些结果无法保证，需要人来判断。</span><span data-en="">Which outcomes cannot be guaranteed and need human judgement.</span></small></li></ul></div>
+<div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">聊天和交付是两种用法</span><span data-en="">Chatting and delivering are two different uses</span></a><a href="#s1"><i>02</i><span data-zh="">写清输入和交付物</span><span data-en="">State the input and the deliverable</span></a><a href="#s2"><i>03</i><span data-zh="">写明失败条件</span><span data-en="">Write the failure conditions</span></a><a href="#s3"><i>04</i><span data-zh="">算一下这次任务要花多少</span><span data-en="">Count what this task will cost</span></a><a href="#s4"><i>05</i><span data-zh="">复用：把任务卡存下来</span><span data-en="">Reuse: keep the task card</span></a><a href="#s5"><i>06</i><span data-zh="">有了任务，再看演示</span><span data-en="">With a task in hand, look at demos</span></a></div>
+<button class="mark-btn" data-mark="L07" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -333,7 +321,6 @@
 <a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

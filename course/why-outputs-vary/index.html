@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -139,7 +139,6 @@
 }</style>
 <link href="https://learn.specul.com/course/why-outputs-vary/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/why-outputs-vary/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/why-outputs-vary/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/" title="投机取巧">
@@ -203,96 +202,85 @@
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></div>
-  <section class="course-hero">
-    <div class="kicker">L15 · <span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></div>
-    <h1><span data-zh="">为什么同一句话两次输出不同</span><span data-en="">Why the same prompt gives different outputs</span></h1>
-    <p class="deck"><span data-zh="">参数固定了，输出却仍会变。原因是生成阶段按概率采样，温度、随机种子、服务端批处理、模型版本和上下文都在影响结果。这一课把可控因素列清楚。</span><span data-en="">Parameters stay fixed, yet outputs vary. Generation samples from probabilities, and temperature, seeds, server batching, model version and context all play a part. This lesson lists what can be controlled.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>7</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">参数固定，输出仍会变</span><span data-en="">Fixed parameters, changing output</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">训练完成后，模型参数不再变化。但生成时，每一步不是取概率最高的唯一答案，而是从一个分布里采样。同一个分布，采样两次结果可以不同。</span><span data-en="">After training, parameters stop changing. But generation does not pick a single highest-probability answer each step; it samples from a distribution. The same distribution can yield two different samples.</span></p><p><span data-zh="">这就是「同一句话两次输出不同」的根本原因。后面的因素，都是在这个基础上改变分布或采样过程。</span><span data-en="">That is the root cause. The other factors change the distribution or the sampling process on top of it.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一个概率柱状图，两次投掷落在不同的柱子上。</span><span data-en="">The same probability histogram with two darts landing on different bars.</span></p><code><span data-zh="">固定参数 + 随机采样</span><span data-en="">fixed parameters + random sampling</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">温度：把分布变尖或变平</span><span data-en="">Temperature: sharpen or flatten the distribution</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">模型先给每个候选 token 一个分数，再转成概率。温度低时，高概率项更突出，输出更稳定保守；温度高时，分布更平，低概率项也有机会被选中。</span><span data-en="">The model scores each candidate token and converts scores to probabilities. Low temperature emphasises top choices and gives steadier output; high temperature flattens the distribution and lets unlikely tokens through.</span></p><p><span data-zh="">温度不增加知识。它只改变「在已有偏好里怎么挑」。需要稳定格式时调低，需要多样性时调高。</span><span data-en="">Temperature adds no knowledge; it only changes how you pick among existing preferences. Lower it for stable formats, raise it for variety.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一组柱子，低温时一根特别高，高温时几根差不多高。</span><span data-en="">The same bars: one dominant at low temperature, several similar at high temperature.</span></p><code><span data-zh="">低温 = 稳，高温 = 散</span><span data-en="">low = stable, high = varied</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">随机种子与批处理</span><span data-en="">Seeds and server batching</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">采样需要一个随机源。固定随机种子可以让同一环境下的采样路径一致。但如果你用的是托管 API，种子是否生效、服务端怎么批处理，通常不由你控制。</span><span data-en="">Sampling needs a source of randomness. Fixing a seed can align sampling paths in the same environment. With a hosted API, whether the seed is honoured and how the server batches requests is usually outside your control.</span></p><p><span data-zh="">批处理会改变数值计算的顺序，微小的浮点差异也可能被后续步骤放大。所以「固定种子」不等于「一定逐字相同」。</span><span data-en="">Batching changes the order of numerical operations, and tiny floating-point differences can grow through later steps. A fixed seed is not a guarantee of byte-identical output.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一个种子进入两条服务器路径，输出出现细微差别。</span><span data-en="">The same seed enters two server paths; outputs differ slightly.</span></p><code><span data-zh="">固定种子 ≠ 逐字复现</span><span data-en="">fixed seed ≠ byte-identical</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">版本、上下文与提示</span><span data-en="">Version, context and prompt</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">模型版本更新、提示里多一个空格、历史对话多一轮、检索结果顺序不同，都会改变模型下一步看到的内容，从而改变输出。</span><span data-en="">A model version update, an extra space, one more turn of history or a different retrieval order all change what the model sees next and therefore what it outputs.</span></p><p><span data-zh="">所以做回归测试时，要同时记录模型版本、提示文本、参数设置和输入数据；缺一项，两次结果就无法归因。</span><span data-en="">For regression testing, record model version, prompt text, parameters and input data together; miss one and you cannot explain a difference.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">四张记录卡并排：版本、提示、参数、输入。</span><span data-en="">Four record cards side by side: version, prompt, parameters, input.</span></p><code><span data-zh="">可复现 = 全链路记录</span><span data-en="">reproducible = record the whole chain</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">误差会逐步累积</span><span data-en="">Small differences accumulate</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">生成是逐 token 进行的。第一个 token 的微小差别，会让后续每一步的上下文都不同，长回答到最后可能完全走向另一个方向。</span><span data-en="">Generation is token by token. A tiny difference in the first token changes the context for every later step, so a long answer can end up somewhere quite different.</span></p><p><span data-zh="">这也是为什么「先写提纲再展开」往往更稳：把关键分叉点固定在开头。</span><span data-en="">This is also why “outline first, expand later” is steadier: it pins the key branching point early.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两条路径从几乎相同的起点分叉，越走越远。</span><span data-en="">Two paths start almost together and diverge increasingly.</span></p><code><span data-zh="">分叉越早，差别越大</span><span data-en="">earlier forks, bigger gaps</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">想要稳定，怎么做</span><span data-en="">How to get steadier results</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">一套实用做法：降低温度、固定版本、保留完整提示与输入快照、写清格式、把关键要求放在开头，并对重要结果做多次抽样检查一致性。</span><span data-en="">A practical recipe: lower temperature, pin the version, keep full snapshots of prompt and input, state the format, put key requirements up front, and sample important results several times to check consistency.</span></p><p><span data-zh="">下一课讲评测：当分数也会随版本和口径变化时，怎么读榜单才不被误导。</span><span data-en="">Next comes evaluation: when scores also shift with versions and definitions, how do you read a leaderboard without being misled?</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张设置清单被逐项打勾，旁边是一个稳定的输出曲线。</span><span data-en="">A settings checklist is ticked off beside a steady output curve.</span></p><code><span data-zh="">下一课：看懂评测：榜单代表不了什么</span><span data-en="">Next: what leaderboards cannot tell you</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">输出不同说明模型不稳定、有 bug。</span><span data-en="">Different outputs mean the model is buggy.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">采样本身就有随机性。是否可接受，取决于你的任务是否需要可复现。</span><span data-en="">Sampling is inherently random. Whether that is acceptable depends on whether your task needs reproducibility.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">把温度设为 0 就一定每次一样。</span><span data-en="">Temperature zero guarantees identical output.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">它能大幅降低随机性，但版本、批处理和浮点顺序仍可能造成细微差异。</span><span data-en="">It greatly reduces randomness, but version, batching and floating-point order can still cause small differences.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">调高温度能让模型更聪明。</span><span data-en="">Higher temperature makes the model smarter.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">温度只改变采样分布的形状，不增加知识或推理能力。</span><span data-en="">Temperature changes the shape of the sampling distribution; it adds no knowledge or reasoning ability.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>输出变化源于按概率采样，不是参数在变。</li><li>温度改分布，种子、批处理、版本和上下文都会带来差异。</li><li>要可复现，就记录版本、提示、参数与输入，并降低温度。</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%B8%A9%E5%BA%A6/"><span data-zh="">术语：温度</span><span data-en="">Term: temperature</span></a></li><li><a href="https://learn.specul.com/guide/%E5%AE%83%E5%9C%A8%E4%B8%80%E6%AD%A5%E6%AD%A5%E6%8E%A8%E7%90%86/"><span data-zh="">指南：它在一步步推理</span><span data-en="">Guide: it reasons step by step</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%B8%A9%E5%BA%A6/" rel="noopener"><span data-zh="">站内术语：温度</span><span data-en="">Internal term: temperature</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/" rel="noopener"><span data-zh="">站内术语：logits 与概率分布</span><span data-en="">Internal term: logits and probability</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener"><span data-zh="">站内术语：自回归生成</span><span data-en="">Internal term: autoregressive generation</span></a><small> · internal</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../transformer-attention/"><span>← 上一课</span><b>Transformer 和注意力在做什么</b></a>
-    <a class="next" href="../what-is-machine-learning/"><span>下一课 →</span><b>机器学习是什么——从手写规则到从数据里学</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说出至少三个影响输出的因素。</span><span data-en="">Name at least three factors that affect output.</span></li><li><span data-zh="">解释温度如何改变采样分布。</span><span data-en="">Explain how temperature changes the sampling distribution.</span></li><li><span data-zh="">给出一套尽量可复现的设置方法。</span><span data-en="">Give a method for making results as reproducible as possible.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E6%B8%A9%E5%BA%A6/" rel="noopener"><span data-zh="">温度</span><span data-en="">Temperature</span></a><small><span data-zh="">控制采样分布平滑程度的参数。</span><span data-en="">A parameter controlling how sharp or flat the sampling distribution is.</span></small></li><li><a href="https://learn.specul.com/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/" rel="noopener"><span data-zh="">logits 与概率分布</span><span data-en="">Logits and probability distribution</span></a><small><span data-zh="">模型给每个候选 token 的分数及其归一化后的概率。</span><span data-en="">Scores for candidate tokens and their normalised probabilities.</span></small></li><li><a href="https://learn.specul.com/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener"><span data-zh="">自回归生成</span><span data-en="">Autoregressive generation</span></a><small><span data-zh="">逐 token 生成并接回输入，误差会逐步累积。</span><span data-en="">Generating token by token and appending to the input; small differences accumulate.</span></small></li><li><a href="https://learn.specul.com/term/%E7%94%9F%E6%88%90%E5%BC%8F%20AI/" rel="noopener"><span data-zh="">生成式 AI</span><span data-en="">Generative AI</span></a><small><span data-zh="">输出来自采样，而不是固定查表。</span><span data-en="">Output comes from sampling, not a fixed lookup.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">参数固定，输出仍会变</span><span data-en="">Fixed parameters, changing output</span></a><a href="#s1"><i>02</i><span data-zh="">温度：把分布变尖或变平</span><span data-en="">Temperature: sharpen or flatten the distribution</span></a><a href="#s2"><i>03</i><span data-zh="">随机种子与批处理</span><span data-en="">Seeds and server batching</span></a><a href="#s3"><i>04</i><span data-zh="">版本、上下文与提示</span><span data-en="">Version, context and prompt</span></a><a href="#s4"><i>05</i><span data-zh="">误差会逐步累积</span><span data-en="">Small differences accumulate</span></a><a href="#s5"><i>06</i><span data-zh="">想要稳定，怎么做</span><span data-en="">How to get steadier results</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L15">标记为已学完</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></div>
+<section class="course-hero">
+<div class="kicker">L15 · <span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></div>
+<h1><span data-zh="">为什么同一句话两次输出不同</span><span data-en="">Why the same prompt gives different outputs</span></h1>
+<p class="deck"><span data-zh="">参数固定了，输出却仍会变。原因是生成阶段按概率采样，温度、随机种子、服务端批处理、模型版本和上下文都在影响结果。这一课把可控因素列清楚。</span><span data-en="">Parameters stay fixed, yet outputs vary. Generation samples from probabilities, and temperature, seeds, server batching, model version and context all play a part. This lesson lists what can be controlled.</span></p>
+<div class="meta-row">
+<span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>7</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
+<span class="meta-pill"><span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></span>
+</div>
+</section>
+<div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">参数固定，输出仍会变</span><span data-en="">Fixed parameters, changing output</span></h2></header>
+<div class="ch-body"><p><span data-zh="">训练完成后，模型参数不再变化。但生成时，每一步不是取概率最高的唯一答案，而是从一个分布里采样。同一个分布，采样两次结果可以不同。</span><span data-en="">After training, parameters stop changing. But generation does not pick a single highest-probability answer each step; it samples from a distribution. The same distribution can yield two different samples.</span></p><p><span data-zh="">这就是「同一句话两次输出不同」的根本原因。后面的因素，都是在这个基础上改变分布或采样过程。</span><span data-en="">That is the root cause. The other factors change the distribution or the sampling process on top of it.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一个概率柱状图，两次投掷落在不同的柱子上。</span><span data-en="">The same probability histogram with two darts landing on different bars.</span></p><code><span data-zh="">固定参数 + 随机采样</span><span data-en="">fixed parameters + random sampling</span></code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">温度：把分布变尖或变平</span><span data-en="">Temperature: sharpen or flatten the distribution</span></h2></header>
+<div class="ch-body"><p><span data-zh="">模型先给每个候选 token 一个分数，再转成概率。温度低时，高概率项更突出，输出更稳定保守；温度高时，分布更平，低概率项也有机会被选中。</span><span data-en="">The model scores each candidate token and converts scores to probabilities. Low temperature emphasises top choices and gives steadier output; high temperature flattens the distribution and lets unlikely tokens through.</span></p><p><span data-zh="">温度不增加知识。它只改变「在已有偏好里怎么挑」。需要稳定格式时调低，需要多样性时调高。</span><span data-en="">Temperature adds no knowledge; it only changes how you pick among existing preferences. Lower it for stable formats, raise it for variety.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一组柱子，低温时一根特别高，高温时几根差不多高。</span><span data-en="">The same bars: one dominant at low temperature, several similar at high temperature.</span></p><code><span data-zh="">低温 = 稳，高温 = 散</span><span data-en="">low = stable, high = varied</span></code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">随机种子与批处理</span><span data-en="">Seeds and server batching</span></h2></header>
+<div class="ch-body"><p><span data-zh="">采样需要一个随机源。固定随机种子可以让同一环境下的采样路径一致。但如果你用的是托管 API，种子是否生效、服务端怎么批处理，通常不由你控制。</span><span data-en="">Sampling needs a source of randomness. Fixing a seed can align sampling paths in the same environment. With a hosted API, whether the seed is honoured and how the server batches requests is usually outside your control.</span></p><p><span data-zh="">批处理会改变数值计算的顺序，微小的浮点差异也可能被后续步骤放大。所以「固定种子」不等于「一定逐字相同」。</span><span data-en="">Batching changes the order of numerical operations, and tiny floating-point differences can grow through later steps. A fixed seed is not a guarantee of byte-identical output.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一个种子进入两条服务器路径，输出出现细微差别。</span><span data-en="">The same seed enters two server paths; outputs differ slightly.</span></p><code><span data-zh="">固定种子 ≠ 逐字复现</span><span data-en="">fixed seed ≠ byte-identical</span></code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">版本、上下文与提示</span><span data-en="">Version, context and prompt</span></h2></header>
+<div class="ch-body"><p><span data-zh="">模型版本更新、提示里多一个空格、历史对话多一轮、检索结果顺序不同，都会改变模型下一步看到的内容，从而改变输出。</span><span data-en="">A model version update, an extra space, one more turn of history or a different retrieval order all change what the model sees next and therefore what it outputs.</span></p><p><span data-zh="">所以做回归测试时，要同时记录模型版本、提示文本、参数设置和输入数据；缺一项，两次结果就无法归因。</span><span data-en="">For regression testing, record model version, prompt text, parameters and input data together; miss one and you cannot explain a difference.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">四张记录卡并排：版本、提示、参数、输入。</span><span data-en="">Four record cards side by side: version, prompt, parameters, input.</span></p><code><span data-zh="">可复现 = 全链路记录</span><span data-en="">reproducible = record the whole chain</span></code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">误差会逐步累积</span><span data-en="">Small differences accumulate</span></h2></header>
+<div class="ch-body"><p><span data-zh="">生成是逐 token 进行的。第一个 token 的微小差别，会让后续每一步的上下文都不同，长回答到最后可能完全走向另一个方向。</span><span data-en="">Generation is token by token. A tiny difference in the first token changes the context for every later step, so a long answer can end up somewhere quite different.</span></p><p><span data-zh="">这也是为什么「先写提纲再展开」往往更稳：把关键分叉点固定在开头。</span><span data-en="">This is also why “outline first, expand later” is steadier: it pins the key branching point early.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两条路径从几乎相同的起点分叉，越走越远。</span><span data-en="">Two paths start almost together and diverge increasingly.</span></p><code><span data-zh="">分叉越早，差别越大</span><span data-en="">earlier forks, bigger gaps</span></code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">想要稳定，怎么做</span><span data-en="">How to get steadier results</span></h2></header>
+<div class="ch-body"><p><span data-zh="">一套实用做法：降低温度、固定版本、保留完整提示与输入快照、写清格式、把关键要求放在开头，并对重要结果做多次抽样检查一致性。</span><span data-en="">A practical recipe: lower temperature, pin the version, keep full snapshots of prompt and input, state the format, put key requirements up front, and sample important results several times to check consistency.</span></p><p><span data-zh="">下一课讲评测：当分数也会随版本和口径变化时，怎么读榜单才不被误导。</span><span data-en="">Next comes evaluation: when scores also shift with versions and definitions, how do you read a leaderboard without being misled?</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张设置清单被逐项打勾，旁边是一个稳定的输出曲线。</span><span data-en="">A settings checklist is ticked off beside a steady output curve.</span></p><code><span data-zh="">下一课：看懂评测：榜单代表不了什么</span><span data-en="">Next: what leaderboards cannot tell you</span></code></div>
+</section>
+<h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">输出不同说明模型不稳定、有 bug。</span><span data-en="">Different outputs mean the model is buggy.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">采样本身就有随机性。是否可接受，取决于你的任务是否需要可复现。</span><span data-en="">Sampling is inherently random. Whether that is acceptable depends on whether your task needs reproducibility.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">把温度设为 0 就一定每次一样。</span><span data-en="">Temperature zero guarantees identical output.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">它能大幅降低随机性，但版本、批处理和浮点顺序仍可能造成细微差异。</span><span data-en="">It greatly reduces randomness, but version, batching and floating-point order can still cause small differences.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">调高温度能让模型更聪明。</span><span data-en="">Higher temperature makes the model smarter.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">温度只改变采样分布的形状，不增加知识或推理能力。</span><span data-en="">Temperature changes the shape of the sampling distribution; it adds no knowledge or reasoning ability.</span></p></div>
+</div></div>
+<h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>输出变化源于按概率采样，不是参数在变。</li><li>温度改分布，种子、批处理、版本和上下文都会带来差异。</li><li>要可复现，就记录版本、提示、参数与输入，并降低温度。</li></ul></div>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%B8%A9%E5%BA%A6/"><span data-zh="">术语：温度</span><span data-en="">Term: temperature</span></a></li><li><a href="https://learn.specul.com/guide/%E5%AE%83%E5%9C%A8%E4%B8%80%E6%AD%A5%E6%AD%A5%E6%8E%A8%E7%90%86/"><span data-zh="">指南：它在一步步推理</span><span data-en="">Guide: it reasons step by step</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%B8%A9%E5%BA%A6/" rel="noopener"><span data-zh="">站内术语：温度</span><span data-en="">Internal term: temperature</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/" rel="noopener"><span data-zh="">站内术语：logits 与概率分布</span><span data-en="">Internal term: logits and probability</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener"><span data-zh="">站内术语：自回归生成</span><span data-en="">Internal term: autoregressive generation</span></a><small> · internal</small></li></ul>
+<div class="lesson-nav">
+<a href="../transformer-attention/"><span>← 上一课</span><b>Transformer 和注意力在做什么</b></a>
+<a class="next" href="../what-is-machine-learning/"><span>下一课 →</span><b>机器学习是什么——从手写规则到从数据里学</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说出至少三个影响输出的因素。</span><span data-en="">Name at least three factors that affect output.</span></li><li><span data-zh="">解释温度如何改变采样分布。</span><span data-en="">Explain how temperature changes the sampling distribution.</span></li><li><span data-zh="">给出一套尽量可复现的设置方法。</span><span data-en="">Give a method for making results as reproducible as possible.</span></li></ol></div>
+<div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E6%B8%A9%E5%BA%A6/" rel="noopener"><span data-zh="">温度</span><span data-en="">Temperature</span></a><small><span data-zh="">控制采样分布平滑程度的参数。</span><span data-en="">A parameter controlling how sharp or flat the sampling distribution is.</span></small></li><li><a href="https://learn.specul.com/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/" rel="noopener"><span data-zh="">logits 与概率分布</span><span data-en="">Logits and probability distribution</span></a><small><span data-zh="">模型给每个候选 token 的分数及其归一化后的概率。</span><span data-en="">Scores for candidate tokens and their normalised probabilities.</span></small></li><li><a href="https://learn.specul.com/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener"><span data-zh="">自回归生成</span><span data-en="">Autoregressive generation</span></a><small><span data-zh="">逐 token 生成并接回输入，误差会逐步累积。</span><span data-en="">Generating token by token and appending to the input; small differences accumulate.</span></small></li><li><a href="https://learn.specul.com/term/%E7%94%9F%E6%88%90%E5%BC%8F%20AI/" rel="noopener"><span data-zh="">生成式 AI</span><span data-en="">Generative AI</span></a><small><span data-zh="">输出来自采样，而不是固定查表。</span><span data-en="">Output comes from sampling, not a fixed lookup.</span></small></li></ul></div>
+<div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">参数固定，输出仍会变</span><span data-en="">Fixed parameters, changing output</span></a><a href="#s1"><i>02</i><span data-zh="">温度：把分布变尖或变平</span><span data-en="">Temperature: sharpen or flatten the distribution</span></a><a href="#s2"><i>03</i><span data-zh="">随机种子与批处理</span><span data-en="">Seeds and server batching</span></a><a href="#s3"><i>04</i><span data-zh="">版本、上下文与提示</span><span data-en="">Version, context and prompt</span></a><a href="#s4"><i>05</i><span data-zh="">误差会逐步累积</span><span data-en="">Small differences accumulate</span></a><a href="#s5"><i>06</i><span data-zh="">想要稳定，怎么做</span><span data-en="">How to get steadier results</span></a></div>
+<button class="mark-btn" data-mark="L15" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -333,7 +321,6 @@
 <a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

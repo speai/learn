@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -139,7 +139,6 @@
 }</style>
 <link href="https://learn.specul.com/course/retrieval-and-rag/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/retrieval-and-rag/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/retrieval-and-rag/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/" title="投机取巧">
@@ -203,96 +202,85 @@
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-  <section class="course-hero">
-    <div class="kicker">L06 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-    <h1><span data-zh="">联网和检索怎么把资料接进来</span><span data-en="">How the web and retrieval bring sources in</span></h1>
-    <p class="deck"><span data-zh="">RAG 不改动模型，它在提问前先把相关材料找出来，塞进上下文。这一课走一遍从文档到答案的链路，并说清哪些环节仍要人工核对。</span><span data-en="">RAG does not change the model. It finds relevant material before the question is asked and puts it into the context. This lesson follows the chain from document to answer and marks the places that still need human checking.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">RAG 解决的是什么</span><span data-en="">What RAG actually solves</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">模型不知道你的私有文档，也不知道今天新发布的内容。重新训练太慢也太贵。RAG 的做法是：不改模型，改它看到的内容。</span><span data-en="">The model does not know your private documents or what was published today. Retraining is slow and costly. RAG changes what the model sees, not the model itself.</span></p><p><span data-zh="">提问前，系统先从资料库找出相关片段，和你的问题拼在一起送进窗口。模型据此生成答案，理想情况下还能指出出处。</span><span data-en="">Before the question is answered, the system finds relevant passages, joins them with your question and sends them into the window. The model then answers, ideally pointing back to the sources.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">用户问题与检索到的三张资料卡一起进入模型。</span><span data-en="">A user question and three retrieved source cards enter the model together.</span></p><code><span data-zh="">模型不变，输入变了</span><span data-en="">same model, different input</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">第一步：分块</span><span data-en="">Step one: chunking</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">整本书塞不进窗口，也不适合整本检索。文档要先切成块：太大则噪声多，太小则上下文断裂。常见的做法是按段落或小节切，并保留标题。</span><span data-en="">A whole book will not fit and is a poor retrieval unit. Documents are cut into chunks: too large brings noise, too small loses context. A common approach cuts by paragraph or section and keeps headings.</span></p><p><span data-zh="">分块质量直接决定后面的上限。切坏了，检索再准也拼不出完整答案。</span><span data-en="">Chunking quality sets the ceiling for everything after it. If the cut is bad, even perfect retrieval cannot assemble a complete answer.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一份长文档被切成若干带标题的小卡片。</span><span data-en="">A long document is cut into small cards that keep their headings.</span></p><code><span data-zh="">文档 → 块</span><span data-en="">document → chunks</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">第二步：建索引与检索</span><span data-en="">Step two: indexing and retrieval</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">每个块会被转成向量存起来。提问时，问题也被转成向量，系统找出最相近的几个块。向量让「意思相近但用词不同」也能被找到。</span><span data-en="">Each chunk is turned into a vector and stored. At query time the question becomes a vector too, and the system fetches the nearest chunks. Vectors let similar meanings match even with different wording.</span></p><p><span data-zh="">但相似度不等于正确。检索可能漏掉关键段落，也可能取回看起来像、其实无关的内容。所以要看返回的原文，而不只看模型最终的话。</span><span data-en="">Similarity is not correctness. Retrieval can miss the key passage or fetch plausible but irrelevant text. Look at the returned passages, not only at the final answer.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">问题向量在点云里靠近三个块，其中一个明显偏离。</span><span data-en="">A query vector sits near three chunk vectors in a point cloud; one is visibly off.</span></p><code><span data-zh="">相似 ≠ 相关</span><span data-en="">similar ≠ relevant</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">第三步：拼接与生成</span><span data-en="">Step three: assembly and generation</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">检索到的块和指令一起放进上下文。这里要注意窗口预算：检索太多块会挤掉回答空间，也会让模型在长材料里丢失重点。</span><span data-en="">Retrieved chunks go into the context along with the instruction. Watch the window budget: too many chunks crowd out the answer and bury the point in long material.</span></p><p><span data-zh="">好的拼接会标明每段的来源编号，要求模型只基于这些段落回答，找不到就说不知道。这样答案里的每个断言都能追回去。</span><span data-en="">Good assembly labels each passage with a source ID and asks the model to answer only from them, saying so when nothing matches. Every claim can then be traced back.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三张资料卡按来源编号排列，拼进一条上下文预算条。</span><span data-en="">Three source cards with IDs line up and slide into a context budget bar.</span></p><code><span data-zh="">指令 + 资料块 → 回答</span><span data-en="">instruction + chunks → answer</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">哪些环节还得人工核对</span><span data-en="">Which steps still need a human</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">第一，检索是否漏了关键资料：答案看起来完整，但依据可能只是其中一面。第二，模型是否跳出了给定材料：它仍可能用自己的知识补充。</span><span data-en="">First, did retrieval miss key material? A complete-looking answer may rest on only one side. Second, did the model step outside the given material? It may still fill in from its own knowledge.</span></p><p><span data-zh="">所以要求它标出处、你自己抽查出处，是 RAG 流程里不能省的两步。检索能减少幻觉，不能替代核对。</span><span data-en="">So requiring citations and spot-checking them are two steps you cannot skip. Retrieval reduces hallucination; it does not replace checking.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">答案每个断言后挂着来源编号，一只手在抽查。</span><span data-en="">Each claim in the answer carries a source ID; a hand spot-checks them.</span></p><code><span data-zh="">标出处 + 抽查出处</span><span data-en="">cite + spot-check</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">什么时候不该用 RAG</span><span data-en="">When not to use RAG</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">如果任务靠写作风格就能完成，或者资料本身不可信，接检索只会增加噪声。需要严格实时数据、精确计算或会产生副作用的操作时，也别指望 RAG 单独解决。</span><span data-en="">If the task is pure style writing, or the sources themselves are untrustworthy, retrieval only adds noise. For strict live data, exact arithmetic or actions with side effects, RAG alone is not the answer.</span></p><p><span data-zh="">下一课把提问转成任务：给你一个目标，怎么写出输入、验收条件和失败边界。</span><span data-en="">Next we turn a question into a task: given a goal, how do you write the input, the acceptance criteria and the failure boundaries?</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个岔路口：一条通向检索，一条通向「不需要检索」。</span><span data-en="">A fork: one path to retrieval, one labelled “no retrieval needed”.</span></p><code><span data-zh="">下一课：把一次提问写成可验收的任务</span><span data-en="">Next: turn a question into a reviewable task</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">接了 RAG，答案就一定正确。</span><span data-en="">With RAG, answers are guaranteed correct.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">检索可能漏、可能错，模型也可能不用检索结果。仍需标出处并抽查。</span><span data-en="">Retrieval can miss or misfetch, and the model may ignore it. Citations and spot checks remain necessary.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">RAG 相当于给模型做了重新训练。</span><span data-en="">RAG is the same as retraining the model.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">模型参数完全没变，只是输入里多了检索到的材料。</span><span data-en="">No parameters change; the input simply contains retrieved material.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">检索的块越多越好。</span><span data-en="">The more chunks retrieved, the better.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">块太多会占满窗口、稀释重点，还会让回答没地方生成。要按窗口预算挑选。</span><span data-en="">Too many chunks fill the window, dilute the point and leave no room for the answer. Pick within the budget.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>RAG 不改模型，改的是它看见的输入。</li><li>链路是分块 → 索引 → 检索 → 拼接 → 生成。</li><li>标出处、抽查出处，两步都不能省。</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/RAG%20%E5%85%A8%E9%93%BE%E8%B7%AF%EF%BC%9A%E4%BB%8E%E6%96%87%E6%A1%A3%E5%88%B0%E7%AD%94%E6%A1%88/"><span data-zh="">指南：RAG 全链路：从文档到答案</span><span data-en="">Guide: full RAG chain, from document to answer</span></a></li><li><a href="https://learn.specul.com/guide/%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E4%B8%8D%E8%AF%A5%E7%94%A8%20RAG/"><span data-zh="">指南：什么时候不该用 RAG</span><span data-en="">Guide: when not to use RAG</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/" rel="noopener"><span data-zh="">站内术语：RAG（检索增强生成）</span><span data-en="">Internal term: RAG</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%88%86%E5%9D%97/" rel="noopener"><span data-zh="">站内术语：分块</span><span data-en="">Internal term: chunking</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/RAG%20%E5%85%A8%E9%93%BE%E8%B7%AF%EF%BC%9A%E4%BB%8E%E6%96%87%E6%A1%A3%E5%88%B0%E7%AD%94%E6%A1%88/" rel="noopener"><span data-zh="">站内指南：RAG 全链路：从文档到答案</span><span data-en="">Internal guide: full RAG chain</span></a><small>学 AI · internal</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../confident-errors/"><span>← 上一课</span><b>它为什么会一本正经地错</b></a>
-    <a class="next" href="../reviewable-task/"><span>下一课 →</span><b>把一次提问写成可验收的任务</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说出 RAG 解决的具体问题。</span><span data-en="">State the specific problem RAG solves.</span></li><li><span data-zh="">按顺序说出分块、索引、检索、拼接、生成五步。</span><span data-en="">Name the five steps in order: chunking, indexing, retrieval, assembly, generation.</span></li><li><span data-zh="">指出检索之后仍需人工核对的两个环节。</span><span data-en="">Point to two steps after retrieval that still need human checking.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/" rel="noopener"><span data-zh="">RAG（检索增强生成）</span><span data-en="">Retrieval-augmented generation</span></a><small><span data-zh="">先检索资料，再把资料连同问题一起交给模型生成答案。</span><span data-en="">Retrieve material first, then give it to the model with the question to generate an answer.</span></small></li><li><a href="https://learn.specul.com/term/%E5%88%86%E5%9D%97/" rel="noopener"><span data-zh="">分块</span><span data-en="">Chunking</span></a><small><span data-zh="">把长文档切成能单独检索和放进窗口的小段。</span><span data-en="">Cutting long documents into pieces small enough to retrieve and fit in the window.</span></small></li><li><a href="https://learn.specul.com/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener"><span data-zh="">向量 - 嵌入</span><span data-en="">Embeddings</span></a><small><span data-zh="">把文本变成数值向量，便于按语义相似度查找。</span><span data-en="">Turning text into numeric vectors so semantic similarity can be searched.</span></small></li><li><a href="https://learn.specul.com/term/%E8%81%94%E7%BD%91%20-%20%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA/" rel="noopener"><span data-zh="">联网 - 检索增强</span><span data-en="">Web-connected retrieval</span></a><small><span data-zh="">用外部网页或文档补足模型看不到的信息。</span><span data-en="">Using outside pages or documents to supply what the model cannot see.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">RAG 解决的是什么</span><span data-en="">What RAG actually solves</span></a><a href="#s1"><i>02</i><span data-zh="">第一步：分块</span><span data-en="">Step one: chunking</span></a><a href="#s2"><i>03</i><span data-zh="">第二步：建索引与检索</span><span data-en="">Step two: indexing and retrieval</span></a><a href="#s3"><i>04</i><span data-zh="">第三步：拼接与生成</span><span data-en="">Step three: assembly and generation</span></a><a href="#s4"><i>05</i><span data-zh="">哪些环节还得人工核对</span><span data-en="">Which steps still need a human</span></a><a href="#s5"><i>06</i><span data-zh="">什么时候不该用 RAG</span><span data-en="">When not to use RAG</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L06">标记为已学完</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
+<section class="course-hero">
+<div class="kicker">L06 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
+<h1><span data-zh="">联网和检索怎么把资料接进来</span><span data-en="">How the web and retrieval bring sources in</span></h1>
+<p class="deck"><span data-zh="">RAG 不改动模型，它在提问前先把相关材料找出来，塞进上下文。这一课走一遍从文档到答案的链路，并说清哪些环节仍要人工核对。</span><span data-en="">RAG does not change the model. It finds relevant material before the question is asked and puts it into the context. This lesson follows the chain from document to answer and marks the places that still need human checking.</span></p>
+<div class="meta-row">
+<span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
+<span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
+</div>
+</section>
+<div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">RAG 解决的是什么</span><span data-en="">What RAG actually solves</span></h2></header>
+<div class="ch-body"><p><span data-zh="">模型不知道你的私有文档，也不知道今天新发布的内容。重新训练太慢也太贵。RAG 的做法是：不改模型，改它看到的内容。</span><span data-en="">The model does not know your private documents or what was published today. Retraining is slow and costly. RAG changes what the model sees, not the model itself.</span></p><p><span data-zh="">提问前，系统先从资料库找出相关片段，和你的问题拼在一起送进窗口。模型据此生成答案，理想情况下还能指出出处。</span><span data-en="">Before the question is answered, the system finds relevant passages, joins them with your question and sends them into the window. The model then answers, ideally pointing back to the sources.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">用户问题与检索到的三张资料卡一起进入模型。</span><span data-en="">A user question and three retrieved source cards enter the model together.</span></p><code><span data-zh="">模型不变，输入变了</span><span data-en="">same model, different input</span></code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">第一步：分块</span><span data-en="">Step one: chunking</span></h2></header>
+<div class="ch-body"><p><span data-zh="">整本书塞不进窗口，也不适合整本检索。文档要先切成块：太大则噪声多，太小则上下文断裂。常见的做法是按段落或小节切，并保留标题。</span><span data-en="">A whole book will not fit and is a poor retrieval unit. Documents are cut into chunks: too large brings noise, too small loses context. A common approach cuts by paragraph or section and keeps headings.</span></p><p><span data-zh="">分块质量直接决定后面的上限。切坏了，检索再准也拼不出完整答案。</span><span data-en="">Chunking quality sets the ceiling for everything after it. If the cut is bad, even perfect retrieval cannot assemble a complete answer.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一份长文档被切成若干带标题的小卡片。</span><span data-en="">A long document is cut into small cards that keep their headings.</span></p><code><span data-zh="">文档 → 块</span><span data-en="">document → chunks</span></code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">第二步：建索引与检索</span><span data-en="">Step two: indexing and retrieval</span></h2></header>
+<div class="ch-body"><p><span data-zh="">每个块会被转成向量存起来。提问时，问题也被转成向量，系统找出最相近的几个块。向量让「意思相近但用词不同」也能被找到。</span><span data-en="">Each chunk is turned into a vector and stored. At query time the question becomes a vector too, and the system fetches the nearest chunks. Vectors let similar meanings match even with different wording.</span></p><p><span data-zh="">但相似度不等于正确。检索可能漏掉关键段落，也可能取回看起来像、其实无关的内容。所以要看返回的原文，而不只看模型最终的话。</span><span data-en="">Similarity is not correctness. Retrieval can miss the key passage or fetch plausible but irrelevant text. Look at the returned passages, not only at the final answer.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">问题向量在点云里靠近三个块，其中一个明显偏离。</span><span data-en="">A query vector sits near three chunk vectors in a point cloud; one is visibly off.</span></p><code><span data-zh="">相似 ≠ 相关</span><span data-en="">similar ≠ relevant</span></code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">第三步：拼接与生成</span><span data-en="">Step three: assembly and generation</span></h2></header>
+<div class="ch-body"><p><span data-zh="">检索到的块和指令一起放进上下文。这里要注意窗口预算：检索太多块会挤掉回答空间，也会让模型在长材料里丢失重点。</span><span data-en="">Retrieved chunks go into the context along with the instruction. Watch the window budget: too many chunks crowd out the answer and bury the point in long material.</span></p><p><span data-zh="">好的拼接会标明每段的来源编号，要求模型只基于这些段落回答，找不到就说不知道。这样答案里的每个断言都能追回去。</span><span data-en="">Good assembly labels each passage with a source ID and asks the model to answer only from them, saying so when nothing matches. Every claim can then be traced back.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三张资料卡按来源编号排列，拼进一条上下文预算条。</span><span data-en="">Three source cards with IDs line up and slide into a context budget bar.</span></p><code><span data-zh="">指令 + 资料块 → 回答</span><span data-en="">instruction + chunks → answer</span></code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">哪些环节还得人工核对</span><span data-en="">Which steps still need a human</span></h2></header>
+<div class="ch-body"><p><span data-zh="">第一，检索是否漏了关键资料：答案看起来完整，但依据可能只是其中一面。第二，模型是否跳出了给定材料：它仍可能用自己的知识补充。</span><span data-en="">First, did retrieval miss key material? A complete-looking answer may rest on only one side. Second, did the model step outside the given material? It may still fill in from its own knowledge.</span></p><p><span data-zh="">所以要求它标出处、你自己抽查出处，是 RAG 流程里不能省的两步。检索能减少幻觉，不能替代核对。</span><span data-en="">So requiring citations and spot-checking them are two steps you cannot skip. Retrieval reduces hallucination; it does not replace checking.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">答案每个断言后挂着来源编号，一只手在抽查。</span><span data-en="">Each claim in the answer carries a source ID; a hand spot-checks them.</span></p><code><span data-zh="">标出处 + 抽查出处</span><span data-en="">cite + spot-check</span></code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">什么时候不该用 RAG</span><span data-en="">When not to use RAG</span></h2></header>
+<div class="ch-body"><p><span data-zh="">如果任务靠写作风格就能完成，或者资料本身不可信，接检索只会增加噪声。需要严格实时数据、精确计算或会产生副作用的操作时，也别指望 RAG 单独解决。</span><span data-en="">If the task is pure style writing, or the sources themselves are untrustworthy, retrieval only adds noise. For strict live data, exact arithmetic or actions with side effects, RAG alone is not the answer.</span></p><p><span data-zh="">下一课把提问转成任务：给你一个目标，怎么写出输入、验收条件和失败边界。</span><span data-en="">Next we turn a question into a task: given a goal, how do you write the input, the acceptance criteria and the failure boundaries?</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个岔路口：一条通向检索，一条通向「不需要检索」。</span><span data-en="">A fork: one path to retrieval, one labelled “no retrieval needed”.</span></p><code><span data-zh="">下一课：把一次提问写成可验收的任务</span><span data-en="">Next: turn a question into a reviewable task</span></code></div>
+</section>
+<h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">接了 RAG，答案就一定正确。</span><span data-en="">With RAG, answers are guaranteed correct.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">检索可能漏、可能错，模型也可能不用检索结果。仍需标出处并抽查。</span><span data-en="">Retrieval can miss or misfetch, and the model may ignore it. Citations and spot checks remain necessary.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">RAG 相当于给模型做了重新训练。</span><span data-en="">RAG is the same as retraining the model.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">模型参数完全没变，只是输入里多了检索到的材料。</span><span data-en="">No parameters change; the input simply contains retrieved material.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">检索的块越多越好。</span><span data-en="">The more chunks retrieved, the better.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">块太多会占满窗口、稀释重点，还会让回答没地方生成。要按窗口预算挑选。</span><span data-en="">Too many chunks fill the window, dilute the point and leave no room for the answer. Pick within the budget.</span></p></div>
+</div></div>
+<h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>RAG 不改模型，改的是它看见的输入。</li><li>链路是分块 → 索引 → 检索 → 拼接 → 生成。</li><li>标出处、抽查出处，两步都不能省。</li></ul></div>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/RAG%20%E5%85%A8%E9%93%BE%E8%B7%AF%EF%BC%9A%E4%BB%8E%E6%96%87%E6%A1%A3%E5%88%B0%E7%AD%94%E6%A1%88/"><span data-zh="">指南：RAG 全链路：从文档到答案</span><span data-en="">Guide: full RAG chain, from document to answer</span></a></li><li><a href="https://learn.specul.com/guide/%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E4%B8%8D%E8%AF%A5%E7%94%A8%20RAG/"><span data-zh="">指南：什么时候不该用 RAG</span><span data-en="">Guide: when not to use RAG</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/" rel="noopener"><span data-zh="">站内术语：RAG（检索增强生成）</span><span data-en="">Internal term: RAG</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%88%86%E5%9D%97/" rel="noopener"><span data-zh="">站内术语：分块</span><span data-en="">Internal term: chunking</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/RAG%20%E5%85%A8%E9%93%BE%E8%B7%AF%EF%BC%9A%E4%BB%8E%E6%96%87%E6%A1%A3%E5%88%B0%E7%AD%94%E6%A1%88/" rel="noopener"><span data-zh="">站内指南：RAG 全链路：从文档到答案</span><span data-en="">Internal guide: full RAG chain</span></a><small>学 AI · internal</small></li></ul>
+<div class="lesson-nav">
+<a href="../confident-errors/"><span>← 上一课</span><b>它为什么会一本正经地错</b></a>
+<a class="next" href="../reviewable-task/"><span>下一课 →</span><b>把一次提问写成可验收的任务</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说出 RAG 解决的具体问题。</span><span data-en="">State the specific problem RAG solves.</span></li><li><span data-zh="">按顺序说出分块、索引、检索、拼接、生成五步。</span><span data-en="">Name the five steps in order: chunking, indexing, retrieval, assembly, generation.</span></li><li><span data-zh="">指出检索之后仍需人工核对的两个环节。</span><span data-en="">Point to two steps after retrieval that still need human checking.</span></li></ol></div>
+<div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/" rel="noopener"><span data-zh="">RAG（检索增强生成）</span><span data-en="">Retrieval-augmented generation</span></a><small><span data-zh="">先检索资料，再把资料连同问题一起交给模型生成答案。</span><span data-en="">Retrieve material first, then give it to the model with the question to generate an answer.</span></small></li><li><a href="https://learn.specul.com/term/%E5%88%86%E5%9D%97/" rel="noopener"><span data-zh="">分块</span><span data-en="">Chunking</span></a><small><span data-zh="">把长文档切成能单独检索和放进窗口的小段。</span><span data-en="">Cutting long documents into pieces small enough to retrieve and fit in the window.</span></small></li><li><a href="https://learn.specul.com/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener"><span data-zh="">向量 - 嵌入</span><span data-en="">Embeddings</span></a><small><span data-zh="">把文本变成数值向量，便于按语义相似度查找。</span><span data-en="">Turning text into numeric vectors so semantic similarity can be searched.</span></small></li><li><a href="https://learn.specul.com/term/%E8%81%94%E7%BD%91%20-%20%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA/" rel="noopener"><span data-zh="">联网 - 检索增强</span><span data-en="">Web-connected retrieval</span></a><small><span data-zh="">用外部网页或文档补足模型看不到的信息。</span><span data-en="">Using outside pages or documents to supply what the model cannot see.</span></small></li></ul></div>
+<div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">RAG 解决的是什么</span><span data-en="">What RAG actually solves</span></a><a href="#s1"><i>02</i><span data-zh="">第一步：分块</span><span data-en="">Step one: chunking</span></a><a href="#s2"><i>03</i><span data-zh="">第二步：建索引与检索</span><span data-en="">Step two: indexing and retrieval</span></a><a href="#s3"><i>04</i><span data-zh="">第三步：拼接与生成</span><span data-en="">Step three: assembly and generation</span></a><a href="#s4"><i>05</i><span data-zh="">哪些环节还得人工核对</span><span data-en="">Which steps still need a human</span></a><a href="#s5"><i>06</i><span data-zh="">什么时候不该用 RAG</span><span data-en="">When not to use RAG</span></a></div>
+<button class="mark-btn" data-mark="L06" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -333,7 +321,6 @@
 <a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

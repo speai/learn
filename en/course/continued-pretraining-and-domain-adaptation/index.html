@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Continued pretraining and domain adaptation: how medical, legal, and code models are made | AI Course</title>
-<meta content="You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base model. This lesson explains what continued pretraining is, how domain corpora are mixed, and how to weigh general capability against domain capability, plus a toy demo showing domain-word share and the crowding-out of general words at different mixing ratios." name="description"/>
+<title>Continued pretraining and domain adaptation: how medical…</title>
+<meta content="You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/continued-pretraining-and-domain-adaptation/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Continued pretraining and domain adaptation: how medical, legal, and code models are made | AI Course" property="og:title"/>
-<meta content="You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base model. This lesson explains what continued pretraining is, how domain corpora are mixed, and how to weigh general capability against domain capability, plus a toy demo showing domain-word share and the crowding-out of general words at different mixing ratios." property="og:description"/>
+<meta content="Continued pretraining and domain adaptation: how medical…" property="og:title"/>
+<meta content="You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/continued-pretraining-and-domain-adaptation/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/continued-pretraining-and-domain-adaptation/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/continued-pretraining-and-domain-adaptation/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/continued-pretraining-and-domain-adaptation/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Continued pretraining and domain adaptation: how medical…" name="twitter:title"/><meta content="You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base…" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,76 +181,70 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-  <section class="course-hero">
-    <div class="kicker">L4-07 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-    <h1><span data-zh="">继续预训练与领域适配：医疗、法律、代码模型怎么来</span><span data-en="">Continued pretraining and domain adaptation: how medical, legal, and code models are made</span></h1>
-    <p class="deck"><span data-zh="">你见过医疗模型、法律模型、代码模型——它们不是凭空冒出来的，而是在基座模型上用领域语料继续训练出来的。这一课讲清继续预训练是什么、领域语料怎么混、通用能力和领域能力怎么权衡，再用玩具演示看不同混合比例下领域词占比与通用词被挤占的关系。</span><span data-en="">You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base model. This lesson explains what continued pretraining is, how domain corpora are mixed, and how to weigh general capability against domain capability, plus a toy demo showing domain-word share and the crowding-out of general words at different mixing ratios.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">☕</span> <span data-zh="">领域模型不是凭空来的</span><span data-en="">Domain models do not appear out of thin air</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">你见过医疗模型、法律模型、代码模型——它们不是凭空冒出来的，也不是某家公司从零写出来的。它们都有一条共同的路线：先有一个见过海量通用文本的基座模型，再用领域语料继续训练。基座模型像一座打好的地基，语法、常识、推理这些通用能力已经在了；领域语料继续训练，就是在这座地基上加盖几层楼——医疗楼、法律楼、代码楼。所以领域模型和基座模型的关系，不是「另一个模型」，而是「同一个地基上的不同楼层」。领域模型的价值不在「取代基座」，而在「在关键领域比基座更懂行」——这是继续预训练能带来的最直接的收益。这就是领域模型市场繁荣的原因：门槛不在模型本身，而在你有没有那个领域的语料和判断力。练一遍就知道：挑你工作里最像本课的一件事，照课中步骤做一次——做顺了方法就熟了，做卡的地方记下来回头补。</span><span data-en="">You have seen medical, legal, and code models — they did not appear out of thin air, nor were they written from scratch by some company. They all share one route: first a base model that has seen massive general text, then continued training on domain corpora. The base model is like a laid foundation — grammar, common sense, and reasoning are already there; continued training on domain corpora is adding floors on this foundation — a medical floor, a legal floor, a code floor. So the relationship between a domain model and the base model is not &#39;another model&#39; but &#39;different floors on the same foundation&#39;. The value of a domain model is not in &quot;replacing the base&quot; but in &quot;knowing the field better than the base in key domains&quot; — the most direct benefit continued pretraining can bring. This is why the domain-model market is booming: the barrier is not the model itself, but whether you have the domain&#39;s corpora and judgment. Practice reveals: pick the thing in your work most like this lesson and do it once per the steps — smooth means mastered; stuck points go on the list to revisit.</span></p><p><span data-zh="">为什么要走这条路？因为从零预训练太贵了。一个能用的基座模型要烧掉大量算力与数据，绝大多数团队没这个预算。但领域知识又确实重要——医疗模型要懂病历术语，法律模型要懂法条结构，代码模型要懂语法糖。继续预训练用少量领域语料就能把领域能力补上，成本比从零训低几个数量级。这就是为什么领域模型满地都是：不是人人都在造轮子，而是人人都在轮子上加花纹。此外，现实原因：领域知识更新快，基座模型的训练周期赶不上；继续预训练可以在基座之上快速跟进最新领域资料。</span><span data-en="">Why take this route? Because pretraining from scratch is too expensive. A usable base model burns a large amount of compute and data, and most teams do not have that budget. But domain knowledge really matters — a medical model must understand medical-record terminology, a legal model must understand the structure of statutes, a code model must understand syntax sugar. Continued pretraining can add domain capability with a small amount of domain corpora, at a cost several orders of magnitude lower than training from scratch. This is why domain models are everywhere: not everyone is reinventing the wheel, but everyone is adding patterns to the wheel. Another practical reason: domain knowledge updates quickly, and the training cycle of a base model cannot keep up; continued pretraining can quickly follow the latest domain materials on top of the base.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一座建筑：地基是通用基座模型，上面加盖医疗、法律、代码三类楼层</span><span data-en="">A building: the foundation is a general base model, with medical, legal, and code floors added on top</span></p><code><span data-zh="">领域模型 = 基座模型 + 领域语料继续训练</span><span data-en="">Domain model = base model + continued training on domain corpora</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✍</span> <span data-zh="">继续预训练：在已有能力上补知识</span><span data-en="">Continued pretraining: adding knowledge on existing capability</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">继续预训练和从零预训练的区别，在于「学什么」。从零预训练要从零学语法、学词汇、学常识，需要海量通用文本；继续预训练已经会了这些，只需要补领域词和领域知识——医疗模型补「诊断、处方、疗程」，法律模型补「法条、判例、构成要件」，代码模型补「语法、库、框架」。所以继续预训练的数据量可以小得多，训练时间也短得多，但它有个前提：基座模型已经打好了通用底子。继续预训练也不是随便训训：学习率通常比从零预训练小，训练步数也更少，因为目标是「补知识」而不是「重学」。继续预训练的好处：基座模型的语言能力是现成的，领域训练只动「知识层」，不破坏「语言层」。</span><span data-en="">The difference between continued pretraining and pretraining from scratch lies in &#39;what to learn&#39;. Pretraining from scratch must learn grammar, vocabulary, and common sense from zero, needing massive general text; continued pretraining already knows these and only needs to add domain words and domain knowledge — a medical model adds &#39;diagnosis, prescription, course of treatment&#39;, a legal model adds &#39;statutes, precedents, elements of a crime&#39;, a code model adds &#39;syntax, libraries, frameworks&#39;. So the data volume for continued pretraining can be much smaller and the training time much shorter, but it has a prerequisite: the base model must already have a solid general foundation. Continued pretraining is not just any training: the learning rate is usually smaller than pretraining from scratch, and the number of steps is also smaller, because the goal is &quot;to add knowledge&quot;, not &quot;to re-learn&quot;. Continued pretraining has another benefit: the base model&#39;s language capability is ready-made, so domain training only touches the &quot;knowledge layer&quot;, not breaking the &quot;language layer&quot;.</span></p><p><span data-zh="">继续预训练还有个常见做法：领域语料和通用语料混合着训。只训领域语料，模型容易「偏科」——领域词越来越强，通用能力却退化，这叫灾难性遗忘。混合一定比例的通用语料，就像给模型「复习」旧知识，让它学新的不忘旧的。混合比例是领域适配最敏感的参数：领域占比高，领域能力强但通用能力掉得快；占比低，通用能力保住但领域能力上不去。下一幕的动手环节会看到具体的权衡。判断继续预训练有没有效果，看两个指标：领域评测分数是否上升、通用评测分数是否守住——两个都达标才算成功。</span><span data-en="">On continued pretraining: mixing domain corpora with general corpora. Training on domain corpora alone, the model easily becomes &#39;lopsided&#39; — domain words get stronger while general capability degrades, called catastrophic forgetting. Mixing in a certain proportion of general corpora is like &#39;reviewing&#39; old knowledge for the model, letting it learn new things without forgetting old ones. The mixing ratio is the most sensitive parameter in domain adaptation: a high domain share means strong domain capability but fast decline in general capability; a low share keeps general capability but domain capability cannot rise. The hands-on segment in the next act shows the concrete trade-off. To judge whether continued pretraining works, look at two metrics: whether domain evaluation scores rise and whether general evaluation scores are held — only when both meet the bar is it a success.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">对比图：从零预训练要重学语法词汇，继续预训练只补领域词与领域知识</span><span data-en="">Comparison: pretraining from scratch re-learns grammar and vocabulary, while continued pretraining only adds domain words and domain knowledge</span></p><code><span data-zh="">继续预训练 = 用领域语料在基座模型上接着训，不是推倒重来</span><span data-en="">Continued pretraining = continuing training on domain corpora over the base model, not starting over</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">三条路：继续预训练、检索增强、微调</span><span data-en="">Three paths: continued pretraining, retrieval, fine-tuning</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">让模型「懂领域」有三条路，各解决不同的问题。第一条是继续预训练：改的是模型的知识——用领域语料接着训，把领域词和领域事实写进权重。第二条是检索增强：不改模型，回答时先去外部知识库查资料，把查到的内容放进上下文——知识在模型外面，模型只负责「读了资料再回答」。第三条是微调：改的是模型的行为——用「指令 + 期望回答」教模型在领域场景下怎么说话、怎么拒绝、怎么格式化输出。三条路的成本也差很多：继续预训练要数据和算力，检索增强要建知识库和维护索引，微调要标注数据和训练流程。三条路的边界也会移动：今天的「检索增强解决不了」可能明天模型更新后就解决了，所以选型要定期复审。这也是为什么很多团队把三条路都留着，按问题随时切换。</span><span data-en="">There are three paths to make a model &#39;understand a domain&#39;, each solving a different problem. The first is continued pretraining: it changes the model&#39;s knowledge — continuing training on domain corpora, writing domain words and domain facts into the weights. The second is retrieval augmentation: it does not change the model; when answering, it first queries an external knowledge base, puts the retrieved content into the context — the knowledge lives outside the model, and the model only &#39;reads the materials before answering&#39;. The third is fine-tuning: it changes the model&#39;s behavior — using &#39;instruction + expected answer&#39; to teach the model how to speak, refuse, and format output in domain scenarios. The costs of the three paths also differ greatly: continued pretraining needs data and compute, retrieval augmentation needs building a knowledge base and maintaining indexes, fine-tuning needs annotated data and a training pipeline. The boundaries of the three paths also move: what &quot;retrieval augmentation cannot solve&quot; today may be solved after a model update tomorrow, so choices must be reviewed periodically. This is also why many teams keep all three paths and switch by problem at any time.</span></p><p><span data-zh="">怎么选？看你要解决什么。领域词不认识、领域事实不知道——继续预训练。资料在模型训练之后才出现、或者要求答案可追溯到原文——检索增强。回答风格不对、格式不合要求、该拒绝时不拒绝——微调。现实里三条路经常叠加：先继续预训练补知识，再检索增强接最新资料，最后微调调行为。选型时别问「哪条最好」，要问「我的问题出在知识、资料、还是行为」。还有一条隐藏的路：什么都不做，只用提示词。很多领域问题用好的提示词就能解决大半，先试最便宜的，不够再升级。</span><span data-en="">How to choose? Look at what you need to solve. The model does not recognize domain words or know domain facts — continued pretraining. Materials appear after model training, or answers must be traceable to the original text — retrieval augmentation. The answer style is wrong, the format does not meet requirements, or it fails to refuse when it should — fine-tuning. In practice the three paths often stack: first continued pretraining to add knowledge, then retrieval augmentation to connect the latest materials, and finally fine-tuning to adjust behavior. When choosing, do not ask &#39;which is best&#39;, but &#39;is my problem knowledge, materials, or behavior&#39;. Hidden path: do nothing, just use prompts. Many domain problems can be mostly solved with good prompts — try the cheapest first, upgrade only if insufficient.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三条路对比表：继续预训练（改知识）、检索增强（接外部）、微调（改行为），各标适用场景</span><span data-en="">A comparison table of three paths: continued pretraining (change knowledge), retrieval augmentation (connect external), fine-tuning (change behavior), each labeled with its scenario</span></p><code><span data-zh="">改知识用继续预训练，接外部资料用检索，改行为用微调</span><span data-en="">Use continued pretraining to change knowledge, retrieval to connect external materials, fine-tuning to change behavior</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：混合比例的权衡</span><span data-en="">Hands-on: the mixing-ratio trade-off</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看混合比例的权衡。我们做一个玩具语料：通用词表（数据、模型、训练等）和领域词表（诊断、药物、病历等）按比例随机拼接，看三种领域占比下，领域词数量和通用词数量各是多少。这个玩具口径当然不等于真实训练，但「领域占比越高、通用词被挤占越多」这个方向是一致的。这个玩具演示用词频近似代替了真实的语料混合，真实里还要考虑文档去重、长度分布、领域文档的质量过滤等更多因素。真实项目里，混合比例往往从领域占比百分之十到三十开始试，评测后再逐步调整，没有一劳永逸的数字。</span><span data-en="">Now let&#39;s look at the mixing-ratio trade-off hands-on. We make a toy corpus: a general-word list (data, model, training, etc.) and a domain-word list (diagnosis, drug, medical record, etc.) randomly concatenated by proportion, to see how many domain words and general words there are at three domain shares. This toy formulation is of course not real training, but the direction &#39;the higher the domain share, the more general words are crowded out&#39; is consistent. This toy demo approximates real corpus mixing with word frequency; in reality one must also consider document deduplication, length distribution, quality filtering of domain documents, and more. In real projects, the mixing ratio often starts at ten to thirty percent domain share, then adjusts gradually after evaluation — there is no one-size-fits-all number.</span></p><p><span data-zh="">运行代码，你会看到：领域占比百分之十时，领域词约八次、通用词约九十四次；占比百分之三十时，领域词约三十二次、通用词约七十二次；占比百分之五十时，领域词约五十四次、通用词约五十二次。领域占比越高，领域词越多，但通用词被挤占得越厉害。真实训练里这就是「领域能力强但通用能力掉」的量化表现。这一段的动作：跑一遍代码，改一下领域占比，看两组数字怎么变。把比例调 extremes 看效果：百分之九十领域占比时通用词几乎消失，百分之十时领域词又太少——平衡点要靠评测找。</span><span data-en="">Run the code and you will see: at a ten-percent domain share, domain words are about eight and general words about ninety-four; at thirty percent, domain words about thirty-two and general words about seventy-two; at fifty percent, domain words about fifty-four and general words about fifty-two. The higher the domain share, the more domain words, but the more general words are crowded out. In real training this is the quantified expression of &#39;strong domain capability but declining general capability&#39;. The action for this segment: run the code once, then change the domain share and watch how the two sets of numbers change. Adjust the ratio to extremes to see the effect: at ninety percent domain share general words almost disappear, at ten percent domain words are too few — the balance point must be found by evaluation.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># L4-07 继续预训练与领域适配：领域语料混合比例演示
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<section class="course-hero">
+<div class="kicker">L4-07 · L4 · The LLM stack</div>
+<h1>Continued pretraining and domain adaptation: how medical, legal, and code models are made</h1>
+<p class="deck">You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base model. This lesson explains what continued pretraining is, how domain corpora are mixed, and how to weigh general capability against domain capability, plus a toy demo showing domain-word share and the crowding-out of general words at different mixing ratios.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">L4 · The LLM stack</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">☕</span> Domain models do not appear out of thin air</h2></header>
+<div class="ch-body"><p>You have seen medical, legal, and code models — they did not appear out of thin air, nor were they written from scratch by some company. They all share one route: first a base model that has seen massive general text, then continued training on domain corpora. The base model is like a laid foundation — grammar, common sense, and reasoning are already there; continued training on domain corpora is adding floors on this foundation — a medical floor, a legal floor, a code floor. So the relationship between a domain model and the base model is not 'another model' but 'different floors on the same foundation'. The value of a domain model is not in "replacing the base" but in "knowing the field better than the base in key domains" — the most direct benefit continued pretraining can bring. This is why the domain-model market is booming: the barrier is not the model itself, but whether you have the domain's corpora and judgment. Practice reveals: pick the thing in your work most like this lesson and do it once per the steps — smooth means mastered; stuck points go on the list to revisit.</p><p>Why take this route? Because pretraining from scratch is too expensive. A usable base model burns a large amount of compute and data, and most teams do not have that budget. But domain knowledge really matters — a medical model must understand medical-record terminology, a legal model must understand the structure of statutes, a code model must understand syntax sugar. Continued pretraining can add domain capability with a small amount of domain corpora, at a cost several orders of magnitude lower than training from scratch. This is why domain models are everywhere: not everyone is reinventing the wheel, but everyone is adding patterns to the wheel. Another practical reason: domain knowledge updates quickly, and the training cycle of a base model cannot keep up; continued pretraining can quickly follow the latest domain materials on top of the base.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A building: the foundation is a general base model, with medical, legal, and code floors added on top</p><code>Domain model = base model + continued training on domain corpora</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✍</span> Continued pretraining: adding knowledge on existing capability</h2></header>
+<div class="ch-body"><p>The difference between continued pretraining and pretraining from scratch lies in 'what to learn'. Pretraining from scratch must learn grammar, vocabulary, and common sense from zero, needing massive general text; continued pretraining already knows these and only needs to add domain words and domain knowledge — a medical model adds 'diagnosis, prescription, course of treatment', a legal model adds 'statutes, precedents, elements of a crime', a code model adds 'syntax, libraries, frameworks'. So the data volume for continued pretraining can be much smaller and the training time much shorter, but it has a prerequisite: the base model must already have a solid general foundation. Continued pretraining is not just any training: the learning rate is usually smaller than pretraining from scratch, and the number of steps is also smaller, because the goal is "to add knowledge", not "to re-learn". Continued pretraining has another benefit: the base model's language capability is ready-made, so domain training only touches the "knowledge layer", not breaking the "language layer".</p><p>On continued pretraining: mixing domain corpora with general corpora. Training on domain corpora alone, the model easily becomes 'lopsided' — domain words get stronger while general capability degrades, called catastrophic forgetting. Mixing in a certain proportion of general corpora is like 'reviewing' old knowledge for the model, letting it learn new things without forgetting old ones. The mixing ratio is the most sensitive parameter in domain adaptation: a high domain share means strong domain capability but fast decline in general capability; a low share keeps general capability but domain capability cannot rise. The hands-on segment in the next act shows the concrete trade-off. To judge whether continued pretraining works, look at two metrics: whether domain evaluation scores rise and whether general evaluation scores are held — only when both meet the bar is it a success.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Comparison: pretraining from scratch re-learns grammar and vocabulary, while continued pretraining only adds domain words and domain knowledge</p><code>Continued pretraining = continuing training on domain corpora over the base model, not starting over</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> Three paths: continued pretraining, retrieval, fine-tuning</h2></header>
+<div class="ch-body"><p>There are three paths to make a model 'understand a domain', each solving a different problem. The first is continued pretraining: it changes the model's knowledge — continuing training on domain corpora, writing domain words and domain facts into the weights. The second is retrieval augmentation: it does not change the model; when answering, it first queries an external knowledge base, puts the retrieved content into the context — the knowledge lives outside the model, and the model only 'reads the materials before answering'. The third is fine-tuning: it changes the model's behavior — using 'instruction + expected answer' to teach the model how to speak, refuse, and format output in domain scenarios. The costs of the three paths also differ greatly: continued pretraining needs data and compute, retrieval augmentation needs building a knowledge base and maintaining indexes, fine-tuning needs annotated data and a training pipeline. The boundaries of the three paths also move: what "retrieval augmentation cannot solve" today may be solved after a model update tomorrow, so choices must be reviewed periodically. This is also why many teams keep all three paths and switch by problem at any time.</p><p>How to choose? Look at what you need to solve. The model does not recognize domain words or know domain facts — continued pretraining. Materials appear after model training, or answers must be traceable to the original text — retrieval augmentation. The answer style is wrong, the format does not meet requirements, or it fails to refuse when it should — fine-tuning. In practice the three paths often stack: first continued pretraining to add knowledge, then retrieval augmentation to connect the latest materials, and finally fine-tuning to adjust behavior. When choosing, do not ask 'which is best', but 'is my problem knowledge, materials, or behavior'. Hidden path: do nothing, just use prompts. Many domain problems can be mostly solved with good prompts — try the cheapest first, upgrade only if insufficient.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A comparison table of three paths: continued pretraining (change knowledge), retrieval augmentation (connect external), fine-tuning (change behavior), each labeled with its scenario</p><code>Use continued pretraining to change knowledge, retrieval to connect external materials, fine-tuning to change behavior</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Hands-on: the mixing-ratio trade-off</h2></header>
+<div class="ch-body"><p>Now let's look at the mixing-ratio trade-off hands-on. We make a toy corpus: a general-word list (data, model, training, etc.) and a domain-word list (diagnosis, drug, medical record, etc.) randomly concatenated by proportion, to see how many domain words and general words there are at three domain shares. This toy formulation is of course not real training, but the direction 'the higher the domain share, the more general words are crowded out' is consistent. This toy demo approximates real corpus mixing with word frequency; in reality one must also consider document deduplication, length distribution, quality filtering of domain documents, and more. In real projects, the mixing ratio often starts at ten to thirty percent domain share, then adjusts gradually after evaluation — there is no one-size-fits-all number.</p><p>Run the code and you will see: at a ten-percent domain share, domain words are about eight and general words about ninety-four; at thirty percent, domain words about thirty-two and general words about seventy-two; at fifty percent, domain words about fifty-four and general words about fifty-two. The higher the domain share, the more domain words, but the more general words are crowded out. In real training this is the quantified expression of 'strong domain capability but declining general capability'. The action for this segment: run the code once, then change the domain share and watch how the two sets of numbers change. Adjust the ratio to extremes to see the effect: at ninety percent domain share general words almost disappear, at ten percent domain words are too few — the balance point must be found by evaluation.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-07 继续预训练与领域适配：领域语料混合比例演示
 # 口径：通用语料 + 领域语料按比例混合，展示不同比例下领域词占比与通用能力的权衡
 import numpy as np
 
 rng = np.random.default_rng(7)
 
 # 玩具词表：通用词 + 医疗领域词
-common = [&#39;数据&#39;, &#39;模型&#39;, &#39;训练&#39;, &#39;系统&#39;, &#39;问题&#39;, &#39;方法&#39;, &#39;结果&#39;, &#39;分析&#39;]
-domain = [&#39;诊断&#39;, &#39;药物&#39;, &#39;病历&#39;, &#39;影像&#39;, &#39;处方&#39;, &#39;疗程&#39;]
+common = ['数据', '模型', '训练', '系统', '问题', '方法', '结果', '分析']
+domain = ['诊断', '药物', '病历', '影像', '处方', '疗程']
 
 def make_corpus(n_common, n_domain, n=100):
     # 玩具语料：通用词与领域词按给定比例随机拼接
@@ -266,19 +259,19 @@ def make_corpus(n_common, n_domain, n=100):
 def report(words, label):
     total = len(words)
     dom = sum(1 for w in words if w in domain)
-    print(f&quot;{label}: 共 {total} 词 | 领域词 {dom} | 领域占比 {dom / total:.1%}&quot;)
+    print(f"{label}: 共 {total} 词 | 领域词 {dom} | 领域占比 {dom / total:.1%}")
 
 # 三种混合比例：领域词 10% / 30% / 50%
 for p in (0.10, 0.30, 0.50):
     corpus = make_corpus(1 - p, p)
-    report(corpus, f&quot;领域占比目标 {p:.0%}&quot;)
+    report(corpus, f"领域占比目标 {p:.0%}")
 
 # 玩具「通用能力」指标：领域词占比越高，通用词多样性越低（示意权衡）
-print(&quot;\n通用词出现次数（领域占比越高，通用词越被挤占）:&quot;)
+print("\n通用词出现次数（领域占比越高，通用词越被挤占）:")
 for p in (0.10, 0.30, 0.50):
     corpus = make_corpus(1 - p, p)
     common_count = sum(1 for w in corpus if w in common)
-    print(f&quot;  领域 {p:.0%}: 通用词 {common_count} 次&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>领域占比目标 10%: 共 100 词 | 领域词 8 | 领域占比 8.0%
+    print(f"  领域 {p:.0%}: 通用词 {common_count} 次")</code></pre><div class="code-expected"><b>Expected output</b><code>领域占比目标 10%: 共 100 词 | 领域词 8 | 领域占比 8.0%
 领域占比目标 30%: 共 100 词 | 领域词 32 | 领域占比 32.0%
 领域占比目标 50%: 共 100 词 | 领域词 54 | 领域占比 54.0%
 
@@ -286,55 +279,51 @@ for p in (0.10, 0.30, 0.50):
   领域 10%: 通用词 94 次
   领域 30%: 通用词 72 次
   领域 50%: 通用词 52 次</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">柱状图：三种领域占比下，领域词数量上升、通用词数量下降</span><span data-en="">A bar chart: at three domain shares, domain-word count rises while general-word count falls</span></p><code><span data-zh="">领域语料占比越高，领域词越多，通用词被挤占越多</span><span data-en="">The higher the domain-corpus share, the more domain words and the more general words are crowded out</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">领域适配的坑与边界</span><span data-en="">Pitfalls and limits of domain adaptation</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">领域适配有三个坑要认。第一个是灾难性遗忘：只训领域语料，通用能力会退化——模型变「专才」但变「笨」，通用问答反而不如基座。第二个是数据污染：领域语料里混进了评测题或测试集，模型在评测上分数虚高，真实场景却不行。第三个是过度自信：领域模型在领域内说话笃定，但领域边界外的问题它也照样答，答错了还特别自信——领域模型不是领域权威。此外，常被忽略的点：领域模型上线后要持续监控，领域语料更新、用户提问分布变化，都可能让模型悄悄退化。过度自信的坑最难防：模型不知道自己不知道，所以边界声明必须写进系统提示，而不是指望模型自觉。</span><span data-en="">There are three pitfalls to acknowledge in domain adaptation. The first is catastrophic forgetting: training on domain corpora alone degrades general capability — the model becomes a &#39;specialist&#39; but also &#39;dumber&#39;, with general Q&amp;A worse than the base. The second is data contamination: domain corpora mix in evaluation questions or test sets, the model scores inflatedly on evaluation but fails in real scenarios. The third is overconfidence: a domain model speaks confidently within the domain, but it answers questions outside the domain just the same, and is especially confident when wrong — a domain model is not a domain authority. Another often-ignored point: after a domain model goes live it must be continuously monitored — updates to domain corpora and changes in user question distribution can all make the model quietly degrade. The overconfidence pitfall is hardest to guard against: the model does not know what it does not know, so the boundary statement must be written into the system prompt, not expected from the model itself.</span></p><p><span data-zh="">怎么防？第一，领域语料一定混通用语料，比例从上一课的动手演示里找平衡点。第二，领域语料入库前先和评测集查重，去重比清洗更优先。第三，给领域模型加边界声明：答不了的问题要会说「这超出我的知识范围」，而不是硬答。这一段的动作：对照你的领域场景，写下你会怎么防这三个坑。数据污染尤其隐蔽：领域语料里混进了几道评测题，分数就能虚高一大截，所以入库前的查重不是可选项，是必选项。</span><span data-en="">How to guard against them? First, always mix domain corpora with general corpora, finding the balance point from the hands-on demo of the last lesson. Second, deduplicate domain corpora against the evaluation set before storage — deduplication takes priority over cleaning. Third, add a boundary statement to the domain model: for questions it cannot answer it should say &#39;this is beyond my knowledge&#39;, not force an answer. The action for this segment: against your domain scenario, write down how you would guard against these three pitfalls. Data contamination is especially hidden: a few evaluation questions mixed into domain corpora can inflate scores significantly, so pre-storage deduplication is not optional but mandatory.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">警示牌：灾难性遗忘、数据污染、过度自信三个坑</span><span data-en="">Warning signs: catastrophic forgetting, data contamination, overconfidence — three pitfalls</span></p><code><span data-zh="">三个坑：灾难性遗忘、数据污染、过度自信；领域模型不等于领域权威</span><span data-en="">Three pitfalls: catastrophic forgetting, data contamination, overconfidence; a domain model is not a domain authority</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and the next step</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">这一课我们走完了领域适配的路线。先问三个收束问题。第一：继续预训练补的是什么？答案是——领域词与领域知识，不是重学语言；它的前提是基座模型已有通用底子。第二：三条路怎么选？答案是——改知识用继续预训练，接资料用检索增强，改行为用微调，选型看问题出在哪。第三：领域模型的边界在哪？答案是——它不是领域权威，三个坑（灾难性遗忘、数据污染、过度自信）都要主动防。这三问也适用于你以后评估任何领域模型：先问知识从哪来，再问怎么接资料改行为，最后问边界声明有没有。记住这三问，你就有了评估领域模型的完整框架：知识、资料、行为、边界，四样缺一不可。</span><span data-en="">This lesson walked through the domain-adaptation route. First, three wrap-up questions. Question one: what does continued pretraining add? Answer — domain words and domain knowledge, not re-learning language; its prerequisite is that the base model already has a general foundation. Question two: how to choose among the three paths? Answer — continued pretraining to change knowledge, retrieval augmentation to connect materials, fine-tuning to change behavior; choose by where the problem lies. Question three: where are the limits of a domain model? Answer — it is not a domain authority; the three pitfalls (catastrophic forgetting, data contamination, overconfidence) must be actively guarded against. These three questions also apply when you later evaluate any domain model: first ask where the knowledge comes from, then how materials are connected and behavior changed, and finally whether a boundary statement exists. Remember these three questions and you have a complete framework for evaluating domain models: knowledge, materials, behavior, boundaries — all four are indispensable.</span></p><p><span data-zh="">再往前看一步。这一课讲的是「怎么造领域模型」，造出来之后怎么部署、怎么算显存、怎么选引擎，是下一段的主题。下一课进入推理与部署线，先讲显存从哪里来——权重、KV 缓存、激活三本账。这一段的动作：把三个收束问题用自己的话各说一遍，说不清的回第 2、3 幕重读。下一课的显存账会告诉你：领域模型训好之后，部署它需要多少显存、KV 缓存怎么算——这是领域适配落地的最后一公里。延伸阅读：参见 L4-10 课、参见 F2 课——同一知识链条上的上下游课。</span><span data-en="">One step further: this lesson is about &#39;how to build a domain model&#39;; how to deploy it once built, how to count VRAM, and how to choose an engine is the theme of the next segment. The next lesson enters the inference and deployment line, starting with where VRAM goes — the three ledgers of weights, KV cache, and activations. The action for this segment: say the three wrap-up questions in your own words; if any is unclear, re-read sections two and three. The VRAM ledger in the next lesson will tell you: after a domain model is trained, how much VRAM it needs to deploy and how to count the KV cache — the last mile of domain-adaptation implementation. Further reading: see lesson L4-10 and lesson F2 — upstream and downstream lessons on the same knowledge chain.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个问题卡片：继续预训练补什么、三条路怎么选、领域模型的边界在哪</span><span data-en="">Three question cards: what continued pretraining adds, how to choose among the three paths, where the limits of a domain model are</span></p><code><span data-zh="">收束三问 + 预告：下一课进入推理与部署线，先讲显存从哪里来</span><span data-en="">Three wrap-up questions + preview: the next lesson enters the inference and deployment line, starting with where VRAM goes</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">继续预训练就是「再从零训一遍」，把基座模型推翻重来。</span><span data-en="">Continued pretraining is just &#39;training from scratch again&#39;, overturning the base model.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">继续预训练是在已有权重上接着训，只补领域知识；通用能力（语法、常识、推理）保留，所以数据量和成本都远小于从零预训练。</span><span data-en="">Continued pretraining continues training on existing weights, only adding domain knowledge; general capability (grammar, common sense, reasoning) is retained, so the data volume and cost are far smaller than pretraining from scratch.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">领域模型训完就比基座模型全面更强，什么场景都该用领域模型。</span><span data-en="">After training, a domain model is comprehensively stronger than the base model and should be used in every scenario.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">领域模型在领域内更强，但通用能力可能退化（灾难性遗忘），领域边界外的问题也可能答错还自信。选型要按场景，不是无脑换。</span><span data-en="">A domain model is stronger within the domain, but general capability may degrade (catastrophic forgetting), and questions outside the domain may also be answered wrongly with confidence. Choose by scenario, not blindly.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">检索增强和微调是竞争关系，选一个就行。</span><span data-en="">Retrieval augmentation and fine-tuning are competitors — pick one.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">两者解决不同问题：检索增强接最新资料、可追溯原文；微调改回答风格与行为。现实里经常叠加使用，不是二选一。</span><span data-en="">They solve different problems: retrieval augmentation connects the latest materials and allows tracing to the original text; fine-tuning changes answer style and behavior. In practice they often stack, not either/or.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>A domain model = base model + continued training on domain corpora; continued pretraining only adds domain knowledge, not re-learning language.</li><li>Three paths solve different problems: continued pretraining changes knowledge, retrieval augmentation connects materials, fine-tuning changes behavior — choose by where the problem lies.</li><li>Three pitfalls of domain adaptation must be guarded against: catastrophic forgetting, data contamination, overconfidence; a domain model is not a domain authority.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/"><span data-zh="">词条：训练语料</span><span data-en="">Term: Training corpus</span></a></li><li><a href="https://learn.specul.com/term/%E5%BE%AE%E8%B0%83/"><span data-zh="">词条：微调</span><span data-en="">Term: Fine-tuning</span></a></li><li><a href="https://learn.specul.com/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/"><span data-zh="">词条：SFT（监督微调）</span><span data-en="">Term: SFT (supervised fine-tuning)</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2305.11206" rel="noopener"><span data-zh="">LIMA：少量高质量数据也能有效对齐（领域适配的数据效率参考）</span><span data-en="">LIMA: Less Is More for Alignment</span></a><small>arXiv:2305.11206 · 论文</small></li><li><a href="https://arxiv.org/abs/1909.08053" rel="noopener"><span data-zh="">Megatron-LM：训练 Transformer 语言模型（继续预训练的算力参考）</span><span data-en="">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism</span></a><small>arXiv:1909.08053 · 论文</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../reasoning-model-training/"><span>← Previous</span><b>Reasoning-model training: learning to &#39;think&#39; with reinforcement learning</b></a>
-    <a class="next" href="../ai-governance-and-ethics/"><span>Next →</span><b>AI Governance and Ethics: From Principles to Landing</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说清继续预训练与从零预训练的区别：不是重学语言，而是在已有能力上补领域知识。</span><span data-en="">Explain the difference between continued pretraining and pretraining from scratch: not re-learning language, but adding domain knowledge on top of existing capability.</span></li><li><span data-zh="">说清领域适配的三种常见做法：继续预训练、检索增强、微调各适合什么场景。</span><span data-en="">Explain the three common domain-adaptation approaches: continued pretraining, retrieval augmentation, and fine-tuning — which scenario each suits.</span></li><li><span data-zh="">用玩具演示理解混合比例的权衡：领域词占比越高，通用词被挤占越多。</span><span data-en="">Use a toy demo to understand the mixing-ratio trade-off: the higher the domain-word share, the more general words are crowded out.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/" rel="noopener"><span data-zh="">训练语料</span><span data-en="">Training corpus</span></a><small><span data-zh="">训练模型用的文本集合，决定模型学到什么；数据质量比数量更重要。</span><span data-en="">The set of texts used to train a model; it determines what the model learns — data quality matters more than quantity.</span></small></li><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/" rel="noopener"><span data-zh="">训练数据溯源</span><span data-en="">Training data provenance</span></a><small><span data-zh="">记录训练数据的来源、许可与处理过程，出了问题能追回是哪批数据。</span><span data-en="">Recording the source, license, and processing of training data, so that when something goes wrong you can trace which batch caused it.</span></small></li><li><a href="https://learn.specul.com/term/%E5%BE%AE%E8%B0%83/" rel="noopener"><span data-zh="">微调</span><span data-en="">Fine-tuning</span></a><small><span data-zh="">在已有模型的权重上继续训练，通常用较少的数据和时间；多数场景先试提示词与检索增强，不够再考虑。</span><span data-en="">Continued training on top of existing weights, usually with less data and time; in most scenarios, try prompting and retrieval augmentation first.</span></small></li><li><a href="https://learn.specul.com/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/" rel="noopener"><span data-zh="">SFT（监督微调）</span><span data-en="">SFT (supervised fine-tuning)</span></a><small><span data-zh="">在预训练模型上用「指令 + 期望回答」做有监督学习，是把基座模型变成可用助手的第一步。</span><span data-en="">Supervised learning on &#39;instruction + expected answer&#39; data over a pretrained model — the first step from base model to usable assistant.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">领域模型不是凭空来的</span><span data-en="">Domain models do not appear out of thin air</span></a><a href="#s1"><i>02</i><span data-zh="">继续预训练：在已有能力上补知识</span><span data-en="">Continued pretraining: adding knowledge on existing capability</span></a><a href="#s2"><i>03</i><span data-zh="">三条路：继续预训练、检索增强、微调</span><span data-en="">Three paths: continued pretraining, retrieval, fine-tuning</span></a><a href="#s3"><i>04</i><span data-zh="">动手：混合比例的权衡</span><span data-en="">Hands-on: the mixing-ratio trade-off</span></a><a href="#s4"><i>05</i><span data-zh="">领域适配的坑与边界</span><span data-en="">Pitfalls and limits of domain adaptation</span></a><a href="#s5"><i>06</i><span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and the next step</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L4-07">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A bar chart: at three domain shares, domain-word count rises while general-word count falls</p><code>The higher the domain-corpus share, the more domain words and the more general words are crowded out</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> Pitfalls and limits of domain adaptation</h2></header>
+<div class="ch-body"><p>There are three pitfalls to acknowledge in domain adaptation. The first is catastrophic forgetting: training on domain corpora alone degrades general capability — the model becomes a 'specialist' but also 'dumber', with general Q&amp;A worse than the base. The second is data contamination: domain corpora mix in evaluation questions or test sets, the model scores inflatedly on evaluation but fails in real scenarios. The third is overconfidence: a domain model speaks confidently within the domain, but it answers questions outside the domain just the same, and is especially confident when wrong — a domain model is not a domain authority. Another often-ignored point: after a domain model goes live it must be continuously monitored — updates to domain corpora and changes in user question distribution can all make the model quietly degrade. The overconfidence pitfall is hardest to guard against: the model does not know what it does not know, so the boundary statement must be written into the system prompt, not expected from the model itself.</p><p>How to guard against them? First, always mix domain corpora with general corpora, finding the balance point from the hands-on demo of the last lesson. Second, deduplicate domain corpora against the evaluation set before storage — deduplication takes priority over cleaning. Third, add a boundary statement to the domain model: for questions it cannot answer it should say 'this is beyond my knowledge', not force an answer. The action for this segment: against your domain scenario, write down how you would guard against these three pitfalls. Data contamination is especially hidden: a few evaluation questions mixed into domain corpora can inflate scores significantly, so pre-storage deduplication is not optional but mandatory.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Warning signs: catastrophic forgetting, data contamination, overconfidence — three pitfalls</p><code>Three pitfalls: catastrophic forgetting, data contamination, overconfidence; a domain model is not a domain authority</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: three questions and the next step</h2></header>
+<div class="ch-body"><p>This lesson walked through the domain-adaptation route. First, three wrap-up questions. Question one: what does continued pretraining add? Answer — domain words and domain knowledge, not re-learning language; its prerequisite is that the base model already has a general foundation. Question two: how to choose among the three paths? Answer — continued pretraining to change knowledge, retrieval augmentation to connect materials, fine-tuning to change behavior; choose by where the problem lies. Question three: where are the limits of a domain model? Answer — it is not a domain authority; the three pitfalls (catastrophic forgetting, data contamination, overconfidence) must be actively guarded against. These three questions also apply when you later evaluate any domain model: first ask where the knowledge comes from, then how materials are connected and behavior changed, and finally whether a boundary statement exists. Remember these three questions and you have a complete framework for evaluating domain models: knowledge, materials, behavior, boundaries — all four are indispensable.</p><p>One step further: this lesson is about 'how to build a domain model'; how to deploy it once built, how to count VRAM, and how to choose an engine is the theme of the next segment. The next lesson enters the inference and deployment line, starting with where VRAM goes — the three ledgers of weights, KV cache, and activations. The action for this segment: say the three wrap-up questions in your own words; if any is unclear, re-read sections two and three. The VRAM ledger in the next lesson will tell you: after a domain model is trained, how much VRAM it needs to deploy and how to count the KV cache — the last mile of domain-adaptation implementation. Further reading: see lesson L4-10 and lesson F2 — upstream and downstream lessons on the same knowledge chain.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three question cards: what continued pretraining adds, how to choose among the three paths, where the limits of a domain model are</p><code>Three wrap-up questions + preview: the next lesson enters the inference and deployment line, starting with where VRAM goes</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Continued pretraining is just 'training from scratch again', overturning the base model.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Continued pretraining continues training on existing weights, only adding domain knowledge; general capability (grammar, common sense, reasoning) is retained, so the data volume and cost are far smaller than pretraining from scratch.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× After training, a domain model is comprehensively stronger than the base model and should be used in every scenario.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>A domain model is stronger within the domain, but general capability may degrade (catastrophic forgetting), and questions outside the domain may also be answered wrongly with confidence. Choose by scenario, not blindly.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Retrieval augmentation and fine-tuning are competitors — pick one.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>They solve different problems: retrieval augmentation connects the latest materials and allows tracing to the original text; fine-tuning changes answer style and behavior. In practice they often stack, not either/or.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>领域模型 = 基座模型 + 领域语料继续训练；继续预训练只补领域知识，不重学语言。</li><li>三条路各解决不同问题：继续预训练改知识、检索增强接资料、微调改行为，选型看问题出在哪。</li><li>领域适配三个坑要防：灾难性遗忘、数据污染、过度自信；领域模型不是领域权威。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/">Term: Fine-tuning</a></li><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/">Term: SFT (supervised fine-tuning)</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2305.11206" rel="noopener">LIMA: Less Is More for Alignment</a><small>arXiv:2305.11206 · 论文</small></li><li><a href="https://arxiv.org/abs/1909.08053" rel="noopener">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism</a><small>arXiv:1909.08053 · 论文</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/reasoning-model-training/"><span>← 上一课</span><b>推理模型的训练：用强化学习学会「想」</b></a>
+<a class="next" href="/en/course/ai-governance-and-ethics/"><span>下一课 →</span><b>AI 治理与伦理：从原则到落地</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the difference between continued pretraining and pretraining from scratch: not re-learning language, but adding domain knowledge on top of existing capability.</li><li>Explain the three common domain-adaptation approaches: continued pretraining, retrieval augmentation, and fine-tuning — which scenario each suits.</li><li>Use a toy demo to understand the mixing-ratio trade-off: the higher the domain-word share, the more general words are crowded out.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/" rel="noopener">Training corpus</a><small>The set of texts used to train a model; it determines what the model learns — data quality matters more than quantity.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/" rel="noopener">Training data provenance</a><small>Recording the source, license, and processing of training data, so that when something goes wrong you can trace which batch caused it.</small></li><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/" rel="noopener">Fine-tuning</a><small>Continued training on top of existing weights, usually with less data and time; in most scenarios, try prompting and retrieval augmentation first.</small></li><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/" rel="noopener">SFT (supervised fine-tuning)</a><small>Supervised learning on 'instruction + expected answer' data over a pretrained model — the first step from base model to usable assistant.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Domain models do not appear out of thin air</a><a href="#s1"><i>02</i>Continued pretraining: adding knowledge on existing capability</a><a href="#s2"><i>03</i>Three paths: continued pretraining, retrieval, fine-tuning</a><a href="#s3"><i>04</i>Hands-on: the mixing-ratio trade-off</a><a href="#s4"><i>05</i>Pitfalls and limits of domain adaptation</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
+<button class="mark-btn" data-mark="L4-07" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -364,18 +353,17 @@ for p in (0.10, 0.30, 0.50):
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

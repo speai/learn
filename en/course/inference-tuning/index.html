@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Inference Tuning: Making Models Fast and Good | AI Course</title>
-<meta content="Inference tuning: the five-key-parameter map, simulated tuning gains, the five-step decision flow, four common mistakes, and three tuning principles. This is the seventh lesson of the hardware line D. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose." name="description"/>
+<title>Inference Tuning: Making Models Fast and Good | Learn AI</title>
+<meta content="D7 · Track D · Running models on hardware" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/inference-tuning/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Inference Tuning: Making Models Fast and Good | AI Course" property="og:title"/>
-<meta content="Inference tuning: the five-key-parameter map, simulated tuning gains, the five-step decision flow, four common mistakes, and three tuning principles. This is the seventh lesson of the hardware line D. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose." property="og:description"/>
+<meta content="Inference Tuning: Making Models Fast and Good | Learn AI" property="og:title"/>
+<meta content="D7 · Track D · Running models on hardware" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/inference-tuning/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/inference-tuning/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/inference-tuning/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/inference-tuning/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Inference Tuning: Making Models Fast and Good | Learn AI" name="twitter:title"/><meta content="D7 · Track D · Running models on hardware" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,115 +181,110 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">D 硬件线 · 让模型跑在机器上</span><span data-en="">Track D · Running models on hardware</span></div>
-  <section class="course-hero">
-    <div class="kicker">D7 · <span data-zh="">D 硬件线 · 让模型跑在机器上</span><span data-en="">Track D · Running models on hardware</span></div>
-    <h1><span data-zh="">推理调优：让模型跑得快又好</span><span data-en="">Inference Tuning: Making Models Fast and Good</span></h1>
-    <p class="deck"><span data-zh="">推理调优：五个关键参数地图、调优收益模拟、调优决策流程五步、四个常见误区、调优三原则。这是专业线 D 硬件线第七课。这一课把这笔账算清：每一步的成本与收益都摆出来，算完你就知道怎么选。</span><span data-en="">Inference tuning: the five-key-parameter map, simulated tuning gains, the five-step decision flow, four common mistakes, and three tuning principles. This is the seventh lesson of the hardware line D. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>22</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">D 硬件线 · 让模型跑在机器上</span><span data-en="">Track D · Running models on hardware</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚗</span> <span data-zh="">调优课：实验不是玄学</span><span data-en="">The Tuning Lesson: Experiment Not Occult</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">硬件线走过地图（D1）、显存（D2）、格式（D3）、引擎（D4）、租用（D5）、部署链路（D6）——这一课讲把搭好的东西跑快：推理调优。引擎默认参数是通用的——它不特别适配任何机器与任务。调优就是把参数调到你的硬件与负载上。核心态度：调优是实验不是玄学——量了改、改一个、记下来。调优课的收益直觉：调优的回报比买新硬件高——演示里从默认到调好速度翻四倍，相当于换了张好几倍的卡，但一分钱不花。先调优再换卡，是硬件投入的正确顺序。调优课的边界说明：这一课讲参数调优——引擎内的 knobs。更深层的优化（换模型架构、换硬件、加卡并行）在 D1-D2 与后面的课程里，本课聚焦「同一配置内榨性能」。把这一课的方法放进你的待办清单试一次：找一件今天就能做的事用上课中步骤——当天见效的方法记得牢，当天用不上的方法先收藏。</span><span data-en="">The hardware line has covered the map (D1), memory (D2), formats (D3), engines (D4), rental (D5), and deployment chain (D6). This lesson is about making what you built fast: inference tuning. The default parameters of an engine are generic — they fit no machine and no task especially well. Tuning is the art of adjusting parameters to your hardware and workload. The core attitude: tuning is experiment, not occult — measure, change one variable, record. On the tuning lesson: tuning pays more than buying new hardware — the demo shows speed quadrupling from default to tuned, equivalent to a card several times better, at zero cost. Tune first, buy later: the right order of hardware investment. On the tuning lesson: this lesson covers parameter tuning — the knobs inside an engine. Deeper optimization (changing model architecture, changing hardware, adding cards in parallel) is in D1-D2 and later lessons; this lesson focuses on squeezing performance within the same configuration. Put this lesson method into your to-do list once: find something doable today and apply the lesson steps — same-day results make methods memorable; methods not usable today go to the collection.</span></p><p><span data-zh="">调优课与 D4 引擎课呼应：D4 讲选哪个引擎，这一课讲把选定的引擎榨出性能。先选后调——调错引擎是白费劲。呼应关系的实操提醒：调优前先确认引擎选对了（D4 课）——在错误的引擎上调优，就像在马力不足的车上调悬挂，功夫再深也跑不快。呼应关系的学习闭环：D4 选引擎时你就该想到调优——选引擎的四个特性维度（量化、批处理、接口、硬件）每一个都是调优的抓手。选与调是一体两面。</span><span data-en="">The tuning lesson has a companion in the D4 engines lesson: D4 teaches which engine to choose; this lesson teaches how to squeeze performance from the chosen engine. Choice first, tuning second — tuning the wrong engine is wasted effort. On the echo relationship: confirm the engine is chosen right before tuning (lesson D4) — tuning the wrong engine is like tuning the suspension of an underpowered car; however deep the effort, it will not run fast. On the echo relationship: when choosing an engine in D4 you should already think of tuning — each of the four feature dimensions (quantization, batching, interface, hardware) is a tuning handle. Choosing and tuning are two sides of one coin.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">调优态度图：实验三件套（量基线/单变量/记日志）对玄学三件套（猜/全改/不记），实验侧打勾。</span><span data-en="">A tuning-attitude diagram: the experiment trio (measure baseline / single variable / record log) versus the occult trio (guess / change all / no record), with ticks on the experiment side.</span></p><code><span data-zh="">调优是实验不是玄学：量基线、单变量改、记日志——三件套缺一不可。</span><span data-en="">Tuning is experiment not occult: measure baseline, change one variable, record log — the trio is indispensable.</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚑</span> <span data-zh="">关键参数地图五件</span><span data-en="">Key Parameter Map: Five Items</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">关键参数地图五件：① 线程数——CPU 推理的并行度，设为物理核数（超线程减半）；② GPU 层数——多少层放 GPU，显存允许就全放；③ 批大小——一次处理多少 token，服务场景调大、单用户默认。参数地图的学习顺序：先理解每个参数「控制什么」，再记「建议值」——控制理解了，建议值忘了也能推；控制不理解，建议值背住也没用。线程数的超线程细节：物理核数是基准，超线程（逻辑核）对推理帮助有限——设线程时按物理核数设，多设的逻辑核反而添乱。自问三题收束：这一课解决了什么问题、核心方法是什么、什么场景会用——三题都答得出来说明学扎实了，答不出的回去翻对应幕。</span><span data-en="">The key parameter map has five items. One, threads: the parallelism of CPU inference — set to the physical core count (halve for hyperthreading). Two, GPU layers: how many layers go to the GPU — put all on GPU when memory allows. Three, batch size: how many tokens processed at once — increase for serving, default for single user. On the parameter map: first understand what each parameter controls, then memorize the suggested values — with control understood, you can re-derive forgotten suggestions; without control, memorized suggestions are useless. On threads: physical cores are the baseline; hyperthreading (logical cores) helps inference little — set threads by physical core count; extra logical cores only add mess. Three-question wrap-up: what problem does this lesson solve, what is the core method, in which scenario is it used — answering all three means solid learning; failing means revisiting the matching act.</span></p><p><span data-zh="">④ 上下文长度——模型能记多少，按任务需要设、别默认最大；⑤ 量化档位——精度与速度的取舍，Q4_K_M 是质量速度平衡点。五个参数覆盖九成调优场景——先调前两个（线程与层数），收益最大。参数五件的组合视角：线程与层数控制「算力分配」、批大小与上下文控制「吞吐与显存」、量化档位控制「精度与速度」——三组参数管三件事，调优时对号入座。参数五件的优先级口诀：层数不够先加层、线程不对再调线程、批大小服务才动、上下文按任务收、量化档位最后降——按这个顺序调，少走弯路。</span><span data-en="">Four, context length: how much the model can remember — set by task need, do not default to maximum. Five, quantization tier: the trade-off between precision and speed — Q4_K_M is the quality-speed balance point. The five parameters cover nine tenths of tuning scenarios; tune the first two (threads and GPU layers) for the biggest gains. On combination view of the five parameters: threads and layers control compute allocation, batch size and context control throughput and memory, quantization tier controls precision and speed — three groups manage three things; match by need when tuning. On the five parameters: when layers are insufficient add layers first; when threads are wrong adjust threads; touch batch size only for serving; tighten context by task; drop the quantization tier last — tune in this order and take fewer detours.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">参数地图图：五个参数卡片，每张标作用与建议值，前两个标「收益最大」。</span><span data-en="">A parameter-map diagram: five parameter cards, each with role and suggested value; the first two marked biggest gains.</span></p><code><span data-zh="">参数五件：线程数、GPU 层数、批大小、上下文、量化档位——先调前两个收益最大。</span><span data-en="">Five parameters: threads, GPU layers, batch size, context, quantization tier — tune the first two for biggest gains.</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☰</span> <span data-zh="">动手：参数地图与收益</span><span data-en="">Hands-On: Parameter Map and Gains</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看数据。我们模拟：五参数地图的作用与建议；调优收益模拟（13B 模型消费卡：默认 8.2 token/秒、GPU 层全放 22.5、加批处理 28.0、Q4 档 35.6——收益叠加翻四倍多）；调优决策流程五步；四个常见误区。演示的参数地图模块的教学点：五个参数的「建议值」都是起点不是终点——物理核数是线程起点、显存允许是层数起点、Q4 是档位起点。起点之上按你的实测微调。演示的数据说明：收益模拟的数字是消费卡跑 13B 模型的典型值——你的硬件不同数字会不同，但「调优收益叠加」的规律不变。规律比数字重要。演示的决策流程模块的教学点：流程五步是循环不是直线——固化配置后遇到新负载（并发涨了、任务变了），回到第一步重新量基线。循环是调优的常态。</span><span data-en="">Now run the numbers hands-on. We simulate: the five-parameter map with roles and suggestions; a tuning-gain simulation on a 13B model on a consumer card (default 8.2 tokens per second, GPU layers all on 22.5, plus batching 28.0, Q4 tier 35.6 — gains stack up to more than four times); the five-step decision flow; and four common mistakes. On the parameter-map module of the demo: the suggested values of the five parameters are starting points, not endpoints — physical cores is the thread start, memory-allowing is the layer start, Q4 is the tier start. Fine-tune above the starts by your measurements. On the demo: the gains-simulation numbers are typical for a consumer card running a 13B model — your hardware differs so numbers differ, but the law of stacking gains does not change. The law matters more than the numbers. On the decision-flow module of the demo: the five-step flow is a loop, not a straight line — after freezing config, when a new workload arrives (concurrency up, task changed), return to step one and measure the baseline again. Looping is the norm of tuning.</span></p><p><span data-zh="">运行代码，看结果：参数地图、收益叠加、决策流程、误区清单。这一段的动作：找出与你设置最相关的两个参数（通常是线程与层数），先预测收益再去量。动手环节的预测练习：看收益模拟先别运行——凭直觉猜「GPU 层全放」能快多少，再对照 22.5 的实际值。猜得越准，说明你对硬件越有感觉。动手环节的对照建议：把收益模拟的数字与你的实测对比——如果你的机器调优后达不到模拟倍数，查瓶颈（可能是内存带宽或 PCIe 瓶颈，不是参数问题）。动手环节的收尾练习：把收益模拟的四级台阶画成你自己的「调优路线图」——每一级标参数与预期收益，照着路线走，调优不再迷路。</span><span data-en="">Run the code and see the result: the parameter map, the stacked gains, the decision flow, and the mistake list. The action of this section: find the two parameters most relevant to your setup (usually threads and GPU layers) and predict the gain before you measure. On prediction exercise for the hands-on part: look at the gains simulation before running it — guess by intuition how much faster GPU-layers-all-on would be, then compare with the actual 22.5. The closer the guess, the better your hardware feel. On the hands-on part: compare the gains-simulation numbers with your measurements — if your machine cannot reach the simulated multiple after tuning, check the bottleneck (it may be memory bandwidth or PCIe, not parameters). On closing exercise for the hands-on part: draw the four-step gains ladder into your own tuning roadmap — label each step with the parameter and expected gain; follow the roadmap and tuning no longer gets lost.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># === D7 推理调优 ===
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track D · Running models on hardware</div>
+<section class="course-hero">
+<div class="kicker">D7 · Track D · Running models on hardware</div>
+<h1>Inference Tuning: Making Models Fast and Good</h1>
+<p class="deck">Inference tuning: the five-key-parameter map, simulated tuning gains, the five-step decision flow, four common mistakes, and three tuning principles. This is the seventh lesson of the hardware line D. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>22</b> min</span>
+<span class="meta-pill">Track D · Running models on hardware</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚗</span> The Tuning Lesson: Experiment Not Occult</h2></header>
+<div class="ch-body"><p>The hardware line has covered the map (D1), memory (D2), formats (D3), engines (D4), rental (D5), and deployment chain (D6). This lesson is about making what you built fast: inference tuning. The default parameters of an engine are generic — they fit no machine and no task especially well. Tuning is the art of adjusting parameters to your hardware and workload. The core attitude: tuning is experiment, not occult — measure, change one variable, record. On the tuning lesson: tuning pays more than buying new hardware — the demo shows speed quadrupling from default to tuned, equivalent to a card several times better, at zero cost. Tune first, buy later: the right order of hardware investment. On the tuning lesson: this lesson covers parameter tuning — the knobs inside an engine. Deeper optimization (changing model architecture, changing hardware, adding cards in parallel) is in D1-D2 and later lessons; this lesson focuses on squeezing performance within the same configuration. Put this lesson method into your to-do list once: find something doable today and apply the lesson steps — same-day results make methods memorable; methods not usable today go to the collection.</p><p>The tuning lesson has a companion in the D4 engines lesson: D4 teaches which engine to choose; this lesson teaches how to squeeze performance from the chosen engine. Choice first, tuning second — tuning the wrong engine is wasted effort. On the echo relationship: confirm the engine is chosen right before tuning (lesson D4) — tuning the wrong engine is like tuning the suspension of an underpowered car; however deep the effort, it will not run fast. On the echo relationship: when choosing an engine in D4 you should already think of tuning — each of the four feature dimensions (quantization, batching, interface, hardware) is a tuning handle. Choosing and tuning are two sides of one coin.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A tuning-attitude diagram: the experiment trio (measure baseline / single variable / record log) versus the occult trio (guess / change all / no record), with ticks on the experiment side.</p><code>Tuning is experiment not occult: measure baseline, change one variable, record log — the trio is indispensable.</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚑</span> Key Parameter Map: Five Items</h2></header>
+<div class="ch-body"><p>The key parameter map has five items. One, threads: the parallelism of CPU inference — set to the physical core count (halve for hyperthreading). Two, GPU layers: how many layers go to the GPU — put all on GPU when memory allows. Three, batch size: how many tokens processed at once — increase for serving, default for single user. On the parameter map: first understand what each parameter controls, then memorize the suggested values — with control understood, you can re-derive forgotten suggestions; without control, memorized suggestions are useless. On threads: physical cores are the baseline; hyperthreading (logical cores) helps inference little — set threads by physical core count; extra logical cores only add mess. Three-question wrap-up: what problem does this lesson solve, what is the core method, in which scenario is it used — answering all three means solid learning; failing means revisiting the matching act.</p><p>Four, context length: how much the model can remember — set by task need, do not default to maximum. Five, quantization tier: the trade-off between precision and speed — Q4_K_M is the quality-speed balance point. The five parameters cover nine tenths of tuning scenarios; tune the first two (threads and GPU layers) for the biggest gains. On combination view of the five parameters: threads and layers control compute allocation, batch size and context control throughput and memory, quantization tier controls precision and speed — three groups manage three things; match by need when tuning. On the five parameters: when layers are insufficient add layers first; when threads are wrong adjust threads; touch batch size only for serving; tighten context by task; drop the quantization tier last — tune in this order and take fewer detours.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A parameter-map diagram: five parameter cards, each with role and suggested value; the first two marked biggest gains.</p><code>Five parameters: threads, GPU layers, batch size, context, quantization tier — tune the first two for biggest gains.</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☰</span> Hands-On: Parameter Map and Gains</h2></header>
+<div class="ch-body"><p>Now run the numbers hands-on. We simulate: the five-parameter map with roles and suggestions; a tuning-gain simulation on a 13B model on a consumer card (default 8.2 tokens per second, GPU layers all on 22.5, plus batching 28.0, Q4 tier 35.6 — gains stack up to more than four times); the five-step decision flow; and four common mistakes. On the parameter-map module of the demo: the suggested values of the five parameters are starting points, not endpoints — physical cores is the thread start, memory-allowing is the layer start, Q4 is the tier start. Fine-tune above the starts by your measurements. On the demo: the gains-simulation numbers are typical for a consumer card running a 13B model — your hardware differs so numbers differ, but the law of stacking gains does not change. The law matters more than the numbers. On the decision-flow module of the demo: the five-step flow is a loop, not a straight line — after freezing config, when a new workload arrives (concurrency up, task changed), return to step one and measure the baseline again. Looping is the norm of tuning.</p><p>Run the code and see the result: the parameter map, the stacked gains, the decision flow, and the mistake list. The action of this section: find the two parameters most relevant to your setup (usually threads and GPU layers) and predict the gain before you measure. On prediction exercise for the hands-on part: look at the gains simulation before running it — guess by intuition how much faster GPU-layers-all-on would be, then compare with the actual 22.5. The closer the guess, the better your hardware feel. On the hands-on part: compare the gains-simulation numbers with your measurements — if your machine cannot reach the simulated multiple after tuning, check the bottleneck (it may be memory bandwidth or PCIe, not parameters). On closing exercise for the hands-on part: draw the four-step gains ladder into your own tuning roadmap — label each step with the parameter and expected gain; follow the roadmap and tuning no longer gets lost.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === D7 推理调优 ===
 # 场景：llama.cpp/vLLM 的关键参数与调优策略
 
 # 1) 关键参数地图（模拟）
-print(&quot;=== 关键参数地图 ===&quot;)
+print("=== 关键参数地图 ===")
 params = [
-    (&quot;线程数 (threads)&quot;, &quot;CPU 推理的并行度&quot;, &quot;设为物理核数（超线程减半）&quot;),
-    (&quot;GPU 层数 (-ngl)&quot;, &quot;多少层放 GPU&quot;, &quot;显存允许就全放（层数=总层数）&quot;),
-    (&quot;批大小 (batch)&quot;, &quot;一次处理多少 token&quot;, &quot;服务场景调大、单用户默认&quot;),
-    (&quot;上下文长度&quot;, &quot;模型能记多少&quot;, &quot;按任务需要设，别默认最大&quot;),
-    (&quot;量化档位&quot;, &quot;精度与速度的取舍&quot;, &quot;Q4_K_M 是质量速度平衡点&quot;),
+    ("线程数 (threads)", "CPU 推理的并行度", "设为物理核数（超线程减半）"),
+    ("GPU 层数 (-ngl)", "多少层放 GPU", "显存允许就全放（层数=总层数）"),
+    ("批大小 (batch)", "一次处理多少 token", "服务场景调大、单用户默认"),
+    ("上下文长度", "模型能记多少", "按任务需要设，别默认最大"),
+    ("量化档位", "精度与速度的取舍", "Q4_K_M 是质量速度平衡点"),
 ]
 for name, role, tip in params:
-    print(f&quot;  [{name}] 作用：{role}｜建议：{tip}&quot;)
-print(&quot;  要点：五个参数覆盖九成调优场景——先调前两个，收益最大&quot;)
+    print(f"  [{name}] 作用：{role}｜建议：{tip}")
+print("  要点：五个参数覆盖九成调优场景——先调前两个，收益最大")
 
 # 2) 调优收益模拟（模拟数据）
-print(&quot;\n=== 调优收益模拟（13B 模型，消费卡）===&quot;)
+print("\n=== 调优收益模拟（13B 模型，消费卡）===")
 scenarios = [
-    (&quot;默认参数&quot;, 8.2),
-    (&quot;GPU 层全放&quot;, 22.5),
-    (&quot;加批处理&quot;, 28.0),
-    (&quot;降量化档位 Q4&quot;, 35.6),
+    ("默认参数", 8.2),
+    ("GPU 层全放", 22.5),
+    ("加批处理", 28.0),
+    ("降量化档位 Q4", 35.6),
 ]
 base = scenarios[0][1]
 for name, speed in scenarios:
     gain = (speed - base) / base * 100
-    print(f&quot;  [{name}] {speed:.1f} token/秒（较默认 +{gain:.0f}%）&quot;)
-print(&quot;  要点：调优收益叠加——从默认到调好，速度可以翻几倍&quot;)
+    print(f"  [{name}] {speed:.1f} token/秒（较默认 +{gain:.0f}%）")
+print("  要点：调优收益叠加——从默认到调好，速度可以翻几倍")
 
 # 3) 调优决策流程（模拟）
-print(&quot;\n=== 调优决策流程 ===&quot;)
+print("\n=== 调优决策流程 ===")
 flow = [
-    &quot;① 先量基线：默认参数跑一遍，记录 token/秒&quot;,
-    &quot;② 查瓶颈：GPU 利用率低→层数问题；CPU 满载→线程问题&quot;,
-    &quot;③ 单变量调：一次只改一个参数，看变化&quot;,
-    &quot;④ 记录对比：每次调整记录前后速度，形成调优日志&quot;,
-    &quot;⑤ 固化配置：调到满意后把参数写进启动脚本&quot;,
+    "① 先量基线：默认参数跑一遍，记录 token/秒",
+    "② 查瓶颈：GPU 利用率低→层数问题；CPU 满载→线程问题",
+    "③ 单变量调：一次只改一个参数，看变化",
+    "④ 记录对比：每次调整记录前后速度，形成调优日志",
+    "⑤ 固化配置：调到满意后把参数写进启动脚本",
 ]
 for f in flow:
-    print(f&quot;  {f}&quot;)
-print(&quot;  要点：调优是实验不是玄学——量基线、单变量、记日志&quot;)
+    print(f"  {f}")
+print("  要点：调优是实验不是玄学——量基线、单变量、记日志")
 
 # 4) 常见调优误区（模拟）
-print(&quot;\n=== 常见调优误区 ===&quot;)
+print("\n=== 常见调优误区 ===")
 mistakes = [
-    (&quot;盲目加线程&quot;, &quot;线程超过物理核数反而更慢（上下文切换开销）&quot;),
-    (&quot;上下文拉满&quot;, &quot;上下文越长显存占用越大、速度越慢——按任务设&quot;),
-    (&quot;迷信低量化&quot;, &quot;Q2 虽然快但质量崩——Q4 是平衡点&quot;),
-    (&quot;不改基线&quot;, &quot;不调优就抱怨慢——先量基线再谈优化&quot;),
+    ("盲目加线程", "线程超过物理核数反而更慢（上下文切换开销）"),
+    ("上下文拉满", "上下文越长显存占用越大、速度越慢——按任务设"),
+    ("迷信低量化", "Q2 虽然快但质量崩——Q4 是平衡点"),
+    ("不改基线", "不调优就抱怨慢——先量基线再谈优化"),
 ]
 for name, why in mistakes:
-    print(f&quot;  [{name}] {why}&quot;)
-print(&quot;  要点：误区都违反同一原则——单变量实验、按需求设参数&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 关键参数地图 ===
+    print(f"  [{name}] {why}")
+print("  要点：误区都违反同一原则——单变量实验、按需求设参数")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 关键参数地图 ===
   [线程数 (threads)] 作用：CPU 推理的并行度｜建议：设为物理核数（超线程减半）
   [GPU 层数 (-ngl)] 作用：多少层放 GPU｜建议：显存允许就全放（层数=总层数）
   [批大小 (batch)] 作用：一次处理多少 token｜建议：服务场景调大、单用户默认
@@ -319,61 +313,56 @@ print(&quot;  要点：误区都违反同一原则——单变量实验、按需
   [迷信低量化] Q2 虽然快但质量崩——Q4 是平衡点
   [不改基线] 不调优就抱怨慢——先量基线再谈优化
   要点：误区都违反同一原则——单变量实验、按需求设参数</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">收益叠加柱状图：默认 8.2 → 层全放 22.5 → 加批 28.0 → Q4 档 35.6，四级台阶上升。</span><span data-en="">A stacked-gains bar chart: default 8.2, all layers 22.5, batching 28.0, Q4 tier 35.6, rising in four steps.</span></p><code><span data-zh="">收益模拟：默认 8.2 → 全放 22.5 → 批处理 28.0 → Q4 档 35.6 token/秒——调优翻四倍。</span><span data-en="">Gains simulation: default 8.2, all layers 22.5, batching 28.0, Q4 tier 35.6 tokens per second — tuning quadruples speed.</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⟳</span> <span data-zh="">调优决策流程五步</span><span data-en="">Tuning Decision Flow: Five Steps</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">调优决策流程五步：① 先量基线——默认参数跑一遍，记录 token/秒；② 查瓶颈——GPU 利用率低是层数问题、CPU 满载是线程问题；③ 单变量调——一次只改一个参数，看变化。流程五步的时间分配：量基线五分钟、查瓶颈十分钟、单变量调每轮十五分钟、记日志随手、固化配置十分钟。一轮完整调优约一小时——比瞎调半天高效。流程的瓶颈判断实例：GPU 利用率百分之三十、CPU 百分之九十——典型的层数不够（大量层在 CPU 跑）。把层数加上去，GPU 利用率上去、速度上去。一个数字定位瓶颈。流程五步的新手常见错误：直接从第三步单变量调开始——跳过量基线与查瓶颈，调了半天不知道在调什么。前两步是地基，永远别跳。</span><span data-en="">The tuning decision flow has five steps. One, measure the baseline: run once with default parameters and record tokens per second. Two, find the bottleneck: low GPU utilization means a layers problem; saturated CPU means a threads problem. Three, single-variable tuning: change only one parameter at a time and watch the change. On time allocation for the five-step flow: five minutes to measure baseline, ten to find the bottleneck, fifteen per single-variable round, log as you go, ten to freeze config. A full tuning round takes about an hour — more efficient than half a day of blind tuning. On bottleneck-judgment instance of the flow: GPU utilization thirty percent, CPU ninety percent — a typical insufficient-layers case (many layers run on CPU). Add layers; GPU utilization rises, speed rises. One number locates the bottleneck. On common newbie error in the five-step flow: starting directly from step three (single-variable tuning) — skipping baseline measurement and bottleneck finding, tuning for ages without knowing what is being tuned. The first two steps are the foundation; never skip them.</span></p><p><span data-zh="">④ 记录对比——每次调整记录前后速度，形成调优日志；⑤ 固化配置——调到满意后把参数写进启动脚本。流程原则：调优是实验——量基线、单变量、记日志，绝不凭感觉调。流程的终止条件：连续三轮单变量调整收益都小于百分之五，就停止调优——剩下的提升空间不值得时间。调优有边际递减，知足也是美德。流程的日志模板建议：每次调优记四列——改了什么、前后速度、变化百分比、结论。四列日志攒多了，就是你的调优知识库。</span><span data-en="">Four, record the comparison: log the before-and-after speed of every adjustment, forming a tuning log. Five, freeze the configuration: when satisfied, write the parameters into the startup script. The flow principle: tuning is experiment — baseline, single variable, log; never tune by feel. Another point: when three consecutive single-variable rounds all bring less than five percent gain, stop tuning — the remaining improvement is not worth the time. Tuning has diminishing returns; knowing when to stop is also a virtue. On log-template suggestion for the flow: record four columns per tuning round — what changed, before-and-after speed, change percentage, conclusion. Accumulated four-column logs become your tuning knowledge base.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">流程五步图：量基线→查瓶颈→单变量调→记日志→固化配置，环形箭头表示可持续迭代。</span><span data-en="">A five-step flow diagram: measure baseline, find bottleneck, single-variable tuning, record log, freeze config, with a loop arrow for sustainable iteration.</span></p><code><span data-zh="">流程五步：量基线→查瓶颈→单变量调→记日志→固化配置——可持续迭代。</span><span data-en="">Five-step flow: measure, bottleneck, single-variable, log, freeze — a sustainable iteration loop.</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">常见误区四件</span><span data-en="">Four Common Mistakes</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">误区清单四件：① 盲目加线程——线程超过物理核数反而更慢（上下文切换开销）；② 上下文拉满——越长显存越大速度越慢，按任务设；③ 迷信低量化——Q2 快但质量崩，Q4 是平衡。误区的共同根源：四个误区都是「想走捷径」——加线程最快、拉满上下文最省事、最低档位最显快、不调最直接。捷径心理是调优最大的敌人，实验心态是解药。误区的预防清单：调优前贴张纸条在屏幕上——「物理核数？只改一个？日志记了？」三问常看，误区远离。纸条是最低成本的规范。误区的深层解读：四个误区本质都是「不测量就行动」——盲加线程没测基线、拉满上下文没测显存、迷信低档位没测质量、不调直接抱怨没测速度。测量是全部误区的解药。</span><span data-en="">The mistake list has four entries. One, blind thread addition: threads beyond the physical core count are slower (context-switch overhead). Two, max context: the longer the context, the more memory and the slower the speed — set by task need. Three, low-quantization superstition: Q2 is fast but quality collapses — Q4 is the balance. Another point: all four are shortcut-seeking — adding threads is fastest, max context is laziest, the lowest tier looks fastest, not tuning is most direct. Shortcut psychology is tuning greatest enemy; the experiment mindset is the antidote. Another point: before tuning, stick a note on the screen — physical cores? only one change? log recorded? Three questions always seen, mistakes always far. A paper note is the lowest-cost spec. Another point: all four are essentially acting without measuring — blind threads without baseline, max context without memory test, low-tier superstition without quality test, complaining without speed test. Measurement is the antidote to all mistakes.</span></p><p><span data-zh="">④ 不改基线——不调优就抱怨慢，先量基线再谈优化。四个误区都违反同一原则：单变量实验、按需求设参数。误区的自检方法：调优前问自己三个问题——基线量了吗、这次只改了一个吗、日志记了吗。三个都yes再动手，三个有一个no就停下。自检的团队用法：把三问写进团队的调优规范——新人调优前先过三问，老手也过三问。规范不是约束是保护，保护你不走误区。自检的进阶用法：三问熟练后升级为五问——加上「瓶颈查了吗」「日志模板对吗」。五问是熟手的护栏，新手先过三问。</span><span data-en="">Four, no baseline: complaining about slowness without tuning — measure the baseline first, then talk optimization. All four mistakes violate the same principle: single-variable experiment and set parameters by need. On self-check method for the mistakes: before tuning ask yourself three questions — did I measure the baseline, did I change only one this time, did I record the log. All yes before acting; any no and stop. On the self-check: write the three questions into the team tuning spec — newcomers pass the three questions before tuning, veterans pass them too. The spec is not constraint but protection; it protects you from the mistakes. On the self-check: after mastering the three questions, upgrade to five — add has the bottleneck been checked and does the log template match. Five questions are the guardrail of experts; newcomers pass three first.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">误区对照图：四个误区各配一个正确做法，红叉对绿勾。</span><span data-en="">A mistake-contrast diagram: four mistakes each paired with a correct practice, red crosses against green ticks.</span></p><code><span data-zh="">误区四件：盲加线程→物理核数、上下文拉满→按任务、迷信低量化→Q4 平衡、不改基线→先量。</span><span data-en="">Four mistakes: blind threads to physical cores, max context by task, low-quant superstition to Q4 balance, no baseline measure first.</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚑</span> <span data-zh="">收束：调优三原则</span><span data-en="">Wrap-Up: Three Tuning Principles</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">收束三原则：① 先量后调——没有基线就没有优化资格；② 单变量——一次改一个，否则不知道是谁起效；③ 固化成果——调好的参数写进脚本，一次调优永久受益。三原则的排序逻辑：先量后调是起点（没基线免谈）、单变量是过程（一次一个）、固化成果是终点（写进脚本）。起点过程终点，闭环完整。三原则的反例检验：违反「先量后调」的人常说「我感觉慢了」——感觉不是数据，基线才是。违反「单变量」的人常问「怎么没变化」——全改了当然不知道谁起效。三原则的日常应用：不只是推理调优，任何性能优化都适用——先量后调是数据思维、单变量是归因思维、固化成果是工程思维。三原则是通用功夫。</span><span data-en="">The wrap-up gives three tuning principles. One, measure before tune: no baseline, no optimization talk. Two, single variable: change one parameter at a time or you will never know what helped. Three, freeze what works: write the tuned parameters into scripts — tuning once, benefiting forever. On ordering logic of the three principles: measure before tune is the start (no baseline no talk), single variable is the process (one at a time), freeze results is the end (write into scripts). Start, process, end — a complete loop. On counter-example test of the three principles: those who violate measure-before-tune often say I feel it is slow — feeling is not data; the baseline is. Those who violate single-variable often ask why no change — change everything and of course you cannot tell who worked. On daily application of the three principles: not only inference tuning but any performance optimization applies — measure before tune is data thinking, single variable is attribution thinking, freeze results is engineering thinking. The three principles are universal skills.</span></p><p><span data-zh="">硬件线最后一课：D8 是硬件线自测与部署链。这一课学的调优功夫，适用于你将来搭的每一个部署。展望的硬件线收官说明：D8 是硬件线最后一课——自测与部署链。学完 D1-D8 八课，你就有了从硬件认知到部署调优的完整链路。收官的学习路径建议：D1-D8 按顺序学完再回头挑最弱的课重学——硬件线的知识是链条，环环相扣，重学 weakest link 收益最大。收官的感谢语：硬件线八课从「认识硬件」走到「调优硬件」，你已经具备了自己搭推理服务的全部知识。下一站是 F 线——把硬件知识用进实际场景。收官的里程碑标记：学完 D7 你应该能独立回答「我的模型为什么慢、怎么调快」——能回答这个问题，硬件线的知识就内化了。</span><span data-en="">The hardware line closes next lesson: D8 is the hardware-line self-test and deployment chain. The tuning skills you learned here apply to every deployment you will ever build. On hardware-line closing note in the outlook: D8 is the last lesson of the hardware line — self-test and deployment chain. After the eight lessons D1-D8, you have the complete chain from hardware cognition to deployment tuning. On learning-path suggestion for the closing: finish D1-D8 in order, then go back and re-learn the weakest lesson — hardware-line knowledge is a chain of interlocking links; re-learning the weakest link pays the most. On thank-you note for the closing: the eight hardware-line lessons walk from knowing hardware to tuning hardware; you now have all the knowledge to build your own inference service. The next stop is line F — applying hardware knowledge into real scenarios. Another point: after D7 you should be able to answer independently why my model is slow and how to make it faster — answering this question means hardware-line knowledge is internalized.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三原则卡片图：先量后调、单变量、固化成果——三张卡片加一句口诀。</span><span data-en="">Three-principle cards: measure before tune, single variable, freeze results — three cards with a summary mnemonic.</span></p><code><span data-zh="">调优三原则：先量后调、单变量、固化成果——量了调、调一个、写进脚本。</span><span data-en="">Three principles: measure before tune, single variable, freeze results — measure, tune one, write into scripts.</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">线程越多推理越快。</span><span data-en="">More threads always mean faster inference.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">线程超过物理核数会增加上下文切换开销反而更慢。线程设物理核数；超线程减半算。</span><span data-en="">Threads beyond the physical core count add context-switch overhead and slow things down. Set threads to the physical core count; hyperthreading halves the effective count.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">量化档位越低越好——追求速度就该选最低档。</span><span data-en="">The lowest quantization tier is the best choice for speed.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">Q2 这类低档位快但质量崩。Q4_K_M 是质量速度平衡点；只有显存真紧张且能接受质量损失才往下走。</span><span data-en="">Low tiers like Q2 are fast but quality collapses. Q4_K_M is the quality-speed balance point; go lower only when memory is truly critical and quality loss is acceptable.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">调优就是试错——把所有参数都改一遍看看效果。</span><span data-en="">Tuning is about trial and error — just change everything and see.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">全改一遍就无法归因。单变量调加记日志，是实验与赌运气差别。</span><span data-en="">Changing everything at once makes attribution impossible. Single-variable tuning with a recorded log is the difference between experiment and gambling.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Five key parameters: threads, GPU layers, batch size, context length, quantization tier — tune the first two for the biggest gains.</li><li>Tuning flow: measure baseline, find bottleneck, single-variable tuning, record log, freeze config — experiment, not occult.</li><li>Avoid four mistakes: blind threads, max context, low-quantization superstition, no baseline — all violate single-variable experiment.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/GPU%20%E5%B1%82%E5%8D%B8%E8%BD%BD/"><span data-zh="">词条：GPU 层卸载</span><span data-en="">Term: GPU layer offloading</span></a></li><li><a href="https://learn.specul.com/term/%E5%90%9E%E5%90%90/"><span data-zh="">词条：吞吐</span><span data-en="">Term: Throughput</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener"><span data-zh="">llama.cpp 参数文档</span><span data-en="">llama.cpp parameter documentation</span></a><small>ggml-org · 官方文档</small></li><li><a href="https://docs.vllm.ai/" rel="noopener"><span data-zh="">vLLM 性能调优文档</span><span data-en="">vLLM performance tuning documentation</span></a><small>vLLM · 官方文档</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../local-deployment-full-chain/"><span>← Previous</span><b>Local Deployment Full Chain: From Model File to Usable Service</b></a>
-    <a class="next" href="../hardware-line-selftest-and-deployment-chain/"><span>Next →</span><b>Hardware-Line Self-Test and Deployment Chain: Eight-Lesson Capstone</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">懂五个关键参数：线程数、GPU 层数、批大小、上下文长度、量化档位——覆盖九成调优场景。</span><span data-en="">Know the five-key-parameter map: threads, GPU layers, batch size, context length, quantization tier — covering nine tenths of tuning scenarios.</span></li><li><span data-zh="">会走调优流程：量基线、查瓶颈、单变量调、记日志、固化配置——调优是实验不是玄学。</span><span data-en="">Run the tuning flow: measure the baseline, find the bottleneck, single-variable tuning, record the log, freeze the configuration.</span></li><li><span data-zh="">避四个误区：盲目加线程、上下文拉满、迷信低量化、不改基线——都违反单变量实验原则。</span><span data-en="">Avoid four mistakes: blind thread addition, max context, low-quantization superstition, no baseline — all violate single-variable experiment.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/GPU%20%E5%B1%82%E5%8D%B8%E8%BD%BD/" rel="noopener"><span data-zh="">GPU 层卸载</span><span data-en="">GPU layer offloading</span></a><small><span data-zh="">显存不够时把部分模型层放 CPU、部分放 GPU——一种以速度换容量的兜底手段。</span><span data-en="">Placing some model layers on CPU and some on GPU when memory is insufficient — a fallback that costs speed.</span></small></li><li><a href="https://learn.specul.com/term/%E5%90%9E%E5%90%90/" rel="noopener"><span data-zh="">吞吐</span><span data-en="">Throughput</span></a><small><span data-zh="">单位时间系统完成的工作量；推理场景指并发下的每秒 token 数。</span><span data-en="">How much work a system completes per unit time; for inference, tokens per second under concurrency.</span></small></li><li><a href="https://learn.specul.com/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/" rel="noopener"><span data-zh="">首字延迟</span><span data-en="">First-token latency</span></a><small><span data-zh="">从发出请求到收到第一个生成 token 的等待时间——用户最先感知的延迟。</span><span data-en="">The wait from sending a request to receiving the first generated token — the latency users feel first.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">调优课：实验不是玄学</span><span data-en="">The Tuning Lesson: Experiment Not Occult</span></a><a href="#s1"><i>02</i><span data-zh="">关键参数地图五件</span><span data-en="">Key Parameter Map: Five Items</span></a><a href="#s2"><i>03</i><span data-zh="">动手：参数地图与收益</span><span data-en="">Hands-On: Parameter Map and Gains</span></a><a href="#s3"><i>04</i><span data-zh="">调优决策流程五步</span><span data-en="">Tuning Decision Flow: Five Steps</span></a><a href="#s4"><i>05</i><span data-zh="">常见误区四件</span><span data-en="">Four Common Mistakes</span></a><a href="#s5"><i>06</i><span data-zh="">收束：调优三原则</span><span data-en="">Wrap-Up: Three Tuning Principles</span></a></div>
-      <button class="mark-btn" type="button" data-mark="D7">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A stacked-gains bar chart: default 8.2, all layers 22.5, batching 28.0, Q4 tier 35.6, rising in four steps.</p><code>Gains simulation: default 8.2, all layers 22.5, batching 28.0, Q4 tier 35.6 tokens per second — tuning quadruples speed.</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⟳</span> Tuning Decision Flow: Five Steps</h2></header>
+<div class="ch-body"><p>The tuning decision flow has five steps. One, measure the baseline: run once with default parameters and record tokens per second. Two, find the bottleneck: low GPU utilization means a layers problem; saturated CPU means a threads problem. Three, single-variable tuning: change only one parameter at a time and watch the change. On time allocation for the five-step flow: five minutes to measure baseline, ten to find the bottleneck, fifteen per single-variable round, log as you go, ten to freeze config. A full tuning round takes about an hour — more efficient than half a day of blind tuning. On bottleneck-judgment instance of the flow: GPU utilization thirty percent, CPU ninety percent — a typical insufficient-layers case (many layers run on CPU). Add layers; GPU utilization rises, speed rises. One number locates the bottleneck. On common newbie error in the five-step flow: starting directly from step three (single-variable tuning) — skipping baseline measurement and bottleneck finding, tuning for ages without knowing what is being tuned. The first two steps are the foundation; never skip them.</p><p>Four, record the comparison: log the before-and-after speed of every adjustment, forming a tuning log. Five, freeze the configuration: when satisfied, write the parameters into the startup script. The flow principle: tuning is experiment — baseline, single variable, log; never tune by feel. Another point: when three consecutive single-variable rounds all bring less than five percent gain, stop tuning — the remaining improvement is not worth the time. Tuning has diminishing returns; knowing when to stop is also a virtue. On log-template suggestion for the flow: record four columns per tuning round — what changed, before-and-after speed, change percentage, conclusion. Accumulated four-column logs become your tuning knowledge base.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A five-step flow diagram: measure baseline, find bottleneck, single-variable tuning, record log, freeze config, with a loop arrow for sustainable iteration.</p><code>Five-step flow: measure, bottleneck, single-variable, log, freeze — a sustainable iteration loop.</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> Four Common Mistakes</h2></header>
+<div class="ch-body"><p>The mistake list has four entries. One, blind thread addition: threads beyond the physical core count are slower (context-switch overhead). Two, max context: the longer the context, the more memory and the slower the speed — set by task need. Three, low-quantization superstition: Q2 is fast but quality collapses — Q4 is the balance. Another point: all four are shortcut-seeking — adding threads is fastest, max context is laziest, the lowest tier looks fastest, not tuning is most direct. Shortcut psychology is tuning greatest enemy; the experiment mindset is the antidote. Another point: before tuning, stick a note on the screen — physical cores? only one change? log recorded? Three questions always seen, mistakes always far. A paper note is the lowest-cost spec. Another point: all four are essentially acting without measuring — blind threads without baseline, max context without memory test, low-tier superstition without quality test, complaining without speed test. Measurement is the antidote to all mistakes.</p><p>Four, no baseline: complaining about slowness without tuning — measure the baseline first, then talk optimization. All four mistakes violate the same principle: single-variable experiment and set parameters by need. On self-check method for the mistakes: before tuning ask yourself three questions — did I measure the baseline, did I change only one this time, did I record the log. All yes before acting; any no and stop. On the self-check: write the three questions into the team tuning spec — newcomers pass the three questions before tuning, veterans pass them too. The spec is not constraint but protection; it protects you from the mistakes. On the self-check: after mastering the three questions, upgrade to five — add has the bottleneck been checked and does the log template match. Five questions are the guardrail of experts; newcomers pass three first.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A mistake-contrast diagram: four mistakes each paired with a correct practice, red crosses against green ticks.</p><code>Four mistakes: blind threads to physical cores, max context by task, low-quant superstition to Q4 balance, no baseline measure first.</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚑</span> Wrap-Up: Three Tuning Principles</h2></header>
+<div class="ch-body"><p>The wrap-up gives three tuning principles. One, measure before tune: no baseline, no optimization talk. Two, single variable: change one parameter at a time or you will never know what helped. Three, freeze what works: write the tuned parameters into scripts — tuning once, benefiting forever. On ordering logic of the three principles: measure before tune is the start (no baseline no talk), single variable is the process (one at a time), freeze results is the end (write into scripts). Start, process, end — a complete loop. On counter-example test of the three principles: those who violate measure-before-tune often say I feel it is slow — feeling is not data; the baseline is. Those who violate single-variable often ask why no change — change everything and of course you cannot tell who worked. On daily application of the three principles: not only inference tuning but any performance optimization applies — measure before tune is data thinking, single variable is attribution thinking, freeze results is engineering thinking. The three principles are universal skills.</p><p>The hardware line closes next lesson: D8 is the hardware-line self-test and deployment chain. The tuning skills you learned here apply to every deployment you will ever build. On hardware-line closing note in the outlook: D8 is the last lesson of the hardware line — self-test and deployment chain. After the eight lessons D1-D8, you have the complete chain from hardware cognition to deployment tuning. On learning-path suggestion for the closing: finish D1-D8 in order, then go back and re-learn the weakest lesson — hardware-line knowledge is a chain of interlocking links; re-learning the weakest link pays the most. On thank-you note for the closing: the eight hardware-line lessons walk from knowing hardware to tuning hardware; you now have all the knowledge to build your own inference service. The next stop is line F — applying hardware knowledge into real scenarios. Another point: after D7 you should be able to answer independently why my model is slow and how to make it faster — answering this question means hardware-line knowledge is internalized.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three-principle cards: measure before tune, single variable, freeze results — three cards with a summary mnemonic.</p><code>Three principles: measure before tune, single variable, freeze results — measure, tune one, write into scripts.</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× More threads always mean faster inference.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Threads beyond the physical core count add context-switch overhead and slow things down. Set threads to the physical core count; hyperthreading halves the effective count.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The lowest quantization tier is the best choice for speed.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Low tiers like Q2 are fast but quality collapses. Q4_K_M is the quality-speed balance point; go lower only when memory is truly critical and quality loss is acceptable.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Tuning is about trial and error — just change everything and see.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Changing everything at once makes attribution impossible. Single-variable tuning with a recorded log is the difference between experiment and gambling.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>参数五件：线程数、GPU 层数、批大小、上下文、量化档位——先调前两个收益最大。</li><li>调优流程：量基线、查瓶颈、单变量调、记日志、固化配置——是实验不是玄学。</li><li>避四个误区：盲加线程、上下文拉满、迷信低量化、不改基线——都违反单变量原则。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/GPU%20%E5%B1%82%E5%8D%B8%E8%BD%BD/">Term: GPU layer offloading</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp parameter documentation</a><small>ggml-org · 官方文档</small></li><li><a href="https://docs.vllm.ai/" rel="noopener">vLLM performance tuning documentation</a><small>vLLM · 官方文档</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/local-deployment-full-chain/"><span>← 上一课</span><b>本地部署全链路：从模型文件到可用服务</b></a>
+<a class="next" href="/en/course/hardware-line-selftest-and-deployment-chain/"><span>下一课 →</span><b>硬件线自测与部署链：八课收官</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know the five-key-parameter map: threads, GPU layers, batch size, context length, quantization tier — covering nine tenths of tuning scenarios.</li><li>Run the tuning flow: measure the baseline, find the bottleneck, single-variable tuning, record the log, freeze the configuration.</li><li>Avoid four mistakes: blind thread addition, max context, low-quantization superstition, no baseline — all violate single-variable experiment.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/GPU%20%E5%B1%82%E5%8D%B8%E8%BD%BD/" rel="noopener">GPU layer offloading</a><small>Placing some model layers on CPU and some on GPU when memory is insufficient — a fallback that costs speed.</small></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/" rel="noopener">Throughput</a><small>How much work a system completes per unit time; for inference, tokens per second under concurrency.</small></li><li><a href="https://learn.specul.com/en/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/" rel="noopener">First-token latency</a><small>The wait from sending a request to receiving the first generated token — the latency users feel first.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The Tuning Lesson: Experiment Not Occult</a><a href="#s1"><i>02</i>Key Parameter Map: Five Items</a><a href="#s2"><i>03</i>Hands-On: Parameter Map and Gains</a><a href="#s3"><i>04</i>Tuning Decision Flow: Five Steps</a><a href="#s4"><i>05</i>Four Common Mistakes</a><a href="#s5"><i>06</i>Wrap-Up: Three Tuning Principles</a></div>
+<button class="mark-btn" data-mark="D7" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -403,18 +392,17 @@ print(&quot;  要点：误区都违反同一原则——单变量实验、按需
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

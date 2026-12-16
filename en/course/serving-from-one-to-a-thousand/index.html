@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Serving: from one user to a thousand | AI Course</title>
-<meta content="No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API, load balancing, queues and rate limiting — how to turn a model from &#39;for yourself&#39; into &#39;for everyone&#39;, plus a toy demo of the trade-off between server count and queuing." name="description"/>
+<title>Serving: from one user to a thousand | Learn AI</title>
+<meta content="No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/serving-from-one-to-a-thousand/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Serving: from one user to a thousand | AI Course" property="og:title"/>
-<meta content="No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API, load balancing, queues and rate limiting — how to turn a model from &#39;for yourself&#39; into &#39;for everyone&#39;, plus a toy demo of the trade-off between server count and queuing." property="og:description"/>
+<meta content="Serving: from one user to a thousand | Learn AI" property="og:title"/>
+<meta content="No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/serving-from-one-to-a-thousand/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/serving-from-one-to-a-thousand/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/serving-from-one-to-a-thousand/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/serving-from-one-to-a-thousand/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Serving: from one user to a thousand | Learn AI" name="twitter:title"/><meta content="No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API…" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,68 +181,62 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-  <section class="course-hero">
-    <div class="kicker">L4-15 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-    <h1><span data-zh="">服务化：一人用到千人用</span><span data-en="">Serving: from one user to a thousand</span></h1>
-    <p class="deck"><span data-zh="">单个服务再快，也扛不住千人并发。这一课讲服务化的三个台阶：单进程 API、负载均衡、队列与限流——怎么把模型从「自己用」变成「大家用」，再用玩具演示看服务器数与排队的权衡。</span><span data-en="">No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API, load balancing, queues and rate limiting — how to turn a model from &#39;for yourself&#39; into &#39;for everyone&#39;, plus a toy demo of the trade-off between server count and queuing.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">☀</span> <span data-zh="">从自己用到大家用</span><span data-en="">From using it yourself to using it for everyone</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">你在自己电脑上跑模型，一次只服务你一个人——模型再慢，你也等得起。但要把模型做成服务给一千个人用，问题完全变了：一千个人同时请求，一个进程扛不住；请求忽多忽少，服务忽快忽慢；有人恶意刷，服务直接崩。这一课讲的就是怎么从「自己用」走到「大家用」：服务化的三个台阶。还要说清一个现实：服务化的难度不在技术，而在「预期管理」。自己用，慢了可以等；给大家用，慢了会被骂。所以服务化的每一步都是在「能力」和「预期」之间找平衡——技术是手段，预期是目标。服务化的第一个认知转变：从「模型视角」到「用户视角」。模型视角关心「生成质量」，用户视角关心「等多久、崩不崩、贵不贵」——两个视角经常冲突，服务化就是在冲突里找平衡。课后小实验：选一个日常小任务用课中方法做一遍——做完对照课中标准打分，差距就是下一次练习的目标。</span><span data-en="">You run a model on your own computer, serving only you — no matter how slow the model is, you can wait. But turning the model into a service for a thousand people changes the problem completely: a thousand people requesting simultaneously, one process cannot handle it; requests surge and dip, the service speeds up and slows down; someone maliciously floods it, the service crashes directly. This lesson is about how to go from &#39;using it yourself&#39; to &#39;using it for everyone&#39;: the three steps of serving. One more thing to clarify: the difficulty of serving is not in technology but in &quot;expectation management&quot;. Using it yourself, you can wait when slow; using it for everyone, slowness gets complained about. So every step of serving is about finding a balance between &quot;capability&quot; and &quot;expectation&quot; — technology is the means, expectation is the goal. The first cognitive shift of serving: from the &quot;model perspective&quot; to the &quot;user perspective&quot;. The model perspective cares about &quot;generation quality&quot;; the user perspective cares about &quot;how long to wait, whether it crashes, how much it costs&quot; — the two perspectives often conflict, and serving is about finding balance in the conflict. After-class mini experiment: pick a daily small task and do it once with the lesson method — compare against the lesson standard and score; the gap is the goal of the next practice.</span></p><p><span data-zh="">服务化的本质是架构转变：从「单点工具」变成「分布式系统」。单点工具只考虑「模型跑得快不快」；分布式系统还要考虑「请求怎么分、队列怎么排、崩了怎么办、成本怎么算」。这一课不深入分布式理论，只讲三个最实用的台阶：单进程 API、负载均衡、队列与限流。服务化的隐藏维度：成本。自己用，成本是自己扛；给大家用，成本要算账——每多一个用户，GPU 时间、电力、运维都是钱。所以服务化的决策不只是「能不能」，还有「值不值」。</span><span data-en="">The essence of serving is an architectural shift: from a &#39;single-point tool&#39; to a &#39;distributed system&#39;. A single-point tool only considers &#39;does the model run fast&#39;; a distributed system must also consider &#39;how requests are distributed, how queues are arranged, what to do when it crashes, how cost is computed&#39;. This lesson does not go deep into distributed theory — it only covers the three most practical steps: single-process API, load balancing, and queues with rate limiting. Serving also has a hidden dimension: cost. Using it yourself, you bear the cost; using it for everyone, the cost must be computed — every additional user means GPU time, electricity, and ops are all money. So the serving decision is not just &quot;can we&quot;, but &quot;is it worth it&quot;.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个人对着电脑用模型，变成一千个人同时对着手机用模型</span><span data-en="">One person using a model on a computer becomes a thousand people using a model on phones simultaneously</span></p><code><span data-zh="">服务化 = 把模型从「单点工具」变成「多人服务」</span><span data-en="">Serving = turning a model from a &#39;single-point tool&#39; into a &#39;multi-user service&#39;</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">台阶一：单进程 API</span><span data-en="">Step one: single-process API</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">台阶一：单进程 API。这是最简单的服务化：把模型装进一个进程，前面加一层 HTTP 接口，请求来了就处理，处理完返回。技术上就是一个 Web 服务——用户调用 API，服务调模型，模型返回结果。很多开源项目（如 Ollama 的接口、llama.cpp 的 server 模式）都提供这种单进程 API。单进程 API常见坑：模型加载慢。模型装进内存要几十秒到几分钟，进程启动慢。所以服务化通常把「模型加载」和「请求处理」分开——模型加载一次，进程常驻，请求来了直接处理。单进程 API实用技巧：预热。服务启动时先跑一个 dummy 请求，把模型加载、缓存分配都准备好——第一个真实请求就不用等冷启动。这是服务可用性的基本功。单进程 API 也是理解后续所有台阶的基础：负载均衡是多进程的 API，队列限流是带保护的 API——根子上都是「一个接口接请求」。</span><span data-en="">Step one: single-process API. This is the simplest form of serving: put the model into one process, add an HTTP interface in front — requests come in, get processed, and return. Technically it is just a web service — users call the API, the service calls the model, the model returns the result. Many open-source projects (such as Ollama&#39;s interface and llama.cpp&#39;s server mode) provide this single-process API. Single-process API also has a common pitfall: slow model loading. Loading the model into memory takes tens of seconds to minutes, and process startup is slow. So serving usually separates &quot;model loading&quot; from &quot;request handling&quot; — the model is loaded once, the process stays resident, and requests are processed directly when they arrive. Single-process API also has a practical trick: warm-up. When the service starts, first run a dummy request to prepare model loading and cache allocation — the first real request does not have to wait for cold start. This is a basic skill of service availability. Single-process API is also the foundation for understanding all subsequent steps: load balancing is multi-process API, queues and rate limiting are protected API — at root they are all &quot;one interface receiving requests&quot;.</span></p><p><span data-zh="">单进程 API 的优点是简单：部署一个进程就能用，适合个人、小团队、内部工具。缺点是扛不住并发：所有请求排队等一个进程，人一多就卡；进程崩了服务就断，没有兜底。所以单进程 API 是「起步配置」，不是「终态配置」——用户多了就得往上走。单进程 API 的另一个坑是「阻塞」：模型生成是逐 token 的，一个请求生成时，其他请求只能等。解决方向是异步或并发——但这已经接近连续批处理的范畴了，下一课会讲。</span><span data-en="">The advantage of single-process API is simplicity: deploy one process and it works, suitable for individuals, small teams, and internal tools. The disadvantage is that it cannot handle concurrency: all requests queue for one process, and it freezes when many people come; if the process crashes the service is cut off, with no fallback. So single-process API is a &#39;starting configuration&#39;, not a &#39;final configuration&#39; — when users grow, you must move up. Another pitfall of single-process API is &quot;blocking&quot;: model generation is token by token, and while one request is generating, other requests can only wait. The direction of resolution is asynchronous or concurrent — but this is already close to the territory of continuous batching, which will be covered in the next lesson.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个服务进程，前端接请求、后端跑模型，中间排队</span><span data-en="">One service process: frontend receives requests, backend runs the model, queuing in between</span></p><code><span data-zh="">单进程 API：一个进程接所有请求，简单但扛不住并发</span><span data-en="">Single-process API: one process receives all requests — simple but cannot handle concurrency</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">台阶二：负载均衡</span><span data-en="">Step two: load balancing</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">台阶二：负载均衡。当单进程扛不住时，加机器：跑多个服务进程，前面放一个分发器（负载均衡器），把请求分给不同的进程。分发器可以按轮询（一人一个轮着来）、按负载（谁闲给谁）、按连接数（连接少的优先）等策略分发。效果是：排队变短（多个进程并行处理）、容量变大（加机器就加容量）。负载均衡的分发策略要选对：轮询适合请求均匀的场景；按负载适合请求长短不一的场景；按连接数适合长连接多的场景。选错策略，有的服务器忙死、有的闲死，负载均衡白做。负载均衡的进阶的话题：会话粘性。多轮对话里，同一用户的请求最好发给同一台服务器（KV 缓存能复用）。但会话粘性和负载均衡冲突——粘得太死，有的服务器忙死。所以要在「缓存复用」和「负载均匀」之间权衡。</span><span data-en="">Step two: load balancing. When a single process cannot handle it, add machines: run multiple service processes, put a dispatcher (load balancer) in front, and distribute requests to different processes. The dispatcher can distribute by round-robin (one per person in turn), by load (give to the idlest), by connection count (prioritize fewer connections), and other strategies. The effect is: queues shorten (multiple processes process in parallel), capacity grows (add machines to add capacity). The distribution strategy of load balancing must be chosen correctly: round-robin suits scenarios with uniform requests; by load suits scenarios with varying request lengths; by connection count suits scenarios with many long connections. Choosing the wrong strategy means some servers are overwhelmed while others are idle — load balancing is wasted. Another point: session stickiness. In multi-turn conversations, requests from the same user should ideally go to the same server (KV cache can be reused). But session stickiness conflicts with load balancing — sticking too hard means some servers are overwhelmed. So a balance must be found between &quot;cache reuse&quot; and &quot;load uniformity&quot;.</span></p><p><span data-zh="">负载均衡的关键作用：容错。某台服务器崩了，分发器把请求转给其他服务器，服务不中断。这是单点服务做不到的——单进程崩了就是全断。所以负载均衡不只是「加速」，更是「保命」：让服务在部分故障时仍然可用。负载均衡的进阶话题：健康检查。分发器要定期探测每台服务器是否健康，把请求只发给健康的。健康检查做得好，服务可用性大幅提升；做得差，崩了的服务器还在接请求，用户体验崩盘。</span><span data-en="">Load balancing also has a key role: fault tolerance. If a server crashes, the dispatcher forwards requests to other servers and the service is not interrupted. This is something single-point service cannot do — if a single process crashes, everything is cut off. So load balancing is not just &#39;speedup&#39; but &#39;life-saving&#39;: keeping the service available during partial failure. Load balancing also has an advanced topic: health checks. The dispatcher must periodically probe whether each server is healthy and send requests only to healthy ones. Good health checks greatly improve service availability; poor ones mean crashed servers still receive requests and user experience collapses.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个分发器把请求分给多台服务器，每台各跑各的</span><span data-en="">A dispatcher distributes requests to multiple servers, each running its own</span></p><code><span data-zh="">负载均衡：多台服务器分担请求，排队变短、容量变大</span><span data-en="">Load balancing: multiple servers share requests — queues shorten, capacity grows</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：服务器数与排队的权衡</span><span data-en="">Hands-on: the trade-off between server count and queuing</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手算服务器数与排队的权衡。我们模拟 100 个请求、每个服务 1 单位时间，服务器 1/2/4/8 台，看最大排队时长怎么变。服务器越多，排队越短——但成本越高。这个演示是简化模拟（到达时间随机、服务时间固定），真实系统还要考虑请求长度差异、网络开销等。这个演示的简化假设要认：到达时间均匀随机、服务时间固定 1 单位。真实场景里请求长短差异巨大（一句话和一篇论文差百倍），服务时间分布是长尾的——所以真实排队比演示更复杂。这个演示还可以延伸：如果服务时间不是固定 1 而是随机分布（比如 0.5 到 2 单位），排队会更长——长尾请求会堵路。这就是为什么真实服务要设「超时」：等太久的请求直接断开，别让一个长请求堵死队列。</span><span data-en="">Now let&#39;s compute the trade-off between server count and queuing hands-on. We simulate 100 requests, each serving for 1 unit of time, with 1/2/4/8 servers, and see how the maximum queue length changes. More servers mean shorter queues — but higher cost. This demo is a simplified simulation (random arrival times, fixed service time); real systems also consider request length differences, network overhead, etc. The simplifying assumptions of this demo must be acknowledged: arrival times are uniformly random, service time is fixed at 1 unit. In real scenarios request lengths vary enormously (a sentence and a paper differ by a hundred times), and service time distribution is long-tailed — so real queuing is more complex than the demo. This demo can also be extended: if service time is not fixed at 1 but randomly distributed (say 0.5 to 2 units), queuing will be longer — long-tail requests block the way. This is why real services set &quot;timeouts&quot;: requests waiting too long are disconnected directly — do not let one long request block the queue.</span></p><p><span data-zh="">运行代码，看结果：服务器 1 台最大排队 11.36 单位，2 台 1.28，4 台 0.05，8 台 0。规律很明显：从 1 台到 2 台，排队从 11 降到 1，收益巨大；从 4 台到 8 台，排队从 0.05 降到 0，收益很小但成本翻倍。所以「加到几台」要看边际收益——排队已经够短时，别再加了。运行结果的启示：排队不是线性下降的。1 台到 2 台收益巨大，2 台到 4 台收益变小，4 台到 8 台几乎没收益。这就是「边际收益递减」——服务扩容到一定程度，再加机器不如优化单台效率。</span><span data-en="">Run the code and look at the results: with 1 server the maximum queue is 11.36 units, with 2 it is 1.28, with 4 it is 0.05, with 8 it is 0. The rule is obvious: from 1 to 2 servers, the queue drops from 11 to 1 — a huge gain; from 4 to 8, the queue drops from 0.05 to 0 — a tiny gain but double the cost. So &#39;how many to add&#39; depends on marginal returns — when the queue is already short enough, do not add more. The results also have an insight: queuing does not decrease linearly. From 1 to 2 servers the gain is huge, from 2 to 4 it shrinks, from 4 to 8 there is almost no gain. This is &quot;diminishing marginal returns&quot; — when service scaling reaches a certain point, adding machines is worse than optimizing single-machine efficiency.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># L4-15 服务化：一人用到千人用
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<section class="course-hero">
+<div class="kicker">L4-15 · L4 · The LLM stack</div>
+<h1>Serving: from one user to a thousand</h1>
+<p class="deck">No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API, load balancing, queues and rate limiting — how to turn a model from 'for yourself' into 'for everyone', plus a toy demo of the trade-off between server count and queuing.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">L4 · The LLM stack</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">☀</span> From using it yourself to using it for everyone</h2></header>
+<div class="ch-body"><p>You run a model on your own computer, serving only you — no matter how slow the model is, you can wait. But turning the model into a service for a thousand people changes the problem completely: a thousand people requesting simultaneously, one process cannot handle it; requests surge and dip, the service speeds up and slows down; someone maliciously floods it, the service crashes directly. This lesson is about how to go from 'using it yourself' to 'using it for everyone': the three steps of serving. One more thing to clarify: the difficulty of serving is not in technology but in "expectation management". Using it yourself, you can wait when slow; using it for everyone, slowness gets complained about. So every step of serving is about finding a balance between "capability" and "expectation" — technology is the means, expectation is the goal. The first cognitive shift of serving: from the "model perspective" to the "user perspective". The model perspective cares about "generation quality"; the user perspective cares about "how long to wait, whether it crashes, how much it costs" — the two perspectives often conflict, and serving is about finding balance in the conflict. After-class mini experiment: pick a daily small task and do it once with the lesson method — compare against the lesson standard and score; the gap is the goal of the next practice.</p><p>The essence of serving is an architectural shift: from a 'single-point tool' to a 'distributed system'. A single-point tool only considers 'does the model run fast'; a distributed system must also consider 'how requests are distributed, how queues are arranged, what to do when it crashes, how cost is computed'. This lesson does not go deep into distributed theory — it only covers the three most practical steps: single-process API, load balancing, and queues with rate limiting. Serving also has a hidden dimension: cost. Using it yourself, you bear the cost; using it for everyone, the cost must be computed — every additional user means GPU time, electricity, and ops are all money. So the serving decision is not just "can we", but "is it worth it".</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>One person using a model on a computer becomes a thousand people using a model on phones simultaneously</p><code>Serving = turning a model from a 'single-point tool' into a 'multi-user service'</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Step one: single-process API</h2></header>
+<div class="ch-body"><p>Step one: single-process API. This is the simplest form of serving: put the model into one process, add an HTTP interface in front — requests come in, get processed, and return. Technically it is just a web service — users call the API, the service calls the model, the model returns the result. Many open-source projects (such as Ollama's interface and llama.cpp's server mode) provide this single-process API. Single-process API also has a common pitfall: slow model loading. Loading the model into memory takes tens of seconds to minutes, and process startup is slow. So serving usually separates "model loading" from "request handling" — the model is loaded once, the process stays resident, and requests are processed directly when they arrive. Single-process API also has a practical trick: warm-up. When the service starts, first run a dummy request to prepare model loading and cache allocation — the first real request does not have to wait for cold start. This is a basic skill of service availability. Single-process API is also the foundation for understanding all subsequent steps: load balancing is multi-process API, queues and rate limiting are protected API — at root they are all "one interface receiving requests".</p><p>The advantage of single-process API is simplicity: deploy one process and it works, suitable for individuals, small teams, and internal tools. The disadvantage is that it cannot handle concurrency: all requests queue for one process, and it freezes when many people come; if the process crashes the service is cut off, with no fallback. So single-process API is a 'starting configuration', not a 'final configuration' — when users grow, you must move up. Another pitfall of single-process API is "blocking": model generation is token by token, and while one request is generating, other requests can only wait. The direction of resolution is asynchronous or concurrent — but this is already close to the territory of continuous batching, which will be covered in the next lesson.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>One service process: frontend receives requests, backend runs the model, queuing in between</p><code>Single-process API: one process receives all requests — simple but cannot handle concurrency</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> Step two: load balancing</h2></header>
+<div class="ch-body"><p>Step two: load balancing. When a single process cannot handle it, add machines: run multiple service processes, put a dispatcher (load balancer) in front, and distribute requests to different processes. The dispatcher can distribute by round-robin (one per person in turn), by load (give to the idlest), by connection count (prioritize fewer connections), and other strategies. The effect is: queues shorten (multiple processes process in parallel), capacity grows (add machines to add capacity). The distribution strategy of load balancing must be chosen correctly: round-robin suits scenarios with uniform requests; by load suits scenarios with varying request lengths; by connection count suits scenarios with many long connections. Choosing the wrong strategy means some servers are overwhelmed while others are idle — load balancing is wasted. Another point: session stickiness. In multi-turn conversations, requests from the same user should ideally go to the same server (KV cache can be reused). But session stickiness conflicts with load balancing — sticking too hard means some servers are overwhelmed. So a balance must be found between "cache reuse" and "load uniformity".</p><p>Load balancing also has a key role: fault tolerance. If a server crashes, the dispatcher forwards requests to other servers and the service is not interrupted. This is something single-point service cannot do — if a single process crashes, everything is cut off. So load balancing is not just 'speedup' but 'life-saving': keeping the service available during partial failure. Load balancing also has an advanced topic: health checks. The dispatcher must periodically probe whether each server is healthy and send requests only to healthy ones. Good health checks greatly improve service availability; poor ones mean crashed servers still receive requests and user experience collapses.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A dispatcher distributes requests to multiple servers, each running its own</p><code>Load balancing: multiple servers share requests — queues shorten, capacity grows</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Hands-on: the trade-off between server count and queuing</h2></header>
+<div class="ch-body"><p>Now let's compute the trade-off between server count and queuing hands-on. We simulate 100 requests, each serving for 1 unit of time, with 1/2/4/8 servers, and see how the maximum queue length changes. More servers mean shorter queues — but higher cost. This demo is a simplified simulation (random arrival times, fixed service time); real systems also consider request length differences, network overhead, etc. The simplifying assumptions of this demo must be acknowledged: arrival times are uniformly random, service time is fixed at 1 unit. In real scenarios request lengths vary enormously (a sentence and a paper differ by a hundred times), and service time distribution is long-tailed — so real queuing is more complex than the demo. This demo can also be extended: if service time is not fixed at 1 but randomly distributed (say 0.5 to 2 units), queuing will be longer — long-tail requests block the way. This is why real services set "timeouts": requests waiting too long are disconnected directly — do not let one long request block the queue.</p><p>Run the code and look at the results: with 1 server the maximum queue is 11.36 units, with 2 it is 1.28, with 4 it is 0.05, with 8 it is 0. The rule is obvious: from 1 to 2 servers, the queue drops from 11 to 1 — a huge gain; from 4 to 8, the queue drops from 0.05 to 0 — a tiny gain but double the cost. So 'how many to add' depends on marginal returns — when the queue is already short enough, do not add more. The results also have an insight: queuing does not decrease linearly. From 1 to 2 servers the gain is huge, from 2 to 4 it shrinks, from 4 to 8 there is almost no gain. This is "diminishing marginal returns" — when service scaling reaches a certain point, adding machines is worse than optimizing single-machine efficiency.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-15 服务化：一人用到千人用
 # 口径：从单用户到多用户的三个台阶——单进程 API、负载均衡、队列与限流
 # 用简单排队模拟：到达率、服务率、排队长度
 
@@ -270,16 +263,16 @@ def simulate(n_servers):
             max_queue = max(max_queue, start - t)
     return max_queue
 
-print(&quot;=== 服务化：服务器数 vs 最大排队时长 ===&quot;)
+print("=== 服务化：服务器数 vs 最大排队时长 ===")
 for n in (1, 2, 4, 8):
     mq = simulate(n)
-    print(f&quot;服务器 {n} 台: 最大排队 {mq:.2f} 单位&quot;)
+    print(f"服务器 {n} 台: 最大排队 {mq:.2f} 单位")
 
 # 成本视角：服务器越多越快但越贵
-print(&quot;\n=== 成本权衡（示意）===&quot;)
+print("\n=== 成本权衡（示意）===")
 for n in (1, 2, 4, 8):
     cost = n * 10  # 每台服务器成本 10 单位
-    print(f&quot;服务器 {n} 台: 成本 {cost} | 排队 {simulate(n):.2f}&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 服务化：服务器数 vs 最大排队时长 ===
+    print(f"服务器 {n} 台: 成本 {cost} | 排队 {simulate(n):.2f}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 服务化：服务器数 vs 最大排队时长 ===
 服务器 1 台: 最大排队 11.36 单位
 服务器 2 台: 最大排队 1.28 单位
 服务器 4 台: 最大排队 0.05 单位
@@ -290,55 +283,51 @@ for n in (1, 2, 4, 8):
 服务器 2 台: 成本 20 | 排队 1.28
 服务器 4 台: 成本 40 | 排队 0.05
 服务器 8 台: 成本 80 | 排队 0.00</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">柱状图：服务器 1/2/4/8 台时最大排队时长递减</span><span data-en="">A bar chart: maximum queue length decreases as servers go from 1/2/4/8</span></p><code><span data-zh="">服务器越多排队越短，但成本越高——找平衡点</span><span data-en="">More servers mean shorter queues but higher cost — find the balance point</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">台阶三：队列与限流</span><span data-en="">Step three: queues and rate limiting</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">台阶三：队列与限流。负载均衡解决了「多台机器怎么分」，但没解决「请求太多怎么办」。队列：请求先排队，服务进程按能力消化，突发请求不会压垮服务。限流：超过承受能力的请求直接拒绝（返回 429 或排队提示），保住服务的底线——宁可拒绝一部分，也不能全崩。队列的隐藏作用：削峰填谷。突发请求先排队，服务按能力消化——高峰期不会压垮服务，低谷期队列清空。这让服务可以用较少的机器扛住突发，成本更优。队列与限流的组合拳：优先级队列。核心用户（付费）的请求优先处理，免费用户排队——这是商业服务的常见做法。技术上就是给请求打标签，分发时按标签排序。</span><span data-en="">Step three: queues and rate limiting. Load balancing solves &#39;how to distribute across machines&#39;, but not &#39;what to do when there are too many requests&#39;. Queue: requests queue first, service processes digest them by capacity, burst requests will not crush the service. Rate limiting: requests exceeding capacity are rejected directly (returning 429 or a queue prompt), holding the line of the service — better to reject some than to crash everything. Queues also have a hidden role: peak shaving and valley filling. Burst requests queue first, the service digests them by capacity — peaks will not crush the service, and valleys clear the queue. This lets the service withstand bursts with fewer machines, at better cost. Queues and rate limiting also have a combination: priority queues. Core users (paying) requests are processed first, free users queue — this is a common practice of commercial services. Technically it is just tagging requests and sorting by tag when distributing.</span></p><p><span data-zh="">队列与限流的本质是「取舍」：服务化不是要服务所有人，而是要在能力范围内服务好人。能力范围之外，礼貌拒绝比硬撑崩溃好一万倍。这也是为什么大厂的服务都有「限流策略」：高峰期限制每人请求数、非核心功能降级、排队提示让用户等——这些都是服务化的成熟标志。限流的实现也有讲究：固定窗口（每秒限 N 个）、滑动窗口（更平滑）、令牌桶（允许突发但限平均）。大厂常用令牌桶——它既允许短时突发，又限制长期平均，用户体验和系统稳定兼顾。</span><span data-en="">The essence of queues and rate limiting is &#39;trade-off&#39;: serving is not about serving everyone, but about serving people well within capacity. Beyond capacity, politely rejecting is ten thousand times better than forcing it and crashing. This is also why big companies&#39; services all have &#39;rate-limiting policies&#39;: limiting requests per person at peak, degrading non-core functions, queue prompts letting users wait — these are all marks of mature serving. Rate limiting implementation also matters: fixed window (limit N per second), sliding window (smoother), token bucket (allow bursts but limit average). Big companies often use token buckets — they allow short bursts while limiting long-term average, balancing user experience and system stability.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">红绿灯：请求先排队（队列），超量就拒绝（限流），保证服务不崩</span><span data-en="">A traffic light: requests queue first (queue), excess is rejected (rate limiting), keeping the service from crashing</span></p><code><span data-zh="">队列与限流：排队消化突发，限流保住底线——服务不崩比服务所有人都重要</span><span data-en="">Queues and rate limiting: queues absorb bursts, rate limiting holds the line — not crashing matters more than serving everyone</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and the next step</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">这一课我们走完了服务化三个台阶。先问三个收束问题。第一：三个台阶各解决什么？答案是——单进程 API 解决「起步」，负载均衡解决「扩容与容错」，队列与限流解决「突发与底线」。第二：怎么算权衡？答案是——服务器越多排队越短但成本越高，看边际收益加机器。第三：本质是什么？答案是——从单点工具到分布式系统的架构转变，取舍比扩容更重要。这一课的服务化可以浓缩成一句话：起步用单进程，扩容上负载均衡，保命靠队列限流。三个台阶不是三选一，而是层层叠加——每个台阶解决一个问题，合起来才是完整的服务化。把这一课的框架带走：单进程起步 → 负载均衡扩容 → 队列限流保命。以后每次设计服务，按这三步走一遍，就不会漏掉关键环节。框架比技术名词重要——名词会换，框架不会。</span><span data-en="">This lesson walked through the three steps of serving. First, three wrap-up questions. Question one: what does each step solve? Answer — single-process API solves &#39;getting started&#39;, load balancing solves &#39;scaling and fault tolerance&#39;, queues and rate limiting solve &#39;bursts and the bottom line&#39;. Question two: how to compute the trade-off? Answer — more servers mean shorter queues but higher cost; add machines by marginal returns. Question three: what is the essence? Answer — the architectural shift from a single-point tool to a distributed system; trade-off matters more than scaling. The serving of this lesson can be condensed into one sentence: start with single-process, scale with load balancing, hold the line with queues and rate limiting. The three steps are not a choice of three but layered — each step solves one problem, and together they make complete serving. Take away the framework of this lesson: single-process to start → load balancing to scale → queues and rate limiting to hold the line. Every time you design a service in the future, walk through these three steps and you will not miss key links. The framework is more important than technical nouns — nouns change, the framework does not.</span></p><p><span data-zh="">再往前看一步。这一课讲的是「怎么把服务撑起来」，下一课进入评测与迭代线：怎么看懂评测、怎么自建评测集、怎么回归测试。服务撑起来只是开始——模型到底好不好、改动有没有变好，要靠评测说话。这一段的动作：把三个收束问题用自己的话各说一遍，说不清的回第 2、3 幕重读。还要提醒一句：服务化的架构在快速演进。今天的「标准配置」可能明年就过时——但「起步→扩容→保命」的框架不会变。学框架，别背配置。延伸阅读：参见 L4-18 课、参见 D6 课——同一知识链条上的上下游课。</span><span data-en="">One step further: this lesson is about &#39;how to hold up the service&#39;; the next lesson enters the evaluation and iteration line: how to read evaluations, how to build your own evaluation set, how to do regression testing. Holding up the service is only the beginning — whether the model is actually good, whether changes made it better, must be spoken by evaluation. The action for this segment: say the three wrap-up questions in your own words; if any is unclear, re-read sections two and three. One more reminder: the architecture of serving is evolving fast. Today&#39;s &quot;standard configuration&quot; may be outdated next year — but the framework of &quot;start → scale → hold the line&quot; will not change. Learn the framework, do not memorize configurations. Further reading: see lesson L4-18 and lesson D6 — upstream and downstream lessons on the same knowledge chain.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个问题卡片：三个台阶各解决什么、怎么算权衡、本质是什么</span><span data-en="">Three question cards: what the three steps solve, how to compute the trade-off, what the essence is</span></p><code><span data-zh="">收束三问 + 预告：下一课进入评测与迭代线，先讲看懂评测</span><span data-en="">Three wrap-up questions + preview: the next lesson enters the evaluation and iteration line, starting with reading evaluations</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">服务化就是加机器，机器够多就不会卡。</span><span data-en="">Serving is just adding machines — with enough machines it will not lag.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">加机器只解决扩容，不解决突发与底线。没有队列与限流，突发请求会把新加的机器也压垮；服务化的核心是取舍，不是无脑扩容。</span><span data-en="">Adding machines only solves scaling, not bursts and the bottom line. Without queues and rate limiting, burst requests will crush the newly added machines too; the core of serving is trade-off, not mindless scaling.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">单进程 API 太落后了，一上来就该用负载均衡。</span><span data-en="">Single-process API is too outdated — you should use load balancing from the start.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。单进程 API 是合理的起步配置：个人、小团队、内部工具用它最简单。服务化是渐进的——用户多了再上负载均衡，不是起步就堆架构。</span><span data-en="">No. Single-process API is a reasonable starting configuration: for individuals, small teams, and internal tools it is the simplest. Serving is progressive — add load balancing when users grow, not pile on architecture from the start.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">限流是服务不好的表现，好服务应该来者不拒。</span><span data-en="">Rate limiting is a sign of a bad service — a good service should accept everyone.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">恰恰相反。限流是成熟服务的标志：能力范围之外礼貌拒绝，比硬撑到崩溃好一万倍。来者不拒的服务，崩溃时所有人都受影响。</span><span data-en="">Exactly the opposite. Rate limiting is a mark of a mature service: politely rejecting beyond capacity is ten thousand times better than forcing it until it crashes. A service that accepts everyone affects everyone when it crashes.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Three steps of serving: single-process API to start, load balancing for scaling and fault tolerance, queues and rate limiting to hold the line.</li><li>Server count and queuing are a trade-off: 1 server queues 11, 2 queues 1, 4 queues 0.05 — add machines by marginal returns.</li><li>The essence of serving is an architectural shift: from a single-point tool to a distributed system; trade-off matters more than mindless scaling.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/API%20-%20%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8/"><span data-zh="">词条：API - 接口调用</span><span data-en="">Term: API</span></a></li><li><a href="https://learn.specul.com/term/%E5%90%9E%E5%90%90/"><span data-zh="">词条：吞吐</span><span data-en="">Term: Throughput</span></a></li><li><a href="https://learn.specul.com/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/"><span data-zh="">词条：首字延迟</span><span data-en="">Term: First-token latency</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener"><span data-zh="">vLLM 官方文档（服务化部署）</span><span data-en="">vLLM official documentation (serving deployment)</span></a><small>vLLM · 官方文档</small></li><li><a href="https://en.wikipedia.org/wiki/Load_balancing_(computing)" rel="noopener"><span data-zh="">排队论与负载均衡的基础共识</span><span data-en="">Fundamental consensus on queueing theory and load balancing</span></a><small>Wikipedia · 教科书级共识</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../speculative-decoding-and-batching/"><span>← Previous</span><b>Speculative decoding and batching: intuition for throughput optimization</b></a>
-    <a class="next" href="../build-your-own-eval-set/"><span>Next →</span><b>Build your own eval set: representative questions and scoring rules</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说清服务化的三个台阶：单进程 API、负载均衡、队列与限流各解决什么。</span><span data-en="">Explain the three steps of serving: what single-process API, load balancing, and queues with rate limiting each solve.</span></li><li><span data-zh="">会算服务器数与排队的权衡：服务器越多排队越短，但成本越高。</span><span data-en="">Compute the trade-off between server count and queuing: more servers mean shorter queues but higher cost.</span></li><li><span data-zh="">说清「一人用到千人用」的本质：从单点服务到分布式系统的架构转变。</span><span data-en="">Explain the essence of &#39;from one user to a thousand&#39;: the architectural shift from single-point service to distributed system.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/API%20-%20%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8/" rel="noopener"><span data-zh="">API - 接口调用</span><span data-en="">API</span></a><small><span data-zh="">程序之间约定的调用方式，让一个程序能用另一个程序的功能。</span><span data-en="">An agreed calling convention between programs, letting one program use the functionality of another.</span></small></li><li><a href="https://learn.specul.com/term/%E5%90%9E%E5%90%90/" rel="noopener"><span data-zh="">吞吐</span><span data-en="">Throughput, TPS</span></a><small><span data-zh="">每秒能生成多少字，决定长文生成要等待多久。</span><span data-en="">How many tokens can be generated per second, determining how long long-text generation takes.</span></small></li><li><a href="https://learn.specul.com/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/" rel="noopener"><span data-zh="">首字延迟</span><span data-en="">First-token latency</span></a><small><span data-zh="">从发出请求到看到第一个字的时间。</span><span data-en="">The time from sending a request to seeing the first token.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B9%B6%E8%A1%8C/" rel="noopener"><span data-zh="">上下文并行</span><span data-en="">Context Parallelism</span></a><small><span data-zh="">把超长上下文拆到多张卡上分别处理。</span><span data-en="">Splitting an ultra-long context across multiple GPUs for separate processing.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">从自己用到大家用</span><span data-en="">From using it yourself to using it for everyone</span></a><a href="#s1"><i>02</i><span data-zh="">台阶一：单进程 API</span><span data-en="">Step one: single-process API</span></a><a href="#s2"><i>03</i><span data-zh="">台阶二：负载均衡</span><span data-en="">Step two: load balancing</span></a><a href="#s3"><i>04</i><span data-zh="">动手：服务器数与排队的权衡</span><span data-en="">Hands-on: the trade-off between server count and queuing</span></a><a href="#s4"><i>05</i><span data-zh="">台阶三：队列与限流</span><span data-en="">Step three: queues and rate limiting</span></a><a href="#s5"><i>06</i><span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and the next step</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L4-15">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A bar chart: maximum queue length decreases as servers go from 1/2/4/8</p><code>More servers mean shorter queues but higher cost — find the balance point</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> Step three: queues and rate limiting</h2></header>
+<div class="ch-body"><p>Step three: queues and rate limiting. Load balancing solves 'how to distribute across machines', but not 'what to do when there are too many requests'. Queue: requests queue first, service processes digest them by capacity, burst requests will not crush the service. Rate limiting: requests exceeding capacity are rejected directly (returning 429 or a queue prompt), holding the line of the service — better to reject some than to crash everything. Queues also have a hidden role: peak shaving and valley filling. Burst requests queue first, the service digests them by capacity — peaks will not crush the service, and valleys clear the queue. This lets the service withstand bursts with fewer machines, at better cost. Queues and rate limiting also have a combination: priority queues. Core users (paying) requests are processed first, free users queue — this is a common practice of commercial services. Technically it is just tagging requests and sorting by tag when distributing.</p><p>The essence of queues and rate limiting is 'trade-off': serving is not about serving everyone, but about serving people well within capacity. Beyond capacity, politely rejecting is ten thousand times better than forcing it and crashing. This is also why big companies' services all have 'rate-limiting policies': limiting requests per person at peak, degrading non-core functions, queue prompts letting users wait — these are all marks of mature serving. Rate limiting implementation also matters: fixed window (limit N per second), sliding window (smoother), token bucket (allow bursts but limit average). Big companies often use token buckets — they allow short bursts while limiting long-term average, balancing user experience and system stability.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A traffic light: requests queue first (queue), excess is rejected (rate limiting), keeping the service from crashing</p><code>Queues and rate limiting: queues absorb bursts, rate limiting holds the line — not crashing matters more than serving everyone</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: three questions and the next step</h2></header>
+<div class="ch-body"><p>This lesson walked through the three steps of serving. First, three wrap-up questions. Question one: what does each step solve? Answer — single-process API solves 'getting started', load balancing solves 'scaling and fault tolerance', queues and rate limiting solve 'bursts and the bottom line'. Question two: how to compute the trade-off? Answer — more servers mean shorter queues but higher cost; add machines by marginal returns. Question three: what is the essence? Answer — the architectural shift from a single-point tool to a distributed system; trade-off matters more than scaling. The serving of this lesson can be condensed into one sentence: start with single-process, scale with load balancing, hold the line with queues and rate limiting. The three steps are not a choice of three but layered — each step solves one problem, and together they make complete serving. Take away the framework of this lesson: single-process to start → load balancing to scale → queues and rate limiting to hold the line. Every time you design a service in the future, walk through these three steps and you will not miss key links. The framework is more important than technical nouns — nouns change, the framework does not.</p><p>One step further: this lesson is about 'how to hold up the service'; the next lesson enters the evaluation and iteration line: how to read evaluations, how to build your own evaluation set, how to do regression testing. Holding up the service is only the beginning — whether the model is actually good, whether changes made it better, must be spoken by evaluation. The action for this segment: say the three wrap-up questions in your own words; if any is unclear, re-read sections two and three. One more reminder: the architecture of serving is evolving fast. Today's "standard configuration" may be outdated next year — but the framework of "start → scale → hold the line" will not change. Learn the framework, do not memorize configurations. Further reading: see lesson L4-18 and lesson D6 — upstream and downstream lessons on the same knowledge chain.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three question cards: what the three steps solve, how to compute the trade-off, what the essence is</p><code>Three wrap-up questions + preview: the next lesson enters the evaluation and iteration line, starting with reading evaluations</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Serving is just adding machines — with enough machines it will not lag.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Adding machines only solves scaling, not bursts and the bottom line. Without queues and rate limiting, burst requests will crush the newly added machines too; the core of serving is trade-off, not mindless scaling.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Single-process API is too outdated — you should use load balancing from the start.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Single-process API is a reasonable starting configuration: for individuals, small teams, and internal tools it is the simplest. Serving is progressive — add load balancing when users grow, not pile on architecture from the start.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Rate limiting is a sign of a bad service — a good service should accept everyone.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Exactly the opposite. Rate limiting is a mark of a mature service: politely rejecting beyond capacity is ten thousand times better than forcing it until it crashes. A service that accepts everyone affects everyone when it crashes.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>服务化三个台阶：单进程 API 起步、负载均衡扩容与容错、队列与限流保底线。</li><li>服务器数与排队是权衡：1 台排 11、2 台排 1、4 台排 0.05——看边际收益加机器。</li><li>服务化的本质是架构转变：从单点工具到分布式系统，取舍比无脑扩容更重要。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/API%20-%20%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8/">Term: API</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li><li><a href="https://learn.specul.com/en/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/">Term: First-token latency</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener">vLLM official documentation (serving deployment)</a><small>vLLM · 官方文档</small></li><li><a href="https://en.wikipedia.org/wiki/Load_balancing_(computing)" rel="noopener">Fundamental consensus on queueing theory and load balancing</a><small>Wikipedia · 教科书级共识</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/speculative-decoding-and-batching/"><span>← 上一课</span><b>投机解码与批处理：吞吐优化直觉</b></a>
+<a class="next" href="/en/course/build-your-own-eval-set/"><span>下一课 →</span><b>自建评测集：代表性题目与评分口径</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the three steps of serving: what single-process API, load balancing, and queues with rate limiting each solve.</li><li>Compute the trade-off between server count and queuing: more servers mean shorter queues but higher cost.</li><li>Explain the essence of 'from one user to a thousand': the architectural shift from single-point service to distributed system.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/API%20-%20%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8/" rel="noopener">API</a><small>An agreed calling convention between programs, letting one program use the functionality of another.</small></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/" rel="noopener">Throughput, TPS</a><small>How many tokens can be generated per second, determining how long long-text generation takes.</small></li><li><a href="https://learn.specul.com/en/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/" rel="noopener">First-token latency</a><small>The time from sending a request to seeing the first token.</small></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B9%B6%E8%A1%8C/" rel="noopener">Context Parallelism</a><small>Splitting an ultra-long context across multiple GPUs for separate processing.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>From using it yourself to using it for everyone</a><a href="#s1"><i>02</i>Step one: single-process API</a><a href="#s2"><i>03</i>Step two: load balancing</a><a href="#s3"><i>04</i>Hands-on: the trade-off between server count and queuing</a><a href="#s4"><i>05</i>Step three: queues and rate limiting</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
+<button class="mark-btn" data-mark="L4-15" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -368,18 +357,17 @@ for n in (1, 2, 4, 8):
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

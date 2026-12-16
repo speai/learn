@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Alignment recipe: the proportion of SFT and RL, and forgetting | AI Course</title>
-<meta content="After the data is allocated, you must also teach correctly. This lesson covers the alignment recipe: the proportion of SFT and RL (learn the format first, then align preferences), the causes and mitigation of catastrophic forgetting (mixing in general data, KL penalties) — plus a toy demo of how forgetting happens and how to save it." name="description"/>
+<title>Alignment recipe: the proportion of SFT and RL, and…</title>
+<meta content="SFT RL ：SFT （ ）、RL （ ）， SFT RL。 ：SFT ， 10-30% （replay） ；RL KL 。 + ， —— 。" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/alignment-recipe/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Alignment recipe: the proportion of SFT and RL, and forgetting | AI Course" property="og:title"/>
-<meta content="After the data is allocated, you must also teach correctly. This lesson covers the alignment recipe: the proportion of SFT and RL (learn the format first, then align preferences), the causes and mitigation of catastrophic forgetting (mixing in general data, KL penalties) — plus a toy demo of how forgetting happens and how to save it." property="og:description"/>
+<meta content="Alignment recipe: the proportion of SFT and RL, and…" property="og:title"/>
+<meta content="SFT RL ：SFT （ ）、RL （ ）， SFT RL。 ：SFT ， 10-30% （replay） ；RL KL 。 + ， —— 。" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/alignment-recipe/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/alignment-recipe/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/alignment-recipe/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/alignment-recipe/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Alignment recipe: the proportion of SFT and RL, and…" name="twitter:title"/><meta content="SFT RL ：SFT （ ）、RL （ ）， SFT RL。 ：SFT ， 10-30% （replay） ；RL KL 。 + ， —— 。" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,62 +181,57 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></div>
-  <section class="course-hero">
-    <div class="kicker">L5-15 · <span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></div>
-    <h1><span data-zh="">对齐配方：SFT 与 RL 的配比与遗忘</span><span data-en="">Alignment recipe: the proportion of SFT and RL, and forgetting</span></h1>
-    <p class="deck"><span data-zh="">数据配好了，还要「教得对」。这一课讲对齐配方：SFT 与 RL 的配比（先学格式再对齐偏好）、灾难性遗忘的成因与缓解（混入通用数据、KL 惩罚），再用玩具演示看遗忘怎么发生、怎么救。</span><span data-en="">After the data is allocated, you must also teach correctly. This lesson covers the alignment recipe: the proportion of SFT and RL (learn the format first, then align preferences), the causes and mitigation of catastrophic forgetting (mixing in general data, KL penalties) — plus a toy demo of how forgetting happens and how to save it.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L5 · 模型设计与前沿研究</span><span data-en="">L5 · Model design and research</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">对齐配方为什么重要</span><span data-en="">Why the alignment recipe matters</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">数据配好了，还要「教得对」。基座模型会预测下一个字，但不会对话、不会按人类偏好答——对齐就是教它「怎么对话、怎么答好」。对齐配方是模型生产的第四组：SFT 教格式、RL 教偏好，中间还要防遗忘。这一课讲对齐的分工与配方。对齐配方与 L4-04 SFT 课的呼应：L4 讲「怎么做 SFT」（数据漏斗、质量把关），L5 讲「SFT 与 RL 怎么配比」——L4 是单工序的操作，L5 是配方的全局。工序加配方，才是完整对齐。对齐配方的学习建议：先记住「SFT 教格式、RL 教偏好」这一对分工，再记「遗忘」与「监控」两个防护——四件事记全了，对齐配方就立住了。记不住就回到这一课重读。趁热打铁：学完立刻找件小事练——刚学的方法印象最深，马上练一次等于复习加应用一举两得。</span><span data-en="">After the data is allocated, you must also teach correctly. The base model can predict the next character, but cannot converse or answer according to human preferences — alignment teaches it how to converse and answer well. The alignment recipe is the fourth group of model production: SFT teaches format, RL teaches preferences, and forgetting must be prevented in between. This lesson covers the division of labor and recipe of alignment. This pairs with the L4-04 SFT: L4 covers how to do SFT (data funnel, quality control), L5 covers how to proportion SFT and RL — L4 is the operation of a single process, L5 is the global recipe. Process plus recipe is complete alignment. On the alignment recipe: first remember the pair of divisions (SFT teaches format, RL teaches preferences), then remember the two protections (forgetting and monitoring) — with all four things remembered, the alignment recipe stands. If you cannot remember, return to this lesson and re-read. Strike while hot: right after learning find a small thing to practice — fresh methods leave the deepest impression; practicing at once is review plus application in one.</span></p><p><span data-zh="">对齐配方与 L4-03 预训练工程课的呼应：预训练是「学知识」，对齐是「学规矩」——知识让模型有能力，规矩让模型可用。两者缺一不可：有知识没规矩是危险的模型，有规矩没知识是没用的模型。对齐配方与 L5-05 MoE 课的呼应：MoE 是「架构级」的模型设计，对齐是「训练级」的模型调教——架构决定能力上限、对齐决定可用性下限。设计模型时两者都要考虑。对齐配方与 L3-19 实战课的联系：L3 的字符级小模型是「从零训」的玩具，这一课的对齐配方是「在基座上调」的真实流程——玩具练原理、真实学配方，两课从易到难。</span><span data-en="">See also the L4-03 pretraining engineering: pretraining is &#39;learning knowledge&#39;, alignment is &#39;learning the rules&#39; — knowledge gives the model capability, rules make the model usable. Neither can be missing: a model with knowledge but no rules is dangerous; a model with rules but no knowledge is useless. The connection with the L5-05 MoE: MoE is architecture-level model design, alignment is training-level model coaching — architecture determines the capability ceiling, alignment determines the usability floor. Consider both when designing a model. connection between the alignment recipe and the L3-19 hands-on lesson: the L3 character-level small model is a toy trained from scratch, while the alignment recipe in this lesson is a real process tuned on a base — the toy practices principles, the real thing learns the recipe; the two lessons go from easy to hard.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">配方图：基座模型 → SFT（教格式）→ RL（教偏好）→ 对齐模型</span><span data-en="">A recipe diagram: base model → SFT (teach format) → RL (teach preferences) → aligned model</span></p><code><span data-zh="">对齐 = SFT 教格式 + RL 教偏好——先学规矩再学分寸</span><span data-en="">Alignment = SFT teaches format + RL teaches preferences — learn the rules first, then the nuances</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">SFT 与 RL 的分工</span><span data-en="">The division of labor between SFT and RL</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">SFT 与 RL 的分工明确：SFT（监督微调）用「指令-回答」对教格式——让模型学会「用户问、我答、答得有条理」；RL（强化学习）用偏好数据教分寸——让模型学会「哪种答法人类更喜欢」。顺序不能反：先学格式再学分寸，没格式直接谈分寸是空谈。SFT 与 RL 的分工与 L4-05 RLHF 课的呼应：RLHF 课的「奖励模型 + 强化学习 + KL 惩罚」三步，就是这一课 RL 阶段的完整配方——L4 讲「RLHF 怎么做」，L5 讲「RL 在对齐配方里占多少」。SFT 与 RL 的分工与 L4-06 推理模型课的呼应：推理模型的训练是「SFT 打基础 + RL 推上限」——SFT 教推理格式（怎么想），RL 用可验证奖励推推理能力。这一课的分工在推理模型里体现得最清楚。</span><span data-en="">The division of labor between SFT and RL is clear: SFT (supervised fine-tuning) uses instruction-answer pairs to teach format — teaching the model to &#39;user asks, I answer, answer in an orderly way&#39;; RL (reinforcement learning) uses preference data to teach nuances — teaching the model to learn &#39;which answer humans prefer more&#39;. The order cannot be reversed: learn the format first then the nuances; talking about nuances without format is empty talk. This echoes the L4-05 RLHF: the three steps of the RLHF lesson (reward model + reinforcement learning + KL penalty) are the complete recipe of the RL stage in this lesson — L4 covers how to do RLHF, L5 covers how much RL occupies in the alignment recipe. Cross-reference with the L4-06 reasoning model: reasoning model training is SFT building the foundation + RL pushing the ceiling — SFT teaches the reasoning format (how to think), RL pushes reasoning capability with verifiable rewards. The division of labor in this lesson shows most clearly in reasoning models.</span></p><p><span data-zh="">配比的经验：SFT 为主（学会格式），RL 为辅（对齐偏好）。常见做法是 SFT 数据量大（几千到几十万条指令对），RL 数据量小但质量高（几千到几万条偏好对）。RL 不是越多越好——过度 RL 会 reward hacking（模型学会说判分器爱听的话）。配比与 L5-14 数据配方课的呼应：数据配方讲「喂什么」（通用 + 领域 + 合成），对齐配方讲「怎么喂」（SFT 教格式 + RL 教偏好）——喂什么与怎么喂，两课合起来是完整的训练配方。配比与 L4-13 推理引擎课的呼应：不同引擎的模型对齐程度不同——有的对齐好（开箱即用）、有的对齐弱（要自己调）。选型时除了性能与生态，还要看对齐程度：对齐弱的模型要预留对齐预算。</span><span data-en="">The empirical proportion: SFT as the main (learn the format), RL as the auxiliary (align preferences). Common practice is a large SFT dataset (thousands to hundreds of thousands of instruction-answer pairs) and a small but high-quality RL dataset (thousands to tens of thousands of preference pairs). RL is not the more the better — excessive RL leads to reward hacking (the model learns to say what the judge likes to hear). This pairs with the L5-14 data recipe: the data recipe covers what to feed (general + domain + synthetic), the alignment recipe covers how to feed (SFT teaches format + RL teaches preferences) — what to feed and how to feed, together the two lessons make the complete training recipe. See also the L4-13 inference engine: models from different engines have different alignment levels — some are well aligned (ready to use), some weakly aligned (need tuning yourself). When choosing, look at alignment level besides performance and ecosystem: weakly aligned models need an alignment budget reserved.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两道工序：SFT 用指令-回答对教格式，RL 用偏好数据教分寸</span><span data-en="">Two processes: SFT uses instruction-answer pairs to teach format, RL uses preference data to teach nuances</span></p><code><span data-zh="">SFT 教「怎么对话」，RL 教「怎么答得好」——顺序不能反</span><span data-en="">SFT teaches how to converse, RL teaches how to answer well — the order cannot be reversed</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：遗忘怎么发生</span><span data-en="">Hands-on: how forgetting happens</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看灾难性遗忘怎么发生、怎么救。我们模拟一个玩具分数体系：模型在「通用任务」与「对话任务」上的分数。SFT 前通用 0.85、对话 0.30；SFT 后通用掉到 0.62、对话升到 0.80——通用能力掉了 0.23（灾难性遗忘）。再演示两条救法：混入 20% 通用数据救回 0.16，RL 阶段 KL 惩罚防跑偏。演示的教学点：玩具分数体系（0-1 分）是抽象的，真实评测是多维的（知识、推理、安全、格式各一个分）。但「SFT 后通用掉、对话升」的规律在真实评测里同样成立——抽象演示抓住的是规律。演示的可观察细节：混入 20% 通用数据后对话能力基本保持（0.80 没掉）——说明 replay 不是「牺牲对话换通用」，而是「两头都能守住」。20% 的通用数据对对话能力的挤占很小。</span><span data-en="">Now let us see hands-on how catastrophic forgetting happens and how to save it. We simulate a toy score system: the model scores on general tasks and dialogue tasks. Before SFT, general 0.85, dialogue 0.30; after SFT, general drops to 0.62 and dialogue rises to 0.80 — general capability drops 0.23 (catastrophic forgetting). Then demo two ways to save: mixing in 20% general data recovers 0.16, and a KL penalty in the RL stage prevents drift. On the demo: the toy score system (0-1 points) is abstract; real evaluation is multi-dimensional (knowledge, reasoning, safety, format each a score). But the rule that general drops and dialogue rises after SFT holds in real evaluation too — the abstract demo captures the rule. On the demo: after mixing in 20% general data, dialogue capability basically holds (0.80 does not drop) — showing replay is not sacrificing dialogue for general, but holding both. The crowding-out of dialogue capability by 20% general data is small.</span></p><p><span data-zh="">运行代码，看结果：SFT 后通用能力 0.85→0.62（掉 0.23）——这就是灾难性遗忘，因为 SFT 数据分布窄（只有对话），模型把通用知识「忘了」。混入 20% 通用数据后通用能力回升到 0.78（+0.16）——replay 有效。RL 阶段通用能力又掉 0.08（0.78→0.70），偏好对齐升到 0.88——RL 要加 KL 惩罚防跑偏。这一段的动作：跑一遍代码，改改混入比例看回升多少。演示与 L4-19 回归测试课的呼应：SFT 前后对比通用与对话双指标，就是回归测试在训练里的应用——改动（SFT）前后跑同一套指标，掉了指针要解释。对齐配方里的每次调整都该过这道关。演示与 L5-10 设计练习课的呼应：设计模型时就要预留对齐预算——基座选好了、数据配好了，还要留 SFT 与 RL 的时间与数据。对齐不是「训完再想」，是设计阶段就规划好的。</span><span data-en="">Run the code and look at the results: after SFT general capability 0.85→0.62 (drops 0.23) — this is catastrophic forgetting, because the SFT data distribution is narrow (dialogue only), the model &#39;forgets&#39; general knowledge. After mixing in 20% general data, general capability recovers to 0.78 (+0.16) — replay works. In the RL stage, general capability drops another 0.08 (0.78→0.70) while preference alignment rises to 0.88 — RL needs a KL penalty to prevent drift. The action for this segment: run the code once, then change the mixing proportion to see how much recovery it brings. The connection with the L4-19 regression testing: comparing general and dialogue dual metrics before and after SFT is the application of regression testing to training — run the same metrics before and after a change (SFT); if a pointer drops, explain it. Every adjustment in the alignment recipe should pass this gate. This echoes the L5-10 design exercise: when designing a model, reserve an alignment budget — the base is chosen, the data is allocated, but time and data for SFT and RL must still be reserved. Alignment is not something to think about after training; it is planned at the design stage.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code>import numpy as np
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<section class="course-hero">
+<div class="kicker">L5-15 · L5 · Model design and research</div>
+<h1>Alignment recipe: the proportion of SFT and RL, and forgetting</h1>
+<p class="deck">After the data is allocated, you must also teach correctly. This lesson covers the alignment recipe: the proportion of SFT and RL (learn the format first, then align preferences), the causes and mitigation of catastrophic forgetting (mixing in general data, KL penalties) — plus a toy demo of how forgetting happens and how to save it.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">L5 · Model design and research</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚖</span> Why the alignment recipe matters</h2></header>
+<div class="ch-body"><p>After the data is allocated, you must also teach correctly. The base model can predict the next character, but cannot converse or answer according to human preferences — alignment teaches it how to converse and answer well. The alignment recipe is the fourth group of model production: SFT teaches format, RL teaches preferences, and forgetting must be prevented in between. This lesson covers the division of labor and recipe of alignment. This pairs with the L4-04 SFT: L4 covers how to do SFT (data funnel, quality control), L5 covers how to proportion SFT and RL — L4 is the operation of a single process, L5 is the global recipe. Process plus recipe is complete alignment. On the alignment recipe: first remember the pair of divisions (SFT teaches format, RL teaches preferences), then remember the two protections (forgetting and monitoring) — with all four things remembered, the alignment recipe stands. If you cannot remember, return to this lesson and re-read. Strike while hot: right after learning find a small thing to practice — fresh methods leave the deepest impression; practicing at once is review plus application in one.</p><p>See also the L4-03 pretraining engineering: pretraining is 'learning knowledge', alignment is 'learning the rules' — knowledge gives the model capability, rules make the model usable. Neither can be missing: a model with knowledge but no rules is dangerous; a model with rules but no knowledge is useless. The connection with the L5-05 MoE: MoE is architecture-level model design, alignment is training-level model coaching — architecture determines the capability ceiling, alignment determines the usability floor. Consider both when designing a model. connection between the alignment recipe and the L3-19 hands-on lesson: the L3 character-level small model is a toy trained from scratch, while the alignment recipe in this lesson is a real process tuned on a base — the toy practices principles, the real thing learns the recipe; the two lessons go from easy to hard.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A recipe diagram: base model → SFT (teach format) → RL (teach preferences) → aligned model</p><code>Alignment = SFT teaches format + RL teaches preferences — learn the rules first, then the nuances</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> The division of labor between SFT and RL</h2></header>
+<div class="ch-body"><p>The division of labor between SFT and RL is clear: SFT (supervised fine-tuning) uses instruction-answer pairs to teach format — teaching the model to 'user asks, I answer, answer in an orderly way'; RL (reinforcement learning) uses preference data to teach nuances — teaching the model to learn 'which answer humans prefer more'. The order cannot be reversed: learn the format first then the nuances; talking about nuances without format is empty talk. This echoes the L4-05 RLHF: the three steps of the RLHF lesson (reward model + reinforcement learning + KL penalty) are the complete recipe of the RL stage in this lesson — L4 covers how to do RLHF, L5 covers how much RL occupies in the alignment recipe. Cross-reference with the L4-06 reasoning model: reasoning model training is SFT building the foundation + RL pushing the ceiling — SFT teaches the reasoning format (how to think), RL pushes reasoning capability with verifiable rewards. The division of labor in this lesson shows most clearly in reasoning models.</p><p>The empirical proportion: SFT as the main (learn the format), RL as the auxiliary (align preferences). Common practice is a large SFT dataset (thousands to hundreds of thousands of instruction-answer pairs) and a small but high-quality RL dataset (thousands to tens of thousands of preference pairs). RL is not the more the better — excessive RL leads to reward hacking (the model learns to say what the judge likes to hear). This pairs with the L5-14 data recipe: the data recipe covers what to feed (general + domain + synthetic), the alignment recipe covers how to feed (SFT teaches format + RL teaches preferences) — what to feed and how to feed, together the two lessons make the complete training recipe. See also the L4-13 inference engine: models from different engines have different alignment levels — some are well aligned (ready to use), some weakly aligned (need tuning yourself). When choosing, look at alignment level besides performance and ecosystem: weakly aligned models need an alignment budget reserved.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Two processes: SFT uses instruction-answer pairs to teach format, RL uses preference data to teach nuances</p><code>SFT teaches how to converse, RL teaches how to answer well — the order cannot be reversed</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: how forgetting happens</h2></header>
+<div class="ch-body"><p>Now let us see hands-on how catastrophic forgetting happens and how to save it. We simulate a toy score system: the model scores on general tasks and dialogue tasks. Before SFT, general 0.85, dialogue 0.30; after SFT, general drops to 0.62 and dialogue rises to 0.80 — general capability drops 0.23 (catastrophic forgetting). Then demo two ways to save: mixing in 20% general data recovers 0.16, and a KL penalty in the RL stage prevents drift. On the demo: the toy score system (0-1 points) is abstract; real evaluation is multi-dimensional (knowledge, reasoning, safety, format each a score). But the rule that general drops and dialogue rises after SFT holds in real evaluation too — the abstract demo captures the rule. On the demo: after mixing in 20% general data, dialogue capability basically holds (0.80 does not drop) — showing replay is not sacrificing dialogue for general, but holding both. The crowding-out of dialogue capability by 20% general data is small.</p><p>Run the code and look at the results: after SFT general capability 0.85→0.62 (drops 0.23) — this is catastrophic forgetting, because the SFT data distribution is narrow (dialogue only), the model 'forgets' general knowledge. After mixing in 20% general data, general capability recovers to 0.78 (+0.16) — replay works. In the RL stage, general capability drops another 0.08 (0.78→0.70) while preference alignment rises to 0.88 — RL needs a KL penalty to prevent drift. The action for this segment: run the code once, then change the mixing proportion to see how much recovery it brings. The connection with the L4-19 regression testing: comparing general and dialogue dual metrics before and after SFT is the application of regression testing to training — run the same metrics before and after a change (SFT); if a pointer drops, explain it. Every adjustment in the alignment recipe should pass this gate. This echoes the L5-10 design exercise: when designing a model, reserve an alignment budget — the base is chosen, the data is allocated, but time and data for SFT and RL must still be reserved. Alignment is not something to think about after training; it is planned at the design stage.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
 
 rng = np.random.default_rng(7)
 
@@ -248,14 +242,14 @@ rng = np.random.default_rng(7)
 # 玩具：两个阶段各调多少数据
 
 stages = [
-    (&quot;只 SFT&quot;, 100, 0),      # 全 SFT
-    (&quot;SFT 80% + RL 20%&quot;, 80, 20),
-    (&quot;SFT 50% + RL 50%&quot;, 50, 50),
-    (&quot;SFT 20% + RL 80%&quot;, 20, 80),
+    ("只 SFT", 100, 0),      # 全 SFT
+    ("SFT 80% + RL 20%", 80, 20),
+    ("SFT 50% + RL 50%", 50, 50),
+    ("SFT 20% + RL 80%", 20, 80),
 ]
-print(&quot;=== SFT 与 RL 配比 ===&quot;)
+print("=== SFT 与 RL 配比 ===")
 for name, s, r in stages:
-    print(f&quot;  {name}: SFT {s} / RL {r}&quot;)
+    print(f"  {name}: SFT {s} / RL {r}")
 
 # 2) 灾难性遗忘：SFT 后通用能力掉多少
 # 玩具：模型在「通用任务」与「对话任务」上的分数
@@ -267,31 +261,31 @@ before_chat = 0.30      # 对话能力（还不会聊天）
 after_general = 0.62    # 通用能力掉了 0.23（灾难性遗忘）
 after_chat = 0.80       # 对话能力上来了
 
-print(f&quot;\n=== 灾难性遗忘（SFT 前后）===&quot;)
-print(f&quot;  通用能力: {before_general:.2f} -&gt; {after_general:.2f}（掉 {before_general-after_general:.2f}）&quot;)
-print(f&quot;  对话能力: {before_chat:.2f} -&gt; {after_chat:.2f}（升 {after_chat-before_chat:.2f}）&quot;)
+print(f"\n=== 灾难性遗忘（SFT 前后）===")
+print(f"  通用能力: {before_general:.2f} -&gt; {after_general:.2f}（掉 {before_general-after_general:.2f}）")
+print(f"  对话能力: {before_chat:.2f} -&gt; {after_chat:.2f}（升 {after_chat-before_chat:.2f}）")
 
 # 3) 缓解：混入通用数据（replay）
 # 在 SFT 数据里混 20% 通用任务数据，保住通用能力
 mixed_general = 0.78    # 混入 replay 后通用能力回到 0.78
-print(f&quot;\n=== 缓解灾难性遗忘（混入 20% 通用数据）===&quot;)
-print(f&quot;  通用能力: {after_general:.2f} -&gt; {mixed_general:.2f}（回升 {mixed_general-after_general:.2f}）&quot;)
-print(f&quot;  对话能力: {after_chat:.2f}（基本保持）&quot;)
+print(f"\n=== 缓解灾难性遗忘（混入 20% 通用数据）===")
+print(f"  通用能力: {after_general:.2f} -&gt; {mixed_general:.2f}（回升 {mixed_general-after_general:.2f}）")
+print(f"  对话能力: {after_chat:.2f}（基本保持）")
 
 # 4) RL 阶段的遗忘风险
 # RL 只优化偏好，可能过度优化（reward hacking）导致通用能力再掉
 rl_general = 0.70       # RL 后通用能力又掉一点
 rl_pref = 0.88          # 偏好对齐度升
-print(f&quot;\n=== RL 阶段风险 ===&quot;)
-print(f&quot;  通用能力: {mixed_general:.2f} -&gt; {rl_general:.2f}（再掉 {mixed_general-rl_general:.2f}）&quot;)
-print(f&quot;  偏好对齐: {after_chat:.2f} -&gt; {rl_pref:.2f}（升 {rl_pref-after_chat:.2f}）&quot;)
-print(f&quot;  教训: RL 要加 KL 惩罚防跑偏（见 L4-05）&quot;)
+print(f"\n=== RL 阶段风险 ===")
+print(f"  通用能力: {mixed_general:.2f} -&gt; {rl_general:.2f}（再掉 {mixed_general-rl_general:.2f}）")
+print(f"  偏好对齐: {after_chat:.2f} -&gt; {rl_pref:.2f}（升 {rl_pref-after_chat:.2f}）")
+print(f"  教训: RL 要加 KL 惩罚防跑偏（见 L4-05）")
 
 # 5) 配比决策：SFT 与 RL 各占多少 + 遗忘监控
-print(f&quot;\n=== 对齐配方决策 ===&quot;)
-print(f&quot;  SFT 为主（学会格式），RL 为辅（对齐偏好）&quot;)
-print(f&quot;  SFT 混 20% 通用数据防遗忘，RL 加 KL 惩罚防跑偏&quot;)
-print(f&quot;  上线前监控通用 + 对话双指标，防顾此失彼&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== SFT 与 RL 配比 ===
+print(f"\n=== 对齐配方决策 ===")
+print(f"  SFT 为主（学会格式），RL 为辅（对齐偏好）")
+print(f"  SFT 混 20% 通用数据防遗忘，RL 加 KL 惩罚防跑偏")
+print(f"  上线前监控通用 + 对话双指标，防顾此失彼")</code></pre><div class="code-expected"><b>Expected output</b><code>=== SFT 与 RL 配比 ===
   只 SFT: SFT 100 / RL 0
   SFT 80% + RL 20%: SFT 80 / RL 20
   SFT 50% + RL 50%: SFT 50 / RL 50
@@ -314,61 +308,56 @@ print(f&quot;  上线前监控通用 + 对话双指标，防顾此失彼&quot;)<
   SFT 为主（学会格式），RL 为辅（对齐偏好）
   SFT 混 20% 通用数据防遗忘，RL 加 KL 惩罚防跑偏
   上线前监控通用 + 对话双指标，防顾此失彼</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">柱状图：SFT 前通用 0.85 对话 0.30，SFT 后通用 0.62 对话 0.80——通用掉、对话升</span><span data-en="">A bar chart: before SFT general 0.85 dialogue 0.30, after SFT general 0.62 dialogue 0.80 — general drops, dialogue rises</span></p><code><span data-zh="">灾难性遗忘：SFT 后通用能力掉 0.23——训练分布窄了</span><span data-en="">Catastrophic forgetting: general capability drops 0.23 after SFT — the training distribution narrows</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">缓解遗忘：混入与惩罚</span><span data-en="">Mitigating forgetting: mixing and penalties</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">缓解遗忘的第一条：混入通用数据（replay）。SFT 数据里混 10-30% 的通用任务数据（知识问答、摘要、翻译），让模型在学对话的同时「复习」通用能力。比例太低救不回，太高拖慢对话能力——20% 是常见平衡点。缓解遗忘的第一条与 L4-07 领域适配课的呼应：L4 讲「继续预训练要混通用数据防遗忘」——那是基座层的遗忘防护，这一课是 SFT 层的遗忘防护。同一思想（replay），不同层。缓解遗忘的第一条与 L5-13 蒸馏课的呼应：蒸馏也能防遗忘——教师模型的通用能力通过软目标传给学生，学生不会只学窄分布。蒸馏是「用教师防遗忘」，replay 是「用数据防遗忘」。</span><span data-en="">The first way to mitigate forgetting: mix in general data (replay). Mix 10-30% general task data (knowledge Q&amp;A, summarization, translation) into the SFT data, letting the model &#39;review&#39; general capability while learning dialogue. The proportion is too low to recover, too high slows dialogue capability — 20% is the common balance point. Cross-reference with the L4-07 domain adaptation: L4 covers continued pretraining mixing general data to prevent forgetting — that is base-layer forgetting protection, this lesson is SFT-layer forgetting protection. The same idea (replay), different layers. This pairs with the L5-13 distillation: distillation can also prevent forgetting — the teacher model general capability is passed to the student through soft targets, so the student does not learn only the narrow distribution. Distillation is preventing forgetting with the teacher, replay is preventing forgetting with data.</span></p><p><span data-zh="">缓解遗忘的第二条：KL 惩罚（防 RL 跑偏）。RL 阶段模型为了拿高奖励，可能偏离原始模型太远（学会说判分器爱听的话、丢失通用能力）。KL 惩罚衡量「新策略与旧策略的分布差」，差太大就扣分——把模型拉回安全区。这是 L4-05 RLHF 课的 KL 惩罚在对齐配方里的应用。缓解遗忘的第二条与 L4-05 KL 惩罚课的呼应：L4 讲「KL 惩罚防奖励黑客」，这一课讲「KL 惩罚防遗忘」——同一个惩罚项，两个作用：防跑偏（不说判分器爱听的话）+ 防遗忘（不丢通用能力）。缓解遗忘的第二条与 L4-05 DPO 课的呼应：DPO 用偏好对直接算损失，不需要奖励模型——DPO 的 KL 约束同样防遗忘。两代对齐方法（RLHF 与 DPO）在防遗忘上思路一致。</span><span data-en="">The second way to mitigate forgetting: KL penalty (prevent RL drift). In the RL stage, the model may drift too far from the original model to get high rewards (learning to say what the judge likes to hear, losing general capability). The KL penalty measures &#39;the distribution difference between the new policy and the old policy&#39;, deducting points when the difference is too large — pulling the model back to a safe zone. This is the application of the KL penalty from the L4-05 RLHF lesson to the alignment recipe. See also the L4-05 KL penalty: L4 covers KL penalty preventing reward hacking, this lesson covers KL penalty preventing forgetting — the same penalty term, two effects: preventing drift (not saying what the judge likes to hear) + preventing forgetting (not losing general capability). The connection with the L4-05 DPO: DPO uses preference pairs to compute loss directly, without a reward model — the KL constraint of DPO also prevents forgetting. The two generations of alignment methods (RLHF and DPO) share the same idea on preventing forgetting.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两条救法：SFT 数据里混 20% 通用数据（replay）、RL 阶段加 KL 惩罚（防跑偏）</span><span data-en="">Two ways to save: mix 20% general data in SFT data (replay), add a KL penalty in the RL stage (prevent drift)</span></p><code><span data-zh="">混入通用数据救 SFT 遗忘，KL 惩罚防 RL 跑偏</span><span data-en="">Mixing in general data saves SFT forgetting, KL penalty prevents RL drift</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">配比与监控</span><span data-en="">Proportions and monitoring</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">配比与监控是对齐配方的落地。上线前必须监控双指标：通用能力（知识问答、推理）与对话能力（指令遵循、偏好对齐）。只盯对话能力，通用能力悄悄掉了；只盯通用能力，对话能力上不去——两条曲线都要守。配比与 L5-11 超参数课的呼应：SFT 用大学习率会破坏基座（L4-04 讲过 1e-5 到 5e-5），RL 用大学习率会 reward hacking——配比之外，每个阶段的超参数也要按阶段调。配比与 L4-20 结段自测课的呼应：结段自测的「毕业清单」里，对齐配方是部署链路的隐藏环节——模型上线前没对齐好，用户第一波反馈就是「答非所问」。对齐质量决定首波口碑。</span><span data-en="">Proportions and monitoring are the implementation of the alignment recipe. Before launch, dual metrics must be monitored: general capability (knowledge Q&amp;A, reasoning) and dialogue capability (instruction following, preference alignment). Watching only dialogue capability means general capability quietly drops; watching only general capability means dialogue capability cannot rise — both curves must be held. This echoes the L5-11 hyperparameter: SFT with a large learning rate destroys the base (L4-04 covered 1e-5 to 5e-5), RL with a large learning rate leads to reward hacking — beyond proportions, hyperparameters of each stage must also be tuned by stage. Cross-reference with the L4-20 end-of-section self-test: in the graduation checklist of the self-test, the alignment recipe is a hidden link of the deployment chain — if the model is not aligned before launch, the first wave of user feedback is answers that do not match the questions. Alignment quality determines the first-wave reputation.</span></p><p><span data-zh="">监控与 L4-19 可观测性课的呼应：双指标监控就是可观测性在评测里的应用——每次改动（加数据、调比例、换模型）都跑双指标，掉了指针就回滚。对齐配方的每一次调整，都要有双指标数据支撑。监控与 L4-18 评测集课的呼应：双指标监控要固定评测集——每次改动跑同一套题，分数才可比。评测集变了（换题、加题），历史分数就不可比了，要重新建基线。监控与 L5-12 训练稳定性课的呼应：双指标监控的「掉指针就回滚」与训练稳定性的「spike 就回滚 checkpoint」是同一思想——改动有风险，回滚是保险。对齐配方里回滚的粒度是「一次调整」。</span><span data-en="">This pairs with the L4-19 observability: dual-metric monitoring is the application of observability to evaluation — every change (adding data, adjusting proportions, switching models) runs dual metrics; if a pointer drops, roll back. Every adjustment of the alignment recipe must be backed by dual-metric data. See also the L4-18 evaluation set: dual-metric monitoring needs a fixed evaluation set — run the same questions for every change so scores are comparable. If the evaluation set changes (new questions, added questions), historical scores become incomparable and a new baseline must be built. The connection with the L5-12 training stability: dual-metric monitoring roll-back-on-drop is the same idea as training stability roll-back-to-checkpoint-on-spike — changes are risky, roll-back is insurance. In the alignment recipe, the granularity of roll-back is one adjustment.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">监控图：通用能力曲线与对话能力曲线——上线前两条都不能掉</span><span data-en="">A monitoring chart: general capability curve and dialogue capability curve — neither can drop before launch</span></p><code><span data-zh="">上线前监控通用 + 对话双指标，防顾此失彼</span><span data-en="">Monitor general + dialogue dual metrics before launch — prevent losing one while chasing the other</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and next step</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">这一课我们走完了对齐配方。先问三个收束问题。第一：SFT 与 RL 分工？答案是——SFT 教格式（怎么对话）、RL 教偏好（怎么答好），先 SFT 后 RL。第二：遗忘怎么救？答案是——混入 10-30% 通用数据（replay）救 SFT 遗忘、KL 惩罚防 RL 跑偏。第三：双指标怎么监控？答案是——通用与对话两条曲线都要守，每次改动都跑。三问的深层价值：对齐配方把「对齐」从玄学变成工程——SFT 配比、遗忘防护、双指标监控，三件事都是可操作、可验证的。对齐不再是「调着玩」，而是有配方有监控的工程流程。三问的学习建议：把对齐配方与 L4 训练线串起来记——L4 讲「怎么做」（SFT 怎么做、RLHF 怎么做），L5 讲「怎么配」（配比多少、怎么防遗忘）。做法加配法，才是完整的对齐知识。</span><span data-en="">This lesson walked through the alignment recipe. First, three wrap-up questions. Question one: the SFT-RL division of labor? Answer — SFT teaches format (how to converse), RL teaches preferences (how to answer well), SFT first then RL. Question two: how to save forgetting? Answer — mix in 10-30% general data (replay) to save SFT forgetting, KL penalty to prevent RL drift. Question three: how to monitor dual metrics? Answer — both general and dialogue curves must be held; run them for every change. The deep value of the three questions: the alignment recipe turns alignment from mysticism into engineering — SFT proportion, forgetting protection, dual-metric monitoring; all three things are operable and verifiable. Alignment is no longer tuning for fun but an engineering process with a recipe and monitoring. On the three questions: memorize the alignment recipe alongside the L4 training line — L4 covers how to do (how to do SFT, how to do RLHF), L5 covers how to allocate (how much proportion, how to prevent forgetting). Doing plus allocating is complete alignment knowledge.</span></p><p><span data-zh="">再往前看一步。对齐配方解决「怎么教」，下一课讲复现一个结果：从论文到代码到数字对上——把 L5 前 15 课的知识串起来，做一次完整的复现。这是 L5 训练配方组的收官课。对齐配方，未来趋势：对齐正在从「事后修补」走向「训练中内置」——预训练阶段就开始注入安全数据、偏好信号。对齐不再是最后一道工序，而是贯穿全程的理念。对齐配方与 L5-16 复现课的预告：下一课把 L5 前 15 课串起来做一次完整复现——从读论文到写代码到数字对上。对齐配方的知识会在复现里被反复用到：数据配方、训练配方、评测配方。对齐配方的收束是「数据配比、阶段节奏、评估闭环」三件：配比定方向、节奏定顺序、评估定质量。三件配齐，对齐不是「调出来的运气」而是「配出来的工程」——工程化才是对齐的终局。</span><span data-en="">One step further: the alignment recipe solves how to teach; the next lesson covers reproducing a result: from paper to code to matching numbers — stringing together the knowledge of the first 15 L5 lessons, doing a complete reproduction. This is the capstone lesson of the L5 training recipe group. On the alignment recipe: alignment is moving from post-hoc patching to built-in during training — safety data and preference signals are injected from the pretraining stage. Alignment is no longer the last process but a philosophy running through the whole way. Preview of the alignment recipe with the L5-16 reproduction lesson: the next lesson strings together the first 15 L5 lessons for a complete reproduction — from reading papers to writing code to matching numbers. The knowledge of the alignment recipe will be used repeatedly in reproduction: data recipe, training recipe, evaluation recipe.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个问题卡片：SFT 与 RL 分工、遗忘怎么救、双指标怎么监控</span><span data-en="">Three question cards: the SFT-RL division of labor, how to save forgetting, how to monitor dual metrics</span></p><code><span data-zh="">收束三问 + 预告：下一课复现一个结果</span><span data-en="">Three wrap-up questions + preview: the next lesson, reproducing a result</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">先 RL 后 SFT，直接对齐偏好更高效。</span><span data-en="">RL first then SFT — aligning preferences directly is more efficient.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不行。没学会对话格式（SFT）直接谈偏好（RL），模型不知道「怎么答」，RL 的奖励信号无从优化。顺序是 SFT 教格式、RL 教分寸。</span><span data-en="">No. Without learning the dialogue format (SFT), talking about preferences (RL) directly means the model does not know how to answer, and the RL reward signal has nothing to optimize. The order is SFT teaches format, RL teaches nuances.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">灾难性遗忘是模型坏了，没法救。</span><span data-en="">Catastrophic forgetting means the model is broken — it cannot be saved.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">能救。混入 10-30% 通用数据（replay）让模型复习通用能力，SFT 后通用能力能回升大半。遗忘是分布窄的问题，不是模型坏。</span><span data-en="">It can be saved. Mixing in 10-30% general data (replay) lets the model review general capability; general capability after SFT can recover most of the way. Forgetting is a distribution-narrowing problem, not a broken model.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">RL 阶段 RL 越多越好，对齐越彻底。</span><span data-en="">The more RL the better in the RL stage — the more thorough the alignment.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。过度 RL 会 reward hacking——模型学会说判分器爱听的话、丢失通用能力。RL 要加 KL 惩罚防跑偏，上线前双指标监控。</span><span data-en="">No. Excessive RL leads to reward hacking — the model learns to say what the judge likes to hear, losing general capability. RL needs a KL penalty to prevent drift, and dual-metric monitoring before launch.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>The SFT-RL division of labor: SFT teaches format (how to converse), RL teaches preferences (how to answer well), SFT first then RL.</li><li>Catastrophic forgetting: general capability drops after SFT; mixing in 10-30% general data (replay) can save it; RL adds a KL penalty to prevent drift.</li><li>Monitor general + dialogue dual metrics before launch — prevent losing one while chasing the other; every change must be backed by dual-metric data.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/"><span data-zh="">词条：SFT（监督微调）</span><span data-en="">Term: SFT (supervised fine-tuning)</span></a></li><li><a href="https://learn.specul.com/term/RLHF%EF%BC%88%E4%BA%BA%E7%B1%BB%E5%8F%8D%E9%A6%88%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%EF%BC%89/"><span data-zh="">词条：RLHF（人类反馈强化学习）</span><span data-en="">Term: RLHF (reinforcement learning from human feedback)</span></a></li><li><a href="https://learn.specul.com/term/%E5%81%8F%E5%A5%BD%E5%AF%B9%E9%BD%90/"><span data-zh="">词条：偏好对齐</span><span data-en="">Term: Preference alignment</span></a></li><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/"><span data-zh="">词条：训练三阶段</span><span data-en="">Term: Three training stages</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener"><span data-zh="">Training language models to follow instructions with human feedback（InstructGPT）</span><span data-en="">Training language models to follow instructions with human feedback</span></a><small>arXiv:2203.02155 · 论文</small></li><li><a href="https://arxiv.org/abs/1612.00796" rel="noopener"><span data-zh="">Overcoming catastrophic forgetting in neural networks</span><span data-en="">Overcoming catastrophic forgetting in neural networks</span></a><small>arXiv:1612.00796 · 论文</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../data-recipe/"><span>← Previous</span><b>Data recipe: mixing, synthesis, and the data flywheel</b></a>
-    <a class="next" href="../reproducing-a-result/"><span>Next →</span><b>Reproducing a result: from paper to code to matching numbers</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说清 SFT 与 RL 的分工：SFT 教格式（怎么对话），RL 教偏好（怎么答得好），先 SFT 后 RL。</span><span data-en="">Explain the division of labor between SFT and RL: SFT teaches the format (how to converse), RL teaches preferences (how to answer well), SFT first then RL.</span></li><li><span data-zh="">说清灾难性遗忘：SFT 后通用能力掉，因为训练分布窄了——混入通用数据（replay）能缓解。</span><span data-en="">Explain catastrophic forgetting: general capability drops after SFT because the training distribution narrows — mixing in general data (replay) can mitigate it.</span></li><li><span data-zh="">说清 RL 的风险：过度优化偏好会 reward hacking，KL 惩罚防跑偏；上线前监控通用与对话双指标。</span><span data-en="">Explain the risks of RL: over-optimizing preferences leads to reward hacking, KL penalties prevent drifting; monitor general and dialogue dual metrics before launch.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/" rel="noopener"><span data-zh="">SFT（监督微调）</span><span data-en="">SFT (supervised fine-tuning)</span></a><small><span data-zh="">用「指令-回答」对微调模型，教它对话格式与任务能力。</span><span data-en="">Fine-tuning a model with instruction-answer pairs, teaching it the dialogue format and task capability.</span></small></li><li><a href="https://learn.specul.com/term/RLHF%EF%BC%88%E4%BA%BA%E7%B1%BB%E5%8F%8D%E9%A6%88%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%EF%BC%89/" rel="noopener"><span data-zh="">RLHF（人类反馈强化学习）</span><span data-en="">RLHF (reinforcement learning from human feedback)</span></a><small><span data-zh="">用人类偏好训练奖励模型，再用强化学习对齐模型——教「答得好」。</span><span data-en="">Using human preferences to train a reward model, then using reinforcement learning to align the model — teaching to answer well.</span></small></li><li><a href="https://learn.specul.com/term/%E5%81%8F%E5%A5%BD%E5%AF%B9%E9%BD%90/" rel="noopener"><span data-zh="">偏好对齐</span><span data-en="">Preference alignment</span></a><small><span data-zh="">让模型的输出符合人类偏好（有用、无害、诚实）的训练目标。</span><span data-en="">A training goal that makes model output conform to human preferences (helpful, harmless, honest).</span></small></li><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/" rel="noopener"><span data-zh="">训练三阶段</span><span data-en="">Three training stages</span></a><small><span data-zh="">预训练 → SFT → 对齐（RLHF/DPO）——模型生产的三道工序。</span><span data-en="">Pretraining → SFT → alignment (RLHF/DPO) — the three processes of model production.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">对齐配方为什么重要</span><span data-en="">Why the alignment recipe matters</span></a><a href="#s1"><i>02</i><span data-zh="">SFT 与 RL 的分工</span><span data-en="">The division of labor between SFT and RL</span></a><a href="#s2"><i>03</i><span data-zh="">动手：遗忘怎么发生</span><span data-en="">Hands-on: how forgetting happens</span></a><a href="#s3"><i>04</i><span data-zh="">缓解遗忘：混入与惩罚</span><span data-en="">Mitigating forgetting: mixing and penalties</span></a><a href="#s4"><i>05</i><span data-zh="">配比与监控</span><span data-en="">Proportions and monitoring</span></a><a href="#s5"><i>06</i><span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and next step</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L5-15">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A bar chart: before SFT general 0.85 dialogue 0.30, after SFT general 0.62 dialogue 0.80 — general drops, dialogue rises</p><code>Catastrophic forgetting: general capability drops 0.23 after SFT — the training distribution narrows</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Mitigating forgetting: mixing and penalties</h2></header>
+<div class="ch-body"><p>The first way to mitigate forgetting: mix in general data (replay). Mix 10-30% general task data (knowledge Q&amp;A, summarization, translation) into the SFT data, letting the model 'review' general capability while learning dialogue. The proportion is too low to recover, too high slows dialogue capability — 20% is the common balance point. Cross-reference with the L4-07 domain adaptation: L4 covers continued pretraining mixing general data to prevent forgetting — that is base-layer forgetting protection, this lesson is SFT-layer forgetting protection. The same idea (replay), different layers. This pairs with the L5-13 distillation: distillation can also prevent forgetting — the teacher model general capability is passed to the student through soft targets, so the student does not learn only the narrow distribution. Distillation is preventing forgetting with the teacher, replay is preventing forgetting with data.</p><p>The second way to mitigate forgetting: KL penalty (prevent RL drift). In the RL stage, the model may drift too far from the original model to get high rewards (learning to say what the judge likes to hear, losing general capability). The KL penalty measures 'the distribution difference between the new policy and the old policy', deducting points when the difference is too large — pulling the model back to a safe zone. This is the application of the KL penalty from the L4-05 RLHF lesson to the alignment recipe. See also the L4-05 KL penalty: L4 covers KL penalty preventing reward hacking, this lesson covers KL penalty preventing forgetting — the same penalty term, two effects: preventing drift (not saying what the judge likes to hear) + preventing forgetting (not losing general capability). The connection with the L4-05 DPO: DPO uses preference pairs to compute loss directly, without a reward model — the KL constraint of DPO also prevents forgetting. The two generations of alignment methods (RLHF and DPO) share the same idea on preventing forgetting.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Two ways to save: mix 20% general data in SFT data (replay), add a KL penalty in the RL stage (prevent drift)</p><code>Mixing in general data saves SFT forgetting, KL penalty prevents RL drift</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> Proportions and monitoring</h2></header>
+<div class="ch-body"><p>Proportions and monitoring are the implementation of the alignment recipe. Before launch, dual metrics must be monitored: general capability (knowledge Q&amp;A, reasoning) and dialogue capability (instruction following, preference alignment). Watching only dialogue capability means general capability quietly drops; watching only general capability means dialogue capability cannot rise — both curves must be held. This echoes the L5-11 hyperparameter: SFT with a large learning rate destroys the base (L4-04 covered 1e-5 to 5e-5), RL with a large learning rate leads to reward hacking — beyond proportions, hyperparameters of each stage must also be tuned by stage. Cross-reference with the L4-20 end-of-section self-test: in the graduation checklist of the self-test, the alignment recipe is a hidden link of the deployment chain — if the model is not aligned before launch, the first wave of user feedback is answers that do not match the questions. Alignment quality determines the first-wave reputation.</p><p>This pairs with the L4-19 observability: dual-metric monitoring is the application of observability to evaluation — every change (adding data, adjusting proportions, switching models) runs dual metrics; if a pointer drops, roll back. Every adjustment of the alignment recipe must be backed by dual-metric data. See also the L4-18 evaluation set: dual-metric monitoring needs a fixed evaluation set — run the same questions for every change so scores are comparable. If the evaluation set changes (new questions, added questions), historical scores become incomparable and a new baseline must be built. The connection with the L5-12 training stability: dual-metric monitoring roll-back-on-drop is the same idea as training stability roll-back-to-checkpoint-on-spike — changes are risky, roll-back is insurance. In the alignment recipe, the granularity of roll-back is one adjustment.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A monitoring chart: general capability curve and dialogue capability curve — neither can drop before launch</p><code>Monitor general + dialogue dual metrics before launch — prevent losing one while chasing the other</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: three questions and next step</h2></header>
+<div class="ch-body"><p>This lesson walked through the alignment recipe. First, three wrap-up questions. Question one: the SFT-RL division of labor? Answer — SFT teaches format (how to converse), RL teaches preferences (how to answer well), SFT first then RL. Question two: how to save forgetting? Answer — mix in 10-30% general data (replay) to save SFT forgetting, KL penalty to prevent RL drift. Question three: how to monitor dual metrics? Answer — both general and dialogue curves must be held; run them for every change. The deep value of the three questions: the alignment recipe turns alignment from mysticism into engineering — SFT proportion, forgetting protection, dual-metric monitoring; all three things are operable and verifiable. Alignment is no longer tuning for fun but an engineering process with a recipe and monitoring. On the three questions: memorize the alignment recipe alongside the L4 training line — L4 covers how to do (how to do SFT, how to do RLHF), L5 covers how to allocate (how much proportion, how to prevent forgetting). Doing plus allocating is complete alignment knowledge.</p><p>One step further: the alignment recipe solves how to teach; the next lesson covers reproducing a result: from paper to code to matching numbers — stringing together the knowledge of the first 15 L5 lessons, doing a complete reproduction. This is the capstone lesson of the L5 training recipe group. On the alignment recipe: alignment is moving from post-hoc patching to built-in during training — safety data and preference signals are injected from the pretraining stage. Alignment is no longer the last process but a philosophy running through the whole way. Preview of the alignment recipe with the L5-16 reproduction lesson: the next lesson strings together the first 15 L5 lessons for a complete reproduction — from reading papers to writing code to matching numbers. The knowledge of the alignment recipe will be used repeatedly in reproduction: data recipe, training recipe, evaluation recipe.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three question cards: the SFT-RL division of labor, how to save forgetting, how to monitor dual metrics</p><code>Three wrap-up questions + preview: the next lesson, reproducing a result</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× RL first then SFT — aligning preferences directly is more efficient.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Without learning the dialogue format (SFT), talking about preferences (RL) directly means the model does not know how to answer, and the RL reward signal has nothing to optimize. The order is SFT teaches format, RL teaches nuances.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Catastrophic forgetting means the model is broken — it cannot be saved.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>It can be saved. Mixing in 10-30% general data (replay) lets the model review general capability; general capability after SFT can recover most of the way. Forgetting is a distribution-narrowing problem, not a broken model.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The more RL the better in the RL stage — the more thorough the alignment.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Excessive RL leads to reward hacking — the model learns to say what the judge likes to hear, losing general capability. RL needs a KL penalty to prevent drift, and dual-metric monitoring before launch.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>SFT 与 RL 分工：SFT 教格式（怎么对话）、RL 教偏好（怎么答好），先 SFT 后 RL。</li><li>灾难性遗忘：SFT 后通用能力掉，混入 10-30% 通用数据（replay）能救；RL 加 KL 惩罚防跑偏。</li><li>上线前监控通用 + 对话双指标，防顾此失彼——每次改动都要有双指标数据支撑。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/">Term: SFT (supervised fine-tuning)</a></li><li><a href="https://learn.specul.com/en/term/RLHF%EF%BC%88%E4%BA%BA%E7%B1%BB%E5%8F%8D%E9%A6%88%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%EF%BC%89/">Term: RLHF (reinforcement learning from human feedback)</a></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E5%A5%BD%E5%AF%B9%E9%BD%90/">Term: Preference alignment</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/">Term: Three training stages</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">Training language models to follow instructions with human feedback</a><small>arXiv:2203.02155 · 论文</small></li><li><a href="https://arxiv.org/abs/1612.00796" rel="noopener">Overcoming catastrophic forgetting in neural networks</a><small>arXiv:1612.00796 · 论文</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/data-recipe/"><span>← 上一课</span><b>数据配方：混合、合成与数据飞轮</b></a>
+<a class="next" href="/en/course/reproducing-a-result/"><span>下一课 →</span><b>复现一个结果：从论文到代码到数字对上</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the division of labor between SFT and RL: SFT teaches the format (how to converse), RL teaches preferences (how to answer well), SFT first then RL.</li><li>Explain catastrophic forgetting: general capability drops after SFT because the training distribution narrows — mixing in general data (replay) can mitigate it.</li><li>Explain the risks of RL: over-optimizing preferences leads to reward hacking, KL penalties prevent drifting; monitor general and dialogue dual metrics before launch.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/" rel="noopener">SFT (supervised fine-tuning)</a><small>Fine-tuning a model with instruction-answer pairs, teaching it the dialogue format and task capability.</small></li><li><a href="https://learn.specul.com/en/term/RLHF%EF%BC%88%E4%BA%BA%E7%B1%BB%E5%8F%8D%E9%A6%88%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%EF%BC%89/" rel="noopener">RLHF (reinforcement learning from human feedback)</a><small>Using human preferences to train a reward model, then using reinforcement learning to align the model — teaching to answer well.</small></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E5%A5%BD%E5%AF%B9%E9%BD%90/" rel="noopener">Preference alignment</a><small>A training goal that makes model output conform to human preferences (helpful, harmless, honest).</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/" rel="noopener">Three training stages</a><small>Pretraining → SFT → alignment (RLHF/DPO) — the three processes of model production.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why the alignment recipe matters</a><a href="#s1"><i>02</i>The division of labor between SFT and RL</a><a href="#s2"><i>03</i>Hands-on: how forgetting happens</a><a href="#s3"><i>04</i>Mitigating forgetting: mixing and penalties</a><a href="#s4"><i>05</i>Proportions and monitoring</a><a href="#s5"><i>06</i>Wrap-up: three questions and next step</a></div>
+<button class="mark-btn" data-mark="L5-15" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -398,18 +387,17 @@ print(f&quot;  上线前监控通用 + 对话双指标，防顾此失彼&quot;)<
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

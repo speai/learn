@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>SFT: instruction fine-tuning | AI Course</title>
-<meta content="Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning. This lesson assembles a conversation into a training sample, sees why the loss counts only the response, and uses a two-hundred-item toy dataset to compute how much of that &#39;quantity&#39; is actually effective." name="description"/>
+<title>SFT: instruction fine-tuning | Learn AI</title>
+<meta content="Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning. This lesson assembles a conversation into a…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/sft-instruction-tuning/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="SFT: instruction fine-tuning | AI Course" property="og:title"/>
-<meta content="Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning. This lesson assembles a conversation into a training sample, sees why the loss counts only the response, and uses a two-hundred-item toy dataset to compute how much of that &#39;quantity&#39; is actually effective." property="og:description"/>
+<meta content="SFT: instruction fine-tuning | Learn AI" property="og:title"/>
+<meta content="Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning. This lesson assembles a conversation into a…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/sft-instruction-tuning/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/sft-instruction-tuning/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/sft-instruction-tuning/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/sft-instruction-tuning/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="SFT: instruction fine-tuning | Learn AI" name="twitter:title"/><meta content="Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning. This lesson assembles a conversation into a…" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,89 +181,85 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-  <section class="course-hero">
-    <div class="kicker">L4-04 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-    <h1><span data-zh="">SFT：指令微调</span><span data-en="">SFT: instruction fine-tuning</span></h1>
-    <p class="deck"><span data-zh="">预训练教会模型「接着写」，要让它「听话」，还差一道工序：监督微调。这一课把一段对话拼成训练样本，看清损失为什么只算回复部分，再用一份两百条的玩具数据集，算算「数量」里到底有多少是有效的。</span><span data-en="">Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning. This lesson assembles a conversation into a training sample, sees why the loss counts only the response, and uses a two-hundred-item toy dataset to compute how much of that &#39;quantity&#39; is actually effective.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">✍</span> <span data-zh="">从「会说话」到「听话」</span><span data-en="">From &#39;can speak&#39; to &#39;obeys&#39;</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">预训练完成的模型读过海量文本，会续写任何开头：你问它「周报怎么写」，它可能接着写「2019 年，团队发现了……」，而不是回答你。这不是能力缺失——续写正是它学会的本事，是形态问题。SFT，全称监督微调，干的就是改形态的活：用大量「指令 + 期望回答」的样本继续训练预训练模型，教它看到提问形态的文本时，合适的回应是回答，而不是接着编。注意，目标函数没有变，还是下一词预测；变的是数据形态——从「无标注的续写材料」变成「一问一答的示范」。这个转变听起来小，意义却不小：模型第一次有了「什么该说什么不该说」的边界感，也从「预测下一个字」的练习里，第一次有了「为谁说话」的对象感。实战一步：拿一个真实小需求按本课流程走完整——完整走通一次比看十遍都管用，走不通处就是理解缺口。</span><span data-en="">A pretrained model has read massive text and can continue any opening: ask it &#39;how do I write a weekly report&#39; and it may carry on with &#39;in 2019, the team discovered...&#39; instead of answering you. This is not a capability gap — continuing text is exactly what it learned; it is a format problem. SFT, short for supervised fine-tuning, fixes the format: it keeps training the pretrained model on large numbers of &#39;instruction + expected answer&#39; samples, teaching it that when text takes the shape of a question, the right response is an answer, not a continuation. Note that the objective function does not change — it is still next-token prediction; what changes is the data shape, from unannotated continuation material to question-answer demonstrations. The shift sounds small but matters greatly: for the first time the model gains a sense of boundary about what to say and what not to say, and — out of &#39;predict the next character&#39; drills — a sense of who it is speaking for. One real step: take a real small need and walk the whole lesson process — one full walk beats ten readings; where it breaks is the understanding gap.</span></p><p><span data-zh="">SFT 在整个训练链路里的位置，训练三阶段词条画得很清楚：先预训练学会续写，再做对齐，模型才变成「听话」的助手。SFT 就是第一阶段到第二阶段的桥：InstructGPT 的做法是先让标注员写出示范回答做 SFT，再按人类偏好排序做强化学习。微调词条也泼了冷水：多数场景你根本不需要微调，先试提示词与检索增强，不够再考虑，两者成本差一个量级。本课讲「怎么训」，「什么时候该训」留给专业线展开。顺带一提，基座模型与对话模型的区别往往就在这一道工：前者只会续写，后者会对话。选模型或挑 API 时，看清它做过这道工序没有。这一段的动作：找一个没做过 SFT 的基座模型，问它同一个问题，看它是续写还是回答。</span><span data-en="">The three-training-stages term draws SFT&#39;s place in the pipeline clearly: first pretraining learns to continue text, then alignment turns the model into an &#39;obedient&#39; assistant. SFT is the bridge from stage one to stage two: InstructGPT first had annotators write demonstration answers for SFT, then applied reinforcement learning on human preference rankings. The fine-tuning term also pours cold water: in most scenarios you do not need fine-tuning at all — try prompting and retrieval augmentation first, and the cost difference is an order of magnitude. This lesson covers &#39;how to train&#39;; &#39;when to train&#39; is left to the specialist tracks. By the way, the difference between a base model and a chat model usually lies in this one step: the former only continues text, the latter holds conversations. When choosing a model or an API, check whether this step has been done. Your action here: find a base model that has not had SFT, ask it the same question, and watch whether it continues or answers.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个只会续写的机器人被领进教室，桌上摆着一叠「问题 + 示范回答」的卡片</span><span data-en="">A robot that only continues text is led into a classroom, where a stack of &#39;question + demonstration answer&#39; cards sits on the desk</span></p><code><span data-zh="">SFT = 用「指令 + 期望回答」继续训练；目标不变，数据形态变</span><span data-en="">SFT = continued training on &#39;instruction + expected answer&#39;; same objective, new data shape</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> <span data-zh="">一条标准样本</span><span data-en="">One standard sample</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">SFT 数据通常存成 JSON，核心是一段对话记录：谁说的什么，按顺序排好。下面的脚本把记录拼成训练样本：用户的话包上用户与助手标记，模型的话接在助手标记后面，末尾补一个结束符。跑一遍看输出：单轮样本总字符 65，其中回复字符 27，占比 42%——不到一半。记住这个比例，下一幕会解释它意味着什么。不同厂商的标记写法不一样，有的用特殊符号，有的用角色名，形态各异，思想相同：把「该模型说话的位置」明确标出来。样本里的容易被忽略的角色：系统提示。它规定模型的身份与边界，通常放在对话最前面，推理时也要原样带上。</span><span data-en="">SFT data is usually stored as JSON, its core being a conversation record: who said what, in order. The script below assembles a record into a training sample: the user&#39;s turn is wrapped in user and assistant markers, the model&#39;s turn follows the assistant marker, and an end symbol closes the sample. Run it and look at the output: the single-turn sample has 65 characters in total, of which 27 are response characters — 42 percent, less than half. Remember this ratio; the next act explains what it means. Vendors write the markers differently — some use special symbols, some role names — the forms vary but the idea is the same: make explicit where the model is supposed to speak. One easily overlooked role in samples: the system prompt. It sets the model&#39;s identity and boundaries, usually sits at the very front of the conversation, and must be carried along unchanged at inference time.</span></p><p><span data-zh="">多轮样本就是对话记录加长：历史按顺序累积进同一条样本，模型要回答的每一轮都标出来。脚本里的多轮例子总字符 108，回复字符 42。注意一个细节：标记只是约定，真正要紧的是训练时用的模板与推理时的模板一字不差——训练用一套标记、推理用另一套，模型在推理时见到的是陌生符号，格式就会垮掉。这是 SFT 工程里最常见的自伤，而且不报错，只是输出变得不像话。另外，历史越长样本越大：多轮对话越积越长，训练与推理的开销都跟着涨，实际系统会对早期历史做截断或摘要，这是长对话工程的另一课。这一段的动作：跑一遍脚本，给对话记录加上你自己的一轮，看看总字符与回复占比怎么变。</span><span data-en="">A multi-turn sample is just a longer conversation record: history accumulates into the same sample in order, and every turn the model should answer is marked. The multi-turn example in the script has 108 characters in total and 42 response characters. Note one detail: markers are only a convention; what really matters is that the template used in training matches the template used at inference character for character — train with one set of markers and infer with another, and the model meets unfamiliar symbols at inference time and the format collapses. This is the most common self-inflicted wound in SFT engineering, and it raises no error; the output just stops looking right. The longer the history the bigger the sample: multi-turn conversations keep growing, and both training and inference costs rise with them, so real systems truncate or summarize early history — another lesson of long-conversation engineering. Your action here: run the script, add one turn of your own to the conversation record, and watch how the totals and the response share change.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># l404_format.py —— SFT 数据格式：把对话拼成训练样本
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<section class="course-hero">
+<div class="kicker">L4-04 · L4 · The LLM stack</div>
+<h1>SFT: instruction fine-tuning</h1>
+<p class="deck">Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning. This lesson assembles a conversation into a training sample, sees why the loss counts only the response, and uses a two-hundred-item toy dataset to compute how much of that 'quantity' is actually effective.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">L4 · The LLM stack</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">✍</span> From 'can speak' to 'obeys'</h2></header>
+<div class="ch-body"><p>A pretrained model has read massive text and can continue any opening: ask it 'how do I write a weekly report' and it may carry on with 'in 2019, the team discovered...' instead of answering you. This is not a capability gap — continuing text is exactly what it learned; it is a format problem. SFT, short for supervised fine-tuning, fixes the format: it keeps training the pretrained model on large numbers of 'instruction + expected answer' samples, teaching it that when text takes the shape of a question, the right response is an answer, not a continuation. Note that the objective function does not change — it is still next-token prediction; what changes is the data shape, from unannotated continuation material to question-answer demonstrations. The shift sounds small but matters greatly: for the first time the model gains a sense of boundary about what to say and what not to say, and — out of 'predict the next character' drills — a sense of who it is speaking for. One real step: take a real small need and walk the whole lesson process — one full walk beats ten readings; where it breaks is the understanding gap.</p><p>The three-training-stages term draws SFT's place in the pipeline clearly: first pretraining learns to continue text, then alignment turns the model into an 'obedient' assistant. SFT is the bridge from stage one to stage two: InstructGPT first had annotators write demonstration answers for SFT, then applied reinforcement learning on human preference rankings. The fine-tuning term also pours cold water: in most scenarios you do not need fine-tuning at all — try prompting and retrieval augmentation first, and the cost difference is an order of magnitude. This lesson covers 'how to train'; 'when to train' is left to the specialist tracks. By the way, the difference between a base model and a chat model usually lies in this one step: the former only continues text, the latter holds conversations. When choosing a model or an API, check whether this step has been done. Your action here: find a base model that has not had SFT, ask it the same question, and watch whether it continues or answers.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A robot that only continues text is led into a classroom, where a stack of 'question + demonstration answer' cards sits on the desk</p><code>SFT = continued training on 'instruction + expected answer'; same objective, new data shape</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> One standard sample</h2></header>
+<div class="ch-body"><p>SFT data is usually stored as JSON, its core being a conversation record: who said what, in order. The script below assembles a record into a training sample: the user's turn is wrapped in user and assistant markers, the model's turn follows the assistant marker, and an end symbol closes the sample. Run it and look at the output: the single-turn sample has 65 characters in total, of which 27 are response characters — 42 percent, less than half. Remember this ratio; the next act explains what it means. Vendors write the markers differently — some use special symbols, some role names — the forms vary but the idea is the same: make explicit where the model is supposed to speak. One easily overlooked role in samples: the system prompt. It sets the model's identity and boundaries, usually sits at the very front of the conversation, and must be carried along unchanged at inference time.</p><p>A multi-turn sample is just a longer conversation record: history accumulates into the same sample in order, and every turn the model should answer is marked. The multi-turn example in the script has 108 characters in total and 42 response characters. Note one detail: markers are only a convention; what really matters is that the template used in training matches the template used at inference character for character — train with one set of markers and infer with another, and the model meets unfamiliar symbols at inference time and the format collapses. This is the most common self-inflicted wound in SFT engineering, and it raises no error; the output just stops looking right. The longer the history the bigger the sample: multi-turn conversations keep growing, and both training and inference costs rise with them, so real systems truncate or summarize early history — another lesson of long-conversation engineering. Your action here: run the script, add one turn of your own to the conversation record, and watch how the totals and the response share change.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># l404_format.py —— SFT 数据格式：把对话拼成训练样本
 record = {
-    &#39;conversations&#39;: [
-        {&#39;from&#39;: &#39;human&#39;, &#39;value&#39;: &#39;用一句话解释什么是分词器。&#39;},
-        {&#39;from&#39;: &#39;gpt&#39;, &#39;value&#39;: &#39;分词器把文本切成模型词表里的单元，让句子变成一串编号。&#39;},
+    'conversations': [
+        {'from': 'human', 'value': '用一句话解释什么是分词器。'},
+        {'from': 'gpt', 'value': '分词器把文本切成模型词表里的单元，让句子变成一串编号。'},
     ],
 }
 
 def build_sample(record):
-    text, resp_chars = &#39;&#39;, 0
-    for turn in record[&#39;conversations&#39;]:
-        if turn[&#39;from&#39;] == &#39;human&#39;:
-            text += &#39;&lt;|user|&gt;\n&#39; + turn[&#39;value&#39;] + &#39;\n&lt;|assistant|&gt;\n&#39;
+    text, resp_chars = '', 0
+    for turn in record['conversations']:
+        if turn['from'] == 'human':
+            text += '&lt;|user|&gt;\n' + turn['value'] + '\n&lt;|assistant|&gt;\n'
         else:
-            text += turn[&#39;value&#39;] + &#39;\n&#39;
-            resp_chars += len(turn[&#39;value&#39;])
+            text += turn['value'] + '\n'
+            resp_chars += len(turn['value'])
     return text, resp_chars
 
 text, resp_chars = build_sample(record)
-print(&#39;--- 单轮样本 ---&#39;)
-print(text + &#39;&lt;|endoftext|&gt;&#39;)
-print(&#39;总字符&#39;, len(text), &#39;，其中计入损失的回复字符&#39;, resp_chars)
-print(&#39;回复占比: %.0f%%&#39; % (100 * resp_chars / len(text)))
+print('--- 单轮样本 ---')
+print(text + '&lt;|endoftext|&gt;')
+print('总字符', len(text), '，其中计入损失的回复字符', resp_chars)
+print('回复占比: %.0f%%' % (100 * resp_chars / len(text)))
 
-multi = {&#39;conversations&#39;: [
-    {&#39;from&#39;: &#39;human&#39;, &#39;value&#39;: &#39;什么是预训练？&#39;},
-    {&#39;from&#39;: &#39;gpt&#39;, &#39;value&#39;: &#39;在大规模语料上让模型学会通用的语言规律。&#39;},
-    {&#39;from&#39;: &#39;human&#39;, &#39;value&#39;: &#39;那为什么还要微调？&#39;},
-    {&#39;from&#39;: &#39;gpt&#39;, &#39;value&#39;: &#39;预训练不懂指令格式，微调教它按对话方式回答。&#39;},
+multi = {'conversations': [
+    {'from': 'human', 'value': '什么是预训练？'},
+    {'from': 'gpt', 'value': '在大规模语料上让模型学会通用的语言规律。'},
+    {'from': 'human', 'value': '那为什么还要微调？'},
+    {'from': 'gpt', 'value': '预训练不懂指令格式，微调教它按对话方式回答。'},
 ]}
 text, resp_chars = build_sample(multi)
-print(&#39;--- 多轮样本 ---&#39;)
-print(text + &#39;&lt;|endoftext|&gt;&#39;)
-print(&#39;总字符&#39;, len(text), &#39;，计入损失的回复字符&#39;, resp_chars)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>--- 单轮样本 ---
+print('--- 多轮样本 ---')
+print(text + '&lt;|endoftext|&gt;')
+print('总字符', len(text), '，计入损失的回复字符', resp_chars)</code></pre><div class="code-expected"><b>Expected output</b><code>--- 单轮样本 ---
 &lt;|user|&gt;
 用一句话解释什么是分词器。
 &lt;|assistant|&gt;
@@ -283,58 +278,57 @@ print(&#39;总字符&#39;, len(text), &#39;，计入损失的回复字符&#39;, 
 预训练不懂指令格式，微调教它按对话方式回答。
 &lt;|endoftext|&gt;
 总字符 108 ，计入损失的回复字符 42</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一段对话被拆成积木块：用户块、助手块交替堆叠，助手块被高亮</span><span data-en="">A conversation is taken apart into blocks: user blocks and assistant blocks stacked alternately, assistant blocks highlighted</span></p><code><span data-zh="">单轮：65 字符 / 回复 27 / 占比 42%；多轮：108 / 42；训练与推理模板必须一字不差</span><span data-en="">Single turn: 65 chars / 27 response / 42%; multi-turn: 108 / 42; train and inference templates must match exactly</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">损失掩码：梯度只算回复部分</span><span data-en="">The loss mask: gradients count only the response</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">为什么回复占比要紧？因为 SFT 训练时，损失只算在「回复」部分上：提问、标记、历史都被掩掉，不参与梯度。直觉上这也合理：我们要模型学的是「怎么回答」，不是「怎么提问」——提问是输入，不是学习目标。单轮样本里，27 个回复字符占 42%，剩下的 58% 只当上下文。多轮样本里，每一轮的回复都计损失，提问部分全部掩掉。掩码这个词听起来玄，实现上就是一串零和一：一的位置算损失，零的位置不算。所以数据工程里强调的「每条样本都要干净」在这里有了新含义：脏的提问会作为上下文，污染回复的学习。</span><span data-en="">Why does the response share matter? Because during SFT training the loss is computed only on the &#39;response&#39; part: questions, markers, and history are masked out and contribute no gradient. Intuitively this is right: what we want the model to learn is &#39;how to answer&#39;, not &#39;how to ask&#39; — the question is input, not a learning target. In the single-turn sample, 27 response characters make up 42 percent; the remaining 58 percent only serves as context. In multi-turn samples, every turn&#39;s response counts toward the loss while all question parts are masked. The word &#39;mask&#39; sounds mysterious, but the implementation is just a string of zeros and ones: ones count toward the loss, zeros do not. So the data-engineering emphasis on &#39;keep every sample clean&#39; gains new meaning here: a dirty question pollutes response learning as context.</span></p><p><span data-zh="">掩码带来两个实践后果。第一，数据利用率：提问长、回答短的样本，大部分字符被掩掉，训练效率低，所以收数据时要控制提问部分的长度，别让背景淹没信号。第二，格式学习：标记本身被掩掉，模型不是从损失里直接学「怎么写标记」，而是从上下文里学会「见到助手标记就该输出回复内容」。这也解释了为什么模板不一致的问题格外隐蔽：模型不会报错，只是不再按你期望的格式输出。此外，常见的误会：有人以为掩掉提问就能少存数据，其实提问照样要完整存进样本，只是不计损失而已。这一段的动作：给自己的一条样本估一估回复占比，如果低于 20%，想想是不是提问部分太长了。</span><span data-en="">The mask has two practical consequences. First, data utilization: in samples with long questions and short answers, most characters are masked, so training is inefficient — when collecting data, keep the question part lean and let background not drown the signal. Second, format learning: the markers themselves are masked, so the model does not learn &#39;how to write markers&#39; from the loss; it learns from context that &#39;after the assistant marker, response content should follow&#39;. This also explains why template mismatch is so insidious: the model raises no error; it simply stops outputting in the format you expect. Common misconception: some think masking the question means storing less data, but the question is still stored in full in the sample — it simply does not count toward the loss. Your action here: estimate the response share of one of your own samples — if it is below 20 percent, ask whether the question part is too long.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条样本被涂色：提问部分是灰色（掩掉），回复部分点亮（计损失），旁边一排零和一</span><span data-en="">A sample is colored: the question part is gray (masked), the response part is lit (counted), with a row of zeros and ones beside it</span></p><code><span data-zh="">掩码 = 一串零和一：一算损失，零不算；提问长回答短 = 训练浪费</span><span data-en="">Mask = a string of zeros and ones: ones count, zeros don&#39;t; long questions + short answers = wasted training</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> <span data-zh="">质量大于数量</span><span data-en="">Quality over quantity</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">SFT 数据有个反直觉的结论：质量远比数量重要。LIMA 论文做过一个经典实验：只用一千条精心挑选的样本做对齐，模型表现就接近用大得多的数据训出来的效果。下面的脚本模拟了一场「数量错觉」：两百条指令看着不少，归一化去重之后只剩二十八条——每十条里有八条是换个标点、多个空格的变体重复；质量门槛再丢掉四条，真正有效的剩二十四条。数量虚高了八点三倍。换句话说，如果你按「两百条」去规划训练与评估，实际只在学二十四条课。这也解释了一个现象：有些团队的指令数据集标着几十万条，细看内容却高度雷同——数量是虚的，有效信息才是实的。</span><span data-en="">SFT data carries a counterintuitive conclusion: quality matters far more than quantity. The LIMA paper ran a classic experiment: aligning with just one thousand carefully curated samples brought performance close to what much larger datasets achieved. The script below simulates an &#39;illusion of quantity&#39;: two hundred instructions look like plenty, but after normalization and deduplication only twenty-eight remain — eight out of every ten are variants that differ only in punctuation or extra spaces; the quality gate then drops four more, leaving twenty-four truly effective items. The count is inflated 8.3-fold. In other words, if you plan training and evaluation around &#39;two hundred samples&#39;, you are really only studying twenty-four lessons. This also explains a phenomenon: some teams label instruction datasets with hundreds of thousands of entries, yet on inspection the content is highly homogeneous — the count is inflated; only the effective information is real.</span></p><p><span data-zh="">注意脚本输出里的一个细节：质量门槛误伤了一条带英文专名的正常指令。这不是偶然——粗筛必然误伤，真实管线都会配人工抽检：从被丢的里面抽几条，确认该丢，再全量执行。重复的教训更深：重复样本会让模型对少数句式过度强化，推理时翻来覆去就是那几句话。所以 SFT 数据的工序顺序是：先去重，再设质量门槛，再人工抽检，最后才谈规模。反过来也行：先小批量试训，用评估确认数据配方，再放量——数据工程永远评估驱动。这一段的动作：跑一遍脚本，把质量门槛的中文占比从 0.5 改成 0.3，看看那条被误伤的指令会不会活过来。</span><span data-en="">Note one detail in the script output: the quality gate also dropped a legitimate instruction containing an English proper noun. This is no accident — coarse filters inevitably produce false positives, so real pipelines pair them with manual spot-checks: pull a few items from the dropped pile, confirm they deserve dropping, then apply the filter at scale. The lesson from duplicates runs deeper: repeated samples over-reinforce a few patterns, so at inference the model keeps circling the same sentences. The workflow order for SFT data is therefore: deduplicate first, then set the quality gate, then manual spot-checks, and only then talk about scale. The reverse also works: trial-train in small batches, confirm the data recipe with evaluation, then scale up — data engineering is always evaluation-driven. Your action here: run the script, change the quality gate&#39;s Chinese-share threshold from 0.5 to 0.3, and see whether the wrongly dropped instruction comes back to life.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># l404_quality.py —— 数量错觉：两百条看着多，真正有效的有几条
+<div class="ch-visual"><b>Visual cue</b><p>A conversation is taken apart into blocks: user blocks and assistant blocks stacked alternately, assistant blocks highlighted</p><code>Single turn: 65 chars / 27 response / 42%; multi-turn: 108 / 42; train and inference templates must match exactly</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> The loss mask: gradients count only the response</h2></header>
+<div class="ch-body"><p>Why does the response share matter? Because during SFT training the loss is computed only on the 'response' part: questions, markers, and history are masked out and contribute no gradient. Intuitively this is right: what we want the model to learn is 'how to answer', not 'how to ask' — the question is input, not a learning target. In the single-turn sample, 27 response characters make up 42 percent; the remaining 58 percent only serves as context. In multi-turn samples, every turn's response counts toward the loss while all question parts are masked. The word 'mask' sounds mysterious, but the implementation is just a string of zeros and ones: ones count toward the loss, zeros do not. So the data-engineering emphasis on 'keep every sample clean' gains new meaning here: a dirty question pollutes response learning as context.</p><p>The mask has two practical consequences. First, data utilization: in samples with long questions and short answers, most characters are masked, so training is inefficient — when collecting data, keep the question part lean and let background not drown the signal. Second, format learning: the markers themselves are masked, so the model does not learn 'how to write markers' from the loss; it learns from context that 'after the assistant marker, response content should follow'. This also explains why template mismatch is so insidious: the model raises no error; it simply stops outputting in the format you expect. Common misconception: some think masking the question means storing less data, but the question is still stored in full in the sample — it simply does not count toward the loss. Your action here: estimate the response share of one of your own samples — if it is below 20 percent, ask whether the question part is too long.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A sample is colored: the question part is gray (masked), the response part is lit (counted), with a row of zeros and ones beside it</p><code>Mask = a string of zeros and ones: ones count, zeros don't; long questions + short answers = wasted training</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> Quality over quantity</h2></header>
+<div class="ch-body"><p>SFT data carries a counterintuitive conclusion: quality matters far more than quantity. The LIMA paper ran a classic experiment: aligning with just one thousand carefully curated samples brought performance close to what much larger datasets achieved. The script below simulates an 'illusion of quantity': two hundred instructions look like plenty, but after normalization and deduplication only twenty-eight remain — eight out of every ten are variants that differ only in punctuation or extra spaces; the quality gate then drops four more, leaving twenty-four truly effective items. The count is inflated 8.3-fold. In other words, if you plan training and evaluation around 'two hundred samples', you are really only studying twenty-four lessons. This also explains a phenomenon: some teams label instruction datasets with hundreds of thousands of entries, yet on inspection the content is highly homogeneous — the count is inflated; only the effective information is real.</p><p>Note one detail in the script output: the quality gate also dropped a legitimate instruction containing an English proper noun. This is no accident — coarse filters inevitably produce false positives, so real pipelines pair them with manual spot-checks: pull a few items from the dropped pile, confirm they deserve dropping, then apply the filter at scale. The lesson from duplicates runs deeper: repeated samples over-reinforce a few patterns, so at inference the model keeps circling the same sentences. The workflow order for SFT data is therefore: deduplicate first, then set the quality gate, then manual spot-checks, and only then talk about scale. The reverse also works: trial-train in small batches, confirm the data recipe with evaluation, then scale up — data engineering is always evaluation-driven. Your action here: run the script, change the quality gate's Chinese-share threshold from 0.5 to 0.3, and see whether the wrongly dropped instruction comes back to life.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># l404_quality.py —— 数量错觉：两百条看着多，真正有效的有几条
 bases = [
-    &#39;用通俗语言解释 transformer 的结构&#39;,
-    &#39;写一份周报，总结本周的进展&#39;,
-    &#39;把这句话翻译成英文：今天天气不错&#39;,
-    &#39;列出部署一个模型的三个风险&#39;,
-    &#39;总结这份合同的关键条款&#39;,
-    &#39;解释温度采样和 top-p 采样的区别&#39;,
-    &#39;写一封会议邀请邮件&#39;,
-    &#39;检查这段文字有没有错别字&#39;,
-    &#39;用一句话解释梯度下降在做什么&#39;,
-    &#39;写一条产品发布推文&#39;,
-    &#39;比较两个分词器的优缺点&#39;,
-    &#39;从这段文本里抽取关键实体&#39;,
-    &#39;把这份邮件改写得更正式&#39;,
-    &#39;生成五个面试问题&#39;,
-    &#39;解释模型为什么会幻觉&#39;,
-    &#39;把这个表格转成列表&#39;,
-    &#39;写一份面向客户的退款说明&#39;,
-    &#39;总结这篇论文的论点&#39;,
-    &#39;给这个报错三个排查思路&#39;,
-    &#39;解释 KV 缓存的作用&#39;,
-    &#39;写一条欢迎新同事的消息&#39;,
-    &#39;列出模型上线的步骤&#39;,
-    &#39;把这些需求变成任务清单&#39;,
-    &#39;解释这段报错信息的含义&#39;,
-    &#39;起草一封感谢合作伙伴的邮件&#39;,
+    '用通俗语言解释 transformer 的结构',
+    '写一份周报，总结本周的进展',
+    '把这句话翻译成英文：今天天气不错',
+    '列出部署一个模型的三个风险',
+    '总结这份合同的关键条款',
+    '解释温度采样和 top-p 采样的区别',
+    '写一封会议邀请邮件',
+    '检查这段文字有没有错别字',
+    '用一句话解释梯度下降在做什么',
+    '写一条产品发布推文',
+    '比较两个分词器的优缺点',
+    '从这段文本里抽取关键实体',
+    '把这份邮件改写得更正式',
+    '生成五个面试问题',
+    '解释模型为什么会幻觉',
+    '把这个表格转成列表',
+    '写一份面向客户的退款说明',
+    '总结这篇论文的论点',
+    '给这个报错三个排查思路',
+    '解释 KV 缓存的作用',
+    '写一条欢迎新同事的消息',
+    '列出模型上线的步骤',
+    '把这些需求变成任务清单',
+    '解释这段报错信息的含义',
+    '起草一封感谢合作伙伴的邮件',
 ]
 raw = []
 for i in range(197):
     base = bases[i % 25]
     variant = i % 8
     if variant in (1, 3, 6):
-        base = base + &#39;  &#39;
+        base = base + '  '
     if variant == 5:
-        base = base + &#39;?&#39;
+        base = base + '?'
     raw.append(base)
-raw += [&#39;aaaa bbbb&#39;, &#39;todo todo todo&#39;, &#39;123456&#39;]
+raw += ['aaaa bbbb', 'todo todo todo', '123456']
 
 def normalize(t):
-    return &#39;&#39;.join(ch for ch in t.lower() if &#39;\u4e00&#39; &lt;= ch &lt;= &#39;\u9fff&#39; or ch.isalnum())
+    return ''.join(ch for ch in t.lower() if '\u4e00' &lt;= ch &lt;= '\u9fff' or ch.isalnum())
 
 seen, unique = set(), []
 for t in raw:
@@ -342,13 +336,13 @@ for t in raw:
     if key not in seen:
         seen.add(key)
         unique.append(key)
-print(&#39;原始条数:&#39;, len(raw))
-print(&#39;归一化去重后:&#39;, len(unique))
+print('原始条数:', len(raw))
+print('归一化去重后:', len(unique))
 
 def quality_ok(key):
     if len(key) &lt; 6:
         return False
-    cjk = sum(1 for ch in key if &#39;\u4e00&#39; &lt;= ch &lt;= &#39;\u9fff&#39;)
+    cjk = sum(1 for ch in key if '\u4e00' &lt;= ch &lt;= '\u9fff')
     return cjk / len(key) &gt;= 0.5
 
 final = []
@@ -356,9 +350,9 @@ for u in unique:
     if quality_ok(u):
         final.append(u)
     else:
-        print(&#39;质量门槛丢弃:&#39;, u[:16])
-print(&#39;最终有效指令:&#39;, len(final), &#39;条&#39;)
-print(&#39;数量虚高倍数: %.1f 倍&#39; % (len(raw) / len(final)))</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>原始条数: 200
+        print('质量门槛丢弃:', u[:16])
+print('最终有效指令:', len(final), '条')
+print('数量虚高倍数: %.1f 倍' % (len(raw) / len(final)))</code></pre><div class="code-expected"><b>Expected output</b><code>原始条数: 200
 归一化去重后: 28
 质量门槛丢弃: 用通俗语言解释transform
 质量门槛丢弃: aaaabbbb
@@ -366,55 +360,51 @@ print(&#39;数量虚高倍数: %.1f 倍&#39; % (len(raw) / len(final)))</code></
 质量门槛丢弃: 123456
 最终有效指令: 24 条
 数量虚高倍数: 8.3 倍</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一台漏斗加筛网：两百条指令倒进去，底下只落下二十四条，变体重复掉进回收箱</span><span data-en="">A funnel with a sieve: two hundred instructions are poured in, only twenty-four fall out the bottom, and variant duplicates drop into a recycling bin</span></p><code><span data-zh="">200 → 去重 28 → 有效 24；虚高 8.3 倍；粗筛必误伤，配人工抽检</span><span data-en="">200 → 28 after dedup → 24 effective; inflated 8.3×; coarse filters misfire, pair with spot-checks</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">☑</span> <span data-zh="">第一版数据集怎么建</span><span data-en="">Building the first version of a dataset</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">真要动手建 SFT 数据集，从哪里开始？常见做法是小步快跑：先写几十条种子样本，覆盖最典型的场景；跑一轮训练与评估，看失败案例，再决定补什么。迭代比一次做全重要得多——模型错在哪里，哪里就最值得补。每条样本都要有出处：谁写的、依据什么材料、经过谁审阅，这样出了问题能回溯。这和训练数据溯源是同一套逻辑，只是规模小、人情味重：种子阶段往往就是你自己或三五个人写，但记录格式从一开始就要立好。种子阶段也别贪多：几十条覆盖典型场景就够，写得多不如写得准，每条都值得反复打磨。</span><span data-en="">If you really set out to build an SFT dataset, where do you start? The common approach is small and fast: first write a few dozen seed samples covering the most typical scenarios; run one round of training and evaluation, examine the failure cases, then decide what to add. Iteration matters far more than completing everything at once — whatever the model gets wrong is exactly what deserves supplementing. Every sample should have provenance: who wrote it, based on what material, who reviewed it, so problems can be traced back. This is the same logic as training-data provenance, just at a smaller scale with more human touch: at the seed stage it is often you or three or five people writing, but the record-keeping format must be established from day one. Do not be greedy at the seed stage either: a few dozen covering typical scenarios suffice — writing more is worth less than writing accurately, and each entry deserves repeated polishing.</span></p><p><span data-zh="">还有三个常见的坑。第一，风格漂移：SFT 词条说得很直白——SFT 数据会把标注者的风格带进模型。示范由一个人写，模型就学一个人的口气；多人写，先统一标注规范再动笔。第二，回答质量：模型学的就是示范本身，示范的水准直接决定回答的上限，交付前多读几遍自己的示范。第三，遗忘：只在小数据集上继续训练，模型的通用能力可能退步，一般会混入少量通用数据做平衡。这三点现在不必深究，记住出问题往这个方向查就行。这一段的动作：为你的场景写三条种子样本，最典型的三个任务各一条。</span><span data-en="">Three more common pitfalls. First, style drift: as the SFT term puts it bluntly, SFT data carries the annotator&#39;s style into the model. If one person writes the demonstrations, the model learns one person&#39;s tone; with multiple writers, unify the annotation guidelines before anyone starts. Second, answer quality: what the model learns is the demonstrations themselves, so their standard directly caps the quality of answers — read your own demonstrations a few times before delivery. Third, forgetting: continued training on a small dataset alone can erode general ability, so a small amount of general data is usually mixed in for balance. You do not need to master these three points now; just remember to look in this direction when things go wrong. Your action here: write three seed samples for your own scenario, one for each of the three most typical tasks.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">工作台上放着一叠种子卡片，失败案例的箭头指回卡片堆，形成迭代圈</span><span data-en="">A workbench with a stack of seed cards; arrows from failure cases point back to the stack, forming an iteration loop</span></p><code><span data-zh="">种子几十条 → 训练评估 → 按失败补数据；统一规范；混通用数据防遗忘</span><span data-en="">Dozens of seeds → train &amp; evaluate → add data per failures; unify guidelines; mix general data against forgetting</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⭐</span> <span data-zh="">收束：听话与回答好</span><span data-en="">Wrap-up: obeying vs answering well</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">本课收束三问。第一问：SFT 改了什么？目标函数没变，还是下一词预测；变的是数据形态——指令加示范回答，以及损失掩码——只算回复部分。第二问：为什么质量比数量重要？重复和低质会稀释有效信号，本课脚本里两百条虚高成二十四条有效，LIMA 用一千条精选证明了小数据集也能对齐出好模型。第三问：为什么训练与推理的模板必须一字不差？不一致的话，模型推理时见到的是陌生符号，格式垮掉了也不报错，排查起来最费时间。这三问背后是同一个原则：SFT 的所有效果都从数据来，数据形态错了，训练再久也救不回来。</span><span data-en="">Three closing questions. First: what did SFT change? The objective function is unchanged — still next-token prediction; what changed is the data shape, instruction plus demonstration answer, and the loss mask, which counts only the response. Second: why does quality matter more than quantity? Duplicates and low quality dilute the effective signal — in this lesson&#39;s script, two hundred samples inflated down to twenty-four effective ones, and LIMA showed a thousand curated samples can align a good model. Third: why must training and inference templates match character for character? When they don&#39;t, the model meets unfamiliar symbols at inference time, the format collapses without any error raised, and debugging becomes the most time-consuming kind. Behind these three questions lies the same principle: every SFT effect comes from the data; if the data shape is wrong, no amount of training will rescue it.</span></p><p><span data-zh="">下一课预告：SFT 让模型「听话」，但听话不等于回答好——有时两个回答都符合格式，一个明显更好。要让模型偏向更好的那个，需要偏好对齐：RLHF，以及更新的、更简的 DPO。下一课《RLHF 与 DPO》会看到人类的排序怎么变成训练信号。本课的收束动作：把两个脚本跑一遍，各改一个参数观察变化，然后为你的场景写三条种子样本。延伸阅读：参见 L4-05 课、参见 L4-03 课——同一知识链条上的上下游课。</span><span data-en="">Preview of the next lesson: SFT makes the model &#39;obey&#39;, but obeying is not answering well — sometimes two answers both follow the format, and one is clearly better. To make the model lean toward the better one takes preference alignment: RLHF, and the newer, simpler DPO. In the next lesson, &#39;RLHF and DPO&#39;, we will see how human rankings turn into training signal. The closing action for this lesson: run the two scripts, change one parameter in each and observe, then write three seed samples for your own scenario. Further reading: see lesson L4-05 and lesson L4-03 — upstream and downstream lessons on the same knowledge chain.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">黑板上三个问题，旁边一张从「续写」指向「回答」的路线图标着下一课的门</span><span data-en="">A blackboard with three questions; beside it, a route diagram from &#39;continuing text&#39; to &#39;answering&#39; marked with the next lesson&#39;s door</span></p><code><span data-zh="">三问：改了什么 / 质量为何大于数量 / 模板为何必须一致；下一课：偏好对齐</span><span data-en="">Three questions: what changed / why quality beats quantity / why templates must match; next: preference alignment</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">SFT 是一种新的目标函数或新的训练方式。</span><span data-en="">SFT is a new objective function or a new way of training.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">目标仍是下一词预测。变的只是数据形态（指令 + 示范回答）与损失掩码（只算回复部分）。</span><span data-en="">The objective is still next-token prediction. Only the data shape (instruction + demonstration answer) and the loss mask (response only) change.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">指令数据越多越好。</span><span data-en="">More instruction data is always better.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">重复与低质会稀释有效信号：本课脚本里两百条虚高成二十四条有效；LIMA 证明一千条精选就能对齐出接近大数据集的表现。</span><span data-en="">Duplicates and low quality dilute the signal: in this lesson&#39;s script, two hundred samples shrink to twenty-four effective ones; LIMA showed a thousand curated samples approach large-dataset performance.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">训练模板和推理模板有点出入没关系。</span><span data-en="">Small mismatches between training and inference templates are harmless.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">模板不一致，模型推理时见到陌生符号，格式垮掉也不报错。训练与推理模板必须一字不差。</span><span data-en="">When templates mismatch, the model meets unfamiliar symbols at inference and the format collapses without any error. Training and inference templates must match character for character.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>SFT continues training on &#39;instruction + demonstration answer&#39; data: the objective function is unchanged; the data shape and the loss mask change.</li><li>The loss counts only the response — the samples in this lesson run at a 42% response share, and long questions with short answers waste training.</li><li>Quality beats quantity: deduplicate first, then the quality gate, then manual spot-checks; and training and inference templates must match character for character.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E9%A2%84%E8%AE%AD%E7%BB%83/"><span data-zh="">词条：预训练</span><span data-en="">Term: Pretraining</span></a></li><li><a href="https://learn.specul.com/term/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><span data-zh="">词条：强化学习</span><span data-en="">Term: Reinforcement learning</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener"><span data-zh="">用人类反馈训练语言模型遵循指令（InstructGPT 论文，Ouyang 等）</span><span data-en="">Training language models to follow instructions with human feedback (InstructGPT, Ouyang et al.)</span></a><small>arXiv · 论文</small></li><li><a href="https://arxiv.org/abs/2305.11206" rel="noopener"><span data-zh="">LIMA：对齐少即是多（Zhou 等）</span><span data-en="">LIMA: Less Is More for Alignment (Zhou et al.)</span></a><small>arXiv · 论文</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../pretraining-engineering/"><span>← Previous</span><b>Pretraining engineering: distributed training, mixed precision, and checkpoint resume</b></a>
-    <a class="next" href="../rlhf-and-dpo/"><span>Next →</span><b>RLHF and DPO: two generations of preference alignment</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">解释 SFT 相对预训练改了什么：目标没变，数据形态与损失掩码变了。</span><span data-en="">Explain what SFT changes relative to pretraining: same objective, different data shape and loss mask.</span></li><li><span data-zh="">写出一条标准的指令与多轮样本，并解释损失掩码。</span><span data-en="">Write a standard instruction and multi-turn sample and explain the loss mask.</span></li><li><span data-zh="">用去重与质量门槛的数据论证「质量大于数量」。</span><span data-en="">Argue quality-over-quantity with dedup and quality-gate numbers.</span></li><li><span data-zh="">为自己的场景规划第一版 SFT 数据集，避开模板不一致的坑。</span><span data-en="">Plan a first SFT dataset for your own scenario and avoid template-mismatch pitfalls.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%BE%AE%E8%B0%83/" rel="noopener"><span data-zh="">微调</span><span data-en="">Fine-tuning</span></a><small><span data-zh="">在已有模型的权重上继续训练，通常用较少的数据和时间；多数场景先试提示词与检索增强，不够再考虑。</span><span data-en="">Continued training on top of existing weights, usually with less data and time; in most scenarios, try prompting and retrieval augmentation first.</span></small></li><li><a href="https://learn.specul.com/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/" rel="noopener"><span data-zh="">SFT（监督微调）</span><span data-en="">SFT (supervised fine-tuning)</span></a><small><span data-zh="">在预训练模型上用「指令 + 期望回答」做有监督学习，是把基座模型变成可用助手的第一步。</span><span data-en="">Supervised learning on &#39;instruction + expected answer&#39; data over a pretrained model — the first step from base model to usable assistant.</span></small></li><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/" rel="noopener"><span data-zh="">训练三阶段</span><span data-en="">The three training stages</span></a><small><span data-zh="">聊天模型的练成路线：先在海量文本上学续写，再学会判断好坏，最后按强化学习优化；较新的 DPO 把后两阶段合并。</span><span data-en="">The route to a chat model: first learn to continue text on massive corpora, then learn to judge good from bad, then optimize by reinforcement learning; newer methods like DPO merge the last two stages.</span></small></li><li><a href="https://learn.specul.com/term/%E5%81%8F%E5%A5%BD%E5%AF%B9%E9%BD%90/" rel="noopener"><span data-zh="">偏好对齐</span><span data-en="">Preference alignment</span></a><small><span data-zh="">用人类对多个候选回答的排序来训练模型，让它更倾向于给出有帮助、无害、诚实的回答。</span><span data-en="">Training a model on human rankings of candidate answers so it leans toward helpful, harmless, honest responses.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">从「会说话」到「听话」</span><span data-en="">From &#39;can speak&#39; to &#39;obeys&#39;</span></a><a href="#s1"><i>02</i><span data-zh="">一条标准样本</span><span data-en="">One standard sample</span></a><a href="#s2"><i>03</i><span data-zh="">损失掩码：梯度只算回复部分</span><span data-en="">The loss mask: gradients count only the response</span></a><a href="#s3"><i>04</i><span data-zh="">质量大于数量</span><span data-en="">Quality over quantity</span></a><a href="#s4"><i>05</i><span data-zh="">第一版数据集怎么建</span><span data-en="">Building the first version of a dataset</span></a><a href="#s5"><i>06</i><span data-zh="">收束：听话与回答好</span><span data-en="">Wrap-up: obeying vs answering well</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L4-04">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A funnel with a sieve: two hundred instructions are poured in, only twenty-four fall out the bottom, and variant duplicates drop into a recycling bin</p><code>200 → 28 after dedup → 24 effective; inflated 8.3×; coarse filters misfire, pair with spot-checks</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">☑</span> Building the first version of a dataset</h2></header>
+<div class="ch-body"><p>If you really set out to build an SFT dataset, where do you start? The common approach is small and fast: first write a few dozen seed samples covering the most typical scenarios; run one round of training and evaluation, examine the failure cases, then decide what to add. Iteration matters far more than completing everything at once — whatever the model gets wrong is exactly what deserves supplementing. Every sample should have provenance: who wrote it, based on what material, who reviewed it, so problems can be traced back. This is the same logic as training-data provenance, just at a smaller scale with more human touch: at the seed stage it is often you or three or five people writing, but the record-keeping format must be established from day one. Do not be greedy at the seed stage either: a few dozen covering typical scenarios suffice — writing more is worth less than writing accurately, and each entry deserves repeated polishing.</p><p>Three more common pitfalls. First, style drift: as the SFT term puts it bluntly, SFT data carries the annotator's style into the model. If one person writes the demonstrations, the model learns one person's tone; with multiple writers, unify the annotation guidelines before anyone starts. Second, answer quality: what the model learns is the demonstrations themselves, so their standard directly caps the quality of answers — read your own demonstrations a few times before delivery. Third, forgetting: continued training on a small dataset alone can erode general ability, so a small amount of general data is usually mixed in for balance. You do not need to master these three points now; just remember to look in this direction when things go wrong. Your action here: write three seed samples for your own scenario, one for each of the three most typical tasks.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A workbench with a stack of seed cards; arrows from failure cases point back to the stack, forming an iteration loop</p><code>Dozens of seeds → train &amp; evaluate → add data per failures; unify guidelines; mix general data against forgetting</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⭐</span> Wrap-up: obeying vs answering well</h2></header>
+<div class="ch-body"><p>Three closing questions. First: what did SFT change? The objective function is unchanged — still next-token prediction; what changed is the data shape, instruction plus demonstration answer, and the loss mask, which counts only the response. Second: why does quality matter more than quantity? Duplicates and low quality dilute the effective signal — in this lesson's script, two hundred samples inflated down to twenty-four effective ones, and LIMA showed a thousand curated samples can align a good model. Third: why must training and inference templates match character for character? When they don't, the model meets unfamiliar symbols at inference time, the format collapses without any error raised, and debugging becomes the most time-consuming kind. Behind these three questions lies the same principle: every SFT effect comes from the data; if the data shape is wrong, no amount of training will rescue it.</p><p>Preview of the next lesson: SFT makes the model 'obey', but obeying is not answering well — sometimes two answers both follow the format, and one is clearly better. To make the model lean toward the better one takes preference alignment: RLHF, and the newer, simpler DPO. In the next lesson, 'RLHF and DPO', we will see how human rankings turn into training signal. The closing action for this lesson: run the two scripts, change one parameter in each and observe, then write three seed samples for your own scenario. Further reading: see lesson L4-05 and lesson L4-03 — upstream and downstream lessons on the same knowledge chain.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A blackboard with three questions; beside it, a route diagram from 'continuing text' to 'answering' marked with the next lesson's door</p><code>Three questions: what changed / why quality beats quantity / why templates must match; next: preference alignment</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× SFT is a new objective function or a new way of training.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>The objective is still next-token prediction. Only the data shape (instruction + demonstration answer) and the loss mask (response only) change.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× More instruction data is always better.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Duplicates and low quality dilute the signal: in this lesson's script, two hundred samples shrink to twenty-four effective ones; LIMA showed a thousand curated samples approach large-dataset performance.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Small mismatches between training and inference templates are harmless.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>When templates mismatch, the model meets unfamiliar symbols at inference and the format collapses without any error. Training and inference templates must match character for character.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>SFT 用「指令 + 示范回答」的数据继续训练：目标函数没变，变的是数据形态与损失掩码。</li><li>损失只算回复部分，本课样本的回复占比 42%；提问长回答短的样本浪费训练。</li><li>质量大于数量：先去重、再门槛、再人工抽检；训练与推理模板必须一字不差。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%A2%84%E8%AE%AD%E7%BB%83/">Term: Pretraining</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">Term: Reinforcement learning</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">Training language models to follow instructions with human feedback (InstructGPT, Ouyang et al.)</a><small>arXiv · 论文</small></li><li><a href="https://arxiv.org/abs/2305.11206" rel="noopener">LIMA: Less Is More for Alignment (Zhou et al.)</a><small>arXiv · 论文</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/pretraining-engineering/"><span>← 上一课</span><b>预训练工程：分布式、混合精度与断点续训</b></a>
+<a class="next" href="/en/course/rlhf-and-dpo/"><span>下一课 →</span><b>RLHF 与 DPO：偏好对齐两代方法</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain what SFT changes relative to pretraining: same objective, different data shape and loss mask.</li><li>Write a standard instruction and multi-turn sample and explain the loss mask.</li><li>Argue quality-over-quantity with dedup and quality-gate numbers.</li><li>Plan a first SFT dataset for your own scenario and avoid template-mismatch pitfalls.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/" rel="noopener">Fine-tuning</a><small>Continued training on top of existing weights, usually with less data and time; in most scenarios, try prompting and retrieval augmentation first.</small></li><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/" rel="noopener">SFT (supervised fine-tuning)</a><small>Supervised learning on 'instruction + expected answer' data over a pretrained model — the first step from base model to usable assistant.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/" rel="noopener">The three training stages</a><small>The route to a chat model: first learn to continue text on massive corpora, then learn to judge good from bad, then optimize by reinforcement learning; newer methods like DPO merge the last two stages.</small></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E5%A5%BD%E5%AF%B9%E9%BD%90/" rel="noopener">Preference alignment</a><small>Training a model on human rankings of candidate answers so it leans toward helpful, harmless, honest responses.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>From 'can speak' to 'obeys'</a><a href="#s1"><i>02</i>One standard sample</a><a href="#s2"><i>03</i>The loss mask: gradients count only the response</a><a href="#s3"><i>04</i>Quality over quantity</a><a href="#s4"><i>05</i>Building the first version of a dataset</a><a href="#s5"><i>06</i>Wrap-up: obeying vs answering well</a></div>
+<button class="mark-btn" data-mark="L4-04" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -444,18 +434,17 @@ print(&#39;数量虚高倍数: %.1f 倍&#39; % (len(raw) / len(final)))</code></
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards | AI Course</title>
-<meta content="Fine-tuning on consumer cards. This lesson covers LoRA and parameter-efficient fine-tuning: the LoRA principle (freezing original weights, training low-rank patches B·A), parameter-count comparison (full 100% versus LoRA below 1%), choosing rank r (r=8-16 as the common start), QLoRA (4-bit quantization plus LoRA), a five-item practical checklist (rank choice/injection position/learning rate/merged export/multi-patch management) — plus a toy demo of patch structure and parameter-count accounts. This is the fourth lesson of the professional line C model line." name="description"/>
+<title>LoRA and parameter-efficient fine-tuning: fine-tuning on…</title>
+<meta content="C4 · Track C · Understanding and adapting models" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/lora-and-parameter-efficient-finetuning/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards | AI Course" property="og:title"/>
-<meta content="Fine-tuning on consumer cards. This lesson covers LoRA and parameter-efficient fine-tuning: the LoRA principle (freezing original weights, training low-rank patches B·A), parameter-count comparison (full 100% versus LoRA below 1%), choosing rank r (r=8-16 as the common start), QLoRA (4-bit quantization plus LoRA), a five-item practical checklist (rank choice/injection position/learning rate/merged export/multi-patch management) — plus a toy demo of patch structure and parameter-count accounts. This is the fourth lesson of the professional line C model line." property="og:description"/>
+<meta content="LoRA and parameter-efficient fine-tuning: fine-tuning on…" property="og:title"/>
+<meta content="C4 · Track C · Understanding and adapting models" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/lora-and-parameter-efficient-finetuning/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/lora-and-parameter-efficient-finetuning/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/lora-and-parameter-efficient-finetuning/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/lora-and-parameter-efficient-finetuning/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="LoRA and parameter-efficient fine-tuning: fine-tuning on…" name="twitter:title"/><meta content="C4 · Track C · Understanding and adapting models" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,66 +181,61 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">C 模型线 · 理解和改造模型</span><span data-en="">Track C · Understanding and adapting models</span></div>
-  <section class="course-hero">
-    <div class="kicker">C4 · <span data-zh="">C 模型线 · 理解和改造模型</span><span data-en="">Track C · Understanding and adapting models</span></div>
-    <h1><span data-zh="">LoRA 与参数高效微调：消费级卡也能微调</span><span data-en="">LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards</span></h1>
-    <p class="deck"><span data-zh="">消费级卡也能微调。这一课讲 LoRA 与参数高效微调：LoRA 原理（冻住原权重、训低秩补丁 B·A）、参数量对比（全量 100% vs LoRA 1% 以下）、秩 r 选择（r=8-16 常见起点）、QLoRA（4-bit 量化 + LoRA）、实战清单五件（秩选择/注入位置/学习率/合并导出/多补丁管理）——再用玩具演示看补丁结构与参数量账。这是专业线 C 模型线的第四课。</span><span data-en="">Fine-tuning on consumer cards. This lesson covers LoRA and parameter-efficient fine-tuning: the LoRA principle (freezing original weights, training low-rank patches B·A), parameter-count comparison (full 100% versus LoRA below 1%), choosing rank r (r=8-16 as the common start), QLoRA (4-bit quantization plus LoRA), a five-item practical checklist (rank choice/injection position/learning rate/merged export/multi-patch management) — plus a toy demo of patch structure and parameter-count accounts. This is the fourth lesson of the professional line C model line.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>17</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">C 模型线 · 理解和改造模型</span><span data-en="">Track C · Understanding and adapting models</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">消费级卡也能微调</span><span data-en="">Fine-tuning on consumer cards</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">消费级卡也能微调，是参数高效微调的核心价值。全量微调 7B 模型要几十 GB 显存（权重 + 梯度 + 优化器状态），消费级卡根本放不下——LoRA 换了思路：冻住原权重不动，只训练一小块「补丁」。这一课讲 LoRA 原理（低秩分解补丁）、参数量对比（省 99% 以上）、秩 r 选择、QLoRA（量化 + LoRA）、实战清单五件。参数高效微调的生态维度：LoRA 火了之后，补丁生态繁荣——不同任务不同补丁（客服补丁/医疗补丁/代码补丁），基座模型共享、补丁按需挂载。一基座多补丁是 LoRA 的生态红利。参数高效微调，历史维度：LoRA（2021）之前已有 adapter、prefix-tuning 等参数高效方法——LoRA 胜出在简单有效（补丁即插即用、合并零开销），成为主流。参数高效微调，成本维度：LoRA 训练成本只有全量的几十分之一（参数少、显存小、卡便宜）——同样的预算，LoRA 能试的任务数量是全量的几十倍。试错成本决定迭代速度。学完这一课不妨做个对照练习：拿课里的方法套一个你正在做的事——套得上说明方法通用，套不上说明场景有特殊性，两个结论都值钱。</span><span data-en="">Fine-tuning on consumer cards is the core value of parameter-efficient fine-tuning. Full fine-tuning of a 7B model needs tens of GB of memory (weights plus gradients plus optimizer states) — consumer cards cannot hold it at all. LoRA changes the thinking: freeze the original weights, train only a small patch. This lesson covers the LoRA principle (low-rank factorized patches), parameter-count comparison (saving over 99%), rank-r choice, QLoRA (quantization plus LoRA), and a five-item practical checklist. On ecosystem dimension of parameter-efficient fine-tuning: after LoRA became popular, the patch ecosystem flourished — different tasks different patches (customer service/medical/code patches), the base model shared, patches mounted on demand. One base with many patches is the ecosystem dividend of LoRA. On historical dimension of parameter-efficient fine-tuning: before LoRA (2021) there were already parameter-efficient methods like adapters and prefix-tuning — LoRA wins by being simple and effective (patches plug and play, merging has zero overhead), becoming mainstream. On cost dimension of parameter-efficient fine-tuning: LoRA training costs only a fraction of full fine-tuning (fewer parameters, less memory, cheaper cards) — with the same budget, LoRA can try dozens of times more tasks than full fine-tuning. Trial-and-error cost determines iteration speed. After this lesson, try a matching exercise: apply the lesson method to something you are doing — if it fits the method is general; if not the scenario is special; both conclusions are worth having.</span></p><p><span data-zh="">LoRA与 L2-18 低秩课的呼应：低秩课讲「SVD 压缩矩阵、秩 r 捕捉主要方向」——LoRA 补丁就是低秩思想的应用：用秩 r 的 B·A 近似权重调整。低秩数学在微调里落地。此外，直觉：权重调整的「自由度」远小于权重本身的维度——微调不是乱调所有方向，而是调少数关键方向。秩 r 就是关键方向的个数。隔日重讲：今天学完明天再讲一遍给自己听——隔天还讲得出来的是真懂了，隔天讲不出的说明今天只是眼熟，回去重学那一幕。</span><span data-en="">See also the L2-18 low-rank: the low-rank lesson covers SVD compressing matrices with rank r capturing main directions — the LoRA patch is the application of low-rank thinking: using rank-r B·A to approximate weight adjustments. Low-rank mathematics lands in fine-tuning. Intuition for low-rank mathematics landing in fine-tuning: the degrees of freedom of weight adjustment are far fewer than the dimensions of the weights themselves — fine-tuning is not adjusting all directions randomly but adjusting a few key directions. Rank r is the number of key directions. Next-day retelling: explain it to yourself again the day after learning — still able to explain means truly understood; unable means today was only familiarity; re-learn that act.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">对比图：全量微调几十 GB 放不下 vs LoRA 冻原权重训补丁</span><span data-en="">A comparison diagram: full fine-tuning tens of GB cannot fit versus LoRA freezing weights and training patches</span></p><code><span data-zh="">LoRA 思路：冻住原权重、只训小补丁——消费级卡可微调</span><span data-en="">The LoRA idea: freeze original weights, train only small patches — consumer cards can fine-tune</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">LoRA 原理：低秩补丁</span><span data-en="">The LoRA principle: low-rank patches</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">LoRA 原理：新权重 W&#39; = W + B·A。W 是原权重（冻结、不训练），B 和 A 是低秩补丁（可训练）：W 是 d×d（如 4096×4096），B 是 d×r、A 是 r×d（r 是秩，如 8）。补丁参数量 2×d×r 远小于原权重 d×d——r=8、d=4096 时补丁只有原权重的 0.39%。训练时只更新 B 和 A，原权重纹丝不动；推理时把 B·A 加回 W（合并导出），推理零额外开销。LoRA 原理的初始化细节：补丁 B 初始化为零、A 随机初始化（或反之）——训练开始时 B·A = 0，新权重等于原权重，训练从「不动」开始平滑引入调整。LoRA 原理的缩放细节：补丁乘缩放系数 alpha/r——alpha 控制补丁的影响力度。alpha=r 时补丁原样生效、alpha 减半补丁力度减半。缩放是补丁的力度旋钮。LoRA 原理的数学直觉：B·A 的秩最多是 r——补丁只能表达 r 个方向的调整。这就是「低秩」的含义：补丁的表达力被秩限制，但也正因此参数少。表达力与参数量的平衡是 LoRA 的设计哲学。</span><span data-en="">The LoRA principle: new weight W&#39; = W + B·A. W is the original weight (frozen, not trained), B and A are low-rank patches (trainable): W is d×d (e.g., 4096×4096), B is d×r, A is r×d (r is the rank, e.g., 8). Patch parameters 2×d×r far fewer than original d×d — with r=8 and d=4096 the patch is only 0.39% of the original. During training only B and A are updated; original weights do not move; during inference B·A is added back to W (merged export), zero extra inference overhead. On the LoRA principle: patch B initialized to zero, A randomly initialized (or vice versa) — at the start of training B·A = 0, the new weight equals the original; training starts from not moving and smoothly introduces adjustments. On the LoRA principle: the patch is multiplied by a scaling factor alpha/r — alpha controls the influence strength of the patch. With alpha=r the patch takes effect as-is; halving alpha halves the patch strength. Scaling is the strength knob of the patch. On mathematical intuition of the LoRA principle: the rank of B·A is at most r — the patch can only express adjustments in r directions. This is the meaning of low-rank: the expressive power of the patch is limited by the rank, but precisely because of this it has few parameters. The balance between expressive power and parameter count is the design philosophy of LoRA.</span></p><p><span data-zh="">LoRA 与 L3-08 神经网络课的呼应：神经网络课讲「权重即知识」——LoRA 的洞察是「知识调整是低秩的」：微调要调整的知识方向远少于参数维度，秩 r 的低秩补丁够用。这是 LoRA 的理论基础。LoRA 理论基础，实验证据：LoRA 论文实测 GPT-3 175B 上 LoRA 达到全量微调 99% 以上效果——「知识调整低秩」的假设被实验支持。理论有实验背书。实验背书，应用证据：社区用 LoRA 微调的开源模型数以千计——客服、医疗、法律、代码各领域补丁遍地，理论落地成生态。</span><span data-en="">The connection with the L3-08 neural network: the neural network lesson covers weights as knowledge — the insight of LoRA is that knowledge adjustment is low-rank: the knowledge directions fine-tuning must adjust are far fewer than parameter dimensions; a rank-r low-rank patch suffices. This is the theoretical foundation of LoRA. On experimental evidence for the LoRA theoretical foundation: the LoRA paper measured that on GPT-3 175B, LoRA reaches over 99% of full fine-tuning effects — the hypothesis that knowledge adjustment is low-rank is experimentally supported. Theory has experimental backing. On the experimental backing: community fine-tuned open-source models with LoRA number in the thousands — customer service, medical, legal, and code domain patches are everywhere; theory lands into ecosystem.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">结构图：W（冻结）+ B·A（可训练补丁）= W&#39;——补丁参数 0.39%</span><span data-en="">A structure diagram: W (frozen) plus B·A (trainable patch) = W&#39; — patch parameters 0.39%</span></p><code><span data-zh="">W&#39; = W + B·A：训练只更新补丁、推理合并导出零开销</span><span data-en="">W&#39; = W + B·A: training updates only patches; inference merges export with zero overhead</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：补丁结构与参数账</span><span data-en="">Hands-on: patch structure and parameter accounts</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看补丁结构与参数账。我们模拟：① LoRA 补丁结构（8×8 原权重 64 参数冻结、补丁 B 8×2 + A 2×8 共 32 参数可训、W&#39; = W + B·A）；② 参数量对比（4096×4096 单层：全量 1677 万参数 vs LoRA r=8 6.5 万参数，省 99.6%）；③ 秩 r 选择（r=1 到 32 补丁参数 0.05% 到 1.56%）；④ QLoRA 显存账（7B fp16 全量训练态约 112GB vs 4-bit 冻结约 3.5GB）。演示的 QLoRA 模块的教学点：QLoRA 的显存账要算全——4-bit 权重 3.5GB + LoRA 补丁训练态（梯度 + 优化器）约 1-2GB + 激活值约 1GB，合计 6GB 左右。24GB 卡训练 7B 还有余量跑 batch。演示的参数对比模块的教学点：7B 全层估算的口径——按每层 attention 参数占比estimated全模型 LoRA 参数约 27M。估算法则：单层占比 × 层数 = 全模型量级。演示的补丁结构模块的教学点：8×8 玩具矩阵的补丁参数 32/64 = 50%——玩具规模下补丁占比大；真实规模（4096×4096、r=8）占比 0.39%。秩的占比随维度增大而减小，这是低秩的美妙。</span><span data-en="">Now let us see patch structure and parameter accounts hands-on. We simulate: ① the LoRA patch structure (8×8 original weights 64 parameters frozen, patches B 8×2 plus A 2×8 totaling 32 trainable parameters, W&#39; = W + B·A); ② parameter-count comparison (a 4096×4096 layer: full 16.77 million parameters versus LoRA r=8 65,000 parameters, saving 99.6%); ③ rank-r choice (r=1 to 32, patch parameters 0.05% to 1.56%); ④ the QLoRA memory account (7B fp16 full training state about 112GB versus 4-bit frozen about 3.5GB). On the QLoRA module of the demo: the QLoRA memory account must be complete — 4-bit weights 3.5GB plus LoRA patch training state (gradients plus optimizer) about 1-2GB plus activations about 1GB, totaling about 6GB. A 24GB card training 7B still has room for batch running. Teaching point in the parameter-comparison module of the demo: the accounting of the 7B full-layer estimate —estimated by the attention parameter share per layer, the full-model LoRA parameters are about 27M. The estimation rule: per-layer share times layer count equals the full-model magnitude. On the patch-structure module of the demo: the patch parameters of the 8×8 toy matrix are 32/64 = 50% — at toy scale the patch share is large; at real scale (4096×4096, r=8) the share is 0.39%. The rank share decreases as dimension grows; this is the beauty of low rank.</span></p><p><span data-zh="">运行代码，看结果：补丁结构 32/64 参数、全量对比省 99.6%、秩 r 五档、QLoRA 显存账 112GB 对 3.5GB。这一段的动作：跑一遍代码，改秩 r 看补丁参数怎么变。演示的秩模块的教学点：秩 r 的参数占比是小数——r=8 时 0.39% 听起来很少，但这 0.39% 覆盖了微调需要的关键方向。参数少不等于能力少，方向对才重要。方向对才重要，对照：全量微调参数多但方向散（所有方向一起动）、LoRA 参数少但方向准（只动关键方向）——准比多重要。</span><span data-en="">Run the code and look at the results: patch structure 32/64 parameters, full comparison saving 99.6%, five tiers of rank r, QLoRA memory account 112GB versus 3.5GB. The action for this segment: run the code once, then change the rank r to see how patch parameters change. On the rank module of the demo: the parameter share of rank r is a decimal — 0.39% at r=8 sounds few, but this 0.39% covers the key directions fine-tuning needs. Few parameters do not mean little capability; direction matters more. Another point: full fine-tuning has many parameters but scattered directions (all directions move together), LoRA has few parameters but accurate directions (only key directions move) — accuracy beats quantity.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># === C4 LoRA 与参数高效微调 ===
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track C · Understanding and adapting models</div>
+<section class="course-hero">
+<div class="kicker">C4 · Track C · Understanding and adapting models</div>
+<h1>LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards</h1>
+<p class="deck">Fine-tuning on consumer cards. This lesson covers LoRA and parameter-efficient fine-tuning: the LoRA principle (freezing original weights, training low-rank patches B·A), parameter-count comparison (full 100% versus LoRA below 1%), choosing rank r (r=8-16 as the common start), QLoRA (4-bit quantization plus LoRA), a five-item practical checklist (rank choice/injection position/learning rate/merged export/multi-patch management) — plus a toy demo of patch structure and parameter-count accounts. This is the fourth lesson of the professional line C model line.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>17</b> min</span>
+<span class="meta-pill">Track C · Understanding and adapting models</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Fine-tuning on consumer cards</h2></header>
+<div class="ch-body"><p>Fine-tuning on consumer cards is the core value of parameter-efficient fine-tuning. Full fine-tuning of a 7B model needs tens of GB of memory (weights plus gradients plus optimizer states) — consumer cards cannot hold it at all. LoRA changes the thinking: freeze the original weights, train only a small patch. This lesson covers the LoRA principle (low-rank factorized patches), parameter-count comparison (saving over 99%), rank-r choice, QLoRA (quantization plus LoRA), and a five-item practical checklist. On ecosystem dimension of parameter-efficient fine-tuning: after LoRA became popular, the patch ecosystem flourished — different tasks different patches (customer service/medical/code patches), the base model shared, patches mounted on demand. One base with many patches is the ecosystem dividend of LoRA. On historical dimension of parameter-efficient fine-tuning: before LoRA (2021) there were already parameter-efficient methods like adapters and prefix-tuning — LoRA wins by being simple and effective (patches plug and play, merging has zero overhead), becoming mainstream. On cost dimension of parameter-efficient fine-tuning: LoRA training costs only a fraction of full fine-tuning (fewer parameters, less memory, cheaper cards) — with the same budget, LoRA can try dozens of times more tasks than full fine-tuning. Trial-and-error cost determines iteration speed. After this lesson, try a matching exercise: apply the lesson method to something you are doing — if it fits the method is general; if not the scenario is special; both conclusions are worth having.</p><p>See also the L2-18 low-rank: the low-rank lesson covers SVD compressing matrices with rank r capturing main directions — the LoRA patch is the application of low-rank thinking: using rank-r B·A to approximate weight adjustments. Low-rank mathematics lands in fine-tuning. Intuition for low-rank mathematics landing in fine-tuning: the degrees of freedom of weight adjustment are far fewer than the dimensions of the weights themselves — fine-tuning is not adjusting all directions randomly but adjusting a few key directions. Rank r is the number of key directions. Next-day retelling: explain it to yourself again the day after learning — still able to explain means truly understood; unable means today was only familiarity; re-learn that act.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A comparison diagram: full fine-tuning tens of GB cannot fit versus LoRA freezing weights and training patches</p><code>The LoRA idea: freeze original weights, train only small patches — consumer cards can fine-tune</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> The LoRA principle: low-rank patches</h2></header>
+<div class="ch-body"><p>The LoRA principle: new weight W' = W + B·A. W is the original weight (frozen, not trained), B and A are low-rank patches (trainable): W is d×d (e.g., 4096×4096), B is d×r, A is r×d (r is the rank, e.g., 8). Patch parameters 2×d×r far fewer than original d×d — with r=8 and d=4096 the patch is only 0.39% of the original. During training only B and A are updated; original weights do not move; during inference B·A is added back to W (merged export), zero extra inference overhead. On the LoRA principle: patch B initialized to zero, A randomly initialized (or vice versa) — at the start of training B·A = 0, the new weight equals the original; training starts from not moving and smoothly introduces adjustments. On the LoRA principle: the patch is multiplied by a scaling factor alpha/r — alpha controls the influence strength of the patch. With alpha=r the patch takes effect as-is; halving alpha halves the patch strength. Scaling is the strength knob of the patch. On mathematical intuition of the LoRA principle: the rank of B·A is at most r — the patch can only express adjustments in r directions. This is the meaning of low-rank: the expressive power of the patch is limited by the rank, but precisely because of this it has few parameters. The balance between expressive power and parameter count is the design philosophy of LoRA.</p><p>The connection with the L3-08 neural network: the neural network lesson covers weights as knowledge — the insight of LoRA is that knowledge adjustment is low-rank: the knowledge directions fine-tuning must adjust are far fewer than parameter dimensions; a rank-r low-rank patch suffices. This is the theoretical foundation of LoRA. On experimental evidence for the LoRA theoretical foundation: the LoRA paper measured that on GPT-3 175B, LoRA reaches over 99% of full fine-tuning effects — the hypothesis that knowledge adjustment is low-rank is experimentally supported. Theory has experimental backing. On the experimental backing: community fine-tuned open-source models with LoRA number in the thousands — customer service, medical, legal, and code domain patches are everywhere; theory lands into ecosystem.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A structure diagram: W (frozen) plus B·A (trainable patch) = W' — patch parameters 0.39%</p><code>W' = W + B·A: training updates only patches; inference merges export with zero overhead</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: patch structure and parameter accounts</h2></header>
+<div class="ch-body"><p>Now let us see patch structure and parameter accounts hands-on. We simulate: ① the LoRA patch structure (8×8 original weights 64 parameters frozen, patches B 8×2 plus A 2×8 totaling 32 trainable parameters, W' = W + B·A); ② parameter-count comparison (a 4096×4096 layer: full 16.77 million parameters versus LoRA r=8 65,000 parameters, saving 99.6%); ③ rank-r choice (r=1 to 32, patch parameters 0.05% to 1.56%); ④ the QLoRA memory account (7B fp16 full training state about 112GB versus 4-bit frozen about 3.5GB). On the QLoRA module of the demo: the QLoRA memory account must be complete — 4-bit weights 3.5GB plus LoRA patch training state (gradients plus optimizer) about 1-2GB plus activations about 1GB, totaling about 6GB. A 24GB card training 7B still has room for batch running. Teaching point in the parameter-comparison module of the demo: the accounting of the 7B full-layer estimate —estimated by the attention parameter share per layer, the full-model LoRA parameters are about 27M. The estimation rule: per-layer share times layer count equals the full-model magnitude. On the patch-structure module of the demo: the patch parameters of the 8×8 toy matrix are 32/64 = 50% — at toy scale the patch share is large; at real scale (4096×4096, r=8) the share is 0.39%. The rank share decreases as dimension grows; this is the beauty of low rank.</p><p>Run the code and look at the results: patch structure 32/64 parameters, full comparison saving 99.6%, five tiers of rank r, QLoRA memory account 112GB versus 3.5GB. The action for this segment: run the code once, then change the rank r to see how patch parameters change. On the rank module of the demo: the parameter share of rank r is a decimal — 0.39% at r=8 sounds few, but this 0.39% covers the key directions fine-tuning needs. Few parameters do not mean little capability; direction matters more. Another point: full fine-tuning has many parameters but scattered directions (all directions move together), LoRA has few parameters but accurate directions (only key directions move) — accuracy beats quantity.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === C4 LoRA 与参数高效微调 ===
 # 场景：消费级卡也能微调——冻住原权重、只训小补丁
 
 # 1) LoRA 原理：低秩分解补丁（模拟）
-print(&quot;=== LoRA：低秩分解补丁 ===&quot;)
+print("=== LoRA：低秩分解补丁 ===")
 import numpy as np
 rng = np.random.default_rng(7)
 # 原权重 W（8x8，冻结）
@@ -251,62 +245,62 @@ B = rng.normal(0, 0.1, (8, 2))
 A = rng.normal(0, 0.1, (2, 8))
 delta = B @ A  # (8x8) 低秩补丁
 W_new = W + delta
-print(f&quot;  原权重 W：8x8 = {W.size} 参数（冻结）&quot;)
-print(f&quot;  补丁 B：8x2 = {B.size} 参数（可训练）&quot;)
-print(f&quot;  补丁 A：2x8 = {A.size} 参数（可训练）&quot;)
-print(f&quot;  补丁参数合计：{B.size + A.size} = 原权重的 {(B.size + A.size) / W.size:.1%}&quot;)
-print(f&quot;  新权重 W&#39; = W + B·A：{W_new.shape}&quot;)
-print(&quot;  要点：只训 B 和 A（秩 r=2 的低秩分解），原权重冻住不动&quot;)
+print(f"  原权重 W：8x8 = {W.size} 参数（冻结）")
+print(f"  补丁 B：8x2 = {B.size} 参数（可训练）")
+print(f"  补丁 A：2x8 = {A.size} 参数（可训练）")
+print(f"  补丁参数合计：{B.size + A.size} = 原权重的 {(B.size + A.size) / W.size:.1%}")
+print(f"  新权重 W' = W + B·A：{W_new.shape}")
+print("  要点：只训 B 和 A（秩 r=2 的低秩分解），原权重冻住不动")
 
 # 2) 参数量对比：全量微调 vs LoRA（模拟）
-print(&quot;\n=== 参数量对比：全量 vs LoRA ===&quot;)
+print("\n=== 参数量对比：全量 vs LoRA ===")
 # 以 7B 模型单层 attention 为例：W_qkv 4096x4096
 d = 4096
 full_params = d * d  # 全量：训整个 W
 r = 8  # LoRA 秩
 lora_params = 2 * d * r  # LoRA：训 B(dxr) + A(rxd)
-print(f&quot;  单层 W_qkv（{d}x{d}）：&quot;)
-print(f&quot;  全量微调参数：{full_params:,}&quot;)
-print(f&quot;  LoRA（r={r}）参数：{lora_params:,}&quot;)
-print(f&quot;  LoRA 省了：{100 * (1 - lora_params / full_params):.1f}%&quot;)
-print(f&quot;  7B 模型全层估算：全量 70 亿参数可训 vs LoRA 约 {7e9 * lora_params / full_params / 1e6:.0f}M 可训&quot;)
-print(&quot;  要点：LoRA 把可训练参数从 100% 降到 1% 以下——消费级卡可训&quot;)
+print(f"  单层 W_qkv（{d}x{d}）：")
+print(f"  全量微调参数：{full_params:,}")
+print(f"  LoRA（r={r}）参数：{lora_params:,}")
+print(f"  LoRA 省了：{100 * (1 - lora_params / full_params):.1f}%")
+print(f"  7B 模型全层估算：全量 70 亿参数可训 vs LoRA 约 {7e9 * lora_params / full_params / 1e6:.0f}M 可训")
+print("  要点：LoRA 把可训练参数从 100% 降到 1% 以下——消费级卡可训")
 
 # 3) 秩 r 的选择（模拟）
-print(&quot;\n=== 秩 r 的选择 ===&quot;)
+print("\n=== 秩 r 的选择 ===")
 for r in [1, 4, 8, 16, 32]:
     params = 2 * d * r
-    print(f&quot;  r={r:2d}：补丁参数 {params:,}（占原权重 {params / (d * d):.2%}）&quot;)
-print(&quot;  要点：r 越大补丁越大能力越强——r=8-16 是常见起点，任务难再加大&quot;)
+    print(f"  r={r:2d}：补丁参数 {params:,}（占原权重 {params / (d * d):.2%}）")
+print("  要点：r 越大补丁越大能力越强——r=8-16 是常见起点，任务难再加大")
 
 # 4) QLoRA：量化 + LoRA（模拟）
-print(&quot;\n=== QLoRA：量化 + LoRA ===&quot;)
+print("\n=== QLoRA：量化 + LoRA ===")
 # 7B 模型显存账
 bits_full = 16  # fp16
 bits_qlora = 4  # 4-bit 量化冻结 + LoRA 补丁
 mem_full = 7e9 * bits_full / 8 / 1e9  # GB
 mem_qlora = 7e9 * bits_qlora / 8 / 1e9
-print(f&quot;  7B 模型 fp16 全量训练态：约 {mem_full * 8:.0f}GB（权重+梯度+优化器）&quot;)
-print(f&quot;  7B 模型 4-bit 冻结 + LoRA：权重约 {mem_qlora:.1f}GB + 补丁训练态&quot;)
-print(f&quot;  单张 24GB 消费级卡：QLoRA 可训 7B 模型&quot;)
-print(&quot;  要点：QLoRA = 模型压到 4-bit 冻住 + 只训 LoRA 补丁——消费级卡微调&quot;)
+print(f"  7B 模型 fp16 全量训练态：约 {mem_full * 8:.0f}GB（权重+梯度+优化器）")
+print(f"  7B 模型 4-bit 冻结 + LoRA：权重约 {mem_qlora:.1f}GB + 补丁训练态")
+print(f"  单张 24GB 消费级卡：QLoRA 可训 7B 模型")
+print("  要点：QLoRA = 模型压到 4-bit 冻住 + 只训 LoRA 补丁——消费级卡微调")
 
 # 5) LoRA 实战清单（模拟）
-print(&quot;\n=== LoRA 实战清单 ===&quot;)
+print("\n=== LoRA 实战清单 ===")
 checks = [
-    &quot;① 秩 r 选择：r=8 起步，效果不够加到 16-32&quot;,
-    &quot;② 注入位置：attention 层优先（qkv 投影），FFN 可选&quot;,
-    &quot;③ 学习率：比全量微调大（补丁参数少、可以激进）&quot;,
-    &quot;④ 合并导出：训练完把补丁合并进原权重（推理无开销）&quot;,
-    &quot;⑤ 多补丁管理：不同任务不同补丁，基座模型共享&quot;,
+    "① 秩 r 选择：r=8 起步，效果不够加到 16-32",
+    "② 注入位置：attention 层优先（qkv 投影），FFN 可选",
+    "③ 学习率：比全量微调大（补丁参数少、可以激进）",
+    "④ 合并导出：训练完把补丁合并进原权重（推理无开销）",
+    "⑤ 多补丁管理：不同任务不同补丁，基座模型共享",
 ]
 for c in checks:
-    print(f&quot;  {c}&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== LoRA：低秩分解补丁 ===
+    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== LoRA：低秩分解补丁 ===
   原权重 W：8x8 = 64 参数（冻结）
   补丁 B：8x2 = 16 参数（可训练）
   补丁 A：2x8 = 16 参数（可训练）
   补丁参数合计：32 = 原权重的 50.0%
-  新权重 W&#39; = W + B·A：(8, 8)
+  新权重 W' = W + B·A：(8, 8)
   要点：只训 B 和 A（秩 r=2 的低秩分解），原权重冻住不动
 
 === 参数量对比：全量 vs LoRA ===
@@ -337,61 +331,56 @@ for c in checks:
   ③ 学习率：比全量微调大（补丁参数少、可以激进）
   ④ 合并导出：训练完把补丁合并进原权重（推理无开销）
   ⑤ 多补丁管理：不同任务不同补丁，基座模型共享</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">演示图：8×8 补丁结构、省 99.6% 对比、秩 r 五档、QLoRA 显存账</span><span data-en="">A demo diagram: 8×8 patch structure, 99.6% saving comparison, five tiers of rank r, QLoRA memory account</span></p><code><span data-zh="">动手演示：参数账四连——补丁结构、全量对比、秩选择、显存账</span><span data-en="">Hands-on demo: four parameter accounts — patch structure, full comparison, rank choice, memory account</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">秩 r 与注入位置</span><span data-en="">Rank r and injection position</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">秩 r 的选择：r 越大补丁越大、能力越强、参数越多。经验值：r=8-16 是常见起点（0.39%-0.78% 参数占比）、简单任务 r=4 够、复杂任务 r=32 也不为过。r 的选择是能力与成本的折中：先 r=8 试，效果不够加倍。注入位置：attention 层优先（qkv 投影矩阵是LoRA 论文默认注入点）、FFN 层可选（效果增益小但参数多）。注入位置的实验结论：LoRA 论文发现只注入 attention 的 qkv 投影就够（ffn 注入增益小）——后续工作发现注入更多层（含 FFN）在复杂任务上有额外增益。注入策略按任务复杂度选。注入位置的实战技巧：先只注入 attention 跑基线、效果不够再逐层加注入（前馈层/输出层）——逐层加注入能定位哪层是瓶颈，比一次全注入省算力。注入位置的与模型结构的呼应：attention 层是模型的信息枢纽（token 在此交互）、FFN 层是知识存储——注入 attention 改信息交互、注入 FFN 改知识存储。按要改的东西选注入层。</span><span data-en="">Choosing rank r: the larger r, the bigger the patch, the stronger the capability, the more parameters. Empirical values: r=8-16 is the common start (0.39%-0.78% parameter share), simple tasks suffice with r=4, complex tasks can use r=32. The choice of r is a compromise between capability and cost: try r=8 first, double it if the effect is insufficient. Injection position: attention layers first (qkv projection matrices are the default injection point of the LoRA paper), FFN layers optional (smaller gain but more parameters). Another point: the LoRA paper found injecting only the qkv projections of attention suffices (FFN injection gains little) — follow-up work found injecting more layers (including FFN) brings extra gains on complex tasks. Injection strategy is chosen by task complexity. Another point: first inject only attention to run a baseline, then add injection layer by layer (FFN/output layer) if the effect is insufficient — layer-by-layer injection locates which layer is the bottleneck, saving compute versus injecting all at once. echo between injection position and model structure: attention layers are the information hub of the model (tokens interact here), FFN layers are knowledge storage — injecting attention changes information interaction, injecting FFN changes knowledge storage. Choose injection layers by what to change.</span></p><p><span data-zh="">秩 r与 L5-11 超参课的呼应：超参课讲「学习率最敏感」——LoRA 的超参里秩 r 与学习率最敏感：r 决定容量上限、学习率决定训练稳定性。两个超参先调好，其他次之。两个超参先调，顺序建议：先定 r（容量）、再调学习率（稳定性）、最后微调 alpha（补丁缩放）。顺序错了白调：r 没定就调学习率，结论不可靠。顺序错了白调的实例：r 从 8 改到 32 后原学习率不再最优——容量变了最优点也变，超参联动要重新扫。</span><span data-en="">This echoes the L5-11 hyperparameter: the hyperparameter lesson covers learning rate being the most sensitive — among LoRA hyperparameters, rank r and learning rate are the most sensitive: r decides the capacity ceiling, learning rate decides training stability. Tune these two first; others follow. On tuning two hyperparameters first: first set r (capacity), then tune the learning rate (stability), finally fine-tune alpha (patch scaling). Wrong order means wasted tuning: tuning the learning rate before setting r makes conclusions unreliable. Instance of wrong order meaning wasted tuning: after changing r from 8 to 32, the original learning rate is no longer optimal — capacity changes move the optimum too; linked hyperparameters must be re-scanned.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">折中图：r=4/8/16/32 参数占比 0.05%-1.56% + attention 优先注入</span><span data-en="">A compromise diagram: r=4/8/16/32 parameter shares 0.05%-1.56% plus attention-prioritized injection</span></p><code><span data-zh="">秩 r 折中：r=8 起步按需加倍——能力与成本的折中</span><span data-en="">Rank-r compromise: r=8 to start, double as needed — a compromise between capability and cost</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">QLoRA：量化 + LoRA</span><span data-en="">QLoRA: quantization plus LoRA</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">QLoRA：量化 + LoRA 的组合。思路：把原权重量化到 4-bit 冻住（显存大降：7B 权重从 14GB 降到 3.5GB）、只训 LoRA 补丁（fp16 小参数）。显存账：7B 模型 fp16 全量训练态约 112GB（权重 14 + 梯度 14 + 优化器 84）→ QLoRA 约 4-6GB（4-bit 权重 3.5 + 补丁训练态）——单张 24GB 消费级卡可训 7B 模型。QLoRA 让微调从实验室走向个人开发者。QLoRA细节：4-bit 量化用 NF4（NormalFloat 4-bit）——针对正态分布权重优化的 4-bit 格式，比均匀 int4 精度损失小。量化格式选择影响 QLoRA 效果。QLoRA数值稳定细节：4-bit 量化要有缩放因子（每层一个 scale）——权重分布不均匀时直接量化误差大，缩放后再量化精度保住。量化工程藏着细节。QLoRA工程生态维度：主流微调框架（PEFT/Unsloth/LLaMA-Factory）都内置 QLoRA——开箱即用，个人开发者不用从零实现。框架成熟度决定技术普及速度。</span><span data-en="">QLoRA: the combination of quantization plus LoRA. The idea: quantize original weights to 4-bit and freeze them (memory drops greatly: 7B weights from 14GB to 3.5GB), train only LoRA patches (fp16 small parameters). Memory account: a 7B model in fp16 full training state about 112GB (weights 14 plus gradients 14 plus optimizer 84) → QLoRA about 4-6GB (4-bit weights 3.5 plus patch training state) — a single 24GB consumer card can train a 7B model. QLoRA brings fine-tuning from the lab to individual developers. On detail of QLoRA: 4-bit quantization uses NF4 (NormalFloat 4-bit) — a 4-bit format optimized for normally distributed weights, with smaller precision loss than uniform int4. Quantization format choice affects QLoRA effects. On numerical stability detail of QLoRA: 4-bit quantization needs a scaling factor (one per layer) — when weight distributions are uneven, direct quantization has large error; scaling before quantization preserves precision. Quantization engineering hides details. On engineering ecosystem dimension of QLoRA: mainstream fine-tuning frameworks (PEFT/Unsloth/LLaMA-Factory) all have QLoRA built in — ready to use; individual developers do not need to implement from scratch. Framework maturity determines the diffusion speed of technology.</span></p><p><span data-zh="">QLoRA与 L4-11 量化课的呼应：量化课讲「int4 误差 20% 是常见底线」——QLoRA 用 4-bit 冻住原权重、补丁补偿误差：量化损失由补丁训练部分弥补。量化与微调互相成就。量化与微调互相成就的另一个要点账：QLoRA 训完的补丁可以合并进 4-bit 模型（推理也省显存）或合并进 fp16 模型（推理质量高）——合并目标按部署场景选。合并目标按部署选的细节：合并进 fp16 再量化与直接合并进 4-bit 质量不同——前者质量高后者省显存，按场景权衡。</span><span data-en="">Cross-reference with the L4-11 quantization: the quantization lesson covers int4 error of 20% being the common baseline — QLoRA freezes original weights at 4-bit with patches compensating the error: quantization loss is partly made up by patch training. Quantization and fine-tuning complement each other. Account for quantization and fine-tuning complementing each other: QLoRA-trained patches can be merged into the 4-bit model (inference also saves memory) or merged into an fp16 model (higher inference quality) — the merge target is chosen by deployment scenario. On choosing the merge target by deployment: merging into fp16 then quantizing differs in quality from merging directly into 4-bit — the former has higher quality, the latter saves memory; weigh by scenario.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">显存账图：fp16 全量 112GB → QLoRA 4-6GB——24GB 卡可训 7B</span><span data-en="">A memory-account diagram: fp16 full 112GB → QLoRA 4-6GB — a 24GB card can train 7B</span></p><code><span data-zh="">QLoRA：4-bit 冻住 + 补丁补偿——微调走向个人开发者</span><span data-en="">QLoRA: 4-bit frozen plus patch compensation — fine-tuning moves to individual developers</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：结论与挂接</span><span data-en="">Wrap-up: conclusion and connections</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">结论：LoRA 与参数高效微调 = 低秩补丁（W&#39; = W + B·A、原权重冻结）+ 参数账（省 99% 以上、消费级卡可训）+ 秩 r 折中（r=8 起步按需加倍）+ QLoRA（4-bit 冻结 + 补丁补偿）+ 实战五件（秩/位置/学习率/合并/多补丁）。参数高效微调的本质：用最小的参数改动换足够的适配能力——小补丁办大事。结论的深层价值：LoRA 把微调从「实验室特权」变成「个人技能」——一张消费级卡、一份小数据、一个下午，就能给开源模型定制能力。微调民主化是 LoRA 的最大贡献。结论的收束提醒：LoRA 的边界也要清楚——深层知识注入（学全新知识）全量微调或继续预训练更合适；LoRA 擅长的是行为适配（格式/风格/领域术语），不是知识注入。结论，方法论收束：LoRA 的成功是「找到问题的低秩结构」的成功——微调的本质不是改所有参数，而是找对少数关键方向。找方向比改参数重要，这是参数高效微调给 AI 工程的启示。</span><span data-en="">Conclusion: LoRA and parameter-efficient fine-tuning = low-rank patches (W&#39; = W + B·A, original weights frozen) plus parameter accounts (saving over 99%, consumer cards can train) plus rank-r compromise (r=8 to start, double as needed) plus QLoRA (4-bit frozen plus patch compensation) plus five practical items (rank/position/learning rate/merge/multi-patch). The essence of parameter-efficient fine-tuning: trading minimal parameter changes for sufficient adaptation capability — small patches do big things. The deep value of the conclusion: LoRA turns fine-tuning from a lab privilege into a personal skill — one consumer card, a small dataset, one afternoon, and you can customize an open-source model. The democratization of fine-tuning is LoRA greatest contribution. The conclusion also has a wrap-up reminder: the boundaries of LoRA must also be clear — deep knowledge injection (learning entirely new knowledge) is better done by full fine-tuning or continued pretraining; LoRA is good at behavior adaptation (format/style/domain terms), not knowledge injection. The conclusion also has a methodological wrap-up: the success of LoRA is the success of finding the low-rank structure of the problem — the essence of fine-tuning is not changing all parameters but finding the right few key directions. Finding directions matters more than changing parameters; this is the insight parameter-efficient fine-tuning gives AI engineering.</span></p><p><span data-zh="">挂接：L2-18 低秩课（数学基础）、L4-11 量化课（QLoRA 组合）、C1 微调决策课（什么时候微调）。C 模型线四课至此成链：何时微调（C1）→ 怎么对齐（C2）→ 怎么变小（C3）→ 怎么便宜微调（C4）。C 线四课成链，展望：下一程 D 硬件线（GPU/显存/选型/量化格式/引擎实战）——模型线教你改模型，硬件线教你把模型跑起来。改模型与跑模型两线合璧。此外，学习闭环：C 线学改模型（微调/对齐/蒸馏/LoRA）、D 线学跑模型（硬件/选型/引擎）——改完跑得起才是完整能力。动手做一遍最小 LoRA：搭 8×8 玩具矩阵、写补丁 B·A、算参数占比、试三个秩看占比变化——跑通最小闭环再上真实模型。LoRA 的工程启示是「改动要小、影响要准」：低秩补丁只动千分之一的参数，却能完成风格与能力的定向调整。参数高效微调的本质是「用最小的改动换最大的收益」——这是资源受限场景的通用智慧。</span><span data-en="">Connections: the L2-18 low-rank lesson (mathematical foundation), the L4-11 quantization lesson (QLoRA combination), the C1 fine-tuning decision lesson (when to fine-tune). The four lessons of the C model line form a chain here: when to fine-tune (C1) → how to align (C2) → how to shrink (C3) → how to fine-tune cheaply (C4). Prospect for the four C-line lessons forming a chain: the next leg is the D hardware line (GPU/memory/selection/quantization formats/engine practice) — the model line teaches you to modify models, the hardware line teaches you to run them. Modifying and running models, the two lines join. Learning loop for the two lines of modifying and running models joining: the C line learns modifying models (fine-tuning/alignment/distillation/LoRA), the D line learns running them (hardware/selection/engines) — only when modification is runnable is the capability complete. Do a minimal LoRA hands-on: build an 8×8 toy matrix, write patches B·A, calculate parameter shares, try three ranks to see share changes — run the minimal loop through before moving to real models.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">结论图：低秩补丁 + 参数账 + 秩折中 + QLoRA + 实战五件</span><span data-en="">A conclusion diagram: low-rank patches plus parameter accounts plus rank compromise plus QLoRA plus five practical items</span></p><code><span data-zh="">结论：小补丁办大事；C 线四课成链——挂接 D 硬件线</span><span data-en="">Conclusion: small patches do big things; the four C-line lessons form a chain — connection to the D hardware line</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">LoRA 补丁太小，效果肯定不如全量微调。</span><span data-en="">LoRA patches are too small — the effect must be worse than full fine-tuning.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不一定。微调要调整的知识方向是低秩的（远少于参数维度）——秩 r 的补丁够用。实践中 LoRA 在多数任务上接近全量微调效果，而参数省 99% 以上。</span><span data-en="">Not necessarily. The knowledge directions fine-tuning must adjust are low-rank (far fewer than parameter dimensions) — a rank-r patch suffices. In practice LoRA approaches full fine-tuning effects on most tasks while saving over 99% parameters.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">秩 r 越大越好，反正参数不多。</span><span data-en="">The larger rank r the better — parameters are few anyway.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。r 过大过拟合风险升（补丁容量超过任务需要）、训练更慢。r=8-16 是常见起点：先小后大、按需加倍，别一上来就 r=64。</span><span data-en="">No. Too large r raises overfitting risk (patch capacity exceeds task needs) and slows training. r=8-16 is the common start: small first then large, double as needed; do not start at r=64.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">LoRA 训练完推理要一直带着补丁，有额外开销。</span><span data-en="">After LoRA training, inference must always carry the patch — extra overhead.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不用。训练完把 B·A 合并进原权重（合并导出），推理时就是普通模型——零额外开销。这是 LoRA 比动态适配（如 adapter 层）干净的地方。</span><span data-en="">No. After training, merge B·A into the original weights (merged export); inference is just a normal model — zero extra overhead. This is where LoRA is cleaner than dynamic adaptation (e.g., adapter layers).</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>The LoRA principle: W&#39; = W + B·A — original weights frozen, training only low-rank patches (0.39% parameters at r=8); merged export after training means zero inference overhead.</li><li>Parameter accounts and rank choice: full 100% parameters versus LoRA 0.39% (saving 99.6%); r=8-16 the common start, doubled by task difficulty; attention layers prioritized for injection.</li><li>QLoRA: 4-bit quantization freezing original weights (7B weights 3.5GB) plus patches compensating quantization error — a single 24GB consumer card can train a 7B model.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/LoRA/"><span data-zh="">词条：LoRA</span><span data-en="">Term: LoRA</span></a></li><li><a href="https://learn.specul.com/term/QLoRA/"><span data-zh="">词条：QLoRA</span><span data-en="">Term: QLoRA</span></a></li><li><a href="https://learn.specul.com/term/%E5%8F%82%E6%95%B0/"><span data-zh="">词条：参数</span><span data-en="">Term: Parameters</span></a></li><li><a href="https://learn.specul.com/term/%E9%87%8F%E5%8C%96/"><span data-zh="">词条：量化</span><span data-en="">Term: Quantization</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2106.09685" rel="noopener"><span data-zh="">LoRA: Low-Rank Adaptation of Large Language Models</span><span data-en="">LoRA: Low-Rank Adaptation of Large Language Models</span></a><small>arXiv:2106.09685 · 论文</small></li><li><a href="https://arxiv.org/abs/2305.14314" rel="noopener"><span data-zh="">QLoRA: Efficient Finetuning of Quantized LLMs</span><span data-en="">QLoRA: Efficient Finetuning of Quantized LLMs</span></a><small>arXiv:2305.14314 · 论文</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../distillation-and-small-models/"><span>← Previous</span><b>Distillation and small models: sinking capability</b></a>
-    <a class="next" href="../reading-and-building-benchmarks/"><span>Next →</span><b>Reading and building benchmarks: not being misled by leaderboards</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">懂 LoRA 原理：冻住原权重 W、只训低秩补丁 B·A（r=2 时补丁参数远小于原权重）——新权重 W&#39; = W + B·A。</span><span data-en="">Know the LoRA principle: freeze original weights W, train only low-rank patches B·A (with r=2 patch parameters far fewer than original) — new weight W&#39; = W + B·A.</span></li><li><span data-zh="">会算参数账：全量微调 100% 参数可训 vs LoRA r=8 时 0.39%——省 99.6%，消费级卡可训 7B 模型。</span><span data-en="">Calculate parameter accounts: full fine-tuning trains 100% parameters versus LoRA r=8 at 0.39% — saving 99.6%, consumer cards can train 7B models.</span></li><li><span data-zh="">懂实战要点：秩 r=8 起步、attention 层优先注入、学习率比全量大、训练完合并导出、多补丁共享基座。</span><span data-en="">Know practical points: rank r=8 to start, attention layers prioritized for injection, learning rate larger than full fine-tuning, merge and export after training, multi-patches share the base.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/LoRA/" rel="noopener"><span data-zh="">LoRA</span><span data-en="">LoRA</span></a><small><span data-zh="">省钱的微调法：冻住原权重，往每层注入可训练的低秩分解矩阵补丁。</span><span data-en="">The money-saving fine-tuning method: freezing original weights and injecting trainable low-rank factorized patch matrices into each layer.</span></small></li><li><a href="https://learn.specul.com/term/QLoRA/" rel="noopener"><span data-zh="">QLoRA</span><span data-en="">QLoRA</span></a><small><span data-zh="">把模型压到 4-bit 再微调，一张消费级显卡也能练——量化 + LoRA 组合。</span><span data-en="">Compressing the model to 4-bit before fine-tuning — one consumer graphics card can train; the quantization plus LoRA combination.</span></small></li><li><a href="https://learn.specul.com/term/%E5%8F%82%E6%95%B0/" rel="noopener"><span data-zh="">参数</span><span data-en="">Parameters</span></a><small><span data-zh="">模型里可学习的权重：LoRA 只训补丁参数（原权重的 1% 以下），省显存省算力。</span><span data-en="">Learnable weights in the model: LoRA trains only patch parameters (below 1% of original weights), saving memory and compute.</span></small></li><li><a href="https://learn.specul.com/term/%E9%87%8F%E5%8C%96/" rel="noopener"><span data-zh="">量化</span><span data-en="">Quantization</span></a><small><span data-zh="">把权重从高精度压成低精度省显存：QLoRA 用 4-bit 冻结原权重再训补丁。</span><span data-en="">Compressing weights from high to low precision to save memory: QLoRA uses 4-bit to freeze original weights before training patches.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">消费级卡也能微调</span><span data-en="">Fine-tuning on consumer cards</span></a><a href="#s1"><i>02</i><span data-zh="">LoRA 原理：低秩补丁</span><span data-en="">The LoRA principle: low-rank patches</span></a><a href="#s2"><i>03</i><span data-zh="">动手：补丁结构与参数账</span><span data-en="">Hands-on: patch structure and parameter accounts</span></a><a href="#s3"><i>04</i><span data-zh="">秩 r 与注入位置</span><span data-en="">Rank r and injection position</span></a><a href="#s4"><i>05</i><span data-zh="">QLoRA：量化 + LoRA</span><span data-en="">QLoRA: quantization plus LoRA</span></a><a href="#s5"><i>06</i><span data-zh="">收束：结论与挂接</span><span data-en="">Wrap-up: conclusion and connections</span></a></div>
-      <button class="mark-btn" type="button" data-mark="C4">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A demo diagram: 8×8 patch structure, 99.6% saving comparison, five tiers of rank r, QLoRA memory account</p><code>Hands-on demo: four parameter accounts — patch structure, full comparison, rank choice, memory account</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> Rank r and injection position</h2></header>
+<div class="ch-body"><p>Choosing rank r: the larger r, the bigger the patch, the stronger the capability, the more parameters. Empirical values: r=8-16 is the common start (0.39%-0.78% parameter share), simple tasks suffice with r=4, complex tasks can use r=32. The choice of r is a compromise between capability and cost: try r=8 first, double it if the effect is insufficient. Injection position: attention layers first (qkv projection matrices are the default injection point of the LoRA paper), FFN layers optional (smaller gain but more parameters). Another point: the LoRA paper found injecting only the qkv projections of attention suffices (FFN injection gains little) — follow-up work found injecting more layers (including FFN) brings extra gains on complex tasks. Injection strategy is chosen by task complexity. Another point: first inject only attention to run a baseline, then add injection layer by layer (FFN/output layer) if the effect is insufficient — layer-by-layer injection locates which layer is the bottleneck, saving compute versus injecting all at once. echo between injection position and model structure: attention layers are the information hub of the model (tokens interact here), FFN layers are knowledge storage — injecting attention changes information interaction, injecting FFN changes knowledge storage. Choose injection layers by what to change.</p><p>This echoes the L5-11 hyperparameter: the hyperparameter lesson covers learning rate being the most sensitive — among LoRA hyperparameters, rank r and learning rate are the most sensitive: r decides the capacity ceiling, learning rate decides training stability. Tune these two first; others follow. On tuning two hyperparameters first: first set r (capacity), then tune the learning rate (stability), finally fine-tune alpha (patch scaling). Wrong order means wasted tuning: tuning the learning rate before setting r makes conclusions unreliable. Instance of wrong order meaning wasted tuning: after changing r from 8 to 32, the original learning rate is no longer optimal — capacity changes move the optimum too; linked hyperparameters must be re-scanned.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A compromise diagram: r=4/8/16/32 parameter shares 0.05%-1.56% plus attention-prioritized injection</p><code>Rank-r compromise: r=8 to start, double as needed — a compromise between capability and cost</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> QLoRA: quantization plus LoRA</h2></header>
+<div class="ch-body"><p>QLoRA: the combination of quantization plus LoRA. The idea: quantize original weights to 4-bit and freeze them (memory drops greatly: 7B weights from 14GB to 3.5GB), train only LoRA patches (fp16 small parameters). Memory account: a 7B model in fp16 full training state about 112GB (weights 14 plus gradients 14 plus optimizer 84) → QLoRA about 4-6GB (4-bit weights 3.5 plus patch training state) — a single 24GB consumer card can train a 7B model. QLoRA brings fine-tuning from the lab to individual developers. On detail of QLoRA: 4-bit quantization uses NF4 (NormalFloat 4-bit) — a 4-bit format optimized for normally distributed weights, with smaller precision loss than uniform int4. Quantization format choice affects QLoRA effects. On numerical stability detail of QLoRA: 4-bit quantization needs a scaling factor (one per layer) — when weight distributions are uneven, direct quantization has large error; scaling before quantization preserves precision. Quantization engineering hides details. On engineering ecosystem dimension of QLoRA: mainstream fine-tuning frameworks (PEFT/Unsloth/LLaMA-Factory) all have QLoRA built in — ready to use; individual developers do not need to implement from scratch. Framework maturity determines the diffusion speed of technology.</p><p>Cross-reference with the L4-11 quantization: the quantization lesson covers int4 error of 20% being the common baseline — QLoRA freezes original weights at 4-bit with patches compensating the error: quantization loss is partly made up by patch training. Quantization and fine-tuning complement each other. Account for quantization and fine-tuning complementing each other: QLoRA-trained patches can be merged into the 4-bit model (inference also saves memory) or merged into an fp16 model (higher inference quality) — the merge target is chosen by deployment scenario. On choosing the merge target by deployment: merging into fp16 then quantizing differs in quality from merging directly into 4-bit — the former has higher quality, the latter saves memory; weigh by scenario.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A memory-account diagram: fp16 full 112GB → QLoRA 4-6GB — a 24GB card can train 7B</p><code>QLoRA: 4-bit frozen plus patch compensation — fine-tuning moves to individual developers</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: conclusion and connections</h2></header>
+<div class="ch-body"><p>Conclusion: LoRA and parameter-efficient fine-tuning = low-rank patches (W' = W + B·A, original weights frozen) plus parameter accounts (saving over 99%, consumer cards can train) plus rank-r compromise (r=8 to start, double as needed) plus QLoRA (4-bit frozen plus patch compensation) plus five practical items (rank/position/learning rate/merge/multi-patch). The essence of parameter-efficient fine-tuning: trading minimal parameter changes for sufficient adaptation capability — small patches do big things. The deep value of the conclusion: LoRA turns fine-tuning from a lab privilege into a personal skill — one consumer card, a small dataset, one afternoon, and you can customize an open-source model. The democratization of fine-tuning is LoRA greatest contribution. The conclusion also has a wrap-up reminder: the boundaries of LoRA must also be clear — deep knowledge injection (learning entirely new knowledge) is better done by full fine-tuning or continued pretraining; LoRA is good at behavior adaptation (format/style/domain terms), not knowledge injection. The conclusion also has a methodological wrap-up: the success of LoRA is the success of finding the low-rank structure of the problem — the essence of fine-tuning is not changing all parameters but finding the right few key directions. Finding directions matters more than changing parameters; this is the insight parameter-efficient fine-tuning gives AI engineering.</p><p>Connections: the L2-18 low-rank lesson (mathematical foundation), the L4-11 quantization lesson (QLoRA combination), the C1 fine-tuning decision lesson (when to fine-tune). The four lessons of the C model line form a chain here: when to fine-tune (C1) → how to align (C2) → how to shrink (C3) → how to fine-tune cheaply (C4). Prospect for the four C-line lessons forming a chain: the next leg is the D hardware line (GPU/memory/selection/quantization formats/engine practice) — the model line teaches you to modify models, the hardware line teaches you to run them. Modifying and running models, the two lines join. Learning loop for the two lines of modifying and running models joining: the C line learns modifying models (fine-tuning/alignment/distillation/LoRA), the D line learns running them (hardware/selection/engines) — only when modification is runnable is the capability complete. Do a minimal LoRA hands-on: build an 8×8 toy matrix, write patches B·A, calculate parameter shares, try three ranks to see share changes — run the minimal loop through before moving to real models.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A conclusion diagram: low-rank patches plus parameter accounts plus rank compromise plus QLoRA plus five practical items</p><code>Conclusion: small patches do big things; the four C-line lessons form a chain — connection to the D hardware line</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× LoRA patches are too small — the effect must be worse than full fine-tuning.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. The knowledge directions fine-tuning must adjust are low-rank (far fewer than parameter dimensions) — a rank-r patch suffices. In practice LoRA approaches full fine-tuning effects on most tasks while saving over 99% parameters.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The larger rank r the better — parameters are few anyway.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Too large r raises overfitting risk (patch capacity exceeds task needs) and slows training. r=8-16 is the common start: small first then large, double as needed; do not start at r=64.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× After LoRA training, inference must always carry the patch — extra overhead.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. After training, merge B·A into the original weights (merged export); inference is just a normal model — zero extra overhead. This is where LoRA is cleaner than dynamic adaptation (e.g., adapter layers).</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>LoRA 原理：W' = W + B·A——原权重冻结、只训低秩补丁（r=8 时补丁参数 0.39%），训练完合并导出推理零开销。</li><li>参数账与秩选择：全量 100% 参数 vs LoRA 0.39%（省 99.6%）；r=8-16 常见起点、按任务难度加倍，attention 层优先注入。</li><li>QLoRA：4-bit 量化冻住原权重（7B 权重 3.5GB）+ 补丁补偿量化误差——单张 24GB 消费级卡可训 7B 模型。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/LoRA/">Term: LoRA</a></li><li><a href="https://learn.specul.com/en/term/QLoRA/">Term: QLoRA</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%82%E6%95%B0/">Term: Parameters</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2106.09685" rel="noopener">LoRA: Low-Rank Adaptation of Large Language Models</a><small>arXiv:2106.09685 · 论文</small></li><li><a href="https://arxiv.org/abs/2305.14314" rel="noopener">QLoRA: Efficient Finetuning of Quantized LLMs</a><small>arXiv:2305.14314 · 论文</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/distillation-and-small-models/"><span>← 上一课</span><b>蒸馏与小模型：能力下沉</b></a>
+<a class="next" href="/en/course/reading-and-building-benchmarks/"><span>下一课 →</span><b>评测基准怎么读怎么造：不被榜单带偏</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know the LoRA principle: freeze original weights W, train only low-rank patches B·A (with r=2 patch parameters far fewer than original) — new weight W' = W + B·A.</li><li>Calculate parameter accounts: full fine-tuning trains 100% parameters versus LoRA r=8 at 0.39% — saving 99.6%, consumer cards can train 7B models.</li><li>Know practical points: rank r=8 to start, attention layers prioritized for injection, learning rate larger than full fine-tuning, merge and export after training, multi-patches share the base.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/LoRA/" rel="noopener">LoRA</a><small>The money-saving fine-tuning method: freezing original weights and injecting trainable low-rank factorized patch matrices into each layer.</small></li><li><a href="https://learn.specul.com/en/term/QLoRA/" rel="noopener">QLoRA</a><small>Compressing the model to 4-bit before fine-tuning — one consumer graphics card can train; the quantization plus LoRA combination.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%82%E6%95%B0/" rel="noopener">Parameters</a><small>Learnable weights in the model: LoRA trains only patch parameters (below 1% of original weights), saving memory and compute.</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/" rel="noopener">Quantization</a><small>Compressing weights from high to low precision to save memory: QLoRA uses 4-bit to freeze original weights before training patches.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Fine-tuning on consumer cards</a><a href="#s1"><i>02</i>The LoRA principle: low-rank patches</a><a href="#s2"><i>03</i>Hands-on: patch structure and parameter accounts</a><a href="#s3"><i>04</i>Rank r and injection position</a><a href="#s4"><i>05</i>QLoRA: quantization plus LoRA</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
+<button class="mark-btn" data-mark="C4" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -421,18 +410,17 @@ for c in checks:
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

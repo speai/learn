@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -139,7 +139,6 @@
 }</style>
 <link href="https://learn.specul.com/course/training-stages/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/training-stages/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/training-stages/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/" title="投机取巧">
@@ -203,96 +202,85 @@
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-  <section class="course-hero">
-    <div class="kicker">L14 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-    <h1><span data-zh="">训练三阶段：预训练、微调、对齐</span><span data-en="">Three training stages: pretraining, fine-tuning, alignment</span></h1>
-    <p class="deck"><span data-zh="">模型不是一次训练出来的。预训练给它语言与知识，微调把它调到具体任务格式，对齐让它按人的偏好回答。三阶段改变的东西不一样。</span><span data-en="">A model is not trained in one shot. Pretraining gives it language and knowledge, fine-tuning shapes it to task formats, and alignment tunes it to human preferences. Each stage changes something different.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">三阶段解决三种问题</span><span data-en="">Three stages solve three problems</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">预训练解决「懂不懂语言和世界」；微调解决「会不会按任务格式做」；对齐解决「说不说人想听的话」。顺序大致固定，目标互不相同。</span><span data-en="">Pretraining handles “does it understand language and the world”; fine-tuning handles “can it follow a task format”; alignment handles “does it answer the way people want”. The order is roughly fixed and the goals differ.</span></p><p><span data-zh="">把三阶段混在一起，就会误判模型的能力来源：以为对齐能补知识，或以为微调能从零造出语言能力。</span><span data-en="">Blurring the stages leads to misjudging where ability comes from — expecting alignment to add knowledge, or fine-tuning to build language ability from scratch.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三条连续的传送带，分别标知识、格式、偏好。</span><span data-en="">Three conveyor belts in sequence, labelled knowledge, format, preference.</span></p><code><span data-zh="">预训练 → 微调 → 对齐</span><span data-en="">pretrain → fine-tune → align</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">预训练：学预测下一个 token</span><span data-en="">Pretraining: learn to predict the next token</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">在海量文本上，模型反复做同一件事：给定前文，预测下一个 token，再根据误差调整参数。规模大、算力重，通常只做一次。</span><span data-en="">Over vast text, the model repeats one act: given the preceding tokens, predict the next one and adjust parameters from the error. It is large, compute-heavy and usually done once.</span></p><p><span data-zh="">这一步学到的是语言规律和大量世界知识，也带来知识截止：数据覆盖到哪，它就了解到哪。</span><span data-en="">This step builds language patterns and broad world knowledge, and brings the knowledge cutoff: it knows only as far as the data reaches.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条极长的文本带穿过模型，每个位置都有预测与误差。</span><span data-en="">A very long text belt passes through the model, with predictions and errors at each position.</span></p><code><span data-zh="">预测下一个 token</span><span data-en="">predict the next token</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">微调：把能力对准任务</span><span data-en="">Fine-tuning: aim the ability at a task</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">预训练模型会说话，但不一定会按你要的格式做事。微调用较小的示范数据继续训练，让它学会「看到这种指令，就这样回答」。</span><span data-en="">A pretrained model can talk but may not follow your format. Fine-tuning continues training on smaller demonstration data so it learns “given this kind of instruction, answer this way”.</span></p><p><span data-zh="">指令微调让模型听懂任务描述；监督微调用高质量问答对示范；参数高效方法只改一小部分参数，成本更低。</span><span data-en="">Instruction tuning teaches it to read task descriptions; supervised fine-tuning demonstrates with high-quality pairs; parameter-efficient methods change only a small subset of parameters at lower cost.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">示范问答对一排排进入模型，输出格式逐渐统一。</span><span data-en="">Rows of demonstration Q&amp;A pairs enter the model; the output format becomes consistent.</span></p><code><span data-zh="">示范 → 对齐格式</span><span data-en="">examples → consistent format</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">对齐：按人的偏好取舍</span><span data-en="">Alignment: choosing according to human preference</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">同一个问题可以有很多正确答案，但人更在意安全、有礼、适中长度这类偏好。对齐阶段用偏好数据或强化学习方法调整输出倾向。</span><span data-en="">Many answers can be correct, but people care about safety, tone and appropriate length. Alignment uses preference data or reinforcement-learning methods to tilt output tendencies.</span></p><p><span data-zh="">强化学习类方法如 GRPO，通常是对候选回答打分，再据此更新策略。它优化的是「更像人想要的回答」，不是「更多事实」。</span><span data-en="">Methods such as GRPO score candidate answers and update the policy accordingly. They optimise for “more like what people want”, not “more facts”.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一个问题生成四个候选，人偏好排序后高位答案被强化。</span><span data-en="">Four candidate answers to one question; after preference ranking, the top one is reinforced.</span></p><code><span data-zh="">偏好 ≠ 事实</span><span data-en="">preference ≠ fact</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">对齐为什么不能替代核查</span><span data-en="">Why alignment cannot replace checking</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">对齐让回答更安全、更像人想要的语气，但不会给模型补上它不知道的事实。一个被对齐得很好的回答，仍然可能把年份说错。</span><span data-en="">Alignment makes answers safer and better toned, but it does not add missing facts. A well-aligned answer can still get a year wrong.</span></p><p><span data-zh="">所以前面讲的核对动作不会过时：查日期、找出处、用工具，这些依赖外部证据，不依赖模型变乖。</span><span data-en="">That is why the checking habits remain: check dates, find sources, use tools. They depend on outside evidence, not on the model behaving nicely.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张语气很好的答案卡，放大镜照出里面一个错误年份。</span><span data-en="">A politely worded answer card; a magnifier reveals a wrong year inside.</span></p><code><span data-zh="">态度好 ≠ 数据对</span><span data-en="">nice tone ≠ correct data</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">三阶段与使用者的关系</span><span data-en="">How the three stages matter to you</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">知道阶段划分，你能读懂模型说明：它说「经过指令微调」，指的是格式能力；说「经过对齐」，指的是行为倾向；都不等于事实保证。</span><span data-en="">Knowing the stages helps you read model notes: “instruction-tuned” refers to format ability; “aligned” refers to behaviour; neither is a factual guarantee.</span></p><p><span data-zh="">下一课看另一个现象：既然训练给出了稳定参数，为什么同一句话两次输出还会不同。</span><span data-en="">Next: if training produced fixed parameters, why can the same sentence yield different outputs twice?</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三张说明书标签并排：微调、对齐、事实保证（后者打叉）。</span><span data-en="">Three spec labels side by side: fine-tuned, aligned, fact-guaranteed (crossed out).</span></p><code><span data-zh="">下一课：为什么同一句话两次输出不同</span><span data-en="">Next: why the same prompt gives different outputs</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">对齐之后模型就不会说错话。</span><span data-en="">An aligned model cannot say wrong things.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">对齐调的是行为倾向，不补充事实。仍需外部核对。</span><span data-en="">Alignment tunes behaviour, not facts. External checking is still needed.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">微调等于从零训练一个新模型。</span><span data-en="">Fine-tuning is the same as training a new model from scratch.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">微调是在已有参数上继续训练，数据和算力规模都小得多。</span><span data-en="">Fine-tuning continues from existing parameters with far smaller data and compute.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">预训练阶段决定了模型的所有行为。</span><span data-en="">Pretraining alone determines all behaviour.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">预训练和后训练共同作用：知识主要来自前者，格式和偏好主要来自后者。</span><span data-en="">Both matter: knowledge mainly comes from pretraining, format and preference from later stages.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>预训练给语言与知识，微调给任务格式，对齐给行为倾向。</li><li>对齐优化偏好，不补充事实，也不构成事实保证。</li><li>读懂模型说明时，别把「已对齐」当成「不会错」。</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/"><span data-zh="">术语：训练三阶段</span><span data-en="">Term: three training stages</span></a></li><li><a href="https://learn.specul.com/term/GRPO/"><span data-zh="">术语：GRPO</span><span data-en="">Term: GRPO</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/" rel="noopener"><span data-zh="">站内术语：训练三阶段</span><span data-en="">Internal term: three training stages</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E9%A2%84%E8%AE%AD%E7%BB%83/" rel="noopener"><span data-zh="">站内术语：预训练</span><span data-en="">Internal term: pretraining</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%BE%AE%E8%B0%83/" rel="noopener"><span data-zh="">站内术语：微调</span><span data-en="">Internal term: fine-tuning</span></a><small>学 AI · internal</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../speech-models-internals/"><span>← 上一课</span><b>语音模型原理：ASR 与 TTS 怎么工作</b></a>
-    <a class="next" href="../reading-benchmarks/"><span>下一课 →</span><b>看懂评测：榜单代表不了什么</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">区分三阶段各自改变什么。</span><span data-en="">Distinguish what each stage changes.</span></li><li><span data-zh="">说出预训练与微调的目标差异。</span><span data-en="">State the difference in goals between pretraining and fine-tuning.</span></li><li><span data-zh="">解释对齐为什么不能替代事实核查。</span><span data-en="">Explain why alignment cannot replace fact-checking.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/" rel="noopener"><span data-zh="">训练三阶段</span><span data-en="">Three training stages</span></a><small><span data-zh="">预训练、微调、对齐的顺序框架。</span><span data-en="">The sequence of pretraining, fine-tuning and alignment.</span></small></li><li><a href="https://learn.specul.com/term/%E9%A2%84%E8%AE%AD%E7%BB%83/" rel="noopener"><span data-zh="">预训练</span><span data-en="">Pretraining</span></a><small><span data-zh="">在大规模文本上学习预测下一个 token。</span><span data-en="">Learning to predict the next token over large-scale text.</span></small></li><li><a href="https://learn.specul.com/term/%E5%BE%AE%E8%B0%83/" rel="noopener"><span data-zh="">微调</span><span data-en="">Fine-tuning</span></a><small><span data-zh="">在较小、较聚焦的数据上继续训练，适配具体任务。</span><span data-en="">Continued training on smaller, focused data for specific tasks.</span></small></li><li><a href="https://learn.specul.com/term/GRPO/" rel="noopener"><span data-zh="">GRPO</span><span data-en="">GRPO</span></a><small><span data-zh="">一类用于强化学习对齐的优化方法。</span><span data-en="">An optimisation method used in reinforcement-learning alignment.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">三阶段解决三种问题</span><span data-en="">Three stages solve three problems</span></a><a href="#s1"><i>02</i><span data-zh="">预训练：学预测下一个 token</span><span data-en="">Pretraining: learn to predict the next token</span></a><a href="#s2"><i>03</i><span data-zh="">微调：把能力对准任务</span><span data-en="">Fine-tuning: aim the ability at a task</span></a><a href="#s3"><i>04</i><span data-zh="">对齐：按人的偏好取舍</span><span data-en="">Alignment: choosing according to human preference</span></a><a href="#s4"><i>05</i><span data-zh="">对齐为什么不能替代核查</span><span data-en="">Why alignment cannot replace checking</span></a><a href="#s5"><i>06</i><span data-zh="">三阶段与使用者的关系</span><span data-en="">How the three stages matter to you</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L14">标记为已学完</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
+<section class="course-hero">
+<div class="kicker">L14 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
+<h1><span data-zh="">训练三阶段：预训练、微调、对齐</span><span data-en="">Three training stages: pretraining, fine-tuning, alignment</span></h1>
+<p class="deck"><span data-zh="">模型不是一次训练出来的。预训练给它语言与知识，微调把它调到具体任务格式，对齐让它按人的偏好回答。三阶段改变的东西不一样。</span><span data-en="">A model is not trained in one shot. Pretraining gives it language and knowledge, fine-tuning shapes it to task formats, and alignment tunes it to human preferences. Each stage changes something different.</span></p>
+<div class="meta-row">
+<span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
+<span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
+</div>
+</section>
+<div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">三阶段解决三种问题</span><span data-en="">Three stages solve three problems</span></h2></header>
+<div class="ch-body"><p><span data-zh="">预训练解决「懂不懂语言和世界」；微调解决「会不会按任务格式做」；对齐解决「说不说人想听的话」。顺序大致固定，目标互不相同。</span><span data-en="">Pretraining handles “does it understand language and the world”; fine-tuning handles “can it follow a task format”; alignment handles “does it answer the way people want”. The order is roughly fixed and the goals differ.</span></p><p><span data-zh="">把三阶段混在一起，就会误判模型的能力来源：以为对齐能补知识，或以为微调能从零造出语言能力。</span><span data-en="">Blurring the stages leads to misjudging where ability comes from — expecting alignment to add knowledge, or fine-tuning to build language ability from scratch.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三条连续的传送带，分别标知识、格式、偏好。</span><span data-en="">Three conveyor belts in sequence, labelled knowledge, format, preference.</span></p><code><span data-zh="">预训练 → 微调 → 对齐</span><span data-en="">pretrain → fine-tune → align</span></code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">预训练：学预测下一个 token</span><span data-en="">Pretraining: learn to predict the next token</span></h2></header>
+<div class="ch-body"><p><span data-zh="">在海量文本上，模型反复做同一件事：给定前文，预测下一个 token，再根据误差调整参数。规模大、算力重，通常只做一次。</span><span data-en="">Over vast text, the model repeats one act: given the preceding tokens, predict the next one and adjust parameters from the error. It is large, compute-heavy and usually done once.</span></p><p><span data-zh="">这一步学到的是语言规律和大量世界知识，也带来知识截止：数据覆盖到哪，它就了解到哪。</span><span data-en="">This step builds language patterns and broad world knowledge, and brings the knowledge cutoff: it knows only as far as the data reaches.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条极长的文本带穿过模型，每个位置都有预测与误差。</span><span data-en="">A very long text belt passes through the model, with predictions and errors at each position.</span></p><code><span data-zh="">预测下一个 token</span><span data-en="">predict the next token</span></code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">微调：把能力对准任务</span><span data-en="">Fine-tuning: aim the ability at a task</span></h2></header>
+<div class="ch-body"><p><span data-zh="">预训练模型会说话，但不一定会按你要的格式做事。微调用较小的示范数据继续训练，让它学会「看到这种指令，就这样回答」。</span><span data-en="">A pretrained model can talk but may not follow your format. Fine-tuning continues training on smaller demonstration data so it learns “given this kind of instruction, answer this way”.</span></p><p><span data-zh="">指令微调让模型听懂任务描述；监督微调用高质量问答对示范；参数高效方法只改一小部分参数，成本更低。</span><span data-en="">Instruction tuning teaches it to read task descriptions; supervised fine-tuning demonstrates with high-quality pairs; parameter-efficient methods change only a small subset of parameters at lower cost.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">示范问答对一排排进入模型，输出格式逐渐统一。</span><span data-en="">Rows of demonstration Q&amp;A pairs enter the model; the output format becomes consistent.</span></p><code><span data-zh="">示范 → 对齐格式</span><span data-en="">examples → consistent format</span></code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">对齐：按人的偏好取舍</span><span data-en="">Alignment: choosing according to human preference</span></h2></header>
+<div class="ch-body"><p><span data-zh="">同一个问题可以有很多正确答案，但人更在意安全、有礼、适中长度这类偏好。对齐阶段用偏好数据或强化学习方法调整输出倾向。</span><span data-en="">Many answers can be correct, but people care about safety, tone and appropriate length. Alignment uses preference data or reinforcement-learning methods to tilt output tendencies.</span></p><p><span data-zh="">强化学习类方法如 GRPO，通常是对候选回答打分，再据此更新策略。它优化的是「更像人想要的回答」，不是「更多事实」。</span><span data-en="">Methods such as GRPO score candidate answers and update the policy accordingly. They optimise for “more like what people want”, not “more facts”.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一个问题生成四个候选，人偏好排序后高位答案被强化。</span><span data-en="">Four candidate answers to one question; after preference ranking, the top one is reinforced.</span></p><code><span data-zh="">偏好 ≠ 事实</span><span data-en="">preference ≠ fact</span></code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">对齐为什么不能替代核查</span><span data-en="">Why alignment cannot replace checking</span></h2></header>
+<div class="ch-body"><p><span data-zh="">对齐让回答更安全、更像人想要的语气，但不会给模型补上它不知道的事实。一个被对齐得很好的回答，仍然可能把年份说错。</span><span data-en="">Alignment makes answers safer and better toned, but it does not add missing facts. A well-aligned answer can still get a year wrong.</span></p><p><span data-zh="">所以前面讲的核对动作不会过时：查日期、找出处、用工具，这些依赖外部证据，不依赖模型变乖。</span><span data-en="">That is why the checking habits remain: check dates, find sources, use tools. They depend on outside evidence, not on the model behaving nicely.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张语气很好的答案卡，放大镜照出里面一个错误年份。</span><span data-en="">A politely worded answer card; a magnifier reveals a wrong year inside.</span></p><code><span data-zh="">态度好 ≠ 数据对</span><span data-en="">nice tone ≠ correct data</span></code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">三阶段与使用者的关系</span><span data-en="">How the three stages matter to you</span></h2></header>
+<div class="ch-body"><p><span data-zh="">知道阶段划分，你能读懂模型说明：它说「经过指令微调」，指的是格式能力；说「经过对齐」，指的是行为倾向；都不等于事实保证。</span><span data-en="">Knowing the stages helps you read model notes: “instruction-tuned” refers to format ability; “aligned” refers to behaviour; neither is a factual guarantee.</span></p><p><span data-zh="">下一课看另一个现象：既然训练给出了稳定参数，为什么同一句话两次输出还会不同。</span><span data-en="">Next: if training produced fixed parameters, why can the same sentence yield different outputs twice?</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三张说明书标签并排：微调、对齐、事实保证（后者打叉）。</span><span data-en="">Three spec labels side by side: fine-tuned, aligned, fact-guaranteed (crossed out).</span></p><code><span data-zh="">下一课：为什么同一句话两次输出不同</span><span data-en="">Next: why the same prompt gives different outputs</span></code></div>
+</section>
+<h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">对齐之后模型就不会说错话。</span><span data-en="">An aligned model cannot say wrong things.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">对齐调的是行为倾向，不补充事实。仍需外部核对。</span><span data-en="">Alignment tunes behaviour, not facts. External checking is still needed.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">微调等于从零训练一个新模型。</span><span data-en="">Fine-tuning is the same as training a new model from scratch.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">微调是在已有参数上继续训练，数据和算力规模都小得多。</span><span data-en="">Fine-tuning continues from existing parameters with far smaller data and compute.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">预训练阶段决定了模型的所有行为。</span><span data-en="">Pretraining alone determines all behaviour.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">预训练和后训练共同作用：知识主要来自前者，格式和偏好主要来自后者。</span><span data-en="">Both matter: knowledge mainly comes from pretraining, format and preference from later stages.</span></p></div>
+</div></div>
+<h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>预训练给语言与知识，微调给任务格式，对齐给行为倾向。</li><li>对齐优化偏好，不补充事实，也不构成事实保证。</li><li>读懂模型说明时，别把「已对齐」当成「不会错」。</li></ul></div>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/"><span data-zh="">术语：训练三阶段</span><span data-en="">Term: three training stages</span></a></li><li><a href="https://learn.specul.com/term/GRPO/"><span data-zh="">术语：GRPO</span><span data-en="">Term: GRPO</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/" rel="noopener"><span data-zh="">站内术语：训练三阶段</span><span data-en="">Internal term: three training stages</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E9%A2%84%E8%AE%AD%E7%BB%83/" rel="noopener"><span data-zh="">站内术语：预训练</span><span data-en="">Internal term: pretraining</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%BE%AE%E8%B0%83/" rel="noopener"><span data-zh="">站内术语：微调</span><span data-en="">Internal term: fine-tuning</span></a><small>学 AI · internal</small></li></ul>
+<div class="lesson-nav">
+<a href="../speech-models-internals/"><span>← 上一课</span><b>语音模型原理：ASR 与 TTS 怎么工作</b></a>
+<a class="next" href="../reading-benchmarks/"><span>下一课 →</span><b>看懂评测：榜单代表不了什么</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">区分三阶段各自改变什么。</span><span data-en="">Distinguish what each stage changes.</span></li><li><span data-zh="">说出预训练与微调的目标差异。</span><span data-en="">State the difference in goals between pretraining and fine-tuning.</span></li><li><span data-zh="">解释对齐为什么不能替代事实核查。</span><span data-en="">Explain why alignment cannot replace fact-checking.</span></li></ol></div>
+<div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/" rel="noopener"><span data-zh="">训练三阶段</span><span data-en="">Three training stages</span></a><small><span data-zh="">预训练、微调、对齐的顺序框架。</span><span data-en="">The sequence of pretraining, fine-tuning and alignment.</span></small></li><li><a href="https://learn.specul.com/term/%E9%A2%84%E8%AE%AD%E7%BB%83/" rel="noopener"><span data-zh="">预训练</span><span data-en="">Pretraining</span></a><small><span data-zh="">在大规模文本上学习预测下一个 token。</span><span data-en="">Learning to predict the next token over large-scale text.</span></small></li><li><a href="https://learn.specul.com/term/%E5%BE%AE%E8%B0%83/" rel="noopener"><span data-zh="">微调</span><span data-en="">Fine-tuning</span></a><small><span data-zh="">在较小、较聚焦的数据上继续训练，适配具体任务。</span><span data-en="">Continued training on smaller, focused data for specific tasks.</span></small></li><li><a href="https://learn.specul.com/term/GRPO/" rel="noopener"><span data-zh="">GRPO</span><span data-en="">GRPO</span></a><small><span data-zh="">一类用于强化学习对齐的优化方法。</span><span data-en="">An optimisation method used in reinforcement-learning alignment.</span></small></li></ul></div>
+<div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">三阶段解决三种问题</span><span data-en="">Three stages solve three problems</span></a><a href="#s1"><i>02</i><span data-zh="">预训练：学预测下一个 token</span><span data-en="">Pretraining: learn to predict the next token</span></a><a href="#s2"><i>03</i><span data-zh="">微调：把能力对准任务</span><span data-en="">Fine-tuning: aim the ability at a task</span></a><a href="#s3"><i>04</i><span data-zh="">对齐：按人的偏好取舍</span><span data-en="">Alignment: choosing according to human preference</span></a><a href="#s4"><i>05</i><span data-zh="">对齐为什么不能替代核查</span><span data-en="">Why alignment cannot replace checking</span></a><a href="#s5"><i>06</i><span data-zh="">三阶段与使用者的关系</span><span data-en="">How the three stages matter to you</span></a></div>
+<button class="mark-btn" data-mark="L14" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -333,7 +321,6 @@
 <a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

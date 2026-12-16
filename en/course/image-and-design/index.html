@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Images and design: text-to-image generation and editing | AI Course</title>
-<meta content="Making images without drawing skills. This lesson covers the AI usage of image generation: text-to-image (three-part prompts, draw many pick one), image editing (change style/background/local parts), compliance boundaries (no impersonation of real people or brands, credit and licenses) — plus a toy demo of prompt writing and editing boundaries. This is the fifth lesson of the professional line A application line." name="description"/>
+<title>Images and design: text-to-image generation and editing |…</title>
+<meta content="： （ ）、 （ ）、 （ ）—— 。 ： 、 、 —— （ ）。 ： （ / ）、 、 （CC BY ）。" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/image-and-design/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Images and design: text-to-image generation and editing | AI Course" property="og:title"/>
-<meta content="Making images without drawing skills. This lesson covers the AI usage of image generation: text-to-image (three-part prompts, draw many pick one), image editing (change style/background/local parts), compliance boundaries (no impersonation of real people or brands, credit and licenses) — plus a toy demo of prompt writing and editing boundaries. This is the fifth lesson of the professional line A application line." property="og:description"/>
+<meta content="Images and design: text-to-image generation and editing |…" property="og:title"/>
+<meta content="： （ ）、 （ ）、 （ ）—— 。 ： 、 、 —— （ ）。 ： （ / ）、 、 （CC BY ）。" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/image-and-design/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/image-and-design/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/image-and-design/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/image-and-design/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Images and design: text-to-image generation and editing |…" name="twitter:title"/><meta content="： （ ）、 （ ）、 （ ）—— 。 ： 、 、 —— （ ）。 ： （ / ）、 、 （CC BY ）。" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,119 +181,114 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">A 应用线 · 用 AI 完成具体工作</span><span data-en="">Track A · Applying AI to real work</span></div>
-  <section class="course-hero">
-    <div class="kicker">A5 · <span data-zh="">A 应用线 · 用 AI 完成具体工作</span><span data-en="">Track A · Applying AI to real work</span></div>
-    <h1><span data-zh="">图像与设计：文生图与编辑</span><span data-en="">Images and design: text-to-image generation and editing</span></h1>
-    <p class="deck"><span data-zh="">不会画画也能出图。这一课讲图像生成的 AI 用法：文生图（提示词三段式、多抽选优）、图像编辑（改风格/改背景/改局部）、合规边界（不冒充真人真牌、署名许可证）——再用玩具演示看提示词写法与编辑边界。这是专业线 A 应用线的第五课。</span><span data-en="">Making images without drawing skills. This lesson covers the AI usage of image generation: text-to-image (three-part prompts, draw many pick one), image editing (change style/background/local parts), compliance boundaries (no impersonation of real people or brands, credit and licenses) — plus a toy demo of prompt writing and editing boundaries. This is the fifth lesson of the professional line A application line.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">A 应用线 · 用 AI 完成具体工作</span><span data-en="">Track A · Applying AI to real work</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">不会画画也能出图</span><span data-en="">Making images without drawing skills</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">不会画画也能出图，是图像自动化的核心红利。过去做一张配图要找设计师，现在打一行字就能生成。但红利有边界：AI 出图有随机性（同提示词每次结果不同）、有合规红线（不能冒充真人真牌）。这一课讲文生图（提示词三段式、多抽选优）、图像编辑（改风格/改背景/改局部）、合规边界（署名许可证）。出图的应用场景很广：公众号配图、产品海报、文章插图、社交头像——过去每张图都要找设计师排期，现在 AI 几分钟就能出。但要注意：出图快不等于随便出——商用场景要查素材许可，发布场景要标注 AI 生成。AI 把「画」的门槛降下来了，但「用好」的门槛还在。此外的现实维度：不同平台的出图能力差异大——有的擅长写实照片、有的擅长插画风、有的擅长文字排版。选平台先试几张，看哪个平台的风格贴近你的需求。平台是工具，工具要按需求选，不能一家用到黑。</span><span data-en="">Making images without drawing skills is the core dividend of image automation. In the past, making a picture required a designer; now typing a line of text generates it. But the dividend has boundaries: AI image generation has randomness (the same prompt gives different results each time) and compliance red lines (do not impersonate real people or brands). This lesson covers text-to-image (three-part prompts, draw many pick one), image editing (change style/background/local parts), and compliance boundaries (credit and licenses). The application scenarios of image generation are broad: public account illustrations, product posters, article pictures, social avatars — in the past, every picture required a designer schedule; now AI can generate in minutes. But note: fast generation does not mean generating carelessly — commercial scenarios must check material licenses, publishing scenarios must mark AI generation. AI has lowered the threshold of drawing, but the threshold of using it well remains. On the practical dimension: the image generation capabilities of different platforms vary — some are good at realistic photos, some at illustration styles, some at text layout. Try a few pictures on each platform to see which style is closer to your needs. Platforms are tools; tools must be chosen by needs, not used blindly at one place.</span></p><p><span data-zh="">出图与 A1 写作课的呼应：AI 写作要「人改」，AI 出图要「人挑」——都是「AI 出初稿、人做最终决策」。写作挑文字、出图挑画面，决策逻辑通用。不会画画不是问题，不会挑才是问题。出图与 L3-13 注意力课的呼应：文生图的文本编码器用注意力把提示词变成向量——「宇航猫」三个词在向量空间里彼此关联。理解注意力就理解提示词为什么影响画面。出图与 L5-06 词表课的呼应：词表决定模型能认多少词——平台能力决定模型能画什么。词表与平台能力都是「基础盘」，基础盘决定上限。</span><span data-en="">See also the A1 writing: AI writing needs human editing, AI image generation needs human picking — both are AI produces the draft, humans make the final decision. Writing picks words, image generation picks pictures; the decision logic is universal. Not knowing how to draw is not the problem; not knowing how to pick is the problem. The connection with the L3-13 attention: the text encoder of text-to-image uses attention to turn prompts into vectors — the three words astronaut cat are related to each other in vector space. Understanding attention explains why prompts affect the picture. This echoes the L5-06 vocabulary: the vocabulary decides how many words the model can recognize — platform capability decides what the model can draw. Vocabulary and platform capability are both the foundation; the foundation decides the ceiling.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">痛点图：过去找设计师、现在打一行字——但随机性与红线是边界</span><span data-en="">A pain-point diagram: in the past find a designer, now type a line — but randomness and red lines are the boundaries</span></p><code><span data-zh="">不会画画也能出图：AI 出初稿、人做决策——随机性与合规是边界</span><span data-en="">Making images without drawing skills: AI produces the draft, humans decide — randomness and compliance are the boundaries</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">文生图：提示词三段式</span><span data-en="">Text-to-image: three-part prompts</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">文生图提示词三段式：① 主体——画什么（一只戴着宇航头盔的橘猫）；② 风格——怎么画（3D 渲染、皮克斯风格、柔和光）；③ 约束——别画什么（白色背景、居中构图、无文字）。三段齐全，出图才稳：缺主体，模型不知道画什么；缺风格，画面随机漂移；缺约束，画面元素乱加。提示词写得好，出图质量就高。提示词还有进阶技巧：① 加负面提示——明确写「不要文字、不要水印」防止画面乱加元素；② 加镜头词——特写、远景、俯视决定构图；③ 加质量词——高清、细节丰富提升画面质感。三段式是骨架，进阶词是血肉，按需叠加。提示词，技巧：给画面定「情绪」——温暖、冷峻、梦幻、写实。情绪词让画面有氛围，比单纯描述物体更有感染力。商业配图尤其要定情绪：产品图要温暖、科技图要冷峻。</span><span data-en="">The three-part prompt of text-to-image: ① subject — what to draw (an orange cat wearing an astronaut helmet); ② style — how to draw it (3D rendering, Pixar style, soft light); ③ constraint — what not to draw (white background, centered composition, no text). All three parts complete, the output is stable: missing subject, the model does not know what to draw; missing style, the picture drifts randomly; missing constraint, elements are added messily. A well-written prompt gives high-quality output. There are also advanced prompt techniques: ① add negative prompts — explicitly write no text, no watermark to prevent messy elements; ② add camera words — close-up, wide shot, top view decide composition; ③ add quality words — high definition, rich details improve picture quality. The three-part form is the skeleton; advanced words are the flesh, layered as needed. Prompt technique: set the mood of the picture — warm, cold, dreamy, realistic. Mood words give the picture atmosphere, more infectious than simply describing objects. Commercial illustrations especially need a set mood: product pictures should be warm, tech pictures should be cold.</span></p><p><span data-zh="">提示词与 L2 提示词课的呼应：写文案提示词要「指令清晰」，写出图提示词要「三段齐全」——都是「把要求说清楚」。模型不会读心，提示词是唯一输入。提示词质量决定输出质量，这条铁律跨模态通用。提示词与 L4-02 分词课的呼应：BPE 把文字切成 token，模型按 token 理解提示词——同一个意思换种说法，token 不同、画面可能不同。提示词工程本质是「选对 token」。提示词与 L5-15 对齐配方的呼应：对齐教模型按偏好答——提示词就是告诉模型你的偏好。偏好写得越清楚，模型越贴近你的想象。对齐思想跨模态通用。</span><span data-en="">Cross-reference with the L2 prompt: writing copy prompts needs clear instructions, writing image prompts needs all three parts complete — both are stating requirements clearly. The model cannot read minds; the prompt is the only input. Prompt quality determines output quality; this iron rule is universal across modalities. This pairs with the L4-02 tokenizer: BPE cuts text into tokens, and the model understands prompts by tokens — the same meaning phrased differently gives different tokens and possibly different pictures. Prompt engineering is essentially choosing the right tokens. See also the L5-15 alignment recipe: alignment teaches the model to answer by preference — the prompt is telling the model your preference. The clearer the preference, the closer the model is to your imagination. The alignment idea is universal across modalities.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三段图：主体（宇航猫）+ 风格（皮克斯）+ 约束（白背景）→ 完整提示词</span><span data-en="">A three-part diagram: subject (astronaut cat) + style (Pixar) + constraint (white background) → complete prompt</span></p><code><span data-zh="">提示词三段式：主体、风格、约束——三段齐全出图才稳</span><span data-en="">Three-part prompts: subject, style, constraint — all three parts complete for stable output</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：提示词与主题匹配</span><span data-en="">Hands-on: prompt and topic matching</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看提示词与主题匹配。我们模拟：三段式提示词（主体/风格/约束）合成完整提示词，再用关键词权重看「猫」「头盔」这些关键词怎么把画面拉向宇航猫主题——关键词决定画面落点。演示还有第二个教学点：主题得分的差距说明「关键词与主题要匹配」——提示词写「雪山」却想画猫，画面就会往雪山偏。关键词是画面的方向盘：方向盘打错，车就开偏。演示的教学点：同一提示词多抽几张再选优——每张图的随机性不同，但主题匹配度高的提示词，出图整体质量更稳。提示词质量决定抽卡质量，抽卡数量决定选中概率。</span><span data-en="">Now let us see prompt and topic matching hands-on. We simulate: the three-part prompt (subject/style/constraint) synthesizes a complete prompt, then use keyword weights to see how keywords like cat and helmet pull the picture toward the astronaut cat topic — keywords decide where the picture lands. In the demo: the gap of topic scores shows that keywords must match the topic — if the prompt writes snow mountain but wants to draw a cat, the picture will lean toward snow mountains. Keywords are the steering wheel of the picture: turn the wheel wrong, the car goes astray. On the demo: draw a few with the same prompt and pick the best — each picture has different randomness, but prompts with high topic match give more stable overall quality. Prompt quality decides the quality of the draws; the number of draws decides the probability of picking the right one.</span></p><p><span data-zh="">运行代码，看结果：三段式合成「一只戴着宇航头盔的橘猫，3D 渲染、皮克斯风格、柔和光，白色背景、居中构图、无文字」；主题匹配：宇航猫 1.59 &gt; 风景照 0.87——「猫」「头盔」权重高，把画面拉向宇航猫。这一段的动作：跑一遍代码，改你的主体关键词看主题得分怎么变。演示与 L5-16 复现课的呼应：得分可复现（固定关键词权重）——出图也一样，固定提示词与种子，结果可复现。可复现是 AI 工具的通用要求。演示与 L4-18 评测集课的呼应：评测集课讲「固定题目测改进」——出图也要固定提示词测平台：同一提示词在两个平台跑，看哪个平台更符合需求。固定输入对比输出，是通用的评测方法。</span><span data-en="">Run the code and look at the results: the three parts synthesize an orange cat wearing an astronaut helmet, 3D rendering, Pixar style, soft light, white background, centered composition, no text; topic matching: astronaut cat 1.59 &gt; landscape photo 0.87 — cat and helmet have high weights, pulling the picture toward the astronaut cat. The action for this segment: run the code once, then change your subject keywords to see how the topic score changes. The connection with the L5-16 reproduction: scores are reproducible (fixed keyword weights) — image generation is the same; fixing prompts and seed gives reproducible results. Reproducibility is a universal requirement of AI tools. This echoes the L4-18 evaluation set: the evaluation set lesson covers fixed questions to test improvements — image generation also fixes prompts to test platforms: run the same prompt on two platforms to see which fits better. Fixed input compared with output is a universal evaluation method.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># === A5 图像与设计：文生图与编辑 ===
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track A · Applying AI to real work</div>
+<section class="course-hero">
+<div class="kicker">A5 · Track A · Applying AI to real work</div>
+<h1>Images and design: text-to-image generation and editing</h1>
+<p class="deck">Making images without drawing skills. This lesson covers the AI usage of image generation: text-to-image (three-part prompts, draw many pick one), image editing (change style/background/local parts), compliance boundaries (no impersonation of real people or brands, credit and licenses) — plus a toy demo of prompt writing and editing boundaries. This is the fifth lesson of the professional line A application line.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">Track A · Applying AI to real work</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Making images without drawing skills</h2></header>
+<div class="ch-body"><p>Making images without drawing skills is the core dividend of image automation. In the past, making a picture required a designer; now typing a line of text generates it. But the dividend has boundaries: AI image generation has randomness (the same prompt gives different results each time) and compliance red lines (do not impersonate real people or brands). This lesson covers text-to-image (three-part prompts, draw many pick one), image editing (change style/background/local parts), and compliance boundaries (credit and licenses). The application scenarios of image generation are broad: public account illustrations, product posters, article pictures, social avatars — in the past, every picture required a designer schedule; now AI can generate in minutes. But note: fast generation does not mean generating carelessly — commercial scenarios must check material licenses, publishing scenarios must mark AI generation. AI has lowered the threshold of drawing, but the threshold of using it well remains. On the practical dimension: the image generation capabilities of different platforms vary — some are good at realistic photos, some at illustration styles, some at text layout. Try a few pictures on each platform to see which style is closer to your needs. Platforms are tools; tools must be chosen by needs, not used blindly at one place.</p><p>See also the A1 writing: AI writing needs human editing, AI image generation needs human picking — both are AI produces the draft, humans make the final decision. Writing picks words, image generation picks pictures; the decision logic is universal. Not knowing how to draw is not the problem; not knowing how to pick is the problem. The connection with the L3-13 attention: the text encoder of text-to-image uses attention to turn prompts into vectors — the three words astronaut cat are related to each other in vector space. Understanding attention explains why prompts affect the picture. This echoes the L5-06 vocabulary: the vocabulary decides how many words the model can recognize — platform capability decides what the model can draw. Vocabulary and platform capability are both the foundation; the foundation decides the ceiling.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A pain-point diagram: in the past find a designer, now type a line — but randomness and red lines are the boundaries</p><code>Making images without drawing skills: AI produces the draft, humans decide — randomness and compliance are the boundaries</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Text-to-image: three-part prompts</h2></header>
+<div class="ch-body"><p>The three-part prompt of text-to-image: ① subject — what to draw (an orange cat wearing an astronaut helmet); ② style — how to draw it (3D rendering, Pixar style, soft light); ③ constraint — what not to draw (white background, centered composition, no text). All three parts complete, the output is stable: missing subject, the model does not know what to draw; missing style, the picture drifts randomly; missing constraint, elements are added messily. A well-written prompt gives high-quality output. There are also advanced prompt techniques: ① add negative prompts — explicitly write no text, no watermark to prevent messy elements; ② add camera words — close-up, wide shot, top view decide composition; ③ add quality words — high definition, rich details improve picture quality. The three-part form is the skeleton; advanced words are the flesh, layered as needed. Prompt technique: set the mood of the picture — warm, cold, dreamy, realistic. Mood words give the picture atmosphere, more infectious than simply describing objects. Commercial illustrations especially need a set mood: product pictures should be warm, tech pictures should be cold.</p><p>Cross-reference with the L2 prompt: writing copy prompts needs clear instructions, writing image prompts needs all three parts complete — both are stating requirements clearly. The model cannot read minds; the prompt is the only input. Prompt quality determines output quality; this iron rule is universal across modalities. This pairs with the L4-02 tokenizer: BPE cuts text into tokens, and the model understands prompts by tokens — the same meaning phrased differently gives different tokens and possibly different pictures. Prompt engineering is essentially choosing the right tokens. See also the L5-15 alignment recipe: alignment teaches the model to answer by preference — the prompt is telling the model your preference. The clearer the preference, the closer the model is to your imagination. The alignment idea is universal across modalities.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A three-part diagram: subject (astronaut cat) + style (Pixar) + constraint (white background) → complete prompt</p><code>Three-part prompts: subject, style, constraint — all three parts complete for stable output</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: prompt and topic matching</h2></header>
+<div class="ch-body"><p>Now let us see prompt and topic matching hands-on. We simulate: the three-part prompt (subject/style/constraint) synthesizes a complete prompt, then use keyword weights to see how keywords like cat and helmet pull the picture toward the astronaut cat topic — keywords decide where the picture lands. In the demo: the gap of topic scores shows that keywords must match the topic — if the prompt writes snow mountain but wants to draw a cat, the picture will lean toward snow mountains. Keywords are the steering wheel of the picture: turn the wheel wrong, the car goes astray. On the demo: draw a few with the same prompt and pick the best — each picture has different randomness, but prompts with high topic match give more stable overall quality. Prompt quality decides the quality of the draws; the number of draws decides the probability of picking the right one.</p><p>Run the code and look at the results: the three parts synthesize an orange cat wearing an astronaut helmet, 3D rendering, Pixar style, soft light, white background, centered composition, no text; topic matching: astronaut cat 1.59 &gt; landscape photo 0.87 — cat and helmet have high weights, pulling the picture toward the astronaut cat. The action for this segment: run the code once, then change your subject keywords to see how the topic score changes. The connection with the L5-16 reproduction: scores are reproducible (fixed keyword weights) — image generation is the same; fixing prompts and seed gives reproducible results. Reproducibility is a universal requirement of AI tools. This echoes the L4-18 evaluation set: the evaluation set lesson covers fixed questions to test improvements — image generation also fixes prompts to test platforms: run the same prompt on two platforms to see which fits better. Fixed input compared with output is a universal evaluation method.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === A5 图像与设计：文生图与编辑 ===
 # 场景：不会画画也能出图——文生图流程、提示词写法、编辑边界
 
 # 1) 文生图提示词：好提示词的三段结构
-print(&quot;=== 文生图：提示词三段结构 ===&quot;)
-subject = &quot;一只戴着宇航头盔的橘猫&quot;
-style = &quot;3D 渲染、皮克斯风格、柔和光&quot;
-constraint = &quot;白色背景、居中构图、无文字&quot;
-prompt = f&quot;{subject}，{style}，{constraint}&quot;
-print(f&quot;  主体：{subject}&quot;)
-print(f&quot;  风格：{style}&quot;)
-print(f&quot;  约束：{constraint}&quot;)
-print(f&quot;  合成提示词：{prompt}&quot;)
-print(&quot;  要点：主体 + 风格 + 约束三段式，缺一段出图就跑偏&quot;)
+print("=== 文生图：提示词三段结构 ===")
+subject = "一只戴着宇航头盔的橘猫"
+style = "3D 渲染、皮克斯风格、柔和光"
+constraint = "白色背景、居中构图、无文字"
+prompt = f"{subject}，{style}，{constraint}"
+print(f"  主体：{subject}")
+print(f"  风格：{style}")
+print(f"  约束：{constraint}")
+print(f"  合成提示词：{prompt}")
+print("  要点：主体 + 风格 + 约束三段式，缺一段出图就跑偏")
 
 # 2) 玩具演示：提示词关键词与画面主题的匹配度（模拟）
-print(&quot;\n=== 玩具：提示词关键词与主题匹配 ===&quot;)
+print("\n=== 玩具：提示词关键词与主题匹配 ===")
 import numpy as np
 rng = np.random.default_rng(7)
 # 模拟：关键词在「主题向量空间」里的投影——主题词与画面越贴，投影越大
 themes = {
-    &quot;宇航猫&quot;: np.array([0.9, 0.8, 0.2, 0.1]),
-    &quot;风景照&quot;: np.array([0.1, 0.1, 0.9, 0.8]),
+    "宇航猫": np.array([0.9, 0.8, 0.2, 0.1]),
+    "风景照": np.array([0.1, 0.1, 0.9, 0.8]),
 }
-kw = {&quot;猫&quot;: 0.9, &quot;头盔&quot;: 0.8, &quot;柔和光&quot;: 0.6, &quot;雪山&quot;: 0.2}
+kw = {"猫": 0.9, "头盔": 0.8, "柔和光": 0.6, "雪山": 0.2}
 for name, v in themes.items():
-    score = sum(w * float(v[i]) for i, w in enumerate([kw[&quot;猫&quot;], kw[&quot;头盔&quot;], kw[&quot;柔和光&quot;], kw[&quot;雪山&quot;]]))
-    print(f&quot;  主题「{name}」得分：{score:.2f}&quot;)
-print(&quot;  要点：关键词决定画面落点——「猫」「头盔」把画面拉向宇航猫主题&quot;)
+    score = sum(w * float(v[i]) for i, w in enumerate([kw["猫"], kw["头盔"], kw["柔和光"], kw["雪山"]]))
+    print(f"  主题「{name}」得分：{score:.2f}")
+print("  要点：关键词决定画面落点——「猫」「头盔」把画面拉向宇航猫主题")
 
 # 3) 编辑边界：哪些能做、哪些别做
-print(&quot;\n=== 编辑边界清单 ===&quot;)
+print("\n=== 编辑边界清单 ===")
 can = [
-    &quot;改风格（照片变插画、插画变水彩）——可行&quot;,
-    &quot;改背景（换背景色、加氛围光）——可行&quot;,
-    &quot;改局部（去杂物、换元素）——可行但要重抽验证&quot;,
+    "改风格（照片变插画、插画变水彩）——可行",
+    "改背景（换背景色、加氛围光）——可行",
+    "改局部（去杂物、换元素）——可行但要重抽验证",
 ]
 cant = [
-    &quot;生成真人肖像冒充他人——别做（肖像权与深度伪造风险）&quot;,
-    &quot;生成他人品牌 logo 或商标——别做（商标侵权）&quot;,
-    &quot;把 AI 图当摄影作品发布——别做（误导 + 平台规则）&quot;,
+    "生成真人肖像冒充他人——别做（肖像权与深度伪造风险）",
+    "生成他人品牌 logo 或商标——别做（商标侵权）",
+    "把 AI 图当摄影作品发布——别做（误导 + 平台规则）",
 ]
 for c in can:
-    print(f&quot;  [可做] {c}&quot;)
+    print(f"  [可做] {c}")
 for c in cant:
-    print(f&quot;  [别做] {c}&quot;)
+    print(f"  [别做] {c}")
 
 # 4) 设计工作流决策
-print(&quot;\n=== 设计工作流决策 ===&quot;)
+print("\n=== 设计工作流决策 ===")
 steps = [
-    &quot;① 需求：图用来干嘛（配图/海报/图标）？&quot;,
-    &quot;② 提示词：主体 + 风格 + 约束三段式&quot;,
-    &quot;③ 多抽几张：同提示词抽 4 张选 1 张（AI 出图有随机性）&quot;,
-    &quot;④ 后期：裁剪、调色、加字（设计软件做，不靠 AI 一次到位）&quot;,
-    &quot;⑤ 合规：署名、许可证、别冒充真人真牌&quot;,
+    "① 需求：图用来干嘛（配图/海报/图标）？",
+    "② 提示词：主体 + 风格 + 约束三段式",
+    "③ 多抽几张：同提示词抽 4 张选 1 张（AI 出图有随机性）",
+    "④ 后期：裁剪、调色、加字（设计软件做，不靠 AI 一次到位）",
+    "⑤ 合规：署名、许可证、别冒充真人真牌",
 ]
 for s in steps:
-    print(f&quot;  {s}&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 文生图：提示词三段结构 ===
+    print(f"  {s}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 文生图：提示词三段结构 ===
   主体：一只戴着宇航头盔的橘猫
   风格：3D 渲染、皮克斯风格、柔和光
   约束：白色背景、居中构图、无文字
@@ -320,61 +314,56 @@ for s in steps:
   ③ 多抽几张：同提示词抽 4 张选 1 张（AI 出图有随机性）
   ④ 后期：裁剪、调色、加字（设计软件做，不靠 AI 一次到位）
   ⑤ 合规：署名、许可证、别冒充真人真牌</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">演示图：三段式合成提示词、关键词权重与主题得分（宇航猫 1.59 &gt; 风景照 0.87）</span><span data-en="">A demo diagram: three parts synthesize prompts; keyword weights and topic scores (astronaut cat 1.59 &gt; landscape photo 0.87)</span></p><code><span data-zh="">动手演示：三段式合成提示词——关键词决定画面落点</span><span data-en="">Hands-on demo: three parts synthesize prompts — keywords decide where the picture lands</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">图像编辑：三类与重抽验证</span><span data-en="">Image editing: three types and re-draw verification</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">图像编辑三类：① 改风格——照片变插画、插画变水彩，可行；② 改背景——换背景色、加氛围光，可行；③ 改局部——去杂物、换元素，可行但要重抽验证（改一处可能牵动全局）。编辑的通用原则：改完必须重抽几张确认，别信一次编辑就完美——扩散模型每次去噪都带随机性。编辑还有第四类：扩图——把小图扩展成大图（补全边缘）。扩图的风险是「补的内容可能与原图不搭」——补完要检查边缘衔接。编辑的通用原则：改一处，查全局。编辑的细节：改完要对比原图——把编辑后的图与原图放一起看差异，确认「只改了该改的地方」。对比是编辑质量的保险：没有对比，就发现不了误伤。</span><span data-en="">Three types of image editing: ① change style — photos become illustrations, illustrations become watercolors, feasible; ② change background — change background color, add atmosphere light, feasible; ③ change local parts — remove clutter, swap elements, feasible but re-draw and verify (changing one part may affect the whole). The general principle of editing: after editing, re-draw a few to confirm; do not trust one edit to be perfect — diffusion model denoising has randomness each time. Fourth editing type: outpainting — expanding a small image into a large one (completing the edges). The risk of outpainting is that the completed content may not match the original image — after completing, check the edge connection. The general principle of editing: change one place, check the whole. In editing: after editing, compare with the original — put the edited picture next to the original to see the difference, confirming only the intended place changed. Comparison is the insurance of editing quality: without comparison, you cannot find accidental damage.</span></p><p><span data-zh="">编辑与 L5-07 多模态课的呼应：多模态模型把图像变成 token 处理——编辑就是改 token 再解回来。改局部之所以牵动全局，因为 token 之间有关联。理解 token 化就理解编辑的随机性从哪来。编辑与 L5-11 超参课的呼应：学习率太大会发散——编辑强度太大图会变。编辑工具里的「重绘幅度」就是学习率：幅度小改动小、幅度大改动大。幅度调对，编辑才稳。编辑与 L4-19 回归测试课的呼应：回归测试课讲「改动后跑基线确认没退化」——编辑后对比原图就是图像界的回归测试。改完对比原图，防误伤。</span><span data-en="">Cross-reference with the L5-07 multimodal: multimodal models turn images into tokens for processing — editing is changing tokens and decoding them back. The reason local edits affect the whole is that tokens are connected. Understanding tokenization explains where the randomness of editing comes from. This pairs with the L5-11 hyperparameter: a learning rate too large diverges — an editing strength too large changes the picture. The denoising strength in editing tools is the learning rate: small strength means small changes, large strength means large changes. Tune the strength right, and editing is stable. See also the L4-19 regression testing: the regression testing lesson covers running the baseline after changes to confirm no degradation — comparing with the original after editing is the image version of regression testing. Compare after editing to prevent accidental damage.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">编辑图：改风格/改背景/改局部三类 + 重抽验证箭头</span><span data-en="">An editing diagram: change style/background/local parts, three types + re-draw verification arrow</span></p><code><span data-zh="">编辑三类：改风格、改背景、改局部——改完要重抽验证</span><span data-en="">Three editing types: change style, change background, change local parts — re-draw and verify after editing</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">合规边界：三条红线</span><span data-en="">Compliance boundaries: three red lines</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">合规红线三条：① 不冒充真人——生成真人肖像冒充他人是深度伪造，有法律风险（肖像权）；② 不仿真牌——生成他人品牌 logo 或商标是商标侵权；③ 不误导发布——把 AI 图当摄影作品发布是误导，平台规则也不允许。红线之外：署名与许可证要查清——CC BY 素材要署名、商用素材要许可。合规还有第四条：AI 生成内容要标注——不少平台要求「AI 生成」标识（发布规范）。标注不是丢人的事，是合规的底线。未标注的 AI 内容可能被平台下架。合规的细节：AI 生成的图如果要商用（广告/包装/商品图），要额外查三样——① 平台商用授权；② 素材版权（训练数据是否含侵权素材）；③ 肖像权（图里有没有真人特征）。三样查清再商用，别踩雷。</span><span data-en="">Three compliance red lines: ① do not impersonate real people — generating real-person portraits to impersonate others is deepfake, with legal risks (portrait rights); ② do not imitate real brands — generating others&#39; brand logos or trademarks is trademark infringement; ③ do not mislead publication — publishing AI images as photography is misleading, and platform rules do not allow it. Beyond the red lines: check credit and licenses — CC BY materials must be credited, commercial materials must be licensed. Fourth compliance rule: AI-generated content must be marked — many platforms require an AI-generated label (publishing norms). Marking is not embarrassing; it is the compliance bottom line. Unmarked AI content may be taken down by platforms. In compliance: if AI-generated images are used commercially (advertising/packaging/product pictures), three extra items must be checked — ① platform commercial authorization; ② material copyright (whether training data contains infringing material); ③ portrait rights (whether the picture has real-person features). Check all three before commercial use; do not step on mines.</span></p><p><span data-zh="">红线与 L6-04 隐私课的呼应：隐私课讲「数据能不能传」，红线课讲「内容能不能发」——都是「能不能用」的合规判断。合规不是事后补救，是事前判断。出图之前先想清楚三条红线，比事后删帖省事。合规与 L6-01 许可证课的呼应：许可证课讲模型许可（能不能商用），红线课讲内容合规（能不能发布）——都是「许可边界」。选模型查许可、出内容查红线，两头都查才安心。合规与 L6-07 风险清单课的呼应：风险清单课讲「上之前先想好怎么下」——出图也要先想好「发之前查什么」。事前判断比事后补救省事，合规思想通用。</span><span data-en="">The connection with the L6-04 privacy: the privacy lesson covers whether data can be transmitted, the red-line lesson covers whether content can be published — both are compliance judgments of whether something can be used. Compliance is not post-hoc remedy but prior judgment. Think through the three red lines before generating, saving the hassle of deleting posts later. This echoes the L6-01 license: the license lesson covers model licenses (whether commercial use is allowed), the red-line lesson covers content compliance (whether publishing is allowed) — both are license boundaries. Check licenses when choosing models, check red lines when making content; check both ends for peace of mind. Cross-reference with the L6-07 risk checklist: the risk checklist lesson covers thinking ahead about how to get down before going up — image generation also requires thinking ahead about what to check before publishing. Prior judgment saves the hassle of post-hoc remedy; the compliance idea is universal.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">红线图：不冒充真人 / 不仿真牌 / 不误导发布 + 署名许可证</span><span data-en="">A red-line diagram: no impersonation / no brand imitation / no misleading publication + credit and licenses</span></p><code><span data-zh="">合规三条：不冒充真人真牌、不误导发布、署名许可证</span><span data-en="">Three compliance rules: no impersonation, no misleading publication, credit and licenses</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：结论与挂接</span><span data-en="">Wrap-up: conclusion and connections</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">结论：不会画画也能出图 = 提示词三段式（主体/风格/约束）+ 多抽选优（同提示词抽 4 张选 1 张）+ 编辑三类（改风格/改背景/改局部，改完重抽验证）+ 合规三条（不冒充真人真牌、不误导发布、署名许可证）。AI 是画师不是决策者——你才是决策者。结论的深层价值：AI 出图把「设计」从技能变成判断——AI 会画，但画得好不好、能不能用，要人来判断。判断力（挑图/改图/合规）成为设计的核心技能。会判断比会画更值钱。结论的提醒：AI 出图的质量上限是提示词与平台能力的叠加——提示词再好，平台能力不够也出不来好图；平台再强，提示词乱写也出不来想要的图。两头都要管。</span><span data-en="">Conclusion: making images without drawing skills = three-part prompts (subject/style/constraint) + draw many pick one (draw 4 with the same prompt, pick 1) + three editing types (change style/background/local parts, re-draw and verify after editing) + three compliance rules (no impersonation of real people or brands, no misleading publication, credit and licenses). AI is the painter, not the decision-maker — you are the decision-maker. The deep value of the conclusion: AI image generation turns design from skill into judgment — AI can draw, but whether the drawing is good and usable must be judged by humans. Judgment ability (picking/editing/compliance) becomes the core skill of design. Being able to judge is more valuable than being able to draw. The conclusion also has a reminder: the quality ceiling of AI image generation is the superposition of prompt and platform capability — no matter how good the prompt, a weak platform cannot produce good pictures; no matter how strong the platform, a sloppy prompt cannot produce the wanted picture. Both ends must be managed.</span></p><p><span data-zh="">挂接：L2 提示词课（提示词质量铁律）、L5-07 多模态课（图像 token 化）、A8 事实核查课（版权与署名细节）。下一课 A6 音视频：配音、字幕、短视频——一个人做多媒体。挂接的学习建议：把 A5 出图课与 A8 事实核查课串起来——出图要合规（红线）、发布要核查（版权/署名）。出图是生产端、核查是发布端，两端都管才是完整流程。挂接，展望：下一课 A6 音视频把「出图」扩展到「出声出视频」——配音、字幕、短视频，一个人做多媒体。图像是单帧，音视频是时间线，多媒体是完整作品。</span><span data-en="">Connections: the L2 prompt lesson (the iron rule of prompt quality), the L5-07 multimodal lesson (image tokenization), the A8 fact-checking lesson (copyright and credit details). The next lesson A6 audio and video: dubbing, subtitles, short videos — making multimedia alone. On the connections: string the A5 image lesson with the A8 fact-checking lesson — image generation must comply (red lines), publishing must check (copyright/credit). Generation is the production end, checking is the publishing end; managing both ends is the complete process. In the connections: the next lesson A6 audio and video extends image generation to sound and video — dubbing, subtitles, short videos, making multimedia alone. Images are single frames; audio and video are timelines; multimedia is the complete work.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">结论图：出图 = 三段式提示词 + 多抽选优 + 编辑三类 + 合规三条</span><span data-en="">A conclusion diagram: image generation = three-part prompts + draw many pick one + three editing types + three compliance rules</span></p><code><span data-zh="">结论：AI 是画师不是决策者；挂接：L2 提示词、L5-07 多模态、A8 事实核查</span><span data-en="">Conclusion: AI is the painter, not the decision-maker; connections: L2 prompts, L5-07 multimodal, A8 fact-checking</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">AI 出图一次就能出完美图。</span><span data-en="">AI image generation can produce a perfect image in one shot.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不能。AI 出图有随机性（同提示词每次结果不同）——要同提示词多抽几张选优，别指望一次到位。多抽选优是出图的标准流程。</span><span data-en="">No. AI image generation has randomness (the same prompt gives different results each time) — draw many with the same prompt and pick the best; do not expect one shot to be right. Draw many pick one is the standard process of image generation.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">AI 生成的图随便用，没有版权问题。</span><span data-en="">AI-generated images can be used freely — there are no copyright issues.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不一定。AI 图的平台规则各异（商用前要查平台政策）、素材许可证要查清（CC BY 要署名）；生成真人肖像或品牌商标还有法律风险。出图前先查规则。</span><span data-en="">Not necessarily. Platform rules for AI images vary (check platform policy before commercial use), material licenses must be checked (CC BY must be credited); generating real-person portraits or brand trademarks also carries legal risks. Check the rules before generating.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">图像编辑改一下局部就行，不会影响别处。</span><span data-en="">Image editing can just change a local part — it will not affect other places.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不一定。改局部可能牵动全局（扩散模型 token 之间有关联）——改完必须重抽几张确认。编辑的通用原则：改完重抽验证，别信一次编辑就完美。</span><span data-en="">Not necessarily. Changing local parts may affect the whole (tokens of the diffusion model are connected) — after editing, re-draw a few to confirm. The general principle of editing: re-draw and verify after editing; do not trust one edit to be perfect.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Three-part prompts of text-to-image: subject (what to draw), style (how to draw), constraint (what not to draw) — all three parts complete for stable output.</li><li>Three types of image editing: change style, change background, change local parts — re-draw and verify after editing (diffusion model denoising has randomness each time).</li><li>Three compliance rules: no impersonation of real people or brands (deepfake/trademark risks), no misleading publication, credit and licenses (CC BY must be credited).</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%96%87%E7%94%9F%E5%9B%BE/"><span data-zh="">词条：文生图</span><span data-en="">Term: Text-to-image generation</span></a></li><li><a href="https://learn.specul.com/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/"><span data-zh="">词条：扩散模型</span><span data-en="">Term: Diffusion model</span></a></li><li><a href="https://learn.specul.com/term/%E6%B7%B1%E5%BA%A6%E4%BC%AA%E9%80%A0/"><span data-zh="">词条：深度伪造</span><span data-en="">Term: Deepfake</span></a></li><li><a href="https://learn.specul.com/term/%E5%A4%9A%E6%A8%A1%E6%80%81/"><span data-zh="">词条：多模态</span><span data-en="">Term: Multimodal</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2112.10752" rel="noopener"><span data-zh="">High-Resolution Image Synthesis with Latent Diffusion Models（潜空间扩散）</span><span data-en="">High-Resolution Image Synthesis with Latent Diffusion Models</span></a><small>arXiv:2112.10752 · 论文</small></li><li><a href="https://platform.openai.com/docs/guides/images" rel="noopener"><span data-zh="">OpenAI 图像生成指南（提示词参考）</span><span data-en="">OpenAI image generation guide</span></a><small>OpenAI · 官方文档</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../education-scenarios/"><span>← Previous</span><b>Education scenarios: lesson preparation, question generation, and personalized tutoring</b></a>
-    <a class="next" href="../audio-video/"><span>Next →</span><b>Audio and video: dubbing, subtitles, and short videos</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">会用 AI 出图：提示词三段式（主体/风格/约束）、多抽选优——AI 出图有随机性，一次到位不现实。</span><span data-en="">Use AI to produce images: three-part prompts (subject/style/constraint), draw many pick one — AI image generation has randomness; getting it right in one shot is unrealistic.</span></li><li><span data-zh="">会做图像编辑：改风格/改背景/改局部可行——但改完要重抽验证，别信一次编辑就完美。</span><span data-en="">Edit images: changing style/background/local parts is feasible — but re-draw and verify after editing; do not trust one edit to be perfect.</span></li><li><span data-zh="">懂合规边界：不冒充真人真牌、署名许可证、不误导发布——图像生成的红线要清楚。</span><span data-en="">Understand compliance boundaries: no impersonation of real people or brands, credit and licenses, no misleading publication — the red lines of image generation must be clear.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E6%96%87%E7%94%9F%E5%9B%BE/" rel="noopener"><span data-zh="">文生图</span><span data-en="">Text-to-image generation</span></a><small><span data-zh="">打字变图片：扩散模型从噪声一步步去噪出图——提示词决定画面落点。</span><span data-en="">Typing turns into images: the diffusion model denoises step by step from noise — prompts decide where the picture lands.</span></small></li><li><a href="https://learn.specul.com/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/" rel="noopener"><span data-zh="">扩散模型</span><span data-en="">Diffusion model</span></a><small><span data-zh="">图像生成的主流方法：从随机噪声开始多步去噪——理解它就理解为什么出图有随机性。</span><span data-en="">The mainstream method of image generation: multi-step denoising from random noise — understanding it explains why image generation has randomness.</span></small></li><li><a href="https://learn.specul.com/term/%E6%B7%B1%E5%BA%A6%E4%BC%AA%E9%80%A0/" rel="noopener"><span data-zh="">深度伪造</span><span data-en="">Deepfake</span></a><small><span data-zh="">用生成模型造出以假乱真的真人内容——图像编辑的红线：不冒充他人。</span><span data-en="">Using generative models to create convincing fake real-person content — the red line of image editing: do not impersonate others.</span></small></li><li><a href="https://learn.specul.com/term/%E5%A4%9A%E6%A8%A1%E6%80%81/" rel="noopener"><span data-zh="">多模态</span><span data-en="">Multimodal</span></a><small><span data-zh="">能同时看图、读文档、听声音、生成图像——图像编辑与生成的技术底座。</span><span data-en="">Can see images, read documents, listen to audio, and generate images — the technical foundation of image editing and generation.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">不会画画也能出图</span><span data-en="">Making images without drawing skills</span></a><a href="#s1"><i>02</i><span data-zh="">文生图：提示词三段式</span><span data-en="">Text-to-image: three-part prompts</span></a><a href="#s2"><i>03</i><span data-zh="">动手：提示词与主题匹配</span><span data-en="">Hands-on: prompt and topic matching</span></a><a href="#s3"><i>04</i><span data-zh="">图像编辑：三类与重抽验证</span><span data-en="">Image editing: three types and re-draw verification</span></a><a href="#s4"><i>05</i><span data-zh="">合规边界：三条红线</span><span data-en="">Compliance boundaries: three red lines</span></a><a href="#s5"><i>06</i><span data-zh="">收束：结论与挂接</span><span data-en="">Wrap-up: conclusion and connections</span></a></div>
-      <button class="mark-btn" type="button" data-mark="A5">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A demo diagram: three parts synthesize prompts; keyword weights and topic scores (astronaut cat 1.59 &gt; landscape photo 0.87)</p><code>Hands-on demo: three parts synthesize prompts — keywords decide where the picture lands</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> Image editing: three types and re-draw verification</h2></header>
+<div class="ch-body"><p>Three types of image editing: ① change style — photos become illustrations, illustrations become watercolors, feasible; ② change background — change background color, add atmosphere light, feasible; ③ change local parts — remove clutter, swap elements, feasible but re-draw and verify (changing one part may affect the whole). The general principle of editing: after editing, re-draw a few to confirm; do not trust one edit to be perfect — diffusion model denoising has randomness each time. Fourth editing type: outpainting — expanding a small image into a large one (completing the edges). The risk of outpainting is that the completed content may not match the original image — after completing, check the edge connection. The general principle of editing: change one place, check the whole. In editing: after editing, compare with the original — put the edited picture next to the original to see the difference, confirming only the intended place changed. Comparison is the insurance of editing quality: without comparison, you cannot find accidental damage.</p><p>Cross-reference with the L5-07 multimodal: multimodal models turn images into tokens for processing — editing is changing tokens and decoding them back. The reason local edits affect the whole is that tokens are connected. Understanding tokenization explains where the randomness of editing comes from. This pairs with the L5-11 hyperparameter: a learning rate too large diverges — an editing strength too large changes the picture. The denoising strength in editing tools is the learning rate: small strength means small changes, large strength means large changes. Tune the strength right, and editing is stable. See also the L4-19 regression testing: the regression testing lesson covers running the baseline after changes to confirm no degradation — comparing with the original after editing is the image version of regression testing. Compare after editing to prevent accidental damage.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>An editing diagram: change style/background/local parts, three types + re-draw verification arrow</p><code>Three editing types: change style, change background, change local parts — re-draw and verify after editing</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> Compliance boundaries: three red lines</h2></header>
+<div class="ch-body"><p>Three compliance red lines: ① do not impersonate real people — generating real-person portraits to impersonate others is deepfake, with legal risks (portrait rights); ② do not imitate real brands — generating others' brand logos or trademarks is trademark infringement; ③ do not mislead publication — publishing AI images as photography is misleading, and platform rules do not allow it. Beyond the red lines: check credit and licenses — CC BY materials must be credited, commercial materials must be licensed. Fourth compliance rule: AI-generated content must be marked — many platforms require an AI-generated label (publishing norms). Marking is not embarrassing; it is the compliance bottom line. Unmarked AI content may be taken down by platforms. In compliance: if AI-generated images are used commercially (advertising/packaging/product pictures), three extra items must be checked — ① platform commercial authorization; ② material copyright (whether training data contains infringing material); ③ portrait rights (whether the picture has real-person features). Check all three before commercial use; do not step on mines.</p><p>The connection with the L6-04 privacy: the privacy lesson covers whether data can be transmitted, the red-line lesson covers whether content can be published — both are compliance judgments of whether something can be used. Compliance is not post-hoc remedy but prior judgment. Think through the three red lines before generating, saving the hassle of deleting posts later. This echoes the L6-01 license: the license lesson covers model licenses (whether commercial use is allowed), the red-line lesson covers content compliance (whether publishing is allowed) — both are license boundaries. Check licenses when choosing models, check red lines when making content; check both ends for peace of mind. Cross-reference with the L6-07 risk checklist: the risk checklist lesson covers thinking ahead about how to get down before going up — image generation also requires thinking ahead about what to check before publishing. Prior judgment saves the hassle of post-hoc remedy; the compliance idea is universal.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A red-line diagram: no impersonation / no brand imitation / no misleading publication + credit and licenses</p><code>Three compliance rules: no impersonation, no misleading publication, credit and licenses</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: conclusion and connections</h2></header>
+<div class="ch-body"><p>Conclusion: making images without drawing skills = three-part prompts (subject/style/constraint) + draw many pick one (draw 4 with the same prompt, pick 1) + three editing types (change style/background/local parts, re-draw and verify after editing) + three compliance rules (no impersonation of real people or brands, no misleading publication, credit and licenses). AI is the painter, not the decision-maker — you are the decision-maker. The deep value of the conclusion: AI image generation turns design from skill into judgment — AI can draw, but whether the drawing is good and usable must be judged by humans. Judgment ability (picking/editing/compliance) becomes the core skill of design. Being able to judge is more valuable than being able to draw. The conclusion also has a reminder: the quality ceiling of AI image generation is the superposition of prompt and platform capability — no matter how good the prompt, a weak platform cannot produce good pictures; no matter how strong the platform, a sloppy prompt cannot produce the wanted picture. Both ends must be managed.</p><p>Connections: the L2 prompt lesson (the iron rule of prompt quality), the L5-07 multimodal lesson (image tokenization), the A8 fact-checking lesson (copyright and credit details). The next lesson A6 audio and video: dubbing, subtitles, short videos — making multimedia alone. On the connections: string the A5 image lesson with the A8 fact-checking lesson — image generation must comply (red lines), publishing must check (copyright/credit). Generation is the production end, checking is the publishing end; managing both ends is the complete process. In the connections: the next lesson A6 audio and video extends image generation to sound and video — dubbing, subtitles, short videos, making multimedia alone. Images are single frames; audio and video are timelines; multimedia is the complete work.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A conclusion diagram: image generation = three-part prompts + draw many pick one + three editing types + three compliance rules</p><code>Conclusion: AI is the painter, not the decision-maker; connections: L2 prompts, L5-07 multimodal, A8 fact-checking</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× AI image generation can produce a perfect image in one shot.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. AI image generation has randomness (the same prompt gives different results each time) — draw many with the same prompt and pick the best; do not expect one shot to be right. Draw many pick one is the standard process of image generation.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× AI-generated images can be used freely — there are no copyright issues.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. Platform rules for AI images vary (check platform policy before commercial use), material licenses must be checked (CC BY must be credited); generating real-person portraits or brand trademarks also carries legal risks. Check the rules before generating.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Image editing can just change a local part — it will not affect other places.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. Changing local parts may affect the whole (tokens of the diffusion model are connected) — after editing, re-draw a few to confirm. The general principle of editing: re-draw and verify after editing; do not trust one edit to be perfect.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>文生图提示词三段式：主体（画什么）、风格（怎么画）、约束（别画什么）——三段齐全出图才稳。</li><li>图像编辑三类：改风格、改背景、改局部——改完要重抽验证（扩散模型每次去噪都带随机性）。</li><li>合规三条：不冒充真人真牌（深度伪造/商标风险）、不误导发布、署名许可证（CC BY 要署名）。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%96%87%E7%94%9F%E5%9B%BE/">Term: Text-to-image generation</a></li><li><a href="https://learn.specul.com/en/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/">Term: Diffusion model</a></li><li><a href="https://learn.specul.com/en/term/%E6%B7%B1%E5%BA%A6%E4%BC%AA%E9%80%A0/">Term: Deepfake</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/">Term: Multimodal</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2112.10752" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models</a><small>arXiv:2112.10752 · 论文</small></li><li><a href="https://platform.openai.com/docs/guides/images" rel="noopener">OpenAI image generation guide</a><small>OpenAI · 官方文档</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/education-scenarios/"><span>← 上一课</span><b>教育场景：备课、出题与个性化辅导</b></a>
+<a class="next" href="/en/course/audio-video/"><span>下一课 →</span><b>音视频：配音、字幕与短视频</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Use AI to produce images: three-part prompts (subject/style/constraint), draw many pick one — AI image generation has randomness; getting it right in one shot is unrealistic.</li><li>Edit images: changing style/background/local parts is feasible — but re-draw and verify after editing; do not trust one edit to be perfect.</li><li>Understand compliance boundaries: no impersonation of real people or brands, credit and licenses, no misleading publication — the red lines of image generation must be clear.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%96%87%E7%94%9F%E5%9B%BE/" rel="noopener">Text-to-image generation</a><small>Typing turns into images: the diffusion model denoises step by step from noise — prompts decide where the picture lands.</small></li><li><a href="https://learn.specul.com/en/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/" rel="noopener">Diffusion model</a><small>The mainstream method of image generation: multi-step denoising from random noise — understanding it explains why image generation has randomness.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B7%B1%E5%BA%A6%E4%BC%AA%E9%80%A0/" rel="noopener">Deepfake</a><small>Using generative models to create convincing fake real-person content — the red line of image editing: do not impersonate others.</small></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/" rel="noopener">Multimodal</a><small>Can see images, read documents, listen to audio, and generate images — the technical foundation of image editing and generation.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Making images without drawing skills</a><a href="#s1"><i>02</i>Text-to-image: three-part prompts</a><a href="#s2"><i>03</i>Hands-on: prompt and topic matching</a><a href="#s3"><i>04</i>Image editing: three types and re-draw verification</a><a href="#s4"><i>05</i>Compliance boundaries: three red lines</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
+<button class="mark-btn" data-mark="A5" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -404,18 +393,17 @@ for s in steps:
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

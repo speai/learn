@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Pretraining: data engineering | AI Course</title>
-<meta content="A model&#39;s ceiling is often set by the data it has read. Where does the corpus come from, how is dirt removed, how are duplicates caught, where does the quality gate cut? We run a mini pipeline on twelve documents, watch it shrink to six, and map each stage onto a real pretraining data factory." name="description"/>
+<title>Pretraining: data engineering | Learn AI</title>
+<meta content="A model's ceiling is often set by the data it has read. Where does the corpus come from, how is dirt removed, how are duplicates caught, where does the…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/pretraining-data-engineering/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Pretraining: data engineering | AI Course" property="og:title"/>
-<meta content="A model&#39;s ceiling is often set by the data it has read. Where does the corpus come from, how is dirt removed, how are duplicates caught, where does the quality gate cut? We run a mini pipeline on twelve documents, watch it shrink to six, and map each stage onto a real pretraining data factory." property="og:description"/>
+<meta content="Pretraining: data engineering | Learn AI" property="og:title"/>
+<meta content="A model's ceiling is often set by the data it has read. Where does the corpus come from, how is dirt removed, how are duplicates caught, where does the…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/pretraining-data-engineering/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/pretraining-data-engineering/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/pretraining-data-engineering/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/pretraining-data-engineering/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Pretraining: data engineering | Learn AI" name="twitter:title"/><meta content="A model's ceiling is often set by the data it has read. Where does the corpus come from, how is dirt removed, how are duplicates caught, where does the…" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,115 +181,108 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-  <section class="course-hero">
-    <div class="kicker">L4-01 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-    <h1><span data-zh="">预训练：数据工程</span><span data-en="">Pretraining: data engineering</span></h1>
-    <p class="deck"><span data-zh="">模型的上限常常由它读过的数据决定。语料从哪来、脏东西怎么洗、重复怎么抓、质量门槛卡在哪，这一课用十二篇文档跑一条迷你管线，看它怎么被削到六篇，再把每一步对回真实的预训练数据工厂。</span><span data-en="">A model&#39;s ceiling is often set by the data it has read. Where does the corpus come from, how is dirt removed, how are duplicates caught, where does the quality gate cut? We run a mini pipeline on twelve documents, watch it shrink to six, and map each stage onto a real pretraining data factory.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">语料从哪来</span><span data-en="">Where the corpus comes from</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">预训练的原料有四个主要来源。第一类是公开网页存档，Common Crawl 这类机构持续抓取网页、免费开放下载，是多数开源语料的底料。第二类是开放数据集，学术与机构整理出版学书、论文、百科等文本。第三类是授权采购，厂商与版权方谈妥合同后合法拿到文本。第四类是代码与社区内容，公开仓库、论坛、问答站贡献了大量真实语言。这些来源通常按比例混合使用，每种来源的占比会直接影响模型的知识边界和说话风格。训练语料词条说得很直白：模型知道什么的上限，就是语料本身。所以数据工厂的第一道工序不是训练，而是决定让模型读什么。</span><span data-en="">Pretraining raw material comes from four main channels. The first is public web archives: organizations like Common Crawl continuously crawl pages and offer free downloads, forming the base of most open corpora. The second is open datasets: books, papers, and encyclopedias curated by academic and institutional groups. The third is licensed purchases: vendors negotiate contracts to obtain text legally. The fourth is code and community content: public repositories, forums, and Q&amp;A sites contribute large amounts of real language. These sources are usually mixed in proportions that directly shape the model&#39;s knowledge boundaries and speaking style. As the training-corpus term puts it bluntly: the ceiling on what a model knows is the corpus itself. So the first step in the data factory is not training — it is deciding what the model is allowed to read.</span></p><p><span data-zh="">采数据还有合规的一面。网络文本的版权关系复杂，企业搭建语料时通常要维护一份来源白名单，并记录每个数据集的许可证。开放数据集不等于没有许可：有的要求署名，有的限制商用用途。这正是训练数据溯源词条要求记录来源地址、抓取时间与许可证的原因——它不是官僚手续，而是出了问题能回头的凭证。当版权方要求删除作品、或评测疑似被污染时，溯源记录是排查的唯一依据。对个人学习者，动作很简单：用任何数据集之前，先花半分钟看清它的许可说明，把来源写进自己的实验记录。</span><span data-en="">Data collection also has a compliance side. Copyright on web text is complicated, so companies building corpora usually maintain an allowlist of sources and record each dataset&#39;s license. An open dataset is not the same as an unlicensed one: some require attribution, some restrict commercial use. This is exactly why the training-data-provenance term asks you to record source addresses, crawl times, and licenses — it is not bureaucracy but the evidence you can fall back on. When a rights holder asks for removal, or an evaluation looks contaminated, provenance records are the only basis for investigation. For individual learners the action is simple: before using any dataset, spend half a minute reading its license terms and write the source into your own experiment log.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">传送带把四类原料箱送进数据工厂：网页存档、开放数据集、授权合同、代码社区</span><span data-en="">A conveyor belt feeds four raw-material bins into the data factory: web archives, open datasets, license contracts, code communities</span></p><code><span data-zh="">四个来源：网页存档 / 开放数据集 / 授权文本 / 代码社区</span><span data-en="">Four sources: web archives / open datasets / licensed text / code &amp; communities</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> <span data-zh="">清洗：把脏东西洗掉</span><span data-en="">Cleaning: washing the dirt away</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">采集回来的文本满是脏东西。网页带着 HTML 标签和导航残留，编码出错的地方有乱码，段落之间塞着多余空白，中间还夹着广告片段。清洗的任务是在尽量不改变原意的前提下去掉这些噪声：剥标签、归一空白、统一编码。注意边界：清洗只去噪，不改义。把句子改写得更通顺、补充信息、润色风格，那属于数据合成与改写的范畴，是另一道工序。两者混在一起，溯源时就回答不了「这句话原本长什么样」。本课脚本里的 clean 函数只做两件事：去掉段落标签、把空白归一。十二篇文档里的脏东西，主要就藏在标签和尾部空格里。</span><span data-en="">Collected text is full of dirt. Web pages carry HTML tags and navigation leftovers; encoding errors leave garbled characters; paragraphs are padded with extra whitespace; ad fragments sneak in. Cleaning removes this noise while preserving meaning as much as possible: strip tags, normalize whitespace, unify encoding. Note the boundary: cleaning removes noise, it does not change meaning. Rewriting for fluency, adding information, polishing style — that belongs to data synthesis, a separate process. Mix the two and provenance can no longer answer what a sentence originally looked like. The clean function in this lesson&#39;s script does only two things: remove paragraph tags and normalize whitespace. The dirt in our twelve documents hides mainly in tags and trailing spaces.</span></p><p><span data-zh="">为什么清洗要排在最前面？因为后面每一步都依赖它。去重如果不先归一化空白，同一篇文章会因为空格不同被当成两篇；语言过滤如果不先处理乱码，会把好文章误判出去。顺序决定判断的准确率。脚本输出里，清洗环节十二篇进十二篇出，一篇没丢——但带标签的那篇从「不可读」变成了「可用」，这就是清洗的价值：不减少数量，提高质量。洗不干净，后面的关卡全是歪打误撞。这一段的动作：想一想你在真实语料里还见过哪些脏东西形态，比如全角半角混用、零宽字符，或者机器翻译留下的模板句。</span><span data-en="">Why does cleaning come first? Because every later stage depends on it. Without normalized whitespace, deduplication treats the same article as two; without handling garbled text, the language filter throws out good articles. Order decides the accuracy of every judgment. In the script output, cleaning takes twelve documents in and returns twelve — none dropped — but the tagged article turns from unreadable to usable. That is the value of cleaning: it does not reduce quantity, it raises quality. If the wash is sloppy, every later gate works at cross purposes. Your action here: think about what other forms of dirt you have seen in real corpora — mixed full-width and half-width characters, zero-width characters, or template sentences left by machine translation.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">放大镜下，标签和乱码被一条条挑出，文本渐渐变干净</span><span data-en="">Under a magnifying glass, tags and garbled characters are picked out one by one as the text turns clean</span></p><code><span data-zh="">清洗 = 去噪不改义；改写与润色是另一道工序</span><span data-en="">Cleaning = remove noise, keep meaning; rewriting is a separate process</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">过滤：质量门槛</span><span data-en="">Filtering: the quality gate</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">清洗之后，质量门槛开工。本课脚本用了三道筛子。第一道看长度：像「总之」这种碎片太短，携带的信息很少，留着浪费训练位置。第二道看语言构成：中文语料要求汉字占比达到一定水平，于是「###%%%」这种纯符号乱码在这里被扔出去。第三道看重复度：单个字符占比超过一半就算刷屏，「啊啊啊啊」被这道筛子抓住。脚本输出里，语言长度过滤丢掉两篇，从十二篇降到十篇；刷屏过滤再丢一篇，降到九篇。每一次丢弃都打印了原因，方便回头抽查。阈值都是可调的，调阈值就是做取舍：调严了可能误杀好数据，调松了垃圾就会混进来。</span><span data-en="">After cleaning, the quality gate opens. This lesson&#39;s script uses three sieves. The first checks length: fragments like a two-character connector are too short, carry little information, and waste training positions. The second checks language composition: a Chinese corpus requires the share of Chinese characters to pass a threshold, so pure-symbol garbage gets thrown out here. The third checks repetition: if a single character occupies more than half of a document, it is spam, and our string of repeated characters is caught by this sieve. In the script output, the language-and-length filter drops two documents, from twelve to ten; the spam filter drops one more, down to nine. Every drop is printed with its reason, so you can audit later. All thresholds are tunable, and tuning them means trade-offs: tighten and you may kill good data; loosen and garbage sneaks in.</span></p><p><span data-zh="">规则筛子的局限必须记住：它是粗筛，误伤和漏网都不可避免。比如一条带大量英文专名的指令，可能被语言占比规则误杀；一篇格式工整但内容空洞的文字，却可能全部通过规则。所以真实管线不会停在规则上，会再叠一层模型打分。常见做法是用一个小语言模型给每篇文章算困惑度，通顺得离谱或拗口得离谱的都送回复核；也可以训练一个质量分类器，用少量人工标注的好坏样本教它识别「好文本长什么样」。规则是第一道筛，负责筛掉明显的垃圾；模型是第二道筛，负责挑出微妙的坏。两层分工，各干各擅长的事。这一段的动作：给你自己的语料写一条过滤规则，然后反问一句——这条规则可能误伤谁？</span><span data-en="">Remember the limits of rule-based sieves: they are coarse filters, and both false positives and escapes are unavoidable. An instruction full of English proper nouns might be killed by a language-ratio rule, while a neatly formatted but empty paragraph can pass every rule. So real pipelines do not stop at rules; they add a model-scoring layer. A common approach is to compute the perplexity of each document with a small language model, sending back anything suspiciously fluent or suspiciously awkward; alternatively, train a quality classifier on a small set of human-labeled good and bad samples. Rules are the first sieve, removing obvious garbage; models are the second sieve, catching the subtle bad. Each layer does what it is best at. Your action here: write one filtering rule for your own corpus, then ask yourself — whom might this rule hurt?</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三道筛子排成一列：长度筛、语言筛、重复度筛，垃圾掉进下方回收箱</span><span data-en="">Three sieves in a row — length, language, repetition — with garbage falling into a bin below</span></p><code><span data-zh="">三道筛：长度 / 语言占比 / 重复度；规则是粗筛，模型是细筛</span><span data-en="">Three sieves: length / language share / repetition; rules are coarse, models are fine</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> <span data-zh="">去重：最容易低估的关卡</span><span data-en="">Deduplication: the most underestimated gate</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">四道关卡里，去重最容易被人低估，也最划算。为什么？因为重复数据会教模型死记硬背，而不是学习。Lee 等人的研究表明，去掉重复之后，语言模型的生成质量会变好，逐字背诵训练文本的倾向也会下降。的隐私考虑：同一段文字出现在几十万个网页里，模型更容易原样背出它。精确去重最简单：给归一化后的文档算一个哈希值，哈希相同就只留一篇。脚本里两篇一模一样的「机器学习……」文档就是这样被去掉的；篇尾多一个空格的导航文字，归一化空白之后哈希也相同，同样被认作重复。哈希计算快、可以并行，是十亿篇规模下的第一选择。</span><span data-en="">Of the four gates, deduplication is the most underestimated and the most rewarding. Why? Because duplicated data teaches the model to memorize instead of learn. Research by Lee and colleagues shows that after removing duplicates, language models generate better text and are less likely to recite training passages verbatim. Privacy angle: when the same passage appears on hundreds of thousands of web pages, the model is more likely to reproduce it word for word. Exact deduplication is the simplest: compute a hash of each normalized document and keep only one copy per hash. In the script, two identical documents about machine learning are removed this way, and the navigation text with a trailing space is also caught, because normalizing whitespace makes their hashes equal. Hashing is fast and parallelizable — the first choice at billion-document scale.</span></p><p><span data-zh="">但完全相同的重复只是冰山一角。改一个标点、换一下语序、增减几个字，这些变体才是重复的大头，哈希对它们无能为力。近似去重比的是相似度：脚本用字符二元组，把文档里相邻两个字的组合收成一个集合，再算两个集合的杰卡德重叠比例，重叠达到零点八就判为重复。那篇把句号改成感叹号的「机器学习……规则！」文档，就是这样被拦下的。阈值是取舍：调太低会误伤不相关的文章，调太高会放过变体。十亿篇规模下两两比较太慢，工程上会用 MinHash 这类近似方法先缩小候选，再精确比较。本课脚本只演示思想，真实系统是它的加强版。这一段的动作：回到脚本输出，分清哪几篇是精确去重丢的、哪几篇是近似去重丢的，体会两者的分工。</span><span data-en="">But exact copies are just the tip of the iceberg. Changing one punctuation mark, reordering words, adding or dropping a few characters — these variants are the bulk of duplication, and hashes are powerless against them. Near-duplicate deduplication compares similarity: the script uses character bigrams, collecting each adjacent pair of characters into a set, then computing the Jaccard overlap of two sets; an overlap of 0.8 counts as a duplicate. The document where a period was changed to an exclamation mark is caught exactly this way. The threshold is a trade-off: too low and unrelated articles get killed; too high and variants slip through. At billion-document scale, pairwise comparison is too slow, so engineering uses approximate methods like MinHash to shortlist candidates before exact comparison. This lesson&#39;s script demonstrates the idea; real systems are its beefed-up version. Your action here: go back to the script output and tell which documents were dropped by exact deduplication and which by near-duplicate deduplication.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左边一个图章把相同哈希的文档盖成同一摞，右边放大镜比较两篇文档的相似度</span><span data-en="">On the left, a stamp merges documents with equal hashes into one pile; on the right, a magnifying glass compares two documents&#39; similarity</span></p><code><span data-zh="">精确去重比哈希；近似去重比相似度（杰卡德重叠 ≥ 0.8）</span><span data-en="">Exact dedup compares hashes; near-dup compares similarity (Jaccard overlap ≥ 0.8)</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚡</span> <span data-zh="">动手：把迷你管线跑一遍</span><span data-en="">Hands-on: run the mini pipeline</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">下面这段代码就是完整的迷你管线。纯 Python，没有第三方依赖，保存下来就能跑。输出是一条漏斗：原始语料十二篇，清洗后十二篇，语言长度过滤后十篇，刷屏过滤后九篇，精确去重后七篇，近似去重后六篇，最终六篇共一百八十八字。每一行丢弃都带着原因：过短碎片、语言不符、字符刷屏、重复、与已有文档相似。读输出时看两件事：一是每一关的数字变化是否符合预期，二是被丢掉的样本看起来是否该丢。两者对不上，说明阈值或者数据本身有问题。这也是数据工程的日常工作状态：不是写复杂的算法，而是不断核对漏斗的数字。</span><span data-en="">The code below is the complete mini pipeline. Pure Python, no third-party dependencies — save it and run. The output is a funnel: twelve raw documents, twelve after cleaning, ten after the language-and-length filter, nine after the spam filter, seven after exact deduplication, six after near-duplicate deduplication — six documents totaling 188 characters. Every dropped line carries its reason: too-short fragment, language mismatch, character spam, duplicate, similar to an existing document. When reading the output, check two things: whether the count at each stage matches your expectation, and whether each dropped sample really deserves to be dropped. When the two disagree, either the threshold or the data is at fault. That is the daily reality of data engineering: not writing complex algorithms, but constantly reconciling the funnel&#39;s numbers.</span></p><p><span data-zh="">别小看这条十二篇的漏斗，它就是真实数据工厂的骨架。十亿篇规模下，四个步骤不变，变的是实现：哈希进分布式存储与计算，相似度比较换成 MinHash 这类近似方法，规则过滤之上再叠模型打分，单机脚本变成跑上几天几夜的批处理管线。大厂公布语料技术报告时，放大看就是同一张漏斗图：原始抓取量、清洗后、过滤后、去重后，最后落到用于训练的总量。读这类报告，先找漏斗，再看每一级的缩减比例——缩减比例才是数据团队的真实手艺。这一段的动作：改脚本里的一个阈值，比如把近似去重的零点八改成零点六，重新跑一遍，看漏斗数字怎么变，再解释为什么。</span><span data-en="">Do not underestimate this twelve-document funnel: it is the skeleton of a real data factory. At billion-document scale the four steps stay the same; only the implementations change: hashes move to distributed storage and compute, similarity comparison is replaced by approximate methods like MinHash, a model-scoring layer sits on top of the rules, and the single-machine script becomes a batch pipeline running for days. When large labs publish corpus technical reports, zoom in and it is the same funnel diagram: raw crawl volume, after cleaning, after filtering, after deduplication, ending with the final training total. When reading such reports, find the funnel first, then study the shrinkage ratio at each stage — that ratio is the data team&#39;s real craft. Your action here: change one threshold in the script, for example the near-duplicate 0.8 to 0.6, run it again, watch how the funnel numbers change, and explain why.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># l401_pipeline.py —— 迷你预训练数据管线：清洗、过滤、去重
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<section class="course-hero">
+<div class="kicker">L4-01 · L4 · The LLM stack</div>
+<h1>Pretraining: data engineering</h1>
+<p class="deck">A model's ceiling is often set by the data it has read. Where does the corpus come from, how is dirt removed, how are duplicates caught, where does the quality gate cut? We run a mini pipeline on twelve documents, watch it shrink to six, and map each stage onto a real pretraining data factory.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">L4 · The LLM stack</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Where the corpus comes from</h2></header>
+<div class="ch-body"><p>Pretraining raw material comes from four main channels. The first is public web archives: organizations like Common Crawl continuously crawl pages and offer free downloads, forming the base of most open corpora. The second is open datasets: books, papers, and encyclopedias curated by academic and institutional groups. The third is licensed purchases: vendors negotiate contracts to obtain text legally. The fourth is code and community content: public repositories, forums, and Q&amp;A sites contribute large amounts of real language. These sources are usually mixed in proportions that directly shape the model's knowledge boundaries and speaking style. As the training-corpus term puts it bluntly: the ceiling on what a model knows is the corpus itself. So the first step in the data factory is not training — it is deciding what the model is allowed to read.</p><p>Data collection also has a compliance side. Copyright on web text is complicated, so companies building corpora usually maintain an allowlist of sources and record each dataset's license. An open dataset is not the same as an unlicensed one: some require attribution, some restrict commercial use. This is exactly why the training-data-provenance term asks you to record source addresses, crawl times, and licenses — it is not bureaucracy but the evidence you can fall back on. When a rights holder asks for removal, or an evaluation looks contaminated, provenance records are the only basis for investigation. For individual learners the action is simple: before using any dataset, spend half a minute reading its license terms and write the source into your own experiment log.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A conveyor belt feeds four raw-material bins into the data factory: web archives, open datasets, license contracts, code communities</p><code>Four sources: web archives / open datasets / licensed text / code &amp; communities</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> Cleaning: washing the dirt away</h2></header>
+<div class="ch-body"><p>Collected text is full of dirt. Web pages carry HTML tags and navigation leftovers; encoding errors leave garbled characters; paragraphs are padded with extra whitespace; ad fragments sneak in. Cleaning removes this noise while preserving meaning as much as possible: strip tags, normalize whitespace, unify encoding. Note the boundary: cleaning removes noise, it does not change meaning. Rewriting for fluency, adding information, polishing style — that belongs to data synthesis, a separate process. Mix the two and provenance can no longer answer what a sentence originally looked like. The clean function in this lesson's script does only two things: remove paragraph tags and normalize whitespace. The dirt in our twelve documents hides mainly in tags and trailing spaces.</p><p>Why does cleaning come first? Because every later stage depends on it. Without normalized whitespace, deduplication treats the same article as two; without handling garbled text, the language filter throws out good articles. Order decides the accuracy of every judgment. In the script output, cleaning takes twelve documents in and returns twelve — none dropped — but the tagged article turns from unreadable to usable. That is the value of cleaning: it does not reduce quantity, it raises quality. If the wash is sloppy, every later gate works at cross purposes. Your action here: think about what other forms of dirt you have seen in real corpora — mixed full-width and half-width characters, zero-width characters, or template sentences left by machine translation.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Under a magnifying glass, tags and garbled characters are picked out one by one as the text turns clean</p><code>Cleaning = remove noise, keep meaning; rewriting is a separate process</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> Filtering: the quality gate</h2></header>
+<div class="ch-body"><p>After cleaning, the quality gate opens. This lesson's script uses three sieves. The first checks length: fragments like a two-character connector are too short, carry little information, and waste training positions. The second checks language composition: a Chinese corpus requires the share of Chinese characters to pass a threshold, so pure-symbol garbage gets thrown out here. The third checks repetition: if a single character occupies more than half of a document, it is spam, and our string of repeated characters is caught by this sieve. In the script output, the language-and-length filter drops two documents, from twelve to ten; the spam filter drops one more, down to nine. Every drop is printed with its reason, so you can audit later. All thresholds are tunable, and tuning them means trade-offs: tighten and you may kill good data; loosen and garbage sneaks in.</p><p>Remember the limits of rule-based sieves: they are coarse filters, and both false positives and escapes are unavoidable. An instruction full of English proper nouns might be killed by a language-ratio rule, while a neatly formatted but empty paragraph can pass every rule. So real pipelines do not stop at rules; they add a model-scoring layer. A common approach is to compute the perplexity of each document with a small language model, sending back anything suspiciously fluent or suspiciously awkward; alternatively, train a quality classifier on a small set of human-labeled good and bad samples. Rules are the first sieve, removing obvious garbage; models are the second sieve, catching the subtle bad. Each layer does what it is best at. Your action here: write one filtering rule for your own corpus, then ask yourself — whom might this rule hurt?</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three sieves in a row — length, language, repetition — with garbage falling into a bin below</p><code>Three sieves: length / language share / repetition; rules are coarse, models are fine</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> Deduplication: the most underestimated gate</h2></header>
+<div class="ch-body"><p>Of the four gates, deduplication is the most underestimated and the most rewarding. Why? Because duplicated data teaches the model to memorize instead of learn. Research by Lee and colleagues shows that after removing duplicates, language models generate better text and are less likely to recite training passages verbatim. Privacy angle: when the same passage appears on hundreds of thousands of web pages, the model is more likely to reproduce it word for word. Exact deduplication is the simplest: compute a hash of each normalized document and keep only one copy per hash. In the script, two identical documents about machine learning are removed this way, and the navigation text with a trailing space is also caught, because normalizing whitespace makes their hashes equal. Hashing is fast and parallelizable — the first choice at billion-document scale.</p><p>But exact copies are just the tip of the iceberg. Changing one punctuation mark, reordering words, adding or dropping a few characters — these variants are the bulk of duplication, and hashes are powerless against them. Near-duplicate deduplication compares similarity: the script uses character bigrams, collecting each adjacent pair of characters into a set, then computing the Jaccard overlap of two sets; an overlap of 0.8 counts as a duplicate. The document where a period was changed to an exclamation mark is caught exactly this way. The threshold is a trade-off: too low and unrelated articles get killed; too high and variants slip through. At billion-document scale, pairwise comparison is too slow, so engineering uses approximate methods like MinHash to shortlist candidates before exact comparison. This lesson's script demonstrates the idea; real systems are its beefed-up version. Your action here: go back to the script output and tell which documents were dropped by exact deduplication and which by near-duplicate deduplication.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>On the left, a stamp merges documents with equal hashes into one pile; on the right, a magnifying glass compares two documents' similarity</p><code>Exact dedup compares hashes; near-dup compares similarity (Jaccard overlap ≥ 0.8)</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚡</span> Hands-on: run the mini pipeline</h2></header>
+<div class="ch-body"><p>The code below is the complete mini pipeline. Pure Python, no third-party dependencies — save it and run. The output is a funnel: twelve raw documents, twelve after cleaning, ten after the language-and-length filter, nine after the spam filter, seven after exact deduplication, six after near-duplicate deduplication — six documents totaling 188 characters. Every dropped line carries its reason: too-short fragment, language mismatch, character spam, duplicate, similar to an existing document. When reading the output, check two things: whether the count at each stage matches your expectation, and whether each dropped sample really deserves to be dropped. When the two disagree, either the threshold or the data is at fault. That is the daily reality of data engineering: not writing complex algorithms, but constantly reconciling the funnel's numbers.</p><p>Do not underestimate this twelve-document funnel: it is the skeleton of a real data factory. At billion-document scale the four steps stay the same; only the implementations change: hashes move to distributed storage and compute, similarity comparison is replaced by approximate methods like MinHash, a model-scoring layer sits on top of the rules, and the single-machine script becomes a batch pipeline running for days. When large labs publish corpus technical reports, zoom in and it is the same funnel diagram: raw crawl volume, after cleaning, after filtering, after deduplication, ending with the final training total. When reading such reports, find the funnel first, then study the shrinkage ratio at each stage — that ratio is the data team's real craft. Your action here: change one threshold in the script, for example the near-duplicate 0.8 to 0.6, run it again, watch how the funnel numbers change, and explain why.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># l401_pipeline.py —— 迷你预训练数据管线：清洗、过滤、去重
 import hashlib
 
 raw_docs = [
-    &#39;机器学习让计算机从数据中学习规律，而不是靠人手写规则。&#39;,
-    &#39;梯度下降是训练神经网络最常用的优化方法，它沿着损失下降最快的方向更新参数。&#39;,
-    &#39;注意力机制让模型在处理每个词时，都能关注到句子里的其他位置。&#39;,
-    &#39;分词器把文本切成模型认识的单元，词表大小影响嵌入层规模。&#39;,
-    &#39;机器学习让计算机从数据中学习规律，而不是靠人手写规则。&#39;,
-    &#39;机器学习让计算机从数据中学习规律，而不是靠人手写规则！&#39;,
-    &#39;总之&#39;,
-    &#39;###%%%&amp;&amp;&amp;***!!!???@@@&#39;,
-    &#39;首页 上一页 下一页 尾页 版权所有 备案号 联系我们 关于我们 网站地图&#39;,
-    &#39;首页 上一页 下一页 尾页 版权所有 备案号 联系我们 关于我们 网站地图 &#39;,
-    &#39;啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊&#39;,
-    &#39;&lt;p&gt;预训练之后的模型，还需要用指令数据做微调，才能听懂人的话。&lt;/p&gt;&#39;,
+    '机器学习让计算机从数据中学习规律，而不是靠人手写规则。',
+    '梯度下降是训练神经网络最常用的优化方法，它沿着损失下降最快的方向更新参数。',
+    '注意力机制让模型在处理每个词时，都能关注到句子里的其他位置。',
+    '分词器把文本切成模型认识的单元，词表大小影响嵌入层规模。',
+    '机器学习让计算机从数据中学习规律，而不是靠人手写规则。',
+    '机器学习让计算机从数据中学习规律，而不是靠人手写规则！',
+    '总之',
+    '###%%%&amp;&amp;&amp;***!!!???@@@',
+    '首页 上一页 下一页 尾页 版权所有 备案号 联系我们 关于我们 网站地图',
+    '首页 上一页 下一页 尾页 版权所有 备案号 联系我们 关于我们 网站地图 ',
+    '啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊',
+    '&lt;p&gt;预训练之后的模型，还需要用指令数据做微调，才能听懂人的话。&lt;/p&gt;',
 ]
 
 def clean(t):
-    t = t.replace(&#39;&lt;p&gt;&#39;, &#39;&#39;).replace(&#39;&lt;/p&gt;&#39;, &#39;&#39;)
-    return &#39; &#39;.join(t.split())
+    t = t.replace('&lt;p&gt;', '').replace('&lt;/p&gt;', '')
+    return ' '.join(t.split())
 
 def language_ok(t):
-    body = t.replace(&#39; &#39;, &#39;&#39;)
+    body = t.replace(' ', '')
     if len(body) &lt; 10:
-        return False, &#39;过短碎片&#39;
-    cjk = sum(1 for ch in body if &#39;\u4e00&#39; &lt;= ch &lt;= &#39;\u9fff&#39;)
+        return False, '过短碎片'
+    cjk = sum(1 for ch in body if '\u4e00' &lt;= ch &lt;= '\u9fff')
     if cjk / len(body) &lt; 0.3:
-        return False, &#39;语言不符&#39;
-    return True, &#39;&#39;
+        return False, '语言不符'
+    return True, ''
 
 def spam_ok(t):
-    body = t.replace(&#39; &#39;, &#39;&#39;)
+    body = t.replace(' ', '')
     if not body:
-        return False, &#39;空文档&#39;
+        return False, '空文档'
     top = max(body.count(ch) for ch in set(body))
     if top / len(body) &gt; 0.5:
-        return False, &#39;字符刷屏&#39;
-    return True, &#39;&#39;
+        return False, '字符刷屏'
+    return True, ''
 
 def bigrams(t):
-    body = t.replace(&#39; &#39;, &#39;&#39;)
+    body = t.replace(' ', '')
     return {body[i:i + 2] for i in range(len(body) - 1)}
 
 def jaccard(a, b):
@@ -299,10 +291,10 @@ def jaccard(a, b):
     return len(a &amp; b) / len(a | b)
 
 stage = list(raw_docs)
-print(&#39;原始语料&#39;, len(stage), &#39;篇&#39;)
+print('原始语料', len(stage), '篇')
 
 stage = [clean(t) for t in stage]
-print(&#39;清洗（去标签、归一空白）后:&#39;, len(stage), &#39;篇&#39;)
+print('清洗（去标签、归一空白）后:', len(stage), '篇')
 
 kept = []
 for t in stage:
@@ -310,9 +302,9 @@ for t in stage:
     if ok:
         kept.append(t)
     else:
-        print(&#39;语言长度过滤丢弃:&#39;, t[:10], &#39;原因:&#39;, why)
+        print('语言长度过滤丢弃:', t[:10], '原因:', why)
 stage = kept
-print(&#39;语言长度过滤后:&#39;, len(stage), &#39;篇&#39;)
+print('语言长度过滤后:', len(stage), '篇')
 
 kept = []
 for t in stage:
@@ -320,20 +312,20 @@ for t in stage:
     if ok:
         kept.append(t)
     else:
-        print(&#39;刷屏过滤丢弃:&#39;, t[:10], &#39;原因:&#39;, why)
+        print('刷屏过滤丢弃:', t[:10], '原因:', why)
 stage = kept
-print(&#39;刷屏过滤后:&#39;, len(stage), &#39;篇&#39;)
+print('刷屏过滤后:', len(stage), '篇')
 
 seen, kept = set(), []
 for t in stage:
-    h = hashlib.sha1(t.encode(&#39;utf-8&#39;)).hexdigest()
+    h = hashlib.sha1(t.encode('utf-8')).hexdigest()
     if h in seen:
-        print(&#39;精确去重丢弃重复:&#39;, t[:10])
+        print('精确去重丢弃重复:', t[:10])
         continue
     seen.add(h)
     kept.append(t)
 stage = kept
-print(&#39;精确去重后:&#39;, len(stage), &#39;篇&#39;)
+print('精确去重后:', len(stage), '篇')
 
 kept, grams = [], []
 for t in stage:
@@ -344,13 +336,13 @@ for t in stage:
             hit = prev
             break
     if hit is not None:
-        print(&#39;近似去重丢弃（与已有文档相似）:&#39;, t[:10])
+        print('近似去重丢弃（与已有文档相似）:', t[:10])
         continue
     kept.append(t)
     grams.append(g)
 stage = kept
-print(&#39;近似去重后:&#39;, len(stage), &#39;篇&#39;)
-print(&#39;最终语料&#39;, len(stage), &#39;篇，共&#39;, sum(len(t) for t in stage), &#39;字&#39;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>原始语料 12 篇
+print('近似去重后:', len(stage), '篇')
+print('最终语料', len(stage), '篇，共', sum(len(t) for t in stage), '字')</code></pre><div class="code-expected"><b>Expected output</b><code>原始语料 12 篇
 清洗（去标签、归一空白）后: 12 篇
 语言长度过滤丢弃: 总之 原因: 过短碎片
 语言长度过滤丢弃: ###%%%&amp;&amp;&amp;* 原因: 语言不符
@@ -363,49 +355,46 @@ print(&#39;最终语料&#39;, len(stage), &#39;篇，共&#39;, sum(len(t) for t 
 近似去重丢弃（与已有文档相似）: 机器学习让计算机从数
 近似去重后: 6 篇
 最终语料 6 篇，共 188 字</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条竖立的漏斗：十二篇文档从顶部进入，六篇精炼文档从底部出来，每层旁边标注丢弃原因</span><span data-en="">A vertical funnel: twelve documents enter at the top, six refined ones exit at the bottom, drop reasons annotated at each layer</span></p><code><span data-zh="">12 → 12 → 10 → 9 → 7 → 6；最终六篇共 188 字</span><span data-en="">12 → 12 → 10 → 9 → 7 → 6; final six documents, 188 characters</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⭐</span> <span data-zh="">收束：数据决定上限</span><span data-en="">Wrap-up: data sets the ceiling</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">本课收束三问。第一问：为什么去重放在过滤之后，而不是之前？想一想——先去重再过滤，等于对着满是垃圾的文档做相似度比较和哈希，白费力气，而且脏文本还会干扰相似度判断。管线的顺序本身就是一种判断。第二问：发现一篇好文档在全网重复了一万份，留还是删？答案是只留一份。有价值的是信息，不是份数；留一万份只会让模型把它当成「更重要」，进而逐字背诵。第三问：哪一关最容易误伤好数据？过滤的语言占比规则、近似去重的阈值，都是容易误伤的地方。记住：每设一条自动规则，就要留一个人工抽查的出口。</span><span data-en="">Three closing questions. First: why does deduplication come after filtering, not before? Think about it — dedup first would mean hashing and similarity-checking documents full of garbage, wasted effort, and dirty text also distorts similarity. The order of a pipeline is itself a judgment. Second: if a good document is duplicated ten thousand times across the web, keep or delete? Keep exactly one. What matters is the information, not the count; ten thousand copies only teach the model that it is &#39;important&#39; and worth reciting verbatim. Third: which gate is most likely to hurt good data? The language-ratio rule in filtering and the near-duplicate threshold are both prone to false positives. Remember: for every automatic rule you set, leave an exit for manual spot-checks.</span></p><p><span data-zh="">下一课预告：数据干净了，下一个问题是怎么把文字变成模型认识的数字。按字切，序列太长；按词切，词表爆炸。折中方案是子词分词。下一课《Tokenizer 设计》会动手实现 BPE，看三十来个字符的小词表怎么吞下整个句子，以及词表大小的权衡。本课的收束动作：把管线跑一遍，改掉一个阈值，记录漏斗数字的变化。下一课之前，用按字切的方法切一下你常问模型的一句话，数数它有多少个字，提前感受一下序列会有多长。延伸阅读：参见 L4-02 课、参见 F1 课——同一知识链条上的上下游课。</span><span data-en="">Preview of the next lesson: with clean data, the next question is how to turn text into numbers the model recognizes. Cut by character and sequences get too long; cut by word and the vocabulary explodes. The compromise is subword tokenization. In the next lesson, &#39;Tokenizer Design&#39;, we will implement BPE by hand and see how a small vocabulary of a few dozen characters swallows a whole sentence — plus the trade-offs of vocabulary size. The closing action for this lesson: run the pipeline once, change one threshold, and record how the funnel numbers change. Before the next lesson, split a sentence you often ask the model about, character by character, and count the characters — get a feel for how long the sequence will be. Further reading: see lesson L4-02 and lesson F1 — upstream and downstream lessons on the same knowledge chain.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">黑板上写着三个问题，角落的漏斗图指向下一课的门</span><span data-en="">A blackboard with three questions; in the corner, the funnel diagram points toward the next lesson&#39;s door</span></p><code><span data-zh="">三问：关卡顺序 / 留一份不留一万份 / 误伤在哪里</span><span data-en="">Three questions: gate order / keep one, not ten thousand / where false positives hide</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">训练数据越多，模型就越强。</span><span data-en="">More training data always makes a stronger model.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">数量要和质量和去重配套。Lee 等人的研究表明，去掉重复能提升生成质量、减少逐字背诵；重复且低质的数据反而稀释有效信息。</span><span data-en="">Quantity must come with quality and deduplication. Research by Lee and colleagues shows that removing duplicates improves generation quality and reduces verbatim recitation; duplicated, low-quality data dilutes the signal instead.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">清洗就是把文本改写得更通顺。</span><span data-en="">Cleaning means rewriting text to be more fluent.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">清洗只去噪声——标签、乱码、异常空白——不改变原意。改写与润色属于数据合成工序，两者混在一起，溯源就查无对证。</span><span data-en="">Cleaning only removes noise — tags, garbled characters, abnormal whitespace — without changing meaning. Rewriting and polishing belong to data synthesis; mixing the two makes provenance unverifiable.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">去重就是找出完全相同的两段文本。</span><span data-en="">Deduplication means finding two exactly identical texts.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">完全相同只是冰山一角，改标点、换语序的变体才是大头。真实管线会把哈希精确去重与相似度近似去重分层使用。</span><span data-en="">Exact copies are only the tip of the iceberg; variants with changed punctuation or word order are the bulk. Real pipelines layer hash-based exact dedup with similarity-based near-duplicate dedup.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>A pretraining data pipeline has four gates: cleaning removes noise, filtering blocks low quality, deduplication removes copies, and provenance tracks everything.</li><li>Our mini pipeline shrank twelve documents to six, every drop with a stated reason — the same funnel logic holds at billion-document scale.</li><li>Data quality sets the model&#39;s ceiling: duplicates teach memorization, and boilerplate teaches the model to talk nonsense.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E9%A2%84%E8%AE%AD%E7%BB%83/"><span data-zh="">词条：预训练</span><span data-en="">Term: Pretraining</span></a></li><li><a href="https://arxiv.org/abs/2107.06499"><span data-zh="">论文：Deduplicating Training Data Makes Language Models Better</span><span data-en="">Paper: Deduplicating Training Data Makes Language Models Better</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://commoncrawl.org/the-data/" rel="noopener"><span data-zh="">Common Crawl 数据官网</span><span data-en="">Common Crawl data (official site)</span></a><small>Common Crawl · 官方文档</small></li><li><a href="https://arxiv.org/abs/2005.14165" rel="noopener"><span data-zh="">语言模型是少样本学习者（GPT-3 论文，语料见 §2.2）</span><span data-en="">Language Models are Few-Shot Learners (GPT-3 paper, corpus in §2.2)</span></a><small>arXiv · 论文</small></li><li><a href="https://arxiv.org/abs/2107.06499" rel="noopener"><span data-zh="">去重让语言模型更好（Lee 等）</span><span data-en="">Deduplicating Training Data Makes Language Models Better (Lee et al.)</span></a><small>arXiv · 论文</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../cost-and-latency/"><span>← Previous</span><b>Cost and latency once it runs</b></a>
-    <a class="next" href="../tokenizer-design/"><span>Next →</span><b>Tokenizer design: implementing BPE by hand</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说清预训练数据管线的四道关卡：清洗、过滤、去重、溯源。</span><span data-en="">Explain the four gates of a pretraining data pipeline: cleaning, filtering, deduplication, provenance.</span></li><li><span data-zh="">亲手跑一遍迷你管线，解释每篇文档在哪一关被丢弃、为什么。</span><span data-en="">Run the mini pipeline and explain why each document was dropped at which gate.</span></li><li><span data-zh="">区分精确去重与近似去重，并说出各自适用边界。</span><span data-en="">Tell exact deduplication apart from near-duplicate deduplication, including the limits of each.</span></li><li><span data-zh="">判断重复文本与样板文字会怎样拖累训练结果。</span><span data-en="">Judge how duplicated text and boilerplate hurt training outcomes.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/" rel="noopener"><span data-zh="">训练语料</span><span data-en="">Training corpus</span></a><small><span data-zh="">模型预训练「读过」的海量文本汇编，它的来源和毛病决定模型的表现上限。</span><span data-en="">The massive body of text a model reads during pretraining; its sources and flaws set the ceiling on everything downstream.</span></small></li><li><a href="https://learn.specul.com/term/%E6%95%B0%E6%8D%AE%E6%B1%A1%E6%9F%93/" rel="noopener"><span data-zh="">数据污染</span><span data-en="">Data contamination</span></a><small><span data-zh="">评测题混进训练数据，模型提前见过原题，评测分数因此虚高。</span><span data-en="">Evaluation questions leaking into training data, so the model has seen the exam before and scores look falsely high.</span></small></li><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/" rel="noopener"><span data-zh="">训练数据溯源</span><span data-en="">Training data provenance</span></a><small><span data-zh="">记录每条样本从哪来、经过哪些处理、进了哪个训练集，是删除请求与污染排查的基础。</span><span data-en="">Recording where each sample came from, what processing it went through, and which training set it joined — the basis for deletion requests and contamination checks.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">语料从哪来</span><span data-en="">Where the corpus comes from</span></a><a href="#s1"><i>02</i><span data-zh="">清洗：把脏东西洗掉</span><span data-en="">Cleaning: washing the dirt away</span></a><a href="#s2"><i>03</i><span data-zh="">过滤：质量门槛</span><span data-en="">Filtering: the quality gate</span></a><a href="#s3"><i>04</i><span data-zh="">去重：最容易低估的关卡</span><span data-en="">Deduplication: the most underestimated gate</span></a><a href="#s4"><i>05</i><span data-zh="">动手：把迷你管线跑一遍</span><span data-en="">Hands-on: run the mini pipeline</span></a><a href="#s5"><i>06</i><span data-zh="">收束：数据决定上限</span><span data-en="">Wrap-up: data sets the ceiling</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L4-01">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A vertical funnel: twelve documents enter at the top, six refined ones exit at the bottom, drop reasons annotated at each layer</p><code>12 → 12 → 10 → 9 → 7 → 6; final six documents, 188 characters</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⭐</span> Wrap-up: data sets the ceiling</h2></header>
+<div class="ch-body"><p>Three closing questions. First: why does deduplication come after filtering, not before? Think about it — dedup first would mean hashing and similarity-checking documents full of garbage, wasted effort, and dirty text also distorts similarity. The order of a pipeline is itself a judgment. Second: if a good document is duplicated ten thousand times across the web, keep or delete? Keep exactly one. What matters is the information, not the count; ten thousand copies only teach the model that it is 'important' and worth reciting verbatim. Third: which gate is most likely to hurt good data? The language-ratio rule in filtering and the near-duplicate threshold are both prone to false positives. Remember: for every automatic rule you set, leave an exit for manual spot-checks.</p><p>Preview of the next lesson: with clean data, the next question is how to turn text into numbers the model recognizes. Cut by character and sequences get too long; cut by word and the vocabulary explodes. The compromise is subword tokenization. In the next lesson, 'Tokenizer Design', we will implement BPE by hand and see how a small vocabulary of a few dozen characters swallows a whole sentence — plus the trade-offs of vocabulary size. The closing action for this lesson: run the pipeline once, change one threshold, and record how the funnel numbers change. Before the next lesson, split a sentence you often ask the model about, character by character, and count the characters — get a feel for how long the sequence will be. Further reading: see lesson L4-02 and lesson F1 — upstream and downstream lessons on the same knowledge chain.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A blackboard with three questions; in the corner, the funnel diagram points toward the next lesson's door</p><code>Three questions: gate order / keep one, not ten thousand / where false positives hide</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× More training data always makes a stronger model.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Quantity must come with quality and deduplication. Research by Lee and colleagues shows that removing duplicates improves generation quality and reduces verbatim recitation; duplicated, low-quality data dilutes the signal instead.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Cleaning means rewriting text to be more fluent.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Cleaning only removes noise — tags, garbled characters, abnormal whitespace — without changing meaning. Rewriting and polishing belong to data synthesis; mixing the two makes provenance unverifiable.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Deduplication means finding two exactly identical texts.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Exact copies are only the tip of the iceberg; variants with changed punctuation or word order are the bulk. Real pipelines layer hash-based exact dedup with similarity-based near-duplicate dedup.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>预训练数据管线有四道关卡：清洗去噪、过滤拦低质、去重删复制、溯源记全程。</li><li>本课的迷你管线把十二篇文档削到六篇，每一次丢弃都有原因，这套漏斗思维在十亿篇规模下依然成立。</li><li>数据质量决定模型上限：重复教模型死记硬背，样板文字教它胡说八道。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%A2%84%E8%AE%AD%E7%BB%83/">Term: Pretraining</a></li><li><a href="https://arxiv.org/abs/2107.06499">Paper: Deduplicating Training Data Makes Language Models Better</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://commoncrawl.org/the-data/" rel="noopener">Common Crawl data (official site)</a><small>Common Crawl · 官方文档</small></li><li><a href="https://arxiv.org/abs/2005.14165" rel="noopener">Language Models are Few-Shot Learners (GPT-3 paper, corpus in §2.2)</a><small>arXiv · 论文</small></li><li><a href="https://arxiv.org/abs/2107.06499" rel="noopener">Deduplicating Training Data Makes Language Models Better (Lee et al.)</a><small>arXiv · 论文</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/cost-and-latency/"><span>← 上一课</span><b>跑起来以后看成本与延迟</b></a>
+<a class="next" href="/en/course/tokenizer-design/"><span>下一课 →</span><b>Tokenizer 设计：BPE 动手实现</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the four gates of a pretraining data pipeline: cleaning, filtering, deduplication, provenance.</li><li>Run the mini pipeline and explain why each document was dropped at which gate.</li><li>Tell exact deduplication apart from near-duplicate deduplication, including the limits of each.</li><li>Judge how duplicated text and boilerplate hurt training outcomes.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/" rel="noopener">Training corpus</a><small>The massive body of text a model reads during pretraining; its sources and flaws set the ceiling on everything downstream.</small></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%B1%A1%E6%9F%93/" rel="noopener">Data contamination</a><small>Evaluation questions leaking into training data, so the model has seen the exam before and scores look falsely high.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/" rel="noopener">Training data provenance</a><small>Recording where each sample came from, what processing it went through, and which training set it joined — the basis for deletion requests and contamination checks.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Where the corpus comes from</a><a href="#s1"><i>02</i>Cleaning: washing the dirt away</a><a href="#s2"><i>03</i>Filtering: the quality gate</a><a href="#s3"><i>04</i>Deduplication: the most underestimated gate</a><a href="#s4"><i>05</i>Hands-on: run the mini pipeline</a><a href="#s5"><i>06</i>Wrap-up: data sets the ceiling</a></div>
+<button class="mark-btn" data-mark="L4-01" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -435,18 +424,17 @@ print(&#39;最终语料&#39;, len(stage), &#39;篇，共&#39;, sum(len(t) for t 
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

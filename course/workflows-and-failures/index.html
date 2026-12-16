@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -139,7 +139,6 @@
 }</style>
 <link href="https://learn.specul.com/course/workflows-and-failures/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/workflows-and-failures/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/workflows-and-failures/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/" title="投机取巧">
@@ -203,96 +202,85 @@
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-  <section class="course-hero">
-    <div class="kicker">L12 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-    <h1><span data-zh="">工作流编排与失败处理</span><span data-en="">Workflow orchestration and failure handling</span></h1>
-    <p class="deck"><span data-zh="">demo 跑通和能交付之间，差的是失败处理。工作流要能在某一步出错时停下来、看得见、可重试，而不是靠一次顺利运行证明自己。</span><span data-en="">Between a working demo and a deliverable system sits failure handling. A workflow must stop visibly and be retryable when a step fails; one lucky run proves nothing.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">demo 与交付的差别</span><span data-en="">The gap between a demo and delivery</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">demo 用理想输入跑一次成功。交付要在资料缺失、接口超时、格式异常、模型改口的情况下仍然可控。</span><span data-en="">A demo succeeds once with ideal input. Delivery stays controllable when sources are missing, APIs time out, formats break or the model changes its mind.</span></p><p><span data-zh="">最先补的三样通常是：记录每一步的状态，设定失败时的动作，给出人工介入的入口。</span><span data-en="">The first three additions are usually: record the state of every step, decide what happens on failure and provide a way for a human to step in.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左边一条笔直的成功路径，右边一条带断点、回退和人工闸门的路径。</span><span data-en="">A straight success path on the left; on the right, a path with breaks, retries and a human gate.</span></p><code><span data-zh="">跑通一次 ≠ 能交付</span><span data-en="">one run ≠ deliverable</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">先让每一步可见</span><span data-en="">First, make every step visible</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">记录每一步的输入摘要、输出摘要、耗时、token 用量和错误。没有这些记录，失败时你只知道「结果不对」，不知道是哪一步开始不对。</span><span data-en="">Log each step&#39;s input summary, output summary, latency, token use and errors. Without these, all you know is that the result is wrong, not where it first went wrong.</span></p><p><span data-zh="">可观测性不是额外功能，它是后面所有改进的前提。看不见的流程没法优化，也没法向别人解释。</span><span data-en="">Observability is not an extra feature; it is the prerequisite for every improvement. An invisible process cannot be improved or explained.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条时间线上每个节点挂着日志小卡：耗时、token、状态。</span><span data-en="">A timeline with a small log card at each node: latency, tokens, status.</span></p><code><span data-zh="">看得见，才改得动</span><span data-en="">visible before fixable</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">给失败设动作</span><span data-en="">Give failures an action</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">超时怎么办？格式不对怎么办？模型说找不到资料怎么办？每一步都要有预设：重试几次、退回上一步、转人工，还是明确停止。</span><span data-en="">What happens on a timeout, a bad format or “sources not found”? Each step needs a scripted response: retry a bounded number of times, roll back, hand to a human or stop clearly.</span></p><p><span data-zh="">不要只写「出错时报错」。报错之后谁来看、看什么、多久内处理，才决定它是不是真的可恢复。</span><span data-en="">Do not settle for “raise an error on failure”. Who reviews it, what they look at and how fast they respond decide whether it is truly recoverable.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三种失败分支：重试、回退、转人工，各自通往明确终点。</span><span data-en="">Three failure branches: retry, roll back, escalate to human, each with a clear destination.</span></p><code><span data-zh="">失败要有归属</span><span data-en="">every failure needs an owner</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">检查点与人工复核</span><span data-en="">Checkpoints and human review</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">在会产生副作用或代价较高的步骤前设检查点：先把计划给你看，确认后再执行。长任务还要保存中间状态，中断后能从最近一步继续。</span><span data-en="">Place checkpoints before steps with side effects or high cost: show you the plan, then act after confirmation. Long tasks should save intermediate state so they can resume from the last step.</span></p><p><span data-zh="">人工复核不是不信任模型，而是把责任放回能承担后果的一方。越是不可逆的动作，越值得多一道确认。</span><span data-en="">Human review is not distrust; it puts responsibility back with the party that can bear the consequence. The more irreversible the action, the more a confirmation is worth.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">流程轨道上有两个闸门，闸门处站着一个小人。</span><span data-en="">Two gates on the workflow track, each with a small human figure.</span></p><code><span data-zh="">副作用前，先确认</span><span data-en="">confirm before side effects</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">工作流还是 Agent</span><span data-en="">Workflow or agent</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">如果路径事先 known，就写固定工作流：便宜、稳定、容易复核。只有路径本身需要根据结果决定时，才让 Agent 自主选择下一步。</span><span data-en="">If the path is known in advance, write a fixed workflow: cheaper, steadier, easier to review. Let an agent choose the next step only when the path itself depends on the result.</span></p><p><span data-zh="">很多号称 Agent 的任务，其实是固定工作流。认出来能省掉大量不必要的复杂度和成本。</span><span data-en="">Many things called agents are really fixed workflows. Recognising that saves a lot of needless complexity and cost.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左侧一条固定轨道，右侧一棵分叉树，中间是判断门。</span><span data-en="">A fixed track on the left, a branching tree on the right, a decision gate between.</span></p><code><span data-zh="">路径已知 → 工作流；路径未知 → Agent</span><span data-en="">known path → workflow; unknown path → agent</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">上线只是开始</span><span data-en="">Going live is only the start</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">流程上线后还要持续看日志：哪些步骤常失败、哪些输入总出问题、改了提示后是否更稳。没有这层观察，所谓优化只是猜。</span><span data-en="">After launch, keep watching the logs: which steps fail often, which inputs keep breaking things and whether a prompt change actually helped. Without that view, optimisation is guessing.</span></p><p><span data-zh="">第四段会回头讲原理：为什么模型会有这些表现。先理解机制，再决定该用流程约束还是换方案。</span><span data-en="">Stage four returns to the principles: why the model behaves this way. Understanding the mechanism tells you whether to constrain the flow or change approach.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个仪表盘，曲线上有几处尖峰被圈出。</span><span data-en="">A dashboard with a curve and several circled spikes.</span></p><code><span data-zh="">下一课：Transformer 和注意力在做什么</span><span data-en="">Next: what Transformers and attention actually do</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">加一句「请仔细检查」就能防错。</span><span data-en="">Adding “please double-check” prevents errors.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">提示措辞不能替代流程约束。真正有效的是检查点、可观测性和失败动作。</span><span data-en="">Wording is no substitute for process constraints. Checkpoints, observability and failure actions are what work.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">流程越自动越好，不需要人。</span><span data-en="">The more automated the better; no human needed.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">有副作用和不可逆动作的地方，人工确认是责任归属，不是效率损失。</span><span data-en="">Where actions have side effects or cannot be undone, human confirmation assigns responsibility, not inefficiency.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">所有多步任务都该做成 Agent。</span><span data-en="">Every multi-step task should be an agent.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">路径已知时用固定工作流更稳、更省；只有路径需要动态决定才用 Agent。</span><span data-en="">Fixed workflows are steadier and cheaper for known paths; use an agent only when the path must be decided dynamically.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>从 demo 到交付，先补可观测性、失败动作、检查点。</li><li>每一步都留日志，失败才知道从哪里开始错。</li><li>路径已知用工作流；有副作用就设人工确认。</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BC%96%E6%8E%92/"><span data-zh="">术语：工作流编排</span><span data-en="">Term: workflow orchestration</span></a></li><li><a href="https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/"><span data-zh="">术语：可观测性</span><span data-en="">Term: observability</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BC%96%E6%8E%92/" rel="noopener"><span data-zh="">站内术语：工作流编排</span><span data-en="">Internal term: workflow orchestration</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener"><span data-zh="">站内术语：可观测性</span><span data-en="">Internal term: observability</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/AI%20%E5%B8%B8%E7%8A%AF%E4%BB%80%E4%B9%88%E9%94%99/" rel="noopener"><span data-zh="">站内指南：AI 常犯什么错</span><span data-en="">Internal guide: common AI mistakes</span></a><small>学 AI · internal</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../mcp-and-tools/"><span>← 上一课</span><b>MCP 与工具接入</b></a>
-    <a class="next" href="../guardrails/"><span>下一课 →</span><b>护栏：模型外面那道安全线，到底拦得住什么</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">列出从 demo 到交付最先补的三样东西。</span><span data-en="">Name the first three things to add from demo to delivery.</span></li><li><span data-zh="">说明检查点与人工复核的作用。</span><span data-en="">Explain the role of checkpoints and human review.</span></li><li><span data-zh="">区分固定工作流与 Agent 的适用边界。</span><span data-en="">Distinguish when a fixed workflow beats an agent.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BC%96%E6%8E%92/" rel="noopener"><span data-zh="">工作流编排</span><span data-en="">Workflow orchestration</span></a><small><span data-zh="">把多步任务按顺序接起来，管理状态、重试和分支。</span><span data-en="">Linking multi-step tasks in order, managing state, retries and branches.</span></small></li><li><a href="https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener"><span data-zh="">可观测性</span><span data-en="">Observability</span></a><small><span data-zh="">能看到每一步输入、输出、耗时和失败原因。</span><span data-en="">Being able to see each step&#39;s input, output, latency and failure reason.</span></small></li><li><a href="https://learn.specul.com/term/Workflow%20%E8%BF%98%E6%98%AF%20Agent/" rel="noopener"><span data-zh="">Workflow 还是 Agent</span><span data-en="">Workflow or agent</span></a><small><span data-zh="">路径已知用工作流，路径未知才需要 Agent 自主决定。</span><span data-en="">Known paths call for a workflow; unknown paths justify an agent.</span></small></li><li><a href="https://learn.specul.com/guide/AI%20%E5%B8%B8%E7%8A%AF%E4%BB%80%E4%B9%88%E9%94%99/" rel="noopener"><span data-zh="">AI 常犯什么错</span><span data-en="">Common AI mistakes</span></a><small><span data-zh="">把常见失败归成类别，便于设计检查。</span><span data-en="">Grouping common failures into categories so checks can be designed.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">demo 与交付的差别</span><span data-en="">The gap between a demo and delivery</span></a><a href="#s1"><i>02</i><span data-zh="">先让每一步可见</span><span data-en="">First, make every step visible</span></a><a href="#s2"><i>03</i><span data-zh="">给失败设动作</span><span data-en="">Give failures an action</span></a><a href="#s3"><i>04</i><span data-zh="">检查点与人工复核</span><span data-en="">Checkpoints and human review</span></a><a href="#s4"><i>05</i><span data-zh="">工作流还是 Agent</span><span data-en="">Workflow or agent</span></a><a href="#s5"><i>06</i><span data-zh="">上线只是开始</span><span data-en="">Going live is only the start</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L12">标记为已学完</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
+<section class="course-hero">
+<div class="kicker">L12 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
+<h1><span data-zh="">工作流编排与失败处理</span><span data-en="">Workflow orchestration and failure handling</span></h1>
+<p class="deck"><span data-zh="">demo 跑通和能交付之间，差的是失败处理。工作流要能在某一步出错时停下来、看得见、可重试，而不是靠一次顺利运行证明自己。</span><span data-en="">Between a working demo and a deliverable system sits failure handling. A workflow must stop visibly and be retryable when a step fails; one lucky run proves nothing.</span></p>
+<div class="meta-row">
+<span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
+<span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
+</div>
+</section>
+<div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">demo 与交付的差别</span><span data-en="">The gap between a demo and delivery</span></h2></header>
+<div class="ch-body"><p><span data-zh="">demo 用理想输入跑一次成功。交付要在资料缺失、接口超时、格式异常、模型改口的情况下仍然可控。</span><span data-en="">A demo succeeds once with ideal input. Delivery stays controllable when sources are missing, APIs time out, formats break or the model changes its mind.</span></p><p><span data-zh="">最先补的三样通常是：记录每一步的状态，设定失败时的动作，给出人工介入的入口。</span><span data-en="">The first three additions are usually: record the state of every step, decide what happens on failure and provide a way for a human to step in.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左边一条笔直的成功路径，右边一条带断点、回退和人工闸门的路径。</span><span data-en="">A straight success path on the left; on the right, a path with breaks, retries and a human gate.</span></p><code><span data-zh="">跑通一次 ≠ 能交付</span><span data-en="">one run ≠ deliverable</span></code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">先让每一步可见</span><span data-en="">First, make every step visible</span></h2></header>
+<div class="ch-body"><p><span data-zh="">记录每一步的输入摘要、输出摘要、耗时、token 用量和错误。没有这些记录，失败时你只知道「结果不对」，不知道是哪一步开始不对。</span><span data-en="">Log each step's input summary, output summary, latency, token use and errors. Without these, all you know is that the result is wrong, not where it first went wrong.</span></p><p><span data-zh="">可观测性不是额外功能，它是后面所有改进的前提。看不见的流程没法优化，也没法向别人解释。</span><span data-en="">Observability is not an extra feature; it is the prerequisite for every improvement. An invisible process cannot be improved or explained.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条时间线上每个节点挂着日志小卡：耗时、token、状态。</span><span data-en="">A timeline with a small log card at each node: latency, tokens, status.</span></p><code><span data-zh="">看得见，才改得动</span><span data-en="">visible before fixable</span></code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">给失败设动作</span><span data-en="">Give failures an action</span></h2></header>
+<div class="ch-body"><p><span data-zh="">超时怎么办？格式不对怎么办？模型说找不到资料怎么办？每一步都要有预设：重试几次、退回上一步、转人工，还是明确停止。</span><span data-en="">What happens on a timeout, a bad format or “sources not found”? Each step needs a scripted response: retry a bounded number of times, roll back, hand to a human or stop clearly.</span></p><p><span data-zh="">不要只写「出错时报错」。报错之后谁来看、看什么、多久内处理，才决定它是不是真的可恢复。</span><span data-en="">Do not settle for “raise an error on failure”. Who reviews it, what they look at and how fast they respond decide whether it is truly recoverable.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三种失败分支：重试、回退、转人工，各自通往明确终点。</span><span data-en="">Three failure branches: retry, roll back, escalate to human, each with a clear destination.</span></p><code><span data-zh="">失败要有归属</span><span data-en="">every failure needs an owner</span></code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">检查点与人工复核</span><span data-en="">Checkpoints and human review</span></h2></header>
+<div class="ch-body"><p><span data-zh="">在会产生副作用或代价较高的步骤前设检查点：先把计划给你看，确认后再执行。长任务还要保存中间状态，中断后能从最近一步继续。</span><span data-en="">Place checkpoints before steps with side effects or high cost: show you the plan, then act after confirmation. Long tasks should save intermediate state so they can resume from the last step.</span></p><p><span data-zh="">人工复核不是不信任模型，而是把责任放回能承担后果的一方。越是不可逆的动作，越值得多一道确认。</span><span data-en="">Human review is not distrust; it puts responsibility back with the party that can bear the consequence. The more irreversible the action, the more a confirmation is worth.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">流程轨道上有两个闸门，闸门处站着一个小人。</span><span data-en="">Two gates on the workflow track, each with a small human figure.</span></p><code><span data-zh="">副作用前，先确认</span><span data-en="">confirm before side effects</span></code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">工作流还是 Agent</span><span data-en="">Workflow or agent</span></h2></header>
+<div class="ch-body"><p><span data-zh="">如果路径事先 known，就写固定工作流：便宜、稳定、容易复核。只有路径本身需要根据结果决定时，才让 Agent 自主选择下一步。</span><span data-en="">If the path is known in advance, write a fixed workflow: cheaper, steadier, easier to review. Let an agent choose the next step only when the path itself depends on the result.</span></p><p><span data-zh="">很多号称 Agent 的任务，其实是固定工作流。认出来能省掉大量不必要的复杂度和成本。</span><span data-en="">Many things called agents are really fixed workflows. Recognising that saves a lot of needless complexity and cost.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左侧一条固定轨道，右侧一棵分叉树，中间是判断门。</span><span data-en="">A fixed track on the left, a branching tree on the right, a decision gate between.</span></p><code><span data-zh="">路径已知 → 工作流；路径未知 → Agent</span><span data-en="">known path → workflow; unknown path → agent</span></code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">上线只是开始</span><span data-en="">Going live is only the start</span></h2></header>
+<div class="ch-body"><p><span data-zh="">流程上线后还要持续看日志：哪些步骤常失败、哪些输入总出问题、改了提示后是否更稳。没有这层观察，所谓优化只是猜。</span><span data-en="">After launch, keep watching the logs: which steps fail often, which inputs keep breaking things and whether a prompt change actually helped. Without that view, optimisation is guessing.</span></p><p><span data-zh="">第四段会回头讲原理：为什么模型会有这些表现。先理解机制，再决定该用流程约束还是换方案。</span><span data-en="">Stage four returns to the principles: why the model behaves this way. Understanding the mechanism tells you whether to constrain the flow or change approach.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个仪表盘，曲线上有几处尖峰被圈出。</span><span data-en="">A dashboard with a curve and several circled spikes.</span></p><code><span data-zh="">下一课：Transformer 和注意力在做什么</span><span data-en="">Next: what Transformers and attention actually do</span></code></div>
+</section>
+<h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">加一句「请仔细检查」就能防错。</span><span data-en="">Adding “please double-check” prevents errors.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">提示措辞不能替代流程约束。真正有效的是检查点、可观测性和失败动作。</span><span data-en="">Wording is no substitute for process constraints. Checkpoints, observability and failure actions are what work.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">流程越自动越好，不需要人。</span><span data-en="">The more automated the better; no human needed.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">有副作用和不可逆动作的地方，人工确认是责任归属，不是效率损失。</span><span data-en="">Where actions have side effects or cannot be undone, human confirmation assigns responsibility, not inefficiency.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">所有多步任务都该做成 Agent。</span><span data-en="">Every multi-step task should be an agent.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">路径已知时用固定工作流更稳、更省；只有路径需要动态决定才用 Agent。</span><span data-en="">Fixed workflows are steadier and cheaper for known paths; use an agent only when the path must be decided dynamically.</span></p></div>
+</div></div>
+<h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>从 demo 到交付，先补可观测性、失败动作、检查点。</li><li>每一步都留日志，失败才知道从哪里开始错。</li><li>路径已知用工作流；有副作用就设人工确认。</li></ul></div>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BC%96%E6%8E%92/"><span data-zh="">术语：工作流编排</span><span data-en="">Term: workflow orchestration</span></a></li><li><a href="https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/"><span data-zh="">术语：可观测性</span><span data-en="">Term: observability</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BC%96%E6%8E%92/" rel="noopener"><span data-zh="">站内术语：工作流编排</span><span data-en="">Internal term: workflow orchestration</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener"><span data-zh="">站内术语：可观测性</span><span data-en="">Internal term: observability</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/AI%20%E5%B8%B8%E7%8A%AF%E4%BB%80%E4%B9%88%E9%94%99/" rel="noopener"><span data-zh="">站内指南：AI 常犯什么错</span><span data-en="">Internal guide: common AI mistakes</span></a><small>学 AI · internal</small></li></ul>
+<div class="lesson-nav">
+<a href="../mcp-and-tools/"><span>← 上一课</span><b>MCP 与工具接入</b></a>
+<a class="next" href="../guardrails/"><span>下一课 →</span><b>护栏：模型外面那道安全线，到底拦得住什么</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">列出从 demo 到交付最先补的三样东西。</span><span data-en="">Name the first three things to add from demo to delivery.</span></li><li><span data-zh="">说明检查点与人工复核的作用。</span><span data-en="">Explain the role of checkpoints and human review.</span></li><li><span data-zh="">区分固定工作流与 Agent 的适用边界。</span><span data-en="">Distinguish when a fixed workflow beats an agent.</span></li></ol></div>
+<div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BC%96%E6%8E%92/" rel="noopener"><span data-zh="">工作流编排</span><span data-en="">Workflow orchestration</span></a><small><span data-zh="">把多步任务按顺序接起来，管理状态、重试和分支。</span><span data-en="">Linking multi-step tasks in order, managing state, retries and branches.</span></small></li><li><a href="https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener"><span data-zh="">可观测性</span><span data-en="">Observability</span></a><small><span data-zh="">能看到每一步输入、输出、耗时和失败原因。</span><span data-en="">Being able to see each step's input, output, latency and failure reason.</span></small></li><li><a href="https://learn.specul.com/term/Workflow%20%E8%BF%98%E6%98%AF%20Agent/" rel="noopener"><span data-zh="">Workflow 还是 Agent</span><span data-en="">Workflow or agent</span></a><small><span data-zh="">路径已知用工作流，路径未知才需要 Agent 自主决定。</span><span data-en="">Known paths call for a workflow; unknown paths justify an agent.</span></small></li><li><a href="https://learn.specul.com/guide/AI%20%E5%B8%B8%E7%8A%AF%E4%BB%80%E4%B9%88%E9%94%99/" rel="noopener"><span data-zh="">AI 常犯什么错</span><span data-en="">Common AI mistakes</span></a><small><span data-zh="">把常见失败归成类别，便于设计检查。</span><span data-en="">Grouping common failures into categories so checks can be designed.</span></small></li></ul></div>
+<div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">demo 与交付的差别</span><span data-en="">The gap between a demo and delivery</span></a><a href="#s1"><i>02</i><span data-zh="">先让每一步可见</span><span data-en="">First, make every step visible</span></a><a href="#s2"><i>03</i><span data-zh="">给失败设动作</span><span data-en="">Give failures an action</span></a><a href="#s3"><i>04</i><span data-zh="">检查点与人工复核</span><span data-en="">Checkpoints and human review</span></a><a href="#s4"><i>05</i><span data-zh="">工作流还是 Agent</span><span data-en="">Workflow or agent</span></a><a href="#s5"><i>06</i><span data-zh="">上线只是开始</span><span data-en="">Going live is only the start</span></a></div>
+<button class="mark-btn" data-mark="L12" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -333,7 +321,6 @@
 <a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

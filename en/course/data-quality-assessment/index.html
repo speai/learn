@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Data Quality Assessment: The Pre-Training Checkup | AI Course</title>
-<meta content="Data quality assessment: six dimensions (completeness, consistency, accuracy, diversity, timeliness, compliance), weighted scoring with weak-point detection, the four-layer toolchain, and the pre-training decision tree. This is the fifth lesson of the data line F." name="description"/>
+<title>Data Quality Assessment: The Pre-Training Checkup | Learn AI</title>
+<meta content="： 、 、 、 、 、 —— ， 。 ： 80 、 70 —— 。 ： 、 、 、 ； ： 、 、 。" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/data-quality-assessment/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Data Quality Assessment: The Pre-Training Checkup | AI Course" property="og:title"/>
-<meta content="Data quality assessment: six dimensions (completeness, consistency, accuracy, diversity, timeliness, compliance), weighted scoring with weak-point detection, the four-layer toolchain, and the pre-training decision tree. This is the fifth lesson of the data line F." property="og:description"/>
+<meta content="Data Quality Assessment: The Pre-Training Checkup | Learn AI" property="og:title"/>
+<meta content="： 、 、 、 、 、 —— ， 。 ： 80 、 70 —— 。 ： 、 、 、 ； ： 、 、 。" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/data-quality-assessment/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/data-quality-assessment/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/data-quality-assessment/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/data-quality-assessment/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Data Quality Assessment: The Pre-Training Checkup | Learn AI" name="twitter:title"/><meta content="： 、 、 、 、 、 —— ， 。 ： 80 、 70 —— 。 ： 、 、 、 ； ： 、 、 。" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,118 +181,113 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">F 数据线 · 数据工程</span><span data-en="">Track F · Data engineering</span></div>
-  <section class="course-hero">
-    <div class="kicker">F5 · <span data-zh="">F 数据线 · 数据工程</span><span data-en="">Track F · Data engineering</span></div>
-    <h1><span data-zh="">数据质量评估：训练前的体检</span><span data-en="">Data Quality Assessment: The Pre-Training Checkup</span></h1>
-    <p class="deck"><span data-zh="">数据质量评估：六维度（完整/一致/准确/多样/时效/合规）、加权评分与短板检测、四层工具链、训练前决策树。这是专业线 F 数据线第五课——训练前先体检，不达标先修再训。</span><span data-en="">Data quality assessment: six dimensions (completeness, consistency, accuracy, diversity, timeliness, compliance), weighted scoring with weak-point detection, the four-layer toolchain, and the pre-training decision tree. This is the fifth lesson of the data line F.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>22</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">F 数据线 · 数据工程</span><span data-en="">Track F · Data engineering</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚕</span> <span data-zh="">开篇课：训练前先体检</span><span data-en="">Opening Lesson: Checkup Before Training</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">质量评估课开篇先摆一个事实：用坏数据训练很贵——算力白烧、模型学坏模式、损害到上线后才发现。解法是训练前体检：第一个训练步骤前逐维评估数据质量。这一课讲质量六维度、加权评分、四层工具链、训练前决策树。质量评估的成本逻辑：训练前体检一小时，省训练后返工一周——坏数据训练的成本不只是算力，还有时间（发现学坏→回滚→重训）与机会（竞品先上线）。体检是最便宜的投资。把这一课的方法放进你的待办清单试一次：找一件今天就能做的事用上课中步骤——当天见效的方法记得牢，当天用不上的方法先收藏。</span><span data-en="">The quality-assessment lesson opens with a blunt fact: training on bad data is expensive — compute is wasted, the model learns bad patterns, and the damage is discovered only after deployment. The fix is a checkup before training: assess data quality dimension by dimension before the first training step. This lesson covers six quality dimensions, weighted scoring, the four-layer toolchain, and the pre-training decision tree. Another point: one hour of pre-training checkup saves one week of post-training rework — the cost of bad-data training is not only compute but time (discover bad learning, roll back, retrain) and opportunity (competitors launch first). The checkup is the cheapest investment. Put this lesson method into your to-do list once: find something doable today and apply the lesson steps — same-day results make methods memorable; methods not usable today go to the collection.</span></p><p><span data-zh="">评估课与数据线全程呼应：F1 把门（五查）、F2 加工（五步管线）、F3 标注（三要素）、F4 合成（三原则）——这一课量这些功夫有没有生效。评估是数据线末端的质量门。呼应关系的学习路径：F5 评估课建立在 F1-F4 之上——找数据（F1）、洗数据（F2）、标数据（F3）、合成数据（F4）的成果都要过 F5 评估门。顺序学完 F1-F4 再学 F5 最顺。学习路径的变通：赶时间可以直接看 F5 六维表先给自己的数据集打的分——打分离散（某维特别低）再回 F1-F4 补对应功夫。先体检再补漏也是路径。 Checkup first then fill gaps is also a path.</span><span data-en="">The assessment lesson has companions in the whole data line: F1 gates data in (five checks), F2 refines it (five-step pipeline), F3 labels it (three elements), F4 synthesizes it (three principles) — this lesson measures whether all of that worked. Assessment is the quality gate at the end of the data line. On the echo relationship: the F5 assessment lesson builds on F1-F4 — the results of finding data (F1), cleaning data (F2), labeling data (F3), and synthesizing data (F4) all pass the F5 assessment gate. Learn F1-F4 in order before F5 for the smoothest path.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">体检图：数据集进体检中心，六维体检表逐项检查，合格章盖章才放行进训练。</span><span data-en="">A checkup diagram: dataset enters the checkup center, six-dimension sheet checked item by item, pass stamp before training.</span></p><code><span data-zh="">训练前先体检：坏数据训练很贵——六维体检不达标先修再训，别烧算力赌运气。</span><span data-en="">Checkup before training: bad-data training is expensive — six-dimension checkup; fix before training, do not gamble compute.</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☰</span> <span data-zh="">质量六维度</span><span data-en="">Six Quality Dimensions</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">六维度是体检表：① 完整性——字段缺失率、样本完整度，缺失率低于 5%；② 一致性——格式/编码/标签统一度，不一致率低于 2%；③ 准确性——标签正确率、内容事实性，抽检错误率低于 5%。六维度的来源说明：六维不是拍脑袋是数据质量领域的经典框架（完整性/一致性/准确性是数据库时代三维，多样性/时效性/合规性是大模型时代新加）——用成熟框架别自创。完整性的度量细节：完整性不只是字段缺失——样本级完整（每条数据字段全不全）与数据集级完整（场景覆盖全不全）两层。此外， Dataset-level completeness is the other side of the diversity problem.</span><span data-en="">Six dimensions form the checkup sheet. One, completeness: field missing rate, sample completeness — missing rate below five percent. Two, consistency: format, encoding, label uniformity — inconsistency below two percent. Three, accuracy: label correctness, content factuality — sampled error rate below five percent. On the six dimensions: they are not invented but the classic framework of the data-quality field (completeness, consistency, accuracy are the database-era three; diversity, timeliness, compliance are the large-model-era additions) — use a mature framework, do not invent your own.</span></p><p><span data-zh="">④ 多样性——场景/句式/领域覆盖度，覆盖度按任务定；⑤ 时效性——数据新旧程度，过时数据占比低于 10%；⑥ 合规性——许可/隐私/敏感内容，零容忍。六维度是数据质量的体检表：训练前逐维体检，不达标先修再训。达标线的调整原则：达标线是默认值不是铁律——高风险任务（医疗法律）的准确性线要更严（错误率低于 1%）、一般任务 5% 够用。线按风险调。时效性的度量方法：数据年份分布统计——最近一年数据占比、一年以上占比。过时数据占比超 10% 就要考虑数据更新（重新采集或找新源）。时效是动态指标要定期查。 When the stale-data share exceeds 10 percent, consider data renewal (re-collect or find new sources). Timeliness is a dynamic indicator to check regularly.</span><span data-en="">Four, diversity: scenario, sentence-pattern, domain coverage — coverage set by task. Five, timeliness: data age — stale-data share below ten percent. Six, compliance: license, privacy, sensitive content — zero tolerance. The six dimensions are the health-check sheet of data quality: check dimension by dimension before training; fix what fails before training. Another point: bars are defaults not iron laws — high-risk tasks (medical, legal) need stricter accuracy bars (error rate below 1 percent); general tasks suffice at 5 percent. Tune bars by risk.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">六维体检表图：六张维度卡片排成体检表，每张标达标线，合规卡片标红色零容忍。</span><span data-en="">A six-dimension checkup sheet: six dimension cards as a checkup form, each with a pass bar; the compliance card marked red zero-tolerance.</span></p><code><span data-zh="">六维体检：完整 5%、一致 2%、准确 5%、多样按任务、时效 10%、合规零容忍——逐维体检。</span><span data-en="">Six-dimension checkup: completeness 5 percent, consistency 2 percent, accuracy 5 percent, diversity by task, timeliness 10 percent, compliance zero tolerance.</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> <span data-zh="">动手：体检与评分</span><span data-en="">Hands-On: Checkup and Scoring</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手体检。我们模拟：六维度与达标线；质量评分模拟（六维得分 92/88/75/68/85/95，加权总分 82.1，短板多样性 68）；四层工具链（自动统计/模型打分/人工抽检/试训）；训练前决策树三级响应。演示的评分模块的教学点：模拟得分故意让多样性最低（68）——多样性是最容易被忽略的维度（数据看着多就以为覆盖够）。评分治「以为够」的错觉。演示的决策树模块的教学点：三级响应不是并列是优先级——合规响应最高（立即停）、短板响应次之（补维再训）、全过响应最低（可以训但建议试训）。优先级反映风险等级。 Priority reflects risk level.</span><span data-en="">Now run the checkup hands-on. We simulate: the six dimensions with bars; a quality-scoring simulation (six dimensions scored 92/88/75/68/85/95, weighted total 82.1, weak point diversity at 68); the four-layer toolchain (automatic statistics, model scoring, human sampling, trial training); and the pre-training decision tree with three-level responses. On the scoring module of the demo: the simulation deliberately gives diversity the lowest score (68) — diversity is the most easily overlooked dimension (more data looks like enough coverage). Scoring cures the illusion of enough.</span></p><p><span data-zh="">运行代码，看结果：维度、评分、工具链、决策树。这一段的动作：给你的数据集六维打分——最弱的维度就是你的第一个修复目标。动手环节的自检流程建议：给你的数据集跑完六维评分后，对照决策树三级响应——全过可训、短板补维、合规即停。评分不是终点是决策输入。动手环节的维度实操：多样性怎么测——统计场景/句式/领域的分布熵，熵低就是覆盖窄。分布熵是多样性的量化指标，比凭感觉靠谱。动手环节的评分实操：六维得分怎么来——完整性用缺失率换算、一致性用不一致率换算、准确性用抽检错误率换算、多样性用分布熵换算、时效性用数据年份分布、合规性查许可清单。每维有换算公式。 Each dimension has a conversion formula.</span><span data-en="">Run the code and see the result: the dimensions, the scoring, the toolchain, and the decision tree. The action of this section: score your own dataset on the six dimensions — the weakest dimension is your first fix target. On self-check workflow suggestion for the hands-on part: after scoring your dataset on six dimensions, match the decision tree three-level response — pass trains, weak fixes, compliance stops. Scoring is not the end but the decision input. On the hands-on part: how to measure diversity — count the distribution entropy of scenarios, sentence patterns, and domains; low entropy means narrow coverage. Distribution entropy is the quantified indicator of diversity, more reliable than feeling.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># === F5 数据质量评估 ===
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track F · Data engineering</div>
+<section class="course-hero">
+<div class="kicker">F5 · Track F · Data engineering</div>
+<h1>Data Quality Assessment: The Pre-Training Checkup</h1>
+<p class="deck">Data quality assessment: six dimensions (completeness, consistency, accuracy, diversity, timeliness, compliance), weighted scoring with weak-point detection, the four-layer toolchain, and the pre-training decision tree. This is the fifth lesson of the data line F.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>22</b> min</span>
+<span class="meta-pill">Track F · Data engineering</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚕</span> Opening Lesson: Checkup Before Training</h2></header>
+<div class="ch-body"><p>The quality-assessment lesson opens with a blunt fact: training on bad data is expensive — compute is wasted, the model learns bad patterns, and the damage is discovered only after deployment. The fix is a checkup before training: assess data quality dimension by dimension before the first training step. This lesson covers six quality dimensions, weighted scoring, the four-layer toolchain, and the pre-training decision tree. Another point: one hour of pre-training checkup saves one week of post-training rework — the cost of bad-data training is not only compute but time (discover bad learning, roll back, retrain) and opportunity (competitors launch first). The checkup is the cheapest investment. Put this lesson method into your to-do list once: find something doable today and apply the lesson steps — same-day results make methods memorable; methods not usable today go to the collection.</p><p>The assessment lesson has companions in the whole data line: F1 gates data in (five checks), F2 refines it (five-step pipeline), F3 labels it (three elements), F4 synthesizes it (three principles) — this lesson measures whether all of that worked. Assessment is the quality gate at the end of the data line. On the echo relationship: the F5 assessment lesson builds on F1-F4 — the results of finding data (F1), cleaning data (F2), labeling data (F3), and synthesizing data (F4) all pass the F5 assessment gate. Learn F1-F4 in order before F5 for the smoothest path.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A checkup diagram: dataset enters the checkup center, six-dimension sheet checked item by item, pass stamp before training.</p><code>Checkup before training: bad-data training is expensive — six-dimension checkup; fix before training, do not gamble compute.</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☰</span> Six Quality Dimensions</h2></header>
+<div class="ch-body"><p>Six dimensions form the checkup sheet. One, completeness: field missing rate, sample completeness — missing rate below five percent. Two, consistency: format, encoding, label uniformity — inconsistency below two percent. Three, accuracy: label correctness, content factuality — sampled error rate below five percent. On the six dimensions: they are not invented but the classic framework of the data-quality field (completeness, consistency, accuracy are the database-era three; diversity, timeliness, compliance are the large-model-era additions) — use a mature framework, do not invent your own.</p><p>Four, diversity: scenario, sentence-pattern, domain coverage — coverage set by task. Five, timeliness: data age — stale-data share below ten percent. Six, compliance: license, privacy, sensitive content — zero tolerance. The six dimensions are the health-check sheet of data quality: check dimension by dimension before training; fix what fails before training. Another point: bars are defaults not iron laws — high-risk tasks (medical, legal) need stricter accuracy bars (error rate below 1 percent); general tasks suffice at 5 percent. Tune bars by risk.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A six-dimension checkup sheet: six dimension cards as a checkup form, each with a pass bar; the compliance card marked red zero-tolerance.</p><code>Six-dimension checkup: completeness 5 percent, consistency 2 percent, accuracy 5 percent, diversity by task, timeliness 10 percent, compliance zero tolerance.</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Checkup and Scoring</h2></header>
+<div class="ch-body"><p>Now run the checkup hands-on. We simulate: the six dimensions with bars; a quality-scoring simulation (six dimensions scored 92/88/75/68/85/95, weighted total 82.1, weak point diversity at 68); the four-layer toolchain (automatic statistics, model scoring, human sampling, trial training); and the pre-training decision tree with three-level responses. On the scoring module of the demo: the simulation deliberately gives diversity the lowest score (68) — diversity is the most easily overlooked dimension (more data looks like enough coverage). Scoring cures the illusion of enough.</p><p>Run the code and see the result: the dimensions, the scoring, the toolchain, and the decision tree. The action of this section: score your own dataset on the six dimensions — the weakest dimension is your first fix target. On self-check workflow suggestion for the hands-on part: after scoring your dataset on six dimensions, match the decision tree three-level response — pass trains, weak fixes, compliance stops. Scoring is not the end but the decision input. On the hands-on part: how to measure diversity — count the distribution entropy of scenarios, sentence patterns, and domains; low entropy means narrow coverage. Distribution entropy is the quantified indicator of diversity, more reliable than feeling.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === F5 数据质量评估 ===
 # 场景：训练前怎么知道数据行不行
 
 # 1) 数据质量六维度（模拟）
-print(&quot;=== 数据质量六维度 ===&quot;)
+print("=== 数据质量六维度 ===")
 dims = [
-    (&quot;① 完整性&quot;, &quot;字段缺失率、样本完整度&quot;, &quot;缺失率 &lt; 5%&quot;),
-    (&quot;② 一致性&quot;, &quot;格式/编码/标签统一度&quot;, &quot;不一致率 &lt; 2%&quot;),
-    (&quot;③ 准确性&quot;, &quot;标签正确率、内容事实性&quot;, &quot;抽检错误率 &lt; 5%&quot;),
-    (&quot;④ 多样性&quot;, &quot;场景/句式/领域覆盖度&quot;, &quot;覆盖度按任务定&quot;),
-    (&quot;⑤ 时效性&quot;, &quot;数据新旧程度&quot;, &quot;过时数据占比 &lt; 10%&quot;),
-    (&quot;⑥ 合规性&quot;, &quot;许可/隐私/敏感内容&quot;, &quot;零容忍&quot;),
+    ("① 完整性", "字段缺失率、样本完整度", "缺失率 &lt; 5%"),
+    ("② 一致性", "格式/编码/标签统一度", "不一致率 &lt; 2%"),
+    ("③ 准确性", "标签正确率、内容事实性", "抽检错误率 &lt; 5%"),
+    ("④ 多样性", "场景/句式/领域覆盖度", "覆盖度按任务定"),
+    ("⑤ 时效性", "数据新旧程度", "过时数据占比 &lt; 10%"),
+    ("⑥ 合规性", "许可/隐私/敏感内容", "零容忍"),
 ]
 for name, what, bar in dims:
-    print(f&quot;  [{name}] 看什么：{what}｜达标线：{bar}&quot;)
-print(&quot;  要点：六维是数据质量的体检表——训练前逐维体检，不达标先修再训&quot;)
+    print(f"  [{name}] 看什么：{what}｜达标线：{bar}")
+print("  要点：六维是数据质量的体检表——训练前逐维体检，不达标先修再训")
 
 # 2) 质量评分模拟（模拟数据）
-print(&quot;\n=== 数据集质量评分模拟 ===&quot;)
+print("\n=== 数据集质量评分模拟 ===")
 scores = {
-    &quot;完整性&quot;: 92, &quot;一致性&quot;: 88, &quot;准确性&quot;: 75,
-    &quot;多样性&quot;: 68, &quot;时效性&quot;: 85, &quot;合规性&quot;: 95,
+    "完整性": 92, "一致性": 88, "准确性": 75,
+    "多样性": 68, "时效性": 85, "合规性": 95,
 }
-weights = {&quot;完整性&quot;: 0.15, &quot;一致性&quot;: 0.15, &quot;准确性&quot;: 0.25, &quot;多样性&quot;: 0.20, &quot;时效性&quot;: 0.10, &quot;合规性&quot;: 0.15}
+weights = {"完整性": 0.15, "一致性": 0.15, "准确性": 0.25, "多样性": 0.20, "时效性": 0.10, "合规性": 0.15}
 total = sum(scores[d] * weights[d] for d in scores)
-print(f&quot;  各维得分：{ {k: v for k, v in scores.items()} }&quot;)
-print(f&quot;  加权总分：{total:.1f} / 100&quot;)
+print(f"  各维得分：{ {k: v for k, v in scores.items()} }")
+print(f"  加权总分：{total:.1f} / 100")
 for d, s in scores.items():
-    status = &quot;✓ 达标&quot; if s &gt;= 80 else (&quot;△ 关注&quot; if s &gt;= 60 else &quot;✗ 短板&quot;)
-    print(f&quot;    {d}：{s} {status}&quot;)
+    status = "✓ 达标" if s &gt;= 80 else ("△ 关注" if s &gt;= 60 else "✗ 短板")
+    print(f"    {d}：{s} {status}")
 weak = [d for d, s in scores.items() if s &lt; 70]
-print(f&quot;  判定：总分 {total:.1f}，短板维度：{&#39;、&#39;.join(weak) if weak else &#39;无&#39;}——补短板再训练&quot;)
-print(f&quot;  要点：加权总分看整体、单维看短板——准确性权重最高因为标签错直接毒训练&quot;)
+print(f"  判定：总分 {total:.1f}，短板维度：{'、'.join(weak) if weak else '无'}——补短板再训练")
+print(f"  要点：加权总分看整体、单维看短板——准确性权重最高因为标签错直接毒训练")
 
 # 3) 质量评估工具链（模拟）
-print(&quot;\n=== 质量评估工具链 ===&quot;)
+print("\n=== 质量评估工具链 ===")
 tools = [
-    (&quot;自动统计&quot;, &quot;缺失率/重复率/长度分布/语言分布——脚本一把梭&quot;),
-    (&quot;模型打分&quot;, &quot;用困惑度模型给数据打质量分（低困惑度=通顺）&quot;),
-    (&quot;人工抽检&quot;, &quot;每维抽 50-100 条人工看——自动测不出的靠人眼&quot;),
-    (&quot;小模型试训&quot;, &quot;千条数据快训看 loss 曲线——数据质量的终极测试&quot;),
+    ("自动统计", "缺失率/重复率/长度分布/语言分布——脚本一把梭"),
+    ("模型打分", "用困惑度模型给数据打质量分（低困惑度=通顺）"),
+    ("人工抽检", "每维抽 50-100 条人工看——自动测不出的靠人眼"),
+    ("小模型试训", "千条数据快训看 loss 曲线——数据质量的终极测试"),
 ]
 for name, what in tools:
-    print(f&quot;  [{name}] {what}&quot;)
-print(&quot;  要点：工具链四层递进——自动统计打底、模型打分提效、人工抽检保底、试训终极验证&quot;)
+    print(f"  [{name}] {what}")
+print("  要点：工具链四层递进——自动统计打底、模型打分提效、人工抽检保底、试训终极验证")
 
 # 4) 数据质量决策树（模拟）
-print(&quot;\n=== 训练前数据决策树 ===&quot;)
+print("\n=== 训练前数据决策树 ===")
 tree = [
-    (&quot;六维体检全过&quot;, &quot;可以训练——但建议先小模型试训&quot;),
-    (&quot;单维短板（如多样性 68）&quot;, &quot;补该维度（加数据/改写/augmentation）再训&quot;),
-    (&quot;合规性不达标&quot;, &quot;立即停——合规问题不是质量问题是一票否决&quot;),
-    (&quot;总分低于 60&quot;, &quot;回炉：回 F1 重找数据或 F2 重清洗&quot;),
+    ("六维体检全过", "可以训练——但建议先小模型试训"),
+    ("单维短板（如多样性 68）", "补该维度（加数据/改写/augmentation）再训"),
+    ("合规性不达标", "立即停——合规问题不是质量问题是一票否决"),
+    ("总分低于 60", "回炉：回 F1 重找数据或 F2 重清洗"),
 ]
 for scene, action in tree:
-    print(f&quot;  [{scene}] {action}&quot;)
-print(&quot;  要点：合规一票否决、短板补维度、总分低回炉——决策树三级响应&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 数据质量六维度 ===
+    print(f"  [{scene}] {action}")
+print("  要点：合规一票否决、短板补维度、总分低回炉——决策树三级响应")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 数据质量六维度 ===
   [① 完整性] 看什么：字段缺失率、样本完整度｜达标线：缺失率 &lt; 5%
   [② 一致性] 看什么：格式/编码/标签统一度｜达标线：不一致率 &lt; 2%
   [③ 准确性] 看什么：标签正确率、内容事实性｜达标线：抽检错误率 &lt; 5%
@@ -303,7 +297,7 @@ print(&quot;  要点：合规一票否决、短板补维度、总分低回炉—
   要点：六维是数据质量的体检表——训练前逐维体检，不达标先修再训
 
 === 数据集质量评分模拟 ===
-  各维得分：{&#39;完整性&#39;: 92, &#39;一致性&#39;: 88, &#39;准确性&#39;: 75, &#39;多样性&#39;: 68, &#39;时效性&#39;: 85, &#39;合规性&#39;: 95}
+  各维得分：{'完整性': 92, '一致性': 88, '准确性': 75, '多样性': 68, '时效性': 85, '合规性': 95}
   加权总分：82.1 / 100
     完整性：92 ✓ 达标
     一致性：88 ✓ 达标
@@ -327,61 +321,56 @@ print(&quot;  要点：合规一票否决、短板补维度、总分低回炉—
   [合规性不达标] 立即停——合规问题不是质量问题是一票否决
   [总分低于 60] 回炉：回 F1 重找数据或 F2 重清洗
   要点：合规一票否决、短板补维度、总分低回炉——决策树三级响应</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">评分模拟图：六维得分柱状图，加权总分 82.1 线，多样性 68 短板标红。</span><span data-en="">A scoring simulation: six-dimension score bars, weighted total 82.1 line, diversity 68 weak point marked red.</span></p><code><span data-zh="">评分模拟：总分 82.1 达标、多样性 68 短板——总分看整体、单维补短板。</span><span data-en="">Scoring simulation: total 82.1 passes, diversity 68 weak — total for whole, dimension for fixes.</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚑</span> <span data-zh="">质量评分与短板</span><span data-en="">Quality Scoring and Weak Points</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">加权评分有一个设计逻辑：权重反映伤害程度。准确性权重最高（0.25）因为标签错直接毒训练；多样性次之（0.20）因为覆盖窄模型偏科；完整性与一致性各 0.15 因为缺失与不一致浪费算力；合规 0.15 因为违规致命；时效 0.10 最低因为过时数据只教旧知识。权重设计的调整原则：权重不是固定的是按任务调的——事实型任务（医疗问答）准确性权重还要高、创作型任务（文案生成）多样性权重可以升。权重跟着任务特性走。权重的校准方法：权重不是拍的是用数据校准的——跑几组不同权重下的训练效果对比，找出伤害最大的维度对应调高权重。数据校准权重比经验拍权重准。 Data-calibrated weights beat experience-guessed weights.</span><span data-en="">Weighted scoring has a design logic: weights reflect damage severity. Accuracy carries the highest weight (0.25) because wrong labels poison training directly; diversity (0.20) next because narrow coverage biases the model; completeness and consistency (0.15 each) because missing and inconsistent data waste compute; compliance (0.15) because violations are fatal; timeliness (0.10) lowest because stale data merely teaches old knowledge. Another point: weights are not fixed but tuned by task — factual tasks (medical QA) need even higher accuracy weight; creative tasks (copywriting) can raise diversity weight. Weights follow task characteristics.</span></p><p><span data-zh="">评分有一个两级读法：加权总分判整体（80 以上一般可训）、单维判短板（70 以下是修复目标）。规则：总分过但单维挂，先修那一维——最弱的环断链条。两级读法的实例：演示数据集总分 82.1 达标但多样性 68——如果直接训练，模型会学出偏科（覆盖窄的场景表现差）。总分合格不等于没有短板，短板照样毁模型。两级读法的行动顺序：先看合规（一票否决）、再看准确性（最高权重）、再看总分、最后看其他维度短板。按伤害程度排检查顺序，别平均用力。两级读法的报告用法：评估报告写两段——总分结论（可训/需修/停训）加短板清单（哪维多少分、怎么修）。报告两段式，决策者一眼看懂。 Two-paragraph report; decision-makers see it at a glance.</span><span data-en="">Scoring has a two-level reading: the weighted total judges the whole dataset (above 80 is generally trainable); single dimensions judge weak points (below 70 is a fix target). The rule: total passes but a dimension fails means fix that dimension first — the weakest link breaks the chain. On instance of the two-level reading: the demo dataset totals 82.1 (passing) but diversity is 68 — training directly would teach the model a biased profile (poor performance on uncovered scenarios). A passing total does not mean no weak points; weak points still ruin the model. On action order for the two-level reading: first compliance (veto), then accuracy (highest weight), then total, finally other weak dimensions. Order checks by damage severity; do not apply effort evenly.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">评分两级图：总分仪表盘（80 线）加六维雷达图，短板维度标红修复箭头。</span><span data-en="">A two-level scoring diagram: total gauge (80 line) plus six-dimension radar; weak dimensions marked red with fix arrows.</span></p><code><span data-zh="">两级读法：总分 80 线判整体、单维 70 线找短板——权重按伤害程度排。</span><span data-en="">Two-level reading: total 80 line for whole, dimension 70 line for weak points — weights by damage.</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">☑</span> <span data-zh="">工具链与决策树</span><span data-en="">Toolchain and Decision Tree</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">四层工具链由浅入深：① 自动统计——缺失率/重复率/长度分布/语言分布，脚本一把梭；② 模型打分——用困惑度模型给数据打质量分（低困惑度=通顺）；③ 人工抽检——每维抽 50-100 条，自动测不出的靠人眼。工具链的组合用法：四层不是四选一——自动统计先跑（成本最低覆盖最广）、模型打分跟进（效率）、人工抽检保底（深度）、试训终极（真实）。四层是递进互补不是互斥。工具链的效率技巧：自动统计脚本可以复用——同一套统计脚本跑所有数据集，输出标准格式评分表。工具复用让评估成本随数据集数量摊薄。 预算紧就停在便宜的层，预算足就往深的层走。 With a tight budget stop at the cheap layers; with a full budget go to the deep layers.</span><span data-en="">The four-layer toolchain progresses from cheap to deep. One, automatic statistics: missing rate, repeat rate, length distribution, language distribution — scripts do it all. Two, model scoring: use a perplexity model to score data quality (low perplexity means fluent). Three, human sampling: sample 50-100 entries per dimension — what automation cannot measure, human eyes catch. On the toolchain: the four layers are not either-or — run automatic statistics first (lowest cost, widest coverage), follow with model scoring (efficiency), human sampling as the floor (depth), trial training as the ultimate (reality). The four layers progress and complement, not exclude.</span></p><p><span data-zh="">④ 小模型试训——千条数据快训看 loss 曲线，数据质量的终极测试。决策树三级响应：六维全过可以训练（建议先试训）、单维短板补该维度（加数据/改写/augmentation）、合规不达标立即停——合规是一票否决不是质量问题。决策树的响应时限：合规不达标是「立即停」不是「修修再训」——合规问题要回到 F1/F6 重新处理数据源，不是质检能修复的。三级响应的严重程度不同。两级读法的团队用法：评分表进团队周报——每个数据集的六维得分与短板趋势周周看。质量趋势可见，问题早发现。数据质量也要看板管理。 Quality trends become visible, problems found early. Data quality also needs dashboard management.评估工具链的提醒：四层工具不是越多越好——小规模手工抽查加轻量脚本就够，规模上来再上自动化平台。工具跟上规模，别超前配置。</span><span data-en="">Four, small-model trial training: fast-train on a thousand entries and watch the loss curve — the ultimate test of data quality. The decision tree has three-level responses: all six dimensions pass means trainable (trial training recommended); a single weak dimension means fix that dimension (add data, rewrite, augment); compliance failure means stop immediately — compliance is a veto, not a quality issue. On the decision tree: compliance failure means stop immediately, not fix-and-retrain — compliance issues go back to F1/F6 to reprocess the data source; QC cannot fix them. The three response levels differ in severity.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">工具链四层图：自动统计→模型打分→人工抽检→试训四层递进，决策树三级响应旁挂。</span><span data-en="">A four-layer toolchain: automatic statistics, model scoring, human sampling, trial training in progression; decision tree three-level response attached.</span></p><code><span data-zh="">四层工具链：自动统计、模型打分、人工抽检、试训——决策树三级：全过可训、短板补维、合规即停。</span><span data-en="">Four-layer toolchain: statistics, scoring, sampling, trial training — tree three levels: pass trains, weak fixes, compliance stops.</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：评估三原则</span><span data-en="">Wrap-Up: Three Assessment Principles</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">收束评估三原则：① 先体检后训练——评估在前训练在后，算力宝贵别赌；② 权重按伤害排——准确性最重因为标签错直接毒、合规零容忍；③ 总分加短板——总分看整体、单维看修复，最弱的环断链条。三原则的持续视角：评估不是一次性——数据飞轮（F7）会把上线后的评测结果喂回评估体系，形成「评估→训练→上线→评估」的闭环。评估是飞轮的起点。三原则的落地工具：把六维评分表做成模板（Excel 或脚本），每个数据集一行六列加总分——模板化让评估从「每次重新想」变「照表填」。工具化是原则的落地。 这句话是数据质量评估的全部要义。 This sentence is the whole essence of data quality assessment.</span><span data-en="">The wrap-up gives three assessment principles. One, checkup before training: assess first, train second — compute is precious, do not gamble it. Two, weight by damage: accuracy weighs most because wrong labels poison directly; compliance is zero-tolerance. Three, total plus weak point: read the total for the whole, read single dimensions for fixes — the weakest link breaks the chain. On the continuity perspective of the three principles: assessment is not one-time — the data flywheel (F7) feeds post-deployment evaluation results back into the assessment system, forming an assess-train-deploy-assess loop. Assessment is the flywheel starting point.</span></p><p><span data-zh="">数据线继续：F6 讲隐私与合规脱敏（合规维度深讲）、F7 讲数据飞轮、F8 讲数据集卡片。这一课学的评估功夫，后面每一步都把门。数据线展望的收官预告：F6 隐私合规（合规维度深讲）、F7 数据飞轮（评估闭环）、F8 数据集卡片（质量档案）——数据线八课收官在即，评估功夫贯穿始终。展望的方法沉淀说明：六维评分表是可以复用的资产——每个数据集的六维得分存档，横向对比数据集质量、纵向追踪质量变化。评分表是你的数据质量台账。展望的数据线收官展望：F5 评估是数据线中段的质量门——F6 合规深讲、F7 飞轮闭环、F8 卡片档案。八课走完，数据工程全链路贯通：找、洗、标、合成、评估、合规、飞轮、档案。 After the eight lessons, the full data-engineering chain runs through: find, clean, label, synthesize, assess, comply, flywheel, archive.评估三原则的落地提醒：先体检后训练是纪律、权重按伤害排是优先级、总分加短板是视角。三原则合起来，评估才有牙齿——没有牙齿的评估只是走过场。</span><span data-en="">The data line continues: F6 covers privacy and compliance de-identification (the compliance dimension in depth), F7 the data flywheel, F8 dataset cards. The assessment skills you learned here gate every step that follows. On closing preview for the data-line outlook: F6 privacy compliance (compliance dimension in depth), F7 data flywheel (assessment loop), F8 dataset cards (quality archive) — the eight data-line lessons close soon; assessment skills run throughout. On method-sedimentation note for the outlook: the six-dimension score sheet is a reusable asset — archive the six scores of each dataset for horizontal comparison of dataset quality and vertical tracking of quality change. The score sheet is your data-quality ledger.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三原则卡片图：先体检后训练、权重按伤害排、总分加短板——三张卡片加一句口诀。</span><span data-en="">Three-principle cards: checkup before training, weight by damage, total plus weak point — three cards with a summary mnemonic.</span></p><code><span data-zh="">评估三原则：先体检后训练、权重按伤害排、总分加短板——不达标先修再训。</span><span data-en="">Three principles: checkup before training, weight by damage, total plus weak point — fix before training.</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">数据集够大，质量就没那么重要。</span><span data-en="">If the dataset is big, quality does not matter much.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">大脏数据还是脏：重复浪费算力、错标签毒训练、偏见带偏模型。质量门在量之前——小干净集胜大脏集。</span><span data-en="">Big dirty data is still dirty: duplicates waste compute, wrong labels poison training, bias skews the model. Quality gates come before volume — a smaller clean set beats a larger dirty one.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">质量评估是训练前的一次性检查。</span><span data-en="">Quality assessment is a one-time check before training.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">评估是持续的：新数据批次要复评、模型更新改变质量含义、飞轮（F7）把评估结果喂回。质量是过程不是一次过的门。</span><span data-en="">Assessment is continuous: new data batches need re-assessment, model updates change what quality means, and the flywheel (F7) feeds evaluation results back. Quality is a process, not a gate you pass once.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">加权总分高就说明数据集可以用了。</span><span data-en="">A high weighted total means the dataset is ready.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">总分会藏短板：总分 85 的数据集多样性可能只有 60——弱维度照样带偏模型。总分与单维一起读，短板先修再训。</span><span data-en="">The total can hide weak points: a dataset scoring 85 overall may have diversity at 60 — the weak dimension still biases the model. Read total and single dimensions together; fix weak points before training.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Six dimensions: completeness, consistency, accuracy, diversity, timeliness, compliance — each with a bar; compliance zero-tolerance.</li><li>Weighted scoring: total above 80 for the whole, single dimension below 70 for fixes — weights ordered by damage severity.</li><li>Four-layer toolchain: automatic statistics, model scoring, human sampling, trial training; decision tree: pass trains, weak fixes, compliance stops.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/"><span data-zh="">词条：训练语料</span><span data-en="">Term: Training corpus</span></a></li><li><a href="https://learn.specul.com/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/"><span data-zh="">词条：评测集设计</span><span data-en="">Term: Eval set design</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://example.com/f5-dims" rel="noopener"><span data-zh="">数据质量维度共识</span><span data-en="">Data quality dimension consensus</span></a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/f5-eval" rel="noopener"><span data-zh="">评测集设计词条</span><span data-en="">Eval set design entry</span></a><small>Specul 词条库 · 站点词条</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../synthetic-data/"><span>← Previous</span><b>Synthetic Data: Using Large Models to Create Training Data</b></a>
-    <a class="next" href="../privacy-and-compliance-deidentification/"><span>Next →</span><b>Privacy and Compliance De-identification: The Complete PII Guide</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">懂质量六维度：完整性、一致性、准确性、多样性、时效性、合规性——每维有达标线，合规零容忍。</span><span data-en="">Know six quality dimensions: completeness, consistency, accuracy, diversity, timeliness, compliance — each with a pass bar; compliance is zero-tolerance.</span></li><li><span data-zh="">会加权评分：加权总分看整体、单维看短板——准确性权重最高，标签错直接毒训练。</span><span data-en="">Score with weights: weighted total for the whole, single dimensions for weak points — accuracy carries the highest weight because wrong labels poison training directly.</span></li><li><span data-zh="">会走四层工具链：自动统计打底、模型打分提效、人工抽检保底、小模型试训终极验证。</span><span data-en="">Run the four-layer toolchain: automatic statistics as the base, model scoring for efficiency, human sampling as the floor, small-model trial training as the ultimate test.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/" rel="noopener"><span data-zh="">训练语料</span><span data-en="">Training corpus</span></a><small><span data-zh="">模型预训练「读过」的海量文本汇编——它的来源和毛病决定模型的一切表现。</span><span data-en="">The massive text compilation a model has read in pretraining — its sources and flaws determine everything about the model.</span></small></li><li><a href="https://learn.specul.com/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/" rel="noopener"><span data-zh="">评测集设计</span><span data-en="">Eval set design</span></a><small><span data-zh="">评测集设计：选题、分层、判分标准——可信评测的基础。</span><span data-en="">Designing evaluation sets: question selection, layering, grading standards — the basis of trustworthy evaluation.</span></small></li><li><a href="https://learn.specul.com/term/%E6%95%B0%E6%8D%AE%E6%B1%A1%E6%9F%93/" rel="noopener"><span data-zh="">数据污染</span><span data-en="">Data contamination</span></a><small><span data-zh="">评测题混进训练数据——模型「考过原题」，分数因此虚高。</span><span data-en="">Eval questions leaking into training data — the model has seen the original questions and scores inflate.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">开篇课：训练前先体检</span><span data-en="">Opening Lesson: Checkup Before Training</span></a><a href="#s1"><i>02</i><span data-zh="">质量六维度</span><span data-en="">Six Quality Dimensions</span></a><a href="#s2"><i>03</i><span data-zh="">动手：体检与评分</span><span data-en="">Hands-On: Checkup and Scoring</span></a><a href="#s3"><i>04</i><span data-zh="">质量评分与短板</span><span data-en="">Quality Scoring and Weak Points</span></a><a href="#s4"><i>05</i><span data-zh="">工具链与决策树</span><span data-en="">Toolchain and Decision Tree</span></a><a href="#s5"><i>06</i><span data-zh="">收束：评估三原则</span><span data-en="">Wrap-Up: Three Assessment Principles</span></a></div>
-      <button class="mark-btn" type="button" data-mark="F5">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A scoring simulation: six-dimension score bars, weighted total 82.1 line, diversity 68 weak point marked red.</p><code>Scoring simulation: total 82.1 passes, diversity 68 weak — total for whole, dimension for fixes.</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚑</span> Quality Scoring and Weak Points</h2></header>
+<div class="ch-body"><p>Weighted scoring has a design logic: weights reflect damage severity. Accuracy carries the highest weight (0.25) because wrong labels poison training directly; diversity (0.20) next because narrow coverage biases the model; completeness and consistency (0.15 each) because missing and inconsistent data waste compute; compliance (0.15) because violations are fatal; timeliness (0.10) lowest because stale data merely teaches old knowledge. Another point: weights are not fixed but tuned by task — factual tasks (medical QA) need even higher accuracy weight; creative tasks (copywriting) can raise diversity weight. Weights follow task characteristics.</p><p>Scoring has a two-level reading: the weighted total judges the whole dataset (above 80 is generally trainable); single dimensions judge weak points (below 70 is a fix target). The rule: total passes but a dimension fails means fix that dimension first — the weakest link breaks the chain. On instance of the two-level reading: the demo dataset totals 82.1 (passing) but diversity is 68 — training directly would teach the model a biased profile (poor performance on uncovered scenarios). A passing total does not mean no weak points; weak points still ruin the model. On action order for the two-level reading: first compliance (veto), then accuracy (highest weight), then total, finally other weak dimensions. Order checks by damage severity; do not apply effort evenly.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A two-level scoring diagram: total gauge (80 line) plus six-dimension radar; weak dimensions marked red with fix arrows.</p><code>Two-level reading: total 80 line for whole, dimension 70 line for weak points — weights by damage.</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">☑</span> Toolchain and Decision Tree</h2></header>
+<div class="ch-body"><p>The four-layer toolchain progresses from cheap to deep. One, automatic statistics: missing rate, repeat rate, length distribution, language distribution — scripts do it all. Two, model scoring: use a perplexity model to score data quality (low perplexity means fluent). Three, human sampling: sample 50-100 entries per dimension — what automation cannot measure, human eyes catch. On the toolchain: the four layers are not either-or — run automatic statistics first (lowest cost, widest coverage), follow with model scoring (efficiency), human sampling as the floor (depth), trial training as the ultimate (reality). The four layers progress and complement, not exclude.</p><p>Four, small-model trial training: fast-train on a thousand entries and watch the loss curve — the ultimate test of data quality. The decision tree has three-level responses: all six dimensions pass means trainable (trial training recommended); a single weak dimension means fix that dimension (add data, rewrite, augment); compliance failure means stop immediately — compliance is a veto, not a quality issue. On the decision tree: compliance failure means stop immediately, not fix-and-retrain — compliance issues go back to F1/F6 to reprocess the data source; QC cannot fix them. The three response levels differ in severity.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A four-layer toolchain: automatic statistics, model scoring, human sampling, trial training in progression; decision tree three-level response attached.</p><code>Four-layer toolchain: statistics, scoring, sampling, trial training — tree three levels: pass trains, weak fixes, compliance stops.</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-Up: Three Assessment Principles</h2></header>
+<div class="ch-body"><p>The wrap-up gives three assessment principles. One, checkup before training: assess first, train second — compute is precious, do not gamble it. Two, weight by damage: accuracy weighs most because wrong labels poison directly; compliance is zero-tolerance. Three, total plus weak point: read the total for the whole, read single dimensions for fixes — the weakest link breaks the chain. On the continuity perspective of the three principles: assessment is not one-time — the data flywheel (F7) feeds post-deployment evaluation results back into the assessment system, forming an assess-train-deploy-assess loop. Assessment is the flywheel starting point.</p><p>The data line continues: F6 covers privacy and compliance de-identification (the compliance dimension in depth), F7 the data flywheel, F8 dataset cards. The assessment skills you learned here gate every step that follows. On closing preview for the data-line outlook: F6 privacy compliance (compliance dimension in depth), F7 data flywheel (assessment loop), F8 dataset cards (quality archive) — the eight data-line lessons close soon; assessment skills run throughout. On method-sedimentation note for the outlook: the six-dimension score sheet is a reusable asset — archive the six scores of each dataset for horizontal comparison of dataset quality and vertical tracking of quality change. The score sheet is your data-quality ledger.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three-principle cards: checkup before training, weight by damage, total plus weak point — three cards with a summary mnemonic.</p><code>Three principles: checkup before training, weight by damage, total plus weak point — fix before training.</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× If the dataset is big, quality does not matter much.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Big dirty data is still dirty: duplicates waste compute, wrong labels poison training, bias skews the model. Quality gates come before volume — a smaller clean set beats a larger dirty one.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Quality assessment is a one-time check before training.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Assessment is continuous: new data batches need re-assessment, model updates change what quality means, and the flywheel (F7) feeds evaluation results back. Quality is a process, not a gate you pass once.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× A high weighted total means the dataset is ready.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>The total can hide weak points: a dataset scoring 85 overall may have diversity at 60 — the weak dimension still biases the model. Read total and single dimensions together; fix weak points before training.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>六维度：完整、一致、准确、多样、时效、合规——每维有达标线，合规零容忍。</li><li>加权评分：总分 80 线判整体、单维 70 线找短板——权重按伤害程度排。</li><li>四层工具链：自动统计、模型打分、人工抽检、试训；决策树：全过可训、短板补维、合规即停。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval set design</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f5-dims" rel="noopener">Data quality dimension consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/f5-eval" rel="noopener">Eval set design entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/synthetic-data/"><span>← 上一课</span><b>合成数据：用大模型造训练数据</b></a>
+<a class="next" href="/en/course/privacy-and-compliance-deidentification/"><span>下一课 →</span><b>隐私与合规脱敏：PII 处理全攻略</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know six quality dimensions: completeness, consistency, accuracy, diversity, timeliness, compliance — each with a pass bar; compliance is zero-tolerance.</li><li>Score with weights: weighted total for the whole, single dimensions for weak points — accuracy carries the highest weight because wrong labels poison training directly.</li><li>Run the four-layer toolchain: automatic statistics as the base, model scoring for efficiency, human sampling as the floor, small-model trial training as the ultimate test.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/" rel="noopener">Training corpus</a><small>The massive text compilation a model has read in pretraining — its sources and flaws determine everything about the model.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/" rel="noopener">Eval set design</a><small>Designing evaluation sets: question selection, layering, grading standards — the basis of trustworthy evaluation.</small></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%B1%A1%E6%9F%93/" rel="noopener">Data contamination</a><small>Eval questions leaking into training data — the model has seen the original questions and scores inflate.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Opening Lesson: Checkup Before Training</a><a href="#s1"><i>02</i>Six Quality Dimensions</a><a href="#s2"><i>03</i>Hands-On: Checkup and Scoring</a><a href="#s3"><i>04</i>Quality Scoring and Weak Points</a><a href="#s4"><i>05</i>Toolchain and Decision Tree</a><a href="#s5"><i>06</i>Wrap-Up: Three Assessment Principles</a></div>
+<button class="mark-btn" data-mark="F5" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -411,18 +400,17 @@ print(&quot;  要点：合规一票否决、短板补维度、总分低回炉—
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

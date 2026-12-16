@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>When the context window overflows | AI Course</title>
-<meta content="Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not seen, truncated, not remembered — and shows how to reserve room for the answer." name="description"/>
+<title>When the context window overflows | Learn AI</title>
+<meta content="Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/context-overflow/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="When the context window overflows | AI Course" property="og:title"/>
-<meta content="Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not seen, truncated, not remembered — and shows how to reserve room for the answer." property="og:description"/>
+<meta content="When the context window overflows | Learn AI" property="og:title"/>
+<meta content="Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/context-overflow/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/context-overflow/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/context-overflow/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/context-overflow/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="When the context window overflows | Learn AI" name="twitter:title"/><meta content="Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not…" name="twitter:description"/><link href="https://learn.specul.com/course/context-overflow/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/context-overflow/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/context-overflow/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,117 +181,106 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-  <section class="course-hero">
-    <div class="kicker">L09 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-    <h1><span data-zh="">上下文窗口装不下时发生什么</span><span data-en="">When the context window overflows</span></h1>
-    <p class="deck"><span data-zh="">把资料塞满窗口，模型不会「记住更多」，它只是看不见被挤掉的部分。这一课分清三种情况：没看见、被截断、记不住，并学会为回答预留位置。</span><span data-en="">Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not seen, truncated, not remembered — and shows how to reserve room for the answer.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>7</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">窗口是一次能看见的上限</span><span data-en="">The window is a one-look ceiling</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">上下文窗口按 token 计量。一次请求里，系统提示、历史对话、检索到的资料、你的问题和即将生成的回答，全部挤在这一个上限里。</span><span data-en="">The context window is measured in tokens. In one request, the system prompt, conversation history, retrieved material, your question and the answer about to be generated all squeeze under that one ceiling.</span></p><p><span data-zh="">超过上限时，系统通常会丢掉最早的内容，或者干脆报错。无论哪种，你都要知道被丢的是什么。</span><span data-en="">Past the ceiling, systems usually drop the oldest content or fail outright. Either way, you need to know what was dropped.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条有限长度的轨道，彩色方块从一端进入、另一端掉落。</span><span data-en="">A finite track with coloured blocks entering one end and falling off the other.</span></p><code><span data-zh="">窗口 = 一次能看见的 token 上限</span><span data-en="">window = one-look token ceiling</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">没看见，不等于记不住</span><span data-en="">Not seen is not the same as not remembered</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">被挤出窗口的内容，模型这一次根本没有收到，谈不上「忘」。它不会努力回想，也不会提示你「刚才那段我看不到了」。</span><span data-en="">Content pushed out of the window was never delivered this time, so “forgetting” is the wrong word. It will not try to recall it, nor tell you that the passage is gone.</span></p><p><span data-zh="">另一种是「记不住」：内容在窗口里，但由于位置靠中、信息的干扰太多，模型没有有效利用。这两种问题要分开处理。</span><span data-en="">The other case is “not remembered”: the content is in the window but sits in the middle among distractions and is not used well. These two problems need different fixes.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两扇门：一扇写着「没送进来」，一扇写着「送进来但没用上」。</span><span data-en="">Two doors: “never delivered” and “delivered but unused”.</span></p><code><span data-zh="">没看见 ≠ 记不住</span><span data-en="">not seen ≠ not remembered</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">回答也要占位置</span><span data-en="">The answer needs room too</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">很多人只算输入，忘了输出。如果资料已经占满窗口，模型就没有位置生成回答；或者刚写几句就被迫停止，结论没了。</span><span data-en="">People often count only input and forget output. If sources fill the window, there is nowhere to generate the answer; or it stops after a few lines and the conclusion is missing.</span></p><p><span data-zh="">写长提示时，先留出输出的预算。要求「详细展开」之前，先确认窗口还剩多少。</span><span data-en="">When writing a long prompt, reserve output budget first. Before asking for a detailed answer, check how much window is left.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">预算条被资料占满，回答段被挤成一条细线。</span><span data-en="">A budget bar filled by sources; the answer segment is squeezed to a thin line.</span></p><code><span data-zh="">指令 + 资料 + 回答 ≤ 窗口</span><span data-en="">instructions + sources + answer ≤ window</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">越长不一定越好</span><span data-en="">Longer is not automatically better</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">窗口从 8k 扩到 128k，能放更多内容，但计算、缓存与费用也随长度增长。而且材料变长后，关键句可能埋在中间，被模型忽略。</span><span data-en="">Growing from 8k to 128k lets more text fit, but computation, cache and cost grow too. With longer material, the key sentence can sit in the middle and be overlooked.</span></p><p><span data-zh="">所以窗口大小是容量，不是质量保证。真正影响结果的，是放进去的内容是否相关、位置是否合适。</span><span data-en="">Window size is capacity, not quality assurance. What matters is whether the content is relevant and where it sits.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两根窗口条，长的一条里关键点被埋在中间的小点上。</span><span data-en="">Two window bars; in the longer one, the key point is buried among small dots.</span></p><code><span data-zh="">大窗口 ≠ 高利用率</span><span data-en="">big window ≠ high utilisation</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">三种腾挪办法与代价</span><span data-en="">Three ways to make room, and their costs</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">第一，精简资料：只放和问题相关的段落，代价是可能漏掉线索。第二，压缩历史：把早期对话压成摘要，代价是细节丢失。第三，分批检索：先查一部分、答一部分，代价是流程变复杂。</span><span data-en="">First, trim sources to relevant passages; the cost is missed clues. Second, compact history into a summary; the cost is lost detail. Third, retrieve in batches, answering piece by piece; the cost is a more complex flow.</span></p><p><span data-zh="">三种办法没有绝对优劣，关键是知道各自丢掉了什么，并用验收条件检查丢掉的是否重要。</span><span data-en="">None is universally best. The point is knowing what each discards and using acceptance criteria to check whether that loss matters.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三张工具卡：剪刀、压缩包、分批标签，各自挂着一张代价标签。</span><span data-en="">Three tool cards: scissors, a compression pack and batch tags, each with a cost label.</span></p><code><span data-zh="">精简 / 压缩 / 分批</span><span data-en="">trim / compact / batch</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">什么时候该换方案</span><span data-en="">When to change approach</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">如果重要信息总是被挤掉，说明这个任务不该塞进一次对话：该拆成多步、该换成检索、该把结果写进外部存储。别指望更大的窗口解决流程问题。</span><span data-en="">If important information keeps getting pushed out, the task does not belong in one conversation: split it into steps, switch to retrieval or write results to external storage. A bigger window will not fix a workflow problem.</span></p><p><span data-zh="">下一课看 Agent：当任务不只是回答，还要动手做事时，会多出哪些新的问题。</span><span data-en="">Next: agents. When a task moves from answering to doing, a new set of problems appears.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个溢出的窗口变成多扇小窗，每扇窗写着一步。</span><span data-en="">One overflowing window becomes several small windows, each labelled with a step.</span></p><code><span data-zh="">下一课：Agent 和聊天机器人差在哪</span><span data-en="">Next: how an agent differs from a chatbot</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">把资料全塞进去，模型就都能用上。</span><span data-en="">If all the material is in the window, the model uses all of it.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">位置、干扰和预算都会影响利用率。全塞进去还可能把回答空间挤没。</span><span data-en="">Position, distraction and budget all affect utilisation; stuffing everything in can also crowd out the answer.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">内容被挤掉，模型只是暂时忘了。</span><span data-en="">Pushed-out content is merely temporarily forgotten.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">那部分内容这次根本没有进入输入，模型无从回忆。</span><span data-en="">That content never entered the input this time, so there is nothing to recall.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">窗口越大，成本不变。</span><span data-en="">A larger window costs the same.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">计算、缓存和费用通常随长度增长；窗口只是能装更多，不代表更划算。</span><span data-en="">Computation, cache and cost usually grow with length; a bigger window holds more but is not automatically better value.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>The window is a one-look token ceiling shared by instructions, sources and the answer.</li><li>Pushed-out content was never seen, not merely forgotten.</li><li>Trimming, compaction and batching each cost something; check with acceptance criteria.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E8%B6%8A%E5%A4%A7%E8%B6%8A%E5%A5%BD/"><span data-zh="">指南：上下文窗口越大越好</span><span data-en="">Guide: is a bigger context window always better?</span></a></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/"><span data-zh="">术语：上下文窗口的代价</span><span data-en="">Term: cost of the context window</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/" rel="noopener"><span data-zh="">站内术语：上下文窗口</span><span data-en="">Internal term: context window</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/" rel="noopener"><span data-zh="">站内术语：上下文窗口的代价</span><span data-en="">Internal term: cost of the context window</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E8%B6%8A%E5%A4%A7%E8%B6%8A%E5%A5%BD/" rel="noopener"><span data-zh="">站内指南：上下文窗口越大越好</span><span data-en="">Internal guide: is a bigger window always better</span></a><small>学 AI · internal</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../hands-on-checkpoint/"><span>← Previous</span><b>Hands-on checkpoint: don&#39;t be fooled by a demo</b></a>
-    <a class="next" href="../agent-vs-chatbot/"><span>Next →</span><b>How an agent differs from a chatbot</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">区分「没看见」与「记不住」。</span><span data-en="">Distinguish “it never saw it” from “it did not remember”.</span></li><li><span data-zh="">解释为什么回答本身也要占窗口预算。</span><span data-en="">Explain why the answer itself spends the window budget.</span></li><li><span data-zh="">说出三种常见的窗口腾挪办法及其代价。</span><span data-en="">Name three common ways to free window space and their costs.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/" rel="noopener"><span data-zh="">上下文窗口</span><span data-en="">Context window</span></a><small><span data-zh="">模型一次能看见的 token 上限。</span><span data-en="">The token ceiling a model can see at once.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/" rel="noopener"><span data-zh="">上下文窗口的代价</span><span data-en="">Cost of the context window</span></a><small><span data-zh="">更长输入带来的计算、显存、延迟与费用增长。</span><span data-en="">Growth in computation, memory, latency and cost from longer inputs.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9/" rel="noopener"><span data-zh="">上下文压缩</span><span data-en="">Context compaction</span></a><small><span data-zh="">把长历史压成更短的摘要，腾出窗口空间。</span><span data-en="">Compressing long history into a shorter summary to free space.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" rel="noopener"><span data-zh="">上下文工程</span><span data-en="">Context engineering</span></a><small><span data-zh="">决定窗口里放什么、按什么顺序放。</span><span data-en="">Deciding what goes into the window and in what order.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">窗口是一次能看见的上限</span><span data-en="">The window is a one-look ceiling</span></a><a href="#s1"><i>02</i><span data-zh="">没看见，不等于记不住</span><span data-en="">Not seen is not the same as not remembered</span></a><a href="#s2"><i>03</i><span data-zh="">回答也要占位置</span><span data-en="">The answer needs room too</span></a><a href="#s3"><i>04</i><span data-zh="">越长不一定越好</span><span data-en="">Longer is not automatically better</span></a><a href="#s4"><i>05</i><span data-zh="">三种腾挪办法与代价</span><span data-en="">Three ways to make room, and their costs</span></a><a href="#s5"><i>06</i><span data-zh="">什么时候该换方案</span><span data-en="">When to change approach</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L09">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L1 · Using AI well</div>
+<section class="course-hero">
+<div class="kicker">L09 · L1 · Using AI well</div>
+<h1>When the context window overflows</h1>
+<p class="deck">Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not seen, truncated, not remembered — and shows how to reserve room for the answer.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>7</b> min</span>
+<span class="meta-pill">L1 · Using AI well</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2>The window is a one-look ceiling</h2></header>
+<div class="ch-body"><p>The context window is measured in tokens. In one request, the system prompt, conversation history, retrieved material, your question and the answer about to be generated all squeeze under that one ceiling.</p><p>Past the ceiling, systems usually drop the oldest content or fail outright. Either way, you need to know what was dropped.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A finite track with coloured blocks entering one end and falling off the other.</p><code>window = one-look token ceiling</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2>Not seen is not the same as not remembered</h2></header>
+<div class="ch-body"><p>Content pushed out of the window was never delivered this time, so “forgetting” is the wrong word. It will not try to recall it, nor tell you that the passage is gone.</p><p>The other case is “not remembered”: the content is in the window but sits in the middle among distractions and is not used well. These two problems need different fixes.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Two doors: “never delivered” and “delivered but unused”.</p><code>not seen ≠ not remembered</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2>The answer needs room too</h2></header>
+<div class="ch-body"><p>People often count only input and forget output. If sources fill the window, there is nowhere to generate the answer; or it stops after a few lines and the conclusion is missing.</p><p>When writing a long prompt, reserve output budget first. Before asking for a detailed answer, check how much window is left.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A budget bar filled by sources; the answer segment is squeezed to a thin line.</p><code>instructions + sources + answer ≤ window</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2>Longer is not automatically better</h2></header>
+<div class="ch-body"><p>Growing from 8k to 128k lets more text fit, but computation, cache and cost grow too. With longer material, the key sentence can sit in the middle and be overlooked.</p><p>Window size is capacity, not quality assurance. What matters is whether the content is relevant and where it sits.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Two window bars; in the longer one, the key point is buried among small dots.</p><code>big window ≠ high utilisation</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2>Three ways to make room, and their costs</h2></header>
+<div class="ch-body"><p>First, trim sources to relevant passages; the cost is missed clues. Second, compact history into a summary; the cost is lost detail. Third, retrieve in batches, answering piece by piece; the cost is a more complex flow.</p><p>None is universally best. The point is knowing what each discards and using acceptance criteria to check whether that loss matters.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three tool cards: scissors, a compression pack and batch tags, each with a cost label.</p><code>trim / compact / batch</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2>When to change approach</h2></header>
+<div class="ch-body"><p>If important information keeps getting pushed out, the task does not belong in one conversation: split it into steps, switch to retrieval or write results to external storage. A bigger window will not fix a workflow problem.</p><p>Next: agents. When a task moves from answering to doing, a new set of problems appears.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>One overflowing window becomes several small windows, each labelled with a step.</p><code>Next: how an agent differs from a chatbot</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× If all the material is in the window, the model uses all of it.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Position, distraction and budget all affect utilisation; stuffing everything in can also crowd out the answer.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Pushed-out content is merely temporarily forgotten.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>That content never entered the input this time, so there is nothing to recall.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× A larger window costs the same.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Computation, cache and cost usually grow with length; a bigger window holds more but is not automatically better value.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>窗口是一次能看见的 token 上限，指令、资料、回答共用。</li><li>被挤出窗口是「没看见」，不是「记不住」。</li><li>精简、压缩、分批各有代价，要用验收条件检查。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E8%B6%8A%E5%A4%A7%E8%B6%8A%E5%A5%BD/">Guide: is a bigger context window always better?</a></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/">Term: cost of the context window</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/" rel="noopener">Internal term: context window</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/" rel="noopener">Internal term: cost of the context window</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E8%B6%8A%E5%A4%A7%E8%B6%8A%E5%A5%BD/" rel="noopener">Internal guide: is a bigger window always better</a><small>学 AI · internal</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/hands-on-checkpoint/"><span>← 上一课</span><b>上手自测：不被演示骗</b></a>
+<a class="next" href="/en/course/agent-vs-chatbot/"><span>下一课 →</span><b>Agent 和聊天机器人差在哪</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Distinguish “it never saw it” from “it did not remember”.</li><li>Explain why the answer itself spends the window budget.</li><li>Name three common ways to free window space and their costs.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/" rel="noopener">Context window</a><small>The token ceiling a model can see at once.</small></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/" rel="noopener">Cost of the context window</a><small>Growth in computation, memory, latency and cost from longer inputs.</small></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9/" rel="noopener">Context compaction</a><small>Compressing long history into a shorter summary to free space.</small></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" rel="noopener">Context engineering</a><small>Deciding what goes into the window and in what order.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The window is a one-look ceiling</a><a href="#s1"><i>02</i>Not seen is not the same as not remembered</a><a href="#s2"><i>03</i>The answer needs room too</a><a href="#s3"><i>04</i>Longer is not automatically better</a><a href="#s4"><i>05</i>Three ways to make room, and their costs</a><a href="#s5"><i>06</i>When to change approach</a></div>
+<button class="mark-btn" data-mark="L09" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -322,18 +310,17 @@
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

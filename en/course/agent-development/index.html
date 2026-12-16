@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Agent development: planning, tools, memory, termination | AI Course</title>
-<meta content="Making the model act by itself. This lesson covers the four major parts of Agent development: planning (decomposing tasks into steps), tools (the model decides to call, the program executes and feeds back), memory (cross-round state retention), termination (maximum rounds plus failure circuit breaking plus user stop) — plus a toy demo walking through the call loop. This is the third lesson of the professional line B development line." name="description"/>
+<title>Agent development: planning, tools, memory, termination |…</title>
+<meta content="B3 · Track B · Integrating AI into systems" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/agent-development/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Agent development: planning, tools, memory, termination | AI Course" property="og:title"/>
-<meta content="Making the model act by itself. This lesson covers the four major parts of Agent development: planning (decomposing tasks into steps), tools (the model decides to call, the program executes and feeds back), memory (cross-round state retention), termination (maximum rounds plus failure circuit breaking plus user stop) — plus a toy demo walking through the call loop. This is the third lesson of the professional line B development line." property="og:description"/>
+<meta content="Agent development: planning, tools, memory, termination |…" property="og:title"/>
+<meta content="B3 · Track B · Integrating AI into systems" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/agent-development/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/agent-development/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/agent-development/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/agent-development/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Agent development: planning, tools, memory, termination |…" name="twitter:title"/><meta content="B3 · Track B · Integrating AI into systems" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,82 +181,77 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">B 开发线 · 把 AI 接进系统</span><span data-en="">Track B · Integrating AI into systems</span></div>
-  <section class="course-hero">
-    <div class="kicker">B3 · <span data-zh="">B 开发线 · 把 AI 接进系统</span><span data-en="">Track B · Integrating AI into systems</span></div>
-    <h1><span data-zh="">Agent 开发：规划、工具、记忆、终止</span><span data-en="">Agent development: planning, tools, memory, termination</span></h1>
-    <p class="deck"><span data-zh="">让模型自己动手。这一课讲 Agent 开发四大件：规划（任务分解成步骤）、工具（模型决定调用、程序执行喂回）、记忆（跨轮状态保留）、终止（最大轮数 + 失败熔断 + 用户叫停）——再用玩具演示走一遍调用循环。这是专业线 B 开发线的第三课。</span><span data-en="">Making the model act by itself. This lesson covers the four major parts of Agent development: planning (decomposing tasks into steps), tools (the model decides to call, the program executes and feeds back), memory (cross-round state retention), termination (maximum rounds plus failure circuit breaking plus user stop) — plus a toy demo walking through the call loop. This is the third lesson of the professional line B development line.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>17</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">B 开发线 · 把 AI 接进系统</span><span data-en="">Track B · Integrating AI into systems</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">让模型自己动手</span><span data-en="">Making the model act by itself</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">让模型自己动手，是 Agent 的核心定义。聊天机器人只回答，Agent 还执行：调工具、查资料、写文件，循环执行直到完成。给模型配上目标、工具和循环，就是 Agent 开发的三件套。这一课讲 Agent 四大件：规划、工具、记忆、终止——外加权限这个安全件。Agent 的另一个现实维度：它把「对话产品」变成「执行产品」——用户不再只问问题，还交给 Agent 办事。办事能力让 AI 产品的价值上一个量级，但也带来执行风险（权限、终止、审计）。Agent 的产品形态维度：从「问答框」到「任务单」——用户提交一个任务（帮我订机票），Agent 拆解执行汇报结果。任务单形态是 Agent 产品的入口设计。Agent 的风险维度要提前说：执行能力越大，出错代价越大——查错天气只是尴尬，转错钱就是事故。所以 Agent 开发从第一天就要带安全件（权限、终止、审计），不是事后补。</span><span data-en="">Making the model act by itself is the core definition of an Agent. A chatbot only answers; an Agent also executes: calling tools, looking up materials, writing files, looping until completion. Equipping the model with goals, tools, and a loop is the three-piece set of Agent development. This lesson covers the four major parts of Agents: planning, tools, memory, termination — plus permission as the security part. Another practical dimension of Agents: it turns conversation products into execution products — users no longer only ask questions but also hand tasks to Agents. Execution ability raises the value of AI products by an order of magnitude, but also brings execution risks (permission, termination, audit). On product-form dimension of Agents: from a Q&amp;A box to a task order — the user submits a task (book me a flight ticket), and the Agent decomposes, executes, and reports. The task-order form is the entrance design of Agent products. On risk dimension of Agents to mention upfront: the greater the execution ability, the greater the cost of errors — checking wrong weather is just awkward, transferring wrong money is an accident. So Agent development must carry security parts (permission, termination, audit) from day one, not patch them later.</span></p><p><span data-zh="">Agent与 A7 编程课的呼应：A7 讲「编码 Agent」（读代码库、改多文件、跑测试）——编码 Agent 就是 Agent 在编程场景的应用。理解了 Agent 四大件，就理解了编码 Agent 的骨架。Agent 与 L1 智能体课（旧 L10）的呼应：旧课讲「Agent 与聊天机器人的区别」——这一课把区别展开成开发四大件。概念到工程，递进关系。概念到工程的递进：旧课回答「什么是 Agent」，这一课回答「怎么开发 Agent」——定义清楚只是起点，四大件做齐才是产品。</span><span data-en="">This echoes the A7 coding: A7 covers coding agents (reading codebases, changing multiple files, running tests) — coding agents are the application of Agents in the coding scenario. Understanding the four major parts of Agents is understanding the skeleton of coding agents. This echoes the L1 agent lesson (old L10) lesson: the old lesson covers the difference between Agents and chatbots — this lesson expands the difference into four development parts. From concept to engineering, a progressive relationship. On another layer of progression from concept to engineering: the old lesson answers what an Agent is; this lesson answers how to develop one — a clear definition is only the start; making all four parts complete is the product.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">对比图：聊天机器人只回答 vs Agent 还执行（调工具/查资料/写文件）</span><span data-en="">A comparison diagram: chatbots only answer versus Agents also execute (calling tools/looking up/writing files)</span></p><code><span data-zh="">Agent 核心定义：目标 + 工具 + 循环——不止回答，还能动手</span><span data-en="">Core definition of Agent: goal + tools + loop — not just answering, but acting</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">规划：任务分解</span><span data-en="">Planning: task decomposition</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">规划：Agent 先把任务分解成步骤。任务「查天气，下雨就提醒带伞」分解为三步：① 调天气 API；② 判断是否下雨；③ 下雨则生成提醒。规划的质量决定执行的质量：步骤拆得太粗（一步到底）容易出错、拆得太细（十步起步）效率低。好的规划是「每步可验证」：每步做完能检查做没做对。规划的验证技巧：每步定义「完成标准」——第 1 步完成标准是「拿到天气数据」、第 2 步是「判断明确」、第 3 步是「提醒发出」。有标准才能判断做没做对，规划才可执行。规划的与人类工作的对照：项目经理拆任务给团队——Agent 规划就是 AI 版的项目管理：拆任务、定顺序、设检查点。规划能力是 Agent 的「项目经理素质」。规划的失败处理：步骤失败怎么办——重试（再执行一次）、跳过（这步不做了）、上报（问用户）。三种策略按步骤重要性选：关键步骤重试、次要步骤跳过、不明步骤上报。</span><span data-en="">Planning: the Agent first decomposes the task into steps. The task check the weather and remind to bring an umbrella if it rains decomposes into three steps: ① call the weather API; ② judge whether it rains; ③ generate a reminder if it rains. Planning quality determines execution quality: steps split too coarse (one step to the end) are error-prone, split too fine (ten steps to start) are inefficient. Good planning is every step verifiable: after each step, one can check whether it is done right. In planning: define a completion criterion for each step — the criterion of step 1 is weather data obtained, step 2 is a clear judgment, step 3 is the reminder sent. Only with criteria can one judge whether a step is done right; planning becomes executable. comparison between planning and human work: a project manager decomposes tasks for a team — Agent planning is the AI version of project management: decompose tasks, set order, set checkpoints. Planning ability is the project-manager quality of an Agent. In planning: what if a step fails — retry (execute once more), skip (do not do this step), or escalate (ask the user). Three strategies are chosen by step importance: retry for critical steps, skip for minor steps, escalate for unknown steps.</span></p><p><span data-zh="">规划的模式选择，ReAct（边想边做：思考 → 行动 → 观察循环）与 Plan-and-Solve（先想全再做：一次性列出所有步骤）。ReAct 灵活适合开放任务、Plan-and-Solve 稳定适合固定流程。生产系统常混合：先整体规划、再逐步 ReAct。规划与 L5-10 设计练习课的呼应：设计练习讲「决策挂论证线」——规划也要「步骤挂目标线」：每一步都要能回答「这一步为总目标做了什么」。步骤偏离目标就砍掉。</span><span data-en="">In planning: ReAct (think while doing: thought → action → observation loop) versus Plan-and-Solve (think it all through first: list all steps at once). ReAct is flexible for open tasks, Plan-and-Solve is stable for fixed processes. Production systems often mix: plan as a whole first, then ReAct step by step. Cross-reference with the L5-10 design exercise: the design exercise covers decisions hanging on justification lines — planning also needs steps hanging on goal lines: every step must be able to answer what this step does for the overall goal. Steps deviating from the goal are cut.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">分解图：查天气任务 → 三步（调 API/判断/提醒）+ ReAct 与 Plan-and-Solve 两模式</span><span data-en="">A decomposition diagram: weather task → three steps (call API/judge/remind) + ReAct and Plan-and-Solve two modes</span></p><code><span data-zh="">规划：每步可验证——拆太粗易错、拆太细低效</span><span data-en="">Planning: every step verifiable — too coarse is error-prone, too fine is inefficient</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：调用循环演示</span><span data-en="">Hands-on: call loop demo</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看调用循环。我们模拟：① 规划（任务分解三步）；② 工具调用循环（第 1 轮模型决定调 get_weather、程序执行返回「小雨 18 度」；第 2 轮模型判断要带伞、调 send_alert 发提醒；第 3 轮任务完成）；③ 记忆（任务状态 + 中间结果跨轮保留）；④ 终止（完成/上限/熔断/叫停四条件）。演示的循环模块的教学点：轮数是自然计数——每轮 = 一次模型决策 + 一次程序执行。轮数不是越少越好（复杂任务需要多轮），但必须有上限（防失控）。演示的终止模块的教学点：终止条件是循环的「出口」——每个出口都要有日志记录（为什么停、停在哪轮），方便复盘 Agent 为什么卡住或为什么提前停。演示与 L4-19 可观测性课的呼应：可观测性课讲「调用链留痕」——Agent 循环也要留痕：每轮的决策、工具调用、结果都进日志。日志是 Agent 复盘的第一手材料。演示的调用循环的细节：每轮的上下文都带上历史结果——模型靠历史做决策，历史丢了决策就断片。</span><span data-en="">Now let us see the call loop hands-on. We simulate: ① planning (the task decomposed into three steps); ② tool call loop (round 1 the model decides to call get_weather, the program executes and returns light rain 18 degrees; round 2 the model judges to bring an umbrella, calls send_alert to send a reminder; round 3 the task completes); ③ memory (task state plus intermediate results retained across rounds); ④ termination (four conditions: completion/limit/circuit breaking/stop). On the loop module of the demo: rounds are natural counts — each round equals one model decision plus one program execution. Fewer rounds is not always better (complex tasks need multiple rounds), but there must be a limit (to prevent loss of control). On the termination module of the demo: termination conditions are the exits of the loop — every exit must have log records (why it stopped, which round it stopped at), making it easy to review why the Agent got stuck or stopped early. This pairs with the L4-19 observability: the observability lesson covers call-chain tracing — the Agent loop also needs tracing: every round of decisions, tool calls, and results go into logs. Logs are the first-hand material for Agent review. In the call loop of the demo: each round carries historical results in the context — the model relies on history for decisions; if history is lost, decisions break.</span></p><p><span data-zh="">运行代码，看结果：任务分解三步、调用循环三轮完成、记忆存了任务/天气/决策、终止四条件列出。这一段的动作：跑一遍代码，改你的任务看分解与循环怎么变。演示与 L3-16 自回归课的呼应：自回归课讲「逐 token 生成」——Agent 是逐轮执行：每轮都基于上一轮的结果。自回归是 token 级循环，Agent 是任务级循环，同构思想。演示的对照：单轮问答一次调用就结束，Agent 多轮循环到完成——循环次数就是任务的复杂度指标。</span><span data-en="">Run the code and look at the results: the task decomposed into three steps, the call loop completed in three rounds, memory stored task/weather/decision, four termination conditions listed. The action for this segment: run the code once, then change your task to see how decomposition and the loop change. See also the L3-16 autoregressive: the autoregressive lesson covers token-by-token generation — an Agent is round-by-round execution: each round is based on the result of the previous round. Autoregression is a token-level loop; an Agent is a task-level loop; isomorphic thinking. In the demo: single-turn Q&amp;A ends with one call, while an Agent loops multiple rounds until completion — the number of rounds is the complexity indicator of the task.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># === B3 Agent 开发 ===
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track B · Integrating AI into systems</div>
+<section class="course-hero">
+<div class="kicker">B3 · Track B · Integrating AI into systems</div>
+<h1>Agent development: planning, tools, memory, termination</h1>
+<p class="deck">Making the model act by itself. This lesson covers the four major parts of Agent development: planning (decomposing tasks into steps), tools (the model decides to call, the program executes and feeds back), memory (cross-round state retention), termination (maximum rounds plus failure circuit breaking plus user stop) — plus a toy demo walking through the call loop. This is the third lesson of the professional line B development line.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>17</b> min</span>
+<span class="meta-pill">Track B · Integrating AI into systems</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Making the model act by itself</h2></header>
+<div class="ch-body"><p>Making the model act by itself is the core definition of an Agent. A chatbot only answers; an Agent also executes: calling tools, looking up materials, writing files, looping until completion. Equipping the model with goals, tools, and a loop is the three-piece set of Agent development. This lesson covers the four major parts of Agents: planning, tools, memory, termination — plus permission as the security part. Another practical dimension of Agents: it turns conversation products into execution products — users no longer only ask questions but also hand tasks to Agents. Execution ability raises the value of AI products by an order of magnitude, but also brings execution risks (permission, termination, audit). On product-form dimension of Agents: from a Q&amp;A box to a task order — the user submits a task (book me a flight ticket), and the Agent decomposes, executes, and reports. The task-order form is the entrance design of Agent products. On risk dimension of Agents to mention upfront: the greater the execution ability, the greater the cost of errors — checking wrong weather is just awkward, transferring wrong money is an accident. So Agent development must carry security parts (permission, termination, audit) from day one, not patch them later.</p><p>This echoes the A7 coding: A7 covers coding agents (reading codebases, changing multiple files, running tests) — coding agents are the application of Agents in the coding scenario. Understanding the four major parts of Agents is understanding the skeleton of coding agents. This echoes the L1 agent lesson (old L10) lesson: the old lesson covers the difference between Agents and chatbots — this lesson expands the difference into four development parts. From concept to engineering, a progressive relationship. On another layer of progression from concept to engineering: the old lesson answers what an Agent is; this lesson answers how to develop one — a clear definition is only the start; making all four parts complete is the product.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A comparison diagram: chatbots only answer versus Agents also execute (calling tools/looking up/writing files)</p><code>Core definition of Agent: goal + tools + loop — not just answering, but acting</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Planning: task decomposition</h2></header>
+<div class="ch-body"><p>Planning: the Agent first decomposes the task into steps. The task check the weather and remind to bring an umbrella if it rains decomposes into three steps: ① call the weather API; ② judge whether it rains; ③ generate a reminder if it rains. Planning quality determines execution quality: steps split too coarse (one step to the end) are error-prone, split too fine (ten steps to start) are inefficient. Good planning is every step verifiable: after each step, one can check whether it is done right. In planning: define a completion criterion for each step — the criterion of step 1 is weather data obtained, step 2 is a clear judgment, step 3 is the reminder sent. Only with criteria can one judge whether a step is done right; planning becomes executable. comparison between planning and human work: a project manager decomposes tasks for a team — Agent planning is the AI version of project management: decompose tasks, set order, set checkpoints. Planning ability is the project-manager quality of an Agent. In planning: what if a step fails — retry (execute once more), skip (do not do this step), or escalate (ask the user). Three strategies are chosen by step importance: retry for critical steps, skip for minor steps, escalate for unknown steps.</p><p>In planning: ReAct (think while doing: thought → action → observation loop) versus Plan-and-Solve (think it all through first: list all steps at once). ReAct is flexible for open tasks, Plan-and-Solve is stable for fixed processes. Production systems often mix: plan as a whole first, then ReAct step by step. Cross-reference with the L5-10 design exercise: the design exercise covers decisions hanging on justification lines — planning also needs steps hanging on goal lines: every step must be able to answer what this step does for the overall goal. Steps deviating from the goal are cut.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A decomposition diagram: weather task → three steps (call API/judge/remind) + ReAct and Plan-and-Solve two modes</p><code>Planning: every step verifiable — too coarse is error-prone, too fine is inefficient</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: call loop demo</h2></header>
+<div class="ch-body"><p>Now let us see the call loop hands-on. We simulate: ① planning (the task decomposed into three steps); ② tool call loop (round 1 the model decides to call get_weather, the program executes and returns light rain 18 degrees; round 2 the model judges to bring an umbrella, calls send_alert to send a reminder; round 3 the task completes); ③ memory (task state plus intermediate results retained across rounds); ④ termination (four conditions: completion/limit/circuit breaking/stop). On the loop module of the demo: rounds are natural counts — each round equals one model decision plus one program execution. Fewer rounds is not always better (complex tasks need multiple rounds), but there must be a limit (to prevent loss of control). On the termination module of the demo: termination conditions are the exits of the loop — every exit must have log records (why it stopped, which round it stopped at), making it easy to review why the Agent got stuck or stopped early. This pairs with the L4-19 observability: the observability lesson covers call-chain tracing — the Agent loop also needs tracing: every round of decisions, tool calls, and results go into logs. Logs are the first-hand material for Agent review. In the call loop of the demo: each round carries historical results in the context — the model relies on history for decisions; if history is lost, decisions break.</p><p>Run the code and look at the results: the task decomposed into three steps, the call loop completed in three rounds, memory stored task/weather/decision, four termination conditions listed. The action for this segment: run the code once, then change your task to see how decomposition and the loop change. See also the L3-16 autoregressive: the autoregressive lesson covers token-by-token generation — an Agent is round-by-round execution: each round is based on the result of the previous round. Autoregression is a token-level loop; an Agent is a task-level loop; isomorphic thinking. In the demo: single-turn Q&amp;A ends with one call, while an Agent loops multiple rounds until completion — the number of rounds is the complexity indicator of the task.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === B3 Agent 开发 ===
 # 场景：规划/工具/记忆/终止——让模型自己动手
 
 # 1) 规划：任务分解（模拟）
-print(&quot;=== 规划：任务分解 ===&quot;)
-task = &quot;帮我查一下北京明天的天气，如果下雨就提醒我带伞&quot;
+print("=== 规划：任务分解 ===")
+task = "帮我查一下北京明天的天气，如果下雨就提醒我带伞"
 steps = [
-    &quot;① 调天气 API 查北京明天天气&quot;,
-    &quot;② 判断是否下雨&quot;,
-    &quot;③ 如果下雨 → 生成带伞提醒&quot;,
+    "① 调天气 API 查北京明天天气",
+    "② 判断是否下雨",
+    "③ 如果下雨 → 生成带伞提醒",
 ]
-print(f&quot;  任务：{task}&quot;)
+print(f"  任务：{task}")
 for s in steps:
-    print(f&quot;  {s}&quot;)
-print(&quot;  要点：Agent 先把任务拆成步骤——规划是执行的前置&quot;)
+    print(f"  {s}")
+print("  要点：Agent 先把任务拆成步骤——规划是执行的前置")
 
 # 2) 工具：模型决定调用、程序执行（模拟工具调用循环）
-print(&quot;\n=== 工具：调用循环 ===&quot;)
+print("\n=== 工具：调用循环 ===")
 tools = {
-    &quot;get_weather&quot;: lambda city: f&quot;{city}明天：小雨，18 度&quot;,
-    &quot;send_alert&quot;: lambda msg: f&quot;提醒已发送：{msg}&quot;,
+    "get_weather": lambda city: f"{city}明天：小雨，18 度",
+    "send_alert": lambda msg: f"提醒已发送：{msg}",
 }
 # 模拟：模型输出调用意图 → 程序执行 → 结果喂回
 iteration = 0
@@ -265,54 +259,54 @@ context = [task]
 while iteration &lt; 3:
     iteration += 1
     if iteration == 1:
-        call = (&quot;get_weather&quot;, &quot;北京&quot;)
+        call = ("get_weather", "北京")
         result = tools[call[0]](call[1])
-        print(f&quot;  第 {iteration} 轮：模型决定调用 get_weather(&#39;北京&#39;)&quot;)
-        print(f&quot;  程序执行返回：{result}&quot;)
+        print(f"  第 {iteration} 轮：模型决定调用 get_weather('北京')")
+        print(f"  程序执行返回：{result}")
         context.append(result)
     elif iteration == 2:
-        print(f&quot;  第 {iteration} 轮：模型判断「小雨 → 要带伞」&quot;)
-        call = (&quot;send_alert&quot;, &quot;明天北京下雨，记得带伞&quot;)
+        print(f"  第 {iteration} 轮：模型判断「小雨 → 要带伞」")
+        call = ("send_alert", "明天北京下雨，记得带伞")
         result = tools[call[0]](call[1])
-        print(f&quot;  程序执行返回：{result}&quot;)
+        print(f"  程序执行返回：{result}")
         context.append(result)
     else:
-        print(f&quot;  第 {iteration} 轮：任务完成，模型输出最终回答&quot;)
+        print(f"  第 {iteration} 轮：任务完成，模型输出最终回答")
         break
-print(&quot;  要点：模型只输出调用意图，程序执行后把结果喂回——循环到完成&quot;)
+print("  要点：模型只输出调用意图，程序执行后把结果喂回——循环到完成")
 
 # 3) 记忆：跨轮保留状态（模拟）
-print(&quot;\n=== 记忆：跨轮状态 ===&quot;)
+print("\n=== 记忆：跨轮状态 ===")
 memory = {}
-memory[&quot;task&quot;] = task
-memory[&quot;weather&quot;] = &quot;小雨&quot;
-memory[&quot;decision&quot;] = &quot;带伞&quot;
-print(f&quot;  记忆内容：{memory}&quot;)
-print(&quot;  要点：Agent 记忆存「任务状态 + 中间结果」——下一轮接着用，不用从零开始&quot;)
+memory["task"] = task
+memory["weather"] = "小雨"
+memory["decision"] = "带伞"
+print(f"  记忆内容：{memory}")
+print("  要点：Agent 记忆存「任务状态 + 中间结果」——下一轮接着用，不用从零开始")
 
 # 4) 终止：什么时候停（模拟）
-print(&quot;\n=== 终止：停止条件 ===&quot;)
+print("\n=== 终止：停止条件 ===")
 conditions = [
-    &quot;① 任务完成（模型说完成）——正常终止&quot;,
-    &quot;② 达到最大轮数（如 10 轮）——强制终止防死循环&quot;,
-    &quot;③ 连续失败（如 3 次工具报错）——熔断终止&quot;,
-    &quot;④ 用户叫停——立即终止&quot;,
+    "① 任务完成（模型说完成）——正常终止",
+    "② 达到最大轮数（如 10 轮）——强制终止防死循环",
+    "③ 连续失败（如 3 次工具报错）——熔断终止",
+    "④ 用户叫停——立即终止",
 ]
 for c in conditions:
-    print(f&quot;  {c}&quot;)
-print(&quot;  要点：终止条件要有上限——没有上限的 Agent 会无限循环烧钱&quot;)
+    print(f"  {c}")
+print("  要点：终止条件要有上限——没有上限的 Agent 会无限循环烧钱")
 
 # 5) Agent 开发清单
-print(&quot;\n=== Agent 开发清单 ===&quot;)
+print("\n=== Agent 开发清单 ===")
 checks = [
-    &quot;① 规划：任务分解成步骤，每步可验证&quot;,
-    &quot;② 工具：工具定义清晰（名称/参数/返回），执行有日志&quot;,
-    &quot;③ 记忆：状态存哪里、存多久、怎么更新&quot;,
-    &quot;④ 终止：最大轮数 + 失败熔断 + 用户叫停&quot;,
-    &quot;⑤ 权限：工具能碰什么（读/写/花钱）分级授权&quot;,
+    "① 规划：任务分解成步骤，每步可验证",
+    "② 工具：工具定义清晰（名称/参数/返回），执行有日志",
+    "③ 记忆：状态存哪里、存多久、怎么更新",
+    "④ 终止：最大轮数 + 失败熔断 + 用户叫停",
+    "⑤ 权限：工具能碰什么（读/写/花钱）分级授权",
 ]
 for c in checks:
-    print(f&quot;  {c}&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 规划：任务分解 ===
+    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 规划：任务分解 ===
   任务：帮我查一下北京明天的天气，如果下雨就提醒我带伞
   ① 调天气 API 查北京明天天气
   ② 判断是否下雨
@@ -320,7 +314,7 @@ for c in checks:
   要点：Agent 先把任务拆成步骤——规划是执行的前置
 
 === 工具：调用循环 ===
-  第 1 轮：模型决定调用 get_weather(&#39;北京&#39;)
+  第 1 轮：模型决定调用 get_weather('北京')
   程序执行返回：北京明天：小雨，18 度
   第 2 轮：模型判断「小雨 → 要带伞」
   程序执行返回：提醒已发送：明天北京下雨，记得带伞
@@ -328,7 +322,7 @@ for c in checks:
   要点：模型只输出调用意图，程序执行后把结果喂回——循环到完成
 
 === 记忆：跨轮状态 ===
-  记忆内容：{&#39;task&#39;: &#39;帮我查一下北京明天的天气，如果下雨就提醒我带伞&#39;, &#39;weather&#39;: &#39;小雨&#39;, &#39;decision&#39;: &#39;带伞&#39;}
+  记忆内容：{'task': '帮我查一下北京明天的天气，如果下雨就提醒我带伞', 'weather': '小雨', 'decision': '带伞'}
   要点：Agent 记忆存「任务状态 + 中间结果」——下一轮接着用，不用从零开始
 
 === 终止：停止条件 ===
@@ -344,61 +338,56 @@ for c in checks:
   ③ 记忆：状态存哪里、存多久、怎么更新
   ④ 终止：最大轮数 + 失败熔断 + 用户叫停
   ⑤ 权限：工具能碰什么（读/写/花钱）分级授权</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">演示图：规划三步、调用循环三轮（get_weather → send_alert → 完成）、记忆三条</span><span data-en="">A demo diagram: planning three steps, call loop three rounds (get_weather → send_alert → done), three memory items</span></p><code><span data-zh="">动手演示：调用循环三轮完成——意图 → 执行 → 喂回</span><span data-en="">Hands-on demo: call loop completed in three rounds — intent → execution → feed back</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">工具：意图与执行分离</span><span data-en="">Tools: intent and execution separated</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">工具：模型决定调用、程序执行。关键认知：模型本身不执行任何东西——它只输出结构化调用意图（工具名 + 参数），由你的程序执行后把结果喂回。工具定义要清晰：名称（get_weather）、参数（城市名）、返回（天气字符串）——定义模糊模型就调错。工具执行要有日志：谁在什么时候调了什么、返回了什么。工具的设计原则：工具要「单一职责」——一个工具只做一件事（查天气就查天气、发提醒就发提醒）。多功能工具（查天气 + 发提醒 + 订餐）定义模糊、模型容易调错。工具的演进方向：工具发现——Agent 启动时自动列出可用工具清单（名称/描述/参数），模型按清单选择。工具清单管理是工具生态的基础设施。工具的安全细节：工具的最小权限——查天气工具不需要写文件权限、发提醒工具不需要读数据库权限。按任务最小化授权，出事影响面最小。</span><span data-en="">Tools: the model decides to call, the program executes. Key cognition: the model itself executes nothing — it only outputs a structured call intent (tool name + parameters), which your program executes and feeds back the result. Tool definitions must be clear: name (get_weather), parameters (city name), return (weather string) — vague definitions make the model call wrong. Tool execution must have logs: who called what when and what was returned. On tools: tools must have a single responsibility — one tool does one thing only (checking weather checks weather, sending reminders sends reminders). Multi-function tools (weather + reminder + ordering) have vague definitions and the model easily calls wrong. On tools: tool discovery — the Agent automatically lists available tools at startup (name/description/parameters), and the model selects by the list. Tool list management is the infrastructure of the tool ecosystem. On tools: least privilege of tools — the weather tool does not need file-write permission, the reminder tool does not need database-read permission. Minimize authorization by task; the impact scope of accidents is minimized.</span></p><p><span data-zh="">工具与 B4 MCP 课的呼应：MCP 讲「工具的标准接口」——这一课的工具是单点接入，MCP 是标准生态。先学单点工具（本课），再学标准生态（下一课），递进关系。工具与 L2-03 调 API 课的呼应：调 API 课讲「响应拆包」——工具调用也是拆包：模型输出的调用意图是 JSON，程序解析出工具名与参数再执行。JSON 解析是工具调用的基本功。工具调用的防御点：参数校验——模型传来的参数要检查（城市名存在吗、金额是正数吗），坏参数直接拒绝执行。</span><span data-en="">The connection with the B4 MCP: MCP covers standard interfaces for tools — the tools in this lesson are single-point integration, MCP is the standard ecosystem. Learn single-point tools first (this lesson), then the standard ecosystem (next lesson); a progressive relationship. This echoes the L2-03 API calling: the API lesson covers response unpacking — tool calling is also unpacking: the call intent output by the model is JSON; the program parses out the tool name and parameters before executing. JSON parsing is a basic skill of tool calling. On tool calling: parameter validation — parameters passed by the model must be checked (does the city name exist, is the amount positive); bad parameters are rejected directly.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">分离图：模型输出调用意图 → 程序执行 → 结果喂回 + 工具定义三要素</span><span data-en="">A separation diagram: the model outputs call intent → the program executes → result fed back + three tool definition elements</span></p><code><span data-zh="">工具关键认知：模型只输出意图，程序执行——定义模糊就调错</span><span data-en="">Key cognition of tools: the model only outputs intent, the program executes — vague definitions call wrong</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">记忆与终止：安全阀</span><span data-en="">Memory and termination: safety valve</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">记忆与终止：记忆存「任务状态 + 中间结果」——下一轮接着用，不用从零开始（演示：任务/天气/决策三条记忆）。终止四条件：① 任务完成（正常终止）；② 最大轮数（如 10 轮，强制终止防死循环）；③ 连续失败（如 3 次工具报错，熔断终止）；④ 用户叫停（立即终止）。终止条件是 Agent 的安全阀——没有上限的 Agent 会无限循环烧钱。记忆的分层：短期记忆（当前任务的中间结果，任务结束即弃）与长期记忆（跨任务的用户偏好与事实，持久保存）。两层记忆用途不同：短期防重复计算、长期个性化。记忆与 L5-13 蒸馏课的呼应：蒸馏课讲「大模型教小模型」——记忆也是知识传递：把上一轮的经验传给下一轮（不用重学）。记忆是 Agent 的「经验传递机制」。终止的实务细节：轮数上限不是拍脑袋——按任务复杂度定：简单问答 3 轮、中等任务 10 轮、复杂任务 20 轮。上限太松烧钱、太紧完不成，按类型分档。</span><span data-en="">Memory and termination: memory stores task state plus intermediate results — the next round continues using them, no need to start from zero (demo: task/weather/decision three memory items). Four termination conditions: ① task completion (normal termination); ② maximum rounds (e.g., 10, forced termination to prevent infinite loops); ③ consecutive failures (e.g., 3 tool errors, circuit-breaking termination); ④ user stop (immediate termination). Termination conditions are the safety valve of Agents — an Agent without limits will loop infinitely and burn money. On layering of memory: short-term memory (intermediate results of the current task, discarded when the task ends) and long-term memory (user preferences and facts across tasks, persisted). The two layers serve different purposes: short-term prevents repeated computation, long-term personalizes. Cross-reference with the L5-13 distillation: the distillation lesson covers large models teaching small models — memory is also knowledge transfer: passing the experience of the previous round to the next (no relearning). Memory is the experience-transfer mechanism of an Agent. On termination: the round limit is not guesswork — set by task complexity: simple Q&amp;A 3 rounds, medium tasks 10 rounds, complex tasks 20 rounds. A limit too loose burns money, too tight fails to complete; tier by type.</span></p><p><span data-zh="">终止与 L4-15 服务化课的呼应：服务化课讲「队列与限流保底线」——终止条件是 Agent 侧的保底线：轮数上限防资源耗尽、熔断防错误放大。安全思想贯穿开发线。终止与 L6-07 风险清单课的呼应：风险清单课讲「退出机制」——终止条件是 Agent 的退出机制：轮数上限、熔断、叫停都是「怎么停」的预案。风险思想贯穿 Agent 开发。费曼检验法：学完把这一课讲给一个完全没接触过的人听（讲给空气也行）——对方听懂了你是真懂，自己讲着讲着卡住的地方就是理解漏洞。</span><span data-en="">This pairs with the L4-15 serving: the serving lesson covers queues and rate limiting to keep the baseline — termination conditions are the baseline on the Agent side: round limits prevent resource exhaustion, circuit breaking prevents error amplification. Security thinking runs through the development line. See also the L6-07 risk checklist: the risk checklist lesson covers exit mechanisms — termination conditions are the exit mechanisms of Agents: round limits, circuit breaking, and stop are all plans for how to stop. Risk thinking runs through Agent development. The Feynman check: after learning, explain this lesson to someone who has never touched it (even to the air) — if they understand you truly understand; where you stumble yourself is where understanding leaks.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">安全阀图：记忆（任务/天气/决策）+ 终止四条件（完成/上限/熔断/叫停）</span><span data-en="">A safety-valve diagram: memory (task/weather/decision) + four termination conditions (completion/limit/circuit breaking/stop)</span></p><code><span data-zh="">终止四条件：完成/上限/熔断/叫停——没有上限的 Agent 无限烧钱</span><span data-en="">Four termination conditions: completion/limit/circuit breaking/stop — an Agent without limits burns money infinitely</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：结论与挂接</span><span data-en="">Wrap-up: conclusion and connections</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">结论：Agent 开发 = 规划（任务分解、每步可验证）+ 工具（意图 → 执行 → 喂回、定义清晰）+ 记忆（状态跨轮复用）+ 终止（完成/上限/熔断/叫停）+ 权限（分级授权）。五大件齐全，Agent 才能又强又稳。结论的深层价值：Agent 开发把「模型能力」变成「产品能力」——模型再强，没有规划、工具、记忆、终止、权限五大件，就只是一个会聊天的模型。工程化是 Agent 从 demo 到产品的桥。结论，生态视角：Agent 开发不是孤立技能——规划靠模型推理、工具靠生态标准（MCP）、记忆靠存储方案、终止靠工程纪律。四大件串起模型、生态、工程三层。结论，成熟度视角：Agent 开发从简单到复杂有台阶——单工具单任务（入门）→ 多工具多任务（进阶）→ 多 Agent 协作（高级）。每一级都在上一级基础上加复杂度，别一上来就多 Agent。</span><span data-en="">Conclusion: Agent development = planning (task decomposition, every step verifiable) + tools (intent → execution → feed back, clear definitions) + memory (state reused across rounds) + termination (completion/limit/circuit breaking/stop) + permission (tiered authorization). With all five parts complete, an Agent is both strong and stable. The deep value of the conclusion: Agent development turns model capability into product capability — no matter how strong the model, without planning, tools, memory, termination, and permission, it is just a chatting model. Engineering is the bridge from Agent demo to product. The conclusion also has an ecosystem perspective: Agent development is not an isolated skill — planning relies on model reasoning, tools rely on ecosystem standards (MCP), memory relies on storage solutions, termination relies on engineering discipline. The four parts string together the three layers of model, ecosystem, and engineering. The conclusion also has a maturity perspective: Agent development has steps from simple to complex — single tool single task (beginner) → multiple tools multiple tasks (advanced) → multi-Agent collaboration (expert). Each level adds complexity on the previous level; do not start with multi-Agent.</span></p><p><span data-zh="">挂接：A7 编程课（编码 Agent 应用）、B4 MCP 课（工具标准生态）、L4-15 服务化课（保底线思想）。下一课 B4 MCP 与工具生态：工具安全接入——标准接口与信任边界。挂接的学习建议：把 B3 与 B2 RAG 课串起来——RAG 是「带着资料回答」、Agent 是「带着工具办事」；Agentic RAG（模型自己决定检索）是两者的结合点，进阶方向。动手做一遍最小 Agent：定义两个工具、写调用循环、加轮数上限——跑通最小闭环再谈复杂任务。Agent 开发的完整链条是「规划—工具—记忆—终止」四件齐全：规划给方向、工具给能力、记忆给上下文、终止给纪律。四件缺一件，Agent 就不是产品而是玩具——这是开发线的工程底线。</span><span data-en="">Connections: the A7 coding lesson (coding agent application), the B4 MCP lesson (tool standard ecosystem), the L4-15 serving lesson (baseline thinking). The next lesson B4 MCP and tool ecosystem: safe tool integration — standard interfaces and trust boundaries. On the connections: string B3 with the B2 RAG lesson — RAG is answering with materials, an Agent is doing tasks with tools; Agentic RAG (the model decides retrieval itself) is the combination point of the two, an advanced direction. Do a minimal Agent hands-on: define two tools, write the call loop, add a round limit — run the minimal loop through before talking about complex tasks.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">结论图：规划 + 工具 + 记忆 + 终止 + 权限五大件，齐全才又强又稳</span><span data-en="">A conclusion diagram: planning + tools + memory + termination + permission — five major parts, complete for strong and stable</span></p><code><span data-zh="">结论：五大件齐全；挂接：A7 编程、B4 MCP、L4-15 服务化</span><span data-en="">Conclusion: five parts complete; connections: A7 coding, B4 MCP, L4-15 serving</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">Agent 就是更聪明的聊天机器人。</span><span data-en="">An Agent is just a smarter chatbot.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。聊天机器人只回答，Agent 还执行：调工具、查资料、写文件，循环执行直到完成。区别在执行循环——Agent 有自己的行动能力，不只是对话能力。</span><span data-en="">No. A chatbot only answers; an Agent also executes: calling tools, looking up materials, writing files, looping until completion. The difference is the execution loop — an Agent has its own action ability, not just conversation ability.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">模型自己会执行工具调用。</span><span data-en="">The model executes tool calls by itself.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不会。模型只输出结构化调用意图（工具名 + 参数），由你的程序执行后把结果喂回。模型本身不执行任何东西——执行权在你的程序手里，这也是安全边界。</span><span data-en="">No. The model only outputs a structured call intent (tool name + parameters); your program executes and feeds back the result. The model itself executes nothing — execution power is in your program, which is also the security boundary.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">Agent 循环到完成就行，不用设上限。</span><span data-en="">The Agent can loop until completion — no need for limits.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不行。没有上限的 Agent 会无限循环烧钱（任务卡住时尤其危险）。终止四条件必须有：最大轮数（如 10 轮）、连续失败熔断（如 3 次）、用户叫停、任务完成。</span><span data-en="">No. An Agent without limits will loop infinitely and burn money (especially dangerous when the task is stuck). Four termination conditions are mandatory: maximum rounds (e.g., 10), consecutive failure circuit breaking (e.g., 3), user stop, task completion.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Planning and tools: decompose tasks into verifiable steps (ReAct flexible / Plan-and-Solve stable), define tools clearly (name/parameters/return), call loop (intent → execution → feed back).</li><li>Memory and termination: memory stores task state and intermediate results (cross-round reuse), four termination conditions (completion/maximum rounds/consecutive failure circuit breaking/user stop) — prevent infinite loops burning money.</li><li>Permission: what a tool can touch (read/write/spend) is tiered authorized — reading needs approval, writing needs approval, deleting needs confirmation; the bigger the scope, the easier accidents happen.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%99%BA%E8%83%BD%E4%BD%93%20-%20Agent/"><span data-zh="">词条：智能体 - Agent</span><span data-en="">Term: Agent</span></a></li><li><a href="https://learn.specul.com/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/"><span data-zh="">词条：工具调用</span><span data-en="">Term: Tool calling</span></a></li><li><a href="https://learn.specul.com/term/Agent%20Memory/"><span data-zh="">词条：Agent Memory</span><span data-en="">Term: Agent memory</span></a></li><li><a href="https://learn.specul.com/term/%E6%9D%83%E9%99%90/"><span data-zh="">词条：权限</span><span data-en="">Term: Permission</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2210.03629" rel="noopener"><span data-zh="">ReAct: Synergizing Reasoning and Acting in Language Models</span><span data-en="">ReAct: Synergizing Reasoning and Acting in Language Models</span></a><small>arXiv:2210.03629 · 论文</small></li><li><a href="https://docs.anthropic.com/en/build-with-claude/tool-use" rel="noopener"><span data-zh="">Anthropic Agent 构建指南（工具调用参考）</span><span data-en="">Anthropic agent building guide</span></a><small>Anthropic · 官方文档</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../rag-full-chain/"><span>← Previous</span><b>RAG full chain: chunking, retrieval, reranking, evaluation</b></a>
-    <a class="next" href="../mcp-and-tool-ecosystem/"><span>Next →</span><b>MCP and tool ecosystem: safe tool integration</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">会规划与工具：任务分解成可验证步骤、工具定义清晰（名称/参数/返回）、调用循环（意图 → 执行 → 喂回）。</span><span data-en="">Plan and use tools: decompose tasks into verifiable steps, define tools clearly (name/parameters/return), call loop (intent → execution → feed back).</span></li><li><span data-zh="">懂记忆与终止：记忆存任务状态与中间结果（跨轮复用）、终止要有上限（最大轮数 + 熔断 + 叫停）——防无限循环烧钱。</span><span data-en="">Understand memory and termination: memory stores task state and intermediate results (cross-round reuse), termination must have limits (maximum rounds plus circuit breaking plus stop) — prevent infinite loops burning money.</span></li><li><span data-zh="">会走开发清单：规划/工具/记忆/终止/权限五大件，每件有关键决策点。</span><span data-en="">Walk the development checklist: planning/tools/memory/termination/permission — five major items, each with key decision points.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E6%99%BA%E8%83%BD%E4%BD%93%20-%20Agent/" rel="noopener"><span data-zh="">智能体 - Agent</span><span data-en="">Agent</span></a><small><span data-zh="">给模型配上目标、工具和循环，让它自主执行多步骤任务——不止回答，还能动手。</span><span data-en="">Equipping the model with goals, tools, and a loop to autonomously execute multi-step tasks — not just answering, but acting.</span></small></li><li><a href="https://learn.specul.com/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/" rel="noopener"><span data-zh="">工具调用</span><span data-en="">Tool calling</span></a><small><span data-zh="">模型输出结构化调用意图，程序执行后把结果喂回——模型本身不执行任何东西。</span><span data-en="">The model outputs a structured call intent; the program executes and feeds back the result — the model itself executes nothing.</span></small></li><li><a href="https://learn.specul.com/term/Agent%20Memory/" rel="noopener"><span data-zh="">Agent Memory</span><span data-en="">Agent memory</span></a><small><span data-zh="">让 Agent 跨会话保留经历、事实和做法——需要时能检索、更新、遗忘。</span><span data-en="">Letting the Agent retain experiences, facts, and practices across sessions — retrievable, updatable, and forgettable when needed.</span></small></li><li><a href="https://learn.specul.com/term/%E6%9D%83%E9%99%90/" rel="noopener"><span data-zh="">权限</span><span data-en="">Permission</span></a><small><span data-zh="">决定工具能碰你的哪些东西：读文件、改代码、发请求、花钱——分级授权。</span><span data-en="">Deciding what a tool can touch: reading files, changing code, sending requests, spending money — tiered authorization.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">让模型自己动手</span><span data-en="">Making the model act by itself</span></a><a href="#s1"><i>02</i><span data-zh="">规划：任务分解</span><span data-en="">Planning: task decomposition</span></a><a href="#s2"><i>03</i><span data-zh="">动手：调用循环演示</span><span data-en="">Hands-on: call loop demo</span></a><a href="#s3"><i>04</i><span data-zh="">工具：意图与执行分离</span><span data-en="">Tools: intent and execution separated</span></a><a href="#s4"><i>05</i><span data-zh="">记忆与终止：安全阀</span><span data-en="">Memory and termination: safety valve</span></a><a href="#s5"><i>06</i><span data-zh="">收束：结论与挂接</span><span data-en="">Wrap-up: conclusion and connections</span></a></div>
-      <button class="mark-btn" type="button" data-mark="B3">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A demo diagram: planning three steps, call loop three rounds (get_weather → send_alert → done), three memory items</p><code>Hands-on demo: call loop completed in three rounds — intent → execution → feed back</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> Tools: intent and execution separated</h2></header>
+<div class="ch-body"><p>Tools: the model decides to call, the program executes. Key cognition: the model itself executes nothing — it only outputs a structured call intent (tool name + parameters), which your program executes and feeds back the result. Tool definitions must be clear: name (get_weather), parameters (city name), return (weather string) — vague definitions make the model call wrong. Tool execution must have logs: who called what when and what was returned. On tools: tools must have a single responsibility — one tool does one thing only (checking weather checks weather, sending reminders sends reminders). Multi-function tools (weather + reminder + ordering) have vague definitions and the model easily calls wrong. On tools: tool discovery — the Agent automatically lists available tools at startup (name/description/parameters), and the model selects by the list. Tool list management is the infrastructure of the tool ecosystem. On tools: least privilege of tools — the weather tool does not need file-write permission, the reminder tool does not need database-read permission. Minimize authorization by task; the impact scope of accidents is minimized.</p><p>The connection with the B4 MCP: MCP covers standard interfaces for tools — the tools in this lesson are single-point integration, MCP is the standard ecosystem. Learn single-point tools first (this lesson), then the standard ecosystem (next lesson); a progressive relationship. This echoes the L2-03 API calling: the API lesson covers response unpacking — tool calling is also unpacking: the call intent output by the model is JSON; the program parses out the tool name and parameters before executing. JSON parsing is a basic skill of tool calling. On tool calling: parameter validation — parameters passed by the model must be checked (does the city name exist, is the amount positive); bad parameters are rejected directly.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A separation diagram: the model outputs call intent → the program executes → result fed back + three tool definition elements</p><code>Key cognition of tools: the model only outputs intent, the program executes — vague definitions call wrong</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> Memory and termination: safety valve</h2></header>
+<div class="ch-body"><p>Memory and termination: memory stores task state plus intermediate results — the next round continues using them, no need to start from zero (demo: task/weather/decision three memory items). Four termination conditions: ① task completion (normal termination); ② maximum rounds (e.g., 10, forced termination to prevent infinite loops); ③ consecutive failures (e.g., 3 tool errors, circuit-breaking termination); ④ user stop (immediate termination). Termination conditions are the safety valve of Agents — an Agent without limits will loop infinitely and burn money. On layering of memory: short-term memory (intermediate results of the current task, discarded when the task ends) and long-term memory (user preferences and facts across tasks, persisted). The two layers serve different purposes: short-term prevents repeated computation, long-term personalizes. Cross-reference with the L5-13 distillation: the distillation lesson covers large models teaching small models — memory is also knowledge transfer: passing the experience of the previous round to the next (no relearning). Memory is the experience-transfer mechanism of an Agent. On termination: the round limit is not guesswork — set by task complexity: simple Q&amp;A 3 rounds, medium tasks 10 rounds, complex tasks 20 rounds. A limit too loose burns money, too tight fails to complete; tier by type.</p><p>This pairs with the L4-15 serving: the serving lesson covers queues and rate limiting to keep the baseline — termination conditions are the baseline on the Agent side: round limits prevent resource exhaustion, circuit breaking prevents error amplification. Security thinking runs through the development line. See also the L6-07 risk checklist: the risk checklist lesson covers exit mechanisms — termination conditions are the exit mechanisms of Agents: round limits, circuit breaking, and stop are all plans for how to stop. Risk thinking runs through Agent development. The Feynman check: after learning, explain this lesson to someone who has never touched it (even to the air) — if they understand you truly understand; where you stumble yourself is where understanding leaks.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A safety-valve diagram: memory (task/weather/decision) + four termination conditions (completion/limit/circuit breaking/stop)</p><code>Four termination conditions: completion/limit/circuit breaking/stop — an Agent without limits burns money infinitely</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: conclusion and connections</h2></header>
+<div class="ch-body"><p>Conclusion: Agent development = planning (task decomposition, every step verifiable) + tools (intent → execution → feed back, clear definitions) + memory (state reused across rounds) + termination (completion/limit/circuit breaking/stop) + permission (tiered authorization). With all five parts complete, an Agent is both strong and stable. The deep value of the conclusion: Agent development turns model capability into product capability — no matter how strong the model, without planning, tools, memory, termination, and permission, it is just a chatting model. Engineering is the bridge from Agent demo to product. The conclusion also has an ecosystem perspective: Agent development is not an isolated skill — planning relies on model reasoning, tools rely on ecosystem standards (MCP), memory relies on storage solutions, termination relies on engineering discipline. The four parts string together the three layers of model, ecosystem, and engineering. The conclusion also has a maturity perspective: Agent development has steps from simple to complex — single tool single task (beginner) → multiple tools multiple tasks (advanced) → multi-Agent collaboration (expert). Each level adds complexity on the previous level; do not start with multi-Agent.</p><p>Connections: the A7 coding lesson (coding agent application), the B4 MCP lesson (tool standard ecosystem), the L4-15 serving lesson (baseline thinking). The next lesson B4 MCP and tool ecosystem: safe tool integration — standard interfaces and trust boundaries. On the connections: string B3 with the B2 RAG lesson — RAG is answering with materials, an Agent is doing tasks with tools; Agentic RAG (the model decides retrieval itself) is the combination point of the two, an advanced direction. Do a minimal Agent hands-on: define two tools, write the call loop, add a round limit — run the minimal loop through before talking about complex tasks.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A conclusion diagram: planning + tools + memory + termination + permission — five major parts, complete for strong and stable</p><code>Conclusion: five parts complete; connections: A7 coding, B4 MCP, L4-15 serving</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× An Agent is just a smarter chatbot.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. A chatbot only answers; an Agent also executes: calling tools, looking up materials, writing files, looping until completion. The difference is the execution loop — an Agent has its own action ability, not just conversation ability.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The model executes tool calls by itself.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. The model only outputs a structured call intent (tool name + parameters); your program executes and feeds back the result. The model itself executes nothing — execution power is in your program, which is also the security boundary.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The Agent can loop until completion — no need for limits.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. An Agent without limits will loop infinitely and burn money (especially dangerous when the task is stuck). Four termination conditions are mandatory: maximum rounds (e.g., 10), consecutive failure circuit breaking (e.g., 3), user stop, task completion.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>规划与工具：任务分解成可验证步骤（ReAct 灵活 / Plan-and-Solve 稳定）、工具定义清晰（名称/参数/返回）、调用循环（意图 → 执行 → 喂回）。</li><li>记忆与终止：记忆存任务状态与中间结果（跨轮复用）、终止四条件（完成/最大轮数/连续失败熔断/用户叫停）——防无限循环烧钱。</li><li>权限：工具能碰什么（读/写/花钱）分级授权——读要批准、写要批准、删要确认，范围越大越容易出事。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%99%BA%E8%83%BD%E4%BD%93%20-%20Agent/">Term: Agent</a></li><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/">Term: Tool calling</a></li><li><a href="https://learn.specul.com/en/term/Agent%20Memory/">Term: Agent memory</a></li><li><a href="https://learn.specul.com/en/term/%E6%9D%83%E9%99%90/">Term: Permission</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2210.03629" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models</a><small>arXiv:2210.03629 · 论文</small></li><li><a href="https://docs.anthropic.com/en/build-with-claude/tool-use" rel="noopener">Anthropic agent building guide</a><small>Anthropic · 官方文档</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/rag-full-chain/"><span>← 上一课</span><b>RAG 全链路：切分、检索、重排、评估</b></a>
+<a class="next" href="/en/course/mcp-and-tool-ecosystem/"><span>下一课 →</span><b>MCP 与工具生态：工具安全接入</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Plan and use tools: decompose tasks into verifiable steps, define tools clearly (name/parameters/return), call loop (intent → execution → feed back).</li><li>Understand memory and termination: memory stores task state and intermediate results (cross-round reuse), termination must have limits (maximum rounds plus circuit breaking plus stop) — prevent infinite loops burning money.</li><li>Walk the development checklist: planning/tools/memory/termination/permission — five major items, each with key decision points.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%99%BA%E8%83%BD%E4%BD%93%20-%20Agent/" rel="noopener">Agent</a><small>Equipping the model with goals, tools, and a loop to autonomously execute multi-step tasks — not just answering, but acting.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/" rel="noopener">Tool calling</a><small>The model outputs a structured call intent; the program executes and feeds back the result — the model itself executes nothing.</small></li><li><a href="https://learn.specul.com/en/term/Agent%20Memory/" rel="noopener">Agent memory</a><small>Letting the Agent retain experiences, facts, and practices across sessions — retrievable, updatable, and forgettable when needed.</small></li><li><a href="https://learn.specul.com/en/term/%E6%9D%83%E9%99%90/" rel="noopener">Permission</a><small>Deciding what a tool can touch: reading files, changing code, sending requests, spending money — tiered authorization.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Making the model act by itself</a><a href="#s1"><i>02</i>Planning: task decomposition</a><a href="#s2"><i>03</i>Hands-on: call loop demo</a><a href="#s3"><i>04</i>Tools: intent and execution separated</a><a href="#s4"><i>05</i>Memory and termination: safety valve</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
+<button class="mark-btn" data-mark="B3" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -428,18 +417,17 @@ for c in checks:
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

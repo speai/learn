@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Video Generation Internals: Diffusion and Temporal Modeling | AI Course</title>
-<meta content="Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction, denoising learning as generation), a 1D toy demo live run, the four-step text-to-video pipeline (text encoding, noise initialization, iterative denoising, decode output), the cost account (frames and resolution as double levers), and the special-case relation to image generation. This is the video pole of multimodal." name="description"/>
+<title>Video Generation Internals: Diffusion and Temporal…</title>
+<meta content="Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction, denoising…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/video-generation-internals/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Video Generation Internals: Diffusion and Temporal Modeling | AI Course" property="og:title"/>
-<meta content="Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction, denoising learning as generation), a 1D toy demo live run, the four-step text-to-video pipeline (text encoding, noise initialization, iterative denoising, decode output), the cost account (frames and resolution as double levers), and the special-case relation to image generation. This is the video pole of multimodal." property="og:description"/>
+<meta content="Video Generation Internals: Diffusion and Temporal…" property="og:title"/>
+<meta content="Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction, denoising…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/video-generation-internals/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/video-generation-internals/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/video-generation-internals/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/video-generation-internals/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Video Generation Internals: Diffusion and Temporal…" name="twitter:title"/><meta content="Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction, denoising…" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,76 +181,71 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-  <section class="course-hero">
-    <div class="kicker">L5-21 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-    <h1><span data-zh="">视频生成原理：扩散与时序建模</span><span data-en="">Video Generation Internals: Diffusion and Temporal Modeling</span></h1>
-    <p class="deck"><span data-zh="">文生视频为什么难——一帧图像乘以时间一致性。扩散模型直觉（加噪可逆破坏、去噪学习生成）、一维玩具演示实跑、文生视频管线四步（文本编码/噪声初始化/迭代去噪/解码输出）、成本账（帧数与分辨率双杠杆）、与图像生成的特例关系。这是多模态的视频一极。</span><span data-en="">Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction, denoising learning as generation), a 1D toy demo live run, the four-step text-to-video pipeline (text encoding, noise initialization, iterative denoising, decode output), the cost account (frames and resolution as double levers), and the special-case relation to image generation. This is the video pole of multimodal.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>20</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">开篇课：视频是图像乘以时间</span><span data-en="">Opening: Video is Images Times Time</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">视频生成课讲一个难度真相：文生视频为什么难——因为视频是一帧图像乘以时间。图像生成只要单帧好看；视频生成要让 T 帧（16 帧起）不仅每帧好看，还要帧与帧之间一致——同一只猫走过画面不能每帧换一只猫，同一个背景不能每帧变样。时间一致性是视频生成独有的难题，也是成本高于图像一个数量级的原因。这一课拆三件事：扩散模型直觉（图像与视频共同的生成机制）、视频生成的三维度合成、管线与成本。这一段的动作：回忆 L5-07 多模态接入课里视觉编码器怎么进语言模型，想想反方向（语言怎么变成视频帧）缺了哪些环节。视频生成时代背景：2024 年起文生视频模型爆发（Sora、Runway、可灵、即梦等），视频生成从实验室走向产品——但成本与一致性难题仍在，原理课的价值在于看懂能力边界：什么场景视频生成真的好用、什么场景还早。</span><span data-en="">This video-generation lesson covers a difficulty truth: why is text-to-video hard — because video is one image frame times time. Image generation only needs a single frame to look good; video generation must make T frames (16 and up) not only each look good but also be consistent across frames — the same cat walking through the frame cannot become a different cat each frame, and the same background cannot change appearance each frame. Temporal consistency is the difficulty unique to video generation and the reason costs are an order of magnitude above images. This lesson unpacks three things: diffusion intuition (the generation mechanism shared by images and video), the three-dimension composition of video generation, and pipeline with cost. The action for this part: recall how the visual encoder enters the language model in the L5-07 multimodal-access lesson, and think about what the reverse direction (how language becomes video frames) is missing. On video generation: since 2024 text-to-video models exploded (Sora, Runway, Kling, Jimeng, etc.); video generation moved from lab to product — but cost and consistency challenges remain; the value of a principles lesson is seeing capability boundaries: in which scenarios video generation is really good and which are still early.</span></p><p><span data-zh="">视频生成与 L5-07 多模态接入是反方向的一对：L5-07 讲图像怎么进语言模型（理解方向，视觉编码器切块投影拼接），这一课讲语言怎么出视频（生成方向，文本条件引导扩散去噪）。理解与生成共用「视觉 token 化」思想但管线相反——理解是压缩表示进模型，生成是条件引导出表示。两个方向都懂，多模态的版图才闭环。这一段的动作：画一张双向图——左边理解（图像→编码器→token→语言模型），右边生成（语言模型→条件→扩散→帧序列），标出两方向的共同点与不同点。视频生成学习路径说明：这一课需要 L5-07 多模态接入做底（视觉 token 化思想），也欢迎 L3-14 注意力课（帧间注意力就是注意力机制的应用）。前置不够回补对应课。</span><span data-en="">Video generation and L5-07 multimodal access are an opposite-direction pair: L5-07 covers how images enter the language model (understanding direction: visual encoder chunking, projection, concatenation); this lesson covers how language exits into video (generation direction: text-condition-guided diffusion denoising). Understanding and generation share the visual-tokenization idea but with opposite pipelines — understanding compresses representations into the model; generation guides representations out under conditions. Understanding both directions closes the multimodal map. The action for this part: draw a bidirectional diagram — left understanding (image, encoder, tokens, language model), right generation (language model, condition, diffusion, frame sequence); mark commonalities and differences of the two directions. On learning-path note for video generation: this lesson needs L5-07 multimodal access as foundation (visual-tokenization idea); the L3-14 attention lesson is also welcome (inter-frame attention is an application of the attention mechanism). Insufficient prerequisites mean going back to the corresponding lesson.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">图像乘时间图：左边单帧图像（图像生成），右边帧序列带时间轴（视频生成），中间乘号标时间一致性。</span><span data-en="">An images-times-time diagram: single image frame on the left (image generation), frame sequence with timeline on the right (video generation), multiplication sign in the middle labeled temporal consistency.</span></p><code><span data-zh="">视频=图像×时间：时间一致性是视频独有的难题。</span><span data-en="">Video equals images times time: temporal consistency is the video-unique difficulty.</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☰</span> <span data-zh="">扩散模型：学会去噪的方向</span><span data-en="">Diffusion Models: Learning the Denoising Direction</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">扩散模型直觉分两半：前向（加噪）是把真实图像逐步加高斯噪声直到纯噪声——一个可逆的破坏过程，训练时用来制造「题目」（带噪图像与噪声的配对）；反向（去噪）是训练网络学习「从带噪图像预测噪声」——推理时从纯噪声出发，网络每步预测并减去一部分噪声，逐步走出图像。直觉一句话：学会把噪声拧回图像——生成等于学会去噪的方向。2020 年 Ho 等的论文把这套机制 formalize 成去噪扩散概率模型，成为图像与视频生成的主流底座。扩散调度器常识：去噪步数与每步噪声比例由调度器（scheduler）决定——步数多多噪步少则质量高成本高，步数少则快但质量降。20-50 步是常见区间，步数选择是质量与成本的日常权衡。调度器是扩散工程的调参重点。</span><span data-en="">Diffusion intuition has two halves: forward (noising) adds Gaussian noise to a real image step by step until pure noise — a reversible destruction process used in training to manufacture problems (pairs of noised images and noise); reverse (denoising) trains the network to learn predicting noise from a noised image — at inference, starting from pure noise, the network predicts and subtracts part of the noise each step, walking out to an image step by step. The intuition in one sentence: learn to twist noise back into an image — generation equals learning the denoising direction. Ho et al 2020 formalized this mechanism into denoising diffusion probabilistic models, becoming the mainstream foundation for image and video generation. Another point: denoising step count and per-step noise ratio are decided by the scheduler — more steps with less noise per step means higher quality and higher cost; fewer steps means fast but lower quality. 20-50 steps is the common range; step count is the daily trade-off between quality and cost. The scheduler is the tuning focus of diffusion engineering.</span></p><p><span data-zh="">扩散骨干演进视角：早期扩散用 UNet 做骨干（卷积堆叠加跳连），2022 年 DiT 论文证明 Transformer 可以替代 UNet 且随规模扩展更好——视频生成主流已转向 DiT 类骨干（帧间注意力天然适配 Transformer）。骨干演进的意义：扩散的「去噪网络」可以是 CNN 也可以是 Transformer，选择看任务——图像 UNet 够用，视频 DiT 更强。骨干是可换的，扩散机制是不换的。这一段的动作：回忆 L5-08 非 Transformer 路线课里 Transformer 与其他骨干的对比，想想为什么视频选了 Transformer。扩散条件注入视角：文本条件怎么进扩散网络——通过 cross-attention（交叉注意力）：去噪网络的每个位置查询文本条件向量，条件信息注入生成方向。条件注入机制与 L3-14 自注意力同族，只是查询方是图像位置、键值方是文本 token。机制同源是多模态的统一美。</span><span data-en="">On the backbone-evolution perspective of diffusion: early diffusion used UNet as backbone (stacked convolutions with skip connections); the 2022 DiT paper proved Transformer can replace UNet and scales better — video-generation mainstream has shifted to DiT-class backbones (inter-frame attention naturally fits Transformer). The meaning of backbone evolution: the diffusion denoising network can be CNN or Transformer; the choice depends on task — UNet suffices for images, DiT is stronger for video. Backbones are swappable; the diffusion mechanism is not. The action for this part: recall the Transformer-versus-other-backbone comparison in the L5-08 non-Transformer-route lesson, and think about why video chose Transformer. On the condition-injection perspective of diffusion: how does text condition enter the diffusion network — through cross-attention: each position of the denoising network queries the text-condition vectors; condition information is injected into the generation direction. The condition-injection mechanism is of the same family as L3-14 self-attention, except the querier is image positions and the key-value side is text tokens. Mechanism kinship is the unified beauty of multimodal.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">扩散两半图：前向加噪（真实图像到纯噪声，破坏箭头）与反向去噪（纯噪声到图像，生成箭头）上下对照。</span><span data-en="">A diffusion-two-halves diagram: forward noising (real image to pure noise, destruction arrow) and reverse denoising (pure noise to image, generation arrow) contrasted above and below.</span></p><code><span data-zh="">扩散两半：前向加噪可逆破坏、反向去噪学习生成。</span><span data-en="">Diffusion halves: forward noising reversible destruction; reverse denoising learns generation.</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> <span data-zh="">动手：一维扩散去噪演示</span><span data-en="">Hands-On: 1D Diffusion Denoising Demo</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">动手环节跑一维扩散去噪演示：numpy 生成 64 点正弦信号（固定种子 3）作为「真实图像」，前向加噪 20 步（噪声递减模拟退火调度）得到带噪信号，再做一步去噪（教学简化：减去预测噪声的 90%），MSE 从加噪水平降到 0.0079——亲眼看见「去噪方向」把信号拧回来。真实扩散是多步迭代（每步去一部分噪），这里一步演示机制本质：网络学的是噪声方向，不是图像本身。动手环节的演示维度扩展思考：一维信号的去噪直观，真实图像是三维（高宽通道）加时间维——维度升高机制不变，只是「噪声方向」的学习更难（参数更多数据更多）。维度扩展是工程扩展不是机制改变。</span><span data-en="">Now run the 1D diffusion denoising demo: numpy generates a 64-point sine signal (fixed seed 3) as the real image; forward adds noise in 20 steps (decreasing noise simulating the annealing schedule) to get a noised signal; then one denoising step (teaching simplification: subtract 90 percent of predicted noise); MSE drops from the noised level to 0.0079 — see with your own eyes the denoising direction twisting the signal back. Real diffusion is multi-step iteration (each step removes part of the noise); here one step demonstrates the mechanism essence: the network learns the noise direction, not the image itself. On dimension-extension thought for the demo: 1D signal denoising is intuitive; real images are three-dimensional (height, width, channel) plus time — dimensions rise but the mechanism is unchanged; only learning the noise direction is harder (more parameters, more data). Dimension extension is engineering extension, not mechanism change.</span></p><p><span data-zh="">运行代码，看结果：扩散直觉、三维度、管线四步、成本账、特例关系。这一段的动作：把演示的去噪比例从 0.9 改到 0.5 再跑——去噪少了信号离真实更远（MSE 更大），亲眼看见「去噪力度」与「还原质量」的关系。真实扩散每步去噪比例由调度决定，这个参数就是调度器的核心。动手环节种子实验建议：固定种子跑三次看结果一致（可复现），换种子跑看多样性（同提示不同视频）——种子决定噪声起点，起点决定生成结果。可复现与多样性由种子统一控制，这是生成式系统的基本参数治理。改一个参数看一个规律：去噪比例与还原质量的关系，是调度器设计的直觉来源。</span><span data-en="">Run the code and see the results: diffusion intuition, three dimensions, four pipeline steps, cost account, special-case relation. The action for this part: change the denoising ratio in the demo from 0.9 to 0.5 and rerun — less denoising means the signal is farther from real (larger MSE); see with your own eyes the relation between denoising strength and restoration quality. In real diffusion the per-step denoising ratio is decided by the schedule; this parameter is the core of the scheduler. On seed experiment suggestion for the hands-on part: run three times with a fixed seed and see consistent results (reproducible); run with different seeds and see diversity (same prompt, different videos) — the seed decides the noise starting point; the starting point decides the generation result. Reproducibility and diversity are unified by seed control; this is the basic parameter governance of generative systems. Change one parameter, watch one rule: the relation between denoising ratio and restoration quality is the intuition source of scheduler design.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># === L5-21 视频生成原理：扩散与时序建模 ===
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<section class="course-hero">
+<div class="kicker">L5-21 · L4 · The LLM stack</div>
+<h1>Video Generation Internals: Diffusion and Temporal Modeling</h1>
+<p class="deck">Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction, denoising learning as generation), a 1D toy demo live run, the four-step text-to-video pipeline (text encoding, noise initialization, iterative denoising, decode output), the cost account (frames and resolution as double levers), and the special-case relation to image generation. This is the video pole of multimodal.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>20</b> min</span>
+<span class="meta-pill">L4 · The LLM stack</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Opening: Video is Images Times Time</h2></header>
+<div class="ch-body"><p>This video-generation lesson covers a difficulty truth: why is text-to-video hard — because video is one image frame times time. Image generation only needs a single frame to look good; video generation must make T frames (16 and up) not only each look good but also be consistent across frames — the same cat walking through the frame cannot become a different cat each frame, and the same background cannot change appearance each frame. Temporal consistency is the difficulty unique to video generation and the reason costs are an order of magnitude above images. This lesson unpacks three things: diffusion intuition (the generation mechanism shared by images and video), the three-dimension composition of video generation, and pipeline with cost. The action for this part: recall how the visual encoder enters the language model in the L5-07 multimodal-access lesson, and think about what the reverse direction (how language becomes video frames) is missing. On video generation: since 2024 text-to-video models exploded (Sora, Runway, Kling, Jimeng, etc.); video generation moved from lab to product — but cost and consistency challenges remain; the value of a principles lesson is seeing capability boundaries: in which scenarios video generation is really good and which are still early.</p><p>Video generation and L5-07 multimodal access are an opposite-direction pair: L5-07 covers how images enter the language model (understanding direction: visual encoder chunking, projection, concatenation); this lesson covers how language exits into video (generation direction: text-condition-guided diffusion denoising). Understanding and generation share the visual-tokenization idea but with opposite pipelines — understanding compresses representations into the model; generation guides representations out under conditions. Understanding both directions closes the multimodal map. The action for this part: draw a bidirectional diagram — left understanding (image, encoder, tokens, language model), right generation (language model, condition, diffusion, frame sequence); mark commonalities and differences of the two directions. On learning-path note for video generation: this lesson needs L5-07 multimodal access as foundation (visual-tokenization idea); the L3-14 attention lesson is also welcome (inter-frame attention is an application of the attention mechanism). Insufficient prerequisites mean going back to the corresponding lesson.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>An images-times-time diagram: single image frame on the left (image generation), frame sequence with timeline on the right (video generation), multiplication sign in the middle labeled temporal consistency.</p><code>Video equals images times time: temporal consistency is the video-unique difficulty.</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☰</span> Diffusion Models: Learning the Denoising Direction</h2></header>
+<div class="ch-body"><p>Diffusion intuition has two halves: forward (noising) adds Gaussian noise to a real image step by step until pure noise — a reversible destruction process used in training to manufacture problems (pairs of noised images and noise); reverse (denoising) trains the network to learn predicting noise from a noised image — at inference, starting from pure noise, the network predicts and subtracts part of the noise each step, walking out to an image step by step. The intuition in one sentence: learn to twist noise back into an image — generation equals learning the denoising direction. Ho et al 2020 formalized this mechanism into denoising diffusion probabilistic models, becoming the mainstream foundation for image and video generation. Another point: denoising step count and per-step noise ratio are decided by the scheduler — more steps with less noise per step means higher quality and higher cost; fewer steps means fast but lower quality. 20-50 steps is the common range; step count is the daily trade-off between quality and cost. The scheduler is the tuning focus of diffusion engineering.</p><p>On the backbone-evolution perspective of diffusion: early diffusion used UNet as backbone (stacked convolutions with skip connections); the 2022 DiT paper proved Transformer can replace UNet and scales better — video-generation mainstream has shifted to DiT-class backbones (inter-frame attention naturally fits Transformer). The meaning of backbone evolution: the diffusion denoising network can be CNN or Transformer; the choice depends on task — UNet suffices for images, DiT is stronger for video. Backbones are swappable; the diffusion mechanism is not. The action for this part: recall the Transformer-versus-other-backbone comparison in the L5-08 non-Transformer-route lesson, and think about why video chose Transformer. On the condition-injection perspective of diffusion: how does text condition enter the diffusion network — through cross-attention: each position of the denoising network queries the text-condition vectors; condition information is injected into the generation direction. The condition-injection mechanism is of the same family as L3-14 self-attention, except the querier is image positions and the key-value side is text tokens. Mechanism kinship is the unified beauty of multimodal.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A diffusion-two-halves diagram: forward noising (real image to pure noise, destruction arrow) and reverse denoising (pure noise to image, generation arrow) contrasted above and below.</p><code>Diffusion halves: forward noising reversible destruction; reverse denoising learns generation.</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: 1D Diffusion Denoising Demo</h2></header>
+<div class="ch-body"><p>Now run the 1D diffusion denoising demo: numpy generates a 64-point sine signal (fixed seed 3) as the real image; forward adds noise in 20 steps (decreasing noise simulating the annealing schedule) to get a noised signal; then one denoising step (teaching simplification: subtract 90 percent of predicted noise); MSE drops from the noised level to 0.0079 — see with your own eyes the denoising direction twisting the signal back. Real diffusion is multi-step iteration (each step removes part of the noise); here one step demonstrates the mechanism essence: the network learns the noise direction, not the image itself. On dimension-extension thought for the demo: 1D signal denoising is intuitive; real images are three-dimensional (height, width, channel) plus time — dimensions rise but the mechanism is unchanged; only learning the noise direction is harder (more parameters, more data). Dimension extension is engineering extension, not mechanism change.</p><p>Run the code and see the results: diffusion intuition, three dimensions, four pipeline steps, cost account, special-case relation. The action for this part: change the denoising ratio in the demo from 0.9 to 0.5 and rerun — less denoising means the signal is farther from real (larger MSE); see with your own eyes the relation between denoising strength and restoration quality. In real diffusion the per-step denoising ratio is decided by the schedule; this parameter is the core of the scheduler. On seed experiment suggestion for the hands-on part: run three times with a fixed seed and see consistent results (reproducible); run with different seeds and see diversity (same prompt, different videos) — the seed decides the noise starting point; the starting point decides the generation result. Reproducibility and diversity are unified by seed control; this is the basic parameter governance of generative systems. Change one parameter, watch one rule: the relation between denoising ratio and restoration quality is the intuition source of scheduler design.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === L5-21 视频生成原理：扩散与时序建模 ===
 # 场景：文生视频为什么难——一帧图像 × 时间一致性
 
 # 1) 扩散模型直觉（模拟）
-print(&quot;=== 扩散模型直觉 ===&quot;)
+print("=== 扩散模型直觉 ===")
 diff = [
-    (&quot;前向（加噪）&quot;, &quot;把真实图像逐步加高斯噪声直到纯噪声——可逆的破坏过程&quot;),
-    (&quot;反向（去噪）&quot;, &quot;训练网络学习「从噪声图像预测噪声」——推理时从纯噪声逐步去噪生成图像&quot;),
-    (&quot;直觉&quot;, &quot;学会把噪声「拧」回图像——生成=学会去噪的方向&quot;),
+    ("前向（加噪）", "把真实图像逐步加高斯噪声直到纯噪声——可逆的破坏过程"),
+    ("反向（去噪）", "训练网络学习「从噪声图像预测噪声」——推理时从纯噪声逐步去噪生成图像"),
+    ("直觉", "学会把噪声「拧」回图像——生成=学会去噪的方向"),
 ]
 for s in diff:
-    print(f&quot;  {s[0]}: {s[1]}&quot;)
+    print(f"  {s[0]}: {s[1]}")
 
 # 2) 玩具演示：一维扩散去噪（numpy，固定种子）
-print(&quot;\n=== 玩具演示：一维信号扩散去噪 ===&quot;)
+print("\n=== 玩具演示：一维信号扩散去噪 ===")
 import numpy as np
 np.random.seed(3)
 # 真实信号：平滑正弦
@@ -262,50 +256,50 @@ T = 20
 noisy = clean.copy()
 for i in range(T):
     noisy = noisy + np.random.randn(64) * 0.3 * (1 - i / T)  # 噪声递减模拟退火调度
-print(&quot;  真实信号前 5:&quot;, [round(float(v), 2) for v in clean[:5]])
-print(&quot;  加噪后前 5:&quot;, [round(float(v), 2) for v in noisy[:5]])
+print("  真实信号前 5:", [round(float(v), 2) for v in clean[:5]])
+print("  加噪后前 5:", [round(float(v), 2) for v in noisy[:5]])
 # 反向：一步去噪演示（教学简化：从加噪信号减去预测噪声）
 pred_noise = noisy - clean  # 教学简化：真实网络学这个预测
 denoised = noisy - pred_noise * 0.9  # 去 90%
-print(&quot;  去噪后前 5:&quot;, [round(float(v), 2) for v in denoised[:5]])
+print("  去噪后前 5:", [round(float(v), 2) for v in denoised[:5]])
 err = np.mean((denoised - clean) ** 2)
-print(f&quot;  去噪后 MSE: {err:.4f}（越小越接近真实）&quot;)
-print(&quot;  要点：真实扩散是多步迭代去噪；这里一步演示机制——网络学的是「噪声方向」&quot;)
+print(f"  去噪后 MSE: {err:.4f}（越小越接近真实）")
+print("  要点：真实扩散是多步迭代去噪；这里一步演示机制——网络学的是「噪声方向」")
 
 # 3) 视频 = 图像 × 时间（模拟）
-print(&quot;\n=== 视频 = 图像 × 时间 ===&quot;)
+print("\n=== 视频 = 图像 × 时间 ===")
 vid = [
-    (&quot;空间维度&quot;, &quot;每帧是图像（H×W×3），扩散在帧内做&quot;),
-    (&quot;时间维度&quot;, &quot;帧序列要时间一致——同一物体跨帧不能突变（帧间注意力）&quot;),
-    (&quot;条件&quot;, &quot;文本提示经文本编码器注入——每帧每步都受条件引导&quot;),
+    ("空间维度", "每帧是图像（H×W×3），扩散在帧内做"),
+    ("时间维度", "帧序列要时间一致——同一物体跨帧不能突变（帧间注意力）"),
+    ("条件", "文本提示经文本编码器注入——每帧每步都受条件引导"),
 ]
 for s in vid:
-    print(f&quot;  {s[0]}: {s[1]}&quot;)
+    print(f"  {s[0]}: {s[1]}")
 
 # 4) 文生视频管线（模拟）
-print(&quot;\n=== 文生视频管线 ===&quot;)
+print("\n=== 文生视频管线 ===")
 pipe = [
-    (&quot;① 文本编码&quot;, &quot;提示词 → 文本编码器（如 T5/CLIP）→ 条件向量&quot;),
-    (&quot;② 噪声初始化&quot;, &quot;随机噪声视频张量（T 帧 × H × W × 3）&quot;),
-    (&quot;③ 迭代去噪&quot;, &quot;UNet/DiT 每步去噪，帧间注意力保时间一致，文本条件引导方向&quot;),
-    (&quot;④ 解码输出&quot;, &quot; latent → 像素帧序列 → 视频文件&quot;),
+    ("① 文本编码", "提示词 → 文本编码器（如 T5/CLIP）→ 条件向量"),
+    ("② 噪声初始化", "随机噪声视频张量（T 帧 × H × W × 3）"),
+    ("③ 迭代去噪", "UNet/DiT 每步去噪，帧间注意力保时间一致，文本条件引导方向"),
+    ("④ 解码输出", " latent → 像素帧序列 → 视频文件"),
 ]
 for s in pipe:
-    print(f&quot;  {s[0]}: {s[1]}&quot;)
+    print(f"  {s[0]}: {s[1]}")
 
 # 5) 成本账（模拟）
-print(&quot;\n=== 视频生成成本账 ===&quot;)
-print(&quot;  图像生成：50 步去噪 × 单帧 ≈ 基准成本 1&quot;)
-print(&quot;  视频生成：50 步 × T 帧（如 16 帧）× 帧间注意力开销 ≈ 成本 10-30&quot;)
-print(&quot;  帧数与分辨率是成本双杠杆：16 帧 480p 与 64 帧 1080p 差一个数量级&quot;)
+print("\n=== 视频生成成本账 ===")
+print("  图像生成：50 步去噪 × 单帧 ≈ 基准成本 1")
+print("  视频生成：50 步 × T 帧（如 16 帧）× 帧间注意力开销 ≈ 成本 10-30")
+print("  帧数与分辨率是成本双杠杆：16 帧 480p 与 64 帧 1080p 差一个数量级")
 
 # 6) 与图像生成的关系（模拟）
-print(&quot;\n=== 与图像生成的关系 ===&quot;)
-print(&quot;  图像扩散 = 视频扩散的特例（T=1 帧）&quot;)
-print(&quot;  视频扩散 = 图像扩散 + 时间维度 + 帧间一致性约束&quot;)
-print(&quot;  学会图像扩散，视频只差「时间一致性」这一课&quot;)
+print("\n=== 与图像生成的关系 ===")
+print("  图像扩散 = 视频扩散的特例（T=1 帧）")
+print("  视频扩散 = 图像扩散 + 时间维度 + 帧间一致性约束")
+print("  学会图像扩散，视频只差「时间一致性」这一课")
 
-print(&quot;\n完成！扩散=学会去噪方向；视频=图像×时间；帧间注意力保一致。&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 扩散模型直觉 ===
+print("\n完成！扩散=学会去噪方向；视频=图像×时间；帧间注意力保一致。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 扩散模型直觉 ===
   前向（加噪）: 把真实图像逐步加高斯噪声直到纯噪声——可逆的破坏过程
   反向（去噪）: 训练网络学习「从噪声图像预测噪声」——推理时从纯噪声逐步去噪生成图像
   直觉: 学会把噪声「拧」回图像——生成=学会去噪的方向
@@ -339,61 +333,56 @@ print(&quot;\n完成！扩散=学会去噪方向；视频=图像×时间；帧�
   学会图像扩散，视频只差「时间一致性」这一课
 
 完成！扩散=学会去噪方向；视频=图像×时间；帧间注意力保一致。</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">玩具演示图：正弦信号→加噪→一步去噪三列对比，MSE 0.0079 标注。</span><span data-en="">A toy-demo diagram: sine signal, noised, one-step denoised as three columns, MSE 0.0079 labeled.</span></p><code><span data-zh="">玩具演示：正弦→加噪→去噪，MSE 降到 0.0079——去噪方向拧回信号。</span><span data-en="">Toy demo: sine, noised, denoised; MSE drops to 0.0079 — the denoising direction twists the signal back.</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">文生视频管线四步</span><span data-en="">Four Steps of the Text-to-Video Pipeline</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">文生视频管线四步：① 文本编码——提示词经文本编码器（T5 或 CLIP 类）变成条件向量，条件向量在后续每步去噪中引导方向；② 噪声初始化——随机噪声视频张量（T 帧乘 H 乘 W 乘 3），这是生成的起点；③ 迭代去噪——UNet 或 DiT 骨干每步预测噪声并减去，帧间注意力让相邻帧互相看见保时间一致，文本条件每步注入引导方向，通常 20-50 步；④ 解码输出——latent 表示解码成像素帧序列，编码成视频文件。四步里第③步是核心：去噪质量决定视频质量。管线四步潜空间细节：实际视频生成多在 latent 空间做（先 VAE 压缩到小 latent 再扩散，最后 VAE 解码回像素）——latent 空间扩散比像素空间快一个数量级（维度小几十倍）。VAE 压缩是扩散落地的关键工程：先压缩再扩散是主流管线形态。</span><span data-en="">Four steps of the text-to-video pipeline: one, text encoding — the prompt becomes condition vectors through a text encoder (T5 or CLIP class); condition vectors guide direction in every subsequent denoising step. Two, noise initialization — a random noise video tensor (T frames times H times W times 3), the starting point of generation. Three, iterative denoising — a UNet or DiT backbone predicts and subtracts noise each step; inter-frame attention lets adjacent frames see each other for temporal consistency; the text condition is injected each step for guidance, usually 20-50 steps. Four, decode output — latent representations decode into pixel frame sequences, encoded into video files. Of the four steps, step three is the core: denoising quality decides video quality. On latent-space detail for four pipeline steps: real video generation mostly works in latent space (first VAE-compress to small latents then diffuse, finally VAE-decode back to pixels) — latent-space diffusion is an order of magnitude faster than pixel-space (dimensions dozens of times smaller). VAE compression is the key engineering of diffusion landing: compress first then diffuse is the mainstream pipeline form.</span></p><p><span data-zh="">管线帧间注意力细节：帧间注意力让每一帧在处理时能「看见」其他帧的对应位置——第 5 帧的猫与第 6 帧的猫在注意力里互相参照，位置移动被学成平滑轨迹。没有帧间注意力就是逐帧独立生成，闪烁抖动不可避免。帧间注意力是视频生成区别于图像生成的核心技术，也是成本开销的主要来源（注意力计算量随帧数平方增长）。这一段的动作：估算一下 16 帧视频的帧间注意力计算量是单帧的多少倍（提示：不是 16 倍，是接近 16 倍平方关系里的一部分）。管线CFG 细节：classifier-free guidance（无分类器引导）是文本遵循度的关键参数——guidance scale 越大视频越贴提示词但多样性降，越小越自由但可能跑题。3-12 是常见区间，提示词遵循与创意的权衡旋钮。CFG 是扩散生成的标配参数。</span><span data-en="">On inter-frame-attention detail for the pipeline: inter-frame attention lets each frame see the corresponding positions of other frames while processing — the cat in frame 5 and the cat in frame 6 reference each other in attention; position movement is learned as a smooth trajectory. Without inter-frame attention, frames are generated independently and flicker plus jitter is unavoidable. Inter-frame attention is the core technology distinguishing video generation from image generation and the main source of cost overhead (attention computation grows with the square of frame count). The action for this part: estimate how many times the inter-frame attention computation of a 16-frame video is versus a single frame (hint: not 16 times; part of the near-square relation of 16). On CFG detail for the pipeline: classifier-free guidance is the key parameter of prompt adherence — larger guidance scale means the video sticks closer to the prompt but diversity drops; smaller means freer but may drift off topic. 3-12 is the common range; the trade-off knob between prompt adherence and creativity. CFG is a standard parameter of diffusion generation.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">管线四步图：文本编码→噪声初始化→迭代去噪→解码输出四节点链，第③步帧间注意力高亮。</span><span data-en="">A four-step pipeline diagram: text encoding, noise initialization, iterative denoising, decode output chained; step three inter-frame attention highlighted.</span></p><code><span data-zh="">管线四步：文本编码、噪声初始化、迭代去噪、解码——帧间注意力是核心。</span><span data-en="">Four steps: text encoding, noise init, iterative denoising, decode — inter-frame attention is the core.</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">成本账与图像生成的关系</span><span data-en="">Cost Account and Relation to Image Generation</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">成本账：图像生成 50 步去噪单帧是基准成本 1；视频生成 50 步乘 T 帧（16 帧起）乘帧间注意力开销，成本约 10-30 倍。帧数与分辨率是成本双杠杆：16 帧 480p 与 64 帧 1080p 成本差一个数量级（帧数 4 倍乘分辨率 5 倍乘注意力开销）。成本控制第一抓手：先降帧数与分辨率跑通管线，再按需升档。按图像成本估视频预算会严重低估——这是选型与预算的常见坑。成本账推理优化视角：步数蒸馏（把 50 步蒸馏成 4-8 步）是主流降本手段——蒸馏后质量略降但速度快十倍。帧数与分辨率降档加步数蒸馏组合，视频生成成本可以压到图像生成的 3-5 倍。成本优化是视频生成产品化的主战场。</span><span data-en="">Cost account: image generation 50 denoising steps on one frame is baseline cost 1; video generation 50 steps times T frames (16 and up) times inter-frame attention overhead costs about 10-30 times. Frames and resolution are cost double levers: 16-frame 480p versus 64-frame 1080p differs by an order of magnitude (frames 4 times times resolution 5 times times attention overhead). The first handle of cost control: lower frames and resolution to run the pipeline through, then upgrade on demand. Budgeting video by image cost severely underestimates — a common pitfall in selection and budgeting. On the inference-optimization perspective of the cost account: step distillation (distilling 50 steps into 4-8) is the mainstream cost-reduction means — after distillation quality drops slightly but speed is ten times faster. Combining frame and resolution downgrade with step distillation, video-generation cost can be compressed to 3-5 times image generation. Cost optimization is the main battlefield of video-generation productization.</span></p><p><span data-zh="">与图像生成的关系特例视角：图像扩散是视频扩散的特例（T=1 帧，帧间注意力退化为无）；视频扩散是图像扩散加时间维度加帧间一致性约束。学习路径上先懂图像扩散（单帧去噪机制简单），视频只差「时间一致性」这一课——L5-07 多模态与 A5 图像设计的应用层知识都直接可用。特例关系意味着：图像生成学扎实了，视频生成是自然延伸不是全新领域。这一段的动作：用一句话向别人解释「视频生成比图像生成难在哪」。成本账产品视角：视频生成的成本结构决定产品形态——按秒计费的生成服务、批量离线生成（避开实时成本）、关键帧生成加插值（帧数减半）。成本结构塑造产品形态：懂成本才懂视频产品为什么长这样。</span><span data-en="">On special-case perspective on the relation to image generation: image diffusion is a special case of video diffusion (T equals 1 frame; inter-frame attention degenerates to none); video diffusion is image diffusion plus the time dimension plus inter-frame consistency constraints. On the learning path, understand image diffusion first (single-frame denoising mechanism is simple); video only adds the temporal-consistency lesson — the application-layer knowledge of L5-07 multimodal and A5 image design all applies directly. The special-case relation means: with image generation solid, video generation is a natural extension, not a brand-new field. The action for this part: explain to someone in one sentence where video generation is harder than image generation. Product perspective on the cost account: the cost structure of video generation decides product forms — per-second billing generation services, batch offline generation (avoiding real-time cost), keyframe generation plus interpolation (halving frames). Cost structure shapes product form: understand cost and you understand why video products look like this.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">成本双杠杆图：帧数轴与分辨率轴构成成本平面，16 帧 480p 与 64 帧 1080p 两点标注差一个数量级。</span><span data-en="">A double-lever cost diagram: frame axis and resolution axis form a cost plane; 16-frame 480p and 64-frame 1080p marked an order of magnitude apart.</span></p><code><span data-zh="">成本账：视频是图像 10-30 倍；帧数分辨率双杠杆降档跑通再升档。</span><span data-en="">Cost account: video is 10-30 times images; frames and resolution double levers; downgrade then upgrade.</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">☰</span> <span data-zh="">收束：视频生成三原则</span><span data-en="">Wrap-Up: Three Principles of Video Generation</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">收束视频生成三原则：① 去噪方向——扩散的生成等于学会去噪方向，机制朴素效果来自规模与数据；② 时间一致性——视频生成的核心难题是帧间一致，帧间注意力是核心技术也是成本主源；③ 双杠杆成本——帧数与分辨率决定成本量级，降档跑通再升档是成本控制纪律。三原则分别管机制、难题、成本。三原则内化检验：合上课程能回答「扩散的生成机制是什么」「视频难在哪一维」「成本双杠杆是哪两个」三个为什么，三原则就内化了。答不上来回去重读扩散直觉幕。</span><span data-en="">The wrap-up gives three principles of video generation: one, denoising direction — diffusion generation equals learning the denoising direction; the mechanism is plain and the effect comes from scale and data. Two, temporal consistency — the core difficulty of video generation is inter-frame consistency; inter-frame attention is the core technology and the main cost source. Three, double-lever cost — frames and resolution decide the cost magnitude; downgrade to run through then upgrade is the cost-control discipline. The three principles manage mechanism, difficulty, and cost. On the three principles: close the course and answer what the diffusion generation mechanism is, which dimension makes video hard, and which two are the cost double levers — three answers mean internalization. If not, re-read the diffusion-intuition act.</span></p><p><span data-zh="">L5 线继续扩展：视频是继文本、图像（L5-07）、语音（L3-21）之后的第四个模态——四模态版图齐了：文本（L3 全线）、图像（L5-07 与 A5）、语音（L3-21 与 C7）、视频（本课）。想深入读原始论文：DDPM（2006.11239）看扩散奠基，DiT（2212.09748）看 Transformer 骨干。延伸阅读：参见 L5-07 多模态接入课与 A5 图像设计课——理解方向与应用层的一对上下游。多模态版图齐了，主干 L6 责任线见。L5 线视频课收官全景句：从 L5-01 模型解剖到 L5-21 视频生成，你走过了现代模型设计的完整版图——架构、注意力、位置、归一化、MoE、多模态、非 Transformer、长上下文、训练、蒸馏、数据、对齐、复现、论文、信息源、发布、毕业、视频。版图合拢处，主干 L6 责任线见——技术越强，责任越重。</span><span data-en="">The L5 line continues to expand: video is the fourth modality after text, images (L5-07), and speech (L3-21) — the four-modality map is complete: text (all of L3), images (L5-07 and A5), speech (L3-21 and C7), video (this lesson). To go deeper read the original papers: DDPM (2006.11239) for the diffusion foundation, DiT (2212.09748) for the Transformer backbone. Further reading: see the L5-07 multimodal-access lesson and the A5 image-design lesson — a pair of upstream-downstream for understanding direction and application layer. With the multimodal map complete, see you at the main-track L6 responsibility line. On panorama sentence for the closing of the L5 video lesson: from L5-01 model anatomy to L5-21 video generation, you have walked the complete map of modern model design — architecture, attention, position, normalization, MoE, multimodal, non-Transformer, long context, training, distillation, data, alignment, reproduction, papers, information sources, release, graduation, video. Where the map closes, see you at the main-track L6 responsibility line — the stronger the technology, the heavier the responsibility.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三原则卡片图：去噪方向、时间一致性、双杠杆成本——三张卡片加一句口诀。</span><span data-en="">Three-principle cards: denoising direction, temporal consistency, double-lever cost — three cards with a summary mnemonic.</span></p><code><span data-zh="">三原则：去噪方向、时间一致性、双杠杆成本。</span><span data-en="">Three principles: denoising direction, temporal consistency, double-lever cost.</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">视频生成就是逐帧生成图像再拼起来。</span><span data-en="">Video generation is just generating images frame by frame and stitching them.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">逐帧生成没有帧间一致性——同一物体每帧长得不一样（闪烁抖动）。视频生成的核心难题正是时间一致性：帧间注意力让相邻帧互相看见、互相约束，物体跨帧稳定。拼接是外行方案，帧间注意力是专业方案。</span><span data-en="">Frame-by-frame generation has no inter-frame consistency — the same object looks different in each frame (flicker and jitter). The core difficulty of video generation is precisely temporal consistency: inter-frame attention lets adjacent frames see and constrain each other, keeping objects stable across frames. Stitching is the amateur solution; inter-frame attention is the professional one.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">扩散模型很神秘，生成是玄学。</span><span data-en="">Diffusion models are mysterious — generation is occult.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">扩散的机制可以一句话说清：前向把真实数据加噪到纯噪声（可逆破坏），反向训练网络预测并减去噪声（学习生成）。生成就是从随机噪声出发，沿网络学到的方向一步步走出图像。玩具演示里一步去噪 MSE 从加噪水平降到 0.008——机制朴素，效果来自规模与数据。</span><span data-en="">The diffusion mechanism can be stated in one sentence: forward adds noise to real data until pure noise (reversible destruction); reverse trains the network to predict and subtract noise (learning generation). Generation starts from random noise and walks step by step along the learned direction out to an image. In the toy demo one denoising step drops MSE from the noised level to 0.008 — the mechanism is plain; the effect comes from scale and data.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">视频生成成本与图像生成差不多。</span><span data-en="">Video generation costs about the same as image generation.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">成本差一个数量级：图像 50 步去噪单帧是基准 1；视频 50 步乘 T 帧（16 帧起）乘帧间注意力开销，成本 10-30。帧数与分辨率是双杠杆——降帧数降分辨率是成本控制的第一抓手。按图像成本估视频预算会严重低估。</span><span data-en="">Costs differ by an order of magnitude: image 50 denoising steps on one frame is baseline 1; video 50 steps times T frames (16 and up) times inter-frame attention overhead costs 10-30. Frames and resolution are double levers — lowering frames and resolution is the first handle of cost control. Budgeting video by image cost severely underestimates.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Diffusion intuition: forward noising is reversible destruction; reverse denoising learns generation — generation equals learning the denoising direction.</li><li>Video equals images times time: intra-frame diffusion, inter-frame attention for consistency, text-condition guidance — three dimensions compose.</li><li>Cost account: video is 10-30 times images; frames and resolution as double levers are the cost-control handles.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="L5-07"><span data-zh="">课程：L5-07 多模态接入</span><span data-en="">Lesson: L5-07 Multimodal Access</span></a></li><li><a href="A5"><span data-zh="">课程：A5 图像与设计</span><span data-en="">Lesson: A5 Image and Design</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2006.11239" rel="noopener"><span data-zh="">Denoising Diffusion Probabilistic Models（Ho 等，2020）</span><span data-en="">Denoising Diffusion Probabilistic Models (Ho et al., 2020)</span></a><small>arXiv · 论文</small></li><li><a href="https://arxiv.org/abs/2212.09748" rel="noopener"><span data-zh="">Scalable Diffusion Models with Transformers（DiT，Peebles 和 Xie，2022）</span><span data-en="">Scalable Diffusion Models with Transformers (DiT, Peebles and Xie, 2022)</span></a><small>arXiv · 论文</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../vector-databases-and-retrieval/"><span>← Previous</span><b>Vector Databases and Retrieval Storage: The Foundation of RAG</b></a>
-    <a class="next" href="../anatomy-of-a-modern-llm/"><span>Next →</span><b>Anatomy of a modern LLM: reading a real model&#39;s config.json line by line</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">懂扩散直觉：前向加噪是可逆破坏（真实图像到纯噪声），反向去噪是学习生成（网络学预测噪声）——生成等于学会去噪方向。</span><span data-en="">Know diffusion intuition: forward noising is reversible destruction (real image to pure noise); reverse denoising is learning generation (the network learns to predict noise) — generation equals learning the denoising direction.</span></li><li><span data-zh="">懂视频等于图像乘时间：空间维度帧内扩散，时间维度帧间注意力保一致，条件维度文本编码器注入引导——三维度合成视频生成。</span><span data-en="">Know video equals images times time: spatial dimension is intra-frame diffusion; temporal dimension is inter-frame attention for consistency; condition dimension is text-encoder injection for guidance — three dimensions compose video generation.</span></li><li><span data-zh="">会管线四步：文本编码出条件向量、噪声初始化张量、迭代去噪（UNet 或 DiT 加帧间注意力加文本条件）、解码输出帧序列。</span><span data-en="">Can walk four pipeline steps: text encoding to condition vectors, noise-initialized tensor, iterative denoising (UNet or DiT plus inter-frame attention plus text condition), decode output frame sequence.</span></li><li><span data-zh="">算成本账：视频成本是图像的 10-30 倍（帧数乘帧间注意力开销）；帧数与分辨率是双杠杆，16 帧 480p 与 64 帧 1080p 差一个数量级。</span><span data-en="">Can compute the cost account: video costs 10-30 times images (frames times inter-frame attention overhead); frames and resolution are double levers; 16-frame 480p versus 64-frame 1080p differs by an order of magnitude.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/" rel="noopener"><span data-zh="">扩散模型</span><span data-en="">Diffusion model</span></a><small><span data-zh="">通过加噪与去噪学习生成的模型家族（图像与视频生成的主流）。</span><span data-en="">A family of models learning generation through noising and denoising (mainstream for image and video generation).</span></small></li><li><a href="https://learn.specul.com/term/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/" rel="noopener"><span data-zh="">视频生成</span><span data-en="">Video generation</span></a><small><span data-zh="">从文本或图像生成视频的技术，核心是时间一致性。</span><span data-en="">The technology of generating video from text or images; the core is temporal consistency.</span></small></li><li><a href="https://learn.specul.com/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B%E6%80%8E%E4%B9%88%E7%94%9F%E6%88%90/" rel="noopener"><span data-zh="">扩散模型怎么生成</span><span data-en="">How diffusion models generate</span></a><small><span data-zh="">扩散生成的机制：前向破坏可逆、反向学习去噪。</span><span data-en="">The mechanism of diffusion generation: forward destruction is reversible; reverse learns denoising.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">开篇课：视频是图像乘以时间</span><span data-en="">Opening: Video is Images Times Time</span></a><a href="#s1"><i>02</i><span data-zh="">扩散模型：学会去噪的方向</span><span data-en="">Diffusion Models: Learning the Denoising Direction</span></a><a href="#s2"><i>03</i><span data-zh="">动手：一维扩散去噪演示</span><span data-en="">Hands-On: 1D Diffusion Denoising Demo</span></a><a href="#s3"><i>04</i><span data-zh="">文生视频管线四步</span><span data-en="">Four Steps of the Text-to-Video Pipeline</span></a><a href="#s4"><i>05</i><span data-zh="">成本账与图像生成的关系</span><span data-en="">Cost Account and Relation to Image Generation</span></a><a href="#s5"><i>06</i><span data-zh="">收束：视频生成三原则</span><span data-en="">Wrap-Up: Three Principles of Video Generation</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L5-21">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A toy-demo diagram: sine signal, noised, one-step denoised as three columns, MSE 0.0079 labeled.</p><code>Toy demo: sine, noised, denoised; MSE drops to 0.0079 — the denoising direction twists the signal back.</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Four Steps of the Text-to-Video Pipeline</h2></header>
+<div class="ch-body"><p>Four steps of the text-to-video pipeline: one, text encoding — the prompt becomes condition vectors through a text encoder (T5 or CLIP class); condition vectors guide direction in every subsequent denoising step. Two, noise initialization — a random noise video tensor (T frames times H times W times 3), the starting point of generation. Three, iterative denoising — a UNet or DiT backbone predicts and subtracts noise each step; inter-frame attention lets adjacent frames see each other for temporal consistency; the text condition is injected each step for guidance, usually 20-50 steps. Four, decode output — latent representations decode into pixel frame sequences, encoded into video files. Of the four steps, step three is the core: denoising quality decides video quality. On latent-space detail for four pipeline steps: real video generation mostly works in latent space (first VAE-compress to small latents then diffuse, finally VAE-decode back to pixels) — latent-space diffusion is an order of magnitude faster than pixel-space (dimensions dozens of times smaller). VAE compression is the key engineering of diffusion landing: compress first then diffuse is the mainstream pipeline form.</p><p>On inter-frame-attention detail for the pipeline: inter-frame attention lets each frame see the corresponding positions of other frames while processing — the cat in frame 5 and the cat in frame 6 reference each other in attention; position movement is learned as a smooth trajectory. Without inter-frame attention, frames are generated independently and flicker plus jitter is unavoidable. Inter-frame attention is the core technology distinguishing video generation from image generation and the main source of cost overhead (attention computation grows with the square of frame count). The action for this part: estimate how many times the inter-frame attention computation of a 16-frame video is versus a single frame (hint: not 16 times; part of the near-square relation of 16). On CFG detail for the pipeline: classifier-free guidance is the key parameter of prompt adherence — larger guidance scale means the video sticks closer to the prompt but diversity drops; smaller means freer but may drift off topic. 3-12 is the common range; the trade-off knob between prompt adherence and creativity. CFG is a standard parameter of diffusion generation.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A four-step pipeline diagram: text encoding, noise initialization, iterative denoising, decode output chained; step three inter-frame attention highlighted.</p><code>Four steps: text encoding, noise init, iterative denoising, decode — inter-frame attention is the core.</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> Cost Account and Relation to Image Generation</h2></header>
+<div class="ch-body"><p>Cost account: image generation 50 denoising steps on one frame is baseline cost 1; video generation 50 steps times T frames (16 and up) times inter-frame attention overhead costs about 10-30 times. Frames and resolution are cost double levers: 16-frame 480p versus 64-frame 1080p differs by an order of magnitude (frames 4 times times resolution 5 times times attention overhead). The first handle of cost control: lower frames and resolution to run the pipeline through, then upgrade on demand. Budgeting video by image cost severely underestimates — a common pitfall in selection and budgeting. On the inference-optimization perspective of the cost account: step distillation (distilling 50 steps into 4-8) is the mainstream cost-reduction means — after distillation quality drops slightly but speed is ten times faster. Combining frame and resolution downgrade with step distillation, video-generation cost can be compressed to 3-5 times image generation. Cost optimization is the main battlefield of video-generation productization.</p><p>On special-case perspective on the relation to image generation: image diffusion is a special case of video diffusion (T equals 1 frame; inter-frame attention degenerates to none); video diffusion is image diffusion plus the time dimension plus inter-frame consistency constraints. On the learning path, understand image diffusion first (single-frame denoising mechanism is simple); video only adds the temporal-consistency lesson — the application-layer knowledge of L5-07 multimodal and A5 image design all applies directly. The special-case relation means: with image generation solid, video generation is a natural extension, not a brand-new field. The action for this part: explain to someone in one sentence where video generation is harder than image generation. Product perspective on the cost account: the cost structure of video generation decides product forms — per-second billing generation services, batch offline generation (avoiding real-time cost), keyframe generation plus interpolation (halving frames). Cost structure shapes product form: understand cost and you understand why video products look like this.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A double-lever cost diagram: frame axis and resolution axis form a cost plane; 16-frame 480p and 64-frame 1080p marked an order of magnitude apart.</p><code>Cost account: video is 10-30 times images; frames and resolution double levers; downgrade then upgrade.</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">☰</span> Wrap-Up: Three Principles of Video Generation</h2></header>
+<div class="ch-body"><p>The wrap-up gives three principles of video generation: one, denoising direction — diffusion generation equals learning the denoising direction; the mechanism is plain and the effect comes from scale and data. Two, temporal consistency — the core difficulty of video generation is inter-frame consistency; inter-frame attention is the core technology and the main cost source. Three, double-lever cost — frames and resolution decide the cost magnitude; downgrade to run through then upgrade is the cost-control discipline. The three principles manage mechanism, difficulty, and cost. On the three principles: close the course and answer what the diffusion generation mechanism is, which dimension makes video hard, and which two are the cost double levers — three answers mean internalization. If not, re-read the diffusion-intuition act.</p><p>The L5 line continues to expand: video is the fourth modality after text, images (L5-07), and speech (L3-21) — the four-modality map is complete: text (all of L3), images (L5-07 and A5), speech (L3-21 and C7), video (this lesson). To go deeper read the original papers: DDPM (2006.11239) for the diffusion foundation, DiT (2212.09748) for the Transformer backbone. Further reading: see the L5-07 multimodal-access lesson and the A5 image-design lesson — a pair of upstream-downstream for understanding direction and application layer. With the multimodal map complete, see you at the main-track L6 responsibility line. On panorama sentence for the closing of the L5 video lesson: from L5-01 model anatomy to L5-21 video generation, you have walked the complete map of modern model design — architecture, attention, position, normalization, MoE, multimodal, non-Transformer, long context, training, distillation, data, alignment, reproduction, papers, information sources, release, graduation, video. Where the map closes, see you at the main-track L6 responsibility line — the stronger the technology, the heavier the responsibility.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three-principle cards: denoising direction, temporal consistency, double-lever cost — three cards with a summary mnemonic.</p><code>Three principles: denoising direction, temporal consistency, double-lever cost.</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Video generation is just generating images frame by frame and stitching them.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Frame-by-frame generation has no inter-frame consistency — the same object looks different in each frame (flicker and jitter). The core difficulty of video generation is precisely temporal consistency: inter-frame attention lets adjacent frames see and constrain each other, keeping objects stable across frames. Stitching is the amateur solution; inter-frame attention is the professional one.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Diffusion models are mysterious — generation is occult.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>The diffusion mechanism can be stated in one sentence: forward adds noise to real data until pure noise (reversible destruction); reverse trains the network to predict and subtract noise (learning generation). Generation starts from random noise and walks step by step along the learned direction out to an image. In the toy demo one denoising step drops MSE from the noised level to 0.008 — the mechanism is plain; the effect comes from scale and data.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Video generation costs about the same as image generation.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Costs differ by an order of magnitude: image 50 denoising steps on one frame is baseline 1; video 50 steps times T frames (16 and up) times inter-frame attention overhead costs 10-30. Frames and resolution are double levers — lowering frames and resolution is the first handle of cost control. Budgeting video by image cost severely underestimates.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>扩散直觉：前向加噪可逆破坏、反向去噪学习生成——生成等于学会去噪方向。</li><li>视频等于图像乘时间：帧内扩散、帧间注意力保一致、文本条件引导——三维度合成。</li><li>成本账：视频是图像 10-30 倍；帧数与分辨率双杠杆是成本控制抓手。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="L5-07">Lesson: L5-07 Multimodal Access</a></li><li><a href="A5">Lesson: A5 Image and Design</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2006.11239" rel="noopener">Denoising Diffusion Probabilistic Models (Ho et al., 2020)</a><small>arXiv · 论文</small></li><li><a href="https://arxiv.org/abs/2212.09748" rel="noopener">Scalable Diffusion Models with Transformers (DiT, Peebles and Xie, 2022)</a><small>arXiv · 论文</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/vector-databases-and-retrieval/"><span>← 上一课</span><b>向量数据库与检索存储：RAG 的地基</b></a>
+<a class="next" href="/en/course/anatomy-of-a-modern-llm/"><span>下一课 →</span><b>现代 LLM 解剖：逐行读一个真实模型的 config.json</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know diffusion intuition: forward noising is reversible destruction (real image to pure noise); reverse denoising is learning generation (the network learns to predict noise) — generation equals learning the denoising direction.</li><li>Know video equals images times time: spatial dimension is intra-frame diffusion; temporal dimension is inter-frame attention for consistency; condition dimension is text-encoder injection for guidance — three dimensions compose video generation.</li><li>Can walk four pipeline steps: text encoding to condition vectors, noise-initialized tensor, iterative denoising (UNet or DiT plus inter-frame attention plus text condition), decode output frame sequence.</li><li>Can compute the cost account: video costs 10-30 times images (frames times inter-frame attention overhead); frames and resolution are double levers; 16-frame 480p versus 64-frame 1080p differs by an order of magnitude.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/" rel="noopener">Diffusion model</a><small>A family of models learning generation through noising and denoising (mainstream for image and video generation).</small></li><li><a href="https://learn.specul.com/en/term/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/" rel="noopener">Video generation</a><small>The technology of generating video from text or images; the core is temporal consistency.</small></li><li><a href="https://learn.specul.com/en/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B%E6%80%8E%E4%B9%88%E7%94%9F%E6%88%90/" rel="noopener">How diffusion models generate</a><small>The mechanism of diffusion generation: forward destruction is reversible; reverse learns denoising.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Opening: Video is Images Times Time</a><a href="#s1"><i>02</i>Diffusion Models: Learning the Denoising Direction</a><a href="#s2"><i>03</i>Hands-On: 1D Diffusion Denoising Demo</a><a href="#s3"><i>04</i>Four Steps of the Text-to-Video Pipeline</a><a href="#s4"><i>05</i>Cost Account and Relation to Image Generation</a><a href="#s5"><i>06</i>Wrap-Up: Three Principles of Video Generation</a></div>
+<button class="mark-btn" data-mark="L5-21" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -423,18 +412,17 @@ print(&quot;\n完成！扩散=学会去噪方向；视频=图像×时间；帧�
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

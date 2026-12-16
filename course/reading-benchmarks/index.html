@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -139,7 +139,6 @@
 }</style>
 <link href="https://learn.specul.com/course/reading-benchmarks/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/reading-benchmarks/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/reading-benchmarks/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/" title="投机取巧">
@@ -203,96 +202,85 @@
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-  <section class="course-hero">
-    <div class="kicker">L16 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
-    <h1><span data-zh="">看懂评测：榜单代表不了什么</span><span data-en="">Reading benchmarks: what a leaderboard cannot tell you</span></h1>
-    <p class="deck"><span data-zh="">一个分数由模型版本、任务集合、评分方式和提示口径共同决定。这四样有一样不同，分数就不能直接比。这一课教你拿到榜单先核对什么。</span><span data-en="">A score depends on model version, task set, scoring method and prompt recipe. Change any one and scores are not directly comparable. This lesson gives you the checks to run first.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">分数是四个条件的产物</span><span data-en="">A score is the product of four conditions</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">同一个数字，背后有模型版本、任务集合、评分方式和提示口径。任何一个不同，两个分数就不是同一把尺子量出来的。</span><span data-en="">Behind one number sit model version, task set, scoring method and prompt recipe. Change any one and two scores were not measured with the same ruler.</span></p><p><span data-zh="">看到「某模型超过某模型」的说法，先问：用的是哪个版本、哪套题、谁算的分、提示怎么写的？</span><span data-en="">When you see “model A beats model B”, ask first: which version, which tasks, who scored it and how were prompts written?</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个分数被四根柱子支撑，每根柱子写着条件。</span><span data-en="">A score supported by four pillars, each labelled with a condition.</span></p><code><span data-zh="">版本 / 题目 / 评分 / 提示</span><span data-en="">version / tasks / scoring / prompt</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">评测饱和与数据污染</span><span data-en="">Saturation and contamination</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">评测饱和指模型分数越来越接近满分，题目已经区分不出差异。这时榜单第一和第二的差别，可能只是噪声。</span><span data-en="">Saturation means scores approach the ceiling and the tasks no longer separate models. The gap between first and second may then be noise.</span></p><p><span data-zh="">数据污染指测试题进入训练数据，模型靠记忆而不是能力拿分。公开基准用久了，这类风险会上升。</span><span data-en="">Contamination means test items entered training data, so the model scores from memory rather than ability. The risk rises as a public benchmark ages.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条曲线趋近天花板，另一张图上题目被复制进训练集。</span><span data-en="">A curve nearing the ceiling; a second image shows test items copied into training data.</span></p><code><span data-zh="">满分 ≠ 能力上限</span><span data-en="">top score ≠ top ability</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">官方一手与转述分开</span><span data-en="">Separate primary results from second-hand reports</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">最可靠的是发布方的原始说明：模型版本、任务、评分脚本和日期都齐全。媒体报道和聚合站可能漏掉条件，只留一个好看的数字。</span><span data-en="">The most reliable source is the publisher&#39;s original note with version, tasks, scoring script and date intact. Media reports and aggregators may drop the conditions and keep the attractive number.</span></p><p><span data-zh="">引用分数时保留来源类型和日期；转述就标明是转述，别写成已生效的事实。</span><span data-en="">Keep the source type and date when you cite a score; if it is second-hand, say so rather than presenting it as established fact.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一份原始报告和一个转述标题并排，转述标题下方缺了几行条件。</span><span data-en="">An original report beside a reposted headline; the repost is missing several lines of conditions.</span></p><code><span data-zh="">一手 / 转述，分开标</span><span data-en="">primary / second-hand, labelled</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">量化分数怎么读</span><span data-en="">How to read quantised-model scores</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">量化后体积变小、速度变快，但质量可能下降。站内的估算口径是：官方 BF16 分数 × 量化档保真度 ÷ 100。这是方向估算，不是同一套任务上的实测。</span><span data-en="">Quantisation shrinks the model and speeds it up, but quality may drop. The site&#39;s estimate is: official BF16 score × quantisation fidelity ÷ 100. That is a directional estimate, not a measurement on the same task set.</span></p><p><span data-zh="">原因是官方基准与量化自测通常没有公共任务子集。所以别把这类估算当成精确承诺，真正要做的是在自己的题目上验一次。</span><span data-en="">Official benchmarks and quantisation self-tests usually share no common task subset. Treat such estimates as guidance, and verify on your own questions.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个分数经过保真度系数换算，箭头末尾标注「方向估算」。</span><span data-en="">A score passes through a fidelity factor; the arrow ends at “directional estimate”.</span></p><code><span data-zh="">官方分 × 保真度 ÷ 100</span><span data-en="">official score × fidelity ÷ 100</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">做自己的验收题</span><span data-en="">Build your own acceptance set</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">选几十条最能代表你真实任务的样本，固定提示、固定参数、固定评分标准，每次换模型都跑一遍。它比公开榜单更能回答「适不适合我」。</span><span data-en="">Pick a few dozen samples that represent your real tasks, fix prompts, parameters and scoring, and rerun them whenever the model changes. This answers “does it fit me” better than any public board.</span></p><p><span data-zh="">记录每次运行的版本与设置，才能把变化归因到模型，而不是环境。</span><span data-en="">Record version and settings for every run so differences can be attributed to the model rather than the environment.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一组自有题目卡循环通过三个模型，结果汇成一张对比表。</span><span data-en="">A set of your own sample cards cycles through three models into a comparison table.</span></p><code><span data-zh="">自己的题目，才是自己的证据</span><span data-en="">your own tasks are your own evidence</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">榜单是入口，不是结论</span><span data-en="">A leaderboard is a starting point, not a verdict</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">榜单能帮你缩小候选范围，但决定要做完能力、边界、成本、许可和锁定五项检查。第六段会把这些收成一张判断表。</span><span data-en="">A leaderboard narrows the candidate list; the decision still needs checks on capability, boundaries, cost, licence and lock-in. Stage six turns these into a single decision table.</span></p><p><span data-zh="">第五段先讲跑起来：本地部署要吃多少显存、量化能省多少、最小链路怎么跑通。</span><span data-en="">Stage five comes first: how much memory local deployment needs, what quantisation saves and how to run a minimal chain.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张榜单被折成入口箭头，指向一张五项检查表。</span><span data-en="">A leaderboard folds into an entry arrow pointing to a five-item checklist.</span></p><code><span data-zh="">下一课：显存从哪里来</span><span data-en="">Next: where VRAM goes</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">分数高的模型在所有任务上都更好。</span><span data-en="">A higher-scoring model is better at every task.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">分数只对那套题和那个口径成立。换任务要重新验。</span><span data-en="">A score only holds for that task set and definition. A new task needs a new check.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">满分说明这个能力已经被彻底解决。</span><span data-en="">A perfect score means the capability is solved.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">可能是评测饱和或数据污染。要看题目难度和训练数据覆盖。</span><span data-en="">It may be saturation or contamination. Look at task difficulty and training-data coverage.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">量化后的分数就是官方基准的实测结果。</span><span data-en="">Quantised scores are measured on the official benchmark.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">官方基准与量化自测通常没有公共任务子集，只能做方向估算。</span><span data-en="">Official benchmarks and quantisation self-tests usually share no task subset; only directional estimates are possible.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>分数由版本、题目、评分、提示共同决定。</li><li>饱和与污染会让高分失去区分力。</li><li>公开榜单缩小候选，自有验收题才做决定。</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/2026%20%E8%AF%84%E6%B5%8B%E5%9F%BA%E5%87%86%E5%9C%B0%E5%9B%BE/"><span data-zh="">指南：2026 评测基准地图</span><span data-en="">Guide: 2026 benchmark map</span></a></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%81%9A%E8%B7%A8%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95/"><span data-zh="">指南：怎么做跨模型的一致性回归测试</span><span data-en="">Guide: cross-model consistency regression</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener"><span data-zh="">站内术语：基准测试</span><span data-en="">Internal term: benchmark</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/" rel="noopener"><span data-zh="">站内术语：模型评测的局限</span><span data-en="">Internal term: limits of evaluation</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/2026%20%E8%AF%84%E6%B5%8B%E5%9F%BA%E5%87%86%E5%9C%B0%E5%9B%BE/" rel="noopener"><span data-zh="">站内指南：2026 评测基准地图</span><span data-en="">Internal guide: 2026 benchmark map</span></a><small>学 AI · internal</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../training-stages/"><span>← 上一课</span><b>训练三阶段：预训练、微调、对齐</b></a>
-    <a class="next" href="../where-vram-goes/"><span>下一课 →</span><b>显存从哪里来</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">拿到榜单先核对版本、输入和评分口径。</span><span data-en="">Check version, inputs and scoring definition first.</span></li><li><span data-zh="">说出评测饱和与数据污染各是什么。</span><span data-en="">Define benchmark saturation and data contamination.</span></li><li><span data-zh="">用一致性回归测试补足公开榜单。</span><span data-en="">Use a consistency regression test to supplement public leaderboards.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener"><span data-zh="">基准测试</span><span data-en="">Benchmark</span></a><small><span data-zh="">在固定任务集上按统一规则打分，用来比较模型。</span><span data-en="">Scoring on a fixed task set under common rules to compare models.</span></small></li><li><a href="https://learn.specul.com/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/" rel="noopener"><span data-zh="">模型评测的局限</span><span data-en="">Limits of model evaluation</span></a><small><span data-zh="">榜单分数不能覆盖真实任务里的全部表现。</span><span data-en="">Leaderboard scores do not cover everything that matters in real tasks.</span></small></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%81%9A%E8%B7%A8%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95/" rel="noopener"><span data-zh="">怎么做跨模型的一致性回归测试</span><span data-en="">Cross-model consistency regression</span></a><small><span data-zh="">用固定的自有样本反复比较模型表现。</span><span data-en="">Repeatedly comparing models on your own fixed samples.</span></small></li><li><a href="https://learn.specul.com/guide/2026%20%E8%AF%84%E6%B5%8B%E5%9F%BA%E5%87%86%E5%9C%B0%E5%9B%BE/" rel="noopener"><span data-zh="">2026 评测基准地图</span><span data-en="">2026 benchmark map</span></a><small><span data-zh="">按能力维度梳理主流基准，避免只看单一分数。</span><span data-en="">Mapping major benchmarks by capability instead of a single score.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">分数是四个条件的产物</span><span data-en="">A score is the product of four conditions</span></a><a href="#s1"><i>02</i><span data-zh="">评测饱和与数据污染</span><span data-en="">Saturation and contamination</span></a><a href="#s2"><i>03</i><span data-zh="">官方一手与转述分开</span><span data-en="">Separate primary results from second-hand reports</span></a><a href="#s3"><i>04</i><span data-zh="">量化分数怎么读</span><span data-en="">How to read quantised-model scores</span></a><a href="#s4"><i>05</i><span data-zh="">做自己的验收题</span><span data-en="">Build your own acceptance set</span></a><a href="#s5"><i>06</i><span data-zh="">榜单是入口，不是结论</span><span data-en="">A leaderboard is a starting point, not a verdict</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L16">标记为已学完</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
+<section class="course-hero">
+<div class="kicker">L16 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
+<h1><span data-zh="">看懂评测：榜单代表不了什么</span><span data-en="">Reading benchmarks: what a leaderboard cannot tell you</span></h1>
+<p class="deck"><span data-zh="">一个分数由模型版本、任务集合、评分方式和提示口径共同决定。这四样有一样不同，分数就不能直接比。这一课教你拿到榜单先核对什么。</span><span data-en="">A score depends on model version, task set, scoring method and prompt recipe. Change any one and scores are not directly comparable. This lesson gives you the checks to run first.</span></p>
+<div class="meta-row">
+<span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
+<span class="meta-pill"><span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></span>
+</div>
+</section>
+<div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">分数是四个条件的产物</span><span data-en="">A score is the product of four conditions</span></h2></header>
+<div class="ch-body"><p><span data-zh="">同一个数字，背后有模型版本、任务集合、评分方式和提示口径。任何一个不同，两个分数就不是同一把尺子量出来的。</span><span data-en="">Behind one number sit model version, task set, scoring method and prompt recipe. Change any one and two scores were not measured with the same ruler.</span></p><p><span data-zh="">看到「某模型超过某模型」的说法，先问：用的是哪个版本、哪套题、谁算的分、提示怎么写的？</span><span data-en="">When you see “model A beats model B”, ask first: which version, which tasks, who scored it and how were prompts written?</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个分数被四根柱子支撑，每根柱子写着条件。</span><span data-en="">A score supported by four pillars, each labelled with a condition.</span></p><code><span data-zh="">版本 / 题目 / 评分 / 提示</span><span data-en="">version / tasks / scoring / prompt</span></code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">评测饱和与数据污染</span><span data-en="">Saturation and contamination</span></h2></header>
+<div class="ch-body"><p><span data-zh="">评测饱和指模型分数越来越接近满分，题目已经区分不出差异。这时榜单第一和第二的差别，可能只是噪声。</span><span data-en="">Saturation means scores approach the ceiling and the tasks no longer separate models. The gap between first and second may then be noise.</span></p><p><span data-zh="">数据污染指测试题进入训练数据，模型靠记忆而不是能力拿分。公开基准用久了，这类风险会上升。</span><span data-en="">Contamination means test items entered training data, so the model scores from memory rather than ability. The risk rises as a public benchmark ages.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条曲线趋近天花板，另一张图上题目被复制进训练集。</span><span data-en="">A curve nearing the ceiling; a second image shows test items copied into training data.</span></p><code><span data-zh="">满分 ≠ 能力上限</span><span data-en="">top score ≠ top ability</span></code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">官方一手与转述分开</span><span data-en="">Separate primary results from second-hand reports</span></h2></header>
+<div class="ch-body"><p><span data-zh="">最可靠的是发布方的原始说明：模型版本、任务、评分脚本和日期都齐全。媒体报道和聚合站可能漏掉条件，只留一个好看的数字。</span><span data-en="">The most reliable source is the publisher's original note with version, tasks, scoring script and date intact. Media reports and aggregators may drop the conditions and keep the attractive number.</span></p><p><span data-zh="">引用分数时保留来源类型和日期；转述就标明是转述，别写成已生效的事实。</span><span data-en="">Keep the source type and date when you cite a score; if it is second-hand, say so rather than presenting it as established fact.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一份原始报告和一个转述标题并排，转述标题下方缺了几行条件。</span><span data-en="">An original report beside a reposted headline; the repost is missing several lines of conditions.</span></p><code><span data-zh="">一手 / 转述，分开标</span><span data-en="">primary / second-hand, labelled</span></code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">量化分数怎么读</span><span data-en="">How to read quantised-model scores</span></h2></header>
+<div class="ch-body"><p><span data-zh="">量化后体积变小、速度变快，但质量可能下降。站内的估算口径是：官方 BF16 分数 × 量化档保真度 ÷ 100。这是方向估算，不是同一套任务上的实测。</span><span data-en="">Quantisation shrinks the model and speeds it up, but quality may drop. The site's estimate is: official BF16 score × quantisation fidelity ÷ 100. That is a directional estimate, not a measurement on the same task set.</span></p><p><span data-zh="">原因是官方基准与量化自测通常没有公共任务子集。所以别把这类估算当成精确承诺，真正要做的是在自己的题目上验一次。</span><span data-en="">Official benchmarks and quantisation self-tests usually share no common task subset. Treat such estimates as guidance, and verify on your own questions.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个分数经过保真度系数换算，箭头末尾标注「方向估算」。</span><span data-en="">A score passes through a fidelity factor; the arrow ends at “directional estimate”.</span></p><code><span data-zh="">官方分 × 保真度 ÷ 100</span><span data-en="">official score × fidelity ÷ 100</span></code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">做自己的验收题</span><span data-en="">Build your own acceptance set</span></h2></header>
+<div class="ch-body"><p><span data-zh="">选几十条最能代表你真实任务的样本，固定提示、固定参数、固定评分标准，每次换模型都跑一遍。它比公开榜单更能回答「适不适合我」。</span><span data-en="">Pick a few dozen samples that represent your real tasks, fix prompts, parameters and scoring, and rerun them whenever the model changes. This answers “does it fit me” better than any public board.</span></p><p><span data-zh="">记录每次运行的版本与设置，才能把变化归因到模型，而不是环境。</span><span data-en="">Record version and settings for every run so differences can be attributed to the model rather than the environment.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一组自有题目卡循环通过三个模型，结果汇成一张对比表。</span><span data-en="">A set of your own sample cards cycles through three models into a comparison table.</span></p><code><span data-zh="">自己的题目，才是自己的证据</span><span data-en="">your own tasks are your own evidence</span></code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">榜单是入口，不是结论</span><span data-en="">A leaderboard is a starting point, not a verdict</span></h2></header>
+<div class="ch-body"><p><span data-zh="">榜单能帮你缩小候选范围，但决定要做完能力、边界、成本、许可和锁定五项检查。第六段会把这些收成一张判断表。</span><span data-en="">A leaderboard narrows the candidate list; the decision still needs checks on capability, boundaries, cost, licence and lock-in. Stage six turns these into a single decision table.</span></p><p><span data-zh="">第五段先讲跑起来：本地部署要吃多少显存、量化能省多少、最小链路怎么跑通。</span><span data-en="">Stage five comes first: how much memory local deployment needs, what quantisation saves and how to run a minimal chain.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张榜单被折成入口箭头，指向一张五项检查表。</span><span data-en="">A leaderboard folds into an entry arrow pointing to a five-item checklist.</span></p><code><span data-zh="">下一课：显存从哪里来</span><span data-en="">Next: where VRAM goes</span></code></div>
+</section>
+<h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">分数高的模型在所有任务上都更好。</span><span data-en="">A higher-scoring model is better at every task.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">分数只对那套题和那个口径成立。换任务要重新验。</span><span data-en="">A score only holds for that task set and definition. A new task needs a new check.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">满分说明这个能力已经被彻底解决。</span><span data-en="">A perfect score means the capability is solved.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">可能是评测饱和或数据污染。要看题目难度和训练数据覆盖。</span><span data-en="">It may be saturation or contamination. Look at task difficulty and training-data coverage.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">量化后的分数就是官方基准的实测结果。</span><span data-en="">Quantised scores are measured on the official benchmark.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">官方基准与量化自测通常没有公共任务子集，只能做方向估算。</span><span data-en="">Official benchmarks and quantisation self-tests usually share no task subset; only directional estimates are possible.</span></p></div>
+</div></div>
+<h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>分数由版本、题目、评分、提示共同决定。</li><li>饱和与污染会让高分失去区分力。</li><li>公开榜单缩小候选，自有验收题才做决定。</li></ul></div>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/2026%20%E8%AF%84%E6%B5%8B%E5%9F%BA%E5%87%86%E5%9C%B0%E5%9B%BE/"><span data-zh="">指南：2026 评测基准地图</span><span data-en="">Guide: 2026 benchmark map</span></a></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%81%9A%E8%B7%A8%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95/"><span data-zh="">指南：怎么做跨模型的一致性回归测试</span><span data-en="">Guide: cross-model consistency regression</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener"><span data-zh="">站内术语：基准测试</span><span data-en="">Internal term: benchmark</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/" rel="noopener"><span data-zh="">站内术语：模型评测的局限</span><span data-en="">Internal term: limits of evaluation</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/guide/2026%20%E8%AF%84%E6%B5%8B%E5%9F%BA%E5%87%86%E5%9C%B0%E5%9B%BE/" rel="noopener"><span data-zh="">站内指南：2026 评测基准地图</span><span data-en="">Internal guide: 2026 benchmark map</span></a><small>学 AI · internal</small></li></ul>
+<div class="lesson-nav">
+<a href="../training-stages/"><span>← 上一课</span><b>训练三阶段：预训练、微调、对齐</b></a>
+<a class="next" href="../where-vram-goes/"><span>下一课 →</span><b>显存从哪里来</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">拿到榜单先核对版本、输入和评分口径。</span><span data-en="">Check version, inputs and scoring definition first.</span></li><li><span data-zh="">说出评测饱和与数据污染各是什么。</span><span data-en="">Define benchmark saturation and data contamination.</span></li><li><span data-zh="">用一致性回归测试补足公开榜单。</span><span data-en="">Use a consistency regression test to supplement public leaderboards.</span></li></ol></div>
+<div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener"><span data-zh="">基准测试</span><span data-en="">Benchmark</span></a><small><span data-zh="">在固定任务集上按统一规则打分，用来比较模型。</span><span data-en="">Scoring on a fixed task set under common rules to compare models.</span></small></li><li><a href="https://learn.specul.com/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/" rel="noopener"><span data-zh="">模型评测的局限</span><span data-en="">Limits of model evaluation</span></a><small><span data-zh="">榜单分数不能覆盖真实任务里的全部表现。</span><span data-en="">Leaderboard scores do not cover everything that matters in real tasks.</span></small></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%81%9A%E8%B7%A8%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95/" rel="noopener"><span data-zh="">怎么做跨模型的一致性回归测试</span><span data-en="">Cross-model consistency regression</span></a><small><span data-zh="">用固定的自有样本反复比较模型表现。</span><span data-en="">Repeatedly comparing models on your own fixed samples.</span></small></li><li><a href="https://learn.specul.com/guide/2026%20%E8%AF%84%E6%B5%8B%E5%9F%BA%E5%87%86%E5%9C%B0%E5%9B%BE/" rel="noopener"><span data-zh="">2026 评测基准地图</span><span data-en="">2026 benchmark map</span></a><small><span data-zh="">按能力维度梳理主流基准，避免只看单一分数。</span><span data-en="">Mapping major benchmarks by capability instead of a single score.</span></small></li></ul></div>
+<div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">分数是四个条件的产物</span><span data-en="">A score is the product of four conditions</span></a><a href="#s1"><i>02</i><span data-zh="">评测饱和与数据污染</span><span data-en="">Saturation and contamination</span></a><a href="#s2"><i>03</i><span data-zh="">官方一手与转述分开</span><span data-en="">Separate primary results from second-hand reports</span></a><a href="#s3"><i>04</i><span data-zh="">量化分数怎么读</span><span data-en="">How to read quantised-model scores</span></a><a href="#s4"><i>05</i><span data-zh="">做自己的验收题</span><span data-en="">Build your own acceptance set</span></a><a href="#s5"><i>06</i><span data-zh="">榜单是入口，不是结论</span><span data-en="">A leaderboard is a starting point, not a verdict</span></a></div>
+<button class="mark-btn" data-mark="L16" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -333,7 +321,6 @@
 <a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

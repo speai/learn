@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Function Calling: Teaching the Model to Take Action | AI Course</title>
-<meta content="The model only talks but cannot act? Function calling gives it hands: declare tools with schema, the model decides to call, code executes and fills back, the model summarizes — a four-step mechanism turns chatting into doing. This lesson covers the mechanism, the loop, error handling, and safety boundaries — the atomic capability of agents." name="description"/>
+<title>Function Calling: Teaching the Model to Take Action |…</title>
+<meta content="The model only talks but cannot act? Function calling gives it hands: declare tools with schema, the model decides to call, code executes and fills back…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/function-calling/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Function Calling: Teaching the Model to Take Action | AI Course" property="og:title"/>
-<meta content="The model only talks but cannot act? Function calling gives it hands: declare tools with schema, the model decides to call, code executes and fills back, the model summarizes — a four-step mechanism turns chatting into doing. This lesson covers the mechanism, the loop, error handling, and safety boundaries — the atomic capability of agents." property="og:description"/>
+<meta content="Function Calling: Teaching the Model to Take Action |…" property="og:title"/>
+<meta content="The model only talks but cannot act? Function calling gives it hands: declare tools with schema, the model decides to call, code executes and fills back…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/function-calling/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/function-calling/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/function-calling/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/function-calling/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Function Calling: Teaching the Model to Take Action |…" name="twitter:title"/><meta content="The model only talks but cannot act? Function calling gives it hands: declare tools with schema, the model decides to call, code executes and fills back…" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,120 +181,115 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-  <section class="course-hero">
-    <div class="kicker">L1-13 · <span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></div>
-    <h1><span data-zh="">函数调用：让模型学会「动手」</span><span data-en="">Function Calling: Teaching the Model to Take Action</span></h1>
-    <p class="deck"><span data-zh="">模型只会说话不会动手？函数调用给它装上手：用 schema 声明工具、模型决定调用、代码执行回填、模型总结回答——四步机制把「聊天」变成「办事」。这一课讲清机制、循环、错误处理与安全边界，这是 Agent 的原子能力。</span><span data-en="">The model only talks but cannot act? Function calling gives it hands: declare tools with schema, the model decides to call, code executes and fills back, the model summarizes — a four-step mechanism turns chatting into doing. This lesson covers the mechanism, the loop, error handling, and safety boundaries — the atomic capability of agents.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>15</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L1 · 用好 AI</span><span data-en="">L1 · Using AI well</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">开篇课：从说话到动手</span><span data-en="">Opening: From Talking to Acting</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">函数调用课讲一个能力跃迁：模型从「只会说话」到「能动手」。前面的课里模型输出的是文字——你看到回答、复制、自己去查天气订机票。函数调用换了一种输出：模型不再只输出文字，而是输出「我要调用某个函数、参数是什么」的结构化请求，你的代码接到请求去执行，把结果交回模型，模型再基于结果组织回答。一句话：模型是决策者，代码是执行者——这一课讲清这个分工怎么落地。函数调用时代背景：2023 年起主流模型 API 全部原生支持函数调用（OpenAI/Anthropic/Google/国内厂商），工具调用从「各家自造轮子」变成「标准能力」——学会一次，处处可用。标准能力意味着学习成本最低：学一次机制，所有平台的函数调用都通。</span><span data-en="">This function-calling lesson covers a capability leap: from talking only to taking action. In earlier lessons the model output text — you read the answer, copy it, and check the weather or book flights yourself. Function calling changes the output: instead of only text, the model outputs a structured request of which function to call with what arguments; your code receives it, executes, returns the result, and the model composes an answer from it. In one sentence: the model is the decision-maker, code is the executor — this lesson shows how the division lands. On function calling: since 2023 all major model APIs natively support function calling (OpenAI, Anthropic, Google, and domestic vendors); tool use has moved from home-grown wheels to a standard capability — learn once, use everywhere. A standard capability means the lowest learning cost: learn the mechanism once and function calling works on every platform.</span></p><p><span data-zh="">函数调用与 L1-10 结构化输出是同一根藤上的瓜：结构化输出让模型「按格式说话」，函数调用让模型「按格式提要求」——都是把模型的自由文本变成机器可解析的结构。区别在于函数调用多了一个执行环节：模型提要求、代码去执行、结果再回来。理解了这个循环，你就理解了 Agent 的原子能力——Agent 是这个循环的多次编排。这一段的动作：想一个你希望 AI 帮你「动手」的场景（查天气、算价格、发通知），把它写成一个函数签名。函数调用学习路径说明：这一课需要 L1-10 结构化输出做底（JSON 格式基础），学完通往 B3 Agent 课（循环编排）。前置不够回补 L1-10：schema 与 JSON 是函数调用的语言。</span><span data-en="">Function calling and L1-10 structured output are two fruits on the same vine: structured output makes the model speak in a format; function calling makes the model request in a format — both turn free text into machine-parsable structure. The difference is that function calling adds an execution step: the model requests, code executes, and the result comes back. Understanding this loop means understanding the atomic capability of agents — an agent is multiple orchestration of this loop. The action for this part: think of a scenario where you want AI to take action (check weather, compute price, send notification), and write it as a function signature. On learning-path note for function calling: this lesson needs L1-10 structured output as foundation (JSON format basics); after it comes the B3 agent lesson (loop orchestration). Insufficient prerequisites mean going back to L1-10: schema and JSON are the language of function calling.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">说话到动手图：左边模型只输出文字（你复制去干活），右边模型输出调用请求（代码执行回填），中间箭头标函数调用。</span><span data-en="">A talk-to-act diagram: on the left the model outputs text only (you copy and do the work); on the right the model outputs a call request (code executes and fills back); arrow in the middle labeled function calling.</span></p><code><span data-zh="">函数调用：模型决策、代码执行——从说话到动手的分工。</span><span data-en="">Function calling: model decides, code executes — the division from talking to acting.</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☰</span> <span data-zh="">机制四步：声明、选择、执行、总结</span><span data-en="">Four Steps: Declare, Select, Execute, Summarize</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">机制四步：① 声明工具——用 schema（函数名、参数类型、用途描述）告诉模型你有哪些工具可用，模型看描述决定用不用；② 模型选择——模型判断当前任务是否需要工具，需要则输出函数名加参数的 JSON；③ 执行回填——你的代码解析请求、执行函数、把结果作为新消息回填给模型；④ 模型总结——模型基于工具结果生成自然语言回答。四步里最关键的一条铁律：模型从不执行代码，执行永远在你的代码里——模型只能「决定」，不能「动手」。机制四步常见误区：模型「选择」不是魔法——它是在生成文本时被打断，改为输出结构化请求。所谓模型决定调用，本质是模型在训练时学过「什么场景该输出调用格式」，推理时按训练好的模式输出。理解这一点就不神秘了：函数调用是训练出来的输出模式，不是模型突然长了手。</span><span data-en="">Four steps: one, declare tools — use a schema (function name, parameter types, purpose description) to tell the model which tools are available; the model reads descriptions to decide whether to use them. Two, model selects — the model judges whether the task needs a tool and outputs the function name plus argument JSON. Three, execute and fill back — your code parses the request, runs the function, and returns the result as a new message. Four, model summarizes — the model generates a natural-language answer from the tool result. The most critical iron rule in the four steps: the model never executes code; execution always stays in your code — the model can only decide, not act. Common misconception about the four steps: model selection is not magic — it interrupts text generation and outputs a structured request instead. The so-called model deciding to call is essentially the model having learned during training what scenarios should output the call format, and outputting the trained pattern at inference. Understanding this removes the mystery: function calling is a trained output pattern, not the model suddenly growing hands.</span></p><p><span data-zh="">schema 三件：函数名（动词加宾语，如 get_weather）、参数类型（string/number/enum，枚举值写清楚）、用途描述（一句话说清这个工具干什么、什么时候该用）。描述是模型选择工具的唯一依据——描述含糊模型就会乱用或不用。一个反面例子：描述只写「查东西」，模型面对「北京天气」和「北京人口」都会调用它——因为描述没区分场景。这一段的动作：给你上一段写的函数签名补全 schema 三件，特别是用途描述写具体。schema演进视角：工具定义格式在标准化——OpenAI 的 tools 参数、Anthropic 的 tool_use、各模型的 function calling 格式大同小异，核心三件（名称/参数/描述）不变。学一次概念，换平台只换字段名。概念稳定是标准能力的红利。</span><span data-en="">Three schema pieces: function name (verb plus object, e.g., get_weather), parameter types (string/number/enum; write enum values clearly), and purpose description (one sentence on what the tool does and when to use it). The description is the model only basis for tool choice — vague descriptions make the model misuse or skip. A bad example: a description saying only look things up makes the model call it for both Beijing weather and Beijing population — the description does not separate scenarios. The action for this part: complete the schema three pieces for the function signature from the previous part, especially writing the purpose description concretely. Evolution perspective on schema: tool-definition formats are standardizing — OpenAI tools parameter, Anthropic tool_use, and various function-calling formats are much alike; the core three pieces (name, parameters, description) stay unchanged. Learn the concept once; switching platforms changes only field names. Concept stability is the dividend of a standard capability.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">四步机制图：声明工具→模型选择→执行回填→模型总结四节点环形，每节点标谁在做（你/模型/代码/模型）。</span><span data-en="">A four-step diagram: declare, select, execute-fill-back, summarize as four ring nodes, each labeled with who does it (you/model/code/model).</span></p><code><span data-zh="">四步：声明工具、模型选择、执行回填、模型总结——模型从不执行代码。</span><span data-en="">Four steps: declare, select, execute-fill-back, summarize — the model never executes code.</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> <span data-zh="">动手：工具调用循环</span><span data-en="">Hands-On: The Tool-Call Loop</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">动手环节跑工具调用循环模拟：用户问「北京今天多少度」，模型输出 get_weather 调用请求（city=北京、unit=c），代码执行返回 12°C 晴，回填模型，模型回答「北京今天 12 度，晴天，适合出门」。这个循环的要点有三：模型不执行代码只输出请求；执行结果以「工具消息」身份回到对话；模型看到结果才知道怎么回答。循环可以嵌套——模型可以连续要求调用多个工具（先查天气再查穿衣指数），直到任务完成。动手环节的模拟教学点：回填的消息身份很重要——工具结果要以「工具消息」角色回到对话，不能伪装成用户消息。模型靠消息角色区分「用户说的」与「工具返回的」，角色错了模型会把工具结果当成用户输入处理。</span><span data-en="">Now run the tool-call loop simulation: the user asks how hot Beijing is today; the model outputs a get_weather call request (city=Beijing, unit=c); code executes and returns 12°C sunny; filled back to the model, which answers that Beijing is 12 degrees and sunny, good for going out. Three key points of the loop: the model does not execute code but outputs requests; execution results return to the conversation as tool messages; the model knows how to answer only after seeing results. Loops can nest — the model can request multiple tools in a row (check weather then check dressing index) until the task is done. On the simulation: the identity of the filled-back message matters — tool results must return to the conversation with the tool-message role, not disguised as user messages. The model relies on message roles to distinguish what the user said from what the tool returned; wrong roles make the model treat tool results as user input.</span></p><p><span data-zh="">运行代码，看结果：四步机制、schema 示例、调用循环、错误三招、安全边界。这一段的动作：把你的函数签名接入模拟循环——写一个假的执行函数（返回固定结果即可），走一遍「请求→执行→回填→回答」完整循环，体会模型在哪一步做什么。循环走通了，函数调用就算入门。动手环节对比玩法：把函数调用与纯提示词对比——同一个「查天气」任务，纯提示词只能让模型猜（它没有实时数据），函数调用让它真的去查。数据实时性是分水岭：需要外部数据的场景必须用工具。</span><span data-en="">Run the code and see the results: four-step mechanism, schema example, call loop, three error moves, safety boundaries. The action for this part: plug your function signature into the simulation loop — write a fake execution function (returning a fixed result is fine), walk the full request-execute-fill-back-answer loop, and feel which step the model does what. Walking the loop once means function calling means getting started. On comparison game for the hands-on part: compare function calling with pure prompting — for the same check-weather task, pure prompting can only make the model guess (it has no real-time data), while function calling makes it actually check. Real-time data is the watershed: scenarios needing external data must use tools.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># === L1-13 函数调用：让模型学会「动手」 ===
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L1 · Using AI well</div>
+<section class="course-hero">
+<div class="kicker">L1-13 · L1 · Using AI well</div>
+<h1>Function Calling: Teaching the Model to Take Action</h1>
+<p class="deck">The model only talks but cannot act? Function calling gives it hands: declare tools with schema, the model decides to call, code executes and fills back, the model summarizes — a four-step mechanism turns chatting into doing. This lesson covers the mechanism, the loop, error handling, and safety boundaries — the atomic capability of agents.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>15</b> min</span>
+<span class="meta-pill">L1 · Using AI well</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Opening: From Talking to Acting</h2></header>
+<div class="ch-body"><p>This function-calling lesson covers a capability leap: from talking only to taking action. In earlier lessons the model output text — you read the answer, copy it, and check the weather or book flights yourself. Function calling changes the output: instead of only text, the model outputs a structured request of which function to call with what arguments; your code receives it, executes, returns the result, and the model composes an answer from it. In one sentence: the model is the decision-maker, code is the executor — this lesson shows how the division lands. On function calling: since 2023 all major model APIs natively support function calling (OpenAI, Anthropic, Google, and domestic vendors); tool use has moved from home-grown wheels to a standard capability — learn once, use everywhere. A standard capability means the lowest learning cost: learn the mechanism once and function calling works on every platform.</p><p>Function calling and L1-10 structured output are two fruits on the same vine: structured output makes the model speak in a format; function calling makes the model request in a format — both turn free text into machine-parsable structure. The difference is that function calling adds an execution step: the model requests, code executes, and the result comes back. Understanding this loop means understanding the atomic capability of agents — an agent is multiple orchestration of this loop. The action for this part: think of a scenario where you want AI to take action (check weather, compute price, send notification), and write it as a function signature. On learning-path note for function calling: this lesson needs L1-10 structured output as foundation (JSON format basics); after it comes the B3 agent lesson (loop orchestration). Insufficient prerequisites mean going back to L1-10: schema and JSON are the language of function calling.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A talk-to-act diagram: on the left the model outputs text only (you copy and do the work); on the right the model outputs a call request (code executes and fills back); arrow in the middle labeled function calling.</p><code>Function calling: model decides, code executes — the division from talking to acting.</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☰</span> Four Steps: Declare, Select, Execute, Summarize</h2></header>
+<div class="ch-body"><p>Four steps: one, declare tools — use a schema (function name, parameter types, purpose description) to tell the model which tools are available; the model reads descriptions to decide whether to use them. Two, model selects — the model judges whether the task needs a tool and outputs the function name plus argument JSON. Three, execute and fill back — your code parses the request, runs the function, and returns the result as a new message. Four, model summarizes — the model generates a natural-language answer from the tool result. The most critical iron rule in the four steps: the model never executes code; execution always stays in your code — the model can only decide, not act. Common misconception about the four steps: model selection is not magic — it interrupts text generation and outputs a structured request instead. The so-called model deciding to call is essentially the model having learned during training what scenarios should output the call format, and outputting the trained pattern at inference. Understanding this removes the mystery: function calling is a trained output pattern, not the model suddenly growing hands.</p><p>Three schema pieces: function name (verb plus object, e.g., get_weather), parameter types (string/number/enum; write enum values clearly), and purpose description (one sentence on what the tool does and when to use it). The description is the model only basis for tool choice — vague descriptions make the model misuse or skip. A bad example: a description saying only look things up makes the model call it for both Beijing weather and Beijing population — the description does not separate scenarios. The action for this part: complete the schema three pieces for the function signature from the previous part, especially writing the purpose description concretely. Evolution perspective on schema: tool-definition formats are standardizing — OpenAI tools parameter, Anthropic tool_use, and various function-calling formats are much alike; the core three pieces (name, parameters, description) stay unchanged. Learn the concept once; switching platforms changes only field names. Concept stability is the dividend of a standard capability.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A four-step diagram: declare, select, execute-fill-back, summarize as four ring nodes, each labeled with who does it (you/model/code/model).</p><code>Four steps: declare, select, execute-fill-back, summarize — the model never executes code.</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: The Tool-Call Loop</h2></header>
+<div class="ch-body"><p>Now run the tool-call loop simulation: the user asks how hot Beijing is today; the model outputs a get_weather call request (city=Beijing, unit=c); code executes and returns 12°C sunny; filled back to the model, which answers that Beijing is 12 degrees and sunny, good for going out. Three key points of the loop: the model does not execute code but outputs requests; execution results return to the conversation as tool messages; the model knows how to answer only after seeing results. Loops can nest — the model can request multiple tools in a row (check weather then check dressing index) until the task is done. On the simulation: the identity of the filled-back message matters — tool results must return to the conversation with the tool-message role, not disguised as user messages. The model relies on message roles to distinguish what the user said from what the tool returned; wrong roles make the model treat tool results as user input.</p><p>Run the code and see the results: four-step mechanism, schema example, call loop, three error moves, safety boundaries. The action for this part: plug your function signature into the simulation loop — write a fake execution function (returning a fixed result is fine), walk the full request-execute-fill-back-answer loop, and feel which step the model does what. Walking the loop once means function calling means getting started. On comparison game for the hands-on part: compare function calling with pure prompting — for the same check-weather task, pure prompting can only make the model guess (it has no real-time data), while function calling makes it actually check. Real-time data is the watershed: scenarios needing external data must use tools.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === L1-13 函数调用：让模型学会「动手」 ===
 # 场景：模型只会说话不会动手？函数调用给它装上手
 
 # 1) 函数调用机制四步（模拟）
-print(&quot;=== 函数调用机制四步 ===&quot;)
+print("=== 函数调用机制四步 ===")
 steps = [
-    (&quot;① 声明工具&quot;, &quot;用 schema 描述函数名/参数/用途——模型看描述决定用不用&quot;),
-    (&quot;② 模型选择&quot;, &quot;模型判断是否需要工具，需要则输出函数名+参数 JSON&quot;),
-    (&quot;③ 执行回填&quot;, &quot;你的代码执行函数，把结果作为新消息回填给模型&quot;),
-    (&quot;④ 模型总结&quot;, &quot;模型基于工具结果生成自然语言回答&quot;),
+    ("① 声明工具", "用 schema 描述函数名/参数/用途——模型看描述决定用不用"),
+    ("② 模型选择", "模型判断是否需要工具，需要则输出函数名+参数 JSON"),
+    ("③ 执行回填", "你的代码执行函数，把结果作为新消息回填给模型"),
+    ("④ 模型总结", "模型基于工具结果生成自然语言回答"),
 ]
 for s in steps:
-    print(f&quot;  {s[0]}: {s[1]}&quot;)
+    print(f"  {s[0]}: {s[1]}")
 
 # 2) schema 示例（模拟）
-print(&quot;\n=== 工具 schema 示例 ===&quot;)
+print("\n=== 工具 schema 示例 ===")
 schema = {
-    &quot;name&quot;: &quot;get_weather&quot;,
-    &quot;description&quot;: &quot;查询指定城市当前天气&quot;,
-    &quot;parameters&quot;: {
-        &quot;city&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;城市名&quot;},
-        &quot;unit&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;c&quot;, &quot;f&quot;], &quot;description&quot;: &quot;温度单位&quot;}
+    "name": "get_weather",
+    "description": "查询指定城市当前天气",
+    "parameters": {
+        "city": {"type": "string", "description": "城市名"},
+        "unit": {"type": "string", "enum": ["c", "f"], "description": "温度单位"}
     }
 }
 import json
 print(json.dumps(schema, ensure_ascii=False, indent=2))
 
 # 3) 工具调用循环模拟（教学样例）
-print(&quot;\n=== 工具调用循环模拟 ===&quot;)
-print(&quot;  用户: 北京今天多少度？&quot;)
-print(&quot;  → 模型输出: {\&quot;function\&quot;: \&quot;get_weather\&quot;, \&quot;arguments\&quot;: {\&quot;city\&quot;: \&quot;北京\&quot;, \&quot;unit\&quot;: \&quot;c\&quot;}}&quot;)
-print(&quot;  → 代码执行: get_weather(\&quot;北京\&quot;, \&quot;c\&quot;) → 12°C 晴&quot;)
-print(&quot;  → 回填模型: 工具结果 12°C 晴&quot;)
-print(&quot;  → 模型回答: 北京今天 12 度，晴天，适合出门。&quot;)
-print(&quot;  循环要点: 模型不执行代码——它只「决定调用」，执行永远在你的代码里&quot;)
+print("\n=== 工具调用循环模拟 ===")
+print("  用户: 北京今天多少度？")
+print("  → 模型输出: {\"function\": \"get_weather\", \"arguments\": {\"city\": \"北京\", \"unit\": \"c\"}}")
+print("  → 代码执行: get_weather(\"北京\", \"c\") → 12°C 晴")
+print("  → 回填模型: 工具结果 12°C 晴")
+print("  → 模型回答: 北京今天 12 度，晴天，适合出门。")
+print("  循环要点: 模型不执行代码——它只「决定调用」，执行永远在你的代码里")
 
 # 4) 错误处理三招（模拟）
-print(&quot;\n=== 错误处理三招 ===&quot;)
+print("\n=== 错误处理三招 ===")
 errs = [
-    (&quot;① 参数校验&quot;, &quot;模型给的参数可能不合法（城市名错/单位缺）——执行前先校验&quot;),
-    (&quot;② 超时兜底&quot;, &quot;工具调用可能超时——设超时上限，超时给模型兜底回复&quot;),
-    (&quot;③ 失败重试&quot;, &quot;工具失败可让模型换参数重试一次——两次失败就人工兜底&quot;),
+    ("① 参数校验", "模型给的参数可能不合法（城市名错/单位缺）——执行前先校验"),
+    ("② 超时兜底", "工具调用可能超时——设超时上限，超时给模型兜底回复"),
+    ("③ 失败重试", "工具失败可让模型换参数重试一次——两次失败就人工兜底"),
 ]
 for s in errs:
-    print(f&quot;  {s[0]}: {s[1]}&quot;)
+    print(f"  {s[0]}: {s[1]}")
 
 # 5) 与 Agent 的关系（模拟）
-print(&quot;\n=== 与 Agent 的关系 ===&quot;)
-print(&quot;  函数调用 = 单次工具使用（模型决定调一次）&quot;)
-print(&quot;  Agent = 多轮工具循环（模型连续决定调多次，直到任务完成）&quot;)
-print(&quot;  函数调用是 Agent 的原子能力——Agent 是函数调用的循环编排&quot;)
+print("\n=== 与 Agent 的关系 ===")
+print("  函数调用 = 单次工具使用（模型决定调一次）")
+print("  Agent = 多轮工具循环（模型连续决定调多次，直到任务完成）")
+print("  函数调用是 Agent 的原子能力——Agent 是函数调用的循环编排")
 
 # 6) 安全边界（模拟）
-print(&quot;\n=== 安全边界 ===&quot;)
-print(&quot;  ① 危险函数要白名单（删库/转账类函数不给模型调）&quot;)
-print(&quot;  ② 参数注入防护（用户输入别直接拼进函数参数）&quot;)
-print(&quot;  ③ 执行权限最小化（函数只给需要的权限）&quot;)
+print("\n=== 安全边界 ===")
+print("  ① 危险函数要白名单（删库/转账类函数不给模型调）")
+print("  ② 参数注入防护（用户输入别直接拼进函数参数）")
+print("  ③ 执行权限最小化（函数只给需要的权限）")
 
-print(&quot;\n完成！函数调用四步：声明→选择→执行回填→总结——模型决定，代码执行。&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 函数调用机制四步 ===
+print("\n完成！函数调用四步：声明→选择→执行回填→总结——模型决定，代码执行。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 函数调用机制四步 ===
   ① 声明工具: 用 schema 描述函数名/参数/用途——模型看描述决定用不用
   ② 模型选择: 模型判断是否需要工具，需要则输出函数名+参数 JSON
   ③ 执行回填: 你的代码执行函数，把结果作为新消息回填给模型
@@ -303,28 +297,28 @@ print(&quot;\n完成！函数调用四步：声明→选择→执行回填→总
 
 === 工具 schema 示例 ===
 {
-  &quot;name&quot;: &quot;get_weather&quot;,
-  &quot;description&quot;: &quot;查询指定城市当前天气&quot;,
-  &quot;parameters&quot;: {
-    &quot;city&quot;: {
-      &quot;type&quot;: &quot;string&quot;,
-      &quot;description&quot;: &quot;城市名&quot;
+  "name": "get_weather",
+  "description": "查询指定城市当前天气",
+  "parameters": {
+    "city": {
+      "type": "string",
+      "description": "城市名"
     },
-    &quot;unit&quot;: {
-      &quot;type&quot;: &quot;string&quot;,
-      &quot;enum&quot;: [
-        &quot;c&quot;,
-        &quot;f&quot;
+    "unit": {
+      "type": "string",
+      "enum": [
+        "c",
+        "f"
       ],
-      &quot;description&quot;: &quot;温度单位&quot;
+      "description": "温度单位"
     }
   }
 }
 
 === 工具调用循环模拟 ===
   用户: 北京今天多少度？
-  → 模型输出: {&quot;function&quot;: &quot;get_weather&quot;, &quot;arguments&quot;: {&quot;city&quot;: &quot;北京&quot;, &quot;unit&quot;: &quot;c&quot;}}
-  → 代码执行: get_weather(&quot;北京&quot;, &quot;c&quot;) → 12°C 晴
+  → 模型输出: {"function": "get_weather", "arguments": {"city": "北京", "unit": "c"}}
+  → 代码执行: get_weather("北京", "c") → 12°C 晴
   → 回填模型: 工具结果 12°C 晴
   → 模型回答: 北京今天 12 度，晴天，适合出门。
   循环要点: 模型不执行代码——它只「决定调用」，执行永远在你的代码里
@@ -345,61 +339,56 @@ print(&quot;\n完成！函数调用四步：声明→选择→执行回填→总
   ③ 执行权限最小化（函数只给需要的权限）
 
 完成！函数调用四步：声明→选择→执行回填→总结——模型决定，代码执行。</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">循环模拟图：用户问→模型请求→代码执行→结果回填→模型回答五节点链，北京天气案例贯穿。</span><span data-en="">A loop simulation diagram: user asks, model requests, code executes, result fills back, model answers — five nodes chained, the Beijing-weather case running through.</span></p><code><span data-zh="">循环要点：模型输出请求、代码执行、结果以工具消息回填。</span><span data-en="">Loop points: model outputs request, code executes, result returns as a tool message.</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">错误处理三招与安全边界</span><span data-en="">Three Error Moves and Safety Boundaries</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">错误处理三招：① 参数校验——模型给的参数可能不合法（城市名写错、单位缺失、类型不对），执行前先校验，不合法让模型重新给；② 超时兜底——工具调用可能超时（网络慢、服务挂），设超时上限，超时给模型一个兜底回复（如「天气服务暂时不可用」）；③ 失败重试——工具执行失败可以换参数重试一次，两次失败就人工兜底或明确告诉用户失败原因。三招的共同逻辑：工具调用不是百发百中，兜底是基本纪律。错误处理日志视角：每次工具调用记日志（请求参数、执行结果、耗时、成败）——日志是排查问题的第一手资料，也是成本统计的依据。没有日志的函数调用出问题只能靠猜。</span><span data-en="">Three error moves: one, parameter validation — arguments from the model may be invalid (wrong city name, missing unit, wrong type); validate before execution and ask the model to re-give if invalid. Two, timeout fallback — tool calls may time out (slow network, service down); set a timeout limit and give the model a fallback reply (e.g., the weather service is temporarily unavailable). Three, failure retry — a failed tool execution can retry once with different arguments; after two failures fall back to a human or tell the user the failure reason. The common logic of the three moves: tool calls are not always right; fallback is basic discipline. Another point: log every tool call (request arguments, execution result, duration, success or failure) — logs are the first-hand material for troubleshooting and the basis for cost statistics. Function calling without logs can only guess when problems arise.</span></p><p><span data-zh="">安全边界三条：① 危险函数白名单——删库、转账、改权限这类函数不给模型调，白名单之外的工具模型碰不到；② 参数注入防护——用户输入别直接拼进函数参数（用户说「把城市改成 delete from」就是注入攻击），参数要校验加转义；③ 执行权限最小化——函数只给需要的权限（查天气的函数不需要写权限）。函数调用给了模型手，安全边界就是给手配的锁——没有锁的手会伤人。这一段的动作：检查你的工具清单，把危险函数标出来加白名单。安全边界审计视角：危险函数的调用要留审计记录（谁触发的、什么参数、什么结果）——审计记录是事后追溯的依据，也是合规要求。金融医疗等强监管场景审计是标配。</span><span data-en="">Three safety boundaries: one, whitelist for dangerous functions — do not let the model call delete-database, transfer-money, or change-permission functions; tools outside the whitelist are out of the model reach. Two, parameter-injection protection — do not concatenate user input directly into function arguments (a user saying change the city to delete from is an injection attack); validate and escape arguments. Three, least-privilege execution — give functions only the permissions they need (a weather function does not need write permission). Function calling gives the model hands; safety boundaries are the locks on those hands — hands without locks hurt people. The action for this part: check your tool list, mark dangerous functions, and add the whitelist. Another point: calls to dangerous functions need audit records (who triggered, what arguments, what result) — audit records are the basis for after-the-fact tracing and a compliance requirement. In strongly regulated scenarios such as finance and healthcare, auditing is standard.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">错误三招加安全三条图：左列三招（校验/兜底/重试）右列三条（白名单/防注入/最小权限），中间函数调用图标。</span><span data-en="">A three-moves-plus-three-boundaries diagram: left column three moves (validate/fallback/retry), right column three boundaries (whitelist/anti-injection/least privilege), function-calling icon in the middle.</span></p><code><span data-zh="">错误三招：校验、兜底、重试；安全三条：白名单、防注入、最小权限。</span><span data-en="">Three error moves: validate, fallback, retry; three boundaries: whitelist, anti-injection, least privilege.</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">与 Agent 的关系：原子能力与循环编排</span><span data-en="">Relation to Agents: Atomic Skill and Loop Orchestration</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">函数调用与 Agent 的关系：函数调用是单次工具使用——模型决定调一次、执行一次、回答一次。Agent 是多轮工具循环——模型连续决定调多次（查资料、算数据、写报告、再查资料），每次执行结果回填，直到任务完成或达到上限。可以说函数调用是原子能力，Agent 是原子能力的循环编排。B3 Agent 课会展开讲这个循环怎么编排（规划、记忆、终止条件），这一课先把原子能力打牢。Agent 循环成本视角：每多一轮工具调用就多一次模型请求加一次工具执行——轮数越多成本越高。Agent 设计要在能力与成本之间权衡：能用一轮解决的别用三轮，工具结果能缓存的就缓存。</span><span data-en="">The relation between function calling and agents: function calling is single tool use — the model decides to call once, executes once, answers once. An agent is a multi-round tool loop — the model decides to call many times in a row (look up data, compute, write report, look up again), each execution result filled back, until the task is done or a limit is reached. Function calling is the atomic skill; an agent is the loop orchestration of atomic skills. The B3 agent lesson will unfold how to orchestrate this loop (planning, memory, termination conditions); this lesson first grounds the atomic skill. Cost perspective on the agent loop: each extra tool-call round adds one model request plus one tool execution — more rounds mean higher cost. Agent design must weigh capability against cost: do not use three rounds when one solves it, and cache tool results when possible.</span></p><p><span data-zh="">Agent 循环终止纪律：循环必须有上限——最大轮数、最大成本、最大时间三选二设限。没有上限的循环是死循环温床：模型可能反复调用同一个失败工具、或陷入「再查一次就好了」的幻觉。L1-12 工作流课的失败处理在这里同样适用：重试有次数、降级有路径、兜底有人工。这一段的动作：给你的 Agent 设想写三个上限数字（轮数/成本/时间），写不出来说明设想还没想清楚。</span><span data-en="">On the agent loop: the loop must have limits — pick two of max rounds, max cost, and max time. A loop without limits is a breeding ground for infinite loops: the model may repeatedly call the same failing tool or fall into the illusion of one more check and it will be fine. The failure handling of the L1-12 workflow lesson applies here as well: retries have counts, degradation has paths, fallback has humans. The action for this part: write three limit numbers for your agent idea (rounds, cost, time); unable to write means the idea is not yet clear.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">原子与循环图：函数调用是原子（单次调用），Agent 是原子循环编排（多轮），大小圈嵌套示意。</span><span data-en="">An atom-and-loop diagram: function calling is the atom (single call); an agent is loop orchestration of atoms (multiple rounds), shown as nested circles.</span></p><code><span data-zh="">函数调用是原子能力，Agent 是循环编排——循环要有上限。</span><span data-en="">Function calling is the atomic skill; an agent is loop orchestration — loops need limits.</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">☰</span> <span data-zh="">收束：函数调用三原则</span><span data-en="">Wrap-Up: Three Principles of Function Calling</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">收束函数调用三原则：① 模型决策代码执行——模型只输出结构化请求，执行永远在你的代码里，权限边界清楚才安全；② 描述即接口——schema 三件（函数名/参数/描述）写清楚，描述是模型选择工具的唯一依据；③ 兜底是纪律——参数校验、超时兜底、失败重试三招加安全边界三条，没有兜底的函数调用是裸奔。三原则分别管分工、接口、可靠性。三原则内化检验：合上课程能回答「为什么模型不执行代码」「描述为什么重要」「兜底为什么是纪律」三个为什么，三原则就内化了。答不上来回去重读机制幕。</span><span data-en="">The wrap-up gives three principles of function calling: one, model decides and code executes — the model only outputs structured requests; execution always stays in your code; clear permission boundaries keep it safe. Two, description is the interface — the three schema pieces (name, parameters, description) written clearly; the description is the model only basis for tool choice. Three, fallback is discipline — three error moves plus three safety boundaries; calls without fallback run naked. The three principles manage division of labor, interface, and reliability. On the three principles: close the course and answer why the model does not execute code, why the description matters, and why fallback is discipline — three answers mean internalization. If not, re-read the mechanism act.</span></p><p><span data-zh="">L1 线继续：L1-14 思维链提示教模型「想清楚再答」——函数调用让模型动手，思维链让模型动脑，一动手一动脑配合完整。延伸阅读：参见 L1-10 结构化输出课（格式基础）与 B3 Agent 开发课（循环编排）——同一知识链条上的上下游。函数调用是 Agent 的原子能力，原子打牢了，Agent 才建得稳。L1 线全景收束：从 L05 的「会错」到 L13 的「会动手」，你走过了模型能力的完整地图——它会说什么、会错什么、怎么让它按格式说、怎么让它动手、怎么让它想清楚。地图画完，Agent 课见。函数调用课的收束是「机制四步、schema 三件、错误三招、安全三条」：机制给原理、schema 给规范、错误给兜底、安全给纪律。四件配齐，函数调用从「会调」变成「调得稳」——这是 Agent 时代的原子能力。</span><span data-en="">The L1 line continues: L1-14 chain-of-thought prompts teach the model to think clearly before answering — function calling gives the model hands and chain-of-thought gives it a mind; hands plus mind together complete. Further reading: see the L1-10 structured-output lesson (format foundation) and the B3 agent-development lesson (loop orchestration) — upstream and downstream on the same knowledge chain. Function calling is the atomic capability of agents; ground the atom and the agent stands firm. On panorama wrap-up for the L1 line: from L05 the model errs to L13 the model acts, you have walked the complete map of model capability — what it says, what it errs at, how to make it speak in format, how to make it act, how to make it think clearly. The map is drawn; see you at the agent lesson.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三原则卡片图：模型决策代码执行、描述即接口、兜底是纪律——三张卡片加一句口诀。</span><span data-en="">Three-principle cards: model decides code executes, description is the interface, fallback is discipline — three cards with a summary mnemonic.</span></p><code><span data-zh="">三原则：模型决策代码执行、描述即接口、兜底是纪律。</span><span data-en="">Three principles: model decides code executes, description is the interface, fallback is discipline.</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">函数调用就是让模型直接执行代码。</span><span data-en="">Function calling means letting the model execute code directly.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">模型从不执行代码——它只输出「调用哪个函数、带什么参数」的结构化请求，执行永远在你的代码里。模型是决策者，代码是执行者，权限边界清楚才安全。</span><span data-en="">The model never executes code — it only outputs a structured request of which function to call with what arguments; execution always stays in your code. The model is the decision-maker, code is the executor; clear permission boundaries keep it safe.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">工具描述随便写写就行，模型猜得到。</span><span data-en="">Tool descriptions can be casual — the model will guess.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">描述是模型选择工具的唯一依据：函数名、参数类型、用途描述三件写清楚，模型才知道什么时候该用、怎么填参数。描述含糊模型就会乱用或不用。</span><span data-en="">The description is the model only basis for choosing a tool: function name, parameter types, and purpose written clearly tell the model when to use it and how to fill arguments. Vague descriptions make the model misuse or skip the tool.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">函数调用成功率高，不用做错误处理。</span><span data-en="">Function calls have high success rates — no error handling needed.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">工具调用不是百发百中：参数可能不合法、工具可能超时、结果可能失败。参数校验、超时兜底、失败重试三招是基本纪律——没有兜底的函数调用是裸奔。</span><span data-en="">Tool calls are not always right: arguments may be invalid, tools may time out, results may fail. Validation, timeout fallback, and retry are basic discipline — function calling without fallback is running naked.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Four steps: declare tools, model selects, execute and fill back, model summarizes — the model decides, code executes.</li><li>Three error moves: parameter validation, timeout fallback, failure retry — calls without fallback run naked.</li><li>Three safety boundaries: whitelist for dangerous functions, injection protection, least privilege — hands need locks too.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="L1-10"><span data-zh="">课程：L1-10 结构化输出</span><span data-en="">Lesson: L1-10 Structured Output</span></a></li><li><a href="B3"><span data-zh="">课程：B3 Agent 开发</span><span data-en="">Lesson: B3 Agent Development</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/function-calling" rel="noopener"><span data-zh="">OpenAI Function Calling 文档</span><span data-en="">OpenAI Function Calling docs</span></a><small>OpenAI · 官方文档</small></li><li><a href="https://example.com/l113-tooluse" rel="noopener"><span data-zh="">工具调用共识</span><span data-en="">Tool-use consensus</span></a><small>Specul · 教科书级共识</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../l1-judgment-selftest/"><span>← Previous</span><b>End-of-section self-test: is this plan actually sound?</b></a>
-    <a class="next" href="../chain-of-thought-prompts/"><span>Next →</span><b>Chain-of-Thought Prompts: Making the Model Think Before Answering</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">懂函数调用四步：声明工具（schema）、模型选择（输出函数名+参数）、执行回填（代码执行结果给模型）、模型总结——模型决定调用，执行永远在你的代码里。</span><span data-en="">Know four steps: declare tools (schema), model selects (outputs function name plus args), execute and fill back (code runs and returns result), model summarizes — the model decides to call; execution always stays in your code.</span></li><li><span data-zh="">会写工具 schema：函数名、参数类型、用途描述三件齐全——描述写清楚模型才知道什么时候该用这个工具。</span><span data-en="">Can write a tool schema: function name, parameter types, and purpose description — a clear description tells the model when to use the tool.</span></li><li><span data-zh="">守错误处理三招：参数校验（执行前查合法）、超时兜底（设上限给兜底回复）、失败重试（换参数试一次）——工具调用不是百发百中。</span><span data-en="">Guard three error-handling moves: parameter validation (check legality before execution), timeout fallback (set limits and give fallback replies), failure retry (try once with different args) — tool calls are not always right.</span></li><li><span data-zh="">识安全边界：危险函数白名单、参数注入防护、执行权限最小化——函数调用给了手也要给锁。</span><span data-en="">Recognize safety boundaries: whitelist for dangerous functions, parameter-injection protection, least-privilege execution — function calling gives hands and needs locks too.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/" rel="noopener"><span data-zh="">工具调用</span><span data-en="">Tool use</span></a><small><span data-zh="">模型输出结构化调用请求、由外部代码执行并把结果交还模型的机制。</span><span data-en="">A mechanism where the model outputs a structured call request, external code executes it, and the result is returned to the model.</span></small></li><li><a href="https://learn.specul.com/term/%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%B9%89/" rel="noopener"><span data-zh="">工具定义</span><span data-en="">Tool definition</span></a><small><span data-zh="">写给模型看的工具说明：函数名、参数、用途描述。</span><span data-en="">A tool description written for the model: function name, parameters, and purpose.</span></small></li><li><a href="https://learn.specul.com/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/" rel="noopener"><span data-zh="">结构化输出</span><span data-en="">Structured output</span></a><small><span data-zh="">让模型按约定格式（如 JSON）输出，机器可直接解析。</span><span data-en="">Making the model output in an agreed format (e.g., JSON) that machines can parse directly.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">开篇课：从说话到动手</span><span data-en="">Opening: From Talking to Acting</span></a><a href="#s1"><i>02</i><span data-zh="">机制四步：声明、选择、执行、总结</span><span data-en="">Four Steps: Declare, Select, Execute, Summarize</span></a><a href="#s2"><i>03</i><span data-zh="">动手：工具调用循环</span><span data-en="">Hands-On: The Tool-Call Loop</span></a><a href="#s3"><i>04</i><span data-zh="">错误处理三招与安全边界</span><span data-en="">Three Error Moves and Safety Boundaries</span></a><a href="#s4"><i>05</i><span data-zh="">与 Agent 的关系：原子能力与循环编排</span><span data-en="">Relation to Agents: Atomic Skill and Loop Orchestration</span></a><a href="#s5"><i>06</i><span data-zh="">收束：函数调用三原则</span><span data-en="">Wrap-Up: Three Principles of Function Calling</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L1-13">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A loop simulation diagram: user asks, model requests, code executes, result fills back, model answers — five nodes chained, the Beijing-weather case running through.</p><code>Loop points: model outputs request, code executes, result returns as a tool message.</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚠</span> Three Error Moves and Safety Boundaries</h2></header>
+<div class="ch-body"><p>Three error moves: one, parameter validation — arguments from the model may be invalid (wrong city name, missing unit, wrong type); validate before execution and ask the model to re-give if invalid. Two, timeout fallback — tool calls may time out (slow network, service down); set a timeout limit and give the model a fallback reply (e.g., the weather service is temporarily unavailable). Three, failure retry — a failed tool execution can retry once with different arguments; after two failures fall back to a human or tell the user the failure reason. The common logic of the three moves: tool calls are not always right; fallback is basic discipline. Another point: log every tool call (request arguments, execution result, duration, success or failure) — logs are the first-hand material for troubleshooting and the basis for cost statistics. Function calling without logs can only guess when problems arise.</p><p>Three safety boundaries: one, whitelist for dangerous functions — do not let the model call delete-database, transfer-money, or change-permission functions; tools outside the whitelist are out of the model reach. Two, parameter-injection protection — do not concatenate user input directly into function arguments (a user saying change the city to delete from is an injection attack); validate and escape arguments. Three, least-privilege execution — give functions only the permissions they need (a weather function does not need write permission). Function calling gives the model hands; safety boundaries are the locks on those hands — hands without locks hurt people. The action for this part: check your tool list, mark dangerous functions, and add the whitelist. Another point: calls to dangerous functions need audit records (who triggered, what arguments, what result) — audit records are the basis for after-the-fact tracing and a compliance requirement. In strongly regulated scenarios such as finance and healthcare, auditing is standard.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A three-moves-plus-three-boundaries diagram: left column three moves (validate/fallback/retry), right column three boundaries (whitelist/anti-injection/least privilege), function-calling icon in the middle.</p><code>Three error moves: validate, fallback, retry; three boundaries: whitelist, anti-injection, least privilege.</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚙</span> Relation to Agents: Atomic Skill and Loop Orchestration</h2></header>
+<div class="ch-body"><p>The relation between function calling and agents: function calling is single tool use — the model decides to call once, executes once, answers once. An agent is a multi-round tool loop — the model decides to call many times in a row (look up data, compute, write report, look up again), each execution result filled back, until the task is done or a limit is reached. Function calling is the atomic skill; an agent is the loop orchestration of atomic skills. The B3 agent lesson will unfold how to orchestrate this loop (planning, memory, termination conditions); this lesson first grounds the atomic skill. Cost perspective on the agent loop: each extra tool-call round adds one model request plus one tool execution — more rounds mean higher cost. Agent design must weigh capability against cost: do not use three rounds when one solves it, and cache tool results when possible.</p><p>On the agent loop: the loop must have limits — pick two of max rounds, max cost, and max time. A loop without limits is a breeding ground for infinite loops: the model may repeatedly call the same failing tool or fall into the illusion of one more check and it will be fine. The failure handling of the L1-12 workflow lesson applies here as well: retries have counts, degradation has paths, fallback has humans. The action for this part: write three limit numbers for your agent idea (rounds, cost, time); unable to write means the idea is not yet clear.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>An atom-and-loop diagram: function calling is the atom (single call); an agent is loop orchestration of atoms (multiple rounds), shown as nested circles.</p><code>Function calling is the atomic skill; an agent is loop orchestration — loops need limits.</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">☰</span> Wrap-Up: Three Principles of Function Calling</h2></header>
+<div class="ch-body"><p>The wrap-up gives three principles of function calling: one, model decides and code executes — the model only outputs structured requests; execution always stays in your code; clear permission boundaries keep it safe. Two, description is the interface — the three schema pieces (name, parameters, description) written clearly; the description is the model only basis for tool choice. Three, fallback is discipline — three error moves plus three safety boundaries; calls without fallback run naked. The three principles manage division of labor, interface, and reliability. On the three principles: close the course and answer why the model does not execute code, why the description matters, and why fallback is discipline — three answers mean internalization. If not, re-read the mechanism act.</p><p>The L1 line continues: L1-14 chain-of-thought prompts teach the model to think clearly before answering — function calling gives the model hands and chain-of-thought gives it a mind; hands plus mind together complete. Further reading: see the L1-10 structured-output lesson (format foundation) and the B3 agent-development lesson (loop orchestration) — upstream and downstream on the same knowledge chain. Function calling is the atomic capability of agents; ground the atom and the agent stands firm. On panorama wrap-up for the L1 line: from L05 the model errs to L13 the model acts, you have walked the complete map of model capability — what it says, what it errs at, how to make it speak in format, how to make it act, how to make it think clearly. The map is drawn; see you at the agent lesson.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three-principle cards: model decides code executes, description is the interface, fallback is discipline — three cards with a summary mnemonic.</p><code>Three principles: model decides code executes, description is the interface, fallback is discipline.</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Function calling means letting the model execute code directly.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>The model never executes code — it only outputs a structured request of which function to call with what arguments; execution always stays in your code. The model is the decision-maker, code is the executor; clear permission boundaries keep it safe.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Tool descriptions can be casual — the model will guess.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>The description is the model only basis for choosing a tool: function name, parameter types, and purpose written clearly tell the model when to use it and how to fill arguments. Vague descriptions make the model misuse or skip the tool.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Function calls have high success rates — no error handling needed.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Tool calls are not always right: arguments may be invalid, tools may time out, results may fail. Validation, timeout fallback, and retry are basic discipline — function calling without fallback is running naked.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>函数调用四步：声明工具、模型选择、执行回填、模型总结——模型决定，代码执行。</li><li>错误处理三招：参数校验、超时兜底、失败重试——没有兜底的调用是裸奔。</li><li>安全边界三条：危险函数白名单、参数注入防护、执行权限最小化——给了手也要给锁。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="L1-10">Lesson: L1-10 Structured Output</a></li><li><a href="B3">Lesson: B3 Agent Development</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/function-calling" rel="noopener">OpenAI Function Calling docs</a><small>OpenAI · 官方文档</small></li><li><a href="https://example.com/l113-tooluse" rel="noopener">Tool-use consensus</a><small>Specul · 教科书级共识</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/l1-judgment-selftest/"><span>← 上一课</span><b>结段自测：判断一个方案靠不靠谱</b></a>
+<a class="next" href="/en/course/chain-of-thought-prompts/"><span>下一课 →</span><b>思维链提示：让模型「想清楚再答」</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know four steps: declare tools (schema), model selects (outputs function name plus args), execute and fill back (code runs and returns result), model summarizes — the model decides to call; execution always stays in your code.</li><li>Can write a tool schema: function name, parameter types, and purpose description — a clear description tells the model when to use the tool.</li><li>Guard three error-handling moves: parameter validation (check legality before execution), timeout fallback (set limits and give fallback replies), failure retry (try once with different args) — tool calls are not always right.</li><li>Recognize safety boundaries: whitelist for dangerous functions, parameter-injection protection, least-privilege execution — function calling gives hands and needs locks too.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/" rel="noopener">Tool use</a><small>A mechanism where the model outputs a structured call request, external code executes it, and the result is returned to the model.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%B9%89/" rel="noopener">Tool definition</a><small>A tool description written for the model: function name, parameters, and purpose.</small></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/" rel="noopener">Structured output</a><small>Making the model output in an agreed format (e.g., JSON) that machines can parse directly.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Opening: From Talking to Acting</a><a href="#s1"><i>02</i>Four Steps: Declare, Select, Execute, Summarize</a><a href="#s2"><i>03</i>Hands-On: The Tool-Call Loop</a><a href="#s3"><i>04</i>Three Error Moves and Safety Boundaries</a><a href="#s4"><i>05</i>Relation to Agents: Atomic Skill and Loop Orchestration</a><a href="#s5"><i>06</i>Wrap-Up: Three Principles of Function Calling</a></div>
+<button class="mark-btn" data-mark="L1-13" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -429,18 +418,17 @@ print(&quot;\n完成！函数调用四步：声明→选择→执行回填→总
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

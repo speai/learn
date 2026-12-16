@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Word vectors and embeddings: giving words coordinates | AI Course</title>
-<meta content="To a machine, a word is just a string of numbers, and those numbers carry no sense of near or far. This lesson turns words into coordinates using a toy corpus: whoever keeps company with whom sits close to whom. By the end you will watch sports words and finance words settle into separate corners of the page — then consider how the embedding layer inside large models amplifies this intuition." name="description"/>
+<title>Word vectors and embeddings: giving words coordinates |…</title>
+<meta content="L3-07 · L3 · ML and deep learning principles" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/word-embeddings/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Word vectors and embeddings: giving words coordinates | AI Course" property="og:title"/>
-<meta content="To a machine, a word is just a string of numbers, and those numbers carry no sense of near or far. This lesson turns words into coordinates using a toy corpus: whoever keeps company with whom sits close to whom. By the end you will watch sports words and finance words settle into separate corners of the page — then consider how the embedding layer inside large models amplifies this intuition." property="og:description"/>
+<meta content="Word vectors and embeddings: giving words coordinates |…" property="og:title"/>
+<meta content="L3-07 · L3 · ML and deep learning principles" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/word-embeddings/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/word-embeddings/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/word-embeddings/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/word-embeddings/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Word vectors and embeddings: giving words coordinates |…" name="twitter:title"/><meta content="L3-07 · L3 · ML and deep learning principles" name="twitter:description"/><link href="https://learn.specul.com/course/word-embeddings/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/word-embeddings/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/word-embeddings/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,76 +181,71 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></div>
-  <section class="course-hero">
-    <div class="kicker">L3-07 · <span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></div>
-    <h1><span data-zh="">词向量与嵌入：给词装上坐标</span><span data-en="">Word vectors and embeddings: giving words coordinates</span></h1>
-    <p class="deck"><span data-zh="">机器读到的词只是一串编号，编号之间没有远近亲疏。这一课用一个玩具语料把词变成坐标：谁常跟谁混在一起，谁就跟谁坐得近。算完你会看到体育词和金融词在纸上各坐一摊，再想想大模型里的嵌入层是怎么把这套直觉放大的。</span><span data-en="">To a machine, a word is just a string of numbers, and those numbers carry no sense of near or far. This lesson turns words into coordinates using a toy corpus: whoever keeps company with whom sits close to whom. By the end you will watch sports words and finance words settle into separate corners of the page — then consider how the embedding layer inside large models amplifies this intuition.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>17</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">✏</span> <span data-zh="">机器眼里的词：编号，不是意思</span><span data-en="">Words in a machine&#39;s eyes: numbers, not meaning</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">先把一件事说破：计算机读不懂「猫」这个字，它读到的是一串编号。最直白的办法是给词表里每个词发一个唯一的号——猫是一号，小猫是二号，利息是三百号。还可以更直白：给每个词发一条超长的数组，数组的长度等于词表大小，只有属于它的那个位置是一，其余全是零。这种做法有个致命的毛病：所有词两两之间的「距离」一模一样。猫和小猫的距离，跟猫和利息的距离完全相等——词义上谁亲谁疏，这种表示法一点都表达不出来。词表几万个词时，每条数组还长得吓人、空得吓人。要让机器算出「意思相近」，得换一种表示：给每个词发一组短而密的坐标，让相近的词在坐标系里坐得近。这就是嵌入。</span><span data-en="">Let us state one thing outright: a computer cannot read the word &#39;cat&#39; — it reads a string of numbers. The most straightforward method hands every word in the vocabulary a unique number: cat is number one, kitten is number two, interest rate is number three hundred. An even more straightforward variant hands each word a very long array, as long as the vocabulary is wide, with a single one at its own position and zeros everywhere else. This approach has a fatal flaw: every pair of words sits at exactly the same &#39;distance.&#39; The distance between cat and kitten equals the distance between cat and interest rate — closeness and distance of meaning simply cannot be expressed. And when the vocabulary runs to tens of thousands of words, every array becomes terrifyingly long and terrifyingly empty. To let a machine compute &#39;similar meaning,&#39; a different representation is needed: hand each word a short, dense set of coordinates, so that similar words sit near each other in coordinate space. This is an embedding.</span></p><p><span data-zh="">嵌入的难点不在「发坐标」，在「坐标怎么定」：凭什么猫和小猫坐得近，猫和利息坐得远？人工一条条标注肯定不行——词有几万个，关系千千万。出路是让数据自己说话，这条出路背后有个著名的判断，叫分布假说：看一个词跟谁混在一起，就能大体猜出它的意思。两个意思相近的词，出没的场合也相近：「猫」和「小猫」后面都常跟着「睡觉」「吃饭」「可爱」；「贷款」和「利息」旁边都站着「银行」「借钱」。这一课就按这个思路动手：先数清楚每个词跟谁混过，再把这张「社交记录表」压缩成坐标。动作：先想三个你熟悉的词，各写出两个你认为它常出现的场合。</span><span data-en="">The hard part of an embedding is not &#39;handing out coordinates&#39; but &#39;deciding where they go&#39;: on what basis do cat and kitten sit close, while cat and interest rate sit far apart? Annotating by hand, one entry at a time, is hopeless — tens of thousands of words and countless relations. The way out is to let the data speak for itself, and behind that way out sits a famous judgment called the distributional hypothesis: by whom a word keeps company, you can roughly guess what it means. Two words of similar meaning also appear in similar company: &#39;cat&#39; and &#39;kitten&#39; are often followed by &#39;sleeping,&#39; &#39;eating,&#39; &#39;cute&#39;; beside &#39;loan&#39; and &#39;interest rate&#39; stand &#39;bank&#39; and &#39;borrowing.&#39; This lesson follows that line of thought with its own hands: first count carefully whom each word has kept company with, then compress that &#39;social record table&#39; into coordinates. Action: pick three words you know well and write down two settings you think each usually appears in.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左边一排词语各自挂着一个互不相干的编号牌，彼此距离画成一模一样；右边同一批词语变成平面上的坐标点，猫和小猫挨在一起，利息远远地坐在另一角。</span><span data-en="">On the left, words hang uniform number tags with all pairwise distances drawn identically; on the right, the same words become coordinate points — cat and kitten sit side by side while interest rate sits far away in another corner.</span></p><code><span data-zh="">编号表示：词义远近全丢失｜嵌入表示：意思相近 = 坐标相近</span><span data-en="">Number representation: all sense of closeness lost | Embedding: similar meaning = nearby coordinates</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">分布假说：看混法，知意思</span><span data-en="">The distributional hypothesis: know meaning by company</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">分布假说这句话，语言学家弗斯几十年前就讲透了，英语原版是「观其伴，知其义」：一个词的意义，就由它惯常的伙伴和场合决定。把它翻译成机器的语言：意思相近的词，邻居名单也相近。这份直觉有扎实的证据——「猫」的邻居里多是「爪」「毛」「喵」，「狗」的邻居里多是「爪」「毛」「汪」，两个词的邻居名单高度重叠，所以它俩该坐得近；「贷款」的邻居是「银行」「审批」「额度」，跟「猫」的名单几乎没有交集，所以它俩该坐得远。注意这个思路的边界：它只能度量「用法上的相近」，度量不了「逻辑上的关系」——「大」和「小」用法相反，邻居名单也相反，按分布它们该坐远，可意思上它们恰恰是一对反义词。这个边界先记下，后面讲嵌入的毛病时还会碰到。</span><span data-en="">The distributional hypothesis was stated thoroughly by the linguist Firth decades ago; in its original English form: &#39;you shall know a word by the company it keeps.&#39; Translated into machine language: words of similar meaning have similar lists of neighbors. This intuition has solid evidence — the neighbors of &#39;cat&#39; are largely &#39;paws,&#39; &#39;fur,&#39; &#39;meow,&#39; and the neighbors of &#39;dog&#39; are largely &#39;paws,&#39; &#39;fur,&#39; &#39;woof&#39;; the two neighbor lists overlap heavily, so the two should sit close. The neighbors of &#39;loan&#39; are &#39;bank,&#39; &#39;approval,&#39; &#39;quota&#39; — with almost no intersection against &#39;cat&#39;s list — so the two should sit far apart. Note the boundary of this line of thinking: it measures &#39;closeness of usage,&#39; not &#39;relationships of logic.&#39; &#39;Big&#39; and &#39;small&#39; are used in opposite ways and have opposite neighbor lists; by distribution they should sit far apart, yet in meaning they are precisely a pair of antonyms. Note this boundary down — we will meet it again when discussing the flaws of embeddings.</span></p><p><span data-zh="">最有名的把分布假说做成产品的模型，叫词向量模型，名字音译过来就是「词到向量」：它让一个小神经网络做填空题——给一个中心词，预测它旁边的词都可能是什么；或者反过来，给旁边的词，猜中心词。要想填得准，模型被迫把词义编进向量里：知道「猫」后面常跟「喵」，就得让「猫」的向量在「喵」附近留出位置。向量本身不是目标，是做好填空题的副产品——这是这一课最值得记住的一句话。不过这一课我们不训神经网络：训网络要讲的零件还多着呢，往后两三课才拆到它们。我们先用更原始也更透的办法——直接数共现：每个词前后出现过的词，一律记一笔账，数完你就有一张词与词的「社交记录表」。动作：想想填空式的做法——如果语料里「猫」后面从没出现过「喵」，模型会学到什么？</span><span data-en="">The most famous model to turn the distributional hypothesis into a product is the word2vec model, whose name transliterates to &#39;word to vector&#39;: it makes a small neural network do fill-in-the-blank — given a center word, predict which words might appear beside it; or the reverse, given the neighbors, guess the center word. To fill in accurately, the network is forced to encode word meaning into vectors: knowing that &#39;cat&#39; is often followed by &#39;meow&#39; requires &#39;cat&#39;s vector to leave room near &#39;meow.&#39; The vectors themselves are not the goal — they are a byproduct of doing the fill-in-the-blank job well. That is the single sentence most worth remembering from this lesson. But we will not train a neural network in this lesson: too many parts for training a network are still ahead, and we only reach them in two or three lessons from now. We will first use a more primitive and more transparent method — counting co-occurrence directly: every word that appeared before or after a word gets a tally, and when the counting is done you have a &#39;social record table&#39; of word against word. Action: think about the fill-in-the-blank approach — if &#39;meow&#39; never once followed &#39;cat&#39; in the corpus, what would the model learn?</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">画面中央一个词被一圈伙伴词围着，连线粗细代表共现次数；旁边一张答题纸出着填空题：中心词给出，候选邻居打勾。</span><span data-en="">At the center of the frame a word is ringed by companion words, the thickness of each link marking co-occurrence counts; beside them an answer sheet poses fill-in-the-blank questions: the center word is given, candidate neighbors are checked off.</span></p><code><span data-zh="">分布假说：观其伴，知其义｜词向量 = 做好填空题的副产品</span><span data-en="">Distributional hypothesis: know a word by its company | Word vectors = a byproduct of doing fill-in-the-blank well</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> <span data-zh="">动手第一步：数共现</span><span data-en="">Hands-on step one: counting co-occurrence</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">语料造得很小：十个短句，有的围着体育词打转，有的围着金融词打转，故意让两个阵营的词只在各自阵营内部混。数共现的规矩也定得简单：一个词左右各看一格，范围内的词就算跟它混过，记一笔账。比如第一句「basketball game team court player score」里，「game」左右各看一格，邻居是「basketball」和「team」，各记一笔。代码分三段：第一段把十个句子存成一个表，并整理出全部不重复的词、给每个词发一个下标；第二段建一张词对词的账本，第一维是中心词、第二维是邻居词，混过一回加一；第三段查「game」这一行，把跟它混过的词按次数从多到少排出来打印。跑之前先猜：「game」最常跟谁混？猜中了再跑，猜错了正好看看数据跟你开的玩笑。</span><span data-en="">The corpus is built very small: ten short sentences, half orbiting sports words and half orbiting finance words, deliberately letting the two camps mix only inside their own ranks. The co-occurrence rule is set simply as well: for a word, look one position to the left and one to the right; any word within that range counts as having kept it company, and one tally is recorded. For example, in the first sentence &#39;basketball game team court player score,&#39; the window of &#39;game&#39; covers &#39;basketball&#39; and &#39;team&#39; — one tally each. The code has three parts. Part one stores the ten sentences in a list and compiles all distinct words, handing each a subscript. Part two builds a word-to-word ledger whose first dimension is the center word and whose second is the neighbor word; every company kept adds one. Part three looks up the &#39;game&#39; row, sorts the words that kept it company from most to least, and prints them. Guess before running: whom does &#39;game&#39; keep company with most often? Guess right and run to confirm; guess wrong and enjoy seeing the joke the data plays on you.</span></p><p><span data-zh="">输出一行，信息量不小：「game」的伙伴依次是 team（两次）、win、season、match、basketball。两个细节值得停一下。第一，team 记了两次——它在两个不同句子里都挨着「game」，共现数会累积，这正是「混得越多、关系越实」的体现。第二，这份名单里没有半个金融词：体育阵营和金融阵营在语料里互不串门，账本就老老实实分成两本。这张「社交记录表」就是词向量的全部原料——接下来要做的，只是把它从「一行行的账」压缩成「平面上的点」。顺带说一句局限：十个句子的语料小得可怜，真实的词向量模型要吃几百万上十亿的句子，邻居数得越足，坐标才越稳。动作：跑代码核对输出，再自己挑一个词，猜它的邻居名单，跟账本对一对。</span><span data-en="">One line of output, with no small amount of information: when &#39;game&#39; appears, the words beside it are, in order, team (twice), win, season, match, and basketball. Two details deserve a pause. First, team is tallied twice — it sat beside &#39;game&#39; in two different sentences, and co-occurrence counts accumulate; this is exactly &#39;the more company kept, the firmer the relation.&#39; Second, not a single finance word appears on this list: the sports camp and the finance camp never visit each other in the corpus, so the ledger honestly splits into two books. This &#39;social record table&#39; is the entire raw material of word vectors — what remains is only to compress it from &#39;rows of tallies&#39; into &#39;points on a plane.&#39; One limitation, stated in passing: a ten-sentence corpus is pathetically small; real word-vector models swallow millions to billions of sentences, and only when neighbors are counted in full do the coordinates grow steady. Action: run the code to check the output, then pick a word yourself, guess its neighbor list, and compare against the ledger.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code>import numpy as np
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<section class="course-hero">
+<div class="kicker">L3-07 · L3 · ML and deep learning principles</div>
+<h1>Word vectors and embeddings: giving words coordinates</h1>
+<p class="deck">To a machine, a word is just a string of numbers, and those numbers carry no sense of near or far. This lesson turns words into coordinates using a toy corpus: whoever keeps company with whom sits close to whom. By the end you will watch sports words and finance words settle into separate corners of the page — then consider how the embedding layer inside large models amplifies this intuition.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>17</b> min</span>
+<span class="meta-pill">L3 · ML and deep learning principles</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">✏</span> Words in a machine's eyes: numbers, not meaning</h2></header>
+<div class="ch-body"><p>Let us state one thing outright: a computer cannot read the word 'cat' — it reads a string of numbers. The most straightforward method hands every word in the vocabulary a unique number: cat is number one, kitten is number two, interest rate is number three hundred. An even more straightforward variant hands each word a very long array, as long as the vocabulary is wide, with a single one at its own position and zeros everywhere else. This approach has a fatal flaw: every pair of words sits at exactly the same 'distance.' The distance between cat and kitten equals the distance between cat and interest rate — closeness and distance of meaning simply cannot be expressed. And when the vocabulary runs to tens of thousands of words, every array becomes terrifyingly long and terrifyingly empty. To let a machine compute 'similar meaning,' a different representation is needed: hand each word a short, dense set of coordinates, so that similar words sit near each other in coordinate space. This is an embedding.</p><p>The hard part of an embedding is not 'handing out coordinates' but 'deciding where they go': on what basis do cat and kitten sit close, while cat and interest rate sit far apart? Annotating by hand, one entry at a time, is hopeless — tens of thousands of words and countless relations. The way out is to let the data speak for itself, and behind that way out sits a famous judgment called the distributional hypothesis: by whom a word keeps company, you can roughly guess what it means. Two words of similar meaning also appear in similar company: 'cat' and 'kitten' are often followed by 'sleeping,' 'eating,' 'cute'; beside 'loan' and 'interest rate' stand 'bank' and 'borrowing.' This lesson follows that line of thought with its own hands: first count carefully whom each word has kept company with, then compress that 'social record table' into coordinates. Action: pick three words you know well and write down two settings you think each usually appears in.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>On the left, words hang uniform number tags with all pairwise distances drawn identically; on the right, the same words become coordinate points — cat and kitten sit side by side while interest rate sits far away in another corner.</p><code>Number representation: all sense of closeness lost | Embedding: similar meaning = nearby coordinates</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> The distributional hypothesis: know meaning by company</h2></header>
+<div class="ch-body"><p>The distributional hypothesis was stated thoroughly by the linguist Firth decades ago; in its original English form: 'you shall know a word by the company it keeps.' Translated into machine language: words of similar meaning have similar lists of neighbors. This intuition has solid evidence — the neighbors of 'cat' are largely 'paws,' 'fur,' 'meow,' and the neighbors of 'dog' are largely 'paws,' 'fur,' 'woof'; the two neighbor lists overlap heavily, so the two should sit close. The neighbors of 'loan' are 'bank,' 'approval,' 'quota' — with almost no intersection against 'cat's list — so the two should sit far apart. Note the boundary of this line of thinking: it measures 'closeness of usage,' not 'relationships of logic.' 'Big' and 'small' are used in opposite ways and have opposite neighbor lists; by distribution they should sit far apart, yet in meaning they are precisely a pair of antonyms. Note this boundary down — we will meet it again when discussing the flaws of embeddings.</p><p>The most famous model to turn the distributional hypothesis into a product is the word2vec model, whose name transliterates to 'word to vector': it makes a small neural network do fill-in-the-blank — given a center word, predict which words might appear beside it; or the reverse, given the neighbors, guess the center word. To fill in accurately, the network is forced to encode word meaning into vectors: knowing that 'cat' is often followed by 'meow' requires 'cat's vector to leave room near 'meow.' The vectors themselves are not the goal — they are a byproduct of doing the fill-in-the-blank job well. That is the single sentence most worth remembering from this lesson. But we will not train a neural network in this lesson: too many parts for training a network are still ahead, and we only reach them in two or three lessons from now. We will first use a more primitive and more transparent method — counting co-occurrence directly: every word that appeared before or after a word gets a tally, and when the counting is done you have a 'social record table' of word against word. Action: think about the fill-in-the-blank approach — if 'meow' never once followed 'cat' in the corpus, what would the model learn?</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>At the center of the frame a word is ringed by companion words, the thickness of each link marking co-occurrence counts; beside them an answer sheet poses fill-in-the-blank questions: the center word is given, candidate neighbors are checked off.</p><code>Distributional hypothesis: know a word by its company | Word vectors = a byproduct of doing fill-in-the-blank well</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Hands-on step one: counting co-occurrence</h2></header>
+<div class="ch-body"><p>The corpus is built very small: ten short sentences, half orbiting sports words and half orbiting finance words, deliberately letting the two camps mix only inside their own ranks. The co-occurrence rule is set simply as well: for a word, look one position to the left and one to the right; any word within that range counts as having kept it company, and one tally is recorded. For example, in the first sentence 'basketball game team court player score,' the window of 'game' covers 'basketball' and 'team' — one tally each. The code has three parts. Part one stores the ten sentences in a list and compiles all distinct words, handing each a subscript. Part two builds a word-to-word ledger whose first dimension is the center word and whose second is the neighbor word; every company kept adds one. Part three looks up the 'game' row, sorts the words that kept it company from most to least, and prints them. Guess before running: whom does 'game' keep company with most often? Guess right and run to confirm; guess wrong and enjoy seeing the joke the data plays on you.</p><p>One line of output, with no small amount of information: when 'game' appears, the words beside it are, in order, team (twice), win, season, match, and basketball. Two details deserve a pause. First, team is tallied twice — it sat beside 'game' in two different sentences, and co-occurrence counts accumulate; this is exactly 'the more company kept, the firmer the relation.' Second, not a single finance word appears on this list: the sports camp and the finance camp never visit each other in the corpus, so the ledger honestly splits into two books. This 'social record table' is the entire raw material of word vectors — what remains is only to compress it from 'rows of tallies' into 'points on a plane.' One limitation, stated in passing: a ten-sentence corpus is pathetically small; real word-vector models swallow millions to billions of sentences, and only when neighbors are counted in full do the coordinates grow steady. Action: run the code to check the output, then pick a word yourself, guess its neighbor list, and compare against the ledger.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
 
 docs = [
-    &#39;basketball game team court player score&#39;,
-    &#39;football match team field player goal&#39;,
-    &#39;stock market bank finance interest loan&#39;,
-    &#39;bond market bank interest rate return&#39;,
-    &#39;team player coach season win game&#39;,
-    &#39;bank loan interest payment risk&#39;,
-    &#39;game match score season win team&#39;,
-    &#39;market finance return dividend stock&#39;,
-    &#39;player coach practice training court&#39;,
-    &#39;team game season win coach&#39;,
+    'basketball game team court player score',
+    'football match team field player goal',
+    'stock market bank finance interest loan',
+    'bond market bank interest rate return',
+    'team player coach season win game',
+    'bank loan interest payment risk',
+    'game match score season win team',
+    'market finance return dividend stock',
+    'player coach practice training court',
+    'team game season win coach',
 ]
-words = sorted(set(&#39; &#39;.join(docs).split()))
+words = sorted(set(' '.join(docs).split()))
 idx = {w: i for i, w in enumerate(words)}
 V = np.zeros((len(words), len(words)))
 for doc in docs:
@@ -261,30 +255,30 @@ for doc in docs:
             if i != j:
                 V[toks[i], toks[j]] += 1
 
-g = idx[&#39;game&#39;]
-co = [(int(V[g, idx[w]]), w) for w in words if w != &#39;game&#39; and V[g, idx[w]] &gt; 0]
+g = idx['game']
+co = [(int(V[g, idx[w]]), w) for w in words if w != 'game' and V[g, idx[w]] &gt; 0]
 co.sort(reverse=True)
-print(&#39;game appears with:&#39;, &#39;, &#39;.join(&#39;{}({})&#39;.format(w, c) for c, w in co))</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>game appears with: team(2), win(1), season(1), match(1), basketball(1)</code></div><div class="code-note"><span data-zh="">Python 3.14 与 numpy 2.5 本机实跑；语料固定，输出可复现。</span><span data-en="">Verified locally with Python 3.14 and numpy 2.5; the corpus is fixed, so the output is reproducible.</span></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">十个英文短句排成一行行；每句里查询词 game 两侧各画一个圈，圈住的词用线连到右边的账本上，账本一格一格记着正字。</span><span data-en="">Ten short English sentences stand in rows; around the query word game, circles mark one position on each side, and circled words are linked by lines to a ledger on the right, tallying stroke by stroke.</span></p><code><span data-zh="">窗口 = 左右各一格｜混过一回记一笔｜体育金融互不串门</span><span data-en="">Window = one position each side | One tally per company kept | Sports and finance never mix</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✨</span> <span data-zh="">动手第二步：把账本压成坐标</span><span data-en="">Hands-on step two: compressing the ledger into coordinates</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">账本是一张很大的表：每个词一行，行里记着它跟每个词的共现次数。表大不要紧，要紧的是表里的信息其实挤在少数几个方向上——体育词和体育词像，金融词和金融词像，翻来覆去就这几路关系。这正是低秩那课学过的局面：用降维把表压缩，只保留最重要的几个方向。压缩的工具还是那位老朋友：矩阵分解里的奇异值分解，上一课压缩图像用的就是它。代码在数完共现之后接着做三件事：第一件，对账本做分解，取前两个最重要的方向，把所有词投影成平面上的两个坐标——横着数一个、竖着数一个；第二件，打印六个代表词的坐标，体育三个、金融三个；第三件，对三个查询词各找出「社交圈最像」的前三名——比较的尺子是夹角：两个词的邻居名单越像，坐标方向的夹角越小。跑完你会看到一张两维的「词分布图」。</span><span data-en="">The ledger is a large table: one row per word, each cell recording co-occurrence counts with every other word. The table&#39;s size does not matter; what matters is that its information really crowds into a few directions — sports words resemble sports words, finance words resemble finance words, and these are roughly the only lines of relation. This is exactly the situation from the low-rank lesson: use dimension reduction to compress the table, keeping only the most important directions. The tool for compressing is the same old friend: singular value decomposition from matrix factorization — the very tool the compression lesson used on images. After counting co-occurrences, the code does three things. First, decompose the ledger, take the two most important directions, and project every word onto two coordinates on a plane — one number across, one up. Second, print the coordinates of six representative words, three sports and three finance. Third, for three query words, find the top three whose &#39;social circles&#39; are most alike — the measuring rod is the angle: the more alike two words&#39; neighbor lists, the smaller the angle between their coordinate directions. When the run finishes, you will have a two-dimensional &#39;word map.&#39;</span></p><p><span data-zh="">输出十行，分三段读。第一段是上一幕的共现账，原样再来一遍。第二段是坐标表：体育三词 game、team、player 全坐在横轴负方向、纵轴约等于零的位置；金融三词 bank、loan、market 全坐在纵轴正方向、横轴约等于零的位置。两个阵营在平面上各占一摊，中间空出一条街——这就是「意思相近、坐标相近」第一次真的被算出来。第三段是最近邻：查 game，前三名是 win、field、score，全是体育词；查 bank，前三名是 bond、finance、stock，全是金融词；查 player，前三名是 practice、match、win，还是体育词。注意名次上的层次：bank 跟 bond 的相似度零点七六，明显高于跟 stock 的零点五三——连「谁更像谁」都有了细粒度。还要说清一件事：玩具语料做不了「国王减男人加女人」那种类比题，那需要海量语料；但类比的原理跟这份最近邻名单是同一个。动作：跑代码，把坐标表在纸上描成散点图，亲眼看看两摊各坐哪里。</span><span data-en="">Ten lines of output, read in three segments. The first segment is the previous act&#39;s co-occurrence ledger, repeated verbatim. The second is the coordinate table: the three sports words game, team, and player all sit along the negative horizontal axis at roughly zero height; the three finance words bank, loan, and market all sit along the positive vertical axis at roughly zero across. The two camps each own a corner of the plane with a street of empty space between them — this is &#39;similar meaning, nearby coordinates&#39; actually computed for the first time. The third segment is nearest neighbors: query game, and the top three are win, field, score — all sports words; query bank, and the top three are bond, finance, stock — all finance words; query player, and the top three are practice, match, win — sports words again. Note the layering within the rankings: bank&#39;s similarity to bond is zero point seven six, clearly higher than its zero point five three with stock — even &#39;who resembles whom more&#39; gains fine granularity. One thing must be stated plainly: a toy corpus cannot do analogy problems like &#39;king minus man plus woman&#39;; those need vast corpora. But the principle behind analogies is the same as this nearest-neighbor list. Action: run the code, sketch the coordinate table as a scatter plot on paper, and see with your own eyes where each corner sits.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code>import numpy as np
+print('game appears with:', ', '.join('{}({})'.format(w, c) for c, w in co))</code></pre><div class="code-expected"><b>Expected output</b><code>game appears with: team(2), win(1), season(1), match(1), basketball(1)</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; the corpus is fixed, so the output is reproducible.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>Ten short English sentences stand in rows; around the query word game, circles mark one position on each side, and circled words are linked by lines to a ledger on the right, tallying stroke by stroke.</p><code>Window = one position each side | One tally per company kept | Sports and finance never mix</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✨</span> Hands-on step two: compressing the ledger into coordinates</h2></header>
+<div class="ch-body"><p>The ledger is a large table: one row per word, each cell recording co-occurrence counts with every other word. The table's size does not matter; what matters is that its information really crowds into a few directions — sports words resemble sports words, finance words resemble finance words, and these are roughly the only lines of relation. This is exactly the situation from the low-rank lesson: use dimension reduction to compress the table, keeping only the most important directions. The tool for compressing is the same old friend: singular value decomposition from matrix factorization — the very tool the compression lesson used on images. After counting co-occurrences, the code does three things. First, decompose the ledger, take the two most important directions, and project every word onto two coordinates on a plane — one number across, one up. Second, print the coordinates of six representative words, three sports and three finance. Third, for three query words, find the top three whose 'social circles' are most alike — the measuring rod is the angle: the more alike two words' neighbor lists, the smaller the angle between their coordinate directions. When the run finishes, you will have a two-dimensional 'word map.'</p><p>Ten lines of output, read in three segments. The first segment is the previous act's co-occurrence ledger, repeated verbatim. The second is the coordinate table: the three sports words game, team, and player all sit along the negative horizontal axis at roughly zero height; the three finance words bank, loan, and market all sit along the positive vertical axis at roughly zero across. The two camps each own a corner of the plane with a street of empty space between them — this is 'similar meaning, nearby coordinates' actually computed for the first time. The third segment is nearest neighbors: query game, and the top three are win, field, score — all sports words; query bank, and the top three are bond, finance, stock — all finance words; query player, and the top three are practice, match, win — sports words again. Note the layering within the rankings: bank's similarity to bond is zero point seven six, clearly higher than its zero point five three with stock — even 'who resembles whom more' gains fine granularity. One thing must be stated plainly: a toy corpus cannot do analogy problems like 'king minus man plus woman'; those need vast corpora. But the principle behind analogies is the same as this nearest-neighbor list. Action: run the code, sketch the coordinate table as a scatter plot on paper, and see with your own eyes where each corner sits.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
 
 docs = [
-    &#39;basketball game team court player score&#39;,
-    &#39;football match team field player goal&#39;,
-    &#39;stock market bank finance interest loan&#39;,
-    &#39;bond market bank interest rate return&#39;,
-    &#39;team player coach season win game&#39;,
-    &#39;bank loan interest payment risk&#39;,
-    &#39;game match score season win team&#39;,
-    &#39;market finance return dividend stock&#39;,
-    &#39;player coach practice training court&#39;,
-    &#39;team game season win coach&#39;,
+    'basketball game team court player score',
+    'football match team field player goal',
+    'stock market bank finance interest loan',
+    'bond market bank interest rate return',
+    'team player coach season win game',
+    'bank loan interest payment risk',
+    'game match score season win team',
+    'market finance return dividend stock',
+    'player coach practice training court',
+    'team game season win coach',
 ]
-words = sorted(set(&#39; &#39;.join(docs).split()))
+words = sorted(set(' '.join(docs).split()))
 idx = {w: i for i, w in enumerate(words)}
 V = np.zeros((len(words), len(words)))
 for doc in docs:
@@ -294,26 +288,26 @@ for doc in docs:
             if i != j:
                 V[toks[i], toks[j]] += 1
 
-g = idx[&#39;game&#39;]
-co = [(int(V[g, idx[w]]), w) for w in words if w != &#39;game&#39; and V[g, idx[w]] &gt; 0]
+g = idx['game']
+co = [(int(V[g, idx[w]]), w) for w in words if w != 'game' and V[g, idx[w]] &gt; 0]
 co.sort(reverse=True)
-print(&#39;game appears with:&#39;, &#39;, &#39;.join(&#39;{}({})&#39;.format(w, c) for c, w in co))
+print('game appears with:', ', '.join('{}({})'.format(w, c) for c, w in co))
 
 U, s, _ = np.linalg.svd(V)
 emb = U[:, :2] * s[:2]
-for w in [&#39;game&#39;, &#39;team&#39;, &#39;player&#39;, &#39;bank&#39;, &#39;loan&#39;, &#39;market&#39;]:
+for w in ['game', 'team', 'player', 'bank', 'loan', 'market']:
     x = round(float(emb[idx[w]][0]), 2) + 0.0
     y = round(float(emb[idx[w]][1]), 2) + 0.0
-    print(&#39;{:&lt;10} ({:.2f}, {:.2f})&#39;.format(w, x, y))
+    print('{:&lt;10} ({:.2f}, {:.2f})'.format(w, x, y))
 
 def cos(a, b):
     return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))
 
-for q in [&#39;game&#39;, &#39;bank&#39;, &#39;player&#39;]:
+for q in ['game', 'bank', 'player']:
     sims = [(cos(V[idx[q]], V[idx[w]]), w) for w in words if w != q]
     sims.sort(reverse=True)
-    top = &#39;, &#39;.join(&#39;{}({:.2f})&#39;.format(w, v) for v, w in sims[:3])
-    print(q, &#39;nearest:&#39;, top)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>game appears with: team(2), win(1), season(1), match(1), basketball(1)
+    top = ', '.join('{}({:.2f})'.format(w, v) for v, w in sims[:3])
+    print(q, 'nearest:', top)</code></pre><div class="code-expected"><b>Expected output</b><code>game appears with: team(2), win(1), season(1), match(1), basketball(1)
 game       (-1.94, 0.00)
 team       (-1.98, 0.00)
 player     (-1.50, 0.00)
@@ -322,56 +316,52 @@ loan       (0.00, 1.44)
 market     (0.00, 1.60)
 game nearest: win(0.51), field(0.50), score(0.41)
 bank nearest: bond(0.76), finance(0.57), stock(0.53)
-player nearest: practice(0.47), match(0.33), win(0.29)</code></div><div class="code-note"><span data-zh="">Python 3.14 与 numpy 2.5 本机实跑；语料与分解固定，输出可复现。</span><span data-en="">Verified locally with Python 3.14 and numpy 2.5; corpus and decomposition are fixed, so the output is reproducible.</span></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张散点图：左侧一摊挤着 game、team、player 三个点，右侧一摊立着 bank、loan、market 三个点，两摊之间一条空白街；图旁一块黑板抄着输出。</span><span data-en="">A scatter plot: on the left a cluster holding game, team, and player; on the right a cluster standing with bank, loan, and market; a blank street between them; beside the plot a blackboard copies the output.</span></p><code><span data-zh="">SVD 取前两个方向｜体育词坐一摊，金融词坐一摊｜夹角越小越像</span><span data-en="">SVD takes the top two directions | Sports words own one corner, finance the other | Smaller angle, greater resemblance</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">☕</span> <span data-zh="">从玩具到大模型：嵌入层与它的边界</span><span data-en="">From toy to large model: the embedding layer and its limits</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">把这套直觉放大到大模型的场景。真实的语言模型词表有几万到十几万个词元，每个词元的坐标有几百维——不再能画在纸上，但道理跟玩具完全一样：每个词元在一张大表里占一行，进来一个词元，查表取出它那一行向量，这一步的部件就叫嵌入层。你可以把嵌入层想成一本巨厚的词典：每个词元一个词条，词条内容不是解释，是一串坐标。大语言模型读一段文字的第一步，就是把整段文字换成这样一串向量，后面的注意力机制、前馈网络全在向量上干活。这一层几乎每个模型都有，位置也几乎一样：模型的门口。上一课学过的词元、注意力机制这些词，到这里就串起来了——词元是排队进门的单位，嵌入层给每个进门的发坐标，注意力机制再让坐标们互相打量。</span><span data-en="">Scale this intuition up to the large-model scene. Real language models have vocabularies of tens of thousands to over a hundred thousand tokens, and each token&#39;s coordinates have hundreds of dimensions — no longer drawable on paper, but the logic is identical to the toy: each token occupies one row in a large table; when a token arrives, the table is looked up and its row of vectors is fetched. The component that does this is called the embedding layer. You can think of the embedding layer as a very thick dictionary: one entry per token, and the entry&#39;s content is not a definition but a string of coordinates. The first step a large language model takes on a passage is replacing the whole passage with such a string of vectors; the attention mechanism and feed-forward networks that follow all work on those vectors. Nearly every model has this layer, and its position is nearly the same: the model&#39;s doorway. The tokens and attention mechanism learned in earlier lessons now string together — tokens are the units queuing through the door, the embedding layer hands coordinates to each arrival, and the attention mechanism then lets the coordinates size each other up.</span></p><p><span data-zh="">还要给这套做法记下它的边界，这条边界通向下一站。词向量模型发坐标是一词一码：不管语境如何，「银行」永远拿到同一串数字。可现实里「河岸」的银行和「贷款」的银行根本不是一回事——静态坐标只能取一个折中，把两种意思搅在一起。后面的模型改成见机行事：同一个词，在不同句子里由注意力机制根据上下文现场算出不同的坐标，一词多义就此解开。这条演进路线值得记牢：静态词向量是词典，上下文相关的表示是随身翻译。顺带补一刀上一幕埋的边界：分布假说度量的是用法相近，反义词用法相反、坐标也远，机器光看坐标分不出「大」和「小」是一对——这类关系要靠别的办法补。动作：想一想「银行」在「河岸」和「存款」两个句子里，静态向量会给出什么毛病。</span><span data-en="">One more boundary must be recorded for this approach, and it leads to the next station. The word-vector model hands out coordinates one word, one code: no matter the context, &#39;bank&#39; always fetches the same string of numbers. But in reality the bank of a river and a bank that gives loans are not the same thing at all — static coordinates can only take one compromise, stirring the two meanings together. Later models changed to acting by the occasion: the same word, in different sentences, gets different coordinates computed on the spot by the attention mechanism from context, and one-word-many-meanings is thereby untangled. This evolution is worth fixing in memory: static word vectors are a dictionary; context-dependent representations are an interpreter at your side. One more stab at the boundary planted in the previous act: the distributional hypothesis measures similarity of usage, and antonyms are used in opposite ways with coordinates far apart — a machine looking only at coordinates cannot tell that &#39;big&#39; and &#39;small&#39; are a pair; relations of this kind need other methods to supply. Action: think about what flaw a static vector would show for &#39;bank&#39; in the sentences &#39;river bank&#39; and &#39;deposit at a bank.&#39;</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">模型门口一张巨厚词典摊开，每个词元占一页、页上是一串坐标；旁边一个词同时出现在两个句子里，静态版给出同一张坐标，上下文版给出两张不同的。</span><span data-en="">At a model&#39;s doorway an enormous dictionary lies open, each token one page bearing a string of coordinates; beside it, one word appears in two sentences — the static version hands out the same coordinates, the contextual version hands out two different ones.</span></p><code><span data-zh="">嵌入层 = 门口的巨厚词典｜静态向量一词一码｜上下文表示见机行事</span><span data-en="">Embedding layer = the thick dictionary at the door | Static vectors: one word, one code | Contextual representations: act by the occasion</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⭐</span> <span data-zh="">收束：三问与下一课的路</span><span data-en="">Wrap-up: three questions and the road to the next lesson</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">收束三问。第一问：为什么给词发唯一编号表达不了词义？答案：编号之间两两距离全相等，猫和小猫跟猫和利息一样远，「意思相近」在编号体系里根本没有容身之处。第二问：分布假说说了什么？答案：看一个词跟谁混在一起，就能大体猜出它的意思——意思相近的词邻居名单也相近，数共现就是把这个直觉变成账本。第三问：嵌入层在大模型里干什么？答案：它是模型门口的查表部件，把每个词元换成一行坐标向量，让后面的注意力机制和前馈网络有东西可算。三问之外再收一句这一课的心法：向量不是目标，是做好某个任务的副产品——词向量如此，别处学到的表示也大多如此。</span><span data-en="">Three wrap-up questions. First: why can&#39;t handing words unique numbers express meaning? Answer: every pair of numbers sits at exactly the same distance — cat and kitten are as far from cat as cat is from interest rate — so &#39;similar meaning&#39; has nowhere to live in a numbering system. Second: what does the distributional hypothesis say? Answer: by whom a word keeps company you can roughly guess its meaning — words of similar meaning have similar neighbor lists, and counting co-occurrence turns that intuition into a ledger. Third: what does the embedding layer do inside a large model? Answer: it is the lookup component at the model&#39;s doorway, turning each token into a row of coordinate vectors so the attention mechanism and feed-forward networks that follow have something to compute on. Beyond the three questions, one more takeaway from this lesson: vectors are not the goal — they are a byproduct of doing some task well. So it is with word vectors, and so it is with most learned representations elsewhere.</span></p><p><span data-zh="">下一课进入神经网络第一课：神经元、层与前向传播。这一课里反复露面的词向量模型，本身就是个小神经网络——做填空题的那套机器；下一课就把这类机器拆开看：一个神经元怎么把几个数揉成一个数，一层神经元怎么排成排，信号怎么从输入一路乘到输出。我们会用上一级学过的矩阵乘法，在 numpy 里搭一个两层的小网络，亲手喂它几个输入、看输出冒出来。学完你会明白：这一课词向量的「坐标」和大模型词元的「坐标」，都是同一台机器在不同规模上的产物。走之前的建议：把这一课的两段代码再跑一遍，往语料里添一个你自己写的句子，看 game 的坐标动不动、最近邻名单变不变——亲手改一次数据，比看十遍输出记得牢。动作：写下三问的答案，然后翻开下一课。延伸阅读：参见 L3-08 课、参见 L2-09 课——同一知识链条上的上下游课。</span><span data-en="">The next lesson opens the first course on neural networks: neurons, layers, and forward propagation. The word-vector model that kept appearing in this lesson is itself a small neural network — the very machine that does fill-in-the-blank; the next lesson takes such a machine apart and looks inside: how one neuron kneads several numbers into one, how a row of neurons lines up into a layer, and how a signal rides from input all the way to output by multiplication. Using the matrix multiplication learned a level above, we will build a small two-layer network in numpy and feed it a few inputs with our own hands to watch the outputs emerge. When you finish, you will see: the &#39;coordinates&#39; of words in this lesson and the &#39;coordinates&#39; of tokens in large models are products of the same machine at different scales. One suggestion before you go: run both code segments of this lesson once more, add one sentence of your own writing to the corpus, and watch whether game&#39;s coordinates move or the nearest-neighbor list changes — altering the data once by hand beats reading the output ten times. Action: write down your answers to the three questions, then open the next lesson. Further reading: see lesson L3-08 and lesson L2-09 — upstream and downstream lessons on the same knowledge chain.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一页笔记纸列着三个带勾的问题；纸右下角一扇门，门楣写着「神经网络第一课」，门里隐约排着一列小圆点，每个圆点连着几根输入线。</span><span data-en="">A notebook page lists three checked questions; in the lower-right corner a door with &#39;Neural networks, lesson one&#39; above it, and inside, a row of small dots faintly visible, each with several input wires attached.</span></p><code><span data-zh="">收束三问：编号差在哪｜分布假说什么｜嵌入层干什么｜下一课：神经网络 I</span><span data-en="">Wrap-up questions: what&#39;s wrong with numbering | what the hypothesis says | what the embedding layer does | Next: neural networks I</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">词向量给每个词发一个固定坐标，所以一个词只有一个意思。</span><span data-en="">Word vectors hand each word a fixed set of coordinates, so a word has only one meaning.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">静态坐标恰恰是把一词多义强行搅在一起的折中；上下文相关的表示按句子现场算坐标，一词多义才解得开。</span><span data-en="">Static coordinates are precisely a compromise that stirs one word&#39;s many meanings together; context-dependent representations compute coordinates per sentence, which is what untangles polysemy.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">数出来的共现表就能直接当词向量用。</span><span data-en="">The co-occurrence table you counted can be used directly as word vectors.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">原始共现表又稀疏又高维，大部分格子是零；要经降维压缩或模型学习，才变成能用的稠密坐标。</span><span data-en="">The raw co-occurrence table is sparse and high-dimensional, most cells zero; it must go through dimension-reduction compression or model learning before becoming usable dense coordinates.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">坐标离得远的两个词，意思一定不相关或相反。</span><span data-en="">Two words whose coordinates sit far apart must be unrelated or opposite in meaning.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">距离量的是用法相近，不是逻辑关系；反义词用法相反、坐标也远，意思上却恰恰成对——这类关系要靠别的办法补。</span><span data-en="">Distance measures similarity of usage, not logical relations; antonyms are used oppositely and sit far apart yet are precisely a pair in meaning — relations of this kind need other methods to supply.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Handing words unique numbers cannot express closeness of meaning; embeddings give each word a dense set of coordinates, turning similar meaning into short distance.</li><li>The distributional hypothesis says know a word by its company: count co-occurrences, compress the ledger with singular value decomposition, and a two-dimensional word map emerges.</li><li>The embedding layer is the lookup component at a large model&#39;s doorway; static vectors give one code per word, while context-dependent representations compute coordinates per sentence.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E6%8C%91%20embedding%20%E6%A8%A1%E5%9E%8B/"><span data-zh="">指南：怎么挑 embedding 模型</span><span data-en="">Guide: how to pick an embedding model</span></a></li><li><a href="https://learn.specul.com/term/%E6%BD%9C%E7%A9%BA%E9%97%B4/"><span data-zh="">词条：潜空间</span><span data-en="">Term: latent space</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1301.3781" rel="noopener"><span data-zh="">Mikolov 等：Efficient Estimation of Word Representations in Vector Space（词向量模型的原始论文，arXiv:1301.3781）</span><span data-en="">Mikolov et al.: Efficient Estimation of Word Representations in Vector Space (the original word-vector paper, arXiv:1301.3781)</span></a><small>arXiv · 论文</small></li><li><a href="https://learn.specul.com/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener"><span data-zh="">站点词条：向量 - 嵌入</span><span data-en="">Site term: vector embedding</span></a><small>Specul Learn · 站点词条</small></li><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html" rel="noopener"><span data-zh="">NumPy 官方文档：linalg.svd（奇异值分解）</span><span data-en="">NumPy official documentation: linalg.svd (singular value decomposition)</span></a><small>NumPy 项目 · 官方文档</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../trees-and-clustering/"><span>← Previous</span><b>Trees and clustering: the knife that cuts, the eye that groups</b></a>
-    <a class="next" href="../neural-networks-i/"><span>Next →</span><b>Neural networks I: neurons, layers, and forward propagation</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说出「把词当唯一编号」的表示法为什么表达不了词义的远近。</span><span data-en="">Explain why the &#39;one unique number per word&#39; representation cannot express closeness of meaning.</span></li><li><span data-zh="">复述分布假说：看一个词跟谁混在一起，就能大体猜出它的意思。</span><span data-en="">Restate the distributional hypothesis: by whom a word keeps company, you can roughly guess what it means.</span></li><li><span data-zh="">跑通玩具语料的共现与降维代码，报出几个词的坐标与最近邻。</span><span data-en="">Run the toy-corpus co-occurrence and dimension-reduction code, and report several words&#39; coordinates and nearest neighbors.</span></li><li><span data-zh="">说出静态词向量与上下文相关表示的差别，为大模型铺路。</span><span data-en="">State the difference between static word vectors and context-dependent representations, paving the way for large models.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener"><span data-zh="">向量 - 嵌入</span><span data-en="">Vector embedding</span></a><small><span data-zh="">给词、对象或图像的一串数字坐标，让「意思相近」变成「距离相近」；这一课算出的两维坐标就是它的微型版。</span><span data-en="">A string of numerical coordinates for a word, object, or image, turning &#39;similar meaning&#39; into &#39;short distance&#39;; the two-dimensional coordinates computed in this lesson are a miniature version of it.</span></small></li><li><a href="https://learn.specul.com/term/%E5%B5%8C%E5%85%A5%E5%B1%82/" rel="noopener"><span data-zh="">嵌入层</span><span data-en="">Embedding layer</span></a><small><span data-zh="">神经网络里把词元查表换成向量的部件；大语言模型读到文字的第一步就是它——一段文字进来，先变成一串向量。</span><span data-en="">The component inside a neural network that looks up a token in a table and turns it into a vector; it is the first step a large language model takes on text — a passage comes in and first becomes a string of vectors.</span></small></li><li><a href="https://learn.specul.com/term/Token/" rel="noopener"><span data-zh="">Token</span><span data-en="">Token</span></a><small><span data-zh="">模型读文字时看到的基本单位：一个字、一个词碎片或一个整词；嵌入是一层一层按词元发坐标的。</span><span data-en="">The basic unit a model sees when reading text: a character, a word fragment, or a whole word; embeddings hand out coordinates token by token.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">机器眼里的词：编号，不是意思</span><span data-en="">Words in a machine&#39;s eyes: numbers, not meaning</span></a><a href="#s1"><i>02</i><span data-zh="">分布假说：看混法，知意思</span><span data-en="">The distributional hypothesis: know meaning by company</span></a><a href="#s2"><i>03</i><span data-zh="">动手第一步：数共现</span><span data-en="">Hands-on step one: counting co-occurrence</span></a><a href="#s3"><i>04</i><span data-zh="">动手第二步：把账本压成坐标</span><span data-en="">Hands-on step two: compressing the ledger into coordinates</span></a><a href="#s4"><i>05</i><span data-zh="">从玩具到大模型：嵌入层与它的边界</span><span data-en="">From toy to large model: the embedding layer and its limits</span></a><a href="#s5"><i>06</i><span data-zh="">收束：三问与下一课的路</span><span data-en="">Wrap-up: three questions and the road to the next lesson</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L3-07">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+player nearest: practice(0.47), match(0.33), win(0.29)</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; corpus and decomposition are fixed, so the output is reproducible.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>A scatter plot: on the left a cluster holding game, team, and player; on the right a cluster standing with bank, loan, and market; a blank street between them; beside the plot a blackboard copies the output.</p><code>SVD takes the top two directions | Sports words own one corner, finance the other | Smaller angle, greater resemblance</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">☕</span> From toy to large model: the embedding layer and its limits</h2></header>
+<div class="ch-body"><p>Scale this intuition up to the large-model scene. Real language models have vocabularies of tens of thousands to over a hundred thousand tokens, and each token's coordinates have hundreds of dimensions — no longer drawable on paper, but the logic is identical to the toy: each token occupies one row in a large table; when a token arrives, the table is looked up and its row of vectors is fetched. The component that does this is called the embedding layer. You can think of the embedding layer as a very thick dictionary: one entry per token, and the entry's content is not a definition but a string of coordinates. The first step a large language model takes on a passage is replacing the whole passage with such a string of vectors; the attention mechanism and feed-forward networks that follow all work on those vectors. Nearly every model has this layer, and its position is nearly the same: the model's doorway. The tokens and attention mechanism learned in earlier lessons now string together — tokens are the units queuing through the door, the embedding layer hands coordinates to each arrival, and the attention mechanism then lets the coordinates size each other up.</p><p>One more boundary must be recorded for this approach, and it leads to the next station. The word-vector model hands out coordinates one word, one code: no matter the context, 'bank' always fetches the same string of numbers. But in reality the bank of a river and a bank that gives loans are not the same thing at all — static coordinates can only take one compromise, stirring the two meanings together. Later models changed to acting by the occasion: the same word, in different sentences, gets different coordinates computed on the spot by the attention mechanism from context, and one-word-many-meanings is thereby untangled. This evolution is worth fixing in memory: static word vectors are a dictionary; context-dependent representations are an interpreter at your side. One more stab at the boundary planted in the previous act: the distributional hypothesis measures similarity of usage, and antonyms are used in opposite ways with coordinates far apart — a machine looking only at coordinates cannot tell that 'big' and 'small' are a pair; relations of this kind need other methods to supply. Action: think about what flaw a static vector would show for 'bank' in the sentences 'river bank' and 'deposit at a bank.'</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>At a model's doorway an enormous dictionary lies open, each token one page bearing a string of coordinates; beside it, one word appears in two sentences — the static version hands out the same coordinates, the contextual version hands out two different ones.</p><code>Embedding layer = the thick dictionary at the door | Static vectors: one word, one code | Contextual representations: act by the occasion</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⭐</span> Wrap-up: three questions and the road to the next lesson</h2></header>
+<div class="ch-body"><p>Three wrap-up questions. First: why can't handing words unique numbers express meaning? Answer: every pair of numbers sits at exactly the same distance — cat and kitten are as far from cat as cat is from interest rate — so 'similar meaning' has nowhere to live in a numbering system. Second: what does the distributional hypothesis say? Answer: by whom a word keeps company you can roughly guess its meaning — words of similar meaning have similar neighbor lists, and counting co-occurrence turns that intuition into a ledger. Third: what does the embedding layer do inside a large model? Answer: it is the lookup component at the model's doorway, turning each token into a row of coordinate vectors so the attention mechanism and feed-forward networks that follow have something to compute on. Beyond the three questions, one more takeaway from this lesson: vectors are not the goal — they are a byproduct of doing some task well. So it is with word vectors, and so it is with most learned representations elsewhere.</p><p>The next lesson opens the first course on neural networks: neurons, layers, and forward propagation. The word-vector model that kept appearing in this lesson is itself a small neural network — the very machine that does fill-in-the-blank; the next lesson takes such a machine apart and looks inside: how one neuron kneads several numbers into one, how a row of neurons lines up into a layer, and how a signal rides from input all the way to output by multiplication. Using the matrix multiplication learned a level above, we will build a small two-layer network in numpy and feed it a few inputs with our own hands to watch the outputs emerge. When you finish, you will see: the 'coordinates' of words in this lesson and the 'coordinates' of tokens in large models are products of the same machine at different scales. One suggestion before you go: run both code segments of this lesson once more, add one sentence of your own writing to the corpus, and watch whether game's coordinates move or the nearest-neighbor list changes — altering the data once by hand beats reading the output ten times. Action: write down your answers to the three questions, then open the next lesson. Further reading: see lesson L3-08 and lesson L2-09 — upstream and downstream lessons on the same knowledge chain.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A notebook page lists three checked questions; in the lower-right corner a door with 'Neural networks, lesson one' above it, and inside, a row of small dots faintly visible, each with several input wires attached.</p><code>Wrap-up questions: what's wrong with numbering | what the hypothesis says | what the embedding layer does | Next: neural networks I</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Word vectors hand each word a fixed set of coordinates, so a word has only one meaning.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Static coordinates are precisely a compromise that stirs one word's many meanings together; context-dependent representations compute coordinates per sentence, which is what untangles polysemy.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The co-occurrence table you counted can be used directly as word vectors.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>The raw co-occurrence table is sparse and high-dimensional, most cells zero; it must go through dimension-reduction compression or model learning before becoming usable dense coordinates.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Two words whose coordinates sit far apart must be unrelated or opposite in meaning.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Distance measures similarity of usage, not logical relations; antonyms are used oppositely and sit far apart yet are precisely a pair in meaning — relations of this kind need other methods to supply.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>给词发唯一编号表达不了词义远近；嵌入给每个词发一组稠密坐标，让意思相近变成距离相近。</li><li>分布假说主张观其伴知其义：数共现、把账本用奇异值分解压成坐标，就能算出两维的词分布图。</li><li>嵌入层是大模型门口的查表部件；静态向量一词一码，上下文相关的表示按句子现场算坐标。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E6%8C%91%20embedding%20%E6%A8%A1%E5%9E%8B/">Guide: how to pick an embedding model</a></li><li><a href="https://learn.specul.com/en/term/%E6%BD%9C%E7%A9%BA%E9%97%B4/">Term: latent space</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1301.3781" rel="noopener">Mikolov et al.: Efficient Estimation of Word Representations in Vector Space (the original word-vector paper, arXiv:1301.3781)</a><small>arXiv · 论文</small></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener">Site term: vector embedding</a><small>Specul Learn · 站点词条</small></li><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html" rel="noopener">NumPy official documentation: linalg.svd (singular value decomposition)</a><small>NumPy 项目 · 官方文档</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/trees-and-clustering/"><span>← 上一课</span><b>树与聚类：切问题的刀，找堆的眼</b></a>
+<a class="next" href="/en/course/neural-networks-i/"><span>下一课 →</span><b>神经网络 I：神经元、层与前向传播</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain why the 'one unique number per word' representation cannot express closeness of meaning.</li><li>Restate the distributional hypothesis: by whom a word keeps company, you can roughly guess what it means.</li><li>Run the toy-corpus co-occurrence and dimension-reduction code, and report several words' coordinates and nearest neighbors.</li><li>State the difference between static word vectors and context-dependent representations, paving the way for large models.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener">Vector embedding</a><small>A string of numerical coordinates for a word, object, or image, turning 'similar meaning' into 'short distance'; the two-dimensional coordinates computed in this lesson are a miniature version of it.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B5%8C%E5%85%A5%E5%B1%82/" rel="noopener">Embedding layer</a><small>The component inside a neural network that looks up a token in a table and turns it into a vector; it is the first step a large language model takes on text — a passage comes in and first becomes a string of vectors.</small></li><li><a href="https://learn.specul.com/en/term/Token/" rel="noopener">Token</a><small>The basic unit a model sees when reading text: a character, a word fragment, or a whole word; embeddings hand out coordinates token by token.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Words in a machine's eyes: numbers, not meaning</a><a href="#s1"><i>02</i>The distributional hypothesis: know meaning by company</a><a href="#s2"><i>03</i>Hands-on step one: counting co-occurrence</a><a href="#s3"><i>04</i>Hands-on step two: compressing the ledger into coordinates</a><a href="#s4"><i>05</i>From toy to large model: the embedding layer and its limits</a><a href="#s5"><i>06</i>Wrap-up: three questions and the road to the next lesson</a></div>
+<button class="mark-btn" data-mark="L3-07" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -401,18 +391,17 @@ player nearest: practice(0.47), match(0.33), win(0.29)</code></div><div class="c
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>What Transformers and attention actually do | AI Course</title>
-<meta content="Attention is not “concentration”; it is a weighted lookup: how much information each position takes from the others. Understand that move and you see why the middle of long text is easy to miss and why context has a cost." name="description"/>
+<title>What Transformers and attention actually do | Learn AI</title>
+<meta content="L13 · L3 · ML and deep learning principles" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/transformer-attention/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="What Transformers and attention actually do | AI Course" property="og:title"/>
-<meta content="Attention is not “concentration”; it is a weighted lookup: how much information each position takes from the others. Understand that move and you see why the middle of long text is easy to miss and why context has a cost." property="og:description"/>
+<meta content="What Transformers and attention actually do | Learn AI" property="og:title"/>
+<meta content="L13 · L3 · ML and deep learning principles" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/transformer-attention/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/transformer-attention/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/transformer-attention/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/transformer-attention/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="What Transformers and attention actually do | Learn AI" name="twitter:title"/><meta content="L13 · L3 · ML and deep learning principles" name="twitter:description"/><link href="https://learn.specul.com/course/transformer-attention/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/transformer-attention/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/transformer-attention/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,117 +181,106 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></div>
-  <section class="course-hero">
-    <div class="kicker">L13 · <span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></div>
-    <h1><span data-zh="">Transformer 和注意力在做什么</span><span data-en="">What Transformers and attention actually do</span></h1>
-    <p class="deck"><span data-zh="">注意力不是「集中精神」，而是一次加权查询：每个位置从其他位置取多少信息。理解这个动作，就能看懂为什么长文本中间容易丢信息、为什么上下文有代价。</span><span data-en="">Attention is not “concentration”; it is a weighted lookup: how much information each position takes from the others. Understand that move and you see why the middle of long text is easy to miss and why context has a cost.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">先把 token 变成位置</span><span data-en="">First, turn tokens into positions</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">文本先切成 token，再映射成向量。每个 token 还带一个位置信息，否则模型分不清「甲在乙前」和「乙在甲前」。</span><span data-en="">Text is split into tokens and mapped to vectors. Each token also carries position information, or the model could not tell “A before B” from “B before A”.</span></p><p><span data-zh="">Transformer 按层处理这一串向量。每一层都做两件事：让位置之间交换信息，再对每个位置单独做变换。</span><span data-en="">A Transformer processes the sequence layer by layer. Each layer does two things: let positions exchange information, then transform each position on its own.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一排 token 向量进入多层方块，层与层之间有箭头。</span><span data-en="">A row of token vectors enters stacked layer boxes with arrows between.</span></p><code><span data-zh="">token 向量 + 位置</span><span data-en="">token vectors + position</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">注意力是一次加权查询</span><span data-en="">Attention is a weighted lookup</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">对每个位置，模型都会拿它去和序列里其他位置比较，算出一组权重，再按权重把那些位置的信息汇总回来。权重高的，就是这一层认为更相关的位置。</span><span data-en="">For each position, the model compares it with the others, computes a set of weights and gathers their information accordingly. High-weight positions are the ones this layer considers most relevant.</span></p><p><span data-zh="">所以注意力不是「记住全文」，而是「此刻从哪些位置取信息」。不同层、不同头会取不同的东西。</span><span data-en="">So attention is not “remembering the whole text” but “taking information from certain positions right now”. Different layers and heads take different things.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个位置向周围位置伸出粗细不同的连线，粗线表示权重高。</span><span data-en="">One position reaches out to others with lines of varying thickness; thick lines mean high weight.</span></p><code><span data-zh="">每个位置：从谁那里取多少</span><span data-en="">each position: take how much from whom</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">多头：换个角度看同一句话</span><span data-en="">Multiple heads: different angles on the same sentence</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">一组注意力只能按一种相关性汇总。多头注意力并行跑几组，有的更关注语法关系，有的更关注指代，合起来信息更丰富。</span><span data-en="">One attention set summarises by one kind of relevance. Multi-head attention runs several in parallel — some track grammar, others track references — and combines the results.</span></p><p><span data-zh="">这也提醒我们：模型内部处理是分布式的，不要把它想象成一个在逐句「思考」的人。</span><span data-en="">It also reminds us that internal processing is distributed; avoid picturing a person thinking sentence by sentence inside.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一句话上方出现四种不同颜色的连线模式。</span><span data-en="">Four different colours of connection patterns appear above the same sentence.</span></p><code><span data-zh="">多头 = 多组加权查询</span><span data-en="">heads = several weighted lookups</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">为什么长上下文贵</span><span data-en="">Why long context is expensive</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">如果每个位置都要和其他位置比较，序列长度翻倍，比较量大约变成四倍。实际实现有优化，但成本随长度增长这个方向不变。</span><span data-en="">If every position compares with every other, doubling length roughly quadruples the comparisons. Implementations optimise this, but the direction of growth remains.</span></p><p><span data-zh="">生成时还要保存每层的中间状态供下一步使用，这部分缓存也随长度增长。这就是上下文窗口的代价来源。</span><span data-en="">Generation also keeps intermediate states for the next step, and that cache grows with length. That is where the cost of the context window comes from.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张随长度增长的方块网格，另一张是逐层堆叠的缓存条。</span><span data-en="">A grid of comparisons growing with length, plus a stack of cache bars.</span></p><code><span data-zh="">长度 ↑ → 计算与缓存 ↑</span><span data-en="">length ↑ → compute and cache ↑</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">中间位置为什么容易丢</span><span data-en="">Why the middle is easy to miss</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">一些观察显示，长材料开头和结尾的信息更容易被用上，中间部分容易被忽略。这与注意力分配、训练样本和位置编码都有关系。</span><span data-en="">Some observations show that information at the start and end of long material is used more readily than the middle. Attention allocation, training examples and positional coding all play a part.</span></p><p><span data-zh="">实用建议：把关键要求放在开头或接近问题的位置，别指望它藏在中间也会被稳定读到。</span><span data-en="">Practical advice: put key requirements near the start or close to the question; do not assume something buried in the middle will be read reliably.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条长文本条，首尾亮、中间暗，一个关键点在暗区闪了一下。</span><span data-en="">A long text bar bright at both ends and dim in the middle, where a key point flickers.</span></p><code><span data-zh="">重要的话放两头</span><span data-en="">put key lines at the edges</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">从原理回到用法</span><span data-en="">From principle back to practice</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">理解了注意力是加权取信息，回头看前面的「没看见」和「记不住」就更清楚：前者是内容没进序列，后者是权重没给到。</span><span data-en="">Once attention is seen as weighted information-gathering, the earlier distinctions sharpen: “not seen” means it never entered the sequence; “not remembered” means the weights never went there.</span></p><p><span data-zh="">下一课讲模型怎么被造出来：预训练、微调、对齐三阶段各自改变了什么。</span><span data-en="">Next: how a model is made — what pretraining, fine-tuning and alignment each change.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条线索从注意力图连回上一课的窗口图。</span><span data-en="">A line connects the attention diagram back to the earlier window diagram.</span></p><code><span data-zh="">下一课：训练三阶段</span><span data-en="">Next: the three training stages</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">注意力就是模型把全文记住了。</span><span data-en="">Attention means the model has memorised the whole text.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">注意力是按权重取信息，不等于完整存储；被写入窗口也不保证被用上。</span><span data-en="">Attention gathers information by weight; it is not full storage, and being in the window does not guarantee use.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">模型像人一样逐句思考。</span><span data-en="">The model thinks sentence by sentence like a person.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">它是多层并行向量计算，再逐个 token 采样输出，和人的思维过程不同。</span><span data-en="">It is parallel vector computation across layers followed by token-by-token sampling, unlike human thought.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">只要窗口够大，长文本中间也不会漏。</span><span data-en="">A large enough window guarantees the middle is not missed.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">容量解决能不能放下，不解决会不会被有效利用。关键内容仍要放在显眼位置。</span><span data-en="">Capacity solves fitting, not utilisation. Key content still needs a prominent position.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Attention lets each position gather information from others by weight.</li><li>Multiple heads gather from different angles; the computation is parallel.</li><li>Cost grows with length; do not bury key content in the middle.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/"><span data-zh="">术语：注意力机制</span><span data-en="">Term: attention</span></a></li><li><a href="https://learn.specul.com/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/"><span data-zh="">术语：自回归生成</span><span data-en="">Term: autoregressive generation</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/Transformer/" rel="noopener"><span data-zh="">站内术语：Transformer</span><span data-en="">Internal term: Transformer</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="noopener"><span data-zh="">站内术语：注意力机制</span><span data-en="">Internal term: attention</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/" rel="noopener"><span data-zh="">站内术语：上下文窗口的代价</span><span data-en="">Internal term: cost of context window</span></a><small>学 AI · internal</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../low-rank-and-eigenvalues/"><span>← Previous</span><b>Low rank and eigenvalues: how much information hides inside a matrix</b></a>
-    <a class="next" href="../why-outputs-vary/"><span>Next →</span><b>Why the same prompt gives different outputs</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">用一句话说清注意力在序列里算什么。</span><span data-en="">Say in one sentence what attention computes over a sequence.</span></li><li><span data-zh="">解释为什么长序列的计算与缓存成本高。</span><span data-en="">Explain why long sequences cost more computation and cache.</span></li><li><span data-zh="">把「注意力」和「记住」区分开。</span><span data-en="">Separate “attention” from “remembering”.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/Transformer/" rel="noopener"><span data-zh="">Transformer</span><span data-en="">Transformer</span></a><small><span data-zh="">以注意力为主要计算方式、按层处理 token 序列的架构。</span><span data-en="">An architecture built around attention, processing token sequences layer by layer.</span></small></li><li><a href="https://learn.specul.com/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="noopener"><span data-zh="">注意力机制</span><span data-en="">Attention</span></a><small><span data-zh="">让每个位置按相关程度从其他位置汇总信息。</span><span data-en="">Letting each position gather information from others according to relevance.</span></small></li><li><a href="https://learn.specul.com/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/" rel="noopener"><span data-zh="">多头注意力</span><span data-en="">Multi-head attention</span></a><small><span data-zh="">并行做多组注意力，从不同角度汇总信息。</span><span data-en="">Running several attentions in parallel to gather information from different angles.</span></small></li><li><a href="https://learn.specul.com/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener"><span data-zh="">自回归生成</span><span data-en="">Autoregressive generation</span></a><small><span data-zh="">一次生成一个 token，并把结果接回输入继续。</span><span data-en="">Generating one token at a time and appending it to the input to continue.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">先把 token 变成位置</span><span data-en="">First, turn tokens into positions</span></a><a href="#s1"><i>02</i><span data-zh="">注意力是一次加权查询</span><span data-en="">Attention is a weighted lookup</span></a><a href="#s2"><i>03</i><span data-zh="">多头：换个角度看同一句话</span><span data-en="">Multiple heads: different angles on the same sentence</span></a><a href="#s3"><i>04</i><span data-zh="">为什么长上下文贵</span><span data-en="">Why long context is expensive</span></a><a href="#s4"><i>05</i><span data-zh="">中间位置为什么容易丢</span><span data-en="">Why the middle is easy to miss</span></a><a href="#s5"><i>06</i><span data-zh="">从原理回到用法</span><span data-en="">From principle back to practice</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L13">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<section class="course-hero">
+<div class="kicker">L13 · L3 · ML and deep learning principles</div>
+<h1>What Transformers and attention actually do</h1>
+<p class="deck">Attention is not “concentration”; it is a weighted lookup: how much information each position takes from the others. Understand that move and you see why the middle of long text is easy to miss and why context has a cost.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>8</b> min</span>
+<span class="meta-pill">L3 · ML and deep learning principles</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2>First, turn tokens into positions</h2></header>
+<div class="ch-body"><p>Text is split into tokens and mapped to vectors. Each token also carries position information, or the model could not tell “A before B” from “B before A”.</p><p>A Transformer processes the sequence layer by layer. Each layer does two things: let positions exchange information, then transform each position on its own.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A row of token vectors enters stacked layer boxes with arrows between.</p><code>token vectors + position</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2>Attention is a weighted lookup</h2></header>
+<div class="ch-body"><p>For each position, the model compares it with the others, computes a set of weights and gathers their information accordingly. High-weight positions are the ones this layer considers most relevant.</p><p>So attention is not “remembering the whole text” but “taking information from certain positions right now”. Different layers and heads take different things.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>One position reaches out to others with lines of varying thickness; thick lines mean high weight.</p><code>each position: take how much from whom</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2>Multiple heads: different angles on the same sentence</h2></header>
+<div class="ch-body"><p>One attention set summarises by one kind of relevance. Multi-head attention runs several in parallel — some track grammar, others track references — and combines the results.</p><p>It also reminds us that internal processing is distributed; avoid picturing a person thinking sentence by sentence inside.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Four different colours of connection patterns appear above the same sentence.</p><code>heads = several weighted lookups</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2>Why long context is expensive</h2></header>
+<div class="ch-body"><p>If every position compares with every other, doubling length roughly quadruples the comparisons. Implementations optimise this, but the direction of growth remains.</p><p>Generation also keeps intermediate states for the next step, and that cache grows with length. That is where the cost of the context window comes from.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A grid of comparisons growing with length, plus a stack of cache bars.</p><code>length ↑ → compute and cache ↑</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2>Why the middle is easy to miss</h2></header>
+<div class="ch-body"><p>Some observations show that information at the start and end of long material is used more readily than the middle. Attention allocation, training examples and positional coding all play a part.</p><p>Practical advice: put key requirements near the start or close to the question; do not assume something buried in the middle will be read reliably.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A long text bar bright at both ends and dim in the middle, where a key point flickers.</p><code>put key lines at the edges</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2>From principle back to practice</h2></header>
+<div class="ch-body"><p>Once attention is seen as weighted information-gathering, the earlier distinctions sharpen: “not seen” means it never entered the sequence; “not remembered” means the weights never went there.</p><p>Next: how a model is made — what pretraining, fine-tuning and alignment each change.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A line connects the attention diagram back to the earlier window diagram.</p><code>Next: the three training stages</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Attention means the model has memorised the whole text.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Attention gathers information by weight; it is not full storage, and being in the window does not guarantee use.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The model thinks sentence by sentence like a person.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>It is parallel vector computation across layers followed by token-by-token sampling, unlike human thought.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× A large enough window guarantees the middle is not missed.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Capacity solves fitting, not utilisation. Key content still needs a prominent position.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>注意力是每个位置按权重从其他位置取信息。</li><li>多头注意力从不同角度汇总，内部是并行计算。</li><li>长序列的成本随长度增长，关键内容别埋在中间。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/">Term: attention</a></li><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/">Term: autoregressive generation</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/Transformer/" rel="noopener">Internal term: Transformer</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="noopener">Internal term: attention</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/" rel="noopener">Internal term: cost of context window</a><small>学 AI · internal</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/low-rank-and-eigenvalues/"><span>← 上一课</span><b>低秩与特征值：矩阵里藏了多少信息</b></a>
+<a class="next" href="/en/course/why-outputs-vary/"><span>下一课 →</span><b>为什么同一句话两次输出不同</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Say in one sentence what attention computes over a sequence.</li><li>Explain why long sequences cost more computation and cache.</li><li>Separate “attention” from “remembering”.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/Transformer/" rel="noopener">Transformer</a><small>An architecture built around attention, processing token sequences layer by layer.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="noopener">Attention</a><small>Letting each position gather information from others according to relevance.</small></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/" rel="noopener">Multi-head attention</a><small>Running several attentions in parallel to gather information from different angles.</small></li><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener">Autoregressive generation</a><small>Generating one token at a time and appending it to the input to continue.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>First, turn tokens into positions</a><a href="#s1"><i>02</i>Attention is a weighted lookup</a><a href="#s2"><i>03</i>Multiple heads: different angles on the same sentence</a><a href="#s3"><i>04</i>Why long context is expensive</a><a href="#s4"><i>05</i>Why the middle is easy to miss</a><a href="#s5"><i>06</i>From principle back to practice</a></div>
+<button class="mark-btn" data-mark="L13" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -322,18 +310,17 @@
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

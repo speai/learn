@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Git basics: putting a time machine on your code | AI Course</title>
-<meta content="Roll back bad edits, dare to let AI edit your files, and publish your practice — this lesson meets repository, commit, diff, and branch through commands really run on a local machine, and ends by pushing your practice to GitHub. Every local command was executed for real; outputs are shown as captured." name="description"/>
+<title>Git basics: putting a time machine on your code | Learn AI</title>
+<meta content="L2-07 · L2 · Coding and math foundations" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/git-basics/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Git basics: putting a time machine on your code | AI Course" property="og:title"/>
-<meta content="Roll back bad edits, dare to let AI edit your files, and publish your practice — this lesson meets repository, commit, diff, and branch through commands really run on a local machine, and ends by pushing your practice to GitHub. Every local command was executed for real; outputs are shown as captured." property="og:description"/>
+<meta content="Git basics: putting a time machine on your code | Learn AI" property="og:title"/>
+<meta content="L2-07 · L2 · Coding and math foundations" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/git-basics/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/git-basics/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/git-basics/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/git-basics/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Git basics: putting a time machine on your code | Learn AI" name="twitter:title"/><meta content="L2-07 · L2 · Coding and math foundations" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,84 +181,80 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L2 · 编程与数学地基</span><span data-en="">L2 · Coding and math foundations</span></div>
-  <section class="course-hero">
-    <div class="kicker">L2-07 · <span data-zh="">L2 · 编程与数学地基</span><span data-en="">L2 · Coding and math foundations</span></div>
-    <h1><span data-zh="">Git 基础：给代码装一台时光机</span><span data-en="">Git basics: putting a time machine on your code</span></h1>
-    <p class="deck"><span data-zh="">改坏了能回退、敢让 AI 动手改文件、练习能传上 GitHub——这一课用真跑过的命令认识仓库、提交、差异和分支，最后把练习推上 GitHub。所有本地命令都在真机器上跑过，输出原样可查。</span><span data-en="">Roll back bad edits, dare to let AI edit your files, and publish your practice — this lesson meets repository, commit, diff, and branch through commands really run on a local machine, and ends by pushing your practice to GitHub. Every local command was executed for real; outputs are shown as captured.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>15</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L2 · 编程与数学地基</span><span data-en="">L2 · Coding and math foundations</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⏳</span> <span data-zh="">为什么代码需要一台时光机</span><span data-en="">Why your code needs a time machine</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">这些事你多半干过：误删了一段代码，凭记忆硬重写；改了十处地方，想回到第五处改之前的样子；把文件发给同事，改着改着谁也不知道哪个是最新版。三件事的共同背景是：文件没有历史。标准解法叫版本控制——用一个工具把文件的每一次改动都记录下来，形成可以随时回去的「存档点」。打游戏的人最熟悉这个感觉：打 Boss 前先存档，打输了读档重来，而不是删游戏。写代码也一样，而且比游戏更需要——代码改坏一处，可能全盘皆输。这一课学的 Git，就是当今世界上最主流的版本控制工具；它把「存档」这件事做成了几条简单命令。这一课结束时，你会亲手把自己的练习传上 GitHub——那是检验学习最直接的方式；下一课的报错修复记录，也靠它兜底。</span><span data-en="">You have probably done these things: deleted a piece of code by accident and rewritten it from memory; changed ten places and wish to return to how the fifth looked before; sent a file to a colleague and lost track of which version is newest. The common background: files have no history. The standard solution is called version control — a tool that records every change to your files, forming save points you can return to at any time. Gamers know the feeling best: save before the boss fight, reload after a loss instead of deleting the game. Coding is the same, and needs it even more — one bad edit can undo everything. The Git you learn in this lesson is the world&#39;s most mainstream version control tool; it turns saving into a few simple commands. By the end of this lesson you will publish your own practice to GitHub — the most direct test of learning; the next lesson&#39;s error-fixing records will live there too.</span></p><p><span data-zh="">此外，现代用途，和用 AI 直接相关：AI 会犯错、会删错文件。有了完整的改动历史，改坏了一条命令就能回退，这才是你敢让 AI 动手改文件的原因——站点词条里管这个叫「AI 编程的安全底座」。换句话说，学 Git 不只是学一个工具，而是给「人和 AI 一起写代码」上保险。动作：先做一件小事——找一个你最近写代码的文件夹，在心里问一句：如果它现在坏了，我回得去吗？回不去的话，这一课就是给你的文件夹装时光机。别被「时光机」这个词吓到，下面你会看到它其实就是三条命令的事。顺便说一句：版本控制记录的不只是代码——笔记、配置、甚至提示词都能管，凡是想「留着历史」的文件都适用。</span><span data-en="">Version control has a modern use directly tied to working with AI: AI makes mistakes and can delete the wrong files. With a complete change history, one command rolls back a bad edit — that is why you dare to let AI edit your files; the site&#39;s term entries call this the safety base of AI programming. In other words, learning Git is not just learning a tool but insuring the arrangement of humans and AI writing code together. Action: start small — pick a folder where you recently wrote code and ask yourself: if it broke right now, could I go back? If not, this lesson installs a time machine on that folder. Do not be scared by the phrase; as you will see, it is really just three commands. By the way, version control records more than code — notes, configs, even prompts can be managed; any file you want history for qualifies.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">游戏存档点画面：吉祥物在冲向 Boss 前按下存档；旁边一个装着代码文件的文件夹，被装上了一台小小的时光机。</span><span data-en="">A game save-point scene: the mascot presses save before charging the boss; beside it, a folder of code files gets a small time machine bolted on.</span></p><code><span data-zh="">文件没有历史 = 改坏回不去；版本控制 = AI 编程的安全底座</span><span data-en="">No file history = no undo; version control = the safety base of AI programming</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☑</span> <span data-zh="">仓库与提交：三个存档动作</span><span data-en="">Repository and commits: the three saving moves</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">仓库（repo）说白了就是「一个带历史账本的文件夹」。第一步用 git init 把文件夹标记成仓库，Git 从此开始记账。往账本里写一页「存档」在 Git 里叫提交（commit），标准节拍是三步：改了文件 → git add 告诉 Git「这些改动要记账」→ git commit 正式把快照写进历史，并附一句说明这次干了什么。说明叫提交信息，是写给六个月后的你自己看的：写清楚「做了什么」，比写「改了点东西」有用一百倍。这三步是 Git 用得最多的动作，先把它们练熟，后面所有的本事都建立在这三步上。第一次提交前面有个特殊名字（root-commit），意思是「历史的第一个存档」——之后的每个提交都长在它后面。</span><span data-en="">A repository, plainly put, is &#39;a folder with a history ledger.&#39; The first step is git init, which marks the folder as a repository so Git starts keeping books. Writing a save page into the ledger is called a commit; the standard rhythm has three beats: change a file, run git add to tell Git &#39;these changes go on the books,&#39; then git commit to formally write the snapshot into history with a note about what was done. The note is the commit message, written for you six months from now: &#39;what was done&#39; is a hundred times more useful than &#39;changed some stuff.&#39; These three moves are Git&#39;s most-used actions — master them first, because everything else is built on them. The first commit carries a special name (root-commit), meaning &#39;the first save of history&#39; — every commit after it grows from there.</span></p><p><span data-zh="">两个命令帮你随时看清现状：git log --oneline 查看历史，一行一个提交，前面那串数字字母是提交的编号（哈希），后面是你写的信息；git status 查看当前状态，它会告诉你哪些文件还没记账、哪些改了还没 add。下面的代码是在临时目录里真跑一遍的完整记录：初始化仓库、写入一份学习笔记、add 并 commit、再看历史。输出里的哈希和路径每台机器都不同，格式是一样的。动作：在你自己的练习文件夹里把这三步跑一遍——跑通一次，你就再也不会「凭记忆硬重写」了。看不懂输出也别慌：这些都是固定格式，看多了自然认识；拿不准哪行重要，先找带方括号的那几行。</span><span data-en="">Two commands keep you oriented: git log --oneline shows history, one commit per line, with the leading string of digits and letters being the commit&#39;s identifier (hash) and the text after it being your message; git status shows the current state, telling you which files are not yet on the books and which changed but are not added. The code below is a complete record really run in a temporary directory: initialize a repository, write a study note, add and commit, then view history. Hashes and paths differ on every machine; the format is the same. Action: run these three steps in your own practice folder — once through, you will never rewrite from memory again. Do not panic if the output is unfamiliar: it is all fixed-format, and familiarity comes with looking; when unsure which line matters, find the ones in brackets first.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code>git init -b main
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L2 · Coding and math foundations</div>
+<section class="course-hero">
+<div class="kicker">L2-07 · L2 · Coding and math foundations</div>
+<h1>Git basics: putting a time machine on your code</h1>
+<p class="deck">Roll back bad edits, dare to let AI edit your files, and publish your practice — this lesson meets repository, commit, diff, and branch through commands really run on a local machine, and ends by pushing your practice to GitHub. Every local command was executed for real; outputs are shown as captured.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>15</b> min</span>
+<span class="meta-pill">L2 · Coding and math foundations</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⏳</span> Why your code needs a time machine</h2></header>
+<div class="ch-body"><p>You have probably done these things: deleted a piece of code by accident and rewritten it from memory; changed ten places and wish to return to how the fifth looked before; sent a file to a colleague and lost track of which version is newest. The common background: files have no history. The standard solution is called version control — a tool that records every change to your files, forming save points you can return to at any time. Gamers know the feeling best: save before the boss fight, reload after a loss instead of deleting the game. Coding is the same, and needs it even more — one bad edit can undo everything. The Git you learn in this lesson is the world's most mainstream version control tool; it turns saving into a few simple commands. By the end of this lesson you will publish your own practice to GitHub — the most direct test of learning; the next lesson's error-fixing records will live there too.</p><p>Version control has a modern use directly tied to working with AI: AI makes mistakes and can delete the wrong files. With a complete change history, one command rolls back a bad edit — that is why you dare to let AI edit your files; the site's term entries call this the safety base of AI programming. In other words, learning Git is not just learning a tool but insuring the arrangement of humans and AI writing code together. Action: start small — pick a folder where you recently wrote code and ask yourself: if it broke right now, could I go back? If not, this lesson installs a time machine on that folder. Do not be scared by the phrase; as you will see, it is really just three commands. By the way, version control records more than code — notes, configs, even prompts can be managed; any file you want history for qualifies.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A game save-point scene: the mascot presses save before charging the boss; beside it, a folder of code files gets a small time machine bolted on.</p><code>No file history = no undo; version control = the safety base of AI programming</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☑</span> Repository and commits: the three saving moves</h2></header>
+<div class="ch-body"><p>A repository, plainly put, is 'a folder with a history ledger.' The first step is git init, which marks the folder as a repository so Git starts keeping books. Writing a save page into the ledger is called a commit; the standard rhythm has three beats: change a file, run git add to tell Git 'these changes go on the books,' then git commit to formally write the snapshot into history with a note about what was done. The note is the commit message, written for you six months from now: 'what was done' is a hundred times more useful than 'changed some stuff.' These three moves are Git's most-used actions — master them first, because everything else is built on them. The first commit carries a special name (root-commit), meaning 'the first save of history' — every commit after it grows from there.</p><p>Two commands keep you oriented: git log --oneline shows history, one commit per line, with the leading string of digits and letters being the commit's identifier (hash) and the text after it being your message; git status shows the current state, telling you which files are not yet on the books and which changed but are not added. The code below is a complete record really run in a temporary directory: initialize a repository, write a study note, add and commit, then view history. Hashes and paths differ on every machine; the format is the same. Action: run these three steps in your own practice folder — once through, you will never rewrite from memory again. Do not panic if the output is unfamiliar: it is all fixed-format, and familiarity comes with looking; when unsure which line matters, find the ones in brackets first.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><span class="code-verified">Verified locally</span></div><pre><code>git init -b main
 
 # 写入一份学习笔记（示例文件 notes.txt）
 git add notes.txt
-git commit -m &quot;第一次提交：建立学习笔记&quot;
+git commit -m "第一次提交：建立学习笔记"
 
 # 查看历史与当前状态
 git log --oneline
-git status</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>Initialized empty Git repository in .../notes/.git/
+git status</code></pre><div class="code-expected"><b>Expected output</b><code>Initialized empty Git repository in .../notes/.git/
 [main (root-commit) 577eece] 第一次提交：建立学习笔记
  1 file changed, 2 insertions(+)
  create mode 100644 notes.txt
 577eece 第一次提交：建立学习笔记
 On branch main
-nothing to commit, working tree clean</code></div><div class="code-note"><span data-zh="">本机 git 2.56 实跑通过；哈希 577eece、路径与文件内容以你的机器为准，格式相同；init 那行的路径做了简化；-b main 表示把初始分支命名为 main。</span><span data-en="">Verified locally on git 2.56; the hash 577eece, paths, and file contents depend on your machine while the format is the same; the init line&#39;s path is simplified; -b main names the initial branch main.</span></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">吉祥物在文件夹（仓库）前翻账本：add 是把改动那页摊开，commit 是盖章签字写日期，墙上的 log 是一行一行写好的历史。</span><span data-en="">The mascot keeps a ledger before the folder (repository): add spreads the changed page open, commit stamps and signs it with a date, and the log on the wall is history written line by line.</span></p><code><span data-zh="">三个存档动作：init → add → commit；log 看历史，status 看现状</span><span data-en="">Three saving moves: init → add → commit; log shows history, status shows the present</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">✏</span> <span data-zh="">读 diff：改了什么一目了然</span><span data-en="">Reading the diff: seeing exactly what changed</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">提交了几次之后，一个新问题自然冒出来：我到底改了什么？Git 的回答是差异（diff）。提交之前用 git diff，能看到「还没 add 的改动」：减号开头的是旧内容，加号开头的是新内容，中间的 @ 数字标出行号位置。这个习惯值得养成：add 只是声明，diff 才是确认——先看清楚改了什么，再决定要不要记账。审查 AI 改的代码也是同一个第一步：先看 diff 再看别的，这是站点词条「差异对比」里反复强调的安全前提——AI 的改动始终保持在版本控制里、可 diff 可撤销，你才有底说「可以合进来」。diff 里还有个小细节：以空格开头的行是「没动的上下文」，帮你定位改动发生在哪一段——只盯着加号减号容易迷路。</span><span data-en="">After a few commits, a new question naturally rises: what exactly did I change? Git&#39;s answer is the diff. Before committing, git diff shows the changes not yet added: lines starting with a minus are the old content, lines starting with a plus are the new content, and the @ numbers in the middle mark line positions. This habit is worth building: add is only a declaration; diff is the confirmation — see clearly what changed before deciding to put it on the books. Reviewing AI-edited code follows the same first step: diff first, everything else later. This is the safety premise the site&#39;s diff term keeps emphasizing — AI changes stay inside version control, diffable and reversible, and only then can you confidently say &#39;okay to merge.&#39; One detail in diffs: lines starting with a space are untouched context that help locate where the change happened — staring only at plus and minus lines makes you lose the way.</span></p><p><span data-zh="">git status 和 git diff 分工明确：status 告诉你「哪些文件动了」，diff 告诉你「每一行怎么动的」。下面的代码接着上一幕：给 notes.txt 添了第二条笔记，先看 status 再看 diff——加号那一行就是刚写的句子，减号一行都没有，说明只添了新内容、没动旧的。真跑的输出就在代码块里。动作：以后每次 commit 之前，养成先敲 git diff 的习惯——这十秒钟的确认，能拦住一大半「改错了还不知道」的事故，尤其是让 AI 帮你改代码的时候。如果想把已 add 的改动撤回，git restore --staged 加文件名就能把它放回「还没记账」状态——工具永远给你反悔的机会。</span><span data-en="">git status and git diff have a clear division of labor: status tells you which files moved; diff tells you how each line moved. The code below continues the previous act: a second note was added to notes.txt; check status first, then diff — the plus line is exactly the sentence just written, and there is not a single minus line, meaning new content was added without touching the old. The real output is in the code block. Action: build the habit of typing git diff before every commit — those ten seconds of confirmation catch most &#39;broke it without knowing&#39; accidents, especially when AI helps you edit code. If you need to take an added change back, git restore --staged plus the file name puts it back into &#39;not yet on the books&#39; — the tool always leaves you a way to regret.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># 给 notes.txt 添了第二条笔记之后：
+nothing to commit, working tree clean</code></div><div class="code-note">Verified locally on git 2.56; the hash 577eece, paths, and file contents depend on your machine while the format is the same; the init line's path is simplified; -b main names the initial branch main.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>The mascot keeps a ledger before the folder (repository): add spreads the changed page open, commit stamps and signs it with a date, and the log on the wall is history written line by line.</p><code>Three saving moves: init → add → commit; log shows history, status shows the present</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">✏</span> Reading the diff: seeing exactly what changed</h2></header>
+<div class="ch-body"><p>After a few commits, a new question naturally rises: what exactly did I change? Git's answer is the diff. Before committing, git diff shows the changes not yet added: lines starting with a minus are the old content, lines starting with a plus are the new content, and the @ numbers in the middle mark line positions. This habit is worth building: add is only a declaration; diff is the confirmation — see clearly what changed before deciding to put it on the books. Reviewing AI-edited code follows the same first step: diff first, everything else later. This is the safety premise the site's diff term keeps emphasizing — AI changes stay inside version control, diffable and reversible, and only then can you confidently say 'okay to merge.' One detail in diffs: lines starting with a space are untouched context that help locate where the change happened — staring only at plus and minus lines makes you lose the way.</p><p>git status and git diff have a clear division of labor: status tells you which files moved; diff tells you how each line moved. The code below continues the previous act: a second note was added to notes.txt; check status first, then diff — the plus line is exactly the sentence just written, and there is not a single minus line, meaning new content was added without touching the old. The real output is in the code block. Action: build the habit of typing git diff before every commit — those ten seconds of confirmation catch most 'broke it without knowing' accidents, especially when AI helps you edit code. If you need to take an added change back, git restore --staged plus the file name puts it back into 'not yet on the books' — the tool always leaves you a way to regret.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><span class="code-verified">Verified locally</span></div><pre><code># 给 notes.txt 添了第二条笔记之后：
 git status
-git diff</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>On branch main
+git diff</code></pre><div class="code-expected"><b>Expected output</b><code>On branch main
 Changes not staged for commit:
-  (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
-  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+  (use "git add &lt;file&gt;..." to update what will be committed)
+  (use "git restore &lt;file&gt;..." to discard changes in working directory)
 	modified:   notes.txt
 
-no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
+no changes added to commit (use "git add" and/or "git commit -a")
 diff --git a/notes.txt b/notes.txt
 index 86c1cbc..cfd5675 100644
 --- a/notes.txt
@@ -267,83 +262,77 @@ index 86c1cbc..cfd5675 100644
 @@ -1,2 +1,3 @@
  AI 学习笔记
  第一条：token 是计费单位
-+第二条：上下文窗口决定能记多少</code></div><div class="code-note"><span data-zh="">本机 git 2.56 实跑通过；index 行的哈希对（86c1cbc..cfd5675）以你的机器为准；diff 默认比较「工作目录与最近一次提交」。</span><span data-en="">Verified locally on git 2.56; the hash pair in the index line (86c1cbc..cfd5675) depends on your machine; diff compares the working directory against the latest commit by default.</span></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一面对比镜：左边是旧笔记、右边是新笔记，新增的那行发着光；吉祥物在镜子前逐行核对，确认无误后才把纸递给账本。</span><span data-en="">A comparison mirror: the old note on the left, the new one on the right, the added line glowing; the mascot checks line by line at the mirror and only then hands the paper to the ledger.</span></p><code><span data-zh="">status：哪些文件动了；diff：每一行怎么动
-提交前先看 diff</span><span data-en="">status: which files moved; diff: how each line moved
-Look at the diff before committing</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚡</span> <span data-zh="">分支：平行宇宙里做实验</span><span data-en="">Branches: experiments in parallel universes</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">想试一个新想法，又不想打扰主线怎么办？切分支。分支就像平行宇宙：从当前历史分叉出去，宇宙里的提交不影响主线。git switch -c 分支名 一步完成「创建并切换」。下面的代码真跑一遍：切出 note-expand 分支，在分支上给笔记添加第三条草稿、提交，然后切回 main——注意看：切回主线后 notes.txt 的内容回到主线的两条，第三条草稿安全地留在分支宇宙里，两边互不打扰。这是实跑验证过的：同一个文件，在不同分支上显示不同内容，这就是分支隔离最直观的样子。分支名随便起，但起个看得懂的名字（比如 note-expand）会让未来的你省很多困惑。</span><span data-en="">What if you want to try a new idea without disturbing the main line? Cut a branch. A branch is like a parallel universe: it forks from the current history, and commits inside it never touch the main line. git switch -c followed by a branch name creates and switches in one step. The code below really runs the drill: cut a note-expand branch, add a third draft note on it, commit, then switch back to main — watch closely: after switching back, notes.txt shows the main line&#39;s two entries, while the third draft stays safely in the branch universe, the two never disturbing each other. This was verified by a real run: the same file shows different content on different branches — the most intuitive face of branch isolation. Branch names are free-form, but a readable name (like note-expand) saves your future self a lot of confusion.</span></p><p><span data-zh="">想看所有分支的形状，用 git log --oneline --graph --all：一行一个提交，图形符号画出分叉关系。真实协作里分支更重要：新功能在分支上开发，做完、测好，再合进主线——合并的具体操作是进阶内容，这一课只需要你体验「切出去、做实验、切回来」这一个循环。动作：在你自己的仓库里切一个分支，随便改点东西提交，再切回主线看文件变回来——文件内容跟着分支一起变回来的那一刻，你会真正理解「平行宇宙」这个词，而不是停留在背命令。此外，常见疑问：分支占地方吗？不占——它只是历史账本里多贴了一张标签，几乎不占空间。</span><span data-en="">To see the shape of all branches, use git log --oneline --graph --all: one commit per line, with graph symbols drawing the forks. In real collaboration branches matter even more: new features are developed on a branch, finished, tested, and only then merged into the main line — merging itself is advanced material; this lesson only asks you to experience one loop: switch out, experiment, switch back. Action: cut a branch in your own repository, change something at random and commit, then switch back to the main line and watch the file revert — the moment the file content follows the branch back, you will truly understand &#39;parallel universe&#39; instead of merely reciting commands. Another common question: do branches eat space? No — a branch is just an extra label in the history ledger, costing almost nothing.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code>git switch -c note-expand
++第二条：上下文窗口决定能记多少</code></div><div class="code-note">Verified locally on git 2.56; the hash pair in the index line (86c1cbc..cfd5675) depends on your machine; diff compares the working directory against the latest commit by default.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>A comparison mirror: the old note on the left, the new one on the right, the added line glowing; the mascot checks line by line at the mirror and only then hands the paper to the ledger.</p><code>status: which files moved; diff: how each line moved
+Look at the diff before committing</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚡</span> Branches: experiments in parallel universes</h2></header>
+<div class="ch-body"><p>What if you want to try a new idea without disturbing the main line? Cut a branch. A branch is like a parallel universe: it forks from the current history, and commits inside it never touch the main line. git switch -c followed by a branch name creates and switches in one step. The code below really runs the drill: cut a note-expand branch, add a third draft note on it, commit, then switch back to main — watch closely: after switching back, notes.txt shows the main line's two entries, while the third draft stays safely in the branch universe, the two never disturbing each other. This was verified by a real run: the same file shows different content on different branches — the most intuitive face of branch isolation. Branch names are free-form, but a readable name (like note-expand) saves your future self a lot of confusion.</p><p>To see the shape of all branches, use git log --oneline --graph --all: one commit per line, with graph symbols drawing the forks. In real collaboration branches matter even more: new features are developed on a branch, finished, tested, and only then merged into the main line — merging itself is advanced material; this lesson only asks you to experience one loop: switch out, experiment, switch back. Action: cut a branch in your own repository, change something at random and commit, then switch back to the main line and watch the file revert — the moment the file content follows the branch back, you will truly understand 'parallel universe' instead of merely reciting commands. Another common question: do branches eat space? No — a branch is just an extra label in the history ledger, costing almost nothing.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><span class="code-verified">Verified locally</span></div><pre><code>git switch -c note-expand
 
 # （在分支上给 notes.txt 添加第三条草稿笔记，然后：）
 git add notes.txt
-git commit -m &quot;草稿：加第三条&quot;
-git switch main</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>Switched to a new branch &#39;note-expand&#39;
+git commit -m "草稿：加第三条"
+git switch main</code></pre><div class="code-expected"><b>Expected output</b><code>Switched to a new branch 'note-expand'
 [note-expand 3138eb6] 草稿：加第三条
  1 file changed, 1 insertion(+)
-Switched to branch &#39;main&#39;</code></div><div class="code-note"><span data-zh="">本机 git 2.56 实跑通过：切回 main 后检查过 notes.txt，内容是主线的两条，第三条只存在于分支上；哈希 3138eb6 以你的机器为准。</span><span data-en="">Verified locally on git 2.56: after switching back to main, notes.txt was checked — it holds the main line&#39;s two entries, and the third exists only on the branch; the hash 3138eb6 depends on your machine.</span></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">笔记本长出一条分叉：主线安安静静躺着两条笔记，分支宇宙里贴着第三条草稿；吉祥物在两个宇宙之间跳来跳去，文件内容跟着变。</span><span data-en="">The notebook grows a fork: the main line quietly holds two notes while a third draft is posted in the branch universe; the mascot hops between universes and the file content follows.</span></p><code><span data-zh="">switch -c 分支名：切出平行宇宙；switch main：切回主线原样恢复</span><span data-en="">switch -c name: cut a parallel universe; switch main: return and the main line is restored</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">✉</span> <span data-zh="">动手：把练习传上 GitHub</span><span data-en="">Hands-on: publishing your practice to GitHub</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">Git 的记录都在你本机：电脑坏了，一切就没了。解法很朴素：把仓库同步到云端平台。最主流的是 GitHub——一个存放 Git 仓库的「云端网盘」。流程分两段：先在 GitHub 网页上建一个空仓库，拿到一个地址；再在本地仓库里用 git remote add 告诉 Git「往哪里寄」，用 git push 把提交寄上去。第一次寄完用了 -u 参数做绑定，以后每次只要 git push 就行。传上去的仓库自带备份和完整历史，还能分享给任何人看——你的练习作品从此有了家，下一课的报错修复记录也住得进去。仓库地址长得像 https://github.com/用户名/仓库名，这就是它在云上的门牌号。</span><span data-en="">Git&#39;s records all live on your machine: if the computer dies, everything is gone. The fix is plain: sync the repository to a cloud platform. The most mainstream is GitHub — a &#39;cloud drive&#39; for Git repositories. The flow has two stages: first create an empty repository on GitHub&#39;s website and get its address; then, in your local repository, use git remote add to tell Git where to ship, and git push to send the commits up. The first push uses -u to bind the two, and after that a plain git push suffices. The published repository comes with backup and full history, and can be shared with anyone — your practice now has a home, and the next lesson&#39;s error-fixing records can move in too. A repository address looks like https://github.com/username/repo-name — its street number in the cloud.</span></p><p><span data-zh="">上传之前，别忘了环境课埋的约定：.venv 文件夹不进仓库——它是耗材，体积大、谁都能重建。用编辑器新建一个 .gitignore 文件，把 .venv/ 写进去，Git 就会自动忽略它；而 requirements.txt 要进仓库，它是项目的配料表。下面的代码是完整命令序列；第一步要在 GitHub 网页上完成（注册账号、点 New repository、复制地址），这部分依赖账号和网络，标记为待实跑，视频阶段补上真实演示。推送时 GitHub 会要求登录认证，按页面当前指引操作即可。动作：等你学完下一课，就把这几周的练习仓库传上去——那一刻，你的编程线学习才算真正落了地。如果你还没有 GitHub 账号，注册是免费的；用户名会公开出现在仓库地址里，起一个你不介意的。</span><span data-en="">Before uploading, remember the convention planted in the environment lesson: the .venv folder never enters the repository — it is a consumable, bulky, and rebuildable by anyone. Create a .gitignore file with an editor and write .venv/ inside; Git will then ignore it automatically. The requirements.txt, however, belongs in the repository — it is the project&#39;s ingredient list. The code below is the complete command sequence; the first step happens on GitHub&#39;s website (register, click New repository, copy the address). Since it depends on an account and the network, it is marked pending live run, with a real demonstration to be added at the video stage. When pushing, GitHub will ask you to sign in — follow the page&#39;s current instructions. Action: after the next lesson, publish these weeks of practice — that moment is when your programming-line learning truly lands. If you do not have a GitHub account yet, registration is free; the username appears publicly in the repository address, so pick one you do not mind.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><span class="code-pending"><span data-zh="">待实跑验证</span><span data-en="">Live run pending</span></span></div><pre><code># 第一步在 GitHub 网页上完成：注册账号 → New repository → 复制仓库地址（先不要勾选添加 README）
+Switched to branch 'main'</code></div><div class="code-note">Verified locally on git 2.56: after switching back to main, notes.txt was checked — it holds the main line's two entries, and the third exists only on the branch; the hash 3138eb6 depends on your machine.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>The notebook grows a fork: the main line quietly holds two notes while a third draft is posted in the branch universe; the mascot hops between universes and the file content follows.</p><code>switch -c name: cut a parallel universe; switch main: return and the main line is restored</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">✉</span> Hands-on: publishing your practice to GitHub</h2></header>
+<div class="ch-body"><p>Git's records all live on your machine: if the computer dies, everything is gone. The fix is plain: sync the repository to a cloud platform. The most mainstream is GitHub — a 'cloud drive' for Git repositories. The flow has two stages: first create an empty repository on GitHub's website and get its address; then, in your local repository, use git remote add to tell Git where to ship, and git push to send the commits up. The first push uses -u to bind the two, and after that a plain git push suffices. The published repository comes with backup and full history, and can be shared with anyone — your practice now has a home, and the next lesson's error-fixing records can move in too. A repository address looks like https://github.com/username/repo-name — its street number in the cloud.</p><p>Before uploading, remember the convention planted in the environment lesson: the .venv folder never enters the repository — it is a consumable, bulky, and rebuildable by anyone. Create a .gitignore file with an editor and write .venv/ inside; Git will then ignore it automatically. The requirements.txt, however, belongs in the repository — it is the project's ingredient list. The code below is the complete command sequence; the first step happens on GitHub's website (register, click New repository, copy the address). Since it depends on an account and the network, it is marked pending live run, with a real demonstration to be added at the video stage. When pushing, GitHub will ask you to sign in — follow the page's current instructions. Action: after the next lesson, publish these weeks of practice — that moment is when your programming-line learning truly lands. If you do not have a GitHub account yet, registration is free; the username appears publicly in the repository address, so pick one you do not mind.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><span class="code-pending">Live run pending</span></div><pre><code># 第一步在 GitHub 网页上完成：注册账号 → New repository → 复制仓库地址（先不要勾选添加 README）
 
 # 第二步在本地仓库目录里执行（先用编辑器新建 .gitignore，写入一行：.venv/）
 git add .gitignore
-git commit -m &quot;忽略虚拟环境文件夹&quot;
+git commit -m "忽略虚拟环境文件夹"
 
 git remote add origin https://github.com/你的用户名/你的仓库名.git
-git push -u origin main</code></pre><div class="code-note"><span data-zh="">依赖 GitHub 账号与网络环境，本机未跑；流程与 Git 官方文档一致；推送时 GitHub 会要求登录认证，按页面当前指引操作。视频阶段补实跑与截图。</span><span data-en="">Depends on a GitHub account and network; not run locally. The flow follows Git&#39;s official documentation; pushing requires sign-in authentication per the page&#39;s current instructions. Live run and screenshots to be added at the video stage.</span></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">吉祥物把仓库装进纸箱寄往云端仓库（GitHub）；箱子上贴着「勿寄：.venv」的封条，配料表 requirements.txt 压在箱底。</span><span data-en="">The mascot packs the repository into a box and ships it to a cloud warehouse (GitHub); a seal reading &#39;do not ship: .venv&#39; is stuck on the box, with the ingredient list requirements.txt riding at the bottom.</span></p><code><span data-zh="">网页建空仓库 → remote add → push -u origin main
-.gitignore 挡住 .venv，清单进仓库</span><span data-en="">Create empty repo on web → remote add → push -u origin main
-.gitignore blocks .venv; the list goes in</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⭐</span> <span data-zh="">收束：时光机装好了，下一课学读报错</span><span data-en="">Wrap-up: the time machine is installed; next, read your errors</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">盘点一下：仓库是带历史账本的文件夹，init、add、commit 三个动作写下存档点；status 告诉你哪些文件动了，diff 告诉你每一行怎么动——提交前看一眼，也是审查 AI 改动时的安全前提；分支是做实验的平行宇宙，切回来主线就恢复原样；最后把仓库 push 到 GitHub，等于给代码上了云端备份。这几条命令覆盖了日常使用的九成：先练熟，合并、协作这些进阶内容以后遇到再学不迟。学到这里，你已经有了现代软件工程的三件基础装备：能跑的环境、可查的历史、可退的存档——它们会一直陪你走完后面的路。</span><span data-en="">Let us take stock: a repository is a folder with a history ledger, and init, add, commit write down save points; status tells you which files moved, diff tells you how each line moved — a glance before committing, and the safety premise when reviewing AI changes; branches are parallel universes for experiments, and switching back restores the main line; finally, pushing to GitHub puts a cloud backup behind your code. These commands cover ninety percent of daily use: master them first, and learn merging and collaboration later when you meet them. At this point you own three pieces of basic modern software engineering gear: an environment that runs, a history you can inspect, and saves you can retreat to — they will accompany you through the rest of the road.</span></p><p><span data-zh="">还有一根线头没接：如果代码本身出了 bug、跑出一堆红字怎么办？上一课你已经见过一次 NameError——别慌，那不是怪物，是路标。下一课专门讲这个：读 Python 的报错信息（traceback），学「最小复现」的排查法，亲手修三个真实报错。到那时你会明白：时光机负责「改坏了能回退」，读报错负责「改对了能验证」——一退一进，你才真正敢让 AI 放开手脚写代码。下一课见。</span><span data-en="">One thread remains loose: what if the code itself has a bug and spits out a wall of red text? You already met a NameError in the last lesson — do not panic; it is not a monster but a signpost. The next lesson is exactly about this: reading Python&#39;s error messages (the traceback), learning the minimal-reproduction method, and fixing three real errors by hand. You will then see the division of labor: the time machine handles &#39;broke it, can roll back,&#39; and reading errors handles &#39;fixed it, can verify&#39; — only with both can you truly let AI write code at full speed. See you there.</span></p><p><span data-zh="">最后给一张自查清单：能不能说出三个存档动作的顺序；拿到一份 diff 能不能指出哪行是新增；会不会切分支、做实验、再切回来；知不知道 .venv 为什么要写进 .gitignore。四条都能做到，这一课就算过关；卡在任意一条，就回到对应幕把命令再跑一遍。本课所有本地命令都在真机器上跑过，输出原样放在代码块里——哈希和路径以你的机器为准，格式不会变。另外提醒：提交信息写给人看，哈希写给机器看——日常你只需要认识 log 里那一行行信息就够了。延伸阅读：参见 L2-08 课、参见 L2-01 课——同一知识链条上的上下游课。</span><span data-en="">Finally, a self-check list: can you name the three saving moves in order; handed a diff, can you point out which lines are new; can you cut a branch, experiment, and switch back; do you know why .venv belongs in .gitignore? All four, and this lesson is cleared; stuck on any, return to the matching act and rerun the commands. Every local command here was run on a real machine, with outputs placed as captured — hashes and paths depend on your machine, but the format will not change. One reminder: commit messages are written for humans and hashes for machines — day to day, recognizing the message lines in log is enough. Further reading: see lesson L2-08 and lesson L2-01 — upstream and downstream lessons on the same knowledge chain.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">工作台上并排摆着时光机（Git）和一块路标（traceback）；吉祥物站在中间，脚边放着报名表，上写「下一站：读报错与调试」。</span><span data-en="">On the workbench sit a time machine (Git) and a signpost (traceback); the mascot stands between them, with a registration form at its feet reading &#39;next stop: reading errors and debugging.&#39;</span></p><code><span data-zh="">存档三动作 + diff 确认 + 分支实验 + push 备份
-下一课：读报错与调试</span><span data-en="">Three saving moves + diff check + branch experiments + push backup
-Next: reading errors and debugging</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">Git 和 GitHub 是一回事。</span><span data-en="">Git and GitHub are the same thing.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">Git 是你电脑上的版本控制工具，记录全在本地；GitHub 是存放 Git 仓库的云平台，负责备份与协作。不注册任何账号，你也能完整使用 Git。</span><span data-en="">Git is the version control tool on your computer, with all records local; GitHub is the cloud platform that hosts Git repositories, handling backup and collaboration. You can use Git fully without registering any account.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">等一个阶段的活全干完，再一次性提交。</span><span data-en="">Wait until a whole stage of work is done, then commit all at once.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">最后才提交会让存档点太稀：中途改坏，没有最近的干净状态可回退。正确的节奏是每完成一个小步就提交一次，提交信息写清楚做了什么——存档点密一点，回退才精准。</span><span data-en="">Committing only at the end makes save points too sparse: break things midway and there is no recent clean state to return to. The right rhythm is one commit per completed small step, with a message saying what was done — denser save points mean more precise rollbacks.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">代码改坏了就完了，只能推倒重写。</span><span data-en="">If the code is broken, it is over and must be rewritten.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">有版本控制，随时可以回退到任意存档点；配合 diff 还能看清每一步改了什么。这正是敢让 AI 改文件的原因——错误可撤销、改动可审查，而不是听天由命。</span><span data-en="">With version control you can roll back to any save point at any time, and diff shows what each step changed. This is why it is safe to let AI edit files — mistakes are reversible and changes reviewable, not left to fate.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>A repository is a folder with a history ledger: init, add, and commit write save points you can roll back to at any time.</li><li>status tells which files moved and diff tells how each line moved — check the diff before committing, the safety premise for reviewing AI changes.</li><li>Branches are parallel universes for experiments; pushing to GitHub adds a cloud backup, and .venv belongs in .gitignore.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/"><span data-zh="">词条：持续集成</span><span data-en="">Term: Continuous integration</span></a></li><li><a href="https://learn.specul.com/guide/%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%80%8E%E4%B9%88%E7%89%88%E6%9C%AC%E5%8C%96/"><span data-zh="">指南：提示词怎么版本化</span><span data-en="">Guide: How to version prompts</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://git-scm.com/book/zh/v2" rel="noopener"><span data-zh="">Pro Git（中文版在线书）</span><span data-en="">Pro Git (Chinese online book)</span></a><small>Scott Chacon, Ben Straub · 教科书级共识</small></li><li><a href="https://git-scm.com/doc" rel="noopener"><span data-zh="">Git 官方文档</span><span data-en="">Git official documentation</span></a><small>Git project · 官方文档</small></li><li><a href="https://learn.specul.com/term/版本控制/" rel="noopener"><span data-zh="">本站词条：版本控制</span><span data-en="">Site term: Version control</span></a><small>Specul Learn · 站点词条</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../notebook-workflow/"><span>← Previous</span><b>Notebook workflow: lab notes you can run as you write</b></a>
-    <a class="next" href="../errors-and-debugging/"><span>Next →</span><b>Reading errors and debugging: red text is a signpost, not a monster</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说出 Git 和 GitHub 各自的职责，以及仓库是什么。</span><span data-en="">Explain the respective roles of Git and GitHub, and what a repository is.</span></li><li><span data-zh="">用 init、add、commit 完成一次存档，并用 log 查看历史。</span><span data-en="">Complete a save with init, add, and commit, and view history with log.</span></li><li><span data-zh="">用 status 和 diff 看懂「哪些文件动了、每一行怎么动的」。</span><span data-en="">Use status and diff to see which files changed and how each line changed.</span></li><li><span data-zh="">用分支做隔离实验，并把仓库推送到 GitHub。</span><span data-en="">Run isolated experiments on a branch and push the repository to GitHub.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" rel="noopener"><span data-zh="">版本控制</span><span data-en="">Version control</span></a><small><span data-zh="">记录每一次改动、随时可以回退的机制。AI 会犯错、会删错文件，有版本控制才有胆量让它动手。</span><span data-en="">A mechanism that records every change so you can roll back; AI makes mistakes and can delete the wrong files — version control is what makes it safe to let it act.</span></small></li><li><a href="https://learn.specul.com/term/%E5%B7%AE%E5%BC%82%E5%AF%B9%E6%AF%94/" rel="noopener"><span data-zh="">差异对比</span><span data-en="">Diff</span></a><small><span data-zh="">逐行比较改动前后的差异，审查 AI 产出的基本手段：看它到底改了什么。</span><span data-en="">Comparing changes line by line before and after — the basic way to review AI output: see exactly what it changed.</span></small></li><li><a href="https://github.com" rel="noopener"><span data-zh="">GitHub</span><span data-en="">GitHub</span></a><small><span data-zh="">存放 Git 仓库的云平台：把本地提交推上去，就有备份、分享与协作。</span><span data-en="">A cloud platform for hosting Git repositories: push local commits up for backup, sharing, and collaboration.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">为什么代码需要一台时光机</span><span data-en="">Why your code needs a time machine</span></a><a href="#s1"><i>02</i><span data-zh="">仓库与提交：三个存档动作</span><span data-en="">Repository and commits: the three saving moves</span></a><a href="#s2"><i>03</i><span data-zh="">读 diff：改了什么一目了然</span><span data-en="">Reading the diff: seeing exactly what changed</span></a><a href="#s3"><i>04</i><span data-zh="">分支：平行宇宙里做实验</span><span data-en="">Branches: experiments in parallel universes</span></a><a href="#s4"><i>05</i><span data-zh="">动手：把练习传上 GitHub</span><span data-en="">Hands-on: publishing your practice to GitHub</span></a><a href="#s5"><i>06</i><span data-zh="">收束：时光机装好了，下一课学读报错</span><span data-en="">Wrap-up: the time machine is installed; next, read your errors</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L2-07">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+git push -u origin main</code></pre><div class="code-note">Depends on a GitHub account and network; not run locally. The flow follows Git's official documentation; pushing requires sign-in authentication per the page's current instructions. Live run and screenshots to be added at the video stage.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>The mascot packs the repository into a box and ships it to a cloud warehouse (GitHub); a seal reading 'do not ship: .venv' is stuck on the box, with the ingredient list requirements.txt riding at the bottom.</p><code>Create empty repo on web → remote add → push -u origin main
+.gitignore blocks .venv; the list goes in</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⭐</span> Wrap-up: the time machine is installed; next, read your errors</h2></header>
+<div class="ch-body"><p>Let us take stock: a repository is a folder with a history ledger, and init, add, commit write down save points; status tells you which files moved, diff tells you how each line moved — a glance before committing, and the safety premise when reviewing AI changes; branches are parallel universes for experiments, and switching back restores the main line; finally, pushing to GitHub puts a cloud backup behind your code. These commands cover ninety percent of daily use: master them first, and learn merging and collaboration later when you meet them. At this point you own three pieces of basic modern software engineering gear: an environment that runs, a history you can inspect, and saves you can retreat to — they will accompany you through the rest of the road.</p><p>One thread remains loose: what if the code itself has a bug and spits out a wall of red text? You already met a NameError in the last lesson — do not panic; it is not a monster but a signpost. The next lesson is exactly about this: reading Python's error messages (the traceback), learning the minimal-reproduction method, and fixing three real errors by hand. You will then see the division of labor: the time machine handles 'broke it, can roll back,' and reading errors handles 'fixed it, can verify' — only with both can you truly let AI write code at full speed. See you there.</p><p>Finally, a self-check list: can you name the three saving moves in order; handed a diff, can you point out which lines are new; can you cut a branch, experiment, and switch back; do you know why .venv belongs in .gitignore? All four, and this lesson is cleared; stuck on any, return to the matching act and rerun the commands. Every local command here was run on a real machine, with outputs placed as captured — hashes and paths depend on your machine, but the format will not change. One reminder: commit messages are written for humans and hashes for machines — day to day, recognizing the message lines in log is enough. Further reading: see lesson L2-08 and lesson L2-01 — upstream and downstream lessons on the same knowledge chain.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>On the workbench sit a time machine (Git) and a signpost (traceback); the mascot stands between them, with a registration form at its feet reading 'next stop: reading errors and debugging.'</p><code>Three saving moves + diff check + branch experiments + push backup
+Next: reading errors and debugging</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Git and GitHub are the same thing.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Git is the version control tool on your computer, with all records local; GitHub is the cloud platform that hosts Git repositories, handling backup and collaboration. You can use Git fully without registering any account.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Wait until a whole stage of work is done, then commit all at once.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Committing only at the end makes save points too sparse: break things midway and there is no recent clean state to return to. The right rhythm is one commit per completed small step, with a message saying what was done — denser save points mean more precise rollbacks.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× If the code is broken, it is over and must be rewritten.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>With version control you can roll back to any save point at any time, and diff shows what each step changed. This is why it is safe to let AI edit files — mistakes are reversible and changes reviewable, not left to fate.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>仓库是带历史账本的文件夹：init、add、commit 三个动作写下随时可回退的存档点。</li><li>status 告诉你哪些文件动了，diff 告诉你每一行怎么动——提交前先看 diff，也是审查 AI 改动的安全前提。</li><li>分支是做实验的平行宇宙；推上 GitHub 给仓库上云端备份，.venv 要写进 .gitignore。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/">Term: Continuous integration</a></li><li><a href="https://learn.specul.com/en/guide/%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%80%8E%E4%B9%88%E7%89%88%E6%9C%AC%E5%8C%96/">Guide: How to version prompts</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://git-scm.com/book/zh/v2" rel="noopener">Pro Git (Chinese online book)</a><small>Scott Chacon, Ben Straub · 教科书级共识</small></li><li><a href="https://git-scm.com/doc" rel="noopener">Git official documentation</a><small>Git project · 官方文档</small></li><li><a href="https://learn.specul.com/en/term/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" rel="noopener">Site term: Version control</a><small>Specul Learn · 站点词条</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/notebook-workflow/"><span>← 上一课</span><b>Notebook 工作流：边写边跑的实验室笔记</b></a>
+<a class="next" href="/en/course/errors-and-debugging/"><span>下一课 →</span><b>读报错与调试：红字不是怪物，是路标</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the respective roles of Git and GitHub, and what a repository is.</li><li>Complete a save with init, add, and commit, and view history with log.</li><li>Use status and diff to see which files changed and how each line changed.</li><li>Run isolated experiments on a branch and push the repository to GitHub.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" rel="noopener">Version control</a><small>A mechanism that records every change so you can roll back; AI makes mistakes and can delete the wrong files — version control is what makes it safe to let it act.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B7%AE%E5%BC%82%E5%AF%B9%E6%AF%94/" rel="noopener">Diff</a><small>Comparing changes line by line before and after — the basic way to review AI output: see exactly what it changed.</small></li><li><a href="https://github.com" rel="noopener">GitHub</a><small>A cloud platform for hosting Git repositories: push local commits up for backup, sharing, and collaboration.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why your code needs a time machine</a><a href="#s1"><i>02</i>Repository and commits: the three saving moves</a><a href="#s2"><i>03</i>Reading the diff: seeing exactly what changed</a><a href="#s3"><i>04</i>Branches: experiments in parallel universes</a><a href="#s4"><i>05</i>Hands-on: publishing your practice to GitHub</a><a href="#s5"><i>06</i>Wrap-up: the time machine is installed; next, read your errors</a></div>
+<button class="mark-btn" data-mark="L2-07" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -373,18 +362,17 @@ Next: reading errors and debugging</span></code></div>
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

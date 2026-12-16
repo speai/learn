@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Tracking the frontier: releases and benchmark updates | AI Course</title>
-<meta content="Building information sources. This lesson covers methods of tracking the frontier: the four-layer information source system (primary announcements/academic sources/leaderboard sources/secondary interpretations, attention budget 20/30/30/20), cross-validation (at least two sources agreeing before believing), what to track and what not (track paradigms and domain breakthroughs, not score noise or marketing narratives), a five-item source-building checklist, and the 48-hour response flow for major releases in four stages — plus a toy demo of the four-layer system and response flow. This is the sixth lesson of the professional line C model line." name="description"/>
+<title>Tracking the frontier: releases and benchmark updates |…</title>
+<meta content="C6 · Track C · Understanding and adapting models" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/tracking-the-frontier/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Tracking the frontier: releases and benchmark updates | AI Course" property="og:title"/>
-<meta content="Building information sources. This lesson covers methods of tracking the frontier: the four-layer information source system (primary announcements/academic sources/leaderboard sources/secondary interpretations, attention budget 20/30/30/20), cross-validation (at least two sources agreeing before believing), what to track and what not (track paradigms and domain breakthroughs, not score noise or marketing narratives), a five-item source-building checklist, and the 48-hour response flow for major releases in four stages — plus a toy demo of the four-layer system and response flow. This is the sixth lesson of the professional line C model line." property="og:description"/>
+<meta content="Tracking the frontier: releases and benchmark updates |…" property="og:title"/>
+<meta content="C6 · Track C · Understanding and adapting models" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/tracking-the-frontier/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/tracking-the-frontier/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/tracking-the-frontier/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/tracking-the-frontier/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Tracking the frontier: releases and benchmark updates |…" name="twitter:title"/><meta content="C6 · Track C · Understanding and adapting models" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,124 +181,119 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">C 模型线 · 理解和改造模型</span><span data-en="">Track C · Understanding and adapting models</span></div>
-  <section class="course-hero">
-    <div class="kicker">C6 · <span data-zh="">C 模型线 · 理解和改造模型</span><span data-en="">Track C · Understanding and adapting models</span></div>
-    <h1><span data-zh="">追前沿：发布与 benchmark 更新</span><span data-en="">Tracking the frontier: releases and benchmark updates</span></h1>
-    <p class="deck"><span data-zh="">建立信息源。这一课讲追前沿的方法：信息源四层体系（一手公告/学术源/榜单源/二手解读，注意力预算 20/30/30/20）、交叉验证（两源一致才采信）、追什么不追什么（追范式与领域突破、不追噪声与营销）、建设清单五件、重大发布 48 小时响应四阶段——再用玩具演示看四层体系与响应流程。这是专业线 C 模型线的第六课。</span><span data-en="">Building information sources. This lesson covers methods of tracking the frontier: the four-layer information source system (primary announcements/academic sources/leaderboard sources/secondary interpretations, attention budget 20/30/30/20), cross-validation (at least two sources agreeing before believing), what to track and what not (track paradigms and domain breakthroughs, not score noise or marketing narratives), a five-item source-building checklist, and the 48-hour response flow for major releases in four stages — plus a toy demo of the four-layer system and response flow. This is the sixth lesson of the professional line C model line.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">C 模型线 · 理解和改造模型</span><span data-en="">Track C · Understanding and adapting models</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">建立信息源</span><span data-en="">Building information sources</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">建立信息源，是追前沿的第一课主题。AI 领域每天有新发布、新论文、新榜单——信息过载是常态，追不过来了是常事。这一课讲追前沿的方法：信息源四层体系（按可信度分层 + 注意力预算）、交叉验证（两源一致才采信）、追什么不追什么（取舍标准）、建设清单五件、48 小时响应流程。核心思想：信息源是体系不是乱pushed。信息过载，后果维度：追不过来的焦虑让人乱转——看到新发布就跟、看到新榜单就比，注意力被热点牵着走。体系化信息源治焦虑：有固定源、固定预算、固定动作，热点来了按体系过滤。信息过载，团队维度：个人追不过来是常态——团队里分工追（每人管一层源）、汇总共享（周报机制）是组织解法。个人体系 + 团队分工双管。信息过载，反模式：收藏夹吃灰——看到好文章就收藏、从不回头看。收藏不等于学会，体系化的读（当时读、记要点、定期复盘）才等于学会。</span><span data-en="">Building information sources is the theme of the first lesson on tracking the frontier. The AI field has new releases, papers, and leaderboards every day — information overload is the norm, falling behind is common. This lesson covers methods of tracking the frontier: the four-layer information source system (stratified by credibility plus attention budget), cross-validation (two sources agreeing before believing), what to track and what not (trade-off criteria), a five-item building checklist, and the 48-hour response flow. The core idea: information sources are a system, not random scrolling. Another point: the anxiety of falling behind makes people scatter — following every new release, comparing every new leaderboard, with attention led by hot topics. Systematized information sources cure anxiety: fixed sources, fixed budget, fixed actions; when hot topics come, filter by system. Another point: individuals falling behind is the norm — dividing tracking in a team (each person manages one layer of sources) with shared summaries (weekly reports) is the organizational solution. Personal system plus team division, both managed. On anti-pattern of information overload: the dusty favorites folder — saving good articles when seen, never looking back. Saving does not equal learning; systematic reading (read then, note key points, review regularly) equals learning.</span></p><p><span data-zh="">信息源体系与 L5-18 建立信息源课的呼应：L5-18 讲主干线的信息源四层（同样 20/30/30/20 预算）——这一课从模型线视角展开：追发布与 benchmark 更新的具体打法。主干与模型线双视角。此外，说明：L5-18 给主干线的信息源通用框架，C6 给模型线的追发布打法——两课互链、视角互补，信息源知识才完整。两课互链视角互补，检验：能说出主干线与模型线信息源的异同，信息源知识才算通。</span><span data-en="">Cross-reference with the L5-18 building-information-sources: L5-18 covers the four-layer information sources of the main line (same 20/30/30/20 budget) — this lesson expands from the model-line perspective: specific tactics for tracking releases and benchmark updates. Main-line and model-line dual perspectives. Explanation of the main-line and model-line dual perspectives: L5-18 gives the general framework of main-line information sources, C6 gives the model-line release-tracking tactics — the two lessons interlink and complement; information source knowledge is complete only together. Check for interlinked and complementary perspectives: being able to state the similarities and differences between main-line and model-line information sources means the knowledge is complete.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">问题图：每天新发布新论文新榜单——信息过载常态、追不过来常事</span><span data-en="">A problem diagram: new releases, papers, and leaderboards daily — information overload is the norm, falling behind is common</span></p><code><span data-zh="">核心思想：信息源是体系不是乱pushed——体系化追前沿</span><span data-en="">Core idea: information sources are a system, not random scrolling — systematized frontier tracking</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">信息源四层体系</span><span data-en="">The four-layer information source system</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">信息源四层体系：① L1 一手公告——官方博客/论文/GitHub release，可信度最高，预算 20%；② L2 学术源——arXiv/顶会论文（NeurIPS/ICLR），可信度高，预算 30%；③ L3 榜单源——公开 leaderboard（LMSYS/OpenCompass），可信度中，预算 30%；④ L4 二手解读——媒体/自媒体解读，可信度低需交叉验证，预算 20%。预算分配原则：越可信的源花越多注意力——一手与学术占一半，榜单与解读占一半。四层体系的落地细节：每层选 1-2 个固定源并订阅（RSS/邮件/公众号）——源要少而精（每层 1-2 个），多而杂等于没有源。订阅制让信息主动来找你，不用你pushed。四层体系的演化维度：源会变——有的博客停更、有的榜单易主、有的公众号转型。信息源要定期体检（每季度），停更的换、变质的弃。四层体系的预算弹性维度：20/30/30/20 是起点不是铁律——选型期榜单源预算可调到 40%（比较候选多）、开发期一手源调到 30%（技术细节多）。预算跟任务走。</span><span data-en="">The four-layer information source system: ① L1 primary announcements — official blogs/papers/GitHub releases, highest credibility, budget 20%; ② L2 academic sources — arXiv/top-conference papers (NeurIPS/ICLR), high credibility, budget 30%; ③ L3 leaderboard sources — public leaderboards (LMSYS/OpenCompass), medium credibility, budget 30%; ④ L4 secondary interpretations — media/self-media interpretations, low credibility needing cross-validation, budget 20%. The budget principle: the more credible the source, the more attention it gets — primary and academic take half, leaderboards and interpretations take half. On the four-layer system: choose 1-2 fixed sources per layer and subscribe (RSS/email/accounts) — sources must be few and precise (1-2 per layer); many and messy means no sources. Subscription lets information come to you instead of you scrolling. On evolution dimension of the four-layer system: sources change — some blogs stop updating, some leaderboards change hands, some accounts transform. Information sources need regular checkups (quarterly): replace stopped ones, discard spoiled ones. On budget-elasticity dimension of the four-layer system: 20/30/30/20 is a starting point, not an iron law — during selection the leaderboard budget can rise to 40% (more candidates to compare), during development the primary budget rises to 30% (more technical details). Budget follows tasks.</span></p><p><span data-zh="">四层体系与 L5-17 论文精读课的呼应：精读课讲「五段结构读法」——L2 学术源的读法就是精读课的方法。信息源体系给方向、精读方法给工具，两层配合。两层配合的实操：L2 学术源用精读课方法读（五段结构）、L3 榜单源用 C5 三问判读（测什么/怎么测/还新吗）——每层有每层的读法，体系才转得动。体系才转得动，说明：每层读法不同（精读/三问/速览/交叉验证），混用读法效率低——按层配读法是体系效率的关键。</span><span data-en="">This pairs with the L5-17 paper-reading: the reading lesson covers the five-part structure reading method — the reading method for L2 academic sources is the method of the reading lesson. The source system gives direction, the reading method gives tools; the two layers work together. On the two layers working together: L2 academic sources are read with the reading lesson method (five-part structure), L3 leaderboard sources are interpreted with the C5 three questions (what/how/still new) — each layer has its reading method; only then does the system turn. On explanation of what makes the system turn: each layer has a different reading method (deep reading/three questions/skimming/cross-validation); mixing methods is inefficient — matching reading methods to layers is the key to system efficiency.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">四层图：一手公告 20% / 学术源 30% / 榜单源 30% / 二手解读 20%</span><span data-en="">A four-layer diagram: primary announcements 20% / academic sources 30% / leaderboard sources 30% / secondary interpretations 20%</span></p><code><span data-zh="">预算原则：越可信的源花越多注意力——一手与学术占一半</span><span data-en="">Budget principle: the more credible the source the more attention — primary and academic take half</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：体系与响应流程</span><span data-en="">Hands-on: system and response flow</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看四层体系与响应流程。我们模拟：① 四层体系（每层源/可信度/预算 20/30/30/20）；② 交叉验证（同一事件四源检查：官方有一手证据、arXiv 有论文、榜单待第三方确认、媒体两说不一）；③ 追什么不追什么（追范式/领域突破，不追噪声/营销）；④ 48 小时响应四阶段（0-4h 收集、4-24h 试用、24-48h 评测、48h 后决策）。演示的交叉验证模块的教学点：四源检查的结论要分级——「有一手证据 + 两源一致」高可信、「有待确认 + 说法不一」低可信。分级结论让采信有依据。演示的取舍模块的教学点：取舍要执行要彻底——决定不追的就真不追（退订/屏蔽关键词），半追不追最耗注意力。取舍的执行力和决策一样重要。演示的建设清单模块的教学点：清单五件要落地成工具——定源用订阅工具、预算用日历、记录用笔记、验证用检查表、复盘用季度会。工具化让清单可执行。</span><span data-en="">Now let us see the four-layer system and response flow hands-on. We simulate: ① the four-layer system (sources/credibility/budget 20/30/30/20 per layer); ② cross-validation (four-source checks of the same event: official has primary evidence, arXiv has a paper, leaderboard awaits third-party confirmation, media disagrees); ③ what to track and what not (track paradigms and domain breakthroughs, not noise and marketing); ④ the 48-hour response in four stages (0-4h collect, 4-24h trial, 24-48h evaluate, after 48h decide). On the cross-validation module of the demo: the conclusions of four-source checks must be graded — primary evidence plus two sources agreeing is high credibility; pending confirmation plus disagreeing accounts is low credibility. Graded conclusions make belief evidence-based. On the trade-off module of the demo: trade-offs must be executed thoroughly — what you decide not to track, really do not track (unsubscribe/block keywords); half-tracking is the most attention-consuming. Execution matters as much as decision. On the teaching point in the building-checklist module of the demo: the five checklist items must land into tools — sources via subscription tools, budget via calendar, records via notes, verification via checklists, review via quarterly meetings. Tooling makes the checklist executable.</span></p><p><span data-zh="">运行代码，看结果：四层体系与预算、四源交叉验证、追与不追清单、48 小时四阶段。这一段的动作：跑一遍代码，把你关注的一个发布走一遍四层检查。演示的响应模块的教学点：48 小时不是 deadline 是节奏——收集要快（信息易过期）、试用要实（demo 可能美化）、评测要自己的题（B7 方法）、决策要慎重（替换有成本）。决策要慎重的实例：替换模型要过回归测试（B7 方法）——48 小时响应不含回归，回归是上线前最后一关。</span><span data-en="">Run the code and look at the results: four-layer system and budget, four-source cross-validation, track and not-track lists, 48-hour four stages. The action for this segment: run the code once, then walk a release you follow through the four-layer checks. On the response module of the demo: 48 hours is not a deadline but a rhythm — collection must be fast (information expires easily), trials must be real (demos may be beautified), evaluation must use your own questions (the B7 method), decisions must be careful (replacement has costs). On instance of careful decisions: replacing a model must pass regression testing (the B7 method) — the 48-hour response does not include regression; regression is the last gate before release.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># === C6 追前沿：发布与 benchmark 更新 ===
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track C · Understanding and adapting models</div>
+<section class="course-hero">
+<div class="kicker">C6 · Track C · Understanding and adapting models</div>
+<h1>Tracking the frontier: releases and benchmark updates</h1>
+<p class="deck">Building information sources. This lesson covers methods of tracking the frontier: the four-layer information source system (primary announcements/academic sources/leaderboard sources/secondary interpretations, attention budget 20/30/30/20), cross-validation (at least two sources agreeing before believing), what to track and what not (track paradigms and domain breakthroughs, not score noise or marketing narratives), a five-item source-building checklist, and the 48-hour response flow for major releases in four stages — plus a toy demo of the four-layer system and response flow. This is the sixth lesson of the professional line C model line.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">Track C · Understanding and adapting models</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Building information sources</h2></header>
+<div class="ch-body"><p>Building information sources is the theme of the first lesson on tracking the frontier. The AI field has new releases, papers, and leaderboards every day — information overload is the norm, falling behind is common. This lesson covers methods of tracking the frontier: the four-layer information source system (stratified by credibility plus attention budget), cross-validation (two sources agreeing before believing), what to track and what not (trade-off criteria), a five-item building checklist, and the 48-hour response flow. The core idea: information sources are a system, not random scrolling. Another point: the anxiety of falling behind makes people scatter — following every new release, comparing every new leaderboard, with attention led by hot topics. Systematized information sources cure anxiety: fixed sources, fixed budget, fixed actions; when hot topics come, filter by system. Another point: individuals falling behind is the norm — dividing tracking in a team (each person manages one layer of sources) with shared summaries (weekly reports) is the organizational solution. Personal system plus team division, both managed. On anti-pattern of information overload: the dusty favorites folder — saving good articles when seen, never looking back. Saving does not equal learning; systematic reading (read then, note key points, review regularly) equals learning.</p><p>Cross-reference with the L5-18 building-information-sources: L5-18 covers the four-layer information sources of the main line (same 20/30/30/20 budget) — this lesson expands from the model-line perspective: specific tactics for tracking releases and benchmark updates. Main-line and model-line dual perspectives. Explanation of the main-line and model-line dual perspectives: L5-18 gives the general framework of main-line information sources, C6 gives the model-line release-tracking tactics — the two lessons interlink and complement; information source knowledge is complete only together. Check for interlinked and complementary perspectives: being able to state the similarities and differences between main-line and model-line information sources means the knowledge is complete.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A problem diagram: new releases, papers, and leaderboards daily — information overload is the norm, falling behind is common</p><code>Core idea: information sources are a system, not random scrolling — systematized frontier tracking</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> The four-layer information source system</h2></header>
+<div class="ch-body"><p>The four-layer information source system: ① L1 primary announcements — official blogs/papers/GitHub releases, highest credibility, budget 20%; ② L2 academic sources — arXiv/top-conference papers (NeurIPS/ICLR), high credibility, budget 30%; ③ L3 leaderboard sources — public leaderboards (LMSYS/OpenCompass), medium credibility, budget 30%; ④ L4 secondary interpretations — media/self-media interpretations, low credibility needing cross-validation, budget 20%. The budget principle: the more credible the source, the more attention it gets — primary and academic take half, leaderboards and interpretations take half. On the four-layer system: choose 1-2 fixed sources per layer and subscribe (RSS/email/accounts) — sources must be few and precise (1-2 per layer); many and messy means no sources. Subscription lets information come to you instead of you scrolling. On evolution dimension of the four-layer system: sources change — some blogs stop updating, some leaderboards change hands, some accounts transform. Information sources need regular checkups (quarterly): replace stopped ones, discard spoiled ones. On budget-elasticity dimension of the four-layer system: 20/30/30/20 is a starting point, not an iron law — during selection the leaderboard budget can rise to 40% (more candidates to compare), during development the primary budget rises to 30% (more technical details). Budget follows tasks.</p><p>This pairs with the L5-17 paper-reading: the reading lesson covers the five-part structure reading method — the reading method for L2 academic sources is the method of the reading lesson. The source system gives direction, the reading method gives tools; the two layers work together. On the two layers working together: L2 academic sources are read with the reading lesson method (five-part structure), L3 leaderboard sources are interpreted with the C5 three questions (what/how/still new) — each layer has its reading method; only then does the system turn. On explanation of what makes the system turn: each layer has a different reading method (deep reading/three questions/skimming/cross-validation); mixing methods is inefficient — matching reading methods to layers is the key to system efficiency.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A four-layer diagram: primary announcements 20% / academic sources 30% / leaderboard sources 30% / secondary interpretations 20%</p><code>Budget principle: the more credible the source the more attention — primary and academic take half</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: system and response flow</h2></header>
+<div class="ch-body"><p>Now let us see the four-layer system and response flow hands-on. We simulate: ① the four-layer system (sources/credibility/budget 20/30/30/20 per layer); ② cross-validation (four-source checks of the same event: official has primary evidence, arXiv has a paper, leaderboard awaits third-party confirmation, media disagrees); ③ what to track and what not (track paradigms and domain breakthroughs, not noise and marketing); ④ the 48-hour response in four stages (0-4h collect, 4-24h trial, 24-48h evaluate, after 48h decide). On the cross-validation module of the demo: the conclusions of four-source checks must be graded — primary evidence plus two sources agreeing is high credibility; pending confirmation plus disagreeing accounts is low credibility. Graded conclusions make belief evidence-based. On the trade-off module of the demo: trade-offs must be executed thoroughly — what you decide not to track, really do not track (unsubscribe/block keywords); half-tracking is the most attention-consuming. Execution matters as much as decision. On the teaching point in the building-checklist module of the demo: the five checklist items must land into tools — sources via subscription tools, budget via calendar, records via notes, verification via checklists, review via quarterly meetings. Tooling makes the checklist executable.</p><p>Run the code and look at the results: four-layer system and budget, four-source cross-validation, track and not-track lists, 48-hour four stages. The action for this segment: run the code once, then walk a release you follow through the four-layer checks. On the response module of the demo: 48 hours is not a deadline but a rhythm — collection must be fast (information expires easily), trials must be real (demos may be beautified), evaluation must use your own questions (the B7 method), decisions must be careful (replacement has costs). On instance of careful decisions: replacing a model must pass regression testing (the B7 method) — the 48-hour response does not include regression; regression is the last gate before release.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === C6 追前沿：发布与 benchmark 更新 ===
 # 场景：建立信息源——该追什么不追什么
 
 # 1) 信息源四层体系（模拟）
-print(&quot;=== 信息源四层体系 ===&quot;)
+print("=== 信息源四层体系 ===")
 layers = [
-    (&quot;L1 一手公告&quot;, &quot;官方博客/论文/GitHub release&quot;, &quot;可信度最高&quot;, &quot;20%&quot;),
-    (&quot;L2 学术源&quot;, &quot;arXiv/会议论文（NeurIPS/ICLR）&quot;, &quot;可信度高&quot;, &quot;30%&quot;),
-    (&quot;L3 榜单源&quot;, &quot;公开 leaderboard（LMSYS/OpenCompass）&quot;, &quot;可信度中&quot;, &quot;30%&quot;),
-    (&quot;L4 二手解读&quot;, &quot;媒体/自媒体解读&quot;, &quot;可信度低（需交叉验证）&quot;, &quot;20%&quot;),
+    ("L1 一手公告", "官方博客/论文/GitHub release", "可信度最高", "20%"),
+    ("L2 学术源", "arXiv/会议论文（NeurIPS/ICLR）", "可信度高", "30%"),
+    ("L3 榜单源", "公开 leaderboard（LMSYS/OpenCompass）", "可信度中", "30%"),
+    ("L4 二手解读", "媒体/自媒体解读", "可信度低（需交叉验证）", "20%"),
 ]
 for name, sources, trust, budget in layers:
-    print(f&quot;  [{name}] {sources}｜{trust}｜注意力预算 {budget}&quot;)
-print(&quot;  要点：注意力预算 20/30/30/20——越可信的源花越多时间&quot;)
+    print(f"  [{name}] {sources}｜{trust}｜注意力预算 {budget}")
+print("  要点：注意力预算 20/30/30/20——越可信的源花越多时间")
 
 # 2) 同一事件交叉验证（模拟）
-print(&quot;\n=== 交叉验证：同一事件多源 ===&quot;)
-event = &quot;某模型发布声称pushed新纪录&quot;
+print("\n=== 交叉验证：同一事件多源 ===")
+event = "某模型发布声称pushed新纪录"
 sources_check = [
-    (&quot;官方公告&quot;, &quot;有技术报告吗&quot;, &quot;✓ 有一手证据&quot;),
-    (&quot;arXiv 论文&quot;, &quot;方法可复现吗&quot;, &quot;✓ 有论文&quot;),
-    (&quot;榜单实测&quot;, &quot;第三方复测分数吗&quot;, &quot;⚠ 待第三方确认&quot;),
-    (&quot;媒体解读&quot;, &quot;转述一致吗&quot;, &quot;⚠ 两媒体说法不一&quot;),
+    ("官方公告", "有技术报告吗", "✓ 有一手证据"),
+    ("arXiv 论文", "方法可复现吗", "✓ 有论文"),
+    ("榜单实测", "第三方复测分数吗", "⚠ 待第三方确认"),
+    ("媒体解读", "转述一致吗", "⚠ 两媒体说法不一"),
 ]
 for src, check, result in sources_check:
-    print(f&quot;  [{src}] {check} → {result}&quot;)
-print(&quot;  要点：单一来源不轻信——至少两源一致才采信&quot;)
+    print(f"  [{src}] {check} → {result}")
+print("  要点：单一来源不轻信——至少两源一致才采信")
 
 # 3) 追什么不追什么（模拟）
-print(&quot;\n=== 追什么不追什么 ===&quot;)
+print("\n=== 追什么不追什么 ===")
 track = [
-    (&quot;追&quot;, &quot;范式级变化（新架构/新训练方法）&quot;, &quot;影响技术路线&quot;),
-    (&quot;追&quot;, &quot;与你任务相关的领域突破&quot;, &quot;直接影响产品&quot;),
-    (&quot;不追&quot;, &quot;分数波动 1-2 分的榜单更新&quot;, &quot;噪声不是信号&quot;),
-    (&quot;不追&quot;, &quot;营销驱动的发布（无技术细节）&quot;, &quot;叙事不是能力&quot;),
+    ("追", "范式级变化（新架构/新训练方法）", "影响技术路线"),
+    ("追", "与你任务相关的领域突破", "直接影响产品"),
+    ("不追", "分数波动 1-2 分的榜单更新", "噪声不是信号"),
+    ("不追", "营销驱动的发布（无技术细节）", "叙事不是能力"),
 ]
 for action, what, why in track:
-    print(f&quot;  [{action}] {what}——{why}&quot;)
-print(&quot;  要点：追范式与领域突破，不追分数噪声与营销叙事&quot;)
+    print(f"  [{action}] {what}——{why}")
+print("  要点：追范式与领域突破，不追分数噪声与营销叙事")
 
 # 4) 信息源建设清单（模拟）
-print(&quot;\n=== 信息源建设清单 ===&quot;)
+print("\n=== 信息源建设清单 ===")
 checks = [
-    &quot;① 定源：每层选 1-2 个固定源（订阅制）&quot;,
-    &quot;② 预算：每天固定时间看（如早晚各 30 分钟）&quot;,
-    &quot;③ 记录：重要更新记进笔记（来源+日期+要点）&quot;,
-    &quot;④ 验证：重大声称至少两源交叉验证&quot;,
-    &quot;⑤ 复盘：每季度回顾哪些源真有用、哪些是噪音&quot;,
+    "① 定源：每层选 1-2 个固定源（订阅制）",
+    "② 预算：每天固定时间看（如早晚各 30 分钟）",
+    "③ 记录：重要更新记进笔记（来源+日期+要点）",
+    "④ 验证：重大声称至少两源交叉验证",
+    "⑤ 复盘：每季度回顾哪些源真有用、哪些是噪音",
 ]
 for c in checks:
-    print(f&quot;  {c}&quot;)
+    print(f"  {c}")
 
 # 5) 48 小时响应流程（模拟）
-print(&quot;\n=== 重大发布 48 小时响应 ===&quot;)
+print("\n=== 重大发布 48 小时响应 ===")
 flow = [
-    (&quot;0-4 小时&quot;, &quot;信息收集：读官方公告 + 技术报告&quot;),
-    (&quot;4-24 小时&quot;, &quot;快速试用：官方 demo 或 API 试跑&quot;),
-    (&quot;24-48 小时&quot;, &quot;自建评测：用你的题集跑分对比&quot;),
-    (&quot;48 小时后&quot;, &quot;决策：替换/分流/观察/不换&quot;),
+    ("0-4 小时", "信息收集：读官方公告 + 技术报告"),
+    ("4-24 小时", "快速试用：官方 demo 或 API 试跑"),
+    ("24-48 小时", "自建评测：用你的题集跑分对比"),
+    ("48 小时后", "决策：替换/分流/观察/不换"),
 ]
 for stage, action in flow:
-    print(f&quot;  [{stage}] {action}&quot;)
-print(&quot;  要点：48 小时四阶段——收集、试用、评测、决策&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 信息源四层体系 ===
+    print(f"  [{stage}] {action}")
+print("  要点：48 小时四阶段——收集、试用、评测、决策")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 信息源四层体系 ===
   [L1 一手公告] 官方博客/论文/GitHub release｜可信度最高｜注意力预算 20%
   [L2 学术源] arXiv/会议论文（NeurIPS/ICLR）｜可信度高｜注意力预算 30%
   [L3 榜单源] 公开 leaderboard（LMSYS/OpenCompass）｜可信度中｜注意力预算 30%
@@ -333,61 +327,56 @@ print(&quot;  要点：48 小时四阶段——收集、试用、评测、决策
   [24-48 小时] 自建评测：用你的题集跑分对比
   [48 小时后] 决策：替换/分流/观察/不换
   要点：48 小时四阶段——收集、试用、评测、决策</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">演示图：四层预算、四源交叉验证、追与不追、48 小时四阶段</span><span data-en="">A demo diagram: four-layer budget, four-source cross-validation, track and not-track, 48-hour four stages</span></p><code><span data-zh="">动手演示：四层体系、交叉验证、48 小时响应——体系化操作</span><span data-en="">Hands-on demo: four-layer system, cross-validation, 48-hour response — systematized operation</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">交叉验证：两源一致才采信</span><span data-en="">Cross-validation: two sources agreeing before believing</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">交叉验证：单一来源不轻信。验证四步：① 官方公告查技术报告（有一手证据吗）；② arXiv 查论文（方法可复现吗）；③ 榜单查第三方复测（分数被独立确认吗）；④ 媒体查转述一致性（多家说法一致吗）。采信标准：至少两源一致 + 一手证据在手。只有媒体转述没有一手证据的消息，当线索不当事实。交叉验证的成本维度：不是每条消息都四源全查——按影响面分级查：影响路线的重大发布全查、日常更新两源快查、边缘消息不查。验证成本与影响面匹配。交叉验证的反向应用：自己的声称也要经得起交叉验证——团队对外说「我们的模型超过某基准」，也要准备技术报告与复现路径。己所不欲勿施于人。交叉验证的历史维度：AI 领域的翻车案例（夸大发布后被证伪）说明交叉验证不是怀疑一切、是防被收割——理性怀疑是信息素养的核心。</span><span data-en="">Cross-validation: do not trust a single source. Four verification steps: ① check the official announcement for a technical report (is there primary evidence); ② check arXiv for a paper (is the method reproducible); ③ check leaderboards for third-party retesting (are scores independently confirmed); ④ check media for retelling consistency (do outlets agree). The belief standard: at least two sources agreeing plus primary evidence in hand. News with only media retelling and no primary evidence is a clue, not a fact. On cost dimension of cross-validation: not every message needs four-source checks — grade checks by impact: major releases affecting routes get full checks, daily updates get two-source quick checks, marginal messages get none. Verification cost matches impact scope. On reverse application of cross-validation: your own claims must also withstand cross-validation — when a team externally claims our model beats a benchmark, it must also prepare a technical report and reproduction path. Do not do to others what you would not want done to you. On historical dimension of cross-validation: flip cases in the AI field (exaggerated releases later debunked) show cross-validation is not doubting everything but preventing being harvested — rational skepticism is the core of information literacy.</span></p><p><span data-zh="">交叉验证与 L6-06 幻觉课的呼应：幻觉课讲「假引用是幻觉信号」——交叉验证就是防假消息的幻觉防线：编造的发布经不起多源检查。多源检查是信息界的事实核查。此外，说明：事实核查的四步（查源头/查一致/查证据/查利益）在信息源体系里就是四层检查——核查思想与信息体系同构。一个落地练习：选你工作里最像这一课场景的一件事，按课中步骤走一遍——走通了方法就算会用，走不通的地方记下来就是下一步要补的课。</span><span data-en="">See also the L6-06 hallucination: the hallucination lesson covers fake citations being a hallucination signal — cross-validation is the hallucination defense against fake news: fabricated releases cannot withstand multi-source checks. Multi-source checking is the fact-checking of the information world. Explanation that multi-source checking is the fact-checking of the information world: the four fact-checking steps (check origin/consistency/evidence/interests) are the four-layer checks in the information source system — checking thinking and information systems are isomorphic. A landing exercise: pick the thing in your work most like this lesson scenario and walk the lesson steps once — walking through means the method is mastered; where you get stuck is your next gap to fill.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">验证图：官方报告 / arXiv 论文 / 榜单复测 / 媒体一致性四查</span><span data-en="">A verification diagram: official report / arXiv paper / leaderboard retest / media consistency four checks</span></p><code><span data-zh="">采信标准：两源一致加一手证据——只有转述当线索不当事实</span><span data-en="">Belief standard: two sources plus primary evidence — retelling only is a clue, not a fact</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">追什么不追什么</span><span data-en="">What to track and what not</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">追什么不追什么：追两类——① 范式级变化（新架构/新训练方法，影响技术路线）；② 与你任务相关的领域突破（直接影响产品）。不追两类——① 分数波动 1-2 分的榜单更新（噪声不是信号，C5 饱和课已证）；② 营销驱动的发布（无技术细节的「震撼发布」，叙事不是能力）。取舍标准一句话：影响路线的追、影响产品的追、其余放下。取舍标准的动态维度：取舍标准随角色变——研究员追范式（架构论文优先）、产品经理追领域（应用发布优先）、工程师追工具（开源模型优先）。角色定位决定追什么。取舍标准的时间维度：追前沿的节奏随项目阶段变——选型期多追（比较候选）、开发期少追（专注交付）、运维期按警报追（异常才看）。节奏跟阶段走。取舍标准的量化维度：可以给「追值」打分——影响面（路线/产品/无）× 可信度（高/中/低）= 追值。追值高的追、低的放，取舍从直觉变公式。</span><span data-en="">What to track and what not: track two types — ① paradigm-level changes (new architectures/new training methods, affecting technology routes); ② domain breakthroughs relevant to your tasks (directly affecting products). Do not track two types — ① leaderboard updates with 1-2 point score fluctuations (noise is not signal, as the C5 saturation lesson proved); ② marketing-driven releases (shocking launches without technical details; narrative is not capability). The trade-off in one sentence: track what affects routes, track what affects products, drop the rest. On dynamic dimension of the trade-off criteria: criteria change with role — researchers track paradigms (architecture papers first), product managers track domains (application releases first), engineers track tools (open models first). Role positioning decides what to track. On time dimension of the trade-off criteria: the rhythm of frontier tracking changes with project stage — track more during selection (compare candidates), track less during development (focus on delivery), track by alerts during operations (only watch anomalies). Rhythm follows stage. On quantification dimension of the trade-off criteria: track value can be scored — impact scope (route/product/none) times credibility (high/medium/low) equals track value. High track value is tracked, low is dropped; trade-offs move from intuition to formula.</span></p><p><span data-zh="">取舍标准与 L5-10 设计练习课的呼应：设计练习讲「预算定规模」——注意力也是预算：每天固定时间（如早晚各 30 分钟）、固定源（订阅制）、固定动作（记录+验证）。预算制让注意力可控。此外的实例：每天早晚各 30 分钟pushed体系源、重要发布才深读、其余略读存档——时间盒（time-boxing）让追前沿不侵占工作时间。自问三题收束：这一课解决了什么问题、核心方法是什么、什么场景会用——三题都答得出来说明学扎实了，答不出的回去翻对应幕。</span><span data-en="">The connection with the L5-10 design exercise: the design exercise covers budget determining scale — attention is also a budget: fixed time daily (e.g., 30 minutes morning and evening), fixed sources (subscriptions), fixed actions (recording plus verification). Budgeting makes attention controllable. Instance of budgeting making attention controllable: 30 minutes morning and evening scrolling system sources, deep-reading only major releases, skimming and archiving the rest — time-boxing keeps frontier tracking from eating work time. Three-question wrap-up: what problem does this lesson solve, what is the core method, in which scenario is it used — answering all three means solid learning; failing means revisiting the matching act.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">取舍图：追范式与领域突破 / 不追噪声与营销——影响路线影响产品的追</span><span data-en="">A trade-off diagram: track paradigms and domain breakthroughs / not noise and marketing — track what affects routes and products</span></p><code><span data-zh="">取舍一句话：影响路线的追、影响产品的追、其余放下</span><span data-en="">Trade-off in one sentence: track what affects routes, track what affects products, drop the rest</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：结论与挂接</span><span data-en="">Wrap-up: conclusion and connections</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">结论：追前沿 = 四层信息源（一手/学术/榜单/二手，预算 20/30/30/20）+ 交叉验证（两源一致 + 一手证据）+ 取舍标准（追范式与领域、不追噪声与营销）+ 建设清单（定源/预算/记录/验证/复盘）+ 48 小时响应（收集/试用/评测/决策）。信息源是体系不是乱pushed——体系化追前沿，信息过载不再可怕。结论的深层价值：信息源体系把「追前沿」从焦虑驱动变成体系驱动——有源可查、有预算可控、有标准可取舍、有流程可响应。体系化是信息时代的生存技能。结论的收束提醒：信息源体系的终极价值是判断力——源是输入、体系是管道、判断是输出。管道再好的体系，输出判断还是要人做：体系放大判断、不替代判断。结论，展望维度：信息源体系的下一站是个性化push——按你的角色（研究/产品/工程）与任务自动过滤push。工具会越来越懂你，但源的分级与验证的责任永远在人。</span><span data-en="">Conclusion: tracking the frontier = four-layer information sources (primary/academic/leaderboard/secondary, budget 20/30/30/20) plus cross-validation (two sources agreeing plus primary evidence) plus trade-off criteria (track paradigms and domains, not noise and marketing) plus building checklist (define sources/budget/record/verify/review) plus 48-hour response (collect/trial/evaluate/decide). Information sources are a system, not random scrolling — systematized frontier tracking makes information overload no longer scary. The deep value of the conclusion: the information source system turns frontier tracking from anxiety-driven to system-driven — sources to check, budget to control, criteria to trade off, flow to respond. Systematization is the survival skill of the information age. The conclusion also has a wrap-up reminder: the ultimate value of the information source system is judgment — sources are input, system is pipeline, judgment is output. However good the pipeline, the output judgment is still made by humans: the system amplifies judgment, it does not replace it. The conclusion also has a prospect dimension: the next stop of the information source system is personalizedpush — automatic filtering by your role (research/product/engineering) and tasks. Tools will understand you better, but the responsibility of source grading and verification always lies with humans.</span></p><p><span data-zh="">挂接：L5-18 信息源课（主干视角）、L5-17 论文精读课（学术源读法）、C5 评测基准课（榜单源判读）。下一课 C7 多模态模型实战：图文音怎么进模型。挂接的学习建议：把 C6 与 C5 评测课串起来——C6 教你发现新基准（信息源）、C5 教你判断基准可信度（三问）；发现与判断闭环，基准知识才完整。基准知识才完整的实操：把你关注领域的三个基准（榜单源）建进观察清单，每季度用 C5 三问重评一次可信度。</span><span data-en="">Connections: the L5-18 information sources lesson (main-line perspective), the L5-17 paper-reading lesson (academic source reading), the C5 benchmark lesson (leaderboard source interpretation). The next lesson C7 multimodal model practice: how images, text, and audio enter models. On the connections: string C6 with the C5 evaluation lesson — C6 teaches you to discover new benchmarks (information sources), C5 teaches you to judge benchmark credibility (three questions); discovery and judgment close the loop, benchmark knowledge is complete only together. On benchmark knowledge being complete: add three benchmarks (leaderboard sources) in your field to an observation list, and re-evaluate their credibility with the C5 three questions quarterly.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">结论图：四层体系 + 交叉验证 + 取舍 + 清单 + 48 小时响应</span><span data-en="">A conclusion diagram: four-layer system plus cross-validation plus trade-offs plus checklist plus 48-hour response</span></p><code><span data-zh="">结论：体系化追前沿，信息过载不再可怕；挂接 C7 多模态</span><span data-en="">Conclusion: systematized tracking makes overload no longer scary; connection C7 multimodal</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">追前沿就是每天pushed媒体和自媒体。</span><span data-en="">Tracking the frontier means scrolling media and self-media every day.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。二手解读可信度最低（预算仅 20%）——追前沿的主战场是一手公告与学术源（预算 50%）。乱pushed是消耗、体系是投资：定源、预算、记录、验证、复盘。</span><span data-en="">No. Secondary interpretations have the lowest credibility (budget only 20%) — the main battlefield of frontier tracking is primary announcements and academic sources (budget 50%). Random scrolling is consumption; systematization is investment: define sources, budget, record, verify, review.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">媒体说某模型pushed新纪录，那就是真的。</span><span data-en="">If media says a model broke records, it is true.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不一定。媒体转述可能失真（标题党/断章取义/利益相关）——交叉验证四步：官方技术报告、arXiv 论文、榜单第三方复测、多家媒体一致性。两源一致加一手证据才采信。</span><span data-en="">Not necessarily. Media retellings may distort (headline chasing/out of context/interest conflicts) — four cross-validation steps: official technical report, arXiv paper, third-party leaderboard retest, multi-outlet consistency. Two sources plus primary evidence before believing.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">每个新发布都要跟进，落后就完了。</span><span data-en="">Every new release must be followed — falling behind means being done.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不用。追什么不追要有标准：范式级变化与领域突破才追（影响路线与产品），1-2 分榜单波动与营销发布不追（噪声与叙事）。全追 = 全不追：注意力是稀缺预算。</span><span data-en="">No need. What to track needs criteria: only paradigm-level changes and domain breakthroughs (affecting routes and products); 1-2 point leaderboard fluctuations and marketing releases are not tracked (noise and narrative). Tracking everything equals tracking nothing: attention is a scarce budget.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Four-layer information sources: primary announcements (20%) / academic sources (30%) / leaderboard sources (30%) / secondary interpretations (20%) — the more credible the source the more attention.</li><li>Cross-validation: official report plus arXiv paper plus leaderboard retest plus media consistency four checks — two sources plus primary evidence before believing; retellings are clues.</li><li>Trade-offs and response: track paradigms and domain breakthroughs, not noise and marketing; the 48-hour flow in four stages (collect/trial/evaluate/decide) plus a five-item building checklist.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E7%9F%A5%E8%AF%86%E6%88%AA%E6%AD%A2/"><span data-zh="">词条：知识截止</span><span data-en="">Term: Knowledge cutoff</span></a></li><li><a href="https://learn.specul.com/term/%E6%A8%A1%E5%9E%8B%E5%8D%A1/"><span data-zh="">词条：模型卡</span><span data-en="">Term: Model card</span></a></li><li><a href="https://learn.specul.com/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/"><span data-zh="">词条：开源模型</span><span data-en="">Term: Open-weight model</span></a></li><li><a href="https://learn.specul.com/term/%E9%A2%84%E8%A7%88%E7%89%88%E4%B8%8E%E6%AD%A3%E5%BC%8F%E7%89%88/"><span data-zh="">词条：预览版与正式版</span><span data-en="">Term: Preview versus release</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/" rel="noopener"><span data-zh="">arXiv.org（学术源入口）</span><span data-en="">arXiv.org</span></a><small>arXiv · 官方文档</small></li><li><a href="https://arena.lmsys.org/" rel="noopener"><span data-zh="">LMSYS Chatbot Arena（榜单源参考）</span><span data-en="">LMSYS Chatbot Arena</span></a><small>LMSYS · 官方文档</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../reading-and-building-benchmarks/"><span>← Previous</span><b>Reading and building benchmarks: not being misled by leaderboards</b></a>
-    <a class="next" href="../multimodal-models-in-practice/"><span>Next →</span><b>Multimodal models in practice: how images, text, and audio enter models</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">会建信息源：四层体系（一手/学术/榜单/二手）按可信度分层，注意力预算 20/30/30/20。</span><span data-en="">Build information sources: the four-layer system (primary/academic/leaderboard/secondary) stratified by credibility, attention budget 20/30/30/20.</span></li><li><span data-zh="">懂交叉验证：单一来源不轻信——重大声称至少两源一致才采信，媒体转述要回查一手。</span><span data-en="">Know cross-validation: do not trust a single source — major claims need at least two agreeing sources; media retellings must be traced back to primary sources.</span></li><li><span data-zh="">会取舍：追范式级变化与领域突破，不追 1-2 分噪声与营销叙事——48 小时响应四阶段决策。</span><span data-en="">Choose wisely: track paradigm shifts and domain breakthroughs, not 1-2 point noise or marketing narratives — the 48-hour response flow in four stages for decisions.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E7%9F%A5%E8%AF%86%E6%88%AA%E6%AD%A2/" rel="noopener"><span data-zh="">知识截止</span><span data-en="">Knowledge cutoff</span></a><small><span data-zh="">模型训练数据的时间边界——追前沿要知道模型知识边界在哪。</span><span data-en="">The time boundary of model training data — tracking the frontier means knowing where the model knowledge boundary lies.</span></small></li><li><a href="https://learn.specul.com/term/%E6%A8%A1%E5%9E%8B%E5%8D%A1/" rel="noopener"><span data-zh="">模型卡</span><span data-en="">Model card</span></a><small><span data-zh="">模型的说明书：用途、实测表现、已知短板——读一手公告的重要组成。</span><span data-en="">The manual of a model: uses, measured performance, known shortcomings — an important part of reading primary announcements.</span></small></li><li><a href="https://learn.specul.com/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/" rel="noopener"><span data-zh="">开源模型</span><span data-en="">Open-weight model</span></a><small><span data-zh="">权重公开可下载自跑——开源发布是追前沿的重要信号源。</span><span data-en="">Weights public and downloadable for self-running — open releases are an important signal source for tracking the frontier.</span></small></li><li><a href="https://learn.specul.com/term/%E9%A2%84%E8%A7%88%E7%89%88%E4%B8%8E%E6%AD%A3%E5%BC%8F%E7%89%88/" rel="noopener"><span data-zh="">预览版与正式版</span><span data-en="">Preview versus release</span></a><small><span data-zh="">Draft 不写成已生效——追前沿要分清预览与正式，预告不当事实。</span><span data-en="">Drafts are not written as effective — tracking the frontier means distinguishing preview from release; announcements are not facts.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">建立信息源</span><span data-en="">Building information sources</span></a><a href="#s1"><i>02</i><span data-zh="">信息源四层体系</span><span data-en="">The four-layer information source system</span></a><a href="#s2"><i>03</i><span data-zh="">动手：体系与响应流程</span><span data-en="">Hands-on: system and response flow</span></a><a href="#s3"><i>04</i><span data-zh="">交叉验证：两源一致才采信</span><span data-en="">Cross-validation: two sources agreeing before believing</span></a><a href="#s4"><i>05</i><span data-zh="">追什么不追什么</span><span data-en="">What to track and what not</span></a><a href="#s5"><i>06</i><span data-zh="">收束：结论与挂接</span><span data-en="">Wrap-up: conclusion and connections</span></a></div>
-      <button class="mark-btn" type="button" data-mark="C6">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A demo diagram: four-layer budget, four-source cross-validation, track and not-track, 48-hour four stages</p><code>Hands-on demo: four-layer system, cross-validation, 48-hour response — systematized operation</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> Cross-validation: two sources agreeing before believing</h2></header>
+<div class="ch-body"><p>Cross-validation: do not trust a single source. Four verification steps: ① check the official announcement for a technical report (is there primary evidence); ② check arXiv for a paper (is the method reproducible); ③ check leaderboards for third-party retesting (are scores independently confirmed); ④ check media for retelling consistency (do outlets agree). The belief standard: at least two sources agreeing plus primary evidence in hand. News with only media retelling and no primary evidence is a clue, not a fact. On cost dimension of cross-validation: not every message needs four-source checks — grade checks by impact: major releases affecting routes get full checks, daily updates get two-source quick checks, marginal messages get none. Verification cost matches impact scope. On reverse application of cross-validation: your own claims must also withstand cross-validation — when a team externally claims our model beats a benchmark, it must also prepare a technical report and reproduction path. Do not do to others what you would not want done to you. On historical dimension of cross-validation: flip cases in the AI field (exaggerated releases later debunked) show cross-validation is not doubting everything but preventing being harvested — rational skepticism is the core of information literacy.</p><p>See also the L6-06 hallucination: the hallucination lesson covers fake citations being a hallucination signal — cross-validation is the hallucination defense against fake news: fabricated releases cannot withstand multi-source checks. Multi-source checking is the fact-checking of the information world. Explanation that multi-source checking is the fact-checking of the information world: the four fact-checking steps (check origin/consistency/evidence/interests) are the four-layer checks in the information source system — checking thinking and information systems are isomorphic. A landing exercise: pick the thing in your work most like this lesson scenario and walk the lesson steps once — walking through means the method is mastered; where you get stuck is your next gap to fill.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A verification diagram: official report / arXiv paper / leaderboard retest / media consistency four checks</p><code>Belief standard: two sources plus primary evidence — retelling only is a clue, not a fact</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> What to track and what not</h2></header>
+<div class="ch-body"><p>What to track and what not: track two types — ① paradigm-level changes (new architectures/new training methods, affecting technology routes); ② domain breakthroughs relevant to your tasks (directly affecting products). Do not track two types — ① leaderboard updates with 1-2 point score fluctuations (noise is not signal, as the C5 saturation lesson proved); ② marketing-driven releases (shocking launches without technical details; narrative is not capability). The trade-off in one sentence: track what affects routes, track what affects products, drop the rest. On dynamic dimension of the trade-off criteria: criteria change with role — researchers track paradigms (architecture papers first), product managers track domains (application releases first), engineers track tools (open models first). Role positioning decides what to track. On time dimension of the trade-off criteria: the rhythm of frontier tracking changes with project stage — track more during selection (compare candidates), track less during development (focus on delivery), track by alerts during operations (only watch anomalies). Rhythm follows stage. On quantification dimension of the trade-off criteria: track value can be scored — impact scope (route/product/none) times credibility (high/medium/low) equals track value. High track value is tracked, low is dropped; trade-offs move from intuition to formula.</p><p>The connection with the L5-10 design exercise: the design exercise covers budget determining scale — attention is also a budget: fixed time daily (e.g., 30 minutes morning and evening), fixed sources (subscriptions), fixed actions (recording plus verification). Budgeting makes attention controllable. Instance of budgeting making attention controllable: 30 minutes morning and evening scrolling system sources, deep-reading only major releases, skimming and archiving the rest — time-boxing keeps frontier tracking from eating work time. Three-question wrap-up: what problem does this lesson solve, what is the core method, in which scenario is it used — answering all three means solid learning; failing means revisiting the matching act.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A trade-off diagram: track paradigms and domain breakthroughs / not noise and marketing — track what affects routes and products</p><code>Trade-off in one sentence: track what affects routes, track what affects products, drop the rest</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: conclusion and connections</h2></header>
+<div class="ch-body"><p>Conclusion: tracking the frontier = four-layer information sources (primary/academic/leaderboard/secondary, budget 20/30/30/20) plus cross-validation (two sources agreeing plus primary evidence) plus trade-off criteria (track paradigms and domains, not noise and marketing) plus building checklist (define sources/budget/record/verify/review) plus 48-hour response (collect/trial/evaluate/decide). Information sources are a system, not random scrolling — systematized frontier tracking makes information overload no longer scary. The deep value of the conclusion: the information source system turns frontier tracking from anxiety-driven to system-driven — sources to check, budget to control, criteria to trade off, flow to respond. Systematization is the survival skill of the information age. The conclusion also has a wrap-up reminder: the ultimate value of the information source system is judgment — sources are input, system is pipeline, judgment is output. However good the pipeline, the output judgment is still made by humans: the system amplifies judgment, it does not replace it. The conclusion also has a prospect dimension: the next stop of the information source system is personalizedpush — automatic filtering by your role (research/product/engineering) and tasks. Tools will understand you better, but the responsibility of source grading and verification always lies with humans.</p><p>Connections: the L5-18 information sources lesson (main-line perspective), the L5-17 paper-reading lesson (academic source reading), the C5 benchmark lesson (leaderboard source interpretation). The next lesson C7 multimodal model practice: how images, text, and audio enter models. On the connections: string C6 with the C5 evaluation lesson — C6 teaches you to discover new benchmarks (information sources), C5 teaches you to judge benchmark credibility (three questions); discovery and judgment close the loop, benchmark knowledge is complete only together. On benchmark knowledge being complete: add three benchmarks (leaderboard sources) in your field to an observation list, and re-evaluate their credibility with the C5 three questions quarterly.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A conclusion diagram: four-layer system plus cross-validation plus trade-offs plus checklist plus 48-hour response</p><code>Conclusion: systematized tracking makes overload no longer scary; connection C7 multimodal</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Tracking the frontier means scrolling media and self-media every day.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Secondary interpretations have the lowest credibility (budget only 20%) — the main battlefield of frontier tracking is primary announcements and academic sources (budget 50%). Random scrolling is consumption; systematization is investment: define sources, budget, record, verify, review.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× If media says a model broke records, it is true.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. Media retellings may distort (headline chasing/out of context/interest conflicts) — four cross-validation steps: official technical report, arXiv paper, third-party leaderboard retest, multi-outlet consistency. Two sources plus primary evidence before believing.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Every new release must be followed — falling behind means being done.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No need. What to track needs criteria: only paradigm-level changes and domain breakthroughs (affecting routes and products); 1-2 point leaderboard fluctuations and marketing releases are not tracked (noise and narrative). Tracking everything equals tracking nothing: attention is a scarce budget.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>四层信息源：一手公告（20%）/ 学术源（30%）/ 榜单源（30%）/ 二手解读（20%）——越可信的源花越多注意力。</li><li>交叉验证：官方报告 + arXiv 论文 + 榜单复测 + 媒体一致性四查——两源一致加一手证据才采信，转述当线索。</li><li>取舍与响应：追范式与领域突破、不追噪声与营销；48 小时四阶段（收集/试用/评测/决策）+ 建设清单五件。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%9F%A5%E8%AF%86%E6%88%AA%E6%AD%A2/">Term: Knowledge cutoff</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E5%8D%A1/">Term: Model card</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/">Term: Open-weight model</a></li><li><a href="https://learn.specul.com/en/term/%E9%A2%84%E8%A7%88%E7%89%88%E4%B8%8E%E6%AD%A3%E5%BC%8F%E7%89%88/">Term: Preview versus release</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/" rel="noopener">arXiv.org</a><small>arXiv · 官方文档</small></li><li><a href="https://arena.lmsys.org/" rel="noopener">LMSYS Chatbot Arena</a><small>LMSYS · 官方文档</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/reading-and-building-benchmarks/"><span>← 上一课</span><b>评测基准怎么读怎么造：不被榜单带偏</b></a>
+<a class="next" href="/en/course/multimodal-models-in-practice/"><span>下一课 →</span><b>多模态模型实战：图文音怎么进模型</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Build information sources: the four-layer system (primary/academic/leaderboard/secondary) stratified by credibility, attention budget 20/30/30/20.</li><li>Know cross-validation: do not trust a single source — major claims need at least two agreeing sources; media retellings must be traced back to primary sources.</li><li>Choose wisely: track paradigm shifts and domain breakthroughs, not 1-2 point noise or marketing narratives — the 48-hour response flow in four stages for decisions.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E7%9F%A5%E8%AF%86%E6%88%AA%E6%AD%A2/" rel="noopener">Knowledge cutoff</a><small>The time boundary of model training data — tracking the frontier means knowing where the model knowledge boundary lies.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E5%8D%A1/" rel="noopener">Model card</a><small>The manual of a model: uses, measured performance, known shortcomings — an important part of reading primary announcements.</small></li><li><a href="https://learn.specul.com/en/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/" rel="noopener">Open-weight model</a><small>Weights public and downloadable for self-running — open releases are an important signal source for tracking the frontier.</small></li><li><a href="https://learn.specul.com/en/term/%E9%A2%84%E8%A7%88%E7%89%88%E4%B8%8E%E6%AD%A3%E5%BC%8F%E7%89%88/" rel="noopener">Preview versus release</a><small>Drafts are not written as effective — tracking the frontier means distinguishing preview from release; announcements are not facts.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Building information sources</a><a href="#s1"><i>02</i>The four-layer information source system</a><a href="#s2"><i>03</i>Hands-on: system and response flow</a><a href="#s3"><i>04</i>Cross-validation: two sources agreeing before believing</a><a href="#s4"><i>05</i>What to track and what not</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
+<button class="mark-btn" data-mark="C6" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -417,18 +406,17 @@ print(&quot;  要点：48 小时四阶段——收集、试用、评测、决策
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

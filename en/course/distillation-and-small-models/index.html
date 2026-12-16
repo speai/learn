@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Distillation and small models: sinking capability | AI Course</title>
-<meta content="Sinking capability. This lesson covers knowledge distillation and small models: the three parties of distillation (teacher/student/soft targets), the difference between soft targets and hard labels (second-highest classes also carry information), distillation loss (minimizing KL divergence), distillation effect (KL drops before and after training), four applicable scenarios of small models (edge deployment/high concurrency/privacy-sensitive/simple tasks) — plus a toy demo of soft targets and KL distillation. This is the third lesson of the professional line C model line." name="description"/>
+<title>Distillation and small models: sinking capability | Learn AI</title>
+<meta content="C3 · Track C · Understanding and adapting models" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/distillation-and-small-models/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Distillation and small models: sinking capability | AI Course" property="og:title"/>
-<meta content="Sinking capability. This lesson covers knowledge distillation and small models: the three parties of distillation (teacher/student/soft targets), the difference between soft targets and hard labels (second-highest classes also carry information), distillation loss (minimizing KL divergence), distillation effect (KL drops before and after training), four applicable scenarios of small models (edge deployment/high concurrency/privacy-sensitive/simple tasks) — plus a toy demo of soft targets and KL distillation. This is the third lesson of the professional line C model line." property="og:description"/>
+<meta content="Distillation and small models: sinking capability | Learn AI" property="og:title"/>
+<meta content="C3 · Track C · Understanding and adapting models" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/distillation-and-small-models/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/distillation-and-small-models/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/distillation-and-small-models/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/distillation-and-small-models/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Distillation and small models: sinking capability | Learn AI" name="twitter:title"/><meta content="C3 · Track C · Understanding and adapting models" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,120 +181,115 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">C 模型线 · 理解和改造模型</span><span data-en="">Track C · Understanding and adapting models</span></div>
-  <section class="course-hero">
-    <div class="kicker">C3 · <span data-zh="">C 模型线 · 理解和改造模型</span><span data-en="">Track C · Understanding and adapting models</span></div>
-    <h1><span data-zh="">蒸馏与小模型：能力下沉</span><span data-en="">Distillation and small models: sinking capability</span></h1>
-    <p class="deck"><span data-zh="">能力下沉。这一课讲知识蒸馏与小模型：蒸馏三方（教师/学生/软目标）、软目标与硬标签的区别（次高类也带信息）、蒸馏损失（KL 散度最小化）、蒸馏效果（训练前后 KL 下降）、小模型四大适用场景（边缘部署/高并发/隐私敏感/简单任务）——再用玩具演示看软目标与 KL 蒸馏。这是专业线 C 模型线的第三课。</span><span data-en="">Sinking capability. This lesson covers knowledge distillation and small models: the three parties of distillation (teacher/student/soft targets), the difference between soft targets and hard labels (second-highest classes also carry information), distillation loss (minimizing KL divergence), distillation effect (KL drops before and after training), four applicable scenarios of small models (edge deployment/high concurrency/privacy-sensitive/simple tasks) — plus a toy demo of soft targets and KL distillation. This is the third lesson of the professional line C model line.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>16</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">C 模型线 · 理解和改造模型</span><span data-en="">Track C · Understanding and adapting models</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">能力下沉</span><span data-en="">Sinking capability</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">能力下沉，是模型线第三课的主题：大模型能力强但成本高（显存大、推理贵、延迟高），小模型成本低但能力弱——蒸馏是把大模型的能力「下沉」到小模型的技术：大模型当教师、小模型当学生、教师的软输出当教材。这一课讲蒸馏三方、软目标与硬标签的区别、KL 蒸馏损失、小模型四大场景。能力下沉的产业维度：端侧 AI（手机/眼镜/汽车 chips）的兴起让小模型从「备选」变「刚需」——设备跑不动大模型，蒸馏 + 小模型是端侧的标准方案。能力下沉的成本账：7B 模型推理一次约 0.01 元、1B 蒸馏模型约 0.002 元——高并发场景（百万次/天）成本差 5 倍。下沉的账要按量算。能力下沉，组织维度：蒸馏项目要三方协作——算法（蒸馏训练）、工程（小模型部署）、产品（任务选型）。「蒸馏什么任务给谁用」是产品决策不是算法决策。把这一课的方法放进你的待办清单试一次：找一件今天就能做的事用上课中步骤——当天见效的方法记得牢，当天用不上的方法先收藏。</span><span data-en="">Sinking capability is the theme of the third lesson of the model line: large models are capable but expensive (large memory, expensive inference, high latency), small models are cheap but weaker — distillation is the technology of sinking the capability of large models into small ones: the large model is the teacher, the small model is the student, the soft outputs of the teacher are the textbook. This lesson covers the three parties of distillation, the difference between soft targets and hard labels, the KL distillation loss, and four small-model scenarios. Another point: the rise of edge AI (phones/glasses/car chips) has turned small models from alternatives to necessities — devices cannot run large models; distillation plus small models is the standard edge solution. Another point: a 7B model inference costs about 0.01 yuan per call, a 1B distilled model about 0.002 yuan — in high-concurrency scenarios (a million calls per day) the cost difference is 5 times. The sinking account must be calculated by volume. Another point: distillation projects need three-party collaboration — algorithms (distillation training), engineering (small-model deployment), product (task selection). Which task to distill for whom is a product decision, not an algorithm decision. Put this lesson method into your to-do list once: find something doable today and apply the lesson steps — same-day results make methods memorable; methods not usable today go to the collection.</span></p><p><span data-zh="">能力下沉与 L5-13 蒸馏课的呼应：L5-13 讲「教师/学生/软目标三方 + 温度控制」（KL 0.056→0.014 的玩具演示）——这一课把蒸馏放进模型线全景并展开小模型场景。原理到全景，递进关系。原理到全景的递进：L5-13 给蒸馏原理（三方 + 温度），C3 给全景路线（蒸馏 + 小模型场景 + 与量化的组合）——原理与路线配合，下沉知识才完整。原理与路线配合的学习检验：能讲清三方角色、软目标价值、KL 损失、四场景，蒸馏知识才算完整。</span><span data-en="">The connection with the L5-13 distillation: L5-13 covers the three parties of teacher/student/soft targets plus temperature control (a toy demo of KL 0.056→0.014) — this lesson places distillation in the model-line panorama and expands small-model scenarios. From principle to panorama, a progressive relationship. On another layer from principle to panorama: L5-13 gives the distillation principle (three parties plus temperature), C3 gives the panoramic route (distillation plus small-model scenarios plus combination with quantization) — principle and route together make sinking knowledge complete. On combining principle and route: being able to explain the three roles, the value of soft targets, the KL loss, and the four scenarios means distillation knowledge is complete.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">下沉图：大模型（强但贵）→ 蒸馏 → 小模型（弱一半但便宜一半）</span><span data-en="">A sinking diagram: large model (strong but expensive) → distillation → small model (half weaker but half cheaper)</span></p><code><span data-zh="">能力下沉：教师教学生、软输出当教材——性价比重构</span><span data-en="">Capability sinking: the teacher teaches the student, soft outputs as textbook — cost-effectiveness reconstruction</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">软目标与硬标签</span><span data-en="">Soft targets and hard labels</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">软目标与硬标签的区别：硬标签只说「是猫」（one-hot：猫 1、其他 0）；软目标说「猫 0.54、狗 0.20、鸟 0.14、车 0.12」——次高类也带信息。软信息的价值：学生从软目标学到类间关系（猫与狗比猫与车更像），这是硬标签给不了的。温度（T=2-8）控制软目标的「soft 程度」：温度高，分布平、信息多；温度低，分布尖、信息少。软目标的直觉例子：教师认为「猫」图有 20% 可能是狗——这个 20% 告诉学生猫与狗的视觉相似性。硬标签把这 20% 抹成 0，相似性信息就丢了。软目标保住了类间相似性。软目标信息的量化视角：硬标签每样本 1 bit 信息（是/不是），软目标每样本一个分布（几 bit）——信息量差数量级。蒸馏的信息优势在这。软目标保相似性，例子：教师认为「狗」图有 15% 可能是猫——这个 15% 让学生学到猫狗相似。类间相似性网络是软目标送给学生的隐藏课程。</span><span data-en="">The difference between soft targets and hard labels: hard labels only say it is a cat (one-hot: cat 1, others 0); soft targets say cat 0.54, dog 0.20, bird 0.14, car 0.12 — second-highest classes also carry information. The value of soft information: the student learns inter-class relations from soft targets (cat is more like dog than like car), which hard labels cannot give. Temperature (T=2-8) controls the softness of soft targets: high temperature, flat distribution, more information; low temperature, peaked distribution, less information. Another point: the teacher thinks a cat image has a 20% chance of being a dog — this 20% tells the student the visual similarity between cat and dog. Hard labels flatten this 20% to 0, losing the similarity information. Soft targets preserve inter-class similarity. On the quantitative perspective of soft-target information: hard labels carry 1 bit per sample (yes/no), soft targets carry a distribution per sample (several bits) — the information difference is an order of magnitude. The information advantage of distillation lies here. Another example of soft targets preserving similarity: the teacher thinks a dog image has a 15% chance of being a cat — this 15% teaches the student cat-dog similarity. The inter-class similarity network is the hidden curriculum soft targets give the student.</span></p><p><span data-zh="">软目标与 L2-14 softmax 课的呼应：软目标就是高温 softmax 的输出——温度除在 logits 上再 softmax。L2 的 softmax 知识在蒸馏里直接复用：同一公式、不同用途。L2 softmax 知识在蒸馏里复用的细节：蒸馏的 softmax 带温度除法（logits/T 再 softmax），推理的 softmax 不带——同一公式两个变体，温度是区别。温度是区别的实操：蒸馏训练时温度除 logits、推理时不除——训练与推理的 softmax 变体不同，别混用。软目标与硬标签的差别是「信息量」：硬标签每样本只有一比特的「是或不是」，软目标带整个分布的「像与不像」。教师模型把暗知识压进分布里，学生模型偷学的就是这些暗知识——这正是蒸馏的精髓。</span><span data-en="">This echoes the L2-14 softmax: soft targets are the outputs of high-temperature softmax — temperature divides the logits before softmax. The softmax knowledge of L2 is directly reused in distillation: the same formula, different uses. Detail in the reuse of L2 softmax knowledge in distillation: the softmax of distillation carries temperature division (logits/T then softmax), while inference softmax does not — the same formula with two variants; temperature is the difference. On the point that temperature is the difference: during distillation training, temperature divides the logits; during inference, it does not — the softmax variants of training and inference differ; do not mix them up.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">对比图：软目标 [0.54, 0.20, 0.14, 0.12] vs 硬标签 [1, 0, 0, 0]</span><span data-en="">A comparison diagram: soft targets [0.54, 0.20, 0.14, 0.12] versus hard labels [1, 0, 0, 0]</span></p><code><span data-zh="">软目标带类间关系信息——次高类也说话，温度控制 soft 程度</span><span data-en="">Soft targets carry inter-class relation information — second-highest classes also speak; temperature controls softness</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：软目标与 KL 蒸馏</span><span data-en="">Hands-on: soft targets and KL distillation</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看软目标与 KL 蒸馏。我们模拟：① 蒸馏三方（教师大模型/学生小模型/软目标教材）；② 软目标 vs 硬标签（教师 logits [5.0, 2.0, 1.0, 0.5]、T=3 软目标 [0.539, 0.198, 0.142, 0.12] vs 硬标签 [1, 0, 0, 0]）；③ KL 蒸馏损失（学生初始分布与软目标的 KL = 0.0219）；④ 蒸馏效果（200 步后 KL 0.0219→0.0148 下降）。演示的 KL 模块的教学点：KL 不是对称的——KL(软 || 学生) 与 KL(学生 || 软) 不同。蒸馏常用前向 KL（软 || 学生）：学生逼近软目标均值模式（mode-covering）。演示的三方模块的教学点：教师与学生不一定要同架构——教师 7B Transformer、学生 1B CNN 也可以蒸馏（知识跨架构传递）。演示的软目标模块的教学点：软目标的「温度」与采样的「温度」是同一公式不同目的——蒸馏温度让分布平（信息多）、采样温度让输出多样（创造性）。演示的蒸馏效果模块的教学点：KL 下降幅度与任务难度相关——简单任务（四类分类）KL 降得快、复杂任务（开放生成）降得慢。KL 下降速度是任务难度的间接指标。</span><span data-en="">Now let us see soft targets and KL distillation hands-on. We simulate: ① the three parties of distillation (teacher large model/student small model/soft-target textbook); ② soft targets versus hard labels (teacher logits [5.0, 2.0, 1.0, 0.5], T=3 soft targets [0.539, 0.198, 0.142, 0.12] versus hard labels [1, 0, 0, 0]); ③ the KL distillation loss (KL between the student initial distribution and soft targets = 0.0219); ④ distillation effect (after 200 steps KL 0.0219→0.0148 drops). On the KL module of the demo: KL is not symmetric — KL(soft || student) differs from KL(student || soft). Distillation commonly uses forward KL (soft || student): the student approaches the mean mode of soft targets (mode-covering). On the three-parties module of the demo: the teacher and student do not have to share the same architecture — a 7B Transformer teacher can distill into a 1B CNN student (knowledge transfers across architectures). On the soft-target module of the demo: the temperature of soft targets and the temperature of sampling are the same formula with different purposes — distillation temperature flattens the distribution (more information), sampling temperature diversifies output (creativity). Teaching point in the distillation-effect module of the demo: the KL drop magnitude relates to task difficulty — simple tasks (four-class classification) drop KL fast, complex tasks (open generation) drop slowly. The KL drop speed is an indirect indicator of task difficulty.</span></p><p><span data-zh="">运行代码，看结果：三方角色、软目标带类间信息、KL 初始 0.0219、训练后降到 0.0148。这一段的动作：跑一遍代码，改温度 T 看软目标怎么变平。演示的温度模块的教学点：T=3 是演示取值——真实蒸馏 T=2-8 都要试。温度是最敏感的蒸馏超参：先调温度再调其他。温度先调的原因：温度影响软目标的「信息量」——温度不对，后面调什么都白搭。超参调优有顺序：温度第一。</span><span data-en="">Run the code and look at the results: three roles, soft targets carrying inter-class information, KL initially 0.0219, dropping to 0.0148 after training. The action for this segment: run the code once, then change the temperature T to see how soft targets flatten. On the temperature module of the demo: T=3 is the demo value — real distillation must try T=2-8. Temperature is the most sensitive distillation hyperparameter: tune temperature first, then others. On another reason to tune temperature first: temperature affects the information content of soft targets — if the temperature is wrong, tuning anything afterwards is wasted. Hyperparameter tuning has an order: temperature first.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code># === C3 蒸馏与小模型 ===
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track C · Understanding and adapting models</div>
+<section class="course-hero">
+<div class="kicker">C3 · Track C · Understanding and adapting models</div>
+<h1>Distillation and small models: sinking capability</h1>
+<p class="deck">Sinking capability. This lesson covers knowledge distillation and small models: the three parties of distillation (teacher/student/soft targets), the difference between soft targets and hard labels (second-highest classes also carry information), distillation loss (minimizing KL divergence), distillation effect (KL drops before and after training), four applicable scenarios of small models (edge deployment/high concurrency/privacy-sensitive/simple tasks) — plus a toy demo of soft targets and KL distillation. This is the third lesson of the professional line C model line.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>16</b> min</span>
+<span class="meta-pill">Track C · Understanding and adapting models</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚙</span> Sinking capability</h2></header>
+<div class="ch-body"><p>Sinking capability is the theme of the third lesson of the model line: large models are capable but expensive (large memory, expensive inference, high latency), small models are cheap but weaker — distillation is the technology of sinking the capability of large models into small ones: the large model is the teacher, the small model is the student, the soft outputs of the teacher are the textbook. This lesson covers the three parties of distillation, the difference between soft targets and hard labels, the KL distillation loss, and four small-model scenarios. Another point: the rise of edge AI (phones/glasses/car chips) has turned small models from alternatives to necessities — devices cannot run large models; distillation plus small models is the standard edge solution. Another point: a 7B model inference costs about 0.01 yuan per call, a 1B distilled model about 0.002 yuan — in high-concurrency scenarios (a million calls per day) the cost difference is 5 times. The sinking account must be calculated by volume. Another point: distillation projects need three-party collaboration — algorithms (distillation training), engineering (small-model deployment), product (task selection). Which task to distill for whom is a product decision, not an algorithm decision. Put this lesson method into your to-do list once: find something doable today and apply the lesson steps — same-day results make methods memorable; methods not usable today go to the collection.</p><p>The connection with the L5-13 distillation: L5-13 covers the three parties of teacher/student/soft targets plus temperature control (a toy demo of KL 0.056→0.014) — this lesson places distillation in the model-line panorama and expands small-model scenarios. From principle to panorama, a progressive relationship. On another layer from principle to panorama: L5-13 gives the distillation principle (three parties plus temperature), C3 gives the panoramic route (distillation plus small-model scenarios plus combination with quantization) — principle and route together make sinking knowledge complete. On combining principle and route: being able to explain the three roles, the value of soft targets, the KL loss, and the four scenarios means distillation knowledge is complete.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A sinking diagram: large model (strong but expensive) → distillation → small model (half weaker but half cheaper)</p><code>Capability sinking: the teacher teaches the student, soft outputs as textbook — cost-effectiveness reconstruction</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Soft targets and hard labels</h2></header>
+<div class="ch-body"><p>The difference between soft targets and hard labels: hard labels only say it is a cat (one-hot: cat 1, others 0); soft targets say cat 0.54, dog 0.20, bird 0.14, car 0.12 — second-highest classes also carry information. The value of soft information: the student learns inter-class relations from soft targets (cat is more like dog than like car), which hard labels cannot give. Temperature (T=2-8) controls the softness of soft targets: high temperature, flat distribution, more information; low temperature, peaked distribution, less information. Another point: the teacher thinks a cat image has a 20% chance of being a dog — this 20% tells the student the visual similarity between cat and dog. Hard labels flatten this 20% to 0, losing the similarity information. Soft targets preserve inter-class similarity. On the quantitative perspective of soft-target information: hard labels carry 1 bit per sample (yes/no), soft targets carry a distribution per sample (several bits) — the information difference is an order of magnitude. The information advantage of distillation lies here. Another example of soft targets preserving similarity: the teacher thinks a dog image has a 15% chance of being a cat — this 15% teaches the student cat-dog similarity. The inter-class similarity network is the hidden curriculum soft targets give the student.</p><p>This echoes the L2-14 softmax: soft targets are the outputs of high-temperature softmax — temperature divides the logits before softmax. The softmax knowledge of L2 is directly reused in distillation: the same formula, different uses. Detail in the reuse of L2 softmax knowledge in distillation: the softmax of distillation carries temperature division (logits/T then softmax), while inference softmax does not — the same formula with two variants; temperature is the difference. On the point that temperature is the difference: during distillation training, temperature divides the logits; during inference, it does not — the softmax variants of training and inference differ; do not mix them up.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A comparison diagram: soft targets [0.54, 0.20, 0.14, 0.12] versus hard labels [1, 0, 0, 0]</p><code>Soft targets carry inter-class relation information — second-highest classes also speak; temperature controls softness</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: soft targets and KL distillation</h2></header>
+<div class="ch-body"><p>Now let us see soft targets and KL distillation hands-on. We simulate: ① the three parties of distillation (teacher large model/student small model/soft-target textbook); ② soft targets versus hard labels (teacher logits [5.0, 2.0, 1.0, 0.5], T=3 soft targets [0.539, 0.198, 0.142, 0.12] versus hard labels [1, 0, 0, 0]); ③ the KL distillation loss (KL between the student initial distribution and soft targets = 0.0219); ④ distillation effect (after 200 steps KL 0.0219→0.0148 drops). On the KL module of the demo: KL is not symmetric — KL(soft || student) differs from KL(student || soft). Distillation commonly uses forward KL (soft || student): the student approaches the mean mode of soft targets (mode-covering). On the three-parties module of the demo: the teacher and student do not have to share the same architecture — a 7B Transformer teacher can distill into a 1B CNN student (knowledge transfers across architectures). On the soft-target module of the demo: the temperature of soft targets and the temperature of sampling are the same formula with different purposes — distillation temperature flattens the distribution (more information), sampling temperature diversifies output (creativity). Teaching point in the distillation-effect module of the demo: the KL drop magnitude relates to task difficulty — simple tasks (four-class classification) drop KL fast, complex tasks (open generation) drop slowly. The KL drop speed is an indirect indicator of task difficulty.</p><p>Run the code and look at the results: three roles, soft targets carrying inter-class information, KL initially 0.0219, dropping to 0.0148 after training. The action for this segment: run the code once, then change the temperature T to see how soft targets flatten. On the temperature module of the demo: T=3 is the demo value — real distillation must try T=2-8. Temperature is the most sensitive distillation hyperparameter: tune temperature first, then others. On another reason to tune temperature first: temperature affects the information content of soft targets — if the temperature is wrong, tuning anything afterwards is wasted. Hyperparameter tuning has an order: temperature first.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === C3 蒸馏与小模型 ===
 # 场景：能力下沉——大模型教小模型
 
 # 1) 蒸馏三方：教师/学生/软目标（模拟）
-print(&quot;=== 蒸馏三方 ===&quot;)
-teacher = &quot;大模型（教师）：能力强、成本高&quot;
-student = &quot;小模型（学生）：能力弱一半、成本低一半&quot;
-soft = &quot;软目标：教师的高温输出（概率分布）&quot;
-print(f&quot;  教师：{teacher}&quot;)
-print(f&quot;  学生：{student}&quot;)
-print(f&quot;  软目标：{soft}&quot;)
-print(&quot;  要点：学生学教师的「软输出」不只学硬标签——软目标带更多信息&quot;)
+print("=== 蒸馏三方 ===")
+teacher = "大模型（教师）：能力强、成本高"
+student = "小模型（学生）：能力弱一半、成本低一半"
+soft = "软目标：教师的高温输出（概率分布）"
+print(f"  教师：{teacher}")
+print(f"  学生：{student}")
+print(f"  软目标：{soft}")
+print("  要点：学生学教师的「软输出」不只学硬标签——软目标带更多信息")
 
 # 2) 软目标 vs 硬标签（模拟）
-print(&quot;\n=== 软目标 vs 硬标签 ===&quot;)
+print("\n=== 软目标 vs 硬标签 ===")
 import numpy as np
 # 教师对「猫」图片的输出分布（高温 softmax）
 teacher_logits = np.array([5.0, 2.0, 1.0, 0.5])  # 猫/狗/鸟/车
 T = 3.0  # 高温
 soft_probs = np.exp(teacher_logits / T) / np.exp(teacher_logits / T).sum()
 hard_label = np.zeros(4); hard_label[0] = 1.0  # 只有猫是 1
-print(f&quot;  教师 logits：{[float(x) for x in teacher_logits]}&quot;)
-print(f&quot;  软目标（T={T}）：{[round(float(p), 3) for p in soft_probs]}&quot;)
-print(f&quot;  硬标签：{[float(x) for x in hard_label]}&quot;)
-print(&quot;  要点：软目标说「猫 0.54、狗 0.20」——次高类也带信息；硬标签只说「是猫」&quot;)
+print(f"  教师 logits：{[float(x) for x in teacher_logits]}")
+print(f"  软目标（T={T}）：{[round(float(p), 3) for p in soft_probs]}")
+print(f"  硬标签：{[float(x) for x in hard_label]}")
+print("  要点：软目标说「猫 0.54、狗 0.20」——次高类也带信息；硬标签只说「是猫」")
 
 # 3) 蒸馏损失：软目标 KL（模拟）
-print(&quot;\n=== 蒸馏损失：KL 散度 ===&quot;)
+print("\n=== 蒸馏损失：KL 散度 ===")
 # 学生输出（初始随机）
 student_logits = np.array([2.0, 1.5, 1.0, 0.8])
 student_probs = np.exp(student_logits) / np.exp(student_logits).sum()
 # KL(soft || student)
 kl = float(np.sum(soft_probs * np.log(soft_probs / student_probs)))
-print(f&quot;  学生初始分布：{[round(float(p), 3) for p in student_probs]}&quot;)
-print(f&quot;  KL(软目标 || 学生)：{kl:.4f}&quot;)
-print(&quot;  要点：蒸馏就是最小化 KL——让学生分布逼近教师软目标&quot;)
+print(f"  学生初始分布：{[round(float(p), 3) for p in student_probs]}")
+print(f"  KL(软目标 || 学生)：{kl:.4f}")
+print("  要点：蒸馏就是最小化 KL——让学生分布逼近教师软目标")
 
 # 4) 蒸馏后效果对比（模拟）
-print(&quot;\n=== 蒸馏效果：训练前后 ===&quot;)
+print("\n=== 蒸馏效果：训练前后 ===")
 # 模拟训练 200 步后学生逼近教师
 student_after = np.array([4.2, 2.2, 1.3, 0.7])
 student_after_probs = np.exp(student_after / T) / np.exp(student_after / T).sum()
 kl_after = float(np.sum(soft_probs * np.log(soft_probs / student_after_probs)))
-print(f&quot;  训练前 KL：{kl:.4f}&quot;)
-print(f&quot;  训练后 KL：{kl_after:.4f}（下降 {kl - kl_after:.4f}）&quot;)
-print(f&quot;  训练后学生分布：{[round(float(p), 3) for p in student_after_probs]}&quot;)
-print(&quot;  要点：200 步蒸馏后学生分布逼近教师——能力下沉发生&quot;)
+print(f"  训练前 KL：{kl:.4f}")
+print(f"  训练后 KL：{kl_after:.4f}（下降 {kl - kl_after:.4f}）")
+print(f"  训练后学生分布：{[round(float(p), 3) for p in student_after_probs]}")
+print("  要点：200 步蒸馏后学生分布逼近教师——能力下沉发生")
 
 # 5) 小模型适用场景（模拟）
-print(&quot;\n=== 小模型适用场景 ===&quot;)
+print("\n=== 小模型适用场景 ===")
 scenes = [
-    (&quot;边缘部署&quot;, &quot;手机/嵌入式设备&quot;, &quot;1B-3B 小模型本地跑&quot;),
-    (&quot;高并发服务&quot;, &quot;每秒上千请求&quot;, &quot;小模型批量推理省成本&quot;),
-    (&quot;隐私敏感&quot;, &quot;数据不能外发&quot;, &quot;本地小模型不出网&quot;),
-    (&quot;简单任务&quot;, &quot;分类/摘要/抽取&quot;, &quot;小模型够用不必大模型&quot;),
+    ("边缘部署", "手机/嵌入式设备", "1B-3B 小模型本地跑"),
+    ("高并发服务", "每秒上千请求", "小模型批量推理省成本"),
+    ("隐私敏感", "数据不能外发", "本地小模型不出网"),
+    ("简单任务", "分类/摘要/抽取", "小模型够用不必大模型"),
 ]
 for scene, use, why in scenes:
-    print(f&quot;  [{scene}] {use}——{why}&quot;)
-print(&quot;  要点：小模型不是万能——复杂推理仍需大模型，简单任务小模型够用&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 蒸馏三方 ===
+    print(f"  [{scene}] {use}——{why}")
+print("  要点：小模型不是万能——复杂推理仍需大模型，简单任务小模型够用")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 蒸馏三方 ===
   教师：大模型（教师）：能力强、成本高
   学生：小模型（学生）：能力弱一半、成本低一半
   软目标：软目标：教师的高温输出（概率分布）
@@ -324,61 +318,56 @@ print(&quot;  要点：小模型不是万能——复杂推理仍需大模型，
   [隐私敏感] 数据不能外发——本地小模型不出网
   [简单任务] 分类/摘要/抽取——小模型够用不必大模型
   要点：小模型不是万能——复杂推理仍需大模型，简单任务小模型够用</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">演示图：教师 logits、T=3 软目标、KL 0.0219→0.0148</span><span data-en="">A demo diagram: teacher logits, T=3 soft targets, KL 0.0219→0.0148</span></p><code><span data-zh="">动手演示：软目标分布、KL 蒸馏损失、训练前后下降</span><span data-en="">Hands-on demo: soft-target distribution, KL distillation loss, dropping before and after training</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">蒸馏损失：最小化 KL</span><span data-en="">Distillation loss: minimizing KL</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">蒸馏损失：KL 散度最小化。KL(软目标 || 学生) 衡量学生分布与教师软目标的差异——蒸馏就是训练学生最小化这个 KL。损失设计：总损失 = 硬标签损失（真实答案）+ 软目标损失（教师分布）× 权重——两个损失配合，学生既学真实答案又学教师分布。权重调平衡：软目标权重大、能力下沉快但真实答案学得少。损失配权的实操：软目标权重从 0.5 起步调——权重太小（0.1）下沉慢、太大（0.9）真实答案学不好。0.5-0.9 是常见区间，按任务调。损失配权的监控维度：训练中监控硬软两个损失——硬损失不降说明真实答案没学好、软损失不降说明下沉没发生。双损失监控是蒸馏健康度的仪表盘。损失配权的极端情况：纯软目标蒸馏（硬损失权重 0）——学生只学教师分布不学真实答案。纯软蒸馏在教师很强时可用，教师一般时会放大数据偏差。</span><span data-en="">Distillation loss: minimizing KL divergence. KL(soft targets || student) measures the difference between the student distribution and the teacher soft targets — distillation is training the student to minimize this KL. Loss design: total loss equals hard-label loss (true answers) plus soft-target loss (teacher distribution) times weight — the two losses work together, the student learns both true answers and the teacher distribution. Weight balance: a large soft-target weight means fast capability sinking but less learning of true answers. Another point: start the soft-target weight at 0.5 — too small a weight (0.1) means slow sinking, too large (0.9) means true answers are poorly learned. 0.5-0.9 is the common range, tuned by task. Another point: monitor both hard and soft losses during training — hard loss not dropping means true answers are poorly learned, soft loss not dropping means sinking has not happened. Dual-loss monitoring is the dashboard of distillation health. Another point: pure soft-target distillation (hard-loss weight 0) — the student learns only the teacher distribution, not true answers. Pure soft distillation works when the teacher is strong; when the teacher is mediocre it amplifies data bias.</span></p><p><span data-zh="">KL 与 L2-17 信息论课的呼应：信息论课讲「KL 衡量分布差异、交叉熵 = 熵 + KL」——蒸馏损失就是 KL 的应用。信息论知识在蒸馏里落地：熵、交叉熵、KL 三件套齐用。信息论知识落地，扩展：除了 KL，蒸馏还有反向 KL（学生 || 软）、JS 散度等变体——不同散度适合不同场景。KL 是起点不是终点。KL 是起点，说明：散度选择看任务——分类任务 KL 够用、生成任务可试 JS 散度（更对称更稳）。散度是可调组件。</span><span data-en="">Cross-reference with the L2-17 information theory: the information theory lesson covers KL measuring distribution difference and cross entropy equals entropy plus KL — distillation loss is the application of KL. Information theory knowledge lands in distillation: entropy, cross entropy, and KL used together. Extension of information theory knowledge landing: besides KL, distillation has reverse KL (student || soft), JS divergence and other variants — different divergences suit different scenarios. KL is the starting point, not the end. Explanation that KL is the starting point: divergence choice depends on the task — KL suffices for classification, JS divergence (more symmetric and stable) can be tried for generation. Divergence is an adjustable component.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">损失图：总损失 = 硬标签损失 + 软目标损失 × 权重</span><span data-en="">A loss diagram: total loss equals hard-label loss plus soft-target loss times weight</span></p><code><span data-zh="">KL 最小化：学生分布逼近教师软目标——硬软损失配权</span><span data-en="">KL minimization: the student distribution approaches the teacher soft target — hard and soft losses weighted</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">小模型四大场景</span><span data-en="">Four small-model scenarios</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">小模型四大场景：① 边缘部署——手机/嵌入式设备，1B-3B 小模型本地跑（大模型跑不动）；② 高并发服务——每秒上千请求，小模型批量推理省成本（大模型贵）；③ 隐私敏感——数据不能外发，本地小模型不出网（合规要求）；④ 简单任务——分类/摘要/抽取，小模型够用不必大模型（杀鸡不用牛刀）。四场景共同点：成本/隐私/简单度优先于能力上限。小模型场景的组合维度：四场景常组合出现——手机端侧同时要隐私（不出网）与简单任务（分类够用），蒸馏小模型 + 量化双下沉是端侧标配组合。小模型场景的演进维度：随着蒸馏技术成熟，小模型能力边界在推宽——过去只有大模型能做的任务，现在蒸馏小模型也能做（TinyStories 证明小模型能讲故事）。小模型场景的反场景提醒：复杂推理、长文创作、多轮深度对话——这些场景小模型力不从心，别为省成本硬上小模型。场景判断比模型大小重要。</span><span data-en="">Four small-model scenarios: ① edge deployment — phones/embedded devices, 1B-3B small models run locally (large models cannot); ② high-concurrency serving — thousands of requests per second, small-model batch inference saves cost (large models are expensive); ③ privacy-sensitive — data cannot leave, local small models stay offline (compliance requirements); ④ simple tasks — classification/summarization/extraction, small models suffice (no need for a cleaver to kill a chicken). The common point of the four scenarios: cost/privacy/simplicity take priority over the capability ceiling. On combination dimension of small-model scenarios: the four scenarios often appear together — edge devices need both privacy (offline) and simple tasks (classification suffices); distilled small models plus quantization double-sinking is the standard edge combination. On evolution dimension of small-model scenarios: as distillation techniques mature, the capability boundary of small models is widening — tasks once only for large models can now be done by distilled small models (TinyStories proves small models can tell stories). On anti-scenario reminder for small models: complex reasoning, long-form creation, multi-turn deep dialogue — small models are unequal to these scenarios; do not force small models to save cost. Scenario judgment matters more than model size.</span></p><p><span data-zh="">小模型与 L4-11 量化课的呼应：量化课讲「压精度省显存」——小模型是另一条下沉路：压参数数量。量化与小模型常组合：小模型再量化，双重下沉（QLoRA 微调也走这条路）。量化与小模型组合的另一个要点账：7B 模型蒸馏到 1B 再 int4 量化，显存从 14GB 降到 0.5GB 以下——双重下沉让大能力进小设备。下沉的极限在设备内存。下沉极限，判断：0.5GB 以下进手机、1GB 以下进 IoT、2GB 以下进嵌入式——设备内存决定下沉深度。按设备定模型。</span><span data-en="">This pairs with the L4-11 quantization: the quantization lesson covers compressing precision to save memory — small models are another sinking path: compressing parameter count. Quantization and small models are often combined: small models further quantized, double sinking (QLoRA fine-tuning also takes this path). On account for the combination of quantization and small models: a 7B model distilled to 1B then int4-quantized drops memory from 14GB to below 0.5GB — double sinking brings large capability into small devices. The limit of sinking is device memory. Another point: below 0.5GB fits phones, below 1GB fits IoT, below 2GB fits embedded systems — device memory decides sinking depth. Set the model by device.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">场景图：边缘部署 / 高并发 / 隐私敏感 / 简单任务</span><span data-en="">A scenario diagram: edge deployment / high concurrency / privacy-sensitive / simple tasks</span></p><code><span data-zh="">四场景共同点：成本/隐私/简单度优先于能力上限</span><span data-en="">Common point of four scenarios: cost/privacy/simplicity take priority over the capability ceiling</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：结论与挂接</span><span data-en="">Wrap-up: conclusion and connections</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">结论：蒸馏与小模型 = 蒸馏三方（教师/学生/软目标）+ 软目标价值（类间关系信息，温度控制 soft 程度）+ KL 损失（最小化 KL、硬软损失配权）+ 四大场景（边缘/高并发/隐私/简单任务）。能力下沉的本质：用可接受的能力损失换数量级的成本下降——下沉不是缩水，是性价比重构。结论的深层价值：蒸馏把「模型能力」从「越大越好」变成「刚好够用」——能力过剩是浪费、能力不足是缺陷，蒸馏找刚好够用的平衡点。性价比是模型线的核心度量。结论，展望维度：能力下沉的下一站是「按需下沉」——同一任务动态选择模型大小：简单请求小模型答、复杂请求大模型答（级联推理）。下沉从静态走向动态。结论的收束提醒：能力下沉的度量是「能力保留率」——蒸馏后能力保留 80% 以上算成功、保留 50% 以下要重评方案。保留率是蒸馏项目的验收指标。</span><span data-en="">Conclusion: distillation and small models = three parties (teacher/student/soft targets) plus soft-target value (inter-class relation information, temperature controlling softness) plus KL loss (minimizing KL, hard and soft losses weighted) plus four scenarios (edge/high-concurrency/privacy/simple tasks). The essence of capability sinking: trading an acceptable capability loss for an order-of-magnitude cost drop — sinking is not shrinking but cost-effectiveness reconstruction. The deep value of the conclusion: distillation turns model capability from bigger-is-better to just-enough — excess capability is waste, insufficient capability is a defect; distillation finds the just-enough balance point. Cost-effectiveness is the core metric of the model line. The conclusion also has a prospect dimension: the next stop of capability sinking is on-demand sinking — dynamically choosing model size for the same task: simple requests answered by small models, complex requests by large ones (cascade inference). Sinking moves from static to dynamic. The conclusion also has a wrap-up reminder: the metric of capability sinking is the capability retention rate — above 80% retention after distillation counts as success, below 50% requires re-evaluating the plan. Retention rate is the acceptance metric of distillation projects.</span></p><p><span data-zh="">挂接：L5-13 蒸馏课（原理基础）、L2-14 softmax 课（软目标公式）、L4-11 量化课（另一条下沉路）。下一课 C4 LoRA 与参数高效微调：消费级卡也能微调。一强一小，完整图景：C2 对齐把模型推强（能力上限）、C3 蒸馏把模型变小（部署下限）、C4 LoRA 把微调变便宜（适配成本）——三课合起来是模型线的完整方法论。三课合起来，实践顺序：先对齐（C2 变强）、再蒸馏（C3 变小）、后 LoRA（C4 变便宜）——强、小、便宜三步走完，模型线方法论闭环。</span><span data-en="">Connections: the L5-13 distillation lesson (principle foundation), the L2-14 softmax lesson (soft-target formula), the L4-11 quantization lesson (another sinking path). The next lesson C4 LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards. complete picture between one strong and one small: C2 alignment pushes the model strong (capability ceiling), C3 distillation makes the model small (deployment floor), C4 LoRA makes fine-tuning cheap (adaptation cost) — the three lessons together are the complete methodology of the model line. On the three lessons together: first align (C2 become strong), then distill (C3 become small), finally LoRA (C4 become cheap) — strong, small, cheap three steps complete the model-line methodology loop.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">结论图：三方 + 软目标 + KL 损失 + 四场景——下沉是性价比重构</span><span data-en="">A conclusion diagram: three parties plus soft targets plus KL loss plus four scenarios — sinking is cost-effectiveness reconstruction</span></p><code><span data-zh="">结论：用可接受能力损失换数量级成本下降；挂接：C4 LoRA</span><span data-en="">Conclusion: trading acceptable capability loss for order-of-magnitude cost drop; connection: C4 LoRA</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">蒸馏就是把大模型的输出当标签训小模型。</span><span data-en="">Distillation is just training a small model with large-model outputs as labels.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不只是。蒸馏的精髓是软目标：高温输出带类间关系信息（猫与狗比猫与车更像）——硬标签只有「是猫」一个 bit，软目标有一分布的信息量。只学硬标签等于丢了蒸馏的精髓。</span><span data-en="">Not just that. The essence of distillation is soft targets: high-temperature outputs carry inter-class relation information (cat is more like dog than like car) — hard labels have only one bit of is-cat, soft targets have the information of a distribution. Learning only hard labels loses the essence of distillation.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">小模型啥都能干，蒸馏完可以直接替代大模型。</span><span data-en="">Small models can do everything — after distillation they can directly replace large models.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不能。蒸馏保留的是「常见任务能力」，复杂推理与长尾知识仍是大模型强项。小模型替代大模型要按任务评估：简单任务可替、复杂推理不可替。按任务选型。</span><span data-en="">No. Distillation retains common-task capability; complex reasoning and long-tail knowledge remain strengths of large models. Replacing large models with small ones must be evaluated by task: simple tasks replaceable, complex reasoning not. Choose by task.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">温度越高软目标信息越多，蒸馏效果越好。</span><span data-en="">The higher the temperature the more soft-target information and the better the distillation.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。温度过高分布太平（信息被噪声淹没）、过低分布太尖（回到硬标签）——T=2-8 是经验区间。温度是超参要调：太高太低都伤蒸馏效果。</span><span data-en="">No. Too high a temperature makes the distribution too flat (information drowned by noise), too low makes it too peaked (back to hard labels) — T=2-8 is the empirical range. Temperature is a hyperparameter to tune: too high or too low hurts distillation.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Three parties of distillation: the teacher (large model) outputs soft targets, the student (small model) learns them — soft targets carry inter-class relation information; hard labels have only a single bit.</li><li>KL distillation loss: minimizing KL(soft targets || student), total loss equals hard-label loss plus soft-target loss times weight — KL dropping before and after training is evidence of effect.</li><li>Four small-model scenarios: edge deployment (run locally), high concurrency (save cost), privacy-sensitive (stay offline), simple tasks (suffice) — cost/privacy/simplicity take priority.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/"><span data-zh="">词条：知识蒸馏</span><span data-en="">Term: Knowledge distillation</span></a></li><li><a href="https://learn.specul.com/term/%E5%B0%8F%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/"><span data-zh="">词条：小语言模型</span><span data-en="">Term: Small language model</span></a></li><li><a href="https://learn.specul.com/term/%E6%B8%A9%E5%BA%A6/"><span data-zh="">词条：温度</span><span data-en="">Term: Temperature</span></a></li><li><a href="https://learn.specul.com/term/%E4%BA%A4%E5%8F%89%E7%86%B5/"><span data-zh="">词条：交叉熵</span><span data-en="">Term: Cross entropy</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1503.02531" rel="noopener"><span data-zh="">Distilling the Knowledge in a Neural Network（蒸馏奠基）</span><span data-en="">Distilling the Knowledge in a Neural Network</span></a><small>arXiv:1503.02531 · 论文</small></li><li><a href="https://arxiv.org/abs/2305.07759" rel="noopener"><span data-zh="">TinyStories: How Small Can Language Models Be（小模型能力证据）</span><span data-en="">TinyStories: How Small Can Language Models Be</span></a><small>arXiv:2305.07759 · 论文</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../alignment-in-practice/"><span>← Previous</span><b>Alignment in practice: SFT, RLHF, and GRPO</b></a>
-    <a class="next" href="../lora-and-parameter-efficient-finetuning/"><span>Next →</span><b>LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">懂蒸馏原理：教师高温输出软目标、学生学软目标不只学硬标签——软目标带类间关系信息。</span><span data-en="">Know the distillation principle: the teacher outputs soft targets at high temperature, the student learns soft targets not just hard labels — soft targets carry inter-class relation information.</span></li><li><span data-zh="">会看蒸馏损失：KL 散度最小化让学生分布逼近教师软目标——训练前后 KL 下降是蒸馏生效的证据。</span><span data-en="">Read distillation loss: minimizing KL divergence makes the student distribution approach the teacher soft target — KL dropping before and after training is evidence distillation works.</span></li><li><span data-zh="">懂小模型场景：边缘部署/高并发/隐私敏感/简单任务四大场景用小模型——复杂推理仍需大模型。</span><span data-en="">Know small-model scenarios: edge deployment/high concurrency/privacy-sensitive/simple tasks use small models — complex reasoning still needs large models.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/" rel="noopener"><span data-zh="">知识蒸馏</span><span data-en="">Knowledge distillation</span></a><small><span data-zh="">用大模型的软输出训练小模型：能力保留大半，部署容易得多。</span><span data-en="">Training a small model with the soft outputs of a large model: most capability is retained, deployment is much easier.</span></small></li><li><a href="https://learn.specul.com/term/%E5%B0%8F%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" rel="noopener"><span data-zh="">小语言模型</span><span data-en="">Small language model</span></a><small><span data-zh="">1B-8B 参数级的小个子：便宜、快、能本地跑，能力未必弱。</span><span data-en="">The 1B-8B parameter fellows: cheap, fast, runnable locally, capability not necessarily weak.</span></small></li><li><a href="https://learn.specul.com/term/%E6%B8%A9%E5%BA%A6/" rel="noopener"><span data-zh="">温度</span><span data-en="">Temperature</span></a><small><span data-zh="">控制输出随机性：蒸馏用高温让软目标带更多信息（T=2-8）。</span><span data-en="">Controlling output randomness: distillation uses high temperature so soft targets carry more information (T=2-8).</span></small></li><li><a href="https://learn.specul.com/term/%E4%BA%A4%E5%8F%89%E7%86%B5/" rel="noopener"><span data-zh="">交叉熵</span><span data-en="">Cross entropy</span></a><small><span data-zh="">衡量两个分布的差异：KL 散度 = 交叉熵 - 熵，蒸馏损失的数学基础。</span><span data-en="">Measuring the difference between two distributions: KL divergence equals cross entropy minus entropy, the mathematical foundation of distillation loss.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">能力下沉</span><span data-en="">Sinking capability</span></a><a href="#s1"><i>02</i><span data-zh="">软目标与硬标签</span><span data-en="">Soft targets and hard labels</span></a><a href="#s2"><i>03</i><span data-zh="">动手：软目标与 KL 蒸馏</span><span data-en="">Hands-on: soft targets and KL distillation</span></a><a href="#s3"><i>04</i><span data-zh="">蒸馏损失：最小化 KL</span><span data-en="">Distillation loss: minimizing KL</span></a><a href="#s4"><i>05</i><span data-zh="">小模型四大场景</span><span data-en="">Four small-model scenarios</span></a><a href="#s5"><i>06</i><span data-zh="">收束：结论与挂接</span><span data-en="">Wrap-up: conclusion and connections</span></a></div>
-      <button class="mark-btn" type="button" data-mark="C3">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A demo diagram: teacher logits, T=3 soft targets, KL 0.0219→0.0148</p><code>Hands-on demo: soft-target distribution, KL distillation loss, dropping before and after training</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> Distillation loss: minimizing KL</h2></header>
+<div class="ch-body"><p>Distillation loss: minimizing KL divergence. KL(soft targets || student) measures the difference between the student distribution and the teacher soft targets — distillation is training the student to minimize this KL. Loss design: total loss equals hard-label loss (true answers) plus soft-target loss (teacher distribution) times weight — the two losses work together, the student learns both true answers and the teacher distribution. Weight balance: a large soft-target weight means fast capability sinking but less learning of true answers. Another point: start the soft-target weight at 0.5 — too small a weight (0.1) means slow sinking, too large (0.9) means true answers are poorly learned. 0.5-0.9 is the common range, tuned by task. Another point: monitor both hard and soft losses during training — hard loss not dropping means true answers are poorly learned, soft loss not dropping means sinking has not happened. Dual-loss monitoring is the dashboard of distillation health. Another point: pure soft-target distillation (hard-loss weight 0) — the student learns only the teacher distribution, not true answers. Pure soft distillation works when the teacher is strong; when the teacher is mediocre it amplifies data bias.</p><p>Cross-reference with the L2-17 information theory: the information theory lesson covers KL measuring distribution difference and cross entropy equals entropy plus KL — distillation loss is the application of KL. Information theory knowledge lands in distillation: entropy, cross entropy, and KL used together. Extension of information theory knowledge landing: besides KL, distillation has reverse KL (student || soft), JS divergence and other variants — different divergences suit different scenarios. KL is the starting point, not the end. Explanation that KL is the starting point: divergence choice depends on the task — KL suffices for classification, JS divergence (more symmetric and stable) can be tried for generation. Divergence is an adjustable component.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A loss diagram: total loss equals hard-label loss plus soft-target loss times weight</p><code>KL minimization: the student distribution approaches the teacher soft target — hard and soft losses weighted</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> Four small-model scenarios</h2></header>
+<div class="ch-body"><p>Four small-model scenarios: ① edge deployment — phones/embedded devices, 1B-3B small models run locally (large models cannot); ② high-concurrency serving — thousands of requests per second, small-model batch inference saves cost (large models are expensive); ③ privacy-sensitive — data cannot leave, local small models stay offline (compliance requirements); ④ simple tasks — classification/summarization/extraction, small models suffice (no need for a cleaver to kill a chicken). The common point of the four scenarios: cost/privacy/simplicity take priority over the capability ceiling. On combination dimension of small-model scenarios: the four scenarios often appear together — edge devices need both privacy (offline) and simple tasks (classification suffices); distilled small models plus quantization double-sinking is the standard edge combination. On evolution dimension of small-model scenarios: as distillation techniques mature, the capability boundary of small models is widening — tasks once only for large models can now be done by distilled small models (TinyStories proves small models can tell stories). On anti-scenario reminder for small models: complex reasoning, long-form creation, multi-turn deep dialogue — small models are unequal to these scenarios; do not force small models to save cost. Scenario judgment matters more than model size.</p><p>This pairs with the L4-11 quantization: the quantization lesson covers compressing precision to save memory — small models are another sinking path: compressing parameter count. Quantization and small models are often combined: small models further quantized, double sinking (QLoRA fine-tuning also takes this path). On account for the combination of quantization and small models: a 7B model distilled to 1B then int4-quantized drops memory from 14GB to below 0.5GB — double sinking brings large capability into small devices. The limit of sinking is device memory. Another point: below 0.5GB fits phones, below 1GB fits IoT, below 2GB fits embedded systems — device memory decides sinking depth. Set the model by device.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A scenario diagram: edge deployment / high concurrency / privacy-sensitive / simple tasks</p><code>Common point of four scenarios: cost/privacy/simplicity take priority over the capability ceiling</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: conclusion and connections</h2></header>
+<div class="ch-body"><p>Conclusion: distillation and small models = three parties (teacher/student/soft targets) plus soft-target value (inter-class relation information, temperature controlling softness) plus KL loss (minimizing KL, hard and soft losses weighted) plus four scenarios (edge/high-concurrency/privacy/simple tasks). The essence of capability sinking: trading an acceptable capability loss for an order-of-magnitude cost drop — sinking is not shrinking but cost-effectiveness reconstruction. The deep value of the conclusion: distillation turns model capability from bigger-is-better to just-enough — excess capability is waste, insufficient capability is a defect; distillation finds the just-enough balance point. Cost-effectiveness is the core metric of the model line. The conclusion also has a prospect dimension: the next stop of capability sinking is on-demand sinking — dynamically choosing model size for the same task: simple requests answered by small models, complex requests by large ones (cascade inference). Sinking moves from static to dynamic. The conclusion also has a wrap-up reminder: the metric of capability sinking is the capability retention rate — above 80% retention after distillation counts as success, below 50% requires re-evaluating the plan. Retention rate is the acceptance metric of distillation projects.</p><p>Connections: the L5-13 distillation lesson (principle foundation), the L2-14 softmax lesson (soft-target formula), the L4-11 quantization lesson (another sinking path). The next lesson C4 LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards. complete picture between one strong and one small: C2 alignment pushes the model strong (capability ceiling), C3 distillation makes the model small (deployment floor), C4 LoRA makes fine-tuning cheap (adaptation cost) — the three lessons together are the complete methodology of the model line. On the three lessons together: first align (C2 become strong), then distill (C3 become small), finally LoRA (C4 become cheap) — strong, small, cheap three steps complete the model-line methodology loop.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A conclusion diagram: three parties plus soft targets plus KL loss plus four scenarios — sinking is cost-effectiveness reconstruction</p><code>Conclusion: trading acceptable capability loss for order-of-magnitude cost drop; connection: C4 LoRA</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Distillation is just training a small model with large-model outputs as labels.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Not just that. The essence of distillation is soft targets: high-temperature outputs carry inter-class relation information (cat is more like dog than like car) — hard labels have only one bit of is-cat, soft targets have the information of a distribution. Learning only hard labels loses the essence of distillation.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Small models can do everything — after distillation they can directly replace large models.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Distillation retains common-task capability; complex reasoning and long-tail knowledge remain strengths of large models. Replacing large models with small ones must be evaluated by task: simple tasks replaceable, complex reasoning not. Choose by task.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The higher the temperature the more soft-target information and the better the distillation.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Too high a temperature makes the distribution too flat (information drowned by noise), too low makes it too peaked (back to hard labels) — T=2-8 is the empirical range. Temperature is a hyperparameter to tune: too high or too low hurts distillation.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>蒸馏三方：教师（大模型）出软目标、学生（小模型）学软目标——软目标带类间关系信息，硬标签只有单个 bit。</li><li>KL 蒸馏损失：最小化 KL(软目标 || 学生)、总损失 = 硬标签损失 + 软目标损失 × 权重——训练前后 KL 下降是生效证据。</li><li>小模型四场景：边缘部署（本地跑）、高并发（省成本）、隐私敏感（不出网）、简单任务（够用）——成本/隐私/简单度优先。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/">Term: Knowledge distillation</a></li><li><a href="https://learn.specul.com/en/term/%E5%B0%8F%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">Term: Small language model</a></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/">Term: Temperature</a></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/">Term: Cross entropy</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1503.02531" rel="noopener">Distilling the Knowledge in a Neural Network</a><small>arXiv:1503.02531 · 论文</small></li><li><a href="https://arxiv.org/abs/2305.07759" rel="noopener">TinyStories: How Small Can Language Models Be</a><small>arXiv:2305.07759 · 论文</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/alignment-in-practice/"><span>← 上一课</span><b>对齐实战：SFT、RLHF 与 GRPO</b></a>
+<a class="next" href="/en/course/lora-and-parameter-efficient-finetuning/"><span>下一课 →</span><b>LoRA 与参数高效微调：消费级卡也能微调</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know the distillation principle: the teacher outputs soft targets at high temperature, the student learns soft targets not just hard labels — soft targets carry inter-class relation information.</li><li>Read distillation loss: minimizing KL divergence makes the student distribution approach the teacher soft target — KL dropping before and after training is evidence distillation works.</li><li>Know small-model scenarios: edge deployment/high concurrency/privacy-sensitive/simple tasks use small models — complex reasoning still needs large models.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/" rel="noopener">Knowledge distillation</a><small>Training a small model with the soft outputs of a large model: most capability is retained, deployment is much easier.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B0%8F%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" rel="noopener">Small language model</a><small>The 1B-8B parameter fellows: cheap, fast, runnable locally, capability not necessarily weak.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Temperature</a><small>Controlling output randomness: distillation uses high temperature so soft targets carry more information (T=2-8).</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/" rel="noopener">Cross entropy</a><small>Measuring the difference between two distributions: KL divergence equals cross entropy minus entropy, the mathematical foundation of distillation loss.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Sinking capability</a><a href="#s1"><i>02</i>Soft targets and hard labels</a><a href="#s2"><i>03</i>Hands-on: soft targets and KL distillation</a><a href="#s3"><i>04</i>Distillation loss: minimizing KL</a><a href="#s4"><i>05</i>Four small-model scenarios</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
+<button class="mark-btn" data-mark="C3" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -408,18 +397,17 @@ print(&quot;  要点：小模型不是万能——复杂推理仍需大模型，
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Autoregressive generation | AI Course</title>
-<meta content="How does a model &#39;write&#39; a sentence? One character at a time: compute the next character&#39;s score table, pick one and append it, then compute again. This lesson trains the smallest toy character model, runs greedy and temperature sampling to see the difference, and computes by hand which bill the KV cache saves." name="description"/>
+<title>Autoregressive generation | Learn AI</title>
+<meta content="L3-16 · L3 · ML and deep learning principles" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/autoregressive-generation/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Autoregressive generation | AI Course" property="og:title"/>
-<meta content="How does a model &#39;write&#39; a sentence? One character at a time: compute the next character&#39;s score table, pick one and append it, then compute again. This lesson trains the smallest toy character model, runs greedy and temperature sampling to see the difference, and computes by hand which bill the KV cache saves." property="og:description"/>
+<meta content="Autoregressive generation | Learn AI" property="og:title"/>
+<meta content="L3-16 · L3 · ML and deep learning principles" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/autoregressive-generation/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/autoregressive-generation/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/autoregressive-generation/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/autoregressive-generation/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Autoregressive generation | Learn AI" name="twitter:title"/><meta content="L3-16 · L3 · ML and deep learning principles" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,59 +181,55 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></div>
-  <section class="course-hero">
-    <div class="kicker">L3-16 · <span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></div>
-    <h1><span data-zh="">自回归生成</span><span data-en="">Autoregressive generation</span></h1>
-    <p class="deck"><span data-zh="">模型怎么「写」出一句话？一个字一个字来：算下一字的分数表、挑一个贴到末尾、再算。这一课把最小的玩具字符模型训起来，跑贪心与温度采样各看一遍差别，再手算 KV 缓存省的是哪笔账。</span><span data-en="">How does a model &#39;write&#39; a sentence? One character at a time: compute the next character&#39;s score table, pick one and append it, then compute again. This lesson trains the smallest toy character model, runs greedy and temperature sampling to see the difference, and computes by hand which bill the KV cache saves.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>18</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L3 · 机器学习与深度学习原理</span><span data-en="">L3 · ML and deep learning principles</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">✍</span> <span data-zh="">写东西是「滚动」</span><span data-en="">Writing is rolling</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">大模型写文字的方式，跟你打字其实一模一样：算一张「下一个字」的分数表，挑一个字贴到末尾，再拿新的结尾去算下一张表——一个字一个字往前滚，直到挑中「结束」或者到达长度上限。整个过程没有「先想好整句再写出来」这一步，每个字都诞生于「前面的文字加一张分数表」。聊天界面上逐字往外冒的文本，就是这个滚动过程；你能中途按停，也是因为生成是循环而不是一口气放完。这一课的关键词叫自回归生成——「自回归」三个字的意思，就是把生成的结果喂回输入、自己当自己的上文。动作：回想你最近一次看模型「打字」，指出其中哪一个字是由哪一步的分数表决定的。</span><span data-en="">The way large models write text is actually the same as how you type: compute a score table for &#39;the next character,&#39; pick one character and append it to the end, then use the new ending to compute the next table — rolling forward one character at a time until an &#39;end&#39; is picked or the length limit is hit. There is no &#39;think of the whole sentence first, then write it out&#39; step in the entire process; every character is born from &#39;the preceding text plus one score table.&#39; The text bubbling out character by character on a chat screen is exactly this rolling process; that you can hit stop midway works because generation is a loop, not a single burst. The keyword of this lesson is autoregressive generation — the three words mean feeding the generated result back into the input, so the model is its own context. Action: recall the last time you watched a model &#39;type,&#39; and point out which character was decided by which step&#39;s score table.</span></p><p><span data-zh="">为什么是这种设计？三个好处。第一，结构简单：一个「算下一字分数」的函数打天下，对话、写文章、写代码用的都是它。第二，随时可介入：每一步的结果都看得见，可以停、可以改、可以从中间接着写。第三，分数表天生带概率，贪心、温度这些采样策略才有挂靠的地方。代价也清楚：生成 n 个字就要让模型跑 n 次，而且每次序列都更长一个字——这是推理成本的大头，也是后面 KV 缓存要收拾的账。还要说明白这一课的玩具定位：这里用最小的可训练模型跑通循环，因为循环结构、采样逻辑、缓存逻辑跟真实模型一字不差；真实模型里「算下一字分数」的那一步，正是上一课拼好的完整块，实战课会把它真训起来。动作：把「没有整句草稿、只有滚动」这八个字记下来，第六幕要考。</span><span data-en="">Why this design? Three benefits. First, simple structure: one &#39;compute the next character&#39;s scores&#39; function rules them all — dialogue, essays, and code all use it. Second, it can be interrupted at any time: every step&#39;s result is visible, so you can stop, edit, or continue writing from the middle. Third, the score table comes with probabilities by nature, giving sampling strategies like greedy and temperature something to hang on. The cost is equally clear: generating n characters means running the model n times, and the sequence grows one character longer each time — this is the bulk of inference cost, and the bill the KV cache will later clean up. One more clarification about this lesson&#39;s toy positioning: here we run the loop with the smallest trainable model, because the loop structure, the sampling logic, and the cache logic are word-for-word identical to a real model&#39;s; in a real model, the step that &#39;computes the next character&#39;s scores&#39; is exactly the complete block assembled in the previous lesson, and the hands-on lesson will train one for real. Action: write down the eight words &#39;no whole-sentence draft, only rolling&#39; — act six will quiz them.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条滚动传送带：起点是「我」，每滚一步就有一张分数表从上方压下、挑一个字贴到带尾，带子越滚越长；旁边一个红色按钮标着「中途可停」。</span><span data-en="">A rolling conveyor: starting from the first person pronoun, at every step a score table presses down from above and a picked character is appended to the belt&#39;s tail, the belt growing longer as it rolls; beside it, a red button labeled &#39;stoppable midway&#39;.</span></p><code><span data-zh="">自回归 = 算表 → 挑字 → 贴回 → 再算｜没有整句草稿</span><span data-en="">Autoregressive = compute table → pick → append → compute again | no whole-sentence draft</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">训一个最小的字符模型</span><span data-en="">Training the smallest character model</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">要跑生成循环，先要有「算下一字分数」的函数。这一课用最小的可训练玩具模型：一张双字打分表。语料是四个短句——「机器学习很有趣、我爱机器学习、自然语言很有趣、我爱自然语言」，词表一共十二个字。模型只有一个参数矩阵：第 i 行存「字 i 后面可能跟什么」的原始打分，softmax 之后就是这个字的下一字分布。训练还是熟悉的三拍：前向算分布和损失，反向算梯度——预测减实际，交叉熵的老配方，上一级就学过；再沿梯度更新。种子 7，四百轮，学习率 0.5，全批量。代码里每百轮报一次损失，最后打印「机」字后面的分布。动作：跑之前先猜——损失起点大约是多少？提示：十二个字瞎猜，每个字概率约十二分之一。</span><span data-en="">To run the generation loop, we first need a &#39;compute the next character&#39;s scores&#39; function. This lesson uses the smallest trainable toy model: a two-character score table. The corpus is four short sentences — &#39;machine learning is very interesting, I love machine learning, natural language is very interesting, I love natural language&#39; — and the vocabulary has twelve characters in total. The model has exactly one parameter matrix: row i stores the raw scores for &#39;what can follow character i,&#39; and after softmax it becomes that character&#39;s next-character distribution. Training is still the familiar three beats: forward to compute the distribution and the loss; backward for the gradient — prediction minus actual, the cross-entropy old recipe from the level above; then update along the gradient. Seed seven, four hundred epochs, learning rate zero point five, full batch. The code reports the loss every hundred epochs and prints the distribution after the character for &#39;machine&#39; at the end. Action: before running, guess — what is the loss starting point roughly? Hint: guessing blindly among twelve characters gives each about one in twelve.</span></p><p><span data-zh="">看输出。损失从 2.56 降到 0.14：模型从「瞎猜」练到「多半靠谱」，起点 2.56 跟刚才猜的 ln 12 约 2.48 是同一个量级——十二个字的均匀分布就该这个数。词表那行是十二个字按编码排序的样子。最有意思的是最后一行：「机」后面最高分是「器」，概率 0.937——语料里「机」永远跟着「器」（机器学习），这个确定性模式被学了个透。要诚实说明玩具的边界：它记的是「这个字后面跟什么」，不懂语法也不懂语义，上下文只有前一个字；真实模型的下一字分数来自上一课那个完整块，看的是前文全部。但训练三拍和生成循环，跟真实模型一字不差。动作：跑完把查询字改成「学」，看它后面最高分的是谁，再对照语料想为什么。</span><span data-en="">Look at the output. The loss drops from 2.56 to 0.14: the model practices from &#39;guessing blindly&#39; to &#39;mostly reliable,&#39; and the 2.56 starting point is the same order as the ln twelve of about 2.48 just guessed — a uniform distribution over twelve characters should land right there. The vocabulary line shows the twelve characters sorted by encoding. The most interesting line is the last: after the character for &#39;machine,&#39; the top score is the character for &#39;device,&#39; with probability 0.937 — in the corpus that character is always followed by it (as in &#39;machine learning&#39;), and this deterministic pattern is learned through and through. An honest note on the toy&#39;s boundary: it remembers &#39;what follows this character,&#39; understands neither grammar nor meaning, and its context is only the previous character; in a real model the next character&#39;s scores come from the complete block of the previous lesson, which sees the entire preceding text. But the training three beats and the generation loop are word-for-word identical to a real model&#39;s. Action: after running, change the query character to the one for &#39;study,&#39; see who scores highest after it, and check against the corpus why.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code>import numpy as np
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<section class="course-hero">
+<div class="kicker">L3-16 · L3 · ML and deep learning principles</div>
+<h1>Autoregressive generation</h1>
+<p class="deck">How does a model 'write' a sentence? One character at a time: compute the next character's score table, pick one and append it, then compute again. This lesson trains the smallest toy character model, runs greedy and temperature sampling to see the difference, and computes by hand which bill the KV cache saves.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>18</b> min</span>
+<span class="meta-pill">L3 · ML and deep learning principles</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">✍</span> Writing is rolling</h2></header>
+<div class="ch-body"><p>The way large models write text is actually the same as how you type: compute a score table for 'the next character,' pick one character and append it to the end, then use the new ending to compute the next table — rolling forward one character at a time until an 'end' is picked or the length limit is hit. There is no 'think of the whole sentence first, then write it out' step in the entire process; every character is born from 'the preceding text plus one score table.' The text bubbling out character by character on a chat screen is exactly this rolling process; that you can hit stop midway works because generation is a loop, not a single burst. The keyword of this lesson is autoregressive generation — the three words mean feeding the generated result back into the input, so the model is its own context. Action: recall the last time you watched a model 'type,' and point out which character was decided by which step's score table.</p><p>Why this design? Three benefits. First, simple structure: one 'compute the next character's scores' function rules them all — dialogue, essays, and code all use it. Second, it can be interrupted at any time: every step's result is visible, so you can stop, edit, or continue writing from the middle. Third, the score table comes with probabilities by nature, giving sampling strategies like greedy and temperature something to hang on. The cost is equally clear: generating n characters means running the model n times, and the sequence grows one character longer each time — this is the bulk of inference cost, and the bill the KV cache will later clean up. One more clarification about this lesson's toy positioning: here we run the loop with the smallest trainable model, because the loop structure, the sampling logic, and the cache logic are word-for-word identical to a real model's; in a real model, the step that 'computes the next character's scores' is exactly the complete block assembled in the previous lesson, and the hands-on lesson will train one for real. Action: write down the eight words 'no whole-sentence draft, only rolling' — act six will quiz them.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A rolling conveyor: starting from the first person pronoun, at every step a score table presses down from above and a picked character is appended to the belt's tail, the belt growing longer as it rolls; beside it, a red button labeled 'stoppable midway'.</p><code>Autoregressive = compute table → pick → append → compute again | no whole-sentence draft</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Training the smallest character model</h2></header>
+<div class="ch-body"><p>To run the generation loop, we first need a 'compute the next character's scores' function. This lesson uses the smallest trainable toy model: a two-character score table. The corpus is four short sentences — 'machine learning is very interesting, I love machine learning, natural language is very interesting, I love natural language' — and the vocabulary has twelve characters in total. The model has exactly one parameter matrix: row i stores the raw scores for 'what can follow character i,' and after softmax it becomes that character's next-character distribution. Training is still the familiar three beats: forward to compute the distribution and the loss; backward for the gradient — prediction minus actual, the cross-entropy old recipe from the level above; then update along the gradient. Seed seven, four hundred epochs, learning rate zero point five, full batch. The code reports the loss every hundred epochs and prints the distribution after the character for 'machine' at the end. Action: before running, guess — what is the loss starting point roughly? Hint: guessing blindly among twelve characters gives each about one in twelve.</p><p>Look at the output. The loss drops from 2.56 to 0.14: the model practices from 'guessing blindly' to 'mostly reliable,' and the 2.56 starting point is the same order as the ln twelve of about 2.48 just guessed — a uniform distribution over twelve characters should land right there. The vocabulary line shows the twelve characters sorted by encoding. The most interesting line is the last: after the character for 'machine,' the top score is the character for 'device,' with probability 0.937 — in the corpus that character is always followed by it (as in 'machine learning'), and this deterministic pattern is learned through and through. An honest note on the toy's boundary: it remembers 'what follows this character,' understands neither grammar nor meaning, and its context is only the previous character; in a real model the next character's scores come from the complete block of the previous lesson, which sees the entire preceding text. But the training three beats and the generation loop are word-for-word identical to a real model's. Action: after running, change the query character to the one for 'study,' see who scores highest after it, and check against the corpus why.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
 
-sentences = [&#39;机器学习很有趣&#39;, &#39;我爱机器学习&#39;, &#39;自然语言很有趣&#39;, &#39;我爱自然语言&#39;]
-chars = sorted(set(&#39;&#39;.join(sentences)))
+sentences = ['机器学习很有趣', '我爱机器学习', '自然语言很有趣', '我爱自然语言']
+chars = sorted(set(''.join(sentences)))
 idx = {c: i for i, c in enumerate(chars)}
 v = len(chars)
 
@@ -259,32 +254,32 @@ for epoch in range(1, 401):
     p = softmax_rows(W[cur])
     loss = -np.log(p[np.arange(n_pairs), nxt]).mean()
     if epoch in (1, 100, 200, 400):
-        print(&#39;epoch %d loss %.4f&#39; % (epoch, loss))
+        print('epoch %d loss %.4f' % (epoch, loss))
     onehot = np.zeros_like(p)
     onehot[np.arange(n_pairs), nxt] = 1.0
     dW = np.zeros_like(W)
     np.add.at(dW, cur, p - onehot)
     W -= lr * dW / n_pairs
 
-print(&#39;词表:&#39;, &#39;&#39;.join(chars))
-row = softmax_rows(W[[idx[&#39;机&#39;]]])[0]
+print('词表:', ''.join(chars))
+row = softmax_rows(W[[idx['机']]])[0]
 order = np.argsort(row)[::-1][:3]
-print(&#39;「机」之后最可能的三个字:&#39;, [(chars[i], round(float(row[i]), 3)) for i in order])
-</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>epoch 1 loss 2.5596
+print('「机」之后最可能的三个字:', [(chars[i], round(float(row[i]), 3)) for i in order])
+</code></pre><div class="code-expected"><b>Expected output</b><code>epoch 1 loss 2.5596
 epoch 100 loss 0.5664
 epoch 200 loss 0.2625
 epoch 400 loss 0.1437
 词表: 习器学很我有机然爱自言语趣
-「机」之后最可能的三个字: [(&#39;器&#39;, 0.937), (&#39;言&#39;, 0.006), (&#39;语&#39;, 0.006)]</code></div><div class="code-note"><span data-zh="">Python 3 + numpy；种子 7 固定，训练约数秒，输出可复现。</span><span data-en="">Python 3 + numpy; the seed 7 is fixed, training takes a few seconds, and the output is reproducible.</span></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张 12×12 的打分表网格，「机」那一行被点亮，行尾接一个 softmax 压出的概率条，「器」的条最长；旁边一条下降的损失曲线，从 2.56 落到 0.14。</span><span data-en="">A 12-by-12 score-table grid with the row for the character &#39;machine&#39; highlighted, its row end connected to a softmax-compressed probability bar whose &#39;device&#39; bar is longest; beside it, a descending loss curve falling from 2.56 to 0.14.</span></p><code><span data-zh="">损失 2.56 → 0.14｜「机」→「器」概率 0.937｜上下文只有前一个字</span><span data-en="">Loss 2.56 → 0.14 | &#39;machine&#39; → &#39;device&#39; probability 0.937 | context is only the previous character</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> <span data-zh="">贪心与温度：同一张表，不同的挑法</span><span data-en="">Greedy and temperature: same table, different picking</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">模型训好了，跑生成循环。代码里包含和上一幕一模一样的训练段——种子相同，模型就相同——然后从「我」出发，用三种策略各生成十个字。第一种，贪心：每一步都挑分数最高的字，最稳，但也最一根筋。第二种和第三种，温度采样：先把分数除以温度 T 再做 softmax——T 小于 1，分布变尖，高分数字更占便宜，输出更保守；T 大于 1，分布变平，低分数字也有机会，输出更大胆；然后按分布抽一个。代码里 T 取 0.5 和 2.0，抽样用固定的随机种子 11，保证每次跑的结果都一样。动作：跑之前先预测——贪心的输出，前几个字最可能是什么？</span><span data-en="">The model is trained; run the generation loop. The code contains a training section identical to the previous act&#39;s — same seed, same model — then starts from the first person pronoun and generates ten characters with three strategies. The first is greedy: at every step pick the highest-scoring character — the most stable, but also the most one-track-minded. The second and third are temperature sampling: first divide the scores by the temperature T, then softmax — T below one sharpens the distribution so high-scoring characters gain an even bigger advantage and the output turns more conservative; T above one flattens it so low-scoring characters also get a chance and the output turns bolder; then draw one according to the distribution. In the code T takes zero point five and two point zero, and the sampling uses a fixed random seed of eleven so every run gives the same result. Action: before running, predict — what are the first few characters of the greedy output most likely to be?</span></p><p><span data-zh="">解读输出。贪心生成的是「我爱机器学习很有趣学习」——前九个字把语料里最熟的路径走了一遍；第十个字「学」出自「趣」那一行：语料里「趣」只在句尾出现、从来没当过前字，这一行压根没被训练过，贪心是在没学过的初始随机分里挑的。温度 0.5 跟贪心大体同路，偶尔岔开；温度 1.0 就开始跳，「习」后面冒出「然」；温度 2.0 基本是随机漫步，句子散了。这也解释了「为什么同一句话两次输出不同」：分数表是固定的，但采样有随机性——温度和种子决定随机的幅度，服务端批处理和模型版本也可能掺一脚。动作：固定种子 11 把温度 1.0 跑两遍看是否相同，再换个种子跑一遍——这就是那个问题的可控因素之一。</span><span data-en="">Reading the output. The greedy output&#39;s first nine characters retrace the corpus&#39;s most familiar paths end to end; the tenth character comes from the row of the character meaning &#39;interesting&#39;: in the corpus that character only ever appears at sentence ends and was never a preceding character, so its row was never trained, and greedy is picking among untrained initial random scores. Temperature zero point five stays mostly on the greedy path with occasional deviations; temperature one point zero starts jumping, with the character &#39;natural&#39; popping up after &#39;study&#39;; temperature two point zero is basically a random walk and the sentence falls apart. This also explains &#39;why the same prompt gives different outputs twice&#39;: the score table is fixed, but sampling has randomness — temperature and seed decide how much, and server-side batching and model versions can also throw a wrench in. Action: fix the seed at eleven, run temperature one point zero twice to see whether the outputs match, then change the seed and run again — that is one of the controllable factors behind the question.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code>import numpy as np
+「机」之后最可能的三个字: [('器', 0.937), ('言', 0.006), ('语', 0.006)]</code></div><div class="code-note">Python 3 + numpy; the seed 7 is fixed, training takes a few seconds, and the output is reproducible.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>A 12-by-12 score-table grid with the row for the character 'machine' highlighted, its row end connected to a softmax-compressed probability bar whose 'device' bar is longest; beside it, a descending loss curve falling from 2.56 to 0.14.</p><code>Loss 2.56 → 0.14 | 'machine' → 'device' probability 0.937 | context is only the previous character</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Greedy and temperature: same table, different picking</h2></header>
+<div class="ch-body"><p>The model is trained; run the generation loop. The code contains a training section identical to the previous act's — same seed, same model — then starts from the first person pronoun and generates ten characters with three strategies. The first is greedy: at every step pick the highest-scoring character — the most stable, but also the most one-track-minded. The second and third are temperature sampling: first divide the scores by the temperature T, then softmax — T below one sharpens the distribution so high-scoring characters gain an even bigger advantage and the output turns more conservative; T above one flattens it so low-scoring characters also get a chance and the output turns bolder; then draw one according to the distribution. In the code T takes zero point five and two point zero, and the sampling uses a fixed random seed of eleven so every run gives the same result. Action: before running, predict — what are the first few characters of the greedy output most likely to be?</p><p>Reading the output. The greedy output's first nine characters retrace the corpus's most familiar paths end to end; the tenth character comes from the row of the character meaning 'interesting': in the corpus that character only ever appears at sentence ends and was never a preceding character, so its row was never trained, and greedy is picking among untrained initial random scores. Temperature zero point five stays mostly on the greedy path with occasional deviations; temperature one point zero starts jumping, with the character 'natural' popping up after 'study'; temperature two point zero is basically a random walk and the sentence falls apart. This also explains 'why the same prompt gives different outputs twice': the score table is fixed, but sampling has randomness — temperature and seed decide how much, and server-side batching and model versions can also throw a wrench in. Action: fix the seed at eleven, run temperature one point zero twice to see whether the outputs match, then change the seed and run again — that is one of the controllable factors behind the question.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
 
-sentences = [&#39;机器学习很有趣&#39;, &#39;我爱机器学习&#39;, &#39;自然语言很有趣&#39;, &#39;我爱自然语言&#39;]
-chars = sorted(set(&#39;&#39;.join(sentences)))
+sentences = ['机器学习很有趣', '我爱机器学习', '自然语言很有趣', '我爱自然语言']
+chars = sorted(set(''.join(sentences)))
 idx = {c: i for i, c in enumerate(chars)}
 v = len(chars)
 
@@ -316,10 +311,10 @@ def next_probs(char):
 
 def generate(strategy, seed=None, steps=10):
     rng2 = np.random.default_rng(seed) if seed is not None else None
-    out = &#39;我&#39;
+    out = '我'
     for _ in range(steps):
         p = next_probs(out[-1])
-        if strategy == &#39;greedy&#39;:
+        if strategy == 'greedy':
             pick = int(np.argmax(p))
         else:
             t = strategy
@@ -329,29 +324,29 @@ def generate(strategy, seed=None, steps=10):
         out += chars[pick]
     return out
 
-print(&#39;贪心生成:&#39;, generate(&#39;greedy&#39;))
-print(&#39;温度 0.5 生成:&#39;, generate(0.5, seed=11))
-print(&#39;温度 1.0 生成:&#39;, generate(1.0, seed=11))
-print(&#39;温度 2.0 生成:&#39;, generate(2.0, seed=11))
-</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>贪心生成: 我爱机器学习很有趣学习
+print('贪心生成:', generate('greedy'))
+print('温度 0.5 生成:', generate(0.5, seed=11))
+print('温度 1.0 生成:', generate(1.0, seed=11))
+print('温度 2.0 生成:', generate(2.0, seed=11))
+</code></pre><div class="code-expected"><b>Expected output</b><code>贪心生成: 我爱机器学习很有趣学习
 温度 0.5 生成: 我爱机器学习很有趣趣然
 温度 1.0 生成: 我爱机器学习然语言爱自
-温度 2.0 生成: 我很有趣习学语器学语言</code></div><div class="code-note"><span data-zh="">Python 3 + numpy；训练段与上一幕逐字相同，种子 7；采样种子 11，输出可复现。</span><span data-en="">Python 3 + numpy; the training section is word-for-word identical to the previous act&#39;s, seed seven; sampling seed eleven, output reproducible.</span></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">四条传送带并排：贪心带上的字一步不错地复制语料路径；温度 0.5 带偶尔岔出一字；温度 1.0 带岔得更多；温度 2.0 带字符乱飞。每条带尽头同一张分数表。</span><span data-en="">Four conveyor belts side by side: the greedy belt copies the corpus path without a wrong step; the zero-point-five belt occasionally deviates by one character; the one-point-zero belt deviates more; the two-point-zero belt&#39;s characters fly everywhere. The same score table sits at the end of every belt.</span></p><code><span data-zh="">贪心：每步拿最高分｜温度调分布陡峭度｜种子决定抽哪一串随机数</span><span data-en="">Greedy: highest score each step | temperature sharpens the distribution | seed decides which random stream is drawn</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> <span data-zh="">KV 缓存省的是哪笔账</span><span data-en="">Which bill the KV cache saves</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">回到第一幕的成本账：生成第 t 个字时，新字要「回看」前面所有字——在自注意力里，就是拿新字的 Q 跟每个旧字的 K 算分、再取各字 V 的加权和。K 和 V 从哪里来？从每个字的向量做线性投影来。如果每一步都把整段前缀的投影重算一遍，上一步的工作就全白扔：生成 8 个字，无缓存要算 1 加到 8 共 36 行 K/V 投影；有缓存就把上一步算好的存下来，每步只为新字算 1 行，总共 8 行。这就是 KV 缓存——用一点显存，换掉「重算旧字」的重复计算。注意省的是投影那一步；新字跟所有旧字 K 算分的那部分省不掉，因为每一步的 Q 都是新的。动作：把「省投影、不省打分」六个字写下来，这是缓存的边界。</span><span data-en="">Back to act one&#39;s cost bill: when generating the t-th character, the new character must &#39;look back&#39; at all preceding characters — in self-attention, that means taking the new character&#39;s Q against every old character&#39;s K to compute scores, then a weighted sum of each character&#39;s V. Where do K and V come from? From linear projections of each character&#39;s vector. If every step recomputes the projections of the whole prefix, the previous step&#39;s work is thrown away entirely: generating eight characters without a cache means computing one through eight, thirty-six rows of K/V projections in total; with a cache, the previous step&#39;s results are stored and each step computes only one row for the fresh character — eight rows in total. This is the KV cache — trading a little memory to eliminate the repeated work of &#39;recomputing old characters.&#39; Note what is saved: only the projection step; the part where the new character scores against all old K&#39;s cannot be saved, because every step&#39;s Q is new. Action: write down the six words &#39;saves projections, not scoring&#39; — that is the cache&#39;s boundary.</span></p><p><span data-zh="">看实跑表。无缓存的累计投影行是 1、3、6、10、15、21、28、36——就是前 t 个自然数之和；有缓存的是 1 到 8。生成 8 个字，无缓存是有缓存的 4.5 倍。序列越长差距越大：一百个字时，无缓存要 5050 行、有缓存 100 行，差 50.5 倍。两条边界说明。第一，缓存只省「重算旧字投影」；新字的 Q 跟所有旧字 K 算分的那部分还在，而且随长度平方增长——这是上下文窗口成本的根，也是之后算力课要算的账。第二，缓存本身占显存：每一层、每个字的 K 和 V 都要存着，序列越长存得越多，显存也是生成长度的天花板之一。动作：手算一遍——生成 100 个字时，无缓存和有缓存的累计行数各是多少？</span><span data-en="">Look at the live-run table. The cumulative projection rows without cache are one, three, six, ten, fifteen, twenty-one, twenty-eight, thirty-six — the sum of the first t natural numbers; with cache, one through eight. Generating eight characters, the no-cache count is four and a half times the cached one. The longer the sequence, the wider the gap: at a hundred characters, no cache needs five thousand and fifty rows versus a hundred cached — a fifty-and-a-half-fold difference. Two boundary notes. First, the cache only saves &#39;recomputing old characters&#39; projections&#39;; the part where the new character&#39;s Q scores against all old K&#39;s remains, and it grows with the square of length — this is the root of the context-window cost and the bill the compute lesson will settle later. Second, the cache itself occupies memory: the K and V of every layer and every character must be stored, the longer the sequence the more is stored, and memory is one of the ceilings on generation length too. Action: compute by hand — when generating a hundred characters, what are the cumulative row counts with and without cache?</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code>n = 8
+温度 2.0 生成: 我很有趣习学语器学语言</code></div><div class="code-note">Python 3 + numpy; the training section is word-for-word identical to the previous act's, seed seven; sampling seed eleven, output reproducible.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>Four conveyor belts side by side: the greedy belt copies the corpus path without a wrong step; the zero-point-five belt occasionally deviates by one character; the one-point-zero belt deviates more; the two-point-zero belt's characters fly everywhere. The same score table sits at the end of every belt.</p><code>Greedy: highest score each step | temperature sharpens the distribution | seed decides which random stream is drawn</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> Which bill the KV cache saves</h2></header>
+<div class="ch-body"><p>Back to act one's cost bill: when generating the t-th character, the new character must 'look back' at all preceding characters — in self-attention, that means taking the new character's Q against every old character's K to compute scores, then a weighted sum of each character's V. Where do K and V come from? From linear projections of each character's vector. If every step recomputes the projections of the whole prefix, the previous step's work is thrown away entirely: generating eight characters without a cache means computing one through eight, thirty-six rows of K/V projections in total; with a cache, the previous step's results are stored and each step computes only one row for the fresh character — eight rows in total. This is the KV cache — trading a little memory to eliminate the repeated work of 'recomputing old characters.' Note what is saved: only the projection step; the part where the new character scores against all old K's cannot be saved, because every step's Q is new. Action: write down the six words 'saves projections, not scoring' — that is the cache's boundary.</p><p>Look at the live-run table. The cumulative projection rows without cache are one, three, six, ten, fifteen, twenty-one, twenty-eight, thirty-six — the sum of the first t natural numbers; with cache, one through eight. Generating eight characters, the no-cache count is four and a half times the cached one. The longer the sequence, the wider the gap: at a hundred characters, no cache needs five thousand and fifty rows versus a hundred cached — a fifty-and-a-half-fold difference. Two boundary notes. First, the cache only saves 'recomputing old characters' projections'; the part where the new character's Q scores against all old K's remains, and it grows with the square of length — this is the root of the context-window cost and the bill the compute lesson will settle later. Second, the cache itself occupies memory: the K and V of every layer and every character must be stored, the longer the sequence the more is stored, and memory is one of the ceilings on generation length too. Action: compute by hand — when generating a hundred characters, what are the cumulative row counts with and without cache?</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>n = 8
 recompute = 0
 cached = 0
-print(&#39;已生成 token 数  无缓存累计投影行  有缓存累计投影行&#39;)
+print('已生成 token 数  无缓存累计投影行  有缓存累计投影行')
 for t in range(1, n + 1):
     recompute += t
     cached += 1
-    print(&#39;%d              %d                %d&#39; % (t, recompute, cached))
-print(&#39;生成 %d 个 token：无缓存共 %d 行，有缓存共 %d 行，无缓存是有缓存的 %.1f 倍&#39; % (n, recompute, cached, recompute / cached))
-</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>已生成 token 数  无缓存累计投影行  有缓存累计投影行
+    print('%d              %d                %d' % (t, recompute, cached))
+print('生成 %d 个 token：无缓存共 %d 行，有缓存共 %d 行，无缓存是有缓存的 %.1f 倍' % (n, recompute, cached, recompute / cached))
+</code></pre><div class="code-expected"><b>Expected output</b><code>已生成 token 数  无缓存累计投影行  有缓存累计投影行
 1              1                1
 2              3                2
 3              6                3
@@ -360,56 +355,52 @@ print(&#39;生成 %d 个 token：无缓存共 %d 行，有缓存共 %d 行，无
 6              21                6
 7              28                7
 8              36                8
-生成 8 个 token：无缓存共 36 行，有缓存共 8 行，无缓存是有缓存的 4.5 倍</code></div><div class="code-note"><span data-zh="">纯 Python 计数演示，以「一层 K/V 投影行」为单位，不含其他层开销。</span><span data-en="">A pure-Python counting demo in units of &#39;one layer&#39;s K/V projection rows,&#39; excluding overhead of other layers.</span></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">两堆积木对比：左堆每一步都把整叠旧积木重搭一遍（累计 36 块），右堆每步只添一块新的（共 8 块）；右堆下方一个标着「显存」的小盒子存着省下来的旧积木。</span><span data-en="">Two stacks of blocks in contrast: the left stack is rebuilt entirely at every step (thirty-six blocks in total), the right stack adds only one fresh block per step (eight in total); below the right stack, a small box labeled &#39;memory&#39; stores the saved old blocks.</span></p><code><span data-zh="">生成 8 字：无缓存 36 行｜有缓存 8 行｜省 4.5 倍｜省投影、不省打分</span><span data-en="">Generating eight characters: no cache 36 rows | cache 8 rows | 4.5× saved | saves projections, not scoring</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">为什么越写越跑偏</span><span data-en="">Why the more it writes, the more it drifts</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">第三幕的贪心输出里，模型从「趣」字开始吐出了没学过的字——这暴露了生成的第一个大问题：误差累积。每个字都会成为后续字的上下文，一步踩雷，后面的分数表就都建立在「带着雷的文字」上算，越写越歪。贪心解码已经是最保守的挑法，照样可能掉进重复循环——有专门的研究指出，拿最大似然当解码目标会生成干瘪、重复的文本，这不是玩具模型特有的毛病；早期大模型生成时经常陷入「同一句话复读」的死循环，后来的各种采样策略就是冲着治这个开发的。动作：回忆你见过的模型复读名场面，想想它是哪一种循环：卡在重复的片段上，还是越写越不知所云。</span><span data-en="">In act three&#39;s greedy output, the model started emitting characters it had never learned from the character &#39;interesting&#39; onward — this exposes generation&#39;s first big problem: error accumulation. Every character becomes part of the context for the ones after it; step on a mine once, and every following score table is computed on &#39;text carrying the mine,&#39; growing more skewed as writing goes on. Greedy decoding is already the most conservative picking method, and it can still fall into repetition loops — research has specifically pointed out that using maximum likelihood as the decoding objective generates bland, repetitive text; this is not a flaw unique to toy models. Early large models often fell into &#39;repeating the same sentence&#39; death loops during generation, and the various sampling strategies developed later were built precisely to treat this. Action: recall a model-repetition scene you have seen, and think about which kind of loop it is: stuck on a repeated fragment, or drifting further and further from sense.</span></p><p><span data-zh="">第二个问题：玩具模型不知道何时停——语料里没有「结束」符号，生成就会一直滚下去；真实模型把结束符号放进词表，抽到它才收工，这也是词表里一个普通 token 的普通工作。第三个问题：采样随机性本身——温度越高越放飞，所以实践里不同任务配不同温度：代码和数学一般配低，聊天和创作配得高一些。这三个问题往后的训练线和推理线都会展开，现在先记一个公式：生成质量等于分数表的质量乘以采样策略的合适度，两边任何一边塌了，输出都塌。还要说明：KV 缓存三个都不治——它只省计算，不省质量，别把它当成质量的旋钮。动作：把三个问题各用一句话列出来，再标出缓存不治哪个。</span><span data-en="">The second problem: the toy model does not know when to stop — the corpus contains no &#39;end&#39; symbol, so generation just keeps rolling; real models put an end symbol into the vocabulary and stop only when it is drawn, which is also just an ordinary token doing an ordinary job in the vocabulary. The third problem: sampling randomness itself — the higher the temperature, the wilder the flight, so in practice different tasks get different temperatures: code and math usually run low, chat and creation run higher. All three problems will be unfolded later on the training and inference lines; for now, remember one formula: generation quality equals the score table&#39;s quality multiplied by the sampling strategy&#39;s suitability — if either side collapses, the output collapses. One more clarification: the KV cache treats none of the three — it saves computation, not quality; do not mistake it for a quality knob. Action: list the three problems in one sentence each, then mark which one the cache does not treat.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个滚下坡的雪球越滚越大，雪球里裹着几个歪掉的字；旁边一块路牌写着「结束符号：未设置」，路一直延伸出画面；角上一个计算器摇头表示「缓存不治这个」。</span><span data-en="">A snowball rolling downhill growing larger, with a few skewed characters wrapped inside it; beside it, a signpost reading &#39;end symbol: not set,&#39; the road extending out of frame; in a corner, a calculator shakes its head — &#39;the cache does not treat this&#39;.</span></p><code><span data-zh="">跑偏三因：误差累积｜没有结束信号｜采样随机性｜缓存只省计算不省质量</span><span data-en="">Three causes of drift: error accumulation | no end signal | sampling randomness | the cache saves computation, not quality</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">☀</span> <span data-zh="">收束：三问与下一课</span><span data-en="">Closing: three questions and the next lesson</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">这一课收束成三个问题，答得上来就算过关。第一问：自回归循环是什么？——算下一字的分数表、挑一个字贴到末尾、喂回输入再算，一个字一个字滚；没有整句草稿，只有滚动。第二问：贪心和温度采样差在哪？——贪心每步拿最高分，稳但容易复读；温度调分布的陡峭度，低保守高大胆，种子决定抽到哪一串随机数。第三问：KV 缓存省的是什么计算？——省「每步重算旧字的 K/V 投影」的重复劳动：生成 8 个字，36 行变 8 行，差 4.5 倍；但新字跟所有旧字 K 算分的那部分省不掉，随长度平方增长。动作：把三问的答案各用一句话讲给一个假想的同学听。</span><span data-en="">This lesson closes with three questions; answer them and you pass. Question one: what is the autoregressive loop? — compute the next character&#39;s score table, append a picked character to the end, feed it back into the input, and compute again, rolling one character at a time; there is no whole-sentence draft, only rolling. Question two: how do greedy and temperature sampling differ? — greedy takes the highest score every step, stable but prone to repetition; temperature adjusts how sharp the distribution is, low is conservative and high is bold, and the seed decides which random stream gets drawn. Question three: which computation does the KV cache save? — it saves the repeated labor of &#39;recomputing old characters&#39; K/V projections at every step&#39;: generating eight characters, thirty-six rows become eight, a four-and-a-half-fold difference; but the part where the new character scores against all old K&#39;s cannot be saved, and it grows with the square of length. Action: explain each answer in one sentence to an imaginary classmate.</span></p><p><span data-zh="">下一课预告：缩放定律。前面几课一直在说「大模型」，可到底多大算大？参数、数据、算力，是简单的线性账吗？下一课读著名的缩放研究的幂律曲线：三样东西各自放大十倍，损失分别降多少；为什么业界敢押注「堆算力」这条路。这一课的玩具模型也是铺垫：给它更多语料、更大维度、更深块数，就是走向缩放的那条路——而每一样要付出的计算账，正是再下一课「算力三本账」的主题。动作：预习式地想一个问题——参数翻倍，效果也翻倍吗？你的直觉从哪来？延伸阅读：参见 L3-17 课、参见 L2-14 课——同一知识链条上的上下游课。</span><span data-en="">Next lesson preview: scaling laws. The previous lessons have kept saying &#39;large models&#39; — but how large is large? Are parameters, data, and compute a simple linear bill? The next lesson reads the power-law curves of the famous scaling studies: when each of the three is scaled up tenfold, how much does the loss fall respectively; and why does the industry dare to bet on the &#39;stack more compute&#39; road. This lesson&#39;s toy model is also foreshadowing: give it more corpus, larger dimensions, and more layers, and that is the road toward scaling — while the computation bill each step costs is exactly the theme of the lesson after next, &#39;the three ledgers of compute.&#39; Action: prep by thinking through one question — if parameters double, does the effect double? Where does your intuition come from? Further reading: see lesson L3-17 and lesson L2-14 — upstream and downstream lessons on the same knowledge chain.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三格清单板：循环是什么、字怎么挑、缓存省什么，三格全部打勾；板子右侧三条上扬的曲线正在被画出来，曲线标题牌上写着「下一课：缩放定律」。</span><span data-en="">A three-item checklist board: what the loop is, how characters are picked, what the cache saves — all ticked; on the board&#39;s right, three rising curves are being drawn, with a title plate reading &#39;next lesson: scaling laws&#39;.</span></p><code><span data-zh="">三问：循环怎么滚｜字怎么挑｜缓存省什么</span><span data-en="">Three questions: how the loop rolls | how characters are picked | what the cache saves</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">模型是先把整句话想好，再一口气写出来的。</span><span data-en="">The model thinks of the whole sentence first, then writes it out in one breath.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">自回归生成一次只产一个字：每个后续字都依赖已生成的文字，没有「整句草稿」这个环节；聊天界面的逐字输出就是这个循环的外在表现。</span><span data-en="">Autoregressive generation produces one character at a time: every following character depends on the text already generated, and there is no &#39;whole-sentence draft&#39; stage; the character-by-character output on a chat screen is this loop made visible.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">温度越高模型越笨，温度越低模型越聪明。</span><span data-en="">Higher temperature makes the model dumber; lower temperature makes it smarter.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">温度只调采样前分布的陡峭度，不改参数里的知识；高低各有适用场景——代码数学配低、聊天创作配高，是任务决定旋钮，不是聪明程度。</span><span data-en="">Temperature only adjusts how sharp the distribution is before sampling; it does not change the knowledge in the parameters. High and low each suit different tasks — code and math run low, chat and creation run higher — the task decides the knob, not intelligence.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">KV 缓存是显存升级，显存够大就不需要缓存。</span><span data-en="">The KV cache is a memory upgrade — with enough memory, no cache is needed.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">缓存省的是重复计算不是存储：没有它，每步都要重算整段前缀的 K/V 投影，计算量随长度平方涨；它是用显存换计算，显存反而是它的另一重成本。</span><span data-en="">What the cache saves is repeated computation, not storage: without it, every step recomputes the K/V projections of the whole prefix and the computation grows with the square of length — it trades memory for compute, and memory is its other cost.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Autoregressive generation rolls character by character: compute the next character&#39;s score table, append a picked character, feed it back, and compute again — no whole-sentence draft, only rolling.</li><li>Greedy takes the highest score every step, stable but prone to repetition; temperature sharpens or flattens the distribution, low is conservative and high is bold, and the seed decides which random stream is drawn.</li><li>The KV cache stores old characters&#39; K and V so each step computes only the fresh one: generating eight characters, thirty-six rows become eight, a four-and-a-half-fold difference; but scoring the new character against all old K&#39;s remains and grows with the square of length.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/course/why-outputs-vary/"><span data-zh="">课程：为什么同一句话两次输出不同</span><span data-en="">Course: Why the same prompt gives different outputs</span></a></li><li><a href="https://learn.specul.com/term/%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81/"><span data-zh="">词条：投机解码</span><span data-en="">Term: speculative decoding</span></a></li><li><a href="https://learn.specul.com/course/train-char-model/"><span data-zh="">相关课程</span><span data-en="">Related lesson</span></a></li><li><a href="https://learn.specul.com/course/scaling-laws/"><span data-zh="">相关课程</span><span data-en="">Related lesson</span></a></li><li><a href="https://learn.specul.com/course/compute-ledgers/"><span data-zh="">相关课程</span><span data-en="">Related lesson</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener"><span data-zh="">Holtzman 等：The Curious Case of Neural Text Degeneration（贪心解码的干瘪重复问题与采样修复，ICLR 2020）</span><span data-en="">Holtzman et al.: The Curious Case of Neural Text Degeneration (greedy decoding&#39;s bland repetition problem and the sampling fix, ICLR 2020)</span></a><small>arXiv · 论文</small></li><li><a href="https://learn.specul.com/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener"><span data-zh="">本站词条：自回归生成</span><span data-en="">Site term: autoregressive generation</span></a><small>Specul Learn · 站点词条</small></li><li><a href="https://learn.specul.com/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener"><span data-zh="">本站词条：KV 缓存</span><span data-en="">Site term: KV cache</span></a><small>Specul Learn · 站点词条</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../transformer-block/"><span>← Previous</span><b>Transformer II: the complete block</b></a>
-    <a class="next" href="../scaling-laws/"><span>Next →</span><b>Scaling laws: the power laws of parameters, data, and compute</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">走完自回归生成循环：算分数表、挑字贴回、滚动下一步。</span><span data-en="">Walk through the autoregressive generation loop: compute the score table, append a picked character, and roll to the next step.</span></li><li><span data-zh="">训练最小的玩具字符模型，报出损失下降与「机」字后的分布。</span><span data-en="">Train the smallest toy character model and report the loss drop and the distribution after the character for &#39;machine&#39;.</span></li><li><span data-zh="">对比贪心与不同温度的输出，说出种子和温度各起什么作用。</span><span data-en="">Compare greedy and different temperatures&#39; outputs, and explain what the seed and the temperature each do.</span></li><li><span data-zh="">手算 KV 缓存省下的 K/V 投影行数，并说出它不省哪一部分。</span><span data-en="">Compute by hand the K/V projection rows the KV cache saves, and state which part it does not save.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener"><span data-zh="">自回归生成</span><span data-en="">Autoregressive generation</span></a><small><span data-zh="">一次生成一个、把生成结果喂回输入继续滚——模型写文字的基本形态。</span><span data-en="">Generating one unit at a time and feeding the result back into the input to keep rolling — the basic form of how models write text.</span></small></li><li><a href="https://learn.specul.com/term/%E6%B8%A9%E5%BA%A6/" rel="noopener"><span data-zh="">温度</span><span data-en="">Temperature</span></a><small><span data-zh="">采样前调节分数分布陡峭程度的旋钮：越小越保守，越大越大胆；它不改参数里的知识。</span><span data-en="">A knob adjusting how sharp the score distribution is before sampling: smaller is more conservative, larger is bolder; it does not change the knowledge in the parameters.</span></small></li><li><a href="https://learn.specul.com/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener"><span data-zh="">KV 缓存</span><span data-en="">KV cache</span></a><small><span data-zh="">把前几步算过的键和值存下来，每新一步只算新字——用显存换「重算旧字」的重复计算。</span><span data-en="">Storing the keys and values computed in previous steps so each new step computes only the fresh one — trading memory for the repeated work of recomputing old tokens.</span></small></li><li><a href="https://learn.specul.com/term/%E9%87%87%E6%A0%B7%20-%20%E9%87%87%E6%A0%B7%E5%8F%82%E6%95%B0/" rel="noopener"><span data-zh="">采样 - 采样参数</span><span data-en="">Sampling and sampling parameters</span></a><small><span data-zh="">从分数表里挑字的策略总称：贪心、温度、截断等旋钮，决定生成的风格与稳定性。</span><span data-en="">The family of strategies for picking characters from the score table: greedy, temperature, truncation and other knobs deciding style and stability.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">写东西是「滚动」</span><span data-en="">Writing is rolling</span></a><a href="#s1"><i>02</i><span data-zh="">训一个最小的字符模型</span><span data-en="">Training the smallest character model</span></a><a href="#s2"><i>03</i><span data-zh="">贪心与温度：同一张表，不同的挑法</span><span data-en="">Greedy and temperature: same table, different picking</span></a><a href="#s3"><i>04</i><span data-zh="">KV 缓存省的是哪笔账</span><span data-en="">Which bill the KV cache saves</span></a><a href="#s4"><i>05</i><span data-zh="">为什么越写越跑偏</span><span data-en="">Why the more it writes, the more it drifts</span></a><a href="#s5"><i>06</i><span data-zh="">收束：三问与下一课</span><span data-en="">Closing: three questions and the next lesson</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L3-16">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+生成 8 个 token：无缓存共 36 行，有缓存共 8 行，无缓存是有缓存的 4.5 倍</code></div><div class="code-note">A pure-Python counting demo in units of 'one layer's K/V projection rows,' excluding overhead of other layers.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>Two stacks of blocks in contrast: the left stack is rebuilt entirely at every step (thirty-six blocks in total), the right stack adds only one fresh block per step (eight in total); below the right stack, a small box labeled 'memory' stores the saved old blocks.</p><code>Generating eight characters: no cache 36 rows | cache 8 rows | 4.5× saved | saves projections, not scoring</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚠</span> Why the more it writes, the more it drifts</h2></header>
+<div class="ch-body"><p>In act three's greedy output, the model started emitting characters it had never learned from the character 'interesting' onward — this exposes generation's first big problem: error accumulation. Every character becomes part of the context for the ones after it; step on a mine once, and every following score table is computed on 'text carrying the mine,' growing more skewed as writing goes on. Greedy decoding is already the most conservative picking method, and it can still fall into repetition loops — research has specifically pointed out that using maximum likelihood as the decoding objective generates bland, repetitive text; this is not a flaw unique to toy models. Early large models often fell into 'repeating the same sentence' death loops during generation, and the various sampling strategies developed later were built precisely to treat this. Action: recall a model-repetition scene you have seen, and think about which kind of loop it is: stuck on a repeated fragment, or drifting further and further from sense.</p><p>The second problem: the toy model does not know when to stop — the corpus contains no 'end' symbol, so generation just keeps rolling; real models put an end symbol into the vocabulary and stop only when it is drawn, which is also just an ordinary token doing an ordinary job in the vocabulary. The third problem: sampling randomness itself — the higher the temperature, the wilder the flight, so in practice different tasks get different temperatures: code and math usually run low, chat and creation run higher. All three problems will be unfolded later on the training and inference lines; for now, remember one formula: generation quality equals the score table's quality multiplied by the sampling strategy's suitability — if either side collapses, the output collapses. One more clarification: the KV cache treats none of the three — it saves computation, not quality; do not mistake it for a quality knob. Action: list the three problems in one sentence each, then mark which one the cache does not treat.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A snowball rolling downhill growing larger, with a few skewed characters wrapped inside it; beside it, a signpost reading 'end symbol: not set,' the road extending out of frame; in a corner, a calculator shakes its head — 'the cache does not treat this'.</p><code>Three causes of drift: error accumulation | no end signal | sampling randomness | the cache saves computation, not quality</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">☀</span> Closing: three questions and the next lesson</h2></header>
+<div class="ch-body"><p>This lesson closes with three questions; answer them and you pass. Question one: what is the autoregressive loop? — compute the next character's score table, append a picked character to the end, feed it back into the input, and compute again, rolling one character at a time; there is no whole-sentence draft, only rolling. Question two: how do greedy and temperature sampling differ? — greedy takes the highest score every step, stable but prone to repetition; temperature adjusts how sharp the distribution is, low is conservative and high is bold, and the seed decides which random stream gets drawn. Question three: which computation does the KV cache save? — it saves the repeated labor of 'recomputing old characters' K/V projections at every step': generating eight characters, thirty-six rows become eight, a four-and-a-half-fold difference; but the part where the new character scores against all old K's cannot be saved, and it grows with the square of length. Action: explain each answer in one sentence to an imaginary classmate.</p><p>Next lesson preview: scaling laws. The previous lessons have kept saying 'large models' — but how large is large? Are parameters, data, and compute a simple linear bill? The next lesson reads the power-law curves of the famous scaling studies: when each of the three is scaled up tenfold, how much does the loss fall respectively; and why does the industry dare to bet on the 'stack more compute' road. This lesson's toy model is also foreshadowing: give it more corpus, larger dimensions, and more layers, and that is the road toward scaling — while the computation bill each step costs is exactly the theme of the lesson after next, 'the three ledgers of compute.' Action: prep by thinking through one question — if parameters double, does the effect double? Where does your intuition come from? Further reading: see lesson L3-17 and lesson L2-14 — upstream and downstream lessons on the same knowledge chain.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A three-item checklist board: what the loop is, how characters are picked, what the cache saves — all ticked; on the board's right, three rising curves are being drawn, with a title plate reading 'next lesson: scaling laws'.</p><code>Three questions: how the loop rolls | how characters are picked | what the cache saves</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× The model thinks of the whole sentence first, then writes it out in one breath.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Autoregressive generation produces one character at a time: every following character depends on the text already generated, and there is no 'whole-sentence draft' stage; the character-by-character output on a chat screen is this loop made visible.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Higher temperature makes the model dumber; lower temperature makes it smarter.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>Temperature only adjusts how sharp the distribution is before sampling; it does not change the knowledge in the parameters. High and low each suit different tasks — code and math run low, chat and creation run higher — the task decides the knob, not intelligence.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× The KV cache is a memory upgrade — with enough memory, no cache is needed.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>What the cache saves is repeated computation, not storage: without it, every step recomputes the K/V projections of the whole prefix and the computation grows with the square of length — it trades memory for compute, and memory is its other cost.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>自回归生成逐字滚动：算下一字的分数表、挑一个字贴到末尾、喂回输入再算——没有整句草稿，只有滚动。</li><li>贪心每步拿最高分，稳但易复读；温度调分布的陡峭度，低保守高大胆，种子决定抽到哪一串随机数。</li><li>KV 缓存把旧字的 K/V 存下来、每步只算新字：生成 8 个字 36 行变 8 行，差 4.5 倍；但新字跟所有旧字算分那部分省不掉，随长度平方增长。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/course/why-outputs-vary/">Course: Why the same prompt gives different outputs</a></li><li><a href="https://learn.specul.com/en/term/%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81/">Term: speculative decoding</a></li><li><a href="https://learn.specul.com/en/course/train-char-model/">Related lesson</a></li><li><a href="https://learn.specul.com/en/course/scaling-laws/">Related lesson</a></li><li><a href="https://learn.specul.com/en/course/compute-ledgers/">Related lesson</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener">Holtzman et al.: The Curious Case of Neural Text Degeneration (greedy decoding's bland repetition problem and the sampling fix, ICLR 2020)</a><small>arXiv · 论文</small></li><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener">Site term: autoregressive generation</a><small>Specul Learn · 站点词条</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">Site term: KV cache</a><small>Specul Learn · 站点词条</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/transformer-block/"><span>← 上一课</span><b>Transformer II：完整块</b></a>
+<a class="next" href="/en/course/scaling-laws/"><span>下一课 →</span><b>缩放定律：参数、数据与算力的幂律</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Walk through the autoregressive generation loop: compute the score table, append a picked character, and roll to the next step.</li><li>Train the smallest toy character model and report the loss drop and the distribution after the character for 'machine'.</li><li>Compare greedy and different temperatures' outputs, and explain what the seed and the temperature each do.</li><li>Compute by hand the K/V projection rows the KV cache saves, and state which part it does not save.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener">Autoregressive generation</a><small>Generating one unit at a time and feeding the result back into the input to keep rolling — the basic form of how models write text.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Temperature</a><small>A knob adjusting how sharp the score distribution is before sampling: smaller is more conservative, larger is bolder; it does not change the knowledge in the parameters.</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">KV cache</a><small>Storing the keys and values computed in previous steps so each new step computes only the fresh one — trading memory for the repeated work of recomputing old tokens.</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%87%E6%A0%B7%20-%20%E9%87%87%E6%A0%B7%E5%8F%82%E6%95%B0/" rel="noopener">Sampling and sampling parameters</a><small>The family of strategies for picking characters from the score table: greedy, temperature, truncation and other knobs deciding style and stability.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Writing is rolling</a><a href="#s1"><i>02</i>Training the smallest character model</a><a href="#s2"><i>03</i>Greedy and temperature: same table, different picking</a><a href="#s3"><i>04</i>Which bill the KV cache saves</a><a href="#s4"><i>05</i>Why the more it writes, the more it drifts</a><a href="#s5"><i>06</i>Closing: three questions and the next lesson</a></div>
+<button class="mark-btn" data-mark="L3-16" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -439,18 +430,17 @@ print(&#39;生成 %d 个 token：无缓存共 %d 行，有缓存共 %d 行，无
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

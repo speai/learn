@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -139,7 +139,6 @@
 }</style>
 <link href="https://learn.specul.com/course/api-or-local/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/api-or-local/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/api-or-local/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/" title="投机取巧">
@@ -203,96 +202,85 @@
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></div>
-  <section class="course-hero">
-    <div class="kicker">L22 · <span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></div>
-    <h1><span data-zh="">API 还是本地：一张判断表</span><span data-en="">API or local: one decision sheet</span></h1>
-    <p class="deck"><span data-zh="">没有一概而论的更优解。把任务、数据、用量、质量、运维和退出六项排成一张表，给每项打分，答案通常会自己浮现。</span><span data-en="">There is no universal winner. Put task, data, volume, quality, operations and exit into one sheet, score each, and the answer usually appears on its own.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">先写任务，再谈方案</span><span data-en="">Write the task before the options</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">判断表第一列不是「哪个技术更好」，而是「我要做的任务是什么、验收条件是什么」。同一个工具对不同任务的答案可以完全相反。</span><span data-en="">The first column is not “which technology is better” but “what is my task and acceptance test”. The same tool can get opposite verdicts for different tasks.</span></p><p><span data-zh="">把任务写成一两句能被复核的话，后面五项评分才有意义。</span><span data-en="">Write the task as one or two reviewable sentences; only then do the other five scores mean anything.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张判断表，最左列是任务描述，后面五列留空。</span><span data-en="">A decision sheet with the task in the first column and five blank columns after.</span></p><code><span data-zh="">任务与验收 → 再评分</span><span data-en="">task and acceptance → then score</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">六项标准怎么打分</span><span data-en="">How to score the six criteria</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">任务覆盖：能不能稳定达到验收条件。数据：留存与地域是否可接受。用量：固定成本能否摊薄。质量：在自己的题目上是否够用。</span><span data-en="">Task coverage: can it meet acceptance reliably. Data: are retention and region acceptable. Volume: can fixed cost be amortised. Quality: is it good enough on your own questions.</span></p><p><span data-zh="">运维：有没有人管和多久能恢复。退出：数据、配置、评测能否带走。每项按 1 到 5 分，写下理由而不是只写分数。</span><span data-en="">Operations: who maintains it and how fast it recovers. Exit: can data, configuration and evaluations leave. Score each 1–5 and write the reason, not just the number.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">六行评分表，每行有分数和一句理由。</span><span data-en="">A six-row score sheet with a number and a short reason in each row.</span></p><code><span data-zh="">覆盖 / 数据 / 用量 / 质量 / 运维 / 退出</span><span data-en="">coverage / data / volume / quality / ops / exit</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">倾向 API 的条件</span><span data-en="">Conditions that favour API</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">用量波动大、任务需要最强模型、没有运维人手、数据本身不敏感、需要快速上线。这些条件叠加时，API 通常更合适。</span><span data-en="">Volatile volume, a need for the strongest model, no operations staff, non-sensitive data and a fast launch. Together these usually favour API.</span></p><p><span data-zh="">代价是单价随用量增长、模型可能由服务商单方面更新、退出要做迁移。采用之初就把提示存成纯文本。</span><span data-en="">The price is per-token spend, provider-side model changes and a migration at exit. Keep prompts as plain text from day one.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张 API 卡片，五个有利条件亮起，三个代价列在背面。</span><span data-en="">An API card with five favourable lights and three costs listed on the back.</span></p><code><span data-zh="">量小、要强、没人管 → API</span><span data-en="">small volume, top quality, no ops → API</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">倾向本地的条件</span><span data-en="">Conditions that favour local</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">用量稳定且高、数据不能出网、任务对特定模型足够满意、团队能承担运维、许可允许。这些条件叠加时，本地才可能划算。</span><span data-en="">Steady high volume, data that cannot leave, a task well served by a particular model, a team able to operate it and a permitting licence. Together these may make local worthwhile.</span></p><p><span data-zh="">代价是硬件投入、显存与带宽约束、升级与安全都要自己负责。别忘了把人力算进成本。</span><span data-en="">The price is hardware, memory and bandwidth limits, plus upgrades and security on your shoulders. Remember to count human time.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一台本地机器，五个有利条件亮起，四个代价列在旁边。</span><span data-en="">A local machine with five favourable lights and four costs beside it.</span></p><code><span data-zh="">量大、敏感、能运维 → 本地</span><span data-en="">high volume, sensitive data, ops ready → local</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">混合方案常常更现实</span><span data-en="">A hybrid is often more realistic</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">敏感步骤本地做，创意或难题走 API；日常用本地小模型，复杂任务才升级。很多团队最后落在这种分层上。</span><span data-en="">Sensitive steps locally, creative or hard cases through API; a small local model for routine work and an upgrade for complex tasks. Many teams end up with layers.</span></p><p><span data-zh="">分层的前提是接口统一、记录完整，否则两套系统的结果没法比较，出问题也难定位。</span><span data-en="">Layering requires common interfaces and complete records, or the two systems cannot be compared and failures are hard to locate.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个任务分流到本机与云端两条路径，结果汇入同一张记录表。</span><span data-en="">A task splits to local and cloud paths; results meet in one record sheet.</span></p><code><span data-zh="">分层 ≠ 混乱</span><span data-en="">layered ≠ chaotic</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">写下依据，留好反转条件</span><span data-en="">Write the reasoning and the reversal conditions</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">决策记录里除了结论，还要写「什么情况下会改主意」：用量涨到多少、价格变到多少、数据要求怎么变。这样以后复盘有据可依。</span><span data-en="">Besides the verdict, write “what would change my mind”: at what volume, price or data requirement. Then a later review has something to stand on.</span></p><p><span data-zh="">下一课把公开基准变成自己的验收题，让你的评分 column 有真实数据支撑。</span><span data-en="">Next, turn public benchmarks into your own acceptance set so those score columns rest on real data.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张决策记录卡，底部写着「若……则重评」。</span><span data-en="">A decision record card with “if … then reconsider” at the bottom.</span></p><code><span data-zh="">下一课：把基准变成自己的验收题</span><span data-en="">Next: turn benchmarks into your own acceptance set</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">本地一定比 API 省钱。</span><span data-en="">Local is always cheaper than API.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">取决于用量、硬件摊销和运维人力，存在交叉点。</span><span data-en="">It depends on volume, amortisation and operations time; there is a crossover point.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">选最强模型就对了。</span><span data-en="">Just pick the strongest model.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">要看任务覆盖、数据、成本和退出。最强的模型未必最适合。</span><span data-en="">Check task coverage, data, cost and exit. The strongest model may not be the best fit.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">一旦选定就不用再评。</span><span data-en="">Once chosen, no need to re-evaluate.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">用量、价格、模型和条款都会变，要设复核触发条件。</span><span data-en="">Volume, price, model and terms all change; set review triggers.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>先写任务和验收，再用六项标准打分。</li><li>API 偏轻量与弹性，本地偏高用量与数据可控。</li><li>决策记录要写依据，也要写反转条件。</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%BF%81%E7%A7%BB%E8%AF%84%E4%BC%B0/"><span data-zh="">术语：迁移评估</span><span data-en="">Term: migration assessment</span></a></li><li><a href="https://learn.specul.com/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/"><span data-zh="">术语：开源模型</span><span data-en="">Term: open model</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%BF%81%E7%A7%BB%E8%AF%84%E4%BC%B0/" rel="noopener"><span data-zh="">站内术语：迁移评估</span><span data-en="">Internal term: migration assessment</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">站内术语：单次调用成本</span><span data-en="">Internal term: per-call cost</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%AE%B8%E5%8F%AF%E8%AF%81/" rel="noopener"><span data-zh="">站内术语：许可证</span><span data-en="">Internal term: licence</span></a><small>学 AI · internal</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../licence-data-exit/"><span>← 上一课</span><b>许可证、数据与退出</b></a>
-    <a class="next" href="../own-acceptance-set/"><span>下一课 →</span><b>把基准变成自己的验收题</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">用六项标准比较 API 与本地。</span><span data-en="">Compare API and local hosting on six criteria.</span></li><li><span data-zh="">给一个具体任务做出选择并写出依据。</span><span data-en="">Make a choice for a specific task and write the reasoning.</span></li><li><span data-zh="">识别哪些条件下答案会反转。</span><span data-en="">Identify the conditions that would flip the answer.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/" rel="noopener"><span data-zh="">开源模型</span><span data-en="">Open model</span></a><small><span data-zh="">权重可获取、可按许可使用的模型。</span><span data-en="">A model with available weights usable under a licence.</span></small></li><li><a href="https://learn.specul.com/term/%E8%BF%81%E7%A7%BB%E8%AF%84%E4%BC%B0/" rel="noopener"><span data-zh="">迁移评估</span><span data-en="">Migration assessment</span></a><small><span data-zh="">估算换方案需要改多少东西。</span><span data-en="">Estimating how much must change to switch.</span></small></li><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">单次调用成本</span><span data-en="">Per-call cost</span></a><small><span data-zh="">一次请求折算出的费用。</span><span data-en="">The cost of one request.</span></small></li><li><a href="https://learn.specul.com/term/%E8%AE%B8%E5%8F%AF%E8%AF%81/" rel="noopener"><span data-zh="">许可证</span><span data-en="">Licence</span></a><small><span data-zh="">决定可用范围的法律文本。</span><span data-en="">The legal text defining permitted use.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">先写任务，再谈方案</span><span data-en="">Write the task before the options</span></a><a href="#s1"><i>02</i><span data-zh="">六项标准怎么打分</span><span data-en="">How to score the six criteria</span></a><a href="#s2"><i>03</i><span data-zh="">倾向 API 的条件</span><span data-en="">Conditions that favour API</span></a><a href="#s3"><i>04</i><span data-zh="">倾向本地的条件</span><span data-en="">Conditions that favour local</span></a><a href="#s4"><i>05</i><span data-zh="">混合方案常常更现实</span><span data-en="">A hybrid is often more realistic</span></a><a href="#s5"><i>06</i><span data-zh="">写下依据，留好反转条件</span><span data-en="">Write the reasoning and the reversal conditions</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L22">标记为已学完</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></div>
+<section class="course-hero">
+<div class="kicker">L22 · <span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></div>
+<h1><span data-zh="">API 还是本地：一张判断表</span><span data-en="">API or local: one decision sheet</span></h1>
+<p class="deck"><span data-zh="">没有一概而论的更优解。把任务、数据、用量、质量、运维和退出六项排成一张表，给每项打分，答案通常会自己浮现。</span><span data-en="">There is no universal winner. Put task, data, volume, quality, operations and exit into one sheet, score each, and the answer usually appears on its own.</span></p>
+<div class="meta-row">
+<span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
+<span class="meta-pill"><span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></span>
+</div>
+</section>
+<div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">先写任务，再谈方案</span><span data-en="">Write the task before the options</span></h2></header>
+<div class="ch-body"><p><span data-zh="">判断表第一列不是「哪个技术更好」，而是「我要做的任务是什么、验收条件是什么」。同一个工具对不同任务的答案可以完全相反。</span><span data-en="">The first column is not “which technology is better” but “what is my task and acceptance test”. The same tool can get opposite verdicts for different tasks.</span></p><p><span data-zh="">把任务写成一两句能被复核的话，后面五项评分才有意义。</span><span data-en="">Write the task as one or two reviewable sentences; only then do the other five scores mean anything.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张判断表，最左列是任务描述，后面五列留空。</span><span data-en="">A decision sheet with the task in the first column and five blank columns after.</span></p><code><span data-zh="">任务与验收 → 再评分</span><span data-en="">task and acceptance → then score</span></code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">六项标准怎么打分</span><span data-en="">How to score the six criteria</span></h2></header>
+<div class="ch-body"><p><span data-zh="">任务覆盖：能不能稳定达到验收条件。数据：留存与地域是否可接受。用量：固定成本能否摊薄。质量：在自己的题目上是否够用。</span><span data-en="">Task coverage: can it meet acceptance reliably. Data: are retention and region acceptable. Volume: can fixed cost be amortised. Quality: is it good enough on your own questions.</span></p><p><span data-zh="">运维：有没有人管和多久能恢复。退出：数据、配置、评测能否带走。每项按 1 到 5 分，写下理由而不是只写分数。</span><span data-en="">Operations: who maintains it and how fast it recovers. Exit: can data, configuration and evaluations leave. Score each 1–5 and write the reason, not just the number.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">六行评分表，每行有分数和一句理由。</span><span data-en="">A six-row score sheet with a number and a short reason in each row.</span></p><code><span data-zh="">覆盖 / 数据 / 用量 / 质量 / 运维 / 退出</span><span data-en="">coverage / data / volume / quality / ops / exit</span></code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">倾向 API 的条件</span><span data-en="">Conditions that favour API</span></h2></header>
+<div class="ch-body"><p><span data-zh="">用量波动大、任务需要最强模型、没有运维人手、数据本身不敏感、需要快速上线。这些条件叠加时，API 通常更合适。</span><span data-en="">Volatile volume, a need for the strongest model, no operations staff, non-sensitive data and a fast launch. Together these usually favour API.</span></p><p><span data-zh="">代价是单价随用量增长、模型可能由服务商单方面更新、退出要做迁移。采用之初就把提示存成纯文本。</span><span data-en="">The price is per-token spend, provider-side model changes and a migration at exit. Keep prompts as plain text from day one.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张 API 卡片，五个有利条件亮起，三个代价列在背面。</span><span data-en="">An API card with five favourable lights and three costs listed on the back.</span></p><code><span data-zh="">量小、要强、没人管 → API</span><span data-en="">small volume, top quality, no ops → API</span></code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">倾向本地的条件</span><span data-en="">Conditions that favour local</span></h2></header>
+<div class="ch-body"><p><span data-zh="">用量稳定且高、数据不能出网、任务对特定模型足够满意、团队能承担运维、许可允许。这些条件叠加时，本地才可能划算。</span><span data-en="">Steady high volume, data that cannot leave, a task well served by a particular model, a team able to operate it and a permitting licence. Together these may make local worthwhile.</span></p><p><span data-zh="">代价是硬件投入、显存与带宽约束、升级与安全都要自己负责。别忘了把人力算进成本。</span><span data-en="">The price is hardware, memory and bandwidth limits, plus upgrades and security on your shoulders. Remember to count human time.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一台本地机器，五个有利条件亮起，四个代价列在旁边。</span><span data-en="">A local machine with five favourable lights and four costs beside it.</span></p><code><span data-zh="">量大、敏感、能运维 → 本地</span><span data-en="">high volume, sensitive data, ops ready → local</span></code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">混合方案常常更现实</span><span data-en="">A hybrid is often more realistic</span></h2></header>
+<div class="ch-body"><p><span data-zh="">敏感步骤本地做，创意或难题走 API；日常用本地小模型，复杂任务才升级。很多团队最后落在这种分层上。</span><span data-en="">Sensitive steps locally, creative or hard cases through API; a small local model for routine work and an upgrade for complex tasks. Many teams end up with layers.</span></p><p><span data-zh="">分层的前提是接口统一、记录完整，否则两套系统的结果没法比较，出问题也难定位。</span><span data-en="">Layering requires common interfaces and complete records, or the two systems cannot be compared and failures are hard to locate.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一个任务分流到本机与云端两条路径，结果汇入同一张记录表。</span><span data-en="">A task splits to local and cloud paths; results meet in one record sheet.</span></p><code><span data-zh="">分层 ≠ 混乱</span><span data-en="">layered ≠ chaotic</span></code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">写下依据，留好反转条件</span><span data-en="">Write the reasoning and the reversal conditions</span></h2></header>
+<div class="ch-body"><p><span data-zh="">决策记录里除了结论，还要写「什么情况下会改主意」：用量涨到多少、价格变到多少、数据要求怎么变。这样以后复盘有据可依。</span><span data-en="">Besides the verdict, write “what would change my mind”: at what volume, price or data requirement. Then a later review has something to stand on.</span></p><p><span data-zh="">下一课把公开基准变成自己的验收题，让你的评分 column 有真实数据支撑。</span><span data-en="">Next, turn public benchmarks into your own acceptance set so those score columns rest on real data.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张决策记录卡，底部写着「若……则重评」。</span><span data-en="">A decision record card with “if … then reconsider” at the bottom.</span></p><code><span data-zh="">下一课：把基准变成自己的验收题</span><span data-en="">Next: turn benchmarks into your own acceptance set</span></code></div>
+</section>
+<h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">本地一定比 API 省钱。</span><span data-en="">Local is always cheaper than API.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">取决于用量、硬件摊销和运维人力，存在交叉点。</span><span data-en="">It depends on volume, amortisation and operations time; there is a crossover point.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">选最强模型就对了。</span><span data-en="">Just pick the strongest model.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">要看任务覆盖、数据、成本和退出。最强的模型未必最适合。</span><span data-en="">Check task coverage, data, cost and exit. The strongest model may not be the best fit.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">一旦选定就不用再评。</span><span data-en="">Once chosen, no need to re-evaluate.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">用量、价格、模型和条款都会变，要设复核触发条件。</span><span data-en="">Volume, price, model and terms all change; set review triggers.</span></p></div>
+</div></div>
+<h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>先写任务和验收，再用六项标准打分。</li><li>API 偏轻量与弹性，本地偏高用量与数据可控。</li><li>决策记录要写依据，也要写反转条件。</li></ul></div>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%BF%81%E7%A7%BB%E8%AF%84%E4%BC%B0/"><span data-zh="">术语：迁移评估</span><span data-en="">Term: migration assessment</span></a></li><li><a href="https://learn.specul.com/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/"><span data-zh="">术语：开源模型</span><span data-en="">Term: open model</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E8%BF%81%E7%A7%BB%E8%AF%84%E4%BC%B0/" rel="noopener"><span data-zh="">站内术语：迁移评估</span><span data-en="">Internal term: migration assessment</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">站内术语：单次调用成本</span><span data-en="">Internal term: per-call cost</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E8%AE%B8%E5%8F%AF%E8%AF%81/" rel="noopener"><span data-zh="">站内术语：许可证</span><span data-en="">Internal term: licence</span></a><small>学 AI · internal</small></li></ul>
+<div class="lesson-nav">
+<a href="../licence-data-exit/"><span>← 上一课</span><b>许可证、数据与退出</b></a>
+<a class="next" href="../own-acceptance-set/"><span>下一课 →</span><b>把基准变成自己的验收题</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">用六项标准比较 API 与本地。</span><span data-en="">Compare API and local hosting on six criteria.</span></li><li><span data-zh="">给一个具体任务做出选择并写出依据。</span><span data-en="">Make a choice for a specific task and write the reasoning.</span></li><li><span data-zh="">识别哪些条件下答案会反转。</span><span data-en="">Identify the conditions that would flip the answer.</span></li></ol></div>
+<div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/" rel="noopener"><span data-zh="">开源模型</span><span data-en="">Open model</span></a><small><span data-zh="">权重可获取、可按许可使用的模型。</span><span data-en="">A model with available weights usable under a licence.</span></small></li><li><a href="https://learn.specul.com/term/%E8%BF%81%E7%A7%BB%E8%AF%84%E4%BC%B0/" rel="noopener"><span data-zh="">迁移评估</span><span data-en="">Migration assessment</span></a><small><span data-zh="">估算换方案需要改多少东西。</span><span data-en="">Estimating how much must change to switch.</span></small></li><li><a href="https://learn.specul.com/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener"><span data-zh="">单次调用成本</span><span data-en="">Per-call cost</span></a><small><span data-zh="">一次请求折算出的费用。</span><span data-en="">The cost of one request.</span></small></li><li><a href="https://learn.specul.com/term/%E8%AE%B8%E5%8F%AF%E8%AF%81/" rel="noopener"><span data-zh="">许可证</span><span data-en="">Licence</span></a><small><span data-zh="">决定可用范围的法律文本。</span><span data-en="">The legal text defining permitted use.</span></small></li></ul></div>
+<div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">先写任务，再谈方案</span><span data-en="">Write the task before the options</span></a><a href="#s1"><i>02</i><span data-zh="">六项标准怎么打分</span><span data-en="">How to score the six criteria</span></a><a href="#s2"><i>03</i><span data-zh="">倾向 API 的条件</span><span data-en="">Conditions that favour API</span></a><a href="#s3"><i>04</i><span data-zh="">倾向本地的条件</span><span data-en="">Conditions that favour local</span></a><a href="#s4"><i>05</i><span data-zh="">混合方案常常更现实</span><span data-en="">A hybrid is often more realistic</span></a><a href="#s5"><i>06</i><span data-zh="">写下依据，留好反转条件</span><span data-en="">Write the reasoning and the reversal conditions</span></a></div>
+<button class="mark-btn" data-mark="L22" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -333,7 +321,6 @@
 <a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -139,7 +139,6 @@
 }</style>
 <link href="https://learn.specul.com/course/clear-prompts/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/clear-prompts/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/clear-prompts/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/" title="投机取巧">
@@ -203,96 +202,85 @@
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
-  <section class="course-hero">
-    <div class="kicker">L03 · <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
-    <h1><span data-zh="">提示词怎么把话说清楚</span><span data-en="">How to phrase a prompt clearly</span></h1>
-    <p class="deck"><span data-zh="">指令、资料和回答共用同一个窗口。提示词不是把话说得客气，而是把任务、资料和边界三件事摆清楚，让有限的 token 花在正确的地方。</span><span data-en="">Instructions, sources and the answer share one window. A good prompt is not about being polite; it is about laying out the task, the sources and the boundaries so limited tokens go to the right place.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>7</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">一条请求里到底有什么</span><span data-en="">What is actually in one request</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">你以为自己只发了一句话，实际送进去的往往更多：系统提示、产品模板、历史对话、你上传的资料，还有你的问题。这些全都占同一个上下文窗口。</span><span data-en="">You think you sent one sentence, but the request often carries more: a system prompt, the product&#39;s template, conversation history, uploaded material and your question. All of it occupies the same context window.</span></p><p><span data-zh="">所以提示词的第一件事不是修辞，而是整理：哪些是必须留下的信息，哪些是可以删掉的闲话。</span><span data-en="">So the first job of a prompt is not rhetoric but tidying: which information must stay, and which chatter can go.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条横向预算条，被系统、历史、资料、问题、回答分成五段。</span><span data-en="">A horizontal budget bar split into five: system, history, sources, question, answer.</span></p><code><span data-zh="">一条请求 = 多个部分共用一个窗口</span><span data-en="">one request = several parts sharing one window</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">三件套：任务、资料、边界</span><span data-en="">The three parts: task, sources, boundaries</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">任务说清你要的动作和交付物：是总结、改写、抽取字段，还是写代码。资料说清依据是什么：贴原文、给链接，还是说明「只用下面这段」。边界说清限制：字数、格式、不能做什么。</span><span data-en="">The task states the action and the deliverable: summarise, rewrite, extract fields or write code. The sources say what to rely on: pasted text, a link, or “use only the passage below”. The boundaries state limits: length, format and what not to do.</span></p><p><span data-zh="">三件套缺一件，模型就得替你猜。猜对是运气，猜错就得返工。把猜测空间缩小，是写提示的核心收益。</span><span data-en="">Miss one part and the model has to guess. A right guess is luck; a wrong one means rework. Shrinking the space for guessing is the main benefit of a good prompt.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三张卡片并排：任务 / 资料 / 边界，合并成一条提示。</span><span data-en="">Three cards side by side: task / sources / boundaries, merging into one prompt.</span></p><code><span data-zh="">任务 + 资料 + 边界</span><span data-en="">task + sources + boundaries</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">例子往往比形容词管用</span><span data-en="">Examples usually beat adjectives</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">「写得口语一点」「专业一点」这类形容词，不同人理解差别很大。给两段你认可的例子，模型更容易对齐你要的语气和格式。</span><span data-en="">Adjectives like “make it more conversational” or “more professional” mean different things to different people. Two examples you approve of align tone and format far better.</span></p><p><span data-zh="">这就是少样本提示的思路：在指令里放一两个输入—输出的样例。样例会占 token，所以只放最能说明格式的那几个。</span><span data-en="">That is the idea behind few-shot prompting: put one or two input–output samples in the instruction. Samples cost tokens, so keep only the ones that best show the format.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左边一堆模糊形容词被划掉，右边两个示例卡片亮起。</span><span data-en="">Vague adjectives on the left are crossed out; two example cards light up on the right.</span></p><code><span data-zh="">1 个例子 ≈ 一段解释</span><span data-en="">1 example ≈ a paragraph of explanation</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">允许它说不知道</span><span data-en="">Let it say “I don&#39;t know”</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">如果资料里没有答案，而你没说明该怎么办，模型很可能会补一个听起来合理的说法。明确写一句「资料里找不到就回答不知道，并指出缺什么」，能显著减少这类补写。</span><span data-en="">If the sources do not contain the answer and you never say what to do, the model is likely to fill in something plausible. Adding “if the sources do not say, answer that you don&#39;t know and name what is missing” reduces that behaviour.</span></p><p><span data-zh="">这不是让模型变笨，而是让它把「已知」和「猜测」分开。对需要核对的任务，这条边界比多写三段要求更有用。</span><span data-en="">This does not make the model weaker; it makes it separate what is known from what is guessed. For work that needs checking, that boundary is more useful than three extra paragraphs of instructions.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一个问题分出两条路：一条编出答案，一条停下来说「资料不足」。</span><span data-en="">One question splits into two paths: one invents an answer, the other stops and says “insufficient sources”.</span></p><code><span data-zh="">找不到 → 说不知道 + 说明缺口</span><span data-en="">not found → say so + name the gap</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">给格式，也给验收条件</span><span data-en="">Give a format and an acceptance test</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">与其说「整理一下」，不如说「输出三列表格：字段、原文位置、是否缺失」。格式越具体，你越容易一眼看出哪里没做到。</span><span data-en="">Instead of “tidy this up”, say “output a three-column table: field, location in the source, whether it is missing”. The more concrete the format, the easier it is to spot what went wrong.</span></p><p><span data-zh="">再补一句验收条件，比如「只使用下面提供的段落，不要引入外部知识」。验收条件是你自己检查答案的清单，也是以后复用这条提示时的锚点。</span><span data-en="">Then add an acceptance line, such as “use only the passage below; do not bring in outside knowledge”. The acceptance line is your own checklist and an anchor when you reuse the prompt later.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张三列表格被逐列打勾，最后一列标「验收」。</span><span data-en="">A three-column table with checkmarks and a final column labelled “acceptance”.</span></p><code><span data-zh="">输出格式 + 验收条件</span><span data-en="">output format + acceptance test</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">把来龙去脉写进一条提示</span><span data-en="">Putting it all into one prompt</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">一条完整的提示可以很短：一句任务、一段资料、两条边界、一个例子。关键是每一句都有用，不重复、不闲聊、不把答案写进问题里。</span><span data-en="">A complete prompt can be short: one task sentence, one source block, two boundaries and one example. The point is that every line earns its place — no repetition, no chatter, no answer hidden inside the question.</span></p><p><span data-zh="">下一课进入上手阶段：先弄明白它为什么会一本正经地错，再谈怎么核对。</span><span data-en="">Next we move to the hands-on stage: first understand why it can be confidently wrong, then learn how to check.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">四条短句依次拼成一条完整提示，送进输入框。</span><span data-en="">Four short lines snap together into one prompt and enter the input box.</span></p><code><span data-zh="">下一课：它为什么会一本正经地错</span><span data-en="">Next: why it sounds right while being wrong</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">提示写得越长越详细越好。</span><span data-en="">Longer, more detailed prompts are always better.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">长度不换来准确。无关内容会占窗口、稀释重点；有用的是任务、资料、边界和例子。</span><span data-en="">Length does not buy accuracy. Irrelevant text spends window space and dilutes the point; what helps are task, sources, boundaries and examples.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">只要语气礼貌，模型就更认真。</span><span data-en="">Polite wording makes the model try harder.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">礼貌不影响它对任务的解析。真正影响结果的是信息是否明确、资料是否给出、边界是否写清。</span><span data-en="">Politeness does not change task parsing. What matters is clear information, supplied sources and stated boundaries.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">给了提示，模型就一定会照做。</span><span data-en="">Once you give a prompt, the model will follow it.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">提示只提高概率，不保证执行。仍要检查输出，必要时重新组织输入或加护栏。</span><span data-en="">A prompt raises the odds; it does not guarantee compliance. Check the output and reorganise the input or add guardrails when needed.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>一条请求里，指令、资料、回答共用同一个窗口。</li><li>任务、资料、边界三件套，能把模型的猜测空间压到最小。</li><li>允许说不知道，比逼它给出一个答案更可靠。</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%90%91%20AI%20%E6%8F%90%E9%97%AE/"><span data-zh="">指南：怎么向 AI 提问</span><span data-en="">Guide: how to ask AI</span></a></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%86%99%E4%B8%80%E4%BB%BD%E8%83%BD%E8%A2%AB%E5%A4%8D%E6%A0%B8%E7%9A%84%E4%BB%BB%E5%8A%A1%E6%8C%87%E4%BB%A4/"><span data-zh="">指南：怎么写一份能被复核的任务指令</span><span data-en="">Guide: writing a reviewable task instruction</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/" rel="noopener"><span data-zh="">站内术语：提示词</span><span data-en="">Internal term: prompt</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" rel="noopener"><span data-zh="">站内术语：上下文工程</span><span data-en="">Internal term: context engineering</span></a><small>学 AI · internal</small></li><li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" rel="noopener"><span data-zh="">Anthropic 文档：提示工程</span><span data-en="">Anthropic docs: prompt engineering</span></a><small>Anthropic · official</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../models-products/"><span>← 上一课</span><b>模型、产品与能力边界</b></a>
-    <a class="next" href="../entry-checkpoint/"><span>下一课 →</span><b>进门自测：十道题分清概念</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">写出一条同时包含任务、资料和边界的提示。</span><span data-en="">Write a prompt that contains a task, sources and boundaries.</span></li><li><span data-zh="">说明为什么举例通常比堆形容词更有效。</span><span data-en="">Explain why examples usually beat piles of adjectives.</span></li><li><span data-zh="">让模型在资料不足时说「不知道」，而不是编一个答案。</span><span data-en="">Ask the model to say “I don&#39;t know” when sources are insufficient instead of inventing an answer.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/" rel="noopener"><span data-zh="">提示词</span><span data-en="">Prompt</span></a><small><span data-zh="">你交给模型的一段输入，用来说明要做什么、依据什么、做到什么程度。</span><span data-en="">The input you give the model, describing what to do, based on what, and to what standard.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/" rel="noopener"><span data-zh="">上下文窗口</span><span data-en="">Context window</span></a><small><span data-zh="">一次能看见的 token 上限，指令、资料和回答共用。</span><span data-en="">The token ceiling for one look, shared by instructions, sources and the answer.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" rel="noopener"><span data-zh="">上下文工程</span><span data-en="">Context engineering</span></a><small><span data-zh="">决定把哪些内容以什么顺序放进窗口的工作。</span><span data-en="">Deciding what goes into the window, in what order.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%AD%A6%E4%B9%A0/" rel="noopener"><span data-zh="">Few-shot（少样本）</span><span data-en="">Few-shot prompting</span></a><small><span data-zh="">在提示里放几个输入—输出示例，让模型照着格式做。</span><span data-en="">Putting a few input–output examples in the prompt so the model follows the pattern.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">一条请求里到底有什么</span><span data-en="">What is actually in one request</span></a><a href="#s1"><i>02</i><span data-zh="">三件套：任务、资料、边界</span><span data-en="">The three parts: task, sources, boundaries</span></a><a href="#s2"><i>03</i><span data-zh="">例子往往比形容词管用</span><span data-en="">Examples usually beat adjectives</span></a><a href="#s3"><i>04</i><span data-zh="">允许它说不知道</span><span data-en="">Let it say “I don&#39;t know”</span></a><a href="#s4"><i>05</i><span data-zh="">给格式，也给验收条件</span><span data-en="">Give a format and an acceptance test</span></a><a href="#s5"><i>06</i><span data-zh="">把来龙去脉写进一条提示</span><span data-en="">Putting it all into one prompt</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L03">标记为已学完</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
+<section class="course-hero">
+<div class="kicker">L03 · <span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></div>
+<h1><span data-zh="">提示词怎么把话说清楚</span><span data-en="">How to phrase a prompt clearly</span></h1>
+<p class="deck"><span data-zh="">指令、资料和回答共用同一个窗口。提示词不是把话说得客气，而是把任务、资料和边界三件事摆清楚，让有限的 token 花在正确的地方。</span><span data-en="">Instructions, sources and the answer share one window. A good prompt is not about being polite; it is about laying out the task, the sources and the boundaries so limited tokens go to the right place.</span></p>
+<div class="meta-row">
+<span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>7</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
+<span class="meta-pill"><span data-zh="">L0 · 进门</span><span data-en="">L0 · Getting in</span></span>
+</div>
+</section>
+<div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span data-zh="">一条请求里到底有什么</span><span data-en="">What is actually in one request</span></h2></header>
+<div class="ch-body"><p><span data-zh="">你以为自己只发了一句话，实际送进去的往往更多：系统提示、产品模板、历史对话、你上传的资料，还有你的问题。这些全都占同一个上下文窗口。</span><span data-en="">You think you sent one sentence, but the request often carries more: a system prompt, the product's template, conversation history, uploaded material and your question. All of it occupies the same context window.</span></p><p><span data-zh="">所以提示词的第一件事不是修辞，而是整理：哪些是必须留下的信息，哪些是可以删掉的闲话。</span><span data-en="">So the first job of a prompt is not rhetoric but tidying: which information must stay, and which chatter can go.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一条横向预算条，被系统、历史、资料、问题、回答分成五段。</span><span data-en="">A horizontal budget bar split into five: system, history, sources, question, answer.</span></p><code><span data-zh="">一条请求 = 多个部分共用一个窗口</span><span data-en="">one request = several parts sharing one window</span></code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span data-zh="">三件套：任务、资料、边界</span><span data-en="">The three parts: task, sources, boundaries</span></h2></header>
+<div class="ch-body"><p><span data-zh="">任务说清你要的动作和交付物：是总结、改写、抽取字段，还是写代码。资料说清依据是什么：贴原文、给链接，还是说明「只用下面这段」。边界说清限制：字数、格式、不能做什么。</span><span data-en="">The task states the action and the deliverable: summarise, rewrite, extract fields or write code. The sources say what to rely on: pasted text, a link, or “use only the passage below”. The boundaries state limits: length, format and what not to do.</span></p><p><span data-zh="">三件套缺一件，模型就得替你猜。猜对是运气，猜错就得返工。把猜测空间缩小，是写提示的核心收益。</span><span data-en="">Miss one part and the model has to guess. A right guess is luck; a wrong one means rework. Shrinking the space for guessing is the main benefit of a good prompt.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三张卡片并排：任务 / 资料 / 边界，合并成一条提示。</span><span data-en="">Three cards side by side: task / sources / boundaries, merging into one prompt.</span></p><code><span data-zh="">任务 + 资料 + 边界</span><span data-en="">task + sources + boundaries</span></code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span data-zh="">例子往往比形容词管用</span><span data-en="">Examples usually beat adjectives</span></h2></header>
+<div class="ch-body"><p><span data-zh="">「写得口语一点」「专业一点」这类形容词，不同人理解差别很大。给两段你认可的例子，模型更容易对齐你要的语气和格式。</span><span data-en="">Adjectives like “make it more conversational” or “more professional” mean different things to different people. Two examples you approve of align tone and format far better.</span></p><p><span data-zh="">这就是少样本提示的思路：在指令里放一两个输入—输出的样例。样例会占 token，所以只放最能说明格式的那几个。</span><span data-en="">That is the idea behind few-shot prompting: put one or two input–output samples in the instruction. Samples cost tokens, so keep only the ones that best show the format.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">左边一堆模糊形容词被划掉，右边两个示例卡片亮起。</span><span data-en="">Vague adjectives on the left are crossed out; two example cards light up on the right.</span></p><code><span data-zh="">1 个例子 ≈ 一段解释</span><span data-en="">1 example ≈ a paragraph of explanation</span></code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span data-zh="">允许它说不知道</span><span data-en="">Let it say “I don't know”</span></h2></header>
+<div class="ch-body"><p><span data-zh="">如果资料里没有答案，而你没说明该怎么办，模型很可能会补一个听起来合理的说法。明确写一句「资料里找不到就回答不知道，并指出缺什么」，能显著减少这类补写。</span><span data-en="">If the sources do not contain the answer and you never say what to do, the model is likely to fill in something plausible. Adding “if the sources do not say, answer that you don't know and name what is missing” reduces that behaviour.</span></p><p><span data-zh="">这不是让模型变笨，而是让它把「已知」和「猜测」分开。对需要核对的任务，这条边界比多写三段要求更有用。</span><span data-en="">This does not make the model weaker; it makes it separate what is known from what is guessed. For work that needs checking, that boundary is more useful than three extra paragraphs of instructions.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">同一个问题分出两条路：一条编出答案，一条停下来说「资料不足」。</span><span data-en="">One question splits into two paths: one invents an answer, the other stops and says “insufficient sources”.</span></p><code><span data-zh="">找不到 → 说不知道 + 说明缺口</span><span data-en="">not found → say so + name the gap</span></code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span data-zh="">给格式，也给验收条件</span><span data-en="">Give a format and an acceptance test</span></h2></header>
+<div class="ch-body"><p><span data-zh="">与其说「整理一下」，不如说「输出三列表格：字段、原文位置、是否缺失」。格式越具体，你越容易一眼看出哪里没做到。</span><span data-en="">Instead of “tidy this up”, say “output a three-column table: field, location in the source, whether it is missing”. The more concrete the format, the easier it is to spot what went wrong.</span></p><p><span data-zh="">再补一句验收条件，比如「只使用下面提供的段落，不要引入外部知识」。验收条件是你自己检查答案的清单，也是以后复用这条提示时的锚点。</span><span data-en="">Then add an acceptance line, such as “use only the passage below; do not bring in outside knowledge”. The acceptance line is your own checklist and an anchor when you reuse the prompt later.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">一张三列表格被逐列打勾，最后一列标「验收」。</span><span data-en="">A three-column table with checkmarks and a final column labelled “acceptance”.</span></p><code><span data-zh="">输出格式 + 验收条件</span><span data-en="">output format + acceptance test</span></code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span data-zh="">把来龙去脉写进一条提示</span><span data-en="">Putting it all into one prompt</span></h2></header>
+<div class="ch-body"><p><span data-zh="">一条完整的提示可以很短：一句任务、一段资料、两条边界、一个例子。关键是每一句都有用，不重复、不闲聊、不把答案写进问题里。</span><span data-en="">A complete prompt can be short: one task sentence, one source block, two boundaries and one example. The point is that every line earns its place — no repetition, no chatter, no answer hidden inside the question.</span></p><p><span data-zh="">下一课进入上手阶段：先弄明白它为什么会一本正经地错，再谈怎么核对。</span><span data-en="">Next we move to the hands-on stage: first understand why it can be confidently wrong, then learn how to check.</span></p></div>
+<div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">四条短句依次拼成一条完整提示，送进输入框。</span><span data-en="">Four short lines snap together into one prompt and enter the input box.</span></p><code><span data-zh="">下一课：它为什么会一本正经地错</span><span data-en="">Next: why it sounds right while being wrong</span></code></div>
+</section>
+<h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">提示写得越长越详细越好。</span><span data-en="">Longer, more detailed prompts are always better.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">长度不换来准确。无关内容会占窗口、稀释重点；有用的是任务、资料、边界和例子。</span><span data-en="">Length does not buy accuracy. Irrelevant text spends window space and dilutes the point; what helps are task, sources, boundaries and examples.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">只要语气礼貌，模型就更认真。</span><span data-en="">Polite wording makes the model try harder.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">礼貌不影响它对任务的解析。真正影响结果的是信息是否明确、资料是否给出、边界是否写清。</span><span data-en="">Politeness does not change task parsing. What matters is clear information, supplied sources and stated boundaries.</span></p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× <span data-zh="">给了提示，模型就一定会照做。</span><span data-en="">Once you give a prompt, the model will follow it.</span></b></div>
+<div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">提示只提高概率，不保证执行。仍要检查输出，必要时重新组织输入或加护栏。</span><span data-en="">A prompt raises the odds; it does not guarantee compliance. Check the output and reorganise the input or add guardrails when needed.</span></p></div>
+</div></div>
+<h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>一条请求里，指令、资料、回答共用同一个窗口。</li><li>任务、资料、边界三件套，能把模型的猜测空间压到最小。</li><li>允许说不知道，比逼它给出一个答案更可靠。</li></ul></div>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%90%91%20AI%20%E6%8F%90%E9%97%AE/"><span data-zh="">指南：怎么向 AI 提问</span><span data-en="">Guide: how to ask AI</span></a></li><li><a href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%86%99%E4%B8%80%E4%BB%BD%E8%83%BD%E8%A2%AB%E5%A4%8D%E6%A0%B8%E7%9A%84%E4%BB%BB%E5%8A%A1%E6%8C%87%E4%BB%A4/"><span data-zh="">指南：怎么写一份能被复核的任务指令</span><span data-en="">Guide: writing a reviewable task instruction</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/" rel="noopener"><span data-zh="">站内术语：提示词</span><span data-en="">Internal term: prompt</span></a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" rel="noopener"><span data-zh="">站内术语：上下文工程</span><span data-en="">Internal term: context engineering</span></a><small>学 AI · internal</small></li><li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" rel="noopener"><span data-zh="">Anthropic 文档：提示工程</span><span data-en="">Anthropic docs: prompt engineering</span></a><small>Anthropic · official</small></li></ul>
+<div class="lesson-nav">
+<a href="../models-products/"><span>← 上一课</span><b>模型、产品与能力边界</b></a>
+<a class="next" href="../entry-checkpoint/"><span>下一课 →</span><b>进门自测：十道题分清概念</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">写出一条同时包含任务、资料和边界的提示。</span><span data-en="">Write a prompt that contains a task, sources and boundaries.</span></li><li><span data-zh="">说明为什么举例通常比堆形容词更有效。</span><span data-en="">Explain why examples usually beat piles of adjectives.</span></li><li><span data-zh="">让模型在资料不足时说「不知道」，而不是编一个答案。</span><span data-en="">Ask the model to say “I don't know” when sources are insufficient instead of inventing an answer.</span></li></ol></div>
+<div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/" rel="noopener"><span data-zh="">提示词</span><span data-en="">Prompt</span></a><small><span data-zh="">你交给模型的一段输入，用来说明要做什么、依据什么、做到什么程度。</span><span data-en="">The input you give the model, describing what to do, based on what, and to what standard.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/" rel="noopener"><span data-zh="">上下文窗口</span><span data-en="">Context window</span></a><small><span data-zh="">一次能看见的 token 上限，指令、资料和回答共用。</span><span data-en="">The token ceiling for one look, shared by instructions, sources and the answer.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/" rel="noopener"><span data-zh="">上下文工程</span><span data-en="">Context engineering</span></a><small><span data-zh="">决定把哪些内容以什么顺序放进窗口的工作。</span><span data-en="">Deciding what goes into the window, in what order.</span></small></li><li><a href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%AD%A6%E4%B9%A0/" rel="noopener"><span data-zh="">Few-shot（少样本）</span><span data-en="">Few-shot prompting</span></a><small><span data-zh="">在提示里放几个输入—输出示例，让模型照着格式做。</span><span data-en="">Putting a few input–output examples in the prompt so the model follows the pattern.</span></small></li></ul></div>
+<div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">一条请求里到底有什么</span><span data-en="">What is actually in one request</span></a><a href="#s1"><i>02</i><span data-zh="">三件套：任务、资料、边界</span><span data-en="">The three parts: task, sources, boundaries</span></a><a href="#s2"><i>03</i><span data-zh="">例子往往比形容词管用</span><span data-en="">Examples usually beat adjectives</span></a><a href="#s3"><i>04</i><span data-zh="">允许它说不知道</span><span data-en="">Let it say “I don't know”</span></a><a href="#s4"><i>05</i><span data-zh="">给格式，也给验收条件</span><span data-en="">Give a format and an acceptance test</span></a><a href="#s5"><i>06</i><span data-zh="">把来龙去脉写进一条提示</span><span data-en="">Putting it all into one prompt</span></a></div>
+<button class="mark-btn" data-mark="L03" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -333,7 +321,6 @@
 <a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html data-lang="en" data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Engineering defenses against hallucination and bias | AI Course</title>
-<meta content="What to do when the model says wrong things (hallucination) or outputs biased results? This lesson covers engineering defenses against hallucination and bias: the causes and detection signals of hallucination, retrieval augmentation and citation checking, the causes and stratified evaluation of bias, data auditing and balancing — plus a toy demo of hallucination probability and bias distribution. This is a newly written lesson of the L6 responsibility and decision group." name="description"/>
+<title>Engineering defenses against hallucination and bias |…</title>
+<meta content="L6-06 · L6 · Responsibility and decisions" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/hallucination-and-bias-defense/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Engineering defenses against hallucination and bias | AI Course" property="og:title"/>
-<meta content="What to do when the model says wrong things (hallucination) or outputs biased results? This lesson covers engineering defenses against hallucination and bias: the causes and detection signals of hallucination, retrieval augmentation and citation checking, the causes and stratified evaluation of bias, data auditing and balancing — plus a toy demo of hallucination probability and bias distribution. This is a newly written lesson of the L6 responsibility and decision group." property="og:description"/>
+<meta content="Engineering defenses against hallucination and bias |…" property="og:title"/>
+<meta content="L6-06 · L6 · Responsibility and decisions" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/hallucination-and-bias-defense/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
@@ -137,36 +137,35 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<link href="https://learn.specul.com/course/hallucination-and-bias-defense/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/hallucination-and-bias-defense/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/hallucination-and-bias-defense/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Engineering defenses against hallucination and bias |…" name="twitter:title"/><meta content="L6-06 · L6 · Responsibility and decisions" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
-
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="投机取巧">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
@@ -182,62 +181,57 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
 </nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <div class="course-wrap">
-  <div class="crumb"><a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn AI</span></a> / <a href="../"><span data-zh="">AI 课程</span><span data-en="">AI Course</span></a> / <span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></div>
-  <section class="course-hero">
-    <div class="kicker">L6-06 · <span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></div>
-    <h1><span data-zh="">幻觉与偏见的工程防线</span><span data-en="">Engineering defenses against hallucination and bias</span></h1>
-    <p class="deck"><span data-zh="">模型说错话（幻觉）、输出偏了（偏见）怎么办？这一课讲幻觉与偏见的工程防线：幻觉成因与检测信号、检索增强与引用校验、偏见成因与分层评测、数据审计与平衡——再用玩具演示看幻觉概率与偏见分布。这是 L6 负责与决策组的新写课。</span><span data-en="">What to do when the model says wrong things (hallucination) or outputs biased results? This lesson covers engineering defenses against hallucination and bias: the causes and detection signals of hallucination, retrieval augmentation and citation checking, the causes and stratified evaluation of bias, data auditing and balancing — plus a toy demo of hallucination probability and bias distribution. This is a newly written lesson of the L6 responsibility and decision group.</span></p>
-    <div class="meta-row">
-      <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>17</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
-      <span class="meta-pill"><span data-zh="">L6 · 负责与决策</span><span data-en="">L6 · Responsibility and decisions</span></span>
-    </div>
-  </section>
-  <div class="note-bar"><span data-zh="">本课为文字版课程；视频版按同一份课程稿制作。</span><span data-en="">This lesson is the text version; the video version follows from the same source.</span></div>
-  <div class="layout">
-    <article class="article">
-      
-      
-    <section class="chapter" id="s0">
-      <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚠</span> <span data-zh="">模型为什么会说错话</span><span data-en="">Why does the model say wrong things</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">模型会用非常自信的语气说出看起来合理、但事实错误的内容——这叫幻觉。幻觉不是 bug，是模型的工作原理决定的：模型生成来自「预测下一个词」，不是「查询事实」。这一课讲幻觉的成因、检测信号与工程防线。幻觉与 L5-03 位置编码课的呼应：位置编码讲「模型怎么知道位置」，幻觉讲「模型怎么编内容」——都是模型的能力边界。能力边界处的行为（位置外推难、不熟悉会编）是模型设计的核心考量。幻觉与 L4-06 推理模型课的呼应：推理模型的「长思维链」减少幻觉——多想一步、多查一步，编造空间就小。推理能力是抗幻觉的第一防线。幻觉的认知转变：从「模型说谎」到「模型预测」——模型不是在骗你，是在按概率生成最像的下一个词。理解这一点，就不会把幻觉当恶意，而是当机制。幻觉防线工程共识：没有银弹——检索增强、提示约束、输出校验、人工兜底四招并用，单招都有漏网场景。防线是组合不是单点。</span><span data-en="">The model will say things that look reasonable but are factually wrong in a very confident tone — this is called hallucination. Hallucination is not a bug but determined by how the model works: model generation comes from predicting the next word, not querying facts. This lesson covers the causes, detection signals, and engineering defenses of hallucination. Cross-reference with the L5-03 positional encoding: positional encoding covers how the model knows position, hallucination covers how the model makes up content — both are capability boundaries of the model. Behavior at capability boundaries (position extrapolation difficulty, making things up when unfamiliar) is a core consideration of model design. This pairs with the L4-06 reasoning model: the long chain of thought of reasoning models reduces hallucination — thinking one more step, checking one more step, the space to fabricate shrinks. Reasoning capability is the first line of defense against hallucination. On hallucination: from the model lying to the model predicting — the model is not deceiving you; it is generating the most likely next word by probability. Understanding this, you will not treat hallucination as malice but as mechanism. Another point: no silver bullet — RAG, prompt constraints, output validation, and human fallback combined; each single move has missed scenarios. The defense line is a combination, not a single point.</span></p><p><span data-zh="">幻觉与 L3-16 自回归生成课的呼应：L3-16 讲「模型逐 token 生成」，幻觉讲「逐 token 生成的副作用」——生成机制决定了幻觉必然存在。理解生成机制，就理解了幻觉的根。幻觉与 L4-18 评测集课的呼应：评测集讲「分数不代表能力」，幻觉讲「自信不代表正确」——都是「表面与实质的差距」。评测集防分数虚高，幻觉防线防内容虚高。幻觉与 L5-13 蒸馏课的呼应：蒸馏的小模型幻觉率可能更高——小模型知识少，更容易编。蒸馏省资源但可能增加幻觉，选型时要权衡。幻觉与 L4-11 量化课的呼应：量化的小模型幻觉率可能更高——参数少了知识也少。量化省显存但可能增加幻觉，选型时要权衡能力与资源。</span><span data-en="">See also the L3-16 autoregressive generation: L3-16 covers the model generating token by token, hallucination covers the side effect of token-by-token generation — the generation mechanism determines that hallucination must exist. Understanding the generation mechanism means understanding the root of hallucination. The connection with the L4-18 evaluation set: evaluation sets cover scores not representing capability, hallucination covers confidence not representing correctness — both are the gap between surface and substance. Evaluation sets prevent inflated scores; hallucination defenses prevent inflated content. This echoes the L5-13 distillation: distilled small models may have higher hallucination rates — small models have less knowledge and are more likely to fabricate. Distillation saves resources but may increase hallucination; weigh it when choosing. Cross-reference with the L4-11 quantization: quantized small models may have higher hallucination rates — fewer parameters mean less knowledge. Quantization saves VRAM but may increase hallucination; weigh capability against resources when choosing.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">成因图：预测下一个词 → 不熟悉的地方 → 编造内容 → 自信输出</span><span data-en="">A cause diagram: predict the next word → unfamiliar place → make things up → output confidently</span></p><code><span data-zh="">幻觉根因：生成来自「预测下一个词」，不是「查询事实」</span><span data-en="">Root cause of hallucination: generation comes from predicting the next word, not querying facts</span></code></div>
-    </section>
-    <section class="chapter" id="s1">
-      <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">幻觉检测信号</span><span data-en="">Hallucination detection signals</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">幻觉检测信号：① 过度自信的语气——「肯定」「绝对」「毫无疑问」，模型在不熟悉的地方反而更自信；② 引用不存在的来源——假论文、假链接、假作者；③ 数字过于精确——模型不擅长精确数字，过度精确的数字可疑；④ 前后矛盾——同一问题两次回答不同，说明模型没有稳定知识。信号与 L5-19 追发布课的呼应：追发布讲「首发分数≠实际效果」，幻觉信号讲「自信语气≠正确内容」——都是「别信表面」。四个信号是识别幻觉的雷达，开机才能扫到幻觉。信号与 L6-05 注入课的呼应：注入攻击的「假指令」与幻觉的「假内容」都是「虚假信号」——识别虚假信号是 AI 安全的基本功。信号雷达同时扫注入与幻觉。</span><span data-en="">Hallucination detection signals: ① overconfident tone — definitely, absolutely, without doubt; the model is more confident where it is unfamiliar; ② citations to nonexistent sources — fake papers, fake links, fake authors; ③ overly precise numbers — the model is not good at precise numbers; overly precise numbers are suspicious; ④ contradictions — the same question answered differently twice shows the model has no stable knowledge. This pairs with the L5-19 release tracking: release tracking covers first-release scores not equal to actual effect, hallucination signals covers confident tone not equal to correct content — both are do not trust the surface. The four signals are the radar for recognizing hallucination; turn it on to scan for hallucination. See also the L6-05 injection: the fake instructions of injection attacks and the fake content of hallucination are both false signals — recognizing false signals is a basic skill of AI safety. The signal radar scans both injection and hallucination.</span></p><p><span data-zh="">信号与 L5-17 精读课的呼应：精读法查「证据撑得住吗」，幻觉信号查「内容可信吗」——都是「质疑表面」。过度自信是可疑信号、假引用是可疑信号，质疑是阅读与使用的共同 discipline。信号与 L5-12 训练稳定性课的呼应：训练稳定性讲「loss 曲线四种形态」，幻觉信号讲「输出四种可疑形态」——都是「看形态识别问题」。形态识别是工程排查的通用技能。信号与 L4-19 可观测性课的呼应：幻觉信号要「记录」——哪些回答触发了信号、触发后怎么处理。可观测性让幻觉治理有数据支撑，不是拍脑袋。</span><span data-en="">The connection with the L5-17 close-reading: close reading checks does the evidence hold, hallucination signals checks is the content credible — both are questioning the surface. Overconfidence is a suspicious signal, fake citations are a suspicious signal; questioning is the common discipline of reading and using. This echoes the L5-12 training stability: training stability covers four forms of the loss curve, hallucination signals covers four suspicious forms of output — both are recognizing problems by form. Form recognition is a universal skill of engineering troubleshooting. Cross-reference with the L4-19 observability: hallucination signals must be recorded — which answers triggered signals, how they were handled after triggering. Observability gives hallucination governance data support, not guesswork.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">信号图：过度自信、假引用、数字过精、前后矛盾——四个检测线索</span><span data-en="">A signal diagram: overconfidence, fake citations, overly precise numbers, contradictions — four detection clues</span></p><code><span data-zh="">四个检测信号：过度自信语气、假引用、数字过精、前后矛盾</span><span data-en="">Four detection signals: overconfident tone, fake citations, overly precise numbers, contradictions</span></code></div>
-    </section>
-    <section class="chapter" id="s2">
-      <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">动手：幻觉与偏见演示</span><span data-en="">Hands-on: hallucination and bias demo</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">现在动手看幻觉与偏见。我们模拟幻觉概率分布（法国的首都是：巴黎 0.95、里尔 0.02——低概率词也可能被选中）、偏见群体分布（群体 A 样本 1000 准确率 0.92、群体 B 样本 50 准确率 0.65——样本少表现差）。演示的教学点：幻觉概率分布里「里尔 0.02」——模型在小概率处仍可能选中（温度采样时）。幻觉不是「随机出错」，是「概率分布的长尾」——长尾处的词就是幻觉候选。演示的幻觉部分与 L2-14 softmax 课的呼应：幻觉概率分布就是 softmax 输出——巴黎 0.95 是高概率、里尔 0.02 是低概率。温度采样时低概率词有机会被选中，这就是幻觉的机制。</span><span data-en="">Now let us see hallucination and bias hands-on. We simulate the hallucination probability distribution (the capital of France: Paris 0.95, Lille 0.02 — low-probability words may still be chosen) and the bias group distribution (group A samples 1000 accuracy 0.92, group B samples 50 accuracy 0.65 — fewer samples mean worse performance). On the demo: in the hallucination probability distribution, Lille 0.02 — the model may still choose at low probability (with temperature sampling). Hallucination is not random error but the long tail of the probability distribution — words at the long tail are hallucination candidates. This pairs with the L2-14 softmax: the hallucination probability distribution is the softmax output — Paris 0.95 is high probability, Lille 0.02 is low probability. With temperature sampling, low-probability words have a chance to be chosen; this is the mechanism of hallucination.</span></p><p><span data-zh="">运行代码，看结果：幻觉演示里「法国的首都是」的分布——巴黎 0.95 但里尔 0.02，模型在小概率处可能「编」；偏见演示里群体 A（样本 1000）准确率 0.92、群体 B（样本 50）准确率 0.65——训练数据分布不均导致模型表现不均。这一段的动作：跑一遍代码，改改样本量看偏见怎么变。演示的偏见部分与 L5-14 数据配方课的呼应：群体 B 样本 50 准确率 0.65——样本量直接决定表现。数据配方讲「配比决定能力」，偏见演示讲「样本量决定公平」，同一逻辑。演示的偏见部分与 L5-06 词表课的呼应：群体 B 样本少就像词表覆盖少——词表外的字不认识，样本少的群体表现差。覆盖决定能力，是模型与数据的共同规律。</span><span data-en="">Run the code and look at the results: in the hallucination demo, the distribution of the capital of France — Paris 0.95 but Lille 0.02; the model may make things up at low probability; in the bias demo, group A (samples 1000) accuracy 0.92, group B (samples 50) accuracy 0.65 — uneven training data distribution causes uneven model performance. The action for this segment: run the code once, then change the sample sizes to see how bias changes. See also the L5-14 data recipe: group B samples 50 accuracy 0.65 — sample size directly determines performance. The data recipe covers proportion determines capability, the bias demo covers sample size determines fairness; the same logic. The connection with the L5-06 vocabulary: group B with few samples is like a vocabulary with low coverage — characters outside the vocabulary are unknown, groups with few samples perform poorly. Coverage determines capability; it is a common law of models and data.</span></p></div>
-      <div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified"><span data-zh="">已本地实跑</span><span data-en="">Verified locally</span></span></div><pre><code>import numpy as np
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L6 · Responsibility and decisions</div>
+<section class="course-hero">
+<div class="kicker">L6-06 · L6 · Responsibility and decisions</div>
+<h1>Engineering defenses against hallucination and bias</h1>
+<p class="deck">What to do when the model says wrong things (hallucination) or outputs biased results? This lesson covers engineering defenses against hallucination and bias: the causes and detection signals of hallucination, retrieval augmentation and citation checking, the causes and stratified evaluation of bias, data auditing and balancing — plus a toy demo of hallucination probability and bias distribution. This is a newly written lesson of the L6 responsibility and decision group.</p>
+<div class="meta-row">
+<span class="meta-pill">Read <b>17</b> min</span>
+<span class="meta-pill">L6 · Responsibility and decisions</span>
+</div>
+</section>
+<div class="note-bar">This lesson is the text version; the video version follows from the same source.</div>
+<div class="layout">
+<article class="article">
+<section class="chapter" id="s0">
+<header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">⚠</span> Why does the model say wrong things</h2></header>
+<div class="ch-body"><p>The model will say things that look reasonable but are factually wrong in a very confident tone — this is called hallucination. Hallucination is not a bug but determined by how the model works: model generation comes from predicting the next word, not querying facts. This lesson covers the causes, detection signals, and engineering defenses of hallucination. Cross-reference with the L5-03 positional encoding: positional encoding covers how the model knows position, hallucination covers how the model makes up content — both are capability boundaries of the model. Behavior at capability boundaries (position extrapolation difficulty, making things up when unfamiliar) is a core consideration of model design. This pairs with the L4-06 reasoning model: the long chain of thought of reasoning models reduces hallucination — thinking one more step, checking one more step, the space to fabricate shrinks. Reasoning capability is the first line of defense against hallucination. On hallucination: from the model lying to the model predicting — the model is not deceiving you; it is generating the most likely next word by probability. Understanding this, you will not treat hallucination as malice but as mechanism. Another point: no silver bullet — RAG, prompt constraints, output validation, and human fallback combined; each single move has missed scenarios. The defense line is a combination, not a single point.</p><p>See also the L3-16 autoregressive generation: L3-16 covers the model generating token by token, hallucination covers the side effect of token-by-token generation — the generation mechanism determines that hallucination must exist. Understanding the generation mechanism means understanding the root of hallucination. The connection with the L4-18 evaluation set: evaluation sets cover scores not representing capability, hallucination covers confidence not representing correctness — both are the gap between surface and substance. Evaluation sets prevent inflated scores; hallucination defenses prevent inflated content. This echoes the L5-13 distillation: distilled small models may have higher hallucination rates — small models have less knowledge and are more likely to fabricate. Distillation saves resources but may increase hallucination; weigh it when choosing. Cross-reference with the L4-11 quantization: quantized small models may have higher hallucination rates — fewer parameters mean less knowledge. Quantization saves VRAM but may increase hallucination; weigh capability against resources when choosing.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A cause diagram: predict the next word → unfamiliar place → make things up → output confidently</p><code>Root cause of hallucination: generation comes from predicting the next word, not querying facts</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Hallucination detection signals</h2></header>
+<div class="ch-body"><p>Hallucination detection signals: ① overconfident tone — definitely, absolutely, without doubt; the model is more confident where it is unfamiliar; ② citations to nonexistent sources — fake papers, fake links, fake authors; ③ overly precise numbers — the model is not good at precise numbers; overly precise numbers are suspicious; ④ contradictions — the same question answered differently twice shows the model has no stable knowledge. This pairs with the L5-19 release tracking: release tracking covers first-release scores not equal to actual effect, hallucination signals covers confident tone not equal to correct content — both are do not trust the surface. The four signals are the radar for recognizing hallucination; turn it on to scan for hallucination. See also the L6-05 injection: the fake instructions of injection attacks and the fake content of hallucination are both false signals — recognizing false signals is a basic skill of AI safety. The signal radar scans both injection and hallucination.</p><p>The connection with the L5-17 close-reading: close reading checks does the evidence hold, hallucination signals checks is the content credible — both are questioning the surface. Overconfidence is a suspicious signal, fake citations are a suspicious signal; questioning is the common discipline of reading and using. This echoes the L5-12 training stability: training stability covers four forms of the loss curve, hallucination signals covers four suspicious forms of output — both are recognizing problems by form. Form recognition is a universal skill of engineering troubleshooting. Cross-reference with the L4-19 observability: hallucination signals must be recorded — which answers triggered signals, how they were handled after triggering. Observability gives hallucination governance data support, not guesswork.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A signal diagram: overconfidence, fake citations, overly precise numbers, contradictions — four detection clues</p><code>Four detection signals: overconfident tone, fake citations, overly precise numbers, contradictions</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: hallucination and bias demo</h2></header>
+<div class="ch-body"><p>Now let us see hallucination and bias hands-on. We simulate the hallucination probability distribution (the capital of France: Paris 0.95, Lille 0.02 — low-probability words may still be chosen) and the bias group distribution (group A samples 1000 accuracy 0.92, group B samples 50 accuracy 0.65 — fewer samples mean worse performance). On the demo: in the hallucination probability distribution, Lille 0.02 — the model may still choose at low probability (with temperature sampling). Hallucination is not random error but the long tail of the probability distribution — words at the long tail are hallucination candidates. This pairs with the L2-14 softmax: the hallucination probability distribution is the softmax output — Paris 0.95 is high probability, Lille 0.02 is low probability. With temperature sampling, low-probability words have a chance to be chosen; this is the mechanism of hallucination.</p><p>Run the code and look at the results: in the hallucination demo, the distribution of the capital of France — Paris 0.95 but Lille 0.02; the model may make things up at low probability; in the bias demo, group A (samples 1000) accuracy 0.92, group B (samples 50) accuracy 0.65 — uneven training data distribution causes uneven model performance. The action for this segment: run the code once, then change the sample sizes to see how bias changes. See also the L5-14 data recipe: group B samples 50 accuracy 0.65 — sample size directly determines performance. The data recipe covers proportion determines capability, the bias demo covers sample size determines fairness; the same logic. The connection with the L5-06 vocabulary: group B with few samples is like a vocabulary with low coverage — characters outside the vocabulary are unknown, groups with few samples perform poorly. Coverage determines capability; it is a common law of models and data.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
 
 rng = np.random.default_rng(7)
 
@@ -246,74 +240,74 @@ rng = np.random.default_rng(7)
 # 场景：模型说错话（幻觉）怎么办、输出偏了（偏见）怎么发现
 
 # 1) 幻觉演示：模型为什么会编
-print(&quot;=== 幻觉成因演示 ===&quot;)
+print("=== 幻觉成因演示 ===")
 # 玩具：模型按「预测下一个词」生成，不是按「查询」生成
 # 模拟：给定前文「法国的首都是」，模型按概率生成
-context = &quot;法国的首都是&quot;
+context = "法国的首都是"
 # 概率分布（玩具）：巴黎 0.95、伦敦 0.02、柏林 0.01、编造 0.02
-probs = {&quot;巴黎&quot;: 0.95, &quot;伦敦&quot;: 0.02, &quot;柏林&quot;: 0.01, &quot;里尔&quot;: 0.02}
-print(f&quot;  前文: {context!r}&quot;)
+probs = {"巴黎": 0.95, "伦敦": 0.02, "柏林": 0.01, "里尔": 0.02}
+print(f"  前文: {context!r}")
 for word, p in probs.items():
-    print(f&quot;    {word}: {p:.2f}&quot;)
-print(f&quot;  问题: 模型按概率生成，不熟悉的地方就会「编」（低概率词也可能被选中）&quot;)
-print(f&quot;  幻觉本质: 生成来自「预测下一个词」，不是「查询事实」&quot;)
+    print(f"    {word}: {p:.2f}")
+print(f"  问题: 模型按概率生成，不熟悉的地方就会「编」（低概率词也可能被选中）")
+print(f"  幻觉本质: 生成来自「预测下一个词」，不是「查询事实」")
 
 # 2) 幻觉检测信号（对应词条「幻觉检测信号」）
-print(&quot;\n=== 幻觉检测信号 ===&quot;)
+print("\n=== 幻觉检测信号 ===")
 signals = [
-    &quot;过度自信的语气（「肯定」「绝对」）&quot;,
-    &quot;引用不存在的来源（假论文、假链接）&quot;,
-    &quot;数字过于精确（模型不擅长精确数字）&quot;,
-    &quot;前后矛盾（同一问题两次回答不同）&quot;,
+    "过度自信的语气（「肯定」「绝对」）",
+    "引用不存在的来源（假论文、假链接）",
+    "数字过于精确（模型不擅长精确数字）",
+    "前后矛盾（同一问题两次回答不同）",
 ]
 for s in signals:
-    print(f&quot;  - {s}&quot;)
+    print(f"  - {s}")
 
 # 3) 幻觉工程防线
-print(&quot;\n=== 幻觉工程防线 ===&quot;)
+print("\n=== 幻觉工程防线 ===")
 defences = [
-    (&quot;检索增强（RAG）&quot;, &quot;先查资料再生成，减少编造&quot;, &quot;最常用&quot;),
-    (&quot;引用校验&quot;, &quot;检查引用是否真实存在&quot;, &quot;防假引用&quot;),
-    (&quot;置信度过滤&quot;, &quot;低置信度回答标记「不确定」&quot;, &quot;让用户知情&quot;),
-    (&quot;人工抽查&quot;, &quot;定期抽查模型输出&quot;, &quot;兜底&quot;),
+    ("检索增强（RAG）", "先查资料再生成，减少编造", "最常用"),
+    ("引用校验", "检查引用是否真实存在", "防假引用"),
+    ("置信度过滤", "低置信度回答标记「不确定」", "让用户知情"),
+    ("人工抽查", "定期抽查模型输出", "兜底"),
 ]
 for name, desc, note in defences:
-    print(f&quot;  [{name}] {desc} | {note}&quot;)
+    print(f"  [{name}] {desc} | {note}")
 
 # 4) 偏见演示：训练数据分布不均
-print(&quot;\n=== 偏见成因演示（玩具）===&quot;)
+print("\n=== 偏见成因演示（玩具）===")
 # 玩具：训练数据里某群体样本少 → 模型表现差
 groups = {
-    &quot;群体A（样本多）&quot;: {&quot;样本数&quot;: 1000, &quot;模型准确率&quot;: 0.92},
-    &quot;群体B（样本少）&quot;: {&quot;样本数&quot;: 50, &quot;模型准确率&quot;: 0.65},
+    "群体A（样本多）": {"样本数": 1000, "模型准确率": 0.92},
+    "群体B（样本少）": {"样本数": 50, "模型准确率": 0.65},
 }
-print(&quot;  训练数据分布不均 → 模型表现不均&quot;)
+print("  训练数据分布不均 → 模型表现不均")
 for g, d in groups.items():
-    print(f&quot;    {g}: 样本 {d[&#39;样本数&#39;]} → 准确率 {d[&#39;模型准确率&#39;]:.2f}&quot;)
-print(f&quot;  偏见源头: 训练数据分布——模型只是学到了数据的偏&quot;)
+    print(f"    {g}: 样本 {d['样本数']} → 准确率 {d['模型准确率']:.2f}")
+print(f"  偏见源头: 训练数据分布——模型只是学到了数据的偏")
 
 # 5) 偏见工程防线
-print(&quot;\n=== 偏见工程防线 ===&quot;)
+print("\n=== 偏见工程防线 ===")
 bias_defences = [
-    (&quot;数据审计&quot;, &quot;检查训练数据的群体分布&quot;, &quot;源头治理&quot;),
-    (&quot;分层评测&quot;, &quot;分群体评测，看表现差异&quot;, &quot;发现偏见&quot;),
-    (&quot;数据平衡&quot;, &quot;上采样少数群体、下采样多数群体&quot;, &quot;缓解偏见&quot;),
-    (&quot;偏见监控&quot;, &quot;上线后监控分群体指标&quot;, &quot;持续防&quot;),
+    ("数据审计", "检查训练数据的群体分布", "源头治理"),
+    ("分层评测", "分群体评测，看表现差异", "发现偏见"),
+    ("数据平衡", "上采样少数群体、下采样多数群体", "缓解偏见"),
+    ("偏见监控", "上线后监控分群体指标", "持续防"),
 ]
 for name, desc, note in bias_defences:
-    print(f&quot;  [{name}] {desc} | {note}&quot;)
+    print(f"  [{name}] {desc} | {note}")
 
 # 6) 决策清单
-print(&quot;\n=== 幻觉与偏见决策清单 ===&quot;)
+print("\n=== 幻觉与偏见决策清单 ===")
 checks = [
-    &quot;模型会编吗？——查幻觉检测信号&quot;,
-    &quot;有检索增强吗？——RAG 是最常用防线&quot;,
-    &quot;输出有偏吗？——分层评测看群体差异&quot;,
-    &quot;数据平衡吗？——少数群体要上采样&quot;,
+    "模型会编吗？——查幻觉检测信号",
+    "有检索增强吗？——RAG 是最常用防线",
+    "输出有偏吗？——分层评测看群体差异",
+    "数据平衡吗？——少数群体要上采样",
 ]
 for c in checks:
-    print(f&quot;  - {c}&quot;)</code></pre><div class="code-expected"><b><span data-zh="">预期输出</span><span data-en="">Expected output</span></b><code>=== 幻觉成因演示 ===
-  前文: &#39;法国的首都是&#39;
+    print(f"  - {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 幻觉成因演示 ===
+  前文: '法国的首都是'
     巴黎: 0.95
     伦敦: 0.02
     柏林: 0.01
@@ -350,61 +344,56 @@ for c in checks:
   - 有检索增强吗？——RAG 是最常用防线
   - 输出有偏吗？——分层评测看群体差异
   - 数据平衡吗？——少数群体要上采样</code></div></div>
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">对比图：幻觉概率分布（巴黎 0.95 vs 里尔 0.02）、偏见群体分布（A 0.92 vs B 0.65）</span><span data-en="">A comparison: hallucination probability distribution (Paris 0.95 vs Lille 0.02), bias group distribution (A 0.92 vs B 0.65)</span></p><code><span data-zh="">幻觉是概率问题：低概率词也可能被选中；偏见是数据问题：样本少表现差</span><span data-en="">Hallucination is a probability problem: low-probability words may still be chosen; bias is a data problem: fewer samples mean worse performance</span></code></div>
-    </section>
-    <section class="chapter" id="s3">
-      <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> <span data-zh="">幻觉的工程防线</span><span data-en="">Engineering defenses against hallucination</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">幻觉的工程防线：① 检索增强（RAG）——先查资料再生成，减少编造，最常用；② 引用校验——检查引用是否真实存在，防假引用；③ 置信度过滤——低置信度回答标记「不确定」，让用户知情；④ 人工抽查——定期抽查模型输出，兜底。四道防线递进，每道挡一部分幻觉。幻觉防线与 L5-07 多模态课的呼应：RAG 不只查文本，还能查图片、表格——多模态 RAG 让模型「先看后说」。多模态时代的幻觉防线要覆盖多模态输入。幻觉防线与 L5-18 信息源课的呼应：RAG 检索的信息源要可信——检索到假信息，模型照样编。信息源质量决定 RAG 质量，防幻觉先防假信息源。</span><span data-en="">The engineering defenses against hallucination: ① retrieval augmentation (RAG) — query materials first then generate, reducing fabrication, the most common; ② citation checking — check whether citations really exist, preventing fake citations; ③ confidence filtering — mark low-confidence answers as uncertain, letting users know; ④ manual spot checks — periodically spot-check model output, the fallback. The four defenses advance; each blocks a part of hallucination. This echoes the L5-07 multimodal: RAG can query not only text but also images and tables — multimodal RAG lets the model look first then speak. Hallucination defenses in the multimodal era must cover multimodal inputs. Cross-reference with the L5-18 information sources: the information sources retrieved by RAG must be credible — retrieving fake information, the model still fabricates. Information source quality determines RAG quality; preventing hallucination starts with preventing fake information sources.</span></p><p><span data-zh="">防线与 L5-14 数据配方课的呼应：RAG 是「检索外部知识」，数据配方是「训练内部知识」——内部知识会幻觉、外部知识更可靠。RAG 补内部知识的不足，两课互补。防线与 L4-19 可观测性课的呼应：置信度过滤要记录「哪些回答被标记不确定」——可观测性让幻觉可追溯。标记不确定的回答，用户才知道哪些要警惕。防线与 L5-16 复现课的呼应：引用校验就是复现的「数字对上」——引用要能查到、数字要对得上。查不到的引用就是假引用，对不上的数字就是幻觉。</span><span data-en="">This pairs with the L5-14 data recipe: RAG retrieves external knowledge, the data recipe trains internal knowledge — internal knowledge hallucinates, external knowledge is more reliable. RAG supplements the insufficiency of internal knowledge; the two lessons complement each other. See also the L4-19 observability: confidence filtering must record which answers are marked uncertain — observability makes hallucination traceable. Marking uncertain answers lets users know which to be wary of. The connection with the L5-16 reproduction: citation checking is the numbers match of reproduction — citations must be findable, numbers must match. Citations that cannot be found are fake citations; numbers that do not match are hallucination.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">防线图：检索增强 → 引用校验 → 置信度过滤 → 人工抽查，四道递进</span><span data-en="">A defense line diagram: retrieval augmentation → citation checking → confidence filtering → manual spot checks, four lines advancing</span></p><code><span data-zh="">四道幻觉防线：RAG、引用校验、置信度过滤、人工抽查</span><span data-en="">Four hallucination defenses: RAG, citation checking, confidence filtering, manual spot checks</span></code></div>
-    </section>
-    <section class="chapter" id="s4">
-      <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">偏见的工程防线</span><span data-en="">Engineering defenses against bias</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">偏见的工程防线：① 数据审计——检查训练数据的群体分布，源头治理；② 分层评测——分群体评测，看表现差异，发现偏见；③ 数据平衡——上采样少数群体、下采样多数群体，缓解偏见；④ 偏见监控——上线后监控分群体指标，持续防。四道防线从源头到上线全覆盖。偏见防线与 L4-18 评测集课的呼应：分层评测就是评测集设计的「分层对比」——分群体、分任务、分语言，看表现差异。分层是发现偏见的基本方法。偏见防线与 L5-11 超参数课的呼应：数据平衡的上采样/下采样比例就像超参数——没有标准答案，按评测调。平衡过头少数群体变多数，平衡不足偏见仍在。</span><span data-en="">The engineering defenses against bias: ① data auditing — check the group distribution of training data, source governance; ② stratified evaluation — evaluate by group, see performance differences, discover bias; ③ data balancing — upsample minority groups, downsample majority groups, mitigate bias; ④ bias monitoring — monitor group-specific metrics after launch, continuous prevention. The four defenses cover from source to launch. This echoes the L4-18 evaluation set: stratified evaluation is the stratified comparison of evaluation set design — by group, by task, by language, see performance differences. Stratification is the basic method of discovering bias. Cross-reference with the L5-11 hyperparameter: the upsampling/downsampling ratio of data balancing is like a hyperparameter — no standard answer, tune by evaluation. Over-balancing makes minority groups majority, under-balancing leaves bias.</span></p><p><span data-zh="">偏见防线与 L5-10 设计练习课的呼应：设计练习讲「预算定规模」，偏见防线讲「数据定公平」——模型公平不是口号，是数据分布的工程问题。数据审计是公平的第一道关。偏见防线与 L5-15 对齐配方的呼应：对齐配方讲「RL 防 reward hacking」，偏见防线讲「数据防偏见」——都是「防模型学坏」。对齐防行为偏、数据防认知偏，两课互补。偏见防线与 L6-04 隐私课的呼应：数据审计要平衡「公平」与「隐私」——审计群体分布需要看个体数据，但个体数据要保护。公平与隐私要兼顾。</span><span data-en="">This pairs with the L5-10 design exercise: the design exercise says the budget determines scale, bias defenses say data determines fairness — model fairness is not a slogan but an engineering problem of data distribution. Data auditing is the first gate of fairness. See also the L5-15 alignment recipe: the alignment recipe covers RL preventing reward hacking, bias defenses covers data preventing bias — both are preventing the model from learning bad. Alignment prevents behavioral bias, data prevents cognitive bias; the two lessons complement each other. The connection with the L6-04 privacy: data auditing must balance fairness and privacy — auditing group distribution requires looking at individual data, but individual data must be protected. Fairness and privacy must both be considered.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">防线图：数据审计 → 分层评测 → 数据平衡 → 偏见监控，四道递进</span><span data-en="">A defense line diagram: data auditing → stratified evaluation → data balancing → bias monitoring, four lines advancing</span></p><code><span data-zh="">四道偏见防线：数据审计、分层评测、数据平衡、偏见监控</span><span data-en="">Four bias defenses: data auditing, stratified evaluation, data balancing, bias monitoring</span></code></div>
-    </section>
-    <section class="chapter" id="s5">
-      <header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> <span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and next step</span></h2></header>
-      <div class="ch-body"><p><span data-zh="">这一课我们走完了幻觉与偏见的工程防线。先问三个收束问题。第一：幻觉怎么防？答案是——四道防线：RAG、引用校验、置信度过滤、人工抽查。第二：偏见怎么防？答案是——四道防线：数据审计、分层评测、数据平衡、偏见监控。第三：根因是什么？答案是——幻觉根因是「预测下一个词」、偏见根因是「训练数据分布」。三问的深层价值：幻觉与偏见防线把「质量」从口号变成工程——四道幻觉防线、四道偏见防线、四个检测信号，都是可操作的。质量不是「信不信模型」，是「有没有防线」。工程化质量才是真质量。三问的学习建议：把幻觉与偏见防线与 L6-05 注入课串起来——注入管行为安全、幻觉管内容安全、偏见管公平安全；三课合起来是 L6 的安全三角。安全三角缺角，模型不可信。防线三原则总结句：能查证的先查证、不能查证的标出来、标出来的有人管——三句话是幻觉工程防线的全部要义。</span><span data-en="">This lesson walked through the engineering defenses against hallucination and bias. First, three wrap-up questions. Question one: how to prevent hallucination? Answer — four defenses: RAG, citation checking, confidence filtering, manual spot checks. Question two: how to prevent bias? Answer — four defenses: data auditing, stratified evaluation, data balancing, bias monitoring. Question three: what are the root causes? Answer — the root cause of hallucination is predicting the next word, the root cause of bias is training data distribution. The deep value of the three questions: hallucination and bias defenses turn quality from a slogan into engineering — four hallucination defenses, four bias defenses, four detection signals; all are operable. Quality is not whether you trust the model, but whether there are defenses. Engineered quality is real quality. On the three questions: string hallucination and bias defenses with the L6-05 injection lesson — injection manages behavior security, hallucination manages content security, bias manages fairness security; together the three lessons are the security triangle of L6. A missing corner of the security triangle means the model is not credible. On the three defense principles: verify what can be verified, mark what cannot, and someone manages what is marked — three sentences are the whole essence of hallucination engineering defense.</span></p><p><span data-zh="">再往前看一步。幻觉与偏见解决「质量防线」，下一课讲风险清单与退出机制：上之前先想好怎么下——L6 的收官课。质量防线加风险清单，才是完整的负责与决策。幻觉与偏见防线，未来趋势：随着模型能力增强，幻觉率下降但不会归零；偏见监控会越来越自动化（自动检测分群体指标）。防线思想不变，工具升级。幻觉与偏见防线，毕业预告：P6 实践项目（风险清单与退出预案）包含质量风险——幻觉与偏见是质量风险的主要条目。学完这一课，P6 的质量部分就有了基础。</span><span data-en="">One step further: hallucination and bias solve the quality defense line; the next lesson covers the risk checklist and exit mechanisms: think ahead about how to get down before going up — the capstone lesson of L6. A quality defense line plus a risk checklist is complete responsibility and decision. On hallucination and bias defenses: as model capability strengthens, the hallucination rate decreases but will not reach zero; bias monitoring will become increasingly automated (automatic detection of group-specific metrics). The defense idea does not change; the tool upgrades. On hallucination and bias defenses: the P6 practice project (risk checklist and exit contingency plan) includes quality risks — hallucination and bias are the main items of quality risks. After this lesson, the quality part of P6 has a foundation.</span></p></div>
-      
-      <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">三个问题卡片：幻觉怎么防、偏见怎么防、防线怎么搭</span><span data-en="">Three question cards: how to prevent hallucination, how to prevent bias, how to build defenses</span></p><code><span data-zh="">收束三问 + 预告：下一课风险清单与退出机制</span><span data-en="">Three wrap-up questions + preview: the next lesson, risk checklist and exit mechanisms</span></code></div>
-    </section>
-      <h2 class="block-title"><span data-zh="">常见误解</span><span data-en="">Common misreadings</span></h2><div class="mis-grid"><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">幻觉是模型 bug，修一修就没有了。</span><span data-en="">Hallucination is a model bug — fix it and it will be gone.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。幻觉是生成机制的副作用——模型按「预测下一个词」生成，不是按「查询事实」生成。机制决定幻觉必然存在，只能防（RAG、校验）不能除。</span><span data-en="">No. Hallucination is a side effect of the generation mechanism — the model generates by predicting the next word, not by querying facts. The mechanism determines that hallucination must exist; it can only be prevented (RAG, checking), not eliminated.</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">模型说得很自信，就是对的。</span><span data-en="">If the model says it confidently, it is right.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是。过度自信恰恰是幻觉的检测信号——模型在不熟悉的地方反而更自信。自信程度与正确性无关，要查证据（引用、来源）。</span><span data-en="">No. Overconfidence is exactly a hallucination detection signal — the model is more confident where it is unfamiliar. Confidence is unrelated to correctness; check evidence (citations, sources).</span></p></div>
-  </div><div class="mis">
-    <div class="mis-no"><b>× <span data-zh="">偏见是模型歧视，要道德审判。</span><span data-en="">Bias is model discrimination — it requires moral judgment.</span></b></div>
-    <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">不是道德问题，是数据问题。偏见源头在训练数据分布——模型只是学到了数据的偏。防偏见靠数据审计与平衡，不是靠道德审判。</span><span data-en="">No. It is not a moral problem but a data problem. The source of bias is training data distribution — the model only learned the bias of the data. Preventing bias relies on data auditing and balancing, not moral judgment.</span></p></div>
-  </div></div>
-      <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>Root cause of hallucination: generation comes from predicting the next word, not querying facts; four defenses: RAG, citation checking, confidence filtering, manual spot checks.</li><li>Root cause of bias: uneven training data distribution; four defenses: data auditing, stratified evaluation, data balancing, bias monitoring.</li><li>Four detection signals: overconfident tone, fake citations, overly precise numbers, contradictions — questioning the surface is the common discipline.</li></ul></div>
-      
-      <h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="https://learn.specul.com/term/%E5%B9%BB%E8%A7%89/"><span data-zh="">词条：幻觉</span><span data-en="">Term: Hallucination</span></a></li><li><a href="https://learn.specul.com/term/%E5%B9%BB%E8%A7%89%E6%A3%80%E6%B5%8B%E4%BF%A1%E5%8F%B7/"><span data-zh="">词条：幻觉检测信号</span><span data-en="">Term: Hallucination detection signals</span></a></li><li><a href="https://learn.specul.com/term/%E5%81%8F%E8%A7%81/"><span data-zh="">词条：偏见</span><span data-en="">Term: Bias</span></a></li><li><a href="https://learn.specul.com/term/%E5%B9%BB%E8%A7%89%E7%9A%84%E6%88%90%E5%9B%A0/"><span data-zh="">词条：幻觉的成因</span><span data-en="">Term: Causes of hallucination</span></a></li></ul>
-      <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2311.05232" rel="noopener"><span data-zh="">A Survey of Hallucination in Large Language Models</span><span data-en="">A Survey of Hallucination in Large Language Models</span></a><small>arXiv:2311.05232 · 论文</small></li><li><a href="https://arxiv.org/abs/2107.03374" rel="noopener"><span data-zh="">On the Opportunities and Risks of Foundation Models</span><span data-en="">On the Opportunities and Risks of Foundation Models</span></a><small>arXiv:2107.03374 · 论文</small></li></ul>
-      <div class="lesson-nav">
-    <a href="../prompt-injection-and-jailbreak-defense/"><span>← Previous</span><b>Prompt injection and jailbreak defense: what to do when exploited</b></a>
-    <a class="next" href="../risk-checklist-and-exit-mechanisms/"><span>Next →</span><b>Risk checklist and exit mechanisms: think ahead about how to get down</b></a>
-  </div>
-    </article>
-    <aside class="rail">
-      <div class="rail-card"><h3><span data-zh="">学完这一课，你能</span><span data-en="">After this lesson, you can</span></h3><ol><li><span data-zh="">说清幻觉成因：生成来自「预测下一个词」不是「查询事实」，不熟悉的地方就会编。</span><span data-en="">Explain the causes of hallucination: generation comes from predicting the next word, not querying facts — the model makes things up where it is unfamiliar.</span></li><li><span data-zh="">会搭幻觉防线：检索增强（RAG）、引用校验、置信度过滤、人工抽查——四道防线挡住说错话。</span><span data-en="">Build hallucination defenses: retrieval augmentation (RAG), citation checking, confidence filtering, manual spot checks — four defenses block wrong words.</span></li><li><span data-zh="">会防偏见：数据审计、分层评测、数据平衡、偏见监控——发现并缓解模型表现不均。</span><span data-en="">Prevent bias: data auditing, stratified evaluation, data balancing, bias monitoring — discover and mitigate uneven model performance.</span></li></ol></div>
-      <div class="rail-card"><h3><span data-zh="">本课术语</span><span data-en="">Key terms</span></h3><ul><li><a href="https://learn.specul.com/term/%E5%B9%BB%E8%A7%89/" rel="noopener"><span data-zh="">幻觉</span><span data-en="">Hallucination</span></a><small><span data-zh="">模型用非常自信的语气说出看起来合理、但事实错误的内容。</span><span data-en="">The model saying things that look reasonable but are factually wrong, in a very confident tone.</span></small></li><li><a href="https://learn.specul.com/term/%E5%B9%BB%E8%A7%89%E6%A3%80%E6%B5%8B%E4%BF%A1%E5%8F%B7/" rel="noopener"><span data-zh="">幻觉检测信号</span><span data-en="">Hallucination detection signals</span></a><small><span data-zh="">识别幻觉的线索：过度自信、假引用、数字过精、前后矛盾。</span><span data-en="">Clues for recognizing hallucination: overconfidence, fake citations, overly precise numbers, contradictions.</span></small></li><li><a href="https://learn.specul.com/term/%E5%81%8F%E8%A7%81/" rel="noopener"><span data-zh="">偏见</span><span data-en="">Bias</span></a><small><span data-zh="">模型在不同人群、语言、文化上的表现不均：源头在训练数据。</span><span data-en="">Uneven model performance across groups, languages, and cultures — rooted in training data.</span></small></li><li><a href="https://learn.specul.com/term/%E5%B9%BB%E8%A7%89%E7%9A%84%E6%88%90%E5%9B%A0/" rel="noopener"><span data-zh="">幻觉的成因</span><span data-en="">Causes of hallucination</span></a><small><span data-zh="">模型生成来自预测下一个词，不是查询事实——这是幻觉的根因。</span><span data-en="">Model generation comes from predicting the next word, not querying facts — the root cause of hallucination.</span></small></li></ul></div>
-      <div class="rail-card toc"><h3><span data-zh="">这一页</span><span data-en="">On this page</span></h3><a href="#s0"><i>01</i><span data-zh="">模型为什么会说错话</span><span data-en="">Why does the model say wrong things</span></a><a href="#s1"><i>02</i><span data-zh="">幻觉检测信号</span><span data-en="">Hallucination detection signals</span></a><a href="#s2"><i>03</i><span data-zh="">动手：幻觉与偏见演示</span><span data-en="">Hands-on: hallucination and bias demo</span></a><a href="#s3"><i>04</i><span data-zh="">幻觉的工程防线</span><span data-en="">Engineering defenses against hallucination</span></a><a href="#s4"><i>05</i><span data-zh="">偏见的工程防线</span><span data-en="">Engineering defenses against bias</span></a><a href="#s5"><i>06</i><span data-zh="">收束：三个问题与下一步</span><span data-en="">Wrap-up: three questions and next step</span></a></div>
-      <button class="mark-btn" type="button" data-mark="L6-06">Mark as completed</button>
-      <div class="rail-card">
-        <h3><span data-zh="">课程进度</span><span data-en="">Course progress</span></h3>
-        <div class="progress"><i data-progress></i></div>
-        <div class="progress-label" data-progress-label>0 / 159</div>
-        <a class="rail-cta" href="../" style="margin-top:12px"><span data-zh="">回到课程首页</span><span data-en="">Course home</span> →</a>
-      </div>
-    </aside>
-  </div>
+<div class="ch-visual"><b>Visual cue</b><p>A comparison: hallucination probability distribution (Paris 0.95 vs Lille 0.02), bias group distribution (A 0.92 vs B 0.65)</p><code>Hallucination is a probability problem: low-probability words may still be chosen; bias is a data problem: fewer samples mean worse performance</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Engineering defenses against hallucination</h2></header>
+<div class="ch-body"><p>The engineering defenses against hallucination: ① retrieval augmentation (RAG) — query materials first then generate, reducing fabrication, the most common; ② citation checking — check whether citations really exist, preventing fake citations; ③ confidence filtering — mark low-confidence answers as uncertain, letting users know; ④ manual spot checks — periodically spot-check model output, the fallback. The four defenses advance; each blocks a part of hallucination. This echoes the L5-07 multimodal: RAG can query not only text but also images and tables — multimodal RAG lets the model look first then speak. Hallucination defenses in the multimodal era must cover multimodal inputs. Cross-reference with the L5-18 information sources: the information sources retrieved by RAG must be credible — retrieving fake information, the model still fabricates. Information source quality determines RAG quality; preventing hallucination starts with preventing fake information sources.</p><p>This pairs with the L5-14 data recipe: RAG retrieves external knowledge, the data recipe trains internal knowledge — internal knowledge hallucinates, external knowledge is more reliable. RAG supplements the insufficiency of internal knowledge; the two lessons complement each other. See also the L4-19 observability: confidence filtering must record which answers are marked uncertain — observability makes hallucination traceable. Marking uncertain answers lets users know which to be wary of. The connection with the L5-16 reproduction: citation checking is the numbers match of reproduction — citations must be findable, numbers must match. Citations that cannot be found are fake citations; numbers that do not match are hallucination.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A defense line diagram: retrieval augmentation → citation checking → confidence filtering → manual spot checks, four lines advancing</p><code>Four hallucination defenses: RAG, citation checking, confidence filtering, manual spot checks</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚖</span> Engineering defenses against bias</h2></header>
+<div class="ch-body"><p>The engineering defenses against bias: ① data auditing — check the group distribution of training data, source governance; ② stratified evaluation — evaluate by group, see performance differences, discover bias; ③ data balancing — upsample minority groups, downsample majority groups, mitigate bias; ④ bias monitoring — monitor group-specific metrics after launch, continuous prevention. The four defenses cover from source to launch. This echoes the L4-18 evaluation set: stratified evaluation is the stratified comparison of evaluation set design — by group, by task, by language, see performance differences. Stratification is the basic method of discovering bias. Cross-reference with the L5-11 hyperparameter: the upsampling/downsampling ratio of data balancing is like a hyperparameter — no standard answer, tune by evaluation. Over-balancing makes minority groups majority, under-balancing leaves bias.</p><p>This pairs with the L5-10 design exercise: the design exercise says the budget determines scale, bias defenses say data determines fairness — model fairness is not a slogan but an engineering problem of data distribution. Data auditing is the first gate of fairness. See also the L5-15 alignment recipe: the alignment recipe covers RL preventing reward hacking, bias defenses covers data preventing bias — both are preventing the model from learning bad. Alignment prevents behavioral bias, data prevents cognitive bias; the two lessons complement each other. The connection with the L6-04 privacy: data auditing must balance fairness and privacy — auditing group distribution requires looking at individual data, but individual data must be protected. Fairness and privacy must both be considered.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A defense line diagram: data auditing → stratified evaluation → data balancing → bias monitoring, four lines advancing</p><code>Four bias defenses: data auditing, stratified evaluation, data balancing, bias monitoring</code></div>
+</section>
+<section class="chapter" id="s5">
+<header class="ch-head"><span class="ch-no">06</span><h2><span class="ch-emoji">⚖</span> Wrap-up: three questions and next step</h2></header>
+<div class="ch-body"><p>This lesson walked through the engineering defenses against hallucination and bias. First, three wrap-up questions. Question one: how to prevent hallucination? Answer — four defenses: RAG, citation checking, confidence filtering, manual spot checks. Question two: how to prevent bias? Answer — four defenses: data auditing, stratified evaluation, data balancing, bias monitoring. Question three: what are the root causes? Answer — the root cause of hallucination is predicting the next word, the root cause of bias is training data distribution. The deep value of the three questions: hallucination and bias defenses turn quality from a slogan into engineering — four hallucination defenses, four bias defenses, four detection signals; all are operable. Quality is not whether you trust the model, but whether there are defenses. Engineered quality is real quality. On the three questions: string hallucination and bias defenses with the L6-05 injection lesson — injection manages behavior security, hallucination manages content security, bias manages fairness security; together the three lessons are the security triangle of L6. A missing corner of the security triangle means the model is not credible. On the three defense principles: verify what can be verified, mark what cannot, and someone manages what is marked — three sentences are the whole essence of hallucination engineering defense.</p><p>One step further: hallucination and bias solve the quality defense line; the next lesson covers the risk checklist and exit mechanisms: think ahead about how to get down before going up — the capstone lesson of L6. A quality defense line plus a risk checklist is complete responsibility and decision. On hallucination and bias defenses: as model capability strengthens, the hallucination rate decreases but will not reach zero; bias monitoring will become increasingly automated (automatic detection of group-specific metrics). The defense idea does not change; the tool upgrades. On hallucination and bias defenses: the P6 practice project (risk checklist and exit contingency plan) includes quality risks — hallucination and bias are the main items of quality risks. After this lesson, the quality part of P6 has a foundation.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three question cards: how to prevent hallucination, how to prevent bias, how to build defenses</p><code>Three wrap-up questions + preview: the next lesson, risk checklist and exit mechanisms</code></div>
+</section>
+<h2 class="block-title">Common misreadings</h2><div class="mis-grid"><div class="mis">
+<div class="mis-no"><b>× Hallucination is a model bug — fix it and it will be gone.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Hallucination is a side effect of the generation mechanism — the model generates by predicting the next word, not by querying facts. The mechanism determines that hallucination must exist; it can only be prevented (RAG, checking), not eliminated.</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× If the model says it confidently, it is right.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. Overconfidence is exactly a hallucination detection signal — the model is more confident where it is unfamiliar. Confidence is unrelated to correctness; check evidence (citations, sources).</p></div>
+</div><div class="mis">
+<div class="mis-no"><b>× Bias is model discrimination — it requires moral judgment.</b></div>
+<div class="mis-yes"><b>✓ More accurate</b><p>No. It is not a moral problem but a data problem. The source of bias is training data distribution — the model only learned the bias of the data. Preventing bias relies on data auditing and balancing, not moral judgment.</p></div>
+</div></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>幻觉根因：生成来自「预测下一个词」不是「查询事实」；四道防线：RAG、引用校验、置信度过滤、人工抽查。</li><li>偏见根因：训练数据分布不均；四道防线：数据审计、分层评测、数据平衡、偏见监控。</li><li>四个检测信号：过度自信语气、假引用、数字过精、前后矛盾——质疑表面是共同 discipline。</li></ul></div>
+<h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89%E6%A3%80%E6%B5%8B%E4%BF%A1%E5%8F%B7/">Term: Hallucination detection signals</a></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E8%A7%81/">Term: Bias</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89%E7%9A%84%E6%88%90%E5%9B%A0/">Term: Causes of hallucination</a></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2311.05232" rel="noopener">A Survey of Hallucination in Large Language Models</a><small>arXiv:2311.05232 · 论文</small></li><li><a href="https://arxiv.org/abs/2107.03374" rel="noopener">On the Opportunities and Risks of Foundation Models</a><small>arXiv:2107.03374 · 论文</small></li></ul>
+<div class="lesson-nav">
+<a href="/en/course/prompt-injection-and-jailbreak-defense/"><span>← 上一课</span><b>提示注入与越狱防护：被人钻空子怎么办</b></a>
+<a class="next" href="/en/course/risk-checklist-and-exit-mechanisms/"><span>下一课 →</span><b>风险清单与退出机制：上之前先想好怎么下</b></a>
+</div>
+</article>
+<aside class="rail">
+<div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the causes of hallucination: generation comes from predicting the next word, not querying facts — the model makes things up where it is unfamiliar.</li><li>Build hallucination defenses: retrieval augmentation (RAG), citation checking, confidence filtering, manual spot checks — four defenses block wrong words.</li><li>Prevent bias: data auditing, stratified evaluation, data balancing, bias monitoring — discover and mitigate uneven model performance.</li></ol></div>
+<div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/" rel="noopener">Hallucination</a><small>The model saying things that look reasonable but are factually wrong, in a very confident tone.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89%E6%A3%80%E6%B5%8B%E4%BF%A1%E5%8F%B7/" rel="noopener">Hallucination detection signals</a><small>Clues for recognizing hallucination: overconfidence, fake citations, overly precise numbers, contradictions.</small></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E8%A7%81/" rel="noopener">Bias</a><small>Uneven model performance across groups, languages, and cultures — rooted in training data.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89%E7%9A%84%E6%88%90%E5%9B%A0/" rel="noopener">Causes of hallucination</a><small>Model generation comes from predicting the next word, not querying facts — the root cause of hallucination.</small></li></ul></div>
+<div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why does the model say wrong things</a><a href="#s1"><i>02</i>Hallucination detection signals</a><a href="#s2"><i>03</i>Hands-on: hallucination and bias demo</a><a href="#s3"><i>04</i>Engineering defenses against hallucination</a><a href="#s4"><i>05</i>Engineering defenses against bias</a><a href="#s5"><i>06</i>Wrap-up: three questions and next step</a></div>
+<button class="mark-btn" data-mark="L6-06" type="button">标记为已学完</button>
+<div class="rail-card">
+<h3>Course progress</h3>
+<div class="progress"><i data-progress=""></i></div>
+<div class="progress-label" data-progress-label="">0 / 159</div>
+<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+</div>
+</aside>
+</div>
 </div>
 </main>
-
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -434,18 +423,17 @@ for c in checks:
 </div>
 </footer>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
-
 <!-- SPECUL:TABBAR:END -->
 <script>
 (function(){
