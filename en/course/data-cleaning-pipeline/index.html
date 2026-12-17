@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Data Cleaning Pipeline: Dedup, Filter, De-identify, Unify…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/data-cleaning-pipeline/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,94 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Pipeline and Dedup Account</h2></header>
 <div class="ch-body"><p>Now run the pipeline hands-on. We simulate: the five-step pipeline with actions and reasons; a dedup-effect simulation (100,000 raw entries, 12 percent exact duplicates, 8 percent near duplicates, 80 percent retained); five filtering rules; and a before-and-after comparison across four dimensions (volume, quality, privacy risk, format consistency). On the pipeline module of the demo: the five steps are serial not parallel — each step output is the next step input; wrong order discounts the effect. Understand why this order before memorizing the steps. On the dedup module of the demo: the dedup rate in the simulation (20 percent) is an industry typical — in real projects the dedup rate varies by data source (web-scraped data has high dedup rates, curated datasets low), but the dedup-first step is always worth doing.</p><p>Run the code and see the result: the pipeline, the dedup account, the filter rules, and the comparison. The action of this section: plug your dataset size into the dedup simulation — estimate how much your raw data will shrink after cleaning. On the hands-on part: trial-run the pipeline on a small scale (a thousand entries through the full flow) — run the full flow on small data first, then full volume. Pipeline debugging uses small data: fast and economical. On the hands-on part: the 100,000 entries in the dedup simulation are examples — real datasets range from thousands to hundreds of millions. The five pipeline steps stay; only tools and compute at each step scale with size. On comparison game for the hands-on part: compare your dedup-simulation retention rate with the industry typical (80 percent) — a clearly lower rate means your data has many duplicates (check the source); a clearly higher rate means dedup did not work (check the tool).</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === F2 数据清洗管线 ===
-# 场景：原始数据到可用数据的清洗流水线
-
-# 1) 清洗管线五步（模拟）
-print("=== 清洗管线五步 ===")
-steps = [
-    ("① 去重", "完全重复 + 近似重复（MinHash/SimHash）", "重复数据让模型记住同一段话"),
-    ("② 过滤", "规则过滤（长度/语言/字符集）+ 质量过滤（困惑度）", "垃圾数据教模型垃圾模式"),
-    ("③ 脱敏", "PII 识别与替换（姓名/电话/地址/证件号）", "隐私红线——F6 课详讲"),
-    ("④ 格式统一", "编码统一（UTF-8）、字段规范、分词一致", "格式乱则训练崩"),
-    ("⑤ 抽样人审", "每批随机抽 50-100 条人工看", "机器漏的人眼补"),
-]
-for step, action, why in steps:
-    print(f"  [{step}] {action}")
-    print(f"       为什么：{why}")
-print("  要点：五步顺序有讲究——先去重再过滤（省算力）、脱敏在格式统一前（防漏）")
-
-# 2) 去重效果模拟（模拟数据）
-print("\n=== 去重效果模拟 ===")
-import random
-random.seed(42)
-raw = 100000
-dup_exact = int(raw * 0.12)   # 完全重复 12%
-dup_near = int(raw * 0.08)    # 近似重复 8%
-after_dedup = raw - dup_exact - dup_near
-print(f"  原始：{raw} 条")
-print(f"  完全重复：{dup_exact} 条（12%）→ 去掉")
-print(f"  近似重复：{dup_near} 条（8%）→ 去掉")
-print(f"  去重后：{after_dedup} 条（保留 {after_dedup/raw:.0%}）")
-print(f"  要点：去重通常去掉 15-25%——训练效率与多样性双赢")
-
-# 3) 过滤规则集（模拟）
-print("\n=== 过滤规则集 ===")
-rules = [
-    ("长度过滤", "太短（&lt;10 字）无信息、太长（&gt;8k token）截断或弃"),
-    ("语言过滤", "非目标语言的数据弃掉（中英混合任务要都留）"),
-    ("字符集过滤", "乱码/特殊字符比例超阈值弃掉"),
-    ("质量过滤", "困惑度异常（太低=模板文、太高=乱码）弃掉"),
-    ("敏感过滤", "违法违规内容标记弃掉（合规底线）"),
-]
-for name, rule in rules:
-    print(f"  [{name}] {rule}")
-print("  要点：过滤是规则不是玄学——每条规则可解释、可调整、可复盘")
-
-# 4) 清洗前后对比（模拟）
-print("\n=== 清洗前后对比 ===")
-compare = [
-    ("数据量", "100,000 条", "78,000 条（去重 12%+近似 8%+过滤 2%）"),
-    ("平均质量", "良莠不齐", "人工抽检错误率从 8% 降到 1.5%"),
-    ("隐私风险", "含 PII 未处理", "PII 全部脱敏替换"),
-    ("格式一致性", "多编码混杂", "统一 UTF-8 + 字段规范"),
-]
-for dim, before, after in compare:
-    print(f"  [{dim}] 清洗前：{before}｜清洗后：{after}")
-print("  要点：清洗的代价是量减质升——训练效果靠质不靠量")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 清洗管线五步 ===
-  [① 去重] 完全重复 + 近似重复（MinHash/SimHash）
-       为什么：重复数据让模型记住同一段话
-  [② 过滤] 规则过滤（长度/语言/字符集）+ 质量过滤（困惑度）
-       为什么：垃圾数据教模型垃圾模式
-  [③ 脱敏] PII 识别与替换（姓名/电话/地址/证件号）
-       为什么：隐私红线——F6 课详讲
-  [④ 格式统一] 编码统一（UTF-8）、字段规范、分词一致
-       为什么：格式乱则训练崩
-  [⑤ 抽样人审] 每批随机抽 50-100 条人工看
-       为什么：机器漏的人眼补
-  要点：五步顺序有讲究——先去重再过滤（省算力）、脱敏在格式统一前（防漏）
-
-=== 去重效果模拟 ===
-  原始：100000 条
-  完全重复：12000 条（12%）→ 去掉
-  近似重复：8000 条（8%）→ 去掉
-  去重后：80000 条（保留 80%）
-  要点：去重通常去掉 15-25%——训练效率与多样性双赢
-
-=== 过滤规则集 ===
-  [长度过滤] 太短（&lt;10 字）无信息、太长（&gt;8k token）截断或弃
-  [语言过滤] 非目标语言的数据弃掉（中英混合任务要都留）
-  [字符集过滤] 乱码/特殊字符比例超阈值弃掉
-  [质量过滤] 困惑度异常（太低=模板文、太高=乱码）弃掉
-  [敏感过滤] 违法违规内容标记弃掉（合规底线）
-  要点：过滤是规则不是玄学——每条规则可解释、可调整、可复盘
-
-=== 清洗前后对比 ===
-  [数据量] 清洗前：100,000 条｜清洗后：78,000 条（去重 12%+近似 8%+过滤 2%）
-  [平均质量] 清洗前：良莠不齐｜清洗后：人工抽检错误率从 8% 降到 1.5%
-  [隐私风险] 清洗前：含 PII 未处理｜清洗后：PII 全部脱敏替换
-  [格式一致性] 清洗前：多编码混杂｜清洗后：统一 UTF-8 + 字段规范
-  要点：清洗的代价是量减质升——训练效果靠质不靠量</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/data-cleaning-pipeline/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A pipeline flow: five workbenches in a line; duplicates piled before dedup, garbage heaped before filter, privacy tags before de-identify.</p><code>Five steps: dedup, filter, de-identify, unify, human review — dedup before filter saves compute; de-identify before unify prevents leaks.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -346,12 +259,12 @@ print("  要点：清洗的代价是量减质升——训练效果靠质不靠�
 <div class="mis-no"><b>× Filtering rules should be as strict as possible.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Over-strict filtering removes valuable edge cases (rare domains, dialects, unusual formats). Rules need thresholds tuned to the task — strictness is a dial, not a switch.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>管线五步：去重、过滤、脱敏、统一、人审——先去重再过滤、脱敏在统一前。</li><li>过滤规则：长度、语言、字符集、质量、敏感——每条可解释可调整，阈值按任务调。</li><li>取舍账：清洗量减质升——7.8 万干净条胜 10 万脏条。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the five-step pipeline: dedup (exact plus near), filter (rules plus quality), de-identify (PII), unify (encoding and fields), human review (sample 50-100 per batch).</li><li>Apply filtering rules: length, language, character set, quality (perplexity), sensitivity — each rule explainable, adjustable, reviewable.</li><li>Weigh the trade-off: cleaning costs volume but gains quality — dedup removes 15-25 percent; training effect depends on quality, not volume.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%8E%88%E6%9D%83/">Term: Data licensing</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://huggingface.co/docs/datasets" rel="noopener">Data cleaning practice reference</a><small>Hugging Face · Official docs</small></li><li><a href="https://example.com/f2-corpus" rel="noopener">Training corpus entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://huggingface.co/docs/datasets" rel="noopener">Data cleaning practice reference</a><small>Hugging Face · Official docs</small></li><li><a href="https://example.com/f2-corpus" rel="noopener">Training corpus entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/public-dataset-map/"><span>← Previous lesson</span><b>数据从哪来：公开数据集地图</b></a>
-<a class="next" href="/en/course/annotation-system-design/"><span>Next lesson →</span><b>标注体系设计：规范、一致性与质检</b></a>
+<a href="/en/course/public-dataset-map/"><span>← Previous lesson</span><b>Where Data Comes From: The Public Dataset Map</b></a>
+<a class="next" href="/en/course/annotation-system-design/"><span>Next lesson →</span><b>Annotation System Design: Standards, Consistency, and QC</b></a>
 </div>
 </article>
 <aside class="rail">

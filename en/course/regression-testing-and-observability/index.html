@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Regression testing and observability: did the change make…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/regression-testing-and-observability/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,51 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: regression testing and call records</h2></header>
 <div class="ch-body"><p>Now let's see hands-on how to read regression testing and call records. Two parts: the first simulates regression testing of three versions (baseline, rerun, change) to watch pass-rate changes; the second simulates observability records of 50 calls to watch success rate, latency, and failure examples. The simulation approach of this demo must be understood clearly: 20 questions is a teaching scale; real regression question sets usually have hundreds; the pass rate is simulated — real scenarios require actually running the model. But the process of "fixed question set, comparison with last time, watch the change" is exactly the same as real regression testing. In the demo, versions 1 and 2 are run with the same seed so that a same-config rerun gives consistent results — this is exactly the reproducibility requirement of regression testing: the same input gives the same output, only then can comparison be discussed.</p><p>Run the code and look at the results: regression part — version 1 baseline 85%, rerun consistent 85% (reproducible), version 2 after change 75% (regression -2 questions, should be blocked). Observability part — 50 calls success rate 94%, average latency 1.01 seconds, slow calls 10, failure examples traceable to specific id and latency. The action for this segment: run the code once, then change the accuracy and latency and watch how the numbers change. When running the code, note: the 50 calls in the observability part are simulated; in real systems the call volume may be thousands or tens of thousands — but the reading method is the same: success rate, latency distribution, and failure examples — only after reading all three can you draw a conclusion.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-19 回归测试与可观测性：改动有没有变好
-# 口径 1：回归测试——固定题集每次跑，看有没有退化
-# 口径 2：可观测性——记录调用链，问题可追溯
-
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-# --- 回归测试玩具 ---
-# 固定 20 题题集，三个版本各跑一次，看通过率
-tasks = list(range(20))
-def run_version(seed, acc):
-    r = np.random.default_rng(seed)
-    return sum(1 for _ in tasks if r.random() &lt; acc)
-
-v1 = run_version(11, 0.8)   # 基线版本
-v2 = run_version(11, 0.8)   # 同配置重跑（应一致，验证可复现）
-v3 = run_version(22, 0.7)   # 改动后版本（退化）
-print("=== 回归测试：固定题集通过率 ===")
-print(f"版本 1（基线）: {v1}/20 = {v1/20:.0%}")
-print(f"版本 1 重跑:   {v2}/20 = {v2/20:.0%}  （与基线一致 = 可复现）")
-print(f"版本 2（改动）: {v3}/20 = {v3/20:.0%}  （退化 {v3-v1:+d} 题）")
-
-# --- 可观测性玩具 ---
-# 记录每次调用的耗时与结果，统计异常
-calls = []
-r = np.random.default_rng(7)
-for i in range(50):
-    t = r.uniform(0.1, 2.0)  # 耗时
-    ok = r.random() &gt; 0.1    # 90% 成功
-    calls.append({'id': i, 't': t, 'ok': ok})
-fails = [c for c in calls if not c['ok']]
-slow = [c for c in calls if c['t'] &gt; 1.5]
-print(f"\n=== 可观测性：50 次调用 ===")
-print(f"成功率: {(len(calls)-len(fails))/len(calls):.0%} | 失败 {len(fails)} 次")
-print(f"慢调用(&gt;1.5s): {len(slow)} 次 | 平均耗时 {np.mean([c['t'] for c in calls]):.2f}s")
-print(f"失败示例: id={fails[0]['id']} 耗时 {fails[0]['t']:.2f}s（可追溯）")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 回归测试：固定题集通过率 ===
-版本 1（基线）: 17/20 = 85%
-版本 1 重跑:   17/20 = 85%  （与基线一致 = 可复现）
-版本 2（改动）: 15/20 = 75%  （退化 -2 题）
-
-=== 可观测性：50 次调用 ===
-成功率: 94% | 失败 3 次
-慢调用(&gt;1.5s): 10 次 | 平均耗时 1.01s
-失败示例: id=11 耗时 1.26s（可追溯）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/regression-testing-and-observability/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Two sets of data: regression pass-rate changes + success rate and latency distribution of 50 calls</p><code>Regression watches pass-rate changes; observability watches success rate, latency, and failure examples</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -303,12 +259,12 @@ print(f"失败示例: id={fails[0]['id']} 耗时 {fails[0]['t']:.2f}s（可追�
 <div class="mis-no"><b>× If regression testing detects a regression, the change must have a problem and must be rolled back.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. A regression may be random fluctuation (confirm with multiple runs), scoring rule drift (re-baseline), or a reasonable trade-off of 'local regression for global improvement'. Detecting a regression requires analysis, not mindless rollback.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>回归测试：每次改动跑固定题集，通过率下降就拦下——对付「改动让好的变坏」。</li><li>可观测性：记录调用链、输入输出、token、耗时，让线上问题可追溯——Demo 变生产的必备条件。</li><li>四个坑：题集过时、判分漂移、随机性误报、只测不改——测出退化要跟进，不是无脑回滚。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the role of regression testing: run a fixed question set on every change so regressions are found immediately.</li><li>Explain the role of observability: record the call chain, token consumption, and latency so problems can be traced.</li><li>Read regression results and call records: pass-rate changes, failure examples, slow-call distribution.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline vs Online Evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval Set Design</a></li><li><a href="https://learn.specul.com/en/term/%E6%97%A5%E5%BF%97%E9%87%8C%E7%95%99%E4%B8%8B%E4%BA%86%E4%BB%80%E4%B9%88/">Term: What the logs leave behind</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry observability introduction</a><small>OpenTelemetry · Official docs</small></li><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry documentation (observability standard)</a><small>OpenTelemetry · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/build-your-own-eval-set/"><span>← Previous lesson</span><b>自建评测集：代表性题目与评分口径</b></a>
-<a class="next" href="/en/course/l4-selftest-deployment-chain/"><span>Next lesson →</span><b>结段自测：部署方案全链路</b></a>
+<a href="/en/course/build-your-own-eval-set/"><span>← Previous lesson</span><b>Build your own eval set: representative questions and scoring rules</b></a>
+<a class="next" href="/en/course/l4-selftest-deployment-chain/"><span>Next lesson →</span><b>End-of-section self-test: the full deployment chain</b></a>
 </div>
 </article>
 <aside class="rail">

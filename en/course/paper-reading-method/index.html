@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Paper reading method: structural reading and evidence…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/paper-reading-method/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,72 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: walking through the close-reading process</h2></header>
 <div class="ch-body"><p>Now let us walk through the close-reading process hands-on. We simulate a paper abstract (five parts: background/problem/method/result/conclusion), first split the structure, then separate contributions from evidence, then ask three questions (what to solve / what is new in the method / does the evidence hold), and finally pass the evidence quality checklist (sample size/baseline/reproducibility/conventions). On the demo: the simulated result section of the abstract carries specific numbers (+8.3%, -40%) — real paper result sections are like this too. When reading, do not just look at the size of the numbers; look at the conventions behind the numbers (what task, what baseline, what sample size). On the demo: the answers to the three questions are not yes or no but specific judgments — what to solve (long-text decline), what is new in the method (hierarchical), does the evidence hold (needs checking). The output of close reading is judgment, not emotion.</p><p>Run the code and look at the results: the five-part structure is clear at a glance; contributions and evidence are separated (method claim vs experimental numbers); the answers to the three questions are clear; all four items of the evidence checklist have checkpoints. The action for this segment: run the code once, then find a real paper abstract and split it by this process. This pairs with the L5-16 reproduction: the third close-reading question, does the evidence hold, directly connects to reproduction — papers whose evidence does not hold (small sample size, not reproducible) have low reproduction value. Close reading screens papers for reproduction. See also the L4-19 observability: every step of the close-reading process leaves a trace (what was split, what was separated, what was asked, what was checked) — reading papers also needs observability. Tracing makes close reading reviewable and shareable.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === L5-17 论文精读法：结构读法/贡献与证据分开看 ===
-
-# 场景：读一篇论文的「摘要」，按精读法拆结构
-# 玩具：模拟一篇论文的摘要结构（背景/问题/方法/结果/结论）
-abstract = {
-    "背景": "大语言模型在文本生成上表现出色。",
-    "问题": "但模型在长文本任务上表现下降，原因不明。",
-    "方法": "我们提出一种分层注意力机制，先粗读定位、再细读处理。",
-    "结果": "在 128K 上下文测试中，准确率提升 8.3%，计算量降低 40%。",
-    "结论": "分层注意力是长文本任务的有效方案。"
-}
-print("=== 论文摘要的五段结构 ===")
-for k, v in abstract.items():
-    print(f"  [{k}] {v}")
-
-# 精读法要点：贡献与证据分开看
-print("\n=== 贡献与证据分开看 ===")
-contributions = [
-    ("提出分层注意力机制", "方法贡献（主张）"),
-    ("128K 测试准确率 +8.3%", "实验证据（数字）"),
-    ("计算量降低 40%", "实验证据（数字）"),
-]
-for c, kind in contributions:
-    print(f"  {c} → {kind}")
-
-# 精读法的「三问」：作者想解决什么？方法新在哪？证据撑得住吗？
-print("\n=== 精读三问 ===")
-print("  1. 作者想解决什么？——长文本任务表现下降")
-print("  2. 方法新在哪？——分层注意力（先粗读再细读）")
-print("  3. 证据撑得住吗？——128K 测试 +8.3%、计算量 -40%（样本量、基线、复现性要查）")
-
-# 证据质量检查清单
-print("\n=== 证据质量检查清单 ===")
-checks = [
-    ("样本量够吗", "128K 测试多少条？太少不可信"),
-    ("基线公平吗", "对比的是同规模模型吗？"),
-    ("可复现吗", "代码开源了吗？种子固定了吗？"),
-    ("数字对得上吗", "提升 8.3% 是单次还是平均？")
-]
-for q, note in checks:
-    print(f"  {q}：{note}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 论文摘要的五段结构 ===
-  [背景] 大语言模型在文本生成上表现出色。
-  [问题] 但模型在长文本任务上表现下降，原因不明。
-  [方法] 我们提出一种分层注意力机制，先粗读定位、再细读处理。
-  [结果] 在 128K 上下文测试中，准确率提升 8.3%，计算量降低 40%。
-  [结论] 分层注意力是长文本任务的有效方案。
-
-=== 贡献与证据分开看 ===
-  提出分层注意力机制 → 方法贡献（主张）
-  128K 测试准确率 +8.3% → 实验证据（数字）
-  计算量降低 40% → 实验证据（数字）
-
-=== 精读三问 ===
-  1. 作者想解决什么？——长文本任务表现下降
-  2. 方法新在哪？——分层注意力（先粗读再细读）
-  3. 证据撑得住吗？——128K 测试 +8.3%、计算量 -40%（样本量、基线、复现性要查）
-
-=== 证据质量检查清单 ===
-  样本量够吗：128K 测试多少条？太少不可信
-  基线公平吗：对比的是同规模模型吗？
-  可复现吗：代码开源了吗？种子固定了吗？
-  数字对得上吗：提升 8.3% 是单次还是平均？</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/paper-reading-method/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A flowchart: split the abstract structure → separate contributions and evidence → three questions → evidence checklist</p><code>Close-reading process: split structure, separate contributions and evidence, ask three questions, check evidence — conclude after four steps</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -324,12 +259,12 @@ for q, note in checks:
 <div class="mis-no"><b>× Close reading is for scholars — engineering practice does not need it.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Engineering practice also reads papers: selection looks at paper evidence, tuning looks at method details, reproduction relies on close reading to split conventions. Close reading is the bridge from papers to engineering.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>五段结构读法：背景/问题/方法/结果/结论，每段一句话，30 秒拆骨架。</li><li>贡献与证据分开看：主张可以新但错、证据可以弱但真——混着看容易踩坑。</li><li>证据质量四项检查：样本量够吗、基线公平吗、可复现吗、数字口径对吗。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Read paper abstracts by the five-part structure: background/problem/method/result/conclusion, each part managing one thing.</li><li>Separate contributions from evidence: method claims are contributions, experimental numbers are evidence — evaluate them separately.</li><li>Check evidence quality: sample size, fair baseline, reproducibility, number conventions — four checks before drawing conclusions.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Evaluation set design</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Limitations of model evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.microsoft.com/en-us/research/uploads/prod/2017/02/how-to-read-a-tech-paper.pdf" rel="noopener">How to Read a Paper</a><small>Microsoft Research · 教科书级共识</small></li><li><a href="https://info.arxiv.org/help/" rel="noopener">arXiv user guide</a><small>arXiv · Official docs</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.microsoft.com/en-us/research/uploads/prod/2017/02/how-to-read-a-tech-paper.pdf" rel="noopener">How to Read a Paper</a><small>Microsoft Research · Textbook consensus</small></li><li><a href="https://info.arxiv.org/help/" rel="noopener">arXiv user guide</a><small>arXiv · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/reproducing-a-result/"><span>← Previous lesson</span><b>复现一个结果：从论文到代码到数字对上</b></a>
-<a class="next" href="/en/course/building-information-sources/"><span>Next lesson →</span><b>建立信息源：订阅体系与注意力预算</b></a>
+<a href="/en/course/reproducing-a-result/"><span>← Previous lesson</span><b>Reproducing a result: from paper to code to matching numbers</b></a>
+<a class="next" href="/en/course/building-information-sources/"><span>Next lesson →</span><b>Building information sources: the subscription system and attention budget</b></a>
 </div>
 </article>
 <aside class="rail">

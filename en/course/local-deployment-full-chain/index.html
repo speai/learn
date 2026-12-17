@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Local Deployment Full Chain: From Model File to Usable…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/local-deployment-full-chain/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,88 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: The Chain and the Failure Table</h2></header>
 <div class="ch-body"><p>Now run the chain hands-on. We simulate: the five-step chain with actions per step; the five common failure points with symptoms and fixes (OOM, format mismatch, garbled Chinese, slow speed, port conflict); the five-item acceptance checklist; and the local-versus-cloud comparison across four dimensions (data control, cost structure, operations burden, scalability). On the chain module of the demo: the most easily skipped step is the weight-download verification in step three — starting the service right after download, a corrupted file only errors at runtime, doubling the troubleshooting cost. Verification takes one command; never skip it. On the failure-table module of the demo: the five failure points are grouped into preventable-before-deployment and only-encountered-during — the first two (memory, format) are preventable before deployment, the last three (garbled, slow, port) appear only during deployment. Guard and respond with both hands.</p><p>Run the code and see the result: the chain, the failure table, the acceptance checklist, and the comparison. The action of this section: walk the five steps on paper for your target model, writing the concrete choice at each step — this written plan is your deployment script. On deliverable for the hands-on part: after walking the five steps, save the paper plan as a file (one page is enough) — when you change machines or models later, editing a few lines of the plan reuses it. Scripting deployment is the first step of engineering. On closing action for the hands-on part: after writing the paper plan, check it against the failure table — do the five failure points have prevention actions in your plan? If yes the plan is mature; if not, add them before acting.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === D6 本地部署全链路 ===
-# 场景：从模型文件到可用服务的完整链路
-
-# 1) 部署链路五步（模拟）
-print("=== 本地部署链路五步 ===")
-steps = [
-    ("① 选模型", "定任务定规模：13B 级日常够用、70B 级要专业卡"),
-    ("② 选格式", "GGUF（llama.cpp 系）或 AWQ/GPTQ（vLLM 系）——D3 课"),
-    ("③ 下载权重", "从模型仓库下载对应格式文件——校验完整性"),
-    ("④ 起服务", "llama.cpp server 或 vLLM serve——D4 课"),
-    ("⑤ 验证接入", "对话测试 + 并发压测 + 应用接入"),
-]
-for step, action in steps:
-    print(f"  [{step}] {action}")
-print("  要点：五步递进，每步有验收——选错模型全白搭、格式错引擎不认")
-
-# 2) 部署常见翻车点（模拟）
-print("\n=== 部署常见翻车点 ===")
-fails = [
-    ("显存不够", "模型加载即 OOM", "换低量化档位 / 换小模型 / GPU 层卸载"),
-    ("格式不匹配", "引擎报不支持的格式", "GGUF 给 llama.cpp 系、AWQ/GPTQ 给 vLLM 系"),
-    ("中文乱码", "输出乱码或 tokenizer 报错", "检查 tokenizer 文件与模型版本一致"),
-    ("速度太慢", "每秒不到 5 token", "查 GPU 层数是否全放 GPU / 查量化档位"),
-    ("端口冲突", "服务起不来", "换端口 / 查占用进程"),
-]
-for name, symptom, fix in fails:
-    print(f"  [{name}] 症状：{symptom}｜修法：{fix}")
-print("  要点：翻车都有套路——按症状查表，九成问题在表里")
-
-# 3) 部署验收清单（模拟）
-print("\n=== 部署验收清单 ===")
-checks = [
-    "① 功能验收：对话正常、中文正常、长文本正常",
-    "② 性能验收：单用户速度达标（如 ≥15 token/秒）",
-    "③ 并发验收：多人同时用不崩（压测通过）",
-    "④ 稳定验收：连续运行 24 小时无 OOM 无掉线",
-    "⑤ 安全验收：服务不对公网裸奔（防火墙/鉴权）",
-]
-for c in checks:
-    print(f"  {c}")
-print("  要点：五项全过才算部署完成——缺一就是半成品")
-
-# 4) 本地部署 vs 云端部署对比（模拟）
-print("\n=== 本地 vs 云端部署对比 ===")
-compare = [
-    ("数据控制", "本地：数据不出门", "云端：数据在供应商手里"),
-    ("成本结构", "本地：一次性投入+电费", "云端：按月流水"),
-    ("运维负担", "本地：自己修", "云端：供应商管硬件"),
-    ("扩展性", "本地：加卡有上限", "云端：弹性扩容"),
-]
-for dim, local, cloud in compare:
-    print(f"  [{dim}] 本地：{local}｜云端：{cloud}")
-print("  要点：数据敏感选本地、弹性需求选云端——D5 课的算账继续用")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 本地部署链路五步 ===
-  [① 选模型] 定任务定规模：13B 级日常够用、70B 级要专业卡
-  [② 选格式] GGUF（llama.cpp 系）或 AWQ/GPTQ（vLLM 系）——D3 课
-  [③ 下载权重] 从模型仓库下载对应格式文件——校验完整性
-  [④ 起服务] llama.cpp server 或 vLLM serve——D4 课
-  [⑤ 验证接入] 对话测试 + 并发压测 + 应用接入
-  要点：五步递进，每步有验收——选错模型全白搭、格式错引擎不认
-
-=== 部署常见翻车点 ===
-  [显存不够] 症状：模型加载即 OOM｜修法：换低量化档位 / 换小模型 / GPU 层卸载
-  [格式不匹配] 症状：引擎报不支持的格式｜修法：GGUF 给 llama.cpp 系、AWQ/GPTQ 给 vLLM 系
-  [中文乱码] 症状：输出乱码或 tokenizer 报错｜修法：检查 tokenizer 文件与模型版本一致
-  [速度太慢] 症状：每秒不到 5 token｜修法：查 GPU 层数是否全放 GPU / 查量化档位
-  [端口冲突] 症状：服务起不来｜修法：换端口 / 查占用进程
-  要点：翻车都有套路——按症状查表，九成问题在表里
-
-=== 部署验收清单 ===
-  ① 功能验收：对话正常、中文正常、长文本正常
-  ② 性能验收：单用户速度达标（如 ≥15 token/秒）
-  ③ 并发验收：多人同时用不崩（压测通过）
-  ④ 稳定验收：连续运行 24 小时无 OOM 无掉线
-  ⑤ 安全验收：服务不对公网裸奔（防火墙/鉴权）
-  要点：五项全过才算部署完成——缺一就是半成品
-
-=== 本地 vs 云端部署对比 ===
-  [数据控制] 本地：本地：数据不出门｜云端：云端：数据在供应商手里
-  [成本结构] 本地：本地：一次性投入+电费｜云端：云端：按月流水
-  [运维负担] 本地：本地：自己修｜云端：云端：供应商管硬件
-  [扩展性] 本地：本地：加卡有上限｜云端：云端：弹性扩容
-  要点：数据敏感选本地、弹性需求选云端——D5 课的算账继续用</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/local-deployment-full-chain/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A chain-walkthrough diagram: each of the five steps left blank, the demo fills example answers — fill your model into the same cells.</p><code>Paper walkthrough: write the concrete choice at each of the five steps — the paper plan is your deployment script.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -340,12 +259,12 @@ print("  要点：数据敏感选本地、弹性需求选云端——D5 课的�
 <div class="mis-no"><b>× The failure table covers every possible problem.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>It covers the classic nine times out of ten; the rest are new problems. The skill is to keep adding symptoms and fixes to your personal table — every new failure you solve becomes a new row.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>五步链路：选模型、选格式、下载权重、起服务、验证接入——每步产出是下一步输入。</li><li>按症状排错：OOM、格式错、乱码、太慢、端口冲——九成修法在表里。</li><li>验收与分工：五项验收全过才算完成；数据敏感选本地、弹性需求选云端。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the five-step chain: choose model, choose format, download weights, launch service, verify integration — each step with acceptance.</li><li>Troubleshoot by symptom: OOM, format mismatch, garbled Chinese, slow speed, port conflict — each with a standard fix.</li><li>Accept and divide: five-item acceptance (function, performance, concurrency, stability, security) and the local-versus-cloud division of labor.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/">Term: Local deployment</a></li><li><a href="https://learn.specul.com/en/term/llama.cpp/">Term: llama.cpp</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp server documentation</a><small>ggml-org · Official docs</small></li><li><a href="https://docs.vllm.ai/" rel="noopener">vLLM deployment documentation</a><small>vLLM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/cloud-rental-accounting/"><span>← Previous lesson</span><b>云端租用算账：租卡、买卡还是调 API</b></a>
-<a class="next" href="/en/course/inference-tuning/"><span>Next lesson →</span><b>推理调优：让模型跑得快又好</b></a>
+<a href="/en/course/cloud-rental-accounting/"><span>← Previous lesson</span><b>Cloud Rental Accounting: Rent, Buy, or Call API</b></a>
+<a class="next" href="/en/course/inference-tuning/"><span>Next lesson →</span><b>Inference Tuning: Making Models Fast and Good</b></a>
 </div>
 </article>
 <aside class="rail">

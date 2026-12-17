@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Low rank and eigenvalues: how much information hides…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/low-rank-and-eigenvalues/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,55 +226,7 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> Eigenvectors and eigenvalues: directions merely stretched, never rotated</h2></header>
 <div class="ch-body"><p>To weigh 'which direction matters,' you first need a tool: eigenvalues and eigenvectors. A matrix can be seen as a transformation that stretches and twists space; after the transformation most directions are rotated away, but a few special directions are 'merely stretched, never rotated' — feed such a direction into the matrix and the output still lies along the original direction, only scaled in length. That direction is called an eigenvector, and the scaling factor is called the eigenvalue. Look at the code: matrix A = [[2,1],[1,2]] is symmetric; the eigendecomposition finds two eigenvalues, 1.0 and 3.0, with their two eigenvectors: along the (−1,1) direction, length times one — unchanged in place; along the (1,1) direction, length times three — stretched threefold. The last two lines of code verify A·v = λ·v, and the numbers match exactly. The larger the eigenvalue, the 'louder' that direction is in the transformation — the first version of the answer to 'which direction matters.'</p><p>Two boundaries must be stated. First, not every matrix has real eigenvalues: a pure rotation matrix turns every direction through an angle, leaving none in place, and its eigenvalues are complex — this is exactly why the next section needs the SVD, which applies to any matrix. Second, eigenvalues can be negative or zero: negative means the direction is stretched in reverse, zero means the direction is 'crushed away' — a matrix with a zero eigenvalue is precisely a 'rank-deficient' one, tying directly back to the rank of the first section. In deep learning, eigenvalues and singular values are often used for a health check on weight matrices: the spectrum tells you how many directions in a matrix are 'alive' and how strong each is. This bears on two practical questions — whether it can be compressed, and whether compressing hurts. Action: verify by hand — multiply A by the vector (1,1) and check that the result really points the same way with triple the length.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 对称矩阵的特征向量：只被拉长、不被转动的方向
-import numpy as np
-
-A = np.array([[2.0, 1.0],
-              [1.0, 2.0]])
-lam, V = np.linalg.eigh(A)                   # eigh：对称矩阵专用，返回实数
-print("特征值:", [float(x) for x in lam])
-for j in range(2):
-    v = V[:, j]
-    print(f"v{j + 1} = {[round(float(x), 6) for x in v]}")
-    print(f"A@v{j + 1} = {[round(float(x), 6) for x in (A @ v)]}")</code></pre><div class="code-expected"><b>Expected output</b><code>特征值: [1.0, 3.0]
-v1 = [-0.707107, 0.707107]
-A@v1 = [-0.707107, 0.707107]
-v2 = [0.707107, 0.707107]
-A@v2 = [2.12132, 2.12132]</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; eigh is the decomposition dedicated to real symmetric matrices, returning ascending eigenvalues and orthonormal eigenvectors; eigenvector sign conventions vary by implementation — what matters is the direction.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A rubber sheet being pulled by matrix A: arrows in most directions both rotate and change course, while only two special-direction arrows grow longer without turning (one unchanged, one tripled); a magnifier beside them reads A·v = λ·v.</p><code>A·v = λ·v | (−1,1) direction ×1.0 | (1,1) direction ×3.0 | The larger the eigenvalue, the louder the direction</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> SVD: every matrix is rotation, scaling, and rotation</h2></header>
-<div class="ch-body"><p>The SVD (singular value decomposition) generalizes eigenvalues to every matrix: any matrix can be taken apart on a three-station assembly line — first rotate, then scale each axis independently (the scale factors are the singular values), then rotate again. The singular values are sorted in descending order, and this is the soul of the decomposition: the first singular value corresponds to the 'most important direction,' the second to the next most important, and so on, with importance decaying in order. Their relation to eigenvalues: for a symmetric matrix, singular values are the absolute values of the eigenvalues; for a general matrix, singular values are the square roots of the eigenvalues of 'A transpose times A.' This is textbook-level consensus; no derivation is needed here. Even more useful is the Eckart–Young theorem: keep only the first k singular values and their two rotation sets, and rebuild a rank-k matrix — this is the best rank-k approximation of the original in the overall-error sense. In plain words: low-rank truncation is not a rough cut but the optimal solution — among all rank-k matrices, this one sits closest to the original.</p><p>How should this theorem be read? Think of singular values as 'volume knobs' for each direction: the k-th singular value measures how much 'energy' that direction carries. If singular values decay fast — the first few are huge, the later ones nearly zero — truncation is nearly free: you discard only the tiny energies of the tail directions, and the overall error stays small. Conversely, if the singular values are flat — every direction carries substantial energy — truncation hurts for real, and the matrix genuinely is 'full of information.' So whether a matrix can be compressed depends not on its size but on the shape of its singular-value spectrum. This explains many real-world phenomena: weight matrices of large models often show rapidly decaying spectra after training — the mathematical reason low-rank methods work; and embedding matrices, nominally enormous as 'vocabulary size × dimension,' often have an effective dimension far below the nominal one. Action: memorize three phrases — singular values are sorted in descending order, they weigh each direction's energy, and fast decay means compressibility.</p></div>
-<div class="ch-visual"><b>Visual cue</b><p>An assembly line with three stations: the first rotates the matrix, the second scales each axis with a row of volume knobs from large to small (the singular values), the third rotates again; at the line's end a pair of scissors snips off the small tail knobs while the error gauge beside them barely moves.</p><code>A = U·Σ·Vᵀ | Singular values sorted descending = direction energies | Keep top k = best rank-k approximation (Eckart–Young)</code></div>
-</section>
-<section class="chapter" id="s3">
-<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✍</span> Hands-on: compressing a matrix with the SVD</h2></header>
-<div class="ch-body"><p>Now let us get hands-on. Scenario setup: build a 'weight-like' matrix — 300 rows, 200 columns, sixty thousand numbers in total — whose content is 'low-rank dominant plus small noise': first generate ten fast-decaying directions, then layer small-amplitude random noise on top, simulating the real situation of 'main structure low-rank, noise attached.' Then run the SVD on it, inspect the top five singular values, and truncate to rank 1, 2, 5, and 10 respectively, computing two numbers at each level: relative error (what fraction of the original matrix's energy was lost) and storage count (how many numbers are needed to store the truncated U, singular values, and V). The results: rank 1 carries 38.54% error but saves storage 120-fold; rank 2 carries 16.52% and saves sixty-fold; rank 5 brings error down to 1.15% while still saving twenty-four-fold; rank 10 has 0.50% error and saves twelve-fold. The trade-off curve lies right in front of you: how much error are you willing to accept, and how much compression do you get in return.</p><p>Read three things from this table. First, why is rank one's error as high as 38.54% — if the first direction matters most, shouldn't keeping just one be enough? Because 'most important' does not mean 'everything': this matrix was built with ten effective directions, and although the first direction carries the largest share of energy, truncating to rank one discards the energy of the remaining nine. Second, the inflection at rank five: by the fifth direction the singular value has decayed to around eleven and the remaining tail is basically noise, so the error drops from 16.52% to 1.15% — the return is huge. This is the typical shape of 'fast decay.' Third, the storage arithmetic: a rank-k approximation needs n×k + k + k×m numbers; for 300×200 with k=5 that is 2,505 numbers against the original sixty thousand — twenty-four times fewer. Real large matrices are bigger still, and the compression benefit at the same rank is greater. Action: change the noise amplitude from 0.01 to 0.5 and run again to see how much the rank-five error inflates — that is the cost of 'noise interfering with compression.'</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 用 SVD 压缩一个 300x200 的「权重样」矩阵
-import numpy as np
-
-rng = np.random.default_rng(7)
-n, m, k = 300, 200, 10
-U0 = rng.normal(size=(n, k))
-U0 /= np.linalg.norm(U0, axis=0)
-V0 = rng.normal(size=(k, m))
-V0 /= np.linalg.norm(V0, axis=0)
-s = 100.0 * 0.4 ** np.arange(k)              # 快速衰减的奇异值
-M = (U0 * s) @ V0 + 0.01 * rng.normal(size=(n, m))   # 模拟「低秩为主 + 小噪声」
-
-U, S, Vt = np.linalg.svd(M, full_matrices=False)
-print("前 5 个奇异值:", [round(float(x), 1) for x in S[:5]])
-fro = float(np.linalg.norm(M, "fro"))
-for kk in [1, 2, 5, 10]:
-    Mr = (U[:, :kk] * S[:kk]) @ Vt[:kk, :]
-    err = float(np.linalg.norm(M - Mr, "fro")) / fro
-    numbers = n * kk + kk + kk * m
-    print(f"秩 {kk:&gt;2}: 误差 {err:.2%}, 存 {numbers} 个数, 省 {n * m / numbers:.0f} 倍")</code></pre><div class="code-expected"><b>Expected output</b><code>前 5 个奇异值: [434.5, 164.0, 70.6, 30.2, 11.3]
-秩  1: 误差 38.54%, 存 501 个数, 省 120 倍
-秩  2: 误差 16.52%, 存 1002 个数, 省 60 倍
-秩  5: 误差 1.15%, 存 2505 个数, 省 24 倍
-秩 10: 误差 0.50%, 存 5010 个数, 省 12 倍</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the random seed is 7; M is a simulated 'low-rank plus small noise' matrix, not the weights of a real model.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/low-rank-and-eigenvalues/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the random seed is 7; M is a simulated 'low-rank plus small noise' matrix, not the weights of a real model.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A balance scale: the left pan holds the original matrix (sixty thousand number cards), while the right pan's weights grow lighter as rank steps from one to ten (more storage saved) and the error needle rises slightly; at the rank-five position a green light turns on, reading '1.15% / 24×.'</p><code>Rank 5: error 1.15%, storage 2505/60000, 24× saved | Trade-off curve: how much error buys how much compression</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -297,12 +249,12 @@ for kk in [1, 2, 5, 10]:
 <div class="mis-no"><b>× Quantization and low-rank compression are the same trick — both just make matrices smaller.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The mechanisms differ: quantization lowers the bit-width of each number (thinner numbers), low rank reduces the number of directions (fewer parameters), and pruning deletes unimportant weights. The three can be stacked, but they cut different dimensions, with different costs and use cases.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>秩量矩阵真正有几个线性独立的方向；名义行列多不等于有效信息多，奇异值谱的形状决定能不能压。</li><li>特征向量是「只被拉长、不被转动」的方向，特征值是拉长倍数；SVD 把它推广到任何矩阵，奇异值降序排列、量每个方向的能量。</li><li>Eckart–Young 定理：保留前 k 个奇异值就是最佳秩 k 近似；量化减位宽、低秩减方向个数、剪枝删权重，三条压缩路砍的维度不同。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain what a matrix's rank means: how many independent directions it truly has.</li><li>Verify eigenvectors and eigenvalues with a numeric experiment: which directions are merely stretched, and by how much.</li><li>Complete one round of SVD low-rank compression and read the error-versus-storage trade-off.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E9%87%8F%E5%8C%96%E3%80%81%E8%92%B8%E9%A6%8F%E3%80%81%E5%89%AA%E6%9E%9D%E7%9A%84%E5%8C%BA%E5%88%AB/">Guide: The difference between quantization, distillation, and pruning</a></li><li><a href="https://learn.specul.com/en/term/GGUF/">Term: GGUF</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 4: matrix decompositions (eigendecomposition and SVD)</a><small>Deisenroth, Faisal &amp; Ong（剑桥大学出版社，开放获取） · 教科书级共识</small></li><li><a href="https://arxiv.org/abs/2106.09685" rel="noopener">Hu et al.: LoRA — low-rank adaptation of large language models (arXiv:2106.09685)</a><small>arXiv · Paper</small></li><li><a href="https://numpy.org/doc/stable/reference/routines.linalg.html" rel="noopener">NumPy official documentation: linear algebra routines (eigh and svd)</a><small>NumPy 开发者 · Official docs</small></li><li><a href="https://learn.specul.com/en/term/LoRA/" rel="noopener">Site term: LoRA</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 4: matrix decompositions (eigendecomposition and SVD)</a><small>Deisenroth, Faisal &amp; Ong (Cambridge University Press, open access) · Textbook consensus</small></li><li><a href="https://arxiv.org/abs/2106.09685" rel="noopener">Hu et al.: LoRA — low-rank adaptation of large language models (arXiv:2106.09685)</a><small>arXiv · Paper</small></li><li><a href="https://numpy.org/doc/stable/reference/routines.linalg.html" rel="noopener">NumPy official documentation: linear algebra routines (eigh and svd)</a><small>NumPy developers · Official docs</small></li><li><a href="https://learn.specul.com/en/term/LoRA/" rel="noopener">Site term: LoRA</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/entropy-and-cross-entropy/"><span>← Previous lesson</span><b>信息论：熵与交叉熵——不确定性的账本</b></a>
-<a class="next" href="/en/course/transformer-attention/"><span>Next lesson →</span><b>Transformer 和注意力在做什么</b></a>
+<a href="/en/course/entropy-and-cross-entropy/"><span>← Previous lesson</span><b>Information theory: entropy and cross-entropy — the ledger of uncertainty</b></a>
+<a class="next" href="/en/course/transformer-attention/"><span>Next lesson →</span><b>What Transformers and attention actually do</b></a>
 </div>
 </article>
 <aside class="rail">

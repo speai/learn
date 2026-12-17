@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Build your own eval set: representative questions and…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/build-your-own-eval-set/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,51 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: how to read version comparisons</h2></header>
 <div class="ch-body"><p>Now let's see hands-on how to read version comparisons. We simulate a 30-question eval set (10 easy / 10 medium / 10 hard), run two versions once each: version A is the baseline, version B is the improved version. Look at the total and stratified scores — where improvements concentrate and whether there are regressions — you can see it at a glance. The simulation approach of this demo must be understood clearly: 30 questions is a teaching scale; real eval sets usually have hundreds; accuracy is simulated — real scenarios require actually running the model. But the reading method of total + stratification is unchanged — this is the universal method of eval set design. Although the simulation approach is simplified, the process of the same batch of questions, the same scoring, and comparing two versions is exactly the same as real evaluation — this is the core value of an eval set: reproducibility.</p><p>Run the code and look at the results: version A total 70.0% (easy 8/10, medium 8/10, hard 5/10), version B total 76.7% (easy 10/10, medium 8/10, hard 5/10), improvement +6.7%. Note the stratification: improvements all concentrate in easy questions (8→10), medium and hard unchanged — this suggests the improvement may be 'tuned for easy questions', with complex capability untouched. The action for this segment: run the code once, then change the per-level accuracy and watch how the total and stratification change. When running the code, note another detail: versions A and B use the same seed (11), so a same-config rerun gives consistent results — this is exactly the reproducibility an eval set requires. If the seeds differed, the same version would score differently on two runs, and the comparison would lose its meaning.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-18 自建评测集：代表性题目 + 评分口径
-# 口径：从真实任务抽样构造评测集，用规则判分，看不同「版本」的得分
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-# 模拟真实任务：问答（有标准答案）。构造 30 道题（10 简单/10 中等/10 难）
-tasks = []
-for i in range(30):
-    level = 'easy' if i &lt; 10 else ('medium' if i &lt; 20 else 'hard')
-    tasks.append({'id': i, 'level': level, 'q': f'问题{i}', 'a': f'答案{i}'})
-
-# 模拟两个模型版本的回答（版本 A 基线、版本 B 改进）
-def simulate_answers(tasks, acc_easy, acc_med, acc_hard, seed):
-    r = np.random.default_rng(seed)
-    out = []
-    for t in tasks:
-        acc = {'easy': acc_easy, 'medium': acc_med, 'hard': acc_hard}[t['level']]
-        ok = r.random() &lt; acc
-        out.append((t, ok))
-    return out
-
-# 版本 A：简单 0.9、中等 0.7、难 0.5
-ver_a = simulate_answers(tasks, 0.9, 0.7, 0.5, 11)
-# 版本 B：简单 0.95、中等 0.75、难 0.55（全面改进）
-ver_b = simulate_answers(tasks, 0.95, 0.75, 0.55, 11)
-
-def score(ver):
-    total = len(ver)
-    correct = sum(1 for _, ok in ver if ok)
-    by_level = {}
-    for t, ok in ver:
-        by_level.setdefault(t['level'], [0, 0])
-        by_level[t['level']][1] += 1
-        if ok:
-            by_level[t['level']][0] += 1
-    return correct / total, {k: f"{v[0]}/{v[1]}" for k, v in by_level.items()}
-
-sa, la = score(ver_a)
-sb, lb = score(ver_b)
-print(f"版本 A 总分: {sa:.1%} | 分层: {la}")
-print(f"版本 B 总分: {sb:.1%} | 分层: {lb}")
-print(f"改进: {(sb - sa):+.1%}")</code></pre><div class="code-expected"><b>Expected output</b><code>版本 A 总分: 70.0% | 分层: {'easy': '8/10', 'medium': '8/10', 'hard': '5/10'}
-版本 B 总分: 76.7% | 分层: {'easy': '10/10', 'medium': '8/10', 'hard': '5/10'}
-改进: +6.7%</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/build-your-own-eval-set/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison table: version A/B total and stratified scores, improvement concentrated in easy questions</p><code>How to read version comparison: total for overall, stratification for distribution, regressions to watch</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -303,12 +259,12 @@ print(f"改进: {(sb - sa):+.1%}")</code></pre><div class="code-expected"><b>Exp
 <div class="mis-no"><b>× Online score fluctuations mean the model got worse.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. Online data is affected by user distribution — today more questions, tomorrow fewer; score fluctuations may just be distribution changes. Use offline fixed question sets for version comparison, online only for experience monitoring.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>榜单分数不等于实际效果：公开评测有污染、过时、覆盖不足三大风险，要自建评测集。</li><li>评测集四要素：题目来源（真实抽样）、判分依据（规则或裁判）、输入映射、样本量（每维度 30-50 题）。</li><li>版本对比读法：总分看整体、分层看分布；离线比版本、在线看体验，两个缺一不可。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain why to build your own eval set: benchmark scores do not equal actual effect; public evaluations risk contamination and obsolescence.</li><li>Design the four elements of an eval set: question source, scoring basis, input mapping, and judging method.</li><li>Read version comparisons: total score + stratification, see where improvements concentrate and whether there are regressions.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval Set Design</a></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Evaluation Limits</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline vs Online Evaluation</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2304.15004" rel="noopener">Are Emergent Abilities of Large Language Models a Mirage?</a><small>arXiv:2304.15004 · Paper</small></li><li><a href="https://platform.openai.com/docs/guides/evals" rel="noopener">OpenAI evals guide</a><small>OpenAI · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/serving-from-one-to-a-thousand/"><span>← Previous lesson</span><b>服务化：一人用到千人用</b></a>
-<a class="next" href="/en/course/regression-testing-and-observability/"><span>Next lesson →</span><b>回归测试与可观测性：改动有没有变好</b></a>
+<a href="/en/course/serving-from-one-to-a-thousand/"><span>← Previous lesson</span><b>Serving: from one user to a thousand</b></a>
+<a class="next" href="/en/course/regression-testing-and-observability/"><span>Next lesson →</span><b>Regression testing and observability: did the change make it better</b></a>
 </div>
 </article>
 <aside class="rail">

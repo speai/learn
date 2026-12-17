@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Annotation System Design: Standards, Consistency, and QC |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/annotation-system-design/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,107 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Three Elements and Kappa</h2></header>
 <div class="ch-body"><p>Now run the system hands-on. We simulate: the three elements with roles and notes; a Kappa consistency simulation (200 entries, two annotators, binary labels; observed agreement 84.5 percent, chance agreement 52.8 percent, Kappa 0.671 — below 0.8, send back to fix standards); the standard template (task definition, label system, boundary cases, dispute flow); and the five-step QC flow. On the Kappa module of the demo: the simulation deliberately sets agreement at 85 percent (looks fine) but Kappa is only 0.671 — this is living teaching material for agreement-numbers-lie. Do not judge numbers by surface. On the standard-template module of the demo: the four template parts (definition/labels/boundaries/disputes) are the minimal complete set — missing any part, annotators will ask how to label such cases. Many questions mean the template has missing parts.</p><p>Run the code and see the result: the three elements, the Kappa simulation, the template, and the QC flow. The action of this section: note the Kappa lesson — 84.5 percent observed agreement sounds high, but after deducting chance it is only 0.671. Agreement numbers lie without the Kappa correction. On the hands-on part: computing Kappa in real projects is not complex — two annotators independently label the same 200 entries, compute agreement and chance expectation, plug into the formula. You can run it in your project today. On comparison game for the hands-on part: compute Kappa once on your real annotation data — if below 0.8, check against the standard whether boundary cases are ambiguous. Kappa is the health-check sheet of your annotation system. On advanced game for the hands-on part: after Kappa passes, do divergence-case analysis — pick out the entries the two annotators labeled differently and review each; every divergence is a clue for standard improvement. Passing is not the end but the start of improvement.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === F3 标注体系设计 ===
-# 场景：标注规范、一致性、质检
-
-# 1) 标注体系三要素（模拟）
-print("=== 标注体系三要素 ===")
-elements = [
-    ("① 标注规范", "标什么、怎么标、边界案例怎么办——规范是标注的法律", "规范越细一致性越高"),
-    ("② 标注一致性", "多人标同一数据结果一致吗——用 Kappa 系数衡量", "Kappa ≥ 0.8 才算可靠"),
-    ("③ 质检验收", "抽检比例、错误类型统计、返工机制", "质检是标注的质量门"),
-]
-for name, what, note in elements:
-    print(f"  [{name}] {what}")
-    print(f"       要点：{note}")
-print("  要点：三要素缺一不可——没规范各标各的、没一致性各标各的理、没质检错了不知道")
-
-# 2) Kappa 一致性模拟（模拟数据）
-print("\n=== 标注一致性 Kappa 模拟 ===")
-# 模拟：两个标注员对 200 条数据独立标注（正面/负面）
-import random
-random.seed(7)
-n = 200
-# 标注员 A 的标签（60% 正面）
-labels_a = [1 if random.random() &lt; 0.6 else 0 for _ in range(n)]
-# 标注员 B：与 A 一致率 85%（模拟可靠标注员）
-labels_b = []
-for a in labels_a:
-    if random.random() &lt; 0.85:
-        labels_b.append(a)
-    else:
-        labels_b.append(1 - a)
-# 计算观测一致率
-agree = sum(1 for a, b in zip(labels_a, labels_b) if a == b) / n
-# 计算期望一致率（按各自分布）
-pa = sum(labels_a) / n
-pb = sum(labels_b) / n
-pe = pa * pb + (1 - pa) * (1 - pb)
-kappa = (agree - pe) / (1 - pe)
-print(f"  样本量：{n} 条（二分类：正面/负面）")
-print(f"  观测一致率：{agree:.1%}")
-print(f"  期望一致率（随机水平）：{pe:.1%}")
-print(f"  Kappa 系数：{kappa:.3f}")
-if kappa &gt;= 0.8:
-    print(f"  判定：Kappa ≥ 0.8，标注可靠——可以进训练")
-else:
-    print(f"  判定：Kappa &lt; 0.8，标注一致性不足——回炉修规范")
-print(f"  要点：Kappa 扣除随机一致——0.85 的观测一致可能只是运气好")
-
-# 3) 标注规范模板要点（模拟）
-print("\n=== 标注规范模板要点 ===")
-template = [
-    ("任务定义", "一句话说清标什么（情感分类/实体识别/质量评分）"),
-    ("标签体系", "标签清单+每个标签的定义+正反例"),
-    ("边界案例", "模糊案例的裁决规则（如反讽算正面还是负面）"),
-    ("争议流程", "标注员拿不准怎么办——标记争议、集中裁决"),
-]
-for name, content in template:
-    print(f"  [{name}] {content}")
-print("  要点：规范模板四件——定义、标签、边界、争议，写全了标注才不跑偏")
-
-# 4) 质检验收流程（模拟）
-print("\n=== 质检验收流程 ===")
-qc = [
-    "① 抽检：每批随机抽 10% 复核（新标注员抽 20%）",
-    "② 统计：错误类型分类统计（标签错/边界错/漏标）",
-    "③ 反馈：错误案例进规范补丁（边界案例补充）",
-    "④ 返工：错误率超阈值（如 &gt;5%）整批返工",
-    "⑤ 培训：高频错误对应标注员再培训",
-]
-for c in qc:
-    print(f"  {c}")
-print("  要点：质检五步闭环——抽检、统计、反馈、返工、培训，环环相扣")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 标注体系三要素 ===
-  [① 标注规范] 标什么、怎么标、边界案例怎么办——规范是标注的法律
-       要点：规范越细一致性越高
-  [② 标注一致性] 多人标同一数据结果一致吗——用 Kappa 系数衡量
-       要点：Kappa ≥ 0.8 才算可靠
-  [③ 质检验收] 抽检比例、错误类型统计、返工机制
-       要点：质检是标注的质量门
-  要点：三要素缺一不可——没规范各标各的、没一致性各标各的理、没质检错了不知道
-
-=== 标注一致性 Kappa 模拟 ===
-  样本量：200 条（二分类：正面/负面）
-  观测一致率：84.5%
-  期望一致率（随机水平）：52.8%
-  Kappa 系数：0.671
-  判定：Kappa &lt; 0.8，标注一致性不足——回炉修规范
-  要点：Kappa 扣除随机一致——0.85 的观测一致可能只是运气好
-
-=== 标注规范模板要点 ===
-  [任务定义] 一句话说清标什么（情感分类/实体识别/质量评分）
-  [标签体系] 标签清单+每个标签的定义+正反例
-  [边界案例] 模糊案例的裁决规则（如反讽算正面还是负面）
-  [争议流程] 标注员拿不准怎么办——标记争议、集中裁决
-  要点：规范模板四件——定义、标签、边界、争议，写全了标注才不跑偏
-
-=== 质检验收流程 ===
-  ① 抽检：每批随机抽 10% 复核（新标注员抽 20%）
-  ② 统计：错误类型分类统计（标签错/边界错/漏标）
-  ③ 反馈：错误案例进规范补丁（边界案例补充）
-  ④ 返工：错误率超阈值（如 &gt;5%）整批返工
-  ⑤ 培训：高频错误对应标注员再培训
-  要点：质检五步闭环——抽检、统计、反馈、返工、培训，环环相扣</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/annotation-system-design/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A Kappa simulation diagram: observed 84.5 percent and chance 52.8 percent bars, difference normalized to Kappa 0.671 below the 0.8 red line.</p><code>Kappa simulation: observed 84.5 minus chance 52.8 gives 0.671 — below 0.8 fails; agreement must deduct luck.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -359,12 +259,12 @@ print("  要点：质检五步闭环——抽检、统计、反馈、返工、�
 <div class="mis-no"><b>× QC is a final inspection — check once at the end.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>QC is a closed loop, not a final inspection: sample every batch, feed every error type back into the standard, rework over-threshold batches. The loop improves the system; a final check only finds faults.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>三要素：规范是标注的法律、一致性看 Kappa（0.8 线）、质检是质量门。</li><li>Kappa 扣随机一致：84.5% 观测扣运气剩 0.671——一致率不扣随机就骗人。</li><li>质检五步闭环：抽检、统计、反馈、返工、培训——每个错误进规范。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the three elements: annotation standards (the law of annotation), consistency (measured by Kappa), and QC acceptance (the quality gate).</li><li>Compute Kappa: observed agreement minus chance agreement, normalized — 0.85 observed agreement can still fail after deducting luck.</li><li>Run five-step QC: sample, tally error types, feed back into standards, rework over threshold, retrain annotators — a closed loop.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%88%E6%88%90%E6%95%B0%E6%8D%AE/">Term: Synthetic data</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f3-kappa" rel="noopener">Kappa coefficient consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/f3-synthetic" rel="noopener">Synthetic data entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f3-kappa" rel="noopener">Kappa coefficient consensus</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/f3-synthetic" rel="noopener">Synthetic data entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/data-cleaning-pipeline/"><span>← Previous lesson</span><b>数据清洗管线：去重、过滤、脱敏、统一、人审</b></a>
-<a class="next" href="/en/course/synthetic-data/"><span>Next lesson →</span><b>合成数据：用大模型造训练数据</b></a>
+<a href="/en/course/data-cleaning-pipeline/"><span>← Previous lesson</span><b>Data Cleaning Pipeline: Dedup, Filter, De-identify, Unify, Human Review</b></a>
+<a class="next" href="/en/course/synthetic-data/"><span>Next lesson →</span><b>Synthetic Data: Using Large Models to Create Training Data</b></a>
 </div>
 </article>
 <aside class="rail">

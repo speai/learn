@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Open-Source Reproduction Engineering: Read Code, Run It…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/oss-reproduction-engineering/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,100 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Reading and Running</h2></header>
 <div class="ch-body"><p>Now run the reading-and-running hands-on. We simulate four things: four steps of reading (README/entry/structure/dependencies), four checks of running (dependencies/config/example/results), three rules of modifying (understand first/snapshot before/verify after), and a full reproduction-engineering simulation. The simulated data in the hands-on part is a teaching sample — real open-source projects are more complex than samples (multiple modules, configs, entries), but the structure is the same: README value, entry start, structure skeleton, dependencies environment. The four steps stay; only the project volume changes. On the hands-on part: when runs fail, read error messages — dependency errors show import failures, config errors show path failures, example errors show output anomalies. Error messages are the first clue of running; reading errors well means re-reading code.</p><p>Run the code and see the results: three stages, four reading steps, four run checks, three modify rules. The action for this part: open the open-source project you recently reproduced or want to reproduce; walk the four reading steps — README, entry, structure, dependencies; see if you can draw its skeleton. On skeleton exercise for the hands-on part: draw a data-flow diagram for the project you want to reproduce — where data enters, which processing modules it passes, where the model trains, where results exit. Verify against the directory tree after drawing — the correctly drawn skeleton is the proof of correct understanding. On the hands-on part: thirty minutes reading code, one hour running, ten minutes recording — complete the reproduction startup of a small-to-medium project within three hours. Time-boxing keeps reproduction from infinite delay.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === G5 开源复现工程 ===
-# 场景：复现开源项目不是碰运气——读代码→跑通→改动有方法
-
-# 1) 开源复现三阶段（模拟）
-print("=== 开源复现三阶段 ===")
-stages = [
-    ("① 读代码", "仓库结构/入口/依赖/配置——读懂骨架再动手", "先读地图再走路"),
-    ("② 跑通", "装依赖/配环境/跑示例/对结果——最小复现优先", "最小可复现单元"),
-    ("③ 改动", "理解后改/改前快照/改后验证——改动有边界", "改动是理解的结果"),
-]
-for s in stages:
-    print(f"  {s[0]}: {s[1]}（{s[2]}）")
-
-# 2) 读代码顺序（模拟）
-print("\n=== 读代码四步 ===")
-read_steps = [
-    ("① 看 README", "项目定位/功能列表/快速上手——先知道它是什么"),
-    ("② 看入口", "main/CLI/示例代码——代码从哪开始跑"),
-    ("③ 看结构", "目录树/模块划分——数据流从哪来到哪去"),
-    ("④ 看依赖", "requirements/lock——版本锁没锁（G4 环境功夫）"),
-]
-for s in read_steps:
-    print(f"  {s[0]}: {s[1]}")
-
-# 3) 跑通检查（模拟）
-print("\n=== 跑通四查 ===")
-run_checks = [
-    ("① 依赖装齐", "pip install -r requirements.txt 全绿"),
-    ("② 配置到位", "数据路径/模型路径/超参配置齐全"),
-    ("③ 示例跑通", "官方示例/最小用例能跑且输出正常"),
-    ("④ 结果对上", "跑出的指标与 README/论文对得上（±容差）"),
-]
-for s in run_checks:
-    print(f"  {s[0]}: {s[1]}")
-
-# 4) 改动规则（模拟）
-print("\n=== 改动三规则 ===")
-rules = [
-    ("① 理解后改", "读懂代码再改——改了自己代码都不懂的地方=埋雷"),
-    ("② 改前快照", "改动前备份/分支——可回滚是改动的前提"),
-    ("③ 改后验证", "改动后跑回归——原功能没坏才算改成功"),
-]
-for s in rules:
-    print(f"  {s[0]}: {s[1]}")
-
-# 5) 复现工程模拟（教学样例）
-print("\n=== 复现工程模拟 ===")
-print("  复现对象: 一个开源训练仓库（示例）")
-print("  ① 读代码: 看 README（知道做什么）→ 看入口（train.py）→ 看结构（data/model/train 三模块）→ 看依赖（requirements 带版本号 ✓）")
-print("  ② 跑通: 装依赖 ✓ → 配数据路径 ✓ → 跑最小用例（1 epoch 小数据）✓ → 结果对上（loss 曲线正常）✓")
-print("  ③ 改动: 想改学习率——先理解配置结构，改前开分支，改后跑回归确认没坏")
-print("  结论: 三阶段走完，开源项目从「别人的代码」变成「我能改的工程」")
-
-# 6) 与 G4 呼应
-print("\n=== 与 G4 呼应 ===")
-print("  G4 教你记录自己的实验（输出端）")
-print("  G5 教你复现别人的工程（输入端）")
-print("  读写双修 = 复现能力完整闭环")
-
-print("\n完成！开源复现三阶段：读代码（地图）→跑通（最小单元）→改动（理解后改）。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 开源复现三阶段 ===
-  ① 读代码: 仓库结构/入口/依赖/配置——读懂骨架再动手（先读地图再走路）
-  ② 跑通: 装依赖/配环境/跑示例/对结果——最小复现优先（最小可复现单元）
-  ③ 改动: 理解后改/改前快照/改后验证——改动有边界（改动是理解的结果）
-
-=== 读代码四步 ===
-  ① 看 README: 项目定位/功能列表/快速上手——先知道它是什么
-  ② 看入口: main/CLI/示例代码——代码从哪开始跑
-  ③ 看结构: 目录树/模块划分——数据流从哪来到哪去
-  ④ 看依赖: requirements/lock——版本锁没锁（G4 环境功夫）
-
-=== 跑通四查 ===
-  ① 依赖装齐: pip install -r requirements.txt 全绿
-  ② 配置到位: 数据路径/模型路径/超参配置齐全
-  ③ 示例跑通: 官方示例/最小用例能跑且输出正常
-  ④ 结果对上: 跑出的指标与 README/论文对得上（±容差）
-
-=== 改动三规则 ===
-  ① 理解后改: 读懂代码再改——改了自己代码都不懂的地方=埋雷
-  ② 改前快照: 改动前备份/分支——可回滚是改动的前提
-  ③ 改后验证: 改动后跑回归——原功能没坏才算改成功
-
-=== 复现工程模拟 ===
-  复现对象: 一个开源训练仓库（示例）
-  ① 读代码: 看 README（知道做什么）→ 看入口（train.py）→ 看结构（data/model/train 三模块）→ 看依赖（requirements 带版本号 ✓）
-  ② 跑通: 装依赖 ✓ → 配数据路径 ✓ → 跑最小用例（1 epoch 小数据）✓ → 结果对上（loss 曲线正常）✓
-  ③ 改动: 想改学习率——先理解配置结构，改前开分支，改后跑回归确认没坏
-  结论: 三阶段走完，开源项目从「别人的代码」变成「我能改的工程」
-
-=== 与 G4 呼应 ===
-  G4 教你记录自己的实验（输出端）
-  G5 教你复现别人的工程（输入端）
-  读写双修 = 复现能力完整闭环
-
-完成！开源复现三阶段：读代码（地图）→跑通（最小单元）→改动（理解后改）。</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/oss-reproduction-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A four-check run diagram: dependencies, config, example, results as four check boxes in a run channel, each a tick.</p><code>Four run checks: dependencies installed, config in place, example runs, results match — all pass counts as running.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -352,12 +259,12 @@ print("\n完成！开源复现三阶段：读代码（地图）→跑通（最�
 <div class="mis-no"><b>× Modify open-source projects freely — it is open-source anyway.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Free modification buries mines: no snapshot means broken changes have no rollback; no verification means original functions break. Three modify rules (understand first, snapshot before, verify after) are the prerequisite of safe change. Open-source does not mean modify freely.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>读代码四步：README、入口、结构、依赖——地图先行，先读地图再走路。</li><li>跑通四查：依赖装齐、配置到位、示例跑通、结果对上——四查全过才算跑通。</li><li>改动三规则：理解后改、改前快照、改后验证——改动是理解的结果。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know four steps of reading code: README (project positioning), entry (code start), structure (directory skeleton), dependencies (version locks) — map first, read the map before walking.</li><li>run the four checks: dependencies installed, config in place, example runs, results match — all four pass counts as running; minimum reproduction first.</li><li>Guard three modify rules: change after understanding, snapshot before change, verify after — change is the result of understanding, not the product of impulse.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%BC%80%E6%BA%90%E7%94%9F%E6%80%81/">Term: Open-source ecosystem</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/">Term: Open-weight model</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g5-oss" rel="noopener">Code reading and reproduction engineering</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/terms/open-source-ecosystem" rel="noopener">Open-source ecosystem</a><small>Specul · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g5-oss" rel="noopener">Code reading and reproduction engineering</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/terms/open-source-ecosystem" rel="noopener">Open-source ecosystem</a><small>Specul · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/experiment-records-and-repro-reports/"><span>← Previous lesson</span><b>实验记录与 repro 报告：可复现文化</b></a>
-<a class="next" href="/en/course/frontier-survey-writing/"><span>Next lesson →</span><b>前沿综述写法：把 50 篇读成 1 篇</b></a>
+<a href="/en/course/experiment-records-and-repro-reports/"><span>← Previous lesson</span><b>Experiment Records and Repro Reports: The Culture of Reproducibility</b></a>
+<a class="next" href="/en/course/frontier-survey-writing/"><span>Next lesson →</span><b>Frontier Survey Writing: Reading 50 Papers into 1</b></a>
 </div>
 </article>
 <aside class="rail">

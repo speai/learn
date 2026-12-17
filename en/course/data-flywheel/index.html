@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Data Flywheel: How Post-Launch Data Flows Back | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/data-flywheel/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,95 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Links and Value</h2></header>
 <div class="ch-body"><p>Now run the flywheel hands-on. We simulate: the four links with notes; a six-month flywheel-value simulation (monthly flow-back growing 1.5x, cumulative samples growing, accuracy rising from 78 percent to 92 percent); three traps of flow-back data (distribution shift, feedback loops, quality mixing) with countermeasures; and the five-item launch checklist. On the value-simulation module of the demo: the 1.5x monthly growth in the simulation is optimistic — real product user growth varies. The simulation shows trend not absolute value: the dual-line chart of cumulative growth plus accuracy rise is the shape of the flywheel effect.</p><p>Run the code and see the result: the links, the value simulation, the traps, and the checklist. The action of this section: map your product to the four links — where does your user data flow, which gates does it pass, where does it enter training. On match-your-product exercise for the hands-on part: map your product to the four links — where data is produced (interaction points), how it flows back (instrumentation), which gates it passes (F6/F5), which training it enters (training pipeline). After mapping you have your own flywheel map. On flywheel diagnosis for the hands-on part: if your product has users but the flywheel is not spinning, check the five launch items — usually stuck at the data pipeline (no instrumentation) or compliance gate (no de-identification). Diagnose by the checklist.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === F7 数据飞轮 ===
-# 场景：上线后数据怎么回流
-
-# 1) 飞轮四环节（模拟）
-print("=== 数据飞轮四环节 ===")
-loop = [
-    ("① 上线使用", "模型上线，用户产生真实交互数据", "数据是模型最好的老师"),
-    ("② 采集回流", "交互数据回流（脱敏后）进数据池", "回流要过 F6 合规门"),
-    ("③ 评估筛选", "回流数据过 F5 质量评估，筛出高价值样本", "不是所有回流数据都可用"),
-    ("④ 迭代训练", "高价值样本进训练集，模型迭代升级", "迭代后回到①，飞轮转起来"),
-]
-for step, action, note in loop:
-    print(f"  [{step}] {action}")
-    print(f"       要点：{note}")
-print("  要点：四环节成环——上线产数据、数据养模型、模型更好用、用户更多，飞轮越转越快")
-
-# 2) 飞轮价值模拟（模拟数据）
-print("\n=== 飞轮价值模拟（上线 6 个月）===")
-months = [1, 2, 3, 4, 5, 6]
-# 模拟：累计回流样本、模型准确率
-cumulative = 0
-accuracies = []
-for m in months:
-    new_samples = int(1000 * (1.5 ** (m - 1)))  # 用户增长
-    cumulative += new_samples
-    acc = min(0.92, 0.75 + 0.03 * m)  # 准确率随数据增长
-    accuracies.append(acc)
-    print(f"  第 {m} 月：新增回流 {new_samples} 条、累计 {cumulative} 条、模型准确率 {acc:.1%}")
-print(f"  要点：飞轮效应——数据积累越多模型越好、模型越好用户越多、用户越多数据更多")
-
-# 3) 回流数据陷阱（模拟）
-print("\n=== 回流数据三大陷阱 ===")
-traps = [
-    ("分布偏移", "上线用户分布与训练分布不同——回流数据加剧偏移", "监控分布、重采样校正"),
-    ("反馈回路", "模型推荐什么用户就点什么——回流数据强化模型偏见", "探索性采样、打破回路"),
-    ("质量混杂", "回流数据质量参差（用户随手输入）", "F5 评估门把守、低质丢弃"),
-]
-for name, trap, fix in traps:
-    print(f"  [{name}] 陷阱：{trap}")
-    print(f"       对策：{fix}")
-print("  要点：飞轮不是自动变好——三大陷阱各有对策，不防陷阱飞轮转偏")
-
-# 4) 飞轮启动清单（模拟）
-print("\n=== 飞轮启动清单 ===")
-checks = [
-    "① 数据管道：交互数据能自动回流吗（埋点/日志）",
-    "② 合规门：回流数据过 F6 脱敏与合规检查吗",
-    "③ 评估门：回流数据过 F5 六维评估吗",
-    "④ 训练管道：筛出的样本能进训练流程吗",
-    "⑤ 监控：飞轮各环节指标有人看吗（回流量/质量/模型指标）",
-]
-for c in checks:
-    print(f"  {c}")
-print("  要点：五项齐了飞轮才能转——缺一项飞轮就卡在那一环")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 数据飞轮四环节 ===
-  [① 上线使用] 模型上线，用户产生真实交互数据
-       要点：数据是模型最好的老师
-  [② 采集回流] 交互数据回流（脱敏后）进数据池
-       要点：回流要过 F6 合规门
-  [③ 评估筛选] 回流数据过 F5 质量评估，筛出高价值样本
-       要点：不是所有回流数据都可用
-  [④ 迭代训练] 高价值样本进训练集，模型迭代升级
-       要点：迭代后回到①，飞轮转起来
-  要点：四环节成环——上线产数据、数据养模型、模型更好用、用户更多，飞轮越转越快
-
-=== 飞轮价值模拟（上线 6 个月）===
-  第 1 月：新增回流 1000 条、累计 1000 条、模型准确率 78.0%
-  第 2 月：新增回流 1500 条、累计 2500 条、模型准确率 81.0%
-  第 3 月：新增回流 2250 条、累计 4750 条、模型准确率 84.0%
-  第 4 月：新增回流 3375 条、累计 8125 条、模型准确率 87.0%
-  第 5 月：新增回流 5062 条、累计 13187 条、模型准确率 90.0%
-  第 6 月：新增回流 7593 条、累计 20780 条、模型准确率 92.0%
-  要点：飞轮效应——数据积累越多模型越好、模型越好用户越多、用户越多数据更多
-
-=== 回流数据三大陷阱 ===
-  [分布偏移] 陷阱：上线用户分布与训练分布不同——回流数据加剧偏移
-       对策：监控分布、重采样校正
-  [反馈回路] 陷阱：模型推荐什么用户就点什么——回流数据强化模型偏见
-       对策：探索性采样、打破回路
-  [质量混杂] 陷阱：回流数据质量参差（用户随手输入）
-       对策：F5 评估门把守、低质丢弃
-  要点：飞轮不是自动变好——三大陷阱各有对策，不防陷阱飞轮转偏
-
-=== 飞轮启动清单 ===
-  ① 数据管道：交互数据能自动回流吗（埋点/日志）
-  ② 合规门：回流数据过 F6 脱敏与合规检查吗
-  ③ 评估门：回流数据过 F5 六维评估吗
-  ④ 训练管道：筛出的样本能进训练流程吗
-  ⑤ 监控：飞轮各环节指标有人看吗（回流量/质量/模型指标）
-  要点：五项齐了飞轮才能转——缺一项飞轮就卡在那一环</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/data-flywheel/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A value simulation: six-month cumulative flow-back bar growth plus accuracy line rise; dual-rise shows the flywheel effect.</p><code>Value simulation: six-month flow-back grows, accuracy 78 to 92 percent — data and model rise together.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -347,12 +259,12 @@ print("  要点：五项齐了飞轮才能转——缺一项飞轮就卡在那�
 <div class="mis-no"><b>× The flywheel is optional for small products.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The flywheel matters most for small products: big companies have data advantages small products cannot match — the flywheel is the equalizer that turns limited users into a growing data asset. Skip it and the gap widens.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>四环节成环：上线产数据、回流过 F6、筛选过 F5、训练迭代——断一环就停。</li><li>飞轮价值：六个月模拟累计回流增长、准确率 78% 到 92%——数据与模型同涨。</li><li>三大陷阱要防：分布偏移、反馈回路、质量混杂——飞轮是工程不是魔法。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know four flywheel links: launch use produces data, collection flows it back (through the F6 gate), assessment screens high-value samples (through the F5 gate), iterative training upgrades the model.</li><li>Read the flywheel value: six-month simulation shows cumulative flow-back growing and accuracy rising — more data means better model means more users means more data.</li><li>Avoid three traps: distribution shift, feedback loops, quality mixing — each with countermeasures; the flywheel does not improve automatically.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%8E%88%E6%9D%83/">Term: Data licensing</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f7-flywheel" rel="noopener">Data flywheel consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/f7-corpus" rel="noopener">Training corpus entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f7-flywheel" rel="noopener">Data flywheel consensus</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/f7-corpus" rel="noopener">Training corpus entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/privacy-and-compliance-deidentification/"><span>← Previous lesson</span><b>隐私与合规脱敏：PII 处理全攻略</b></a>
-<a class="next" href="/en/course/dataset-cards-and-reproducibility/"><span>Next lesson →</span><b>数据集卡片与可复现：别人能用你的数据</b></a>
+<a href="/en/course/privacy-and-compliance-deidentification/"><span>← Previous lesson</span><b>Privacy and Compliance De-identification: The Complete PII Guide</b></a>
+<a class="next" href="/en/course/dataset-cards-and-reproducibility/"><span>Next lesson →</span><b>Dataset Cards and Reproducibility: Making Your Data Usable by Others</b></a>
 </div>
 </article>
 <aside class="rail">

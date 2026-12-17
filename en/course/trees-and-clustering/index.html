@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Trees and clustering: the knife that cuts, the eye that…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/trees-and-clustering/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,43 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Hands-on: running a baseline with sklearn</h2></header>
 <div class="ch-body"><p>The word baseline deserves a sentence first: when building models, the first move is not to bring in the most complex tool, but to run the simplest one and get a reference number — every improvement that follows is measured against it. This lesson's baseline is a depth-limited decision tree, assembled with an off-the-shelf library in a few lines. The code does four things. Step one, make data: generate three hundred samples with five features, of which only three are genuinely informative and two are decoys, with the random seed fixed at seven. Step two, split data: by the rules of the previous lessons, divide into training and test parts, training taking three quarters. Step three, bring in the tree with depth limited to three, seed fixed likewise. Step four, train first, then score the training set and the test set separately. Note the data-making step: the decoy features are in there too, and the tree considers them when picking questions — whether it can pick the genuinely useful ones is exactly what the baseline answers.</p><p>Three lines of output, read one at a time. Line one: depth three, leaves seven — the tree indeed grew only three layers, asking at most three sentences before wrapping up, and the seven leaves are seven 'decision endpoints.' Line two: training accuracy zero point nine five six — of the two hundred twenty-five training points, about ten were wrong; test accuracy zero point eight nine three — of the seventy-five test points, eight were wrong. The gap between these two numbers is a mild overfitting signal: the tree also memorized some noise from the training set. But no need for alarm — depth three is already restrained, the gap is only about six percentage points, and nearly ninety percent accuracy on the test set shows the tree can cut this data, and not badly. That is the point of a baseline: zero point eight nine three is neither a number to cheer nor to despair over; it is the zero mark on a ruler, and any more complex model that follows must answer 'how much better than this.' Action: change depth to one and to ten, run twice, and record which way the gap moves each time.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>from sklearn.datasets import make_classification
-from sklearn.model_selection import train_test_split
-from sklearn.tree import DecisionTreeClassifier
-
-X, y = make_classification(n_samples=300, n_features=5, n_informative=3,
-                           n_redundant=0, random_state=7)
-Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=7)
-tree = DecisionTreeClassifier(max_depth=3, random_state=7)
-tree.fit(Xtr, ytr)
-print('depth =', tree.get_depth(), '| leaves =', tree.get_n_leaves())
-print('train acc = {:.3f} | test acc = {:.3f}'.format(tree.score(Xtr, ytr),
-                                                     tree.score(Xte, yte)))</code></pre><div class="code-expected"><b>Expected output</b><code>depth = 3 | leaves = 7
-train acc = 0.956 | test acc = 0.893</code></div><div class="code-note">Verified locally with Python 3.14 and scikit-learn 1.10; the seed is fixed at seven, so the output is reproducible.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A small blackboard shows the three output lines; beside it a ruler is drawn with 'baseline' marked at its zero tick, and every tick above is a candidate spot for an improvement.</p><code>seed 7 | depth = 3, leaves = 7 | train acc = 0.956 / test acc = 0.893</code></div>
-</section>
-<section class="chapter" id="s3">
-<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> Forest: when one tree is not enough, grow many</h2></header>
-<div class="ch-body"><p>A single tree has a well-known flaw: it is too sensitive to data. Swap a few samples in the training set and the grown tree may come out unrecognizable — the first question changes, every branch after it changes, and the predictions wobble along. This 'shakes at a touch' temperament has a technical term: high variance. The remedy is equally plain — since one tree loves to overfit and wobble, do not plant just one; plant a forest. The random forest recipe has three lines. First, each tree sees only a random portion of the samples, not all of them — these patchwork viewpoints make each tree see a different 'world.' Second, at every cut each tree picks only among a random subset of features, so not every tree fixates on the same strongest feature and asks the same question. Third, the trees grow independently, without talking to each other; once grown, each tree casts one vote at prediction time, and the majority decides.</p><p>Why does this work? The key is 'the errors are different.' Because each tree sees different samples and features, the mistakes each makes also differ — one tree trips here, another dozes off there. At vote time the individual biases cancel out: those few points where a single tree would overfit are exactly the points other trees never memorized. This is how a crowd of 'noisy, each-flawed' trees gets twisted into one steady force. The cost was half-told in the previous act; here it is gathered up: explainability. Every decision of a single tree can be drawn as a yes-or-no question a human can read, but with a forest of a hundred trees you can no longer explain 'why it says that.' Trading explanation for stability — whether the deal is worth it depends on the scene: user-facing approvals need reasons, where a single tree fits better; pure score-chasing competitions often go to the forest. No forest code is run in this lesson — the two baselines above have already built the skeleton, and the forest idea is simply 'copy that tree from moments ago several times, each copy looking at different things.' Action: think about why 'asking a hundred people and taking the median' is steadier than 'asking one person.'</p></div>
-<div class="ch-visual"><b>Visual cue</b><p>A small grove: over a hundred identical little trees each holding a ballot; in a clearing sits a large ballot box labeled 'majority rule'; the roots of the trees differ in thickness.</p><code>Each tree sees random samples × random features | Prediction = majority vote | Cost = explainability</code></div>
-</section>
-<section class="chapter" id="s4">
-<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">☕</span> Clustering: grouping without answers</h2></header>
-<div class="ch-body"><p>Switch to a new scene. Every lesson so far has been supervised learning: data arrives with labels, and the model learns against reference answers. Clustering walks the opposite way: the data carries a single label — none at all; there is only a pile of points, and your job is to gather nearby points into a few heaps. The uses are more numerous than one might think: splitting users into groups by behavior, gathering documents by content, hunting candidate audiences for a new product — all of it. The difficulty comes stated upfront as well: with no reference answers, how do you judge whether the grouping is good? You cannot compute accuracy as in classification — there is no 'correct' to appeal to. Clustering is judged by a different standard: heaps must be tight internally (points in the same heap are close to each other), loose between heaps (different heaps sit far apart), and the resulting heaps must make sense. This lesson runs that intuition with the most classic algorithm — the moving-centroid method, whose name is endearingly blunt: it repeatedly moves each center to the average position of its heap.</p><p>The algorithm itself is three steps in a loop. Step one, scatter a few centers at random — where they land is pure luck, so library implementations scatter several sets, run each once, and keep the run with the best overall result. Step two, assign: every point claims the center nearest to it, and its affiliation is settled. Step three, move: each center shifts to the average position of all points under its name. Then back to step two, around the loop, until the centers stop moving. For cleanly separated data like this, it usually settles within a few loops. The code below runs an example: generate two hundred points with three innate heaps, random seed eleven; ask the library's moving-centroid algorithm to split them into three heaps. The output has three lines: the coordinates of the three centers, how many points each heap holds, and a number called inertia — the sum of squared distances from every point to its own center. It measures 'how tight the heaps are': the smaller, the sturdier. Note one thing: the number of heaps is commanded, not discovered — tell it three heaps and you get three heaps, even if the data never had three. Action: run it once, then change the heap count to two or four, and watch how inertia and the heap sizes respond.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>from sklearn.datasets import make_blobs
-from sklearn.cluster import KMeans
-
-Xc, _ = make_blobs(n_samples=200, centers=3, cluster_std=0.9, random_state=11)
-km = KMeans(n_clusters=3, n_init=10, random_state=11)
-km.fit(Xc)
-for i, c in enumerate(km.cluster_centers_):
-    print('cluster', i, 'center =', [round(float(v), 2) for v in c])
-print('sizes =', [int((km.labels_ == i).sum()) for i in range(3)])
-print('inertia = {:.1f}'.format(km.inertia_))</code></pre><div class="code-expected"><b>Expected output</b><code>cluster 0 center = [-1.68, -0.29]
-cluster 1 center = [-6.29, -9.59]
-cluster 2 center = [-0.82, 4.54]
-sizes = [66, 67, 67]
-inertia = 299.8</code></div><div class="code-note">Verified locally with Python 3.14 and scikit-learn 1.10; the seed is fixed at eleven, so the output is reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/trees-and-clustering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally with Python 3.14 and scikit-learn 1.10; the seed is fixed at eleven, so the output is reproducible.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Scattered points on a plane settle naturally into three heaps; three cross marks stand at the center of each heap; dashed lines connect every point to its nearest cross, and after averaging, a cross has shifted half a step.</p><code>seed 11 | sizes = [66, 67, 67] | inertia = 299.8 | Heap count is commanded, not discovered</code></div>
 </section>
 <section class="chapter" id="s5">
@@ -285,12 +249,12 @@ inertia = 299.8</code></div><div class="code-note">Verified locally with Python 
 <div class="mis-no"><b>× The heaps a clustering produces must correspond to real groups in the data.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The heap count is commanded by the user, and the algorithm only guarantees 'split into that many heaps by similarity'; a heap may merely reflect the algorithm's preference, so plausibility against the domain must be the gatekeeper.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>决策树用一连串「某特征是否大于阈值」的是非题切数据，边界是直角方块的拼接，深度是它的容量旋钮。</li><li>随机森林让一片看随机样本、随机特征的树投票，用可解释性换稳定；单棵树的毛病在投票里被平均掉。</li><li>聚类没有标签也没有标准答案，靠「堆内紧、堆间松」分组；堆数是人命令的，结果要靠业务讲得通来把关。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain how a decision tree cuts data with a chain of threshold questions, and why depth is its capacity knob.</li><li>Run the decision tree baseline and report depth, leaves, and train/test accuracy.</li><li>State how a random forest differs from a single tree, and what it gives up in exchange for stability.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%B3%9B%E5%8C%96/">Term: generalization</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E9%9B%86%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86/">Term: training and test sets</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html" rel="noopener">scikit-learn official documentation: DecisionTreeClassifier (the decision tree classifier)</a><small>scikit-learn · Official docs</small></li><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html" rel="noopener">scikit-learn official documentation: KMeans (moving-centroid clustering)</a><small>scikit-learn · Official docs</small></li><li><a href="https://link.springer.com/article/10.1023/A:1010933404324" rel="noopener">Breiman: Random Forests (the original random forest paper, Machine Learning journal, 2001)</a><small>Springer（Machine Learning 期刊） · Paper</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html" rel="noopener">scikit-learn official documentation: DecisionTreeClassifier (the decision tree classifier)</a><small>scikit-learn · Official docs</small></li><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html" rel="noopener">scikit-learn official documentation: KMeans (moving-centroid clustering)</a><small>scikit-learn · Official docs</small></li><li><a href="https://link.springer.com/article/10.1023/A:1010933404324" rel="noopener">Breiman: Random Forests (the original random forest paper, Machine Learning journal, 2001)</a><small>Springer (Machine Learning journal) · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/linear-models/"><span>← Previous lesson</span><b>线性模型：一条直线划出的边界</b></a>
-<a class="next" href="/en/course/word-embeddings/"><span>Next lesson →</span><b>词向量与嵌入：给词装上坐标</b></a>
+<a href="/en/course/linear-models/"><span>← Previous lesson</span><b>Linear models: a boundary drawn by a single straight line</b></a>
+<a class="next" href="/en/course/word-embeddings/"><span>Next lesson →</span><b>Word vectors and embeddings: giving words coordinates</b></a>
 </div>
 </article>
 <aside class="rail">

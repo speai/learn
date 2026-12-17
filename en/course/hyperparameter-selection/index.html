@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Hyperparameter selection: lr / warmup / batch / weight…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/hyperparameter-selection/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,48 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: learning-rate divergence and warmup</h2></header>
 <div class="ch-body"><p>Now let's see learning-rate divergence and the role of warmup hands-on. We simulate a 10-dimensional quadratic objective function (with noise), train with gradient descent: compare convergence trajectories of different learning rates (0.01/0.05/0.2/0.6) to see which diverges and which converges; then compare the startup difference of lr=0.6 with and without warmup. The approach of this demo must be understood clearly: a 10-dimensional quadratic function + noise is teaching scale; real models have billions of parameters and much more complex loss surfaces. But the rule of too-large learning rate diverging and warmup stabilizing startup is consistent — the demo is enough to understand the principle. The divergence critical point of the demo can also be precisely located: try several values between lr 0.2 and 0.6 (0.3/0.4/0.5) to find the critical lr that just diverges — this number is the stability boundary of this configuration. Train within the boundary, danger outside.</p><p>Run the code and look at the results: lr=0.01/0.05/0.2 all converge (final distance to optimum 0.01-0.08); lr=0.6 without warmup diverges (final distance 630 million — step too large, parameters pushed away). Warmup comparison: lr=0.6 without warmup, the first 5 steps distance 3.71→5.41 rising all the way; with warmup (50 steps linear warming) the first 5 steps 3.18→1.68 falling all the way — warmup lets a large learning rate also start stably. The action for this segment: run the code once, then change the learning rate to see where the divergence critical point is. When running the code, note: the curvature 3.5 in the demo is a teaching assumption determining the divergence critical point. The curvature of real models changes with training (large early, small late), so the divergence critical point also changes with training — the fixed curvature of the demo is to see the rule clearly. An observable detail of warmup in the demo: during the warmup phase the distance falls from 3.18 to 1.68 (falling all the way), showing parameters are steadily approaching the optimum during warming; in the no-warmup phase the distance rises from 3.71 to 5.41 (rising all the way), showing the large learning rate directly pushes parameters away.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-11 超参数怎么选：学习率的影响与 warmup 的作用
-# 口径：用多维二次函数 + 噪声演示学习率过大发散、warmup 稳启动
-import numpy as np
-
-def train(lr, warmup_steps=0, total_steps=200, noise=0.1, seed=7):
-    rng = np.random.default_rng(seed)
-    dim = 10
-    W_opt = rng.normal(0, 1, dim)
-    H = np.eye(dim) * 3.5  # 曲率：lr=0.6 发散、warmup 可救
-    w = rng.normal(0, 1, dim)
-    history = []
-    for t in range(total_steps):
-        if warmup_steps &gt; 0 and t &lt; warmup_steps:
-            lr_t = lr * (t + 1) / warmup_steps
-        else:
-            lr_t = lr
-        diff = w - W_opt
-        g = H @ diff + rng.normal(0, noise, dim)
-        w = w - lr_t * g
-        history.append(float(np.linalg.norm(w - W_opt)))
-    return w, history
-
-print("=== 学习率影响（200 步，终点距离最优解）===")
-for lr in (0.01, 0.05, 0.2, 0.6):
-    w, h = train(lr)
-    final = h[-1]
-    status = "收敛" if final &lt; 1 else ("发散" if final &gt; 10 else "震荡")
-    print(f"lr={lr}: 终点距离 {final:.3f} | {status} | 前 5 步 {[round(x,2) for x in h[:5]]}")
-
-print("\n=== warmup 作用（lr=0.6，对比有无 warmup）===")
-w_no, h_no = train(0.6, warmup_steps=0)
-w_warm, h_warm = train(0.6, warmup_steps=50)
-print(f"无 warmup: 前 5 步 {[round(x,2) for x in h_no[:5]]} | 终点 {h_no[-1]:.3f}")
-print(f"有 warmup(50 步): 前 5 步 {[round(x,2) for x in h_warm[:5]]} | 终点 {h_warm[-1]:.3f}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 学习率影响（200 步，终点距离最优解）===
-lr=0.01: 终点距离 0.010 | 收敛 | 前 5 步 [3.21, 3.1, 2.99, 2.88, 2.78]
-lr=0.05: 终点距离 0.025 | 收敛 | 前 5 步 [2.74, 2.26, 1.87, 1.55, 1.28]
-lr=0.2: 终点距离 0.066 | 收敛 | 前 5 步 [0.98, 0.32, 0.14, 0.06, 0.05]
-lr=0.6: 终点距离 625985960.398 | 发散 | 前 5 步 [3.71, 4.13, 4.47, 4.94, 5.41]
-
-=== warmup 作用（lr=0.6，对比有无 warmup）===
-无 warmup: 前 5 步 [3.71, 4.13, 4.47, 4.94, 5.41] | 终点 625985960.398
-有 warmup(50 步): 前 5 步 [3.18, 2.92, 2.56, 2.13, 1.68] | 终点 1172525.104</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/hyperparameter-selection/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Comparison chart: convergence trajectories of different learning rates, startup difference with and without warmup</p><code>lr=0.6 without warmup diverges; after 50 warmup steps it is significantly alleviated</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -300,12 +259,12 @@ lr=0.6: 终点距离 625985960.398 | 发散 | 前 5 步 [3.71, 4.13, 4.47, 4.94,
 <div class="mis-no"><b>× Hyperparameter ranges are iron rules — they must be copied exactly.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not iron rules. lr 1e-4~3e-4 etc. are empirical ranges; new architectures and optimizers may break through. Start with empirical ranges for direction, but ultimately adjust by task and architecture measurement.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>学习率最敏感：太大发散、太小慢；预训练 1e-4~3e-4、微调 1e-5~5e-5。</li><li>warmup 稳启动：学习率线性升温，占比 1-10%；大学习率靠它稳。</li><li>batch 按显存定吞吐、weight decay 0.01-0.1 防过拟合（不作用于 bias 与 LN）。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the intuition of learning rate: too large diverges, too small is slow — the most sensitive hyperparameter of training.</li><li>Explain the role of warmup: small steps in the first few steps stabilize startup, avoiding large initial gradients exploding.</li><li>Read hyperparameter ranges: lr commonly 1e-4 to 3e-4, warmup proportion 1-10%, batch by VRAM, weight decay 0.01-0.1.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: Learning Rate</a></li><li><a href="https://learn.specul.com/en/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/">Term: Batch size and epochs</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1711.05101" rel="noopener">Decoupled Weight Decay Regularization</a><small>arXiv:1711.05101 · Paper</small></li><li><a href="https://arxiv.org/abs/1905.11885" rel="noopener">On the Variance of the Adaptive Learning Rate and Beyond</a><small>arXiv:1905.11885 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/design-exercise/"><span>← Previous lesson</span><b>设计练习：为自己场景画架构并论证每个选择</b></a>
-<a class="next" href="/en/course/training-stability/"><span>Next lesson →</span><b>训练稳定性：loss spike 与发散排查</b></a>
+<a href="/en/course/design-exercise/"><span>← Previous lesson</span><b>Design exercise: drawing an architecture for your scenario and justifying every choice</b></a>
+<a class="next" href="/en/course/training-stability/"><span>Next lesson →</span><b>Training stability: loss spike and divergence troubleshooting</b></a>
 </div>
 </article>
 <aside class="rail">

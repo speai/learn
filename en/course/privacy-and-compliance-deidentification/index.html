@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Privacy and Compliance De-identification: The Complete PII…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/privacy-and-compliance-deidentification/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,99 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Types and Techniques</h2></header>
 <div class="ch-body"><p>Now run the types hands-on. We simulate: the four PII types with examples and notes; five de-identification techniques compared (masking, generalization, pseudonymization, deletion, synthetic replacement) with pros and cons; the six-item compliance checklist; and four verification methods (re-identification attack testing, k-anonymity check, differential-privacy assessment, human review). Teaching point in the technique-comparison module of the demo: the five techniques differ in information-loss versus privacy-protection trade-off — masking loses little protects weakly, deletion loses much protects strongly, synthetic replacement loses medium protects medium. The trade-off curve is the map of technique choice.</p><p>Run the code and see the result: the type map, the technique comparison, the compliance checklist, and the verification methods. The action of this section: list the PII types present in your dataset — each type maps to a technique choice. On the hands-on part: first run a PII scan (regex plus NLP tools over the whole dataset), list the PII inventory then choose techniques — choosing techniques without knowing what PII exists is grabbing medicine with eyes closed.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === F6 隐私与合规脱敏 ===
-# 场景：PII 处理与数据合规
-
-# 1) PII 类型地图（模拟）
-print("=== PII 类型地图 ===")
-pii_types = [
-    ("直接标识符", "姓名、身份证号、手机号、邮箱", "直接能定位到人——必须脱敏"),
-    ("准标识符", "生日、邮编、职业、组合特征", "组合起来能推断身份——间接脱敏"),
-    ("敏感内容", "健康、财务、政治、宗教信息", "敏感类别——合规重点监控"),
-    ("行为数据", "浏览记录、位置轨迹、交互日志", "行为画像风险——聚合或泛化"),
-]
-for name, examples, note in pii_types:
-    print(f"  [{name}] 例：{examples}")
-    print(f"       要点：{note}")
-print("  要点：四类 PII 风险递减但处理难度递增——直接标识符好脱、行为数据难脱")
-
-# 2) 脱敏技术对比（模拟）
-print("\n=== 脱敏技术对比 ===")
-techs = [
-    ("掩码/替换", "手机号 → 138····5678", "简单快速、保留格式", "可逆性低但信息损失小"),
-    ("泛化", "年龄 28 → 25-30 岁区间", "降低精度保可用性", "精度损失换隐私"),
-    ("假名化", "张三 → 用户_A123", "可映射回原始（密钥管理）", "可逆但需密钥管控"),
-    ("删除", "直接删掉该字段", "最彻底", "信息全丢"),
-    ("合成替换", "用合成数据替换真实值", "保分布不保个体", "实现复杂"),
-]
-for name, example, pro, con in techs:
-    print(f"  [{name}] 例：{example}")
-    print(f"       优点：{pro}｜缺点：{con}")
-print("  要点：五种技术按场景选——格式保留用掩码、统计分析用泛化、可追溯用假名化")
-
-# 3) 合规检查清单（模拟）
-print("\n=== 数据合规检查清单 ===")
-checks = [
-    "① 许可链：数据授权允许训练用途吗（F1 五查之一）",
-    "② 知情同意：用户数据有同意吗（隐私政策覆盖训练用途吗）",
-    "③ 最小必要：只收训练必需的数据吗（别多收）",
-    "④ 脱敏达标：PII 处理达到匿名化标准吗",
-    "⑤ 出境合规：数据跨境传输合规吗（数据驻留要求）",
-    "⑥ 删除权：用户要求删除数据能执行吗",
-]
-for c in checks:
-    print(f"  {c}")
-print("  要点：六项合规检查——许可、同意、最小、脱敏、出境、删除权，一项不过就是风险")
-
-# 4) 脱敏效果验证（模拟）
-print("\n=== 脱敏效果验证 ===")
-verify = [
-    ("重标识攻击测试", "尝试用公开信息重新识别个体", "攻击成功率 &lt; 阈值"),
-    ("k-匿名检查", "每条记录至少 k-1 条不可区分", "k ≥ 5 常用"),
-    ("差异隐私评估", "加噪声后单条数据影响有界", "隐私预算 ε 按需求设"),
-    ("人工复核", "脱敏后样本人工看有无漏网", "漏网率 &lt; 0.1%"),
-]
-for name, what, bar in verify:
-    print(f"  [{name}] {what}｜达标：{bar}")
-print("  要点：脱敏不是做完就完——四种验证手段证明脱敏有效，验证不过回炉重脱")</code></pre><div class="code-expected"><b>Expected output</b><code>=== PII 类型地图 ===
-  [直接标识符] 例：姓名、身份证号、手机号、邮箱
-       要点：直接能定位到人——必须脱敏
-  [准标识符] 例：生日、邮编、职业、组合特征
-       要点：组合起来能推断身份——间接脱敏
-  [敏感内容] 例：健康、财务、政治、宗教信息
-       要点：敏感类别——合规重点监控
-  [行为数据] 例：浏览记录、位置轨迹、交互日志
-       要点：行为画像风险——聚合或泛化
-  要点：四类 PII 风险递减但处理难度递增——直接标识符好脱、行为数据难脱
-
-=== 脱敏技术对比 ===
-  [掩码/替换] 例：手机号 → 138····5678
-       优点：简单快速、保留格式｜缺点：可逆性低但信息损失小
-  [泛化] 例：年龄 28 → 25-30 岁区间
-       优点：降低精度保可用性｜缺点：精度损失换隐私
-  [假名化] 例：张三 → 用户_A123
-       优点：可映射回原始（密钥管理）｜缺点：可逆但需密钥管控
-  [删除] 例：直接删掉该字段
-       优点：最彻底｜缺点：信息全丢
-  [合成替换] 例：用合成数据替换真实值
-       优点：保分布不保个体｜缺点：实现复杂
-  要点：五种技术按场景选——格式保留用掩码、统计分析用泛化、可追溯用假名化
-
-=== 数据合规检查清单 ===
-  ① 许可链：数据授权允许训练用途吗（F1 五查之一）
-  ② 知情同意：用户数据有同意吗（隐私政策覆盖训练用途吗）
-  ③ 最小必要：只收训练必需的数据吗（别多收）
-  ④ 脱敏达标：PII 处理达到匿名化标准吗
-  ⑤ 出境合规：数据跨境传输合规吗（数据驻留要求）
-  ⑥ 删除权：用户要求删除数据能执行吗
-  要点：六项合规检查——许可、同意、最小、脱敏、出境、删除权，一项不过就是风险
-
-=== 脱敏效果验证 ===
-  [重标识攻击测试] 尝试用公开信息重新识别个体｜达标：攻击成功率 &lt; 阈值
-  [k-匿名检查] 每条记录至少 k-1 条不可区分｜达标：k ≥ 5 常用
-  [差异隐私评估] 加噪声后单条数据影响有界｜达标：隐私预算 ε 按需求设
-  [人工复核] 脱敏后样本人工看有无漏网｜达标：漏网率 &lt; 0.1%
-  要点：脱敏不是做完就完——四种验证手段证明脱敏有效，验证不过回炉重脱</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/privacy-and-compliance-deidentification/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A technique-choice diagram: four PII types against five techniques, lines labeled withapplicable scenarios; the hard line from behavioral data to synthetic replacement marked red.</p><code>Types to techniques: direct use masking, quasi-identifiers generalization, behavioral aggregation — each type maps to a technique.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -351,12 +259,12 @@ print("  要点：脱敏不是做完就完——四种验证手段证明脱敏�
 <div class="mis-no"><b>× Compliance is a one-time check before training.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Compliance is continuous: laws change, user consent expires, data ages, and the flywheel (F7) feeds new data in. Re-check the six items at every data-inflow point — compliance is a process, not a gate.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>四类 PII：直接标识符、准标识符、敏感内容、行为数据——风险递减难度递增。</li><li>技术五选按场景：掩码保格式、泛化保统计、假名可追溯、删除彻底、合成保分布。</li><li>合规六项成链条：许可、同意、最小、脱敏、出境、删除权——一项不过就是风险；脱敏后要验证。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know four PII types: direct identifiers (must de-identify), quasi-identifiers (indirect), sensitive content (compliance focus), behavioral data (hardest).</li><li>Choose from five techniques: masking (format-preserving), generalization (statistics), pseudonymization (traceable), deletion (thorough), synthetic replacement (distribution-preserving).</li><li>Run six compliance checks: license chain, informed consent, minimum necessity, de-identification standard, cross-border compliance, deletion rights — one failure is a risk.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%8E%88%E6%9D%83/">Term: Data licensing</a></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E9%A9%BB%E7%95%99/">Term: Data residency</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f6-privacy" rel="noopener">Privacy-preserving technique consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/f6-license" rel="noopener">Data licensing entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f6-privacy" rel="noopener">Privacy-preserving technique consensus</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/f6-license" rel="noopener">Data licensing entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/data-quality-assessment/"><span>← Previous lesson</span><b>数据质量评估：训练前的体检</b></a>
-<a class="next" href="/en/course/data-flywheel/"><span>Next lesson →</span><b>数据飞轮：上线后数据怎么回流</b></a>
+<a href="/en/course/data-quality-assessment/"><span>← Previous lesson</span><b>Data Quality Assessment: The Pre-Training Checkup</b></a>
+<a class="next" href="/en/course/data-flywheel/"><span>Next lesson →</span><b>Data Flywheel: How Post-Launch Data Flows Back</b></a>
 </div>
 </article>
 <aside class="rail">

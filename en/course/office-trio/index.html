@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Office trio: document, spreadsheet, and email automation |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/office-trio/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,93 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: trio demo</h2></header>
 <div class="ch-body"><p>Now let us see the trio demo hands-on. We simulate: documents (generate three meeting minutes templates), spreadsheets (sales data summarized by region: East China 2.7 million, South China 2 million), emails (tone adjusted by recipient: clients formal/colleagues casual/leaders concise). See what AI did for each and what humans still need to do. On the demo: the three have different automation levels — document framework 100% AI (content 0% AI), spreadsheet formulas 80% AI (conventions 20% human check), email framework 70% AI (tone 30% human adjust). The automation level is set by scenario. On the demo: the three minutes templates have similar character counts (55-57) — framework standardization makes batch generation cost nearly zero. In real office work, batch generating 100 templates takes AI seconds and humans half a day.</p><p>Run the code and look at the results: documents generate three minutes templates (57-character framework), humans fill meeting content; spreadsheets summarize sales data (East China 2.7 million, South China 2 million), humans check conventions (is the summary range right); emails adjust tone by recipient (clients formal thanks/colleagues casual collaboration/leaders concise report), humans check content. The action for this segment: run the code once, then walk your own office scenario through it. Cross-reference with the L5-14 data recipe: the human-machine ratio of the trio is like a data recipe — AI doing framework is the general part, humans doing content is the domain part. The ratio is set by task; there is no standard answer. This pairs with the L4-19 observability: the human-machine division records of the trio must be kept — what AI did, what humans changed, why changed. Records make automation reviewable and improvable.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === A2 办公三件套：文档/表格/邮件 ===
-
-# 场景：办公自动化——用 AI 处理文档、表格、邮件的重复劳动
-
-# 1) 文档：批量生成与格式化
-print("=== 文档自动化 ===")
-# 玩具：批量生成会议纪要模板
-meetings = ["产品评审会", "周例会", "客户对接会"]
-for m in meetings:
-    doc = f"""# {m} 纪要
-时间：2026-12-11
-参会：（待填）
-议题：（待填）
-结论：（待填）
-行动项：（待填）"""
-    print(f"  生成「{m}」纪要模板：{len(doc)} 字符")
-print("  要点：模板化文档 AI 生成框架，人填内容")
-
-# 2) 表格：数据整理与公式
-print("\n=== 表格自动化 ===")
-# 玩具：模拟销售数据表，AI 帮忙整理
-sales = [
-    {"区域": "华东", "月份": "10月", "销售额": 120},
-    {"区域": "华东", "月份": "11月", "销售额": 150},
-    {"区域": "华南", "月份": "10月", "销售额": 90},
-    {"区域": "华南", "月份": "11月", "销售额": 110},
-]
-# AI 帮忙：按区域汇总
-from collections import defaultdict
-by_region = defaultdict(int)
-for s in sales:
-    by_region[s["区域"]] += s["销售额"]
-print("  原始数据：4 行（区域×月份）")
-for r, total in by_region.items():
-    print(f"  汇总：{r} 合计 {total} 万元")
-print("  要点：表格汇总 AI 做公式，人核对口径")
-
-# 3) 邮件：批量生成与个性化
-print("\n=== 邮件自动化 ===")
-recipients = ["张三（客户）", "李四（同事）", "王五（领导）"]
-for r in recipients:
-    # 玩具：按收件人类型调整语气
-    if "客户" in r:
-        tone = "正式、感谢、跟进"
-    elif "同事" in r:
-        tone = "轻松、协作、进度"
-    else:
-        tone = "简洁、汇报、结论"
-    print(f"  给 {r} 的邮件：语气 {tone}")
-print("  要点：邮件框架 AI 生成，语气按收件人调")
-
-# 办公自动化决策清单
-print("\n=== 办公自动化决策清单 ===")
-checks = [
-    "哪些文档是模板化的？——AI 生成框架",
-    "哪些表格要汇总？——AI 做公式，人核口径",
-    "哪些邮件要批量？——AI 生成框架，语气个性化",
-    "敏感数据（合同/薪资）能进 AI 吗？——查隐私条款",
-]
-for c in checks:
-    print(f"  - {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 文档自动化 ===
-  生成「产品评审会」纪要模板：57 字符
-  生成「周例会」纪要模板：55 字符
-  生成「客户对接会」纪要模板：57 字符
-  要点：模板化文档 AI 生成框架，人填内容
-
-=== 表格自动化 ===
-  原始数据：4 行（区域×月份）
-  汇总：华东 合计 270 万元
-  汇总：华南 合计 200 万元
-  要点：表格汇总 AI 做公式，人核对口径
-
-=== 邮件自动化 ===
-  给 张三（客户） 的邮件：语气 正式、感谢、跟进
-  给 李四（同事） 的邮件：语气 轻松、协作、进度
-  给 王五（领导） 的邮件：语气 简洁、汇报、结论
-  要点：邮件框架 AI 生成，语气按收件人调
-
-=== 办公自动化决策清单 ===
-  - 哪些文档是模板化的？——AI 生成框架
-  - 哪些表格要汇总？——AI 做公式，人核口径
-  - 哪些邮件要批量？——AI 生成框架，语气个性化
-  - 敏感数据（合同/薪资）能进 AI 吗？——查隐私条款</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/office-trio/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: meeting minutes template generation, sales data summarized by region, email tone adjusted by recipient</p><code>Trio demo: document templates, spreadsheet summarization, email tone — AI does framework, humans oversee</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -345,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Email content can all be written by AI.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Sensitive emails (contracts, salaries, customer privacy) cannot go into AI — the sensitivity grading of L6-04 applies equally. Email automation must first pass the privacy gate: what can go into AI and what cannot.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>文档自动化：模板化文档 AI 生成框架、人填内容——框架与内容分工。</li><li>表格自动化：AI 做公式、人核口径——口径错比公式错更危险（数字看着对其实错）。</li><li>邮件自动化：AI 生成框架、语气按收件人调；敏感邮件不能进 AI——先过隐私关。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Automate documents: templated documents AI generates the framework, humans fill content — division of framework and content.</li><li>Automate spreadsheets: AI does formula summarization (by region/month), humans check conventions — division of formula and convention.</li><li>Automate emails: AI generates framework, tone adjusted by recipient (clients formal/colleagues casual/leaders concise).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/">Term: Prompt</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/">Term: Temperature</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/" rel="noopener">Microsoft 365 Copilot documentation</a><small>Microsoft · Official docs</small></li><li><a href="https://support.google.com/a/answer/13565833" rel="noopener">Google Workspace Gemini documentation</a><small>Google · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/writing-and-copywriting/"><span>← Previous lesson</span><b>写作与文案：从草稿到定稿</b></a>
-<a class="next" href="/en/course/research-and-reading/"><span>Next lesson →</span><b>研究与阅读：摘要、综述与资料整理</b></a>
+<a href="/en/course/writing-and-copywriting/"><span>← Previous lesson</span><b>Writing and copywriting: from draft to final</b></a>
+<a class="next" href="/en/course/research-and-reading/"><span>Next lesson →</span><b>Research and reading: summarization, review, and material organization</b></a>
 </div>
 </article>
 <aside class="rail">

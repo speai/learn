@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Images and design: text-to-image generation and editing |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/image-and-design/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,89 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: prompt and topic matching</h2></header>
 <div class="ch-body"><p>Now let us see prompt and topic matching hands-on. We simulate: the three-part prompt (subject/style/constraint) synthesizes a complete prompt, then use keyword weights to see how keywords like cat and helmet pull the picture toward the astronaut cat topic — keywords decide where the picture lands. In the demo: the gap of topic scores shows that keywords must match the topic — if the prompt writes snow mountain but wants to draw a cat, the picture will lean toward snow mountains. Keywords are the steering wheel of the picture: turn the wheel wrong, the car goes astray. On the demo: draw a few with the same prompt and pick the best — each picture has different randomness, but prompts with high topic match give more stable overall quality. Prompt quality decides the quality of the draws; the number of draws decides the probability of picking the right one.</p><p>Run the code and look at the results: the three parts synthesize an orange cat wearing an astronaut helmet, 3D rendering, Pixar style, soft light, white background, centered composition, no text; topic matching: astronaut cat 1.59 &gt; landscape photo 0.87 — cat and helmet have high weights, pulling the picture toward the astronaut cat. The action for this segment: run the code once, then change your subject keywords to see how the topic score changes. The connection with the L5-16 reproduction: scores are reproducible (fixed keyword weights) — image generation is the same; fixing prompts and seed gives reproducible results. Reproducibility is a universal requirement of AI tools. This echoes the L4-18 evaluation set: the evaluation set lesson covers fixed questions to test improvements — image generation also fixes prompts to test platforms: run the same prompt on two platforms to see which fits better. Fixed input compared with output is a universal evaluation method.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === A5 图像与设计：文生图与编辑 ===
-# 场景：不会画画也能出图——文生图流程、提示词写法、编辑边界
-
-# 1) 文生图提示词：好提示词的三段结构
-print("=== 文生图：提示词三段结构 ===")
-subject = "一只戴着宇航头盔的橘猫"
-style = "3D 渲染、皮克斯风格、柔和光"
-constraint = "白色背景、居中构图、无文字"
-prompt = f"{subject}，{style}，{constraint}"
-print(f"  主体：{subject}")
-print(f"  风格：{style}")
-print(f"  约束：{constraint}")
-print(f"  合成提示词：{prompt}")
-print("  要点：主体 + 风格 + 约束三段式，缺一段出图就跑偏")
-
-# 2) 玩具演示：提示词关键词与画面主题的匹配度（模拟）
-print("\n=== 玩具：提示词关键词与主题匹配 ===")
-import numpy as np
-rng = np.random.default_rng(7)
-# 模拟：关键词在「主题向量空间」里的投影——主题词与画面越贴，投影越大
-themes = {
-    "宇航猫": np.array([0.9, 0.8, 0.2, 0.1]),
-    "风景照": np.array([0.1, 0.1, 0.9, 0.8]),
-}
-kw = {"猫": 0.9, "头盔": 0.8, "柔和光": 0.6, "雪山": 0.2}
-for name, v in themes.items():
-    score = sum(w * float(v[i]) for i, w in enumerate([kw["猫"], kw["头盔"], kw["柔和光"], kw["雪山"]]))
-    print(f"  主题「{name}」得分：{score:.2f}")
-print("  要点：关键词决定画面落点——「猫」「头盔」把画面拉向宇航猫主题")
-
-# 3) 编辑边界：哪些能做、哪些别做
-print("\n=== 编辑边界清单 ===")
-can = [
-    "改风格（照片变插画、插画变水彩）——可行",
-    "改背景（换背景色、加氛围光）——可行",
-    "改局部（去杂物、换元素）——可行但要重抽验证",
-]
-cant = [
-    "生成真人肖像冒充他人——别做（肖像权与深度伪造风险）",
-    "生成他人品牌 logo 或商标——别做（商标侵权）",
-    "把 AI 图当摄影作品发布——别做（误导 + 平台规则）",
-]
-for c in can:
-    print(f"  [可做] {c}")
-for c in cant:
-    print(f"  [别做] {c}")
-
-# 4) 设计工作流决策
-print("\n=== 设计工作流决策 ===")
-steps = [
-    "① 需求：图用来干嘛（配图/海报/图标）？",
-    "② 提示词：主体 + 风格 + 约束三段式",
-    "③ 多抽几张：同提示词抽 4 张选 1 张（AI 出图有随机性）",
-    "④ 后期：裁剪、调色、加字（设计软件做，不靠 AI 一次到位）",
-    "⑤ 合规：署名、许可证、别冒充真人真牌",
-]
-for s in steps:
-    print(f"  {s}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 文生图：提示词三段结构 ===
-  主体：一只戴着宇航头盔的橘猫
-  风格：3D 渲染、皮克斯风格、柔和光
-  约束：白色背景、居中构图、无文字
-  合成提示词：一只戴着宇航头盔的橘猫，3D 渲染、皮克斯风格、柔和光，白色背景、居中构图、无文字
-  要点：主体 + 风格 + 约束三段式，缺一段出图就跑偏
-
-=== 玩具：提示词关键词与主题匹配 ===
-  主题「宇航猫」得分：1.59
-  主题「风景照」得分：0.87
-  要点：关键词决定画面落点——「猫」「头盔」把画面拉向宇航猫主题
-
-=== 编辑边界清单 ===
-  [可做] 改风格（照片变插画、插画变水彩）——可行
-  [可做] 改背景（换背景色、加氛围光）——可行
-  [可做] 改局部（去杂物、换元素）——可行但要重抽验证
-  [别做] 生成真人肖像冒充他人——别做（肖像权与深度伪造风险）
-  [别做] 生成他人品牌 logo 或商标——别做（商标侵权）
-  [别做] 把 AI 图当摄影作品发布——别做（误导 + 平台规则）
-
-=== 设计工作流决策 ===
-  ① 需求：图用来干嘛（配图/海报/图标）？
-  ② 提示词：主体 + 风格 + 约束三段式
-  ③ 多抽几张：同提示词抽 4 张选 1 张（AI 出图有随机性）
-  ④ 后期：裁剪、调色、加字（设计软件做，不靠 AI 一次到位）
-  ⑤ 合规：署名、许可证、别冒充真人真牌</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/image-and-design/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: three parts synthesize prompts; keyword weights and topic scores (astronaut cat 1.59 &gt; landscape photo 0.87)</p><code>Hands-on demo: three parts synthesize prompts — keywords decide where the picture lands</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -341,12 +259,12 @@ for s in steps:
 <div class="mis-no"><b>× Image editing can just change a local part — it will not affect other places.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. Changing local parts may affect the whole (tokens of the diffusion model are connected) — after editing, re-draw a few to confirm. The general principle of editing: re-draw and verify after editing; do not trust one edit to be perfect.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>文生图提示词三段式：主体（画什么）、风格（怎么画）、约束（别画什么）——三段齐全出图才稳。</li><li>图像编辑三类：改风格、改背景、改局部——改完要重抽验证（扩散模型每次去噪都带随机性）。</li><li>合规三条：不冒充真人真牌（深度伪造/商标风险）、不误导发布、署名许可证（CC BY 要署名）。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use AI to produce images: three-part prompts (subject/style/constraint), draw many pick one — AI image generation has randomness; getting it right in one shot is unrealistic.</li><li>Edit images: changing style/background/local parts is feasible — but re-draw and verify after editing; do not trust one edit to be perfect.</li><li>Understand compliance boundaries: no impersonation of real people or brands, credit and licenses, no misleading publication — the red lines of image generation must be clear.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%96%87%E7%94%9F%E5%9B%BE/">Term: Text-to-image generation</a></li><li><a href="https://learn.specul.com/en/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/">Term: Diffusion model</a></li><li><a href="https://learn.specul.com/en/term/%E6%B7%B1%E5%BA%A6%E4%BC%AA%E9%80%A0/">Term: Deepfake</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/">Term: Multimodal</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2112.10752" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models</a><small>arXiv:2112.10752 · Paper</small></li><li><a href="https://platform.openai.com/docs/guides/images" rel="noopener">OpenAI image generation guide</a><small>OpenAI · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/education-scenarios/"><span>← Previous lesson</span><b>教育场景：备课、出题与个性化辅导</b></a>
-<a class="next" href="/en/course/audio-video/"><span>Next lesson →</span><b>音视频：配音、字幕与短视频</b></a>
+<a href="/en/course/education-scenarios/"><span>← Previous lesson</span><b>Education scenarios: lesson preparation, question generation, and personalized tutoring</b></a>
+<a class="next" href="/en/course/audio-video/"><span>Next lesson →</span><b>Audio and video: dubbing, subtitles, and short videos</b></a>
 </div>
 </article>
 <aside class="rail">

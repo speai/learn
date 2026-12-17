@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Inference engines: how to choose llama.cpp / vLLM / Ollama…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/inference-engines/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -236,39 +236,7 @@
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Hands-on: match engines by requirement</h2></header>
 <div class="ch-body"><p>Now let's see hands-on how to match engines by requirement. We tag the three engines: CPU support, supported quantization formats, concurrency capability, resource footprint, ecosystem positioning. Then we give three typical requirement scenarios, score by tag match, and see which engine each scenario recommends. This demo is rule scoring, not real evaluation — but the idea of 'choose engine by requirement' is right. The tags in this demo are teaching simplifications: real selection considers many more factors — hardware model, model size, budget, team tech stack, community support. But the process of "first list requirements, then match tags, finally choose engine" is right. This demo has a hidden teaching point: how to choose when match degrees are equal? Look at the ecosystem — when Ollama and llama.cpp match closely, prefer Ollama (easier to start), unless you need finer control. When running the code, note: the match degree in this demo is only a relative ranking, not an absolute score. Ollama getting 3 points does not mean it is three times better than llama.cpp, only that it better matches the tags of this scenario.</p><p>Run the code and look at the results: for a personal laptop wanting to run a 7B model, Ollama has the highest match (3 points); for a team internal API service, vLLM is highest (1 point, because few tags); for production high-concurrency, vLLM is highest (3 points). The tags in this demo are simplified; real selection also depends on hardware, model, and budget — but the order of 'first fix the scenario, then look at engines' will not be wrong. The results also reveal one piece of information: the more complete the tags, the higher the match degree — because the discrimination is greater. Real selection is the same: the clearer the requirements, the more accurate the choice; vague requirements will likely produce an unsuitable engine.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-13 推理引擎：llama.cpp / vLLM / Ollama 怎么选
-# 口径：三个引擎的适用场景与关键特性对比（用规则打分演示选型逻辑）
-# 场景：个人本地 / 团队 API 服务 / 高并发生产
-
-engines = {
-    "llama.cpp": {"cpu": True, "gpu_hybrid": True, "quant_format": "GGUF", "concurrency": "low", "footprint": "tiny", "ecosystem": "quant-heavy"},
-    "vLLM": {"cpu": False, "gpu_hybrid": False, "quant_format": "fp16/int8/fp8", "concurrency": "high", "footprint": "large", "ecosystem": "serving"},
-    "Ollama": {"cpu": True, "gpu_hybrid": True, "quant_format": "GGUF", "concurrency": "low", "footprint": "small", "ecosystem": "easy-start"},
-}
-
-# 三个典型需求场景，按需求匹配引擎
-scenarios = [
-    ("个人笔记本，想跑 7B 模型试试", {"cpu": True, "quant_format": "GGUF", "footprint": "small"}),
-    ("团队内部 API 服务，十几个人用", {"cpu": False, "concurrency": "medium", "footprint": "medium"}),
-    ("生产环境高并发，几百人同时用", {"cpu": False, "concurrency": "high", "footprint": "large"}),
-]
-
-for name, req in scenarios:
-    scores = {}
-    for eng, props in engines.items():
-        s = 0
-        for k, v in req.items():
-            if props.get(k) == v:
-                s += 1
-        scores[eng] = s
-    best = max(scores, key=scores.get)
-    print(f"场景: {name}")
-    print(f"  匹配度: {scores} | 推荐: {best}")</code></pre><div class="code-expected"><b>Expected output</b><code>场景: 个人笔记本，想跑 7B 模型试试
-  匹配度: {'llama.cpp': 2, 'vLLM': 0, 'Ollama': 3} | 推荐: Ollama
-场景: 团队内部 API 服务，十几个人用
-  匹配度: {'llama.cpp': 0, 'vLLM': 1, 'Ollama': 0} | 推荐: vLLM
-场景: 生产环境高并发，几百人同时用
-  匹配度: {'llama.cpp': 0, 'vLLM': 3, 'Ollama': 0} | 推荐: vLLM</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/inference-engines/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A matching table: the best engine and match degree for each of the three scenarios</p><code>Personal local → Ollama / llama.cpp; team API → vLLM; production high-concurrency → vLLM</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -291,12 +259,12 @@ for name, req in scenarios:
 <div class="mis-no"><b>× If the engine is chosen right, the model runs fast — no need to care about other optimizations.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The engine is only the foundation. With the same engine, using optimization means like speculative decoding, continuous batching, and prefix caching correctly can multiply throughput several times; using them wrongly makes it slower. Choosing the engine right is only the first step.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>三个引擎三种定位：llama.cpp 本地轻量、vLLM 服务器高并发、Ollama 一键上手。</li><li>选型先看场景：个人本地用 Ollama/llama.cpp，团队 API 与生产高并发用 vLLM。</li><li>选引擎也选格式：GGUF 生态绑 llama.cpp/Ollama，fp8 生态绑 vLLM，两套生态工具链不同。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the positioning of the three engines: llama.cpp local lightweight, vLLM server high-concurrency, Ollama one-click start.</li><li>Choose engines by scenario: personal local, team API, production high-concurrency — what to choose for each.</li><li>Explain the relationship between engines and quantization: the GGUF format is tied to the llama.cpp ecosystem; choosing an engine also affects the quantization format.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/llama.cpp/">Term: llama.cpp</a></li><li><a href="https://learn.specul.com/en/term/vLLM/">Term: vLLM</a></li><li><a href="https://learn.specul.com/en/term/Ollama/">Term: Ollama</a></li><li><a href="https://learn.specul.com/en/term/GGUF/">Term: GGUF</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp official repository</a><small>GitHub · Official docs</small></li><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener">vLLM official documentation</a><small>vLLM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/quantization-i-principles/"><span>← Previous lesson</span><b>量化 I：原理——INT8 / INT4 / FP8 怎么压</b></a>
-<a class="next" href="/en/course/speculative-decoding-and-batching/"><span>Next lesson →</span><b>投机解码与批处理：吞吐优化直觉</b></a>
+<a href="/en/course/quantization-i-principles/"><span>← Previous lesson</span><b>Quantization I: principles — how INT8 / INT4 / FP8 compress</b></a>
+<a class="next" href="/en/course/speculative-decoding-and-batching/"><span>Next lesson →</span><b>Speculative decoding and batching: intuition for throughput optimization</b></a>
 </div>
 </article>
 <aside class="rail">

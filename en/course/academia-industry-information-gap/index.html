@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>The Academia-Industry Information Gap: What to Follow and…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/academia-industry-information-gap/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,96 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Information-Gap Navigation Simulation</h2></header>
 <div class="ch-body"><p>Now run the information-gap navigation simulation. We simulate the gap positioning (two worlds), three gap types (time, evaluation, caliber), three worth-following (paradigm breakthrough, industry verification, self-relevance), three not-following (leaderboard gaming, marketing, irrelevant), and a complete navigation simulation for the efficient-inference field. The simulated data in the hands-on part is a teaching sample — real field results are more complex than samples (multiple competing results, multiple applicable scenarios), but the three-question structure is the same. Simulation walks through three questions; real navigation is the enlarged version: structure unchanged, complexity changes. On translation exercise for the hands-on part: translate an academic metric in your field (e.g., BLEU improvement) into an industrial metric (e.g., user satisfaction or cost change) — the translation exercise turns the caliber gap from concept into feel. Feel is the ability of translation.</p><p>Run the code and see the results: three types, three worth-following, three not-following, navigation simulation. The action for this part: pick a field result you care about; make a full-gap judgment — time gap (how long for industry), evaluation gap (industry-verified?), caliber gap (academic metric translated to industrial value), follow or wait. Full-gap judgment is navigation practice. On dual-perspective exercise for the hands-on part: write both an academic evaluation (novelty, method contribution) and an industrial evaluation (ROI, deployment difficulty) for the result you judge — after both evaluations are written, the gap judgment forms naturally. Dual evaluation is the landing of dual perspective. On review habit for the hands-on part: after full judgment, record the judgment basis (how long window, verification status, translation value) — recording makes judgment reviewable and improvable. Review is the whetstone of judgment.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === G7 学术与工业界信息差 ===
-# 场景：该追什么不追什么——信息差是研究者的导航仪
-
-# 1) 信息差定位（模拟）
-print("=== 信息差定位 ===")
-pos = [
-    ("学术界", "追求新颖与发表——论文导向，追 SOTA 冲顶会"),
-    ("工业界", "追求落地与 ROI——产品导向，追稳定与成本"),
-    ("信息差", "两界节奏差 6-18 个月——差里藏机会也藏陷阱"),
-]
-for s in pos:
-    print(f"  {s[0]}: {s[1]}")
-
-# 2) 信息差三类型（模拟）
-print("\n=== 信息差三类型 ===")
-types = [
-    ("① 时间差", "学术先工业后——论文发 6-18 个月后工业界才用（如注意力机制 2017→2018 工业普及）"),
-    ("② 评价差", "学术看新颖、工业看 ROI——同一成果两界评价不同"),
-    ("③ 口径差", "学术指标（准确率）vs 工业指标（延迟/成本/稳定性）——指标体系不同"),
-]
-for s in types:
-    print(f"  {s[0]}: {s[1]}")
-
-# 3) 该追什么（模拟）
-print("\n=== 该追的三件 ===")
-worth = [
-    ("① 范式级突破", "改变领域基本方法（如 Transformer 替代 RNN）——范式突破值得 all in"),
-    ("② 工业验证有效", "论文方法已被工业界大规模验证——有效性有背书"),
-    ("③ 与自身相关", "与你的领域/任务相关——相关性是追踪的前提"),
-]
-for s in worth:
-    print(f"  {s[0]}: {s[1]}")
-
-# 4) 不追什么（模拟）
-print("\n=== 不追的三件 ===")
-notworth = [
-    ("① 刷榜优化", "为指标刷分不改方法（如 0.1% 准确率提升）——刷榜不产价值"),
-    ("② 营销论文", "标题党与过度承诺（如「颠覆」「革命」）——营销掩盖实质"),
-    ("③ 与己无关", "与你的领域无关的热点——无关热点是噪声"),
-]
-for s in notworth:
-    print(f"  {s[0]}: {s[1]}")
-
-# 5) 信息差导航模拟（教学样例）
-print("\n=== 信息差导航模拟 ===")
-print("  场景: 你关注 efficient inference 领域")
-print("  ① 看时间差: 论文 2024 发的量化新方法 → 工业界 2025 才普及 → 还有 12 个月窗口")
-print("  ② 看评价差: 学术圈评价高（新颖）但工业界没验证（ROI 不明）→ 谨慎跟进")
-print("  ③ 看口径差: 论文报准确率提升 2% → 工业界要的是延迟降 20% → 口径不同价值不同")
-print("  结论: 该追（时间差窗口+相关性）但不 all in（工业未验证）——信息差导航给出决策")
-
-# 6) 与 C6 呼应
-print("\n=== 与 C6 呼应 ===")
-print("  C6 教你追前沿（信息源体系+交叉验证）")
-print("  G7 教你辨信息差（该追什么不追什么）")
-print("  追与辨结合 = 完整信息决策能力")
-
-print("\n完成！信息差三类型（时间/评价/口径）、该追三件、不追三件——信息差是导航仪。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 信息差定位 ===
-  学术界: 追求新颖与发表——论文导向，追 SOTA 冲顶会
-  工业界: 追求落地与 ROI——产品导向，追稳定与成本
-  信息差: 两界节奏差 6-18 个月——差里藏机会也藏陷阱
-
-=== 信息差三类型 ===
-  ① 时间差: 学术先工业后——论文发 6-18 个月后工业界才用（如注意力机制 2017→2018 工业普及）
-  ② 评价差: 学术看新颖、工业看 ROI——同一成果两界评价不同
-  ③ 口径差: 学术指标（准确率）vs 工业指标（延迟/成本/稳定性）——指标体系不同
-
-=== 该追的三件 ===
-  ① 范式级突破: 改变领域基本方法（如 Transformer 替代 RNN）——范式突破值得 all in
-  ② 工业验证有效: 论文方法已被工业界大规模验证——有效性有背书
-  ③ 与自身相关: 与你的领域/任务相关——相关性是追踪的前提
-
-=== 不追的三件 ===
-  ① 刷榜优化: 为指标刷分不改方法（如 0.1% 准确率提升）——刷榜不产价值
-  ② 营销论文: 标题党与过度承诺（如「颠覆」「革命」）——营销掩盖实质
-  ③ 与己无关: 与你的领域无关的热点——无关热点是噪声
-
-=== 信息差导航模拟 ===
-  场景: 你关注 efficient inference 领域
-  ① 看时间差: 论文 2024 发的量化新方法 → 工业界 2025 才普及 → 还有 12 个月窗口
-  ② 看评价差: 学术圈评价高（新颖）但工业界没验证（ROI 不明）→ 谨慎跟进
-  ③ 看口径差: 论文报准确率提升 2% → 工业界要的是延迟降 20% → 口径不同价值不同
-  结论: 该追（时间差窗口+相关性）但不 all in（工业未验证）——信息差导航给出决策
-
-=== 与 C6 呼应 ===
-  C6 教你追前沿（信息源体系+交叉验证）
-  G7 教你辨信息差（该追什么不追什么）
-  追与辨结合 = 完整信息决策能力
-
-完成！信息差三类型（时间/评价/口径）、该追三件、不追三件——信息差是导航仪。</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/academia-industry-information-gap/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A navigation simulation diagram: an efficient-inference case walks three questions (window/endorsement/translation), exit labeled decision.</p><code>Navigation simulation: walk three questions — how long window, verified?, metric conversion; decision emerges naturally.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -348,12 +259,12 @@ print("\n完成！信息差三类型（时间/评价/口径）、该追三件、
 <div class="mis-no"><b>× All hotspot papers must be followed — missing them means falling behind.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Three avoids are guardrails: leaderboard gaming has no value, marketing papers mask substance, irrelevant hotspots are noise. Filter hotspots through three filters (paradigm breakthrough, industry verification, self-relevance) — only filtered following is effective.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>信息差三类型：时间差（6-18 个月窗口）、评价差（新颖 vs ROI）、口径差（学术指标 vs 工业指标）。</li><li>该追三件：范式级突破、工业验证有效、与自身相关——三过滤器。</li><li>不追三件：刷榜优化、营销论文、无关热点——三护栏。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know three information-gap types: time gap (academia first, industry 6-18 months later), evaluation gap (academia values novelty, industry values ROI), caliber gap (academic metrics versus industrial metrics) — the gap hides both opportunity and traps.</li><li>follow three: paradigm-level breakthrough (changing basic methods), industry-verified effectiveness (large-scale endorsement), self-relevance (tracking premise) — three are the tracking filter.</li><li>avoid three: leaderboard gaming (no value), marketing papers (masking substance), irrelevant hotspots (noise) — three avoids are the tracking guardrails.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="G6">Lesson: G6 Frontier Survey Writing</a></li><li><a href="C6">Lesson: C6 Tracking the Frontier</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g7-gap" rel="noopener">Information-gap navigation consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/terms/citations" rel="noopener">Citations and traceability</a><small>Specul · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g7-gap" rel="noopener">Information-gap navigation consensus</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/terms/citations" rel="noopener">Citations and traceability</a><small>Specul · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/frontier-survey-writing/"><span>← Previous lesson</span><b>前沿综述写法：把 50 篇读成 1 篇</b></a>
-<a class="next" href="/en/course/research-taste-what-problems-are-worth-doing/"><span>Next lesson →</span><b>研究品味：什么问题值得做</b></a>
+<a href="/en/course/frontier-survey-writing/"><span>← Previous lesson</span><b>Frontier Survey Writing: Reading 50 Papers into 1</b></a>
+<a class="next" href="/en/course/research-taste-what-problems-are-worth-doing/"><span>Next lesson →</span><b>Research Taste: What Problems Are Worth Doing</b></a>
 </div>
 </article>
 <aside class="rail">

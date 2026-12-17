@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>JSON and config: moving parameters out of your code |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/json-and-config/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,61 +226,13 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> Parsing and nesting: reading one layer deeper</h2></header>
 <div class="ch-body"><p>Parsing means turning a JSON string back into data your program can use. Python's json library works in two directions: loads turns a string into a dict or a list, and dump does the reverse. Once parsed, JSON's nesting becomes Python's nesting: objects become dicts, arrays become lists, and you reach in layer by layer following the address. The code below parses a combined “request plus response” sample and practices three actions: getting a top-level field, getting a field inside a list, and computing a sum. Note that .get is the safe way to extract: if the key exists it returns the value, otherwise it uses a default instead of raising an error — this is how optional config parameters are read, because a missing key in someone else's config is perfectly normal.</p><p>Reading nesting has a rhythm: first see what the outermost braces hold, then decide which drawer to open. When reading someone else's sample, do not expect to understand everything at once — find the one field you care about, write its address chain, run it, and if it works, that is enough. Read the remaining fields only when you need them; that is far faster than grinding from start to finish. Action: add a new field language to the text in the code, set its value to a Chinese word of your choice, write the matching retrieval line, and run to verify. Do that independently and you have mastered JSON's most common daily operation.</p><p>Let us fill in the type mapping while we are here; it is very useful for reading errors: JSON strings become Python strings, numbers become integers or floats, true and false become True and False, null becomes None, objects become dicts, and arrays become lists. When you meet an error about concatenating a number as a string, nine times out of ten the type did not match; conversely, when writing a parsed number back into text, remember to convert the type first. One mantra: after parsing, check the type before doing operations. Action: run type() on the tokens field inside data and take a look — after that single glance, types will never fool you again.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import json
-
-text = """{
-  "model": "某个模型",
-  "messages": [
-    {"role": "user", "content": "token 是什么？"}
-  ],
-  "usage": {"prompt_tokens": 12, "completion_tokens": 35}
-}"""
-data = json.loads(text)
-print("模型:", data["model"])
-print("第一条消息:", data["messages"][0]["content"])
-total = data["usage"]["prompt_tokens"] + data["usage"]["completion_tokens"]
-print("tokens 合计:", total)
-print("温度没设，用默认 0.7:", data.get("temperature", 0.7))</code></pre><div class="code-expected"><b>Expected output</b><code>模型: 某个模型
-第一条消息: token 是什么？
-tokens 合计: 47
-温度没设，用默认 0.7: 0.7</code></div><div class="code-note">Verified locally on Python 3; the sample imitates the request and response shape of common interfaces, and 12, 35, and 47 are example numbers.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>The mascot opens nested filing cabinets and pulls a small label reading “first message” from the second drawer; a note on the cabinet door reads “.get with a default.”</p><code>loads: string → dict/list; extract layer by layer along the address chain</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☕</span> Config-driven: moving parameters out of code</h2></header>
-<div class="ch-body"><p>Now a very practical skill: moving “parameters that might change” out of code and into a config file. What belongs in config? Model name, system prompt, maximum length, temperature — the things that change every time you tune. There are three benefits: changing behavior means editing config instead of code, so the code stays stable; every change leaves a trace, so a bad edit can be reverted; and colleagues who do not program can still edit the config. This is the first step of “config-driven” design, and many AI tools' config files work exactly this way. In the code below, a small script reads three parameters from a config string, and a function assembles a reply using them — in a real project you would replace the assembly with an API call; the skeleton stays the same. If you like, save this snippet to a file, genuinely change the config once, and rerun — the surest test of config-driven code is changing it and watching.</p><p>Note the boundary between config and code: things that “describe intent” go in config; things that “decide logic” stay in code. For example, “what role the model plays” is config; “what to do when a request fails” is code. Mix them and the config grows bloated while the code grows untrustworthy. The site has a guide on versioning prompts — prompt text is exactly the most typical config content, and it deserves version control together with the config. Action: change the system_prompt in the config to “You are a translator,” run it, and watch the output follow — feel the change-once, apply-everywhere property. That feeling is the whole point of config-driven design.</p><p>You might ask: writing config in JSON feels verbose — can't a simpler format be used? Yes. Real projects often write configs in YAML or TOML, which are more pleasant for humans, but everything ultimately converts to the same “dict”; only the parsing library differs. This lesson chose JSON because it is the format with the highest screen time in the AI world — once learned, switching formats means swapping one parsing function. The judgment mantra: a config must be both comfortable for humans and stable for machines; when the two conflict, prefer the format your toolchain already knows, and do not invent your own format just to look cool.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import json
-
-config_text = """{
-  "system_prompt": "你是一个简洁的助手。",
-  "model": "某个模型",
-  "max_tokens": 256
-}"""
-config = json.loads(config_text)
-
-def ask(question):
-    # 真实项目里这一行会换成 API 调用，这里只做演示打印
-    return "[" + config["model"] + "] 收到: " + question
-
-print("系统提示:", config["system_prompt"])
-print("长度上限:", config["max_tokens"])
-print(ask("token 是什么？"))</code></pre><div class="code-expected"><b>Expected output</b><code>系统提示: 你是一个简洁的助手。
-长度上限: 256
-[某个模型] 收到: token 是什么？</code></div><div class="code-note">Verified locally on Python 3; in a real project ask would be replaced by a real API call — this snippet only demonstrates the config-driven shape.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/json-and-config/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; in a real project ask would be replaced by a real API call — this snippet only demonstrates the config-driven shape.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A control panel with three knobs — model name, system prompt, length limit; the mascot turns a knob and the machine on the other side changes its reply; a small book beside it reads “version log.”</p><code>Config file = parameter panel; tune without editing code</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚠</span> JSON is not a Python dict: common pitfalls</h2></header>
 <div class="ch-body"><p>JSON and Python dicts look like twins, but their rules differ, and stepping on a difference causes errors. The three most common pitfalls: first, JSON allows no comments — anything after a hash or double slash breaks parsing; second, JSON allows no trailing comma — a comma after the last element is an error; third, strings must use double quotes — single-quoted strings are rejected. The code below deliberately writes a JSON with a trailing comma and catches the error to print it: the message tells you the line and column of the problem. Learning to read this message is far more useful than memorizing rules — rules get forgotten, but the ability to read errors stays with you. One common misconception to clear up as well: JSON's null becomes Python's None, but it is written null rather than None — spelling and case are fixed by the rules.</p><p>One more pitfall lives on the Python side: numbers parsed by loads become Python numbers, not strings — concatenating a number as if it were a string raises an error, so convert the type first. When writing config files by hand, the most reliable check is to run a parse right after writing: if it parses, the format is fine; if not, fix what the error's line and column point to. Action: deliberately delete one quote from the config, run it, read the error message, then restore it — this break-it-and-fix-it drill is the fastest way to get fluent with error messages, and it is your daily routine for debugging other people's configs later.</p><p>One more pitfall worth adding: encoding. If the config file itself is saved with the wrong encoding, all the Chinese inside turns into mojibake, and the parse error points to a place you cannot understand. The fix is the same as for text files: save as UTF-8 when writing, and state utf-8 when reading. Those two rules plus the “three bans” cover ninety percent of config accidents in daily life. The remaining ten percent are rare cases like byte-order marks and mixed encodings; when you meet them, use the same old method — read the error's line and column to locate the problem, then decide how to fix it. Read the error first, fix second; that order never changes.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import json
-
-bad = '{"name": "小规", "level": 3,}'
-try:
-    json.loads(bad)
-except json.JSONDecodeError as e:
-    print("解析失败:", e.msg)
-    print("位置: 第", e.lineno, "行 第", e.colno, "列")</code></pre><div class="code-expected"><b>Expected output</b><code>解析失败: Illegal trailing comma before end of object
-位置: 第 1 行 第 26 列</code></div><div class="code-note">Verified locally on Python 3; error wording varies slightly across Python versions — defer to the current mainstream version, though the line and column information is always useful.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/json-and-config/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; error wording varies slightly across Python versions — defer to the current mainstream version, though the line and column information is always useful.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A “counterfeit inspection desk”: three fake JSONs — one with a comment, one with a trailing comma, one with single quotes — are each stamped down by the machine, which spits out an error slip with line and column numbers.</p><code>Three bans: no comments | no trailing commas | strings need double quotes</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -299,12 +251,12 @@ Next: environments and dependencies</code></div>
 <div class="mis-no"><b>× When JSON fails to parse, the model or the interface must be at fault.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Most parse failures are format issues: a stray comma in a hand-written config, a missing quote, or a response that is not JSON at all but an error page. Run the parse locally first, read the line and column, and rule out formatting before suspecting the other end.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>JSON 是机器的通用语：规则极简、可嵌套、自描述，请求、响应、配置文件都用它。</li><li>loads 把字符串解析成字典和列表，按地址链逐层取值，.get 安全地读可选参数。</li><li>参数搬进配置文件，脚本就变成带旋钮的仪器：改配置不改代码，变更留痕。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the role JSON plays in API requests, responses, and config files.</li><li>Parse nested JSON with loads and extract values layer by layer along the address chain.</li><li>Write a config-driven script: parameters in config, logic stays in code.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E7%B3%BB%E7%BB%9F%E6%8F%90%E7%A4%BA%E6%80%8E%E4%B9%88%E8%AE%BE%E8%AE%A1/">Guide: How to design a system prompt</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E8%AE%A9AI%E6%8C%89%E6%A0%BC%E5%BC%8F%E8%BE%93%E5%87%BA/">Guide: How to make AI output in a fixed format</a></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/">Term: Structured output</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://datatracker.ietf.org/doc/html/rfc8259" rel="noopener">RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format</a><small>IETF · Official docs</small></li><li><a href="https://docs.python.org/zh-cn/3/library/json.html" rel="noopener">Python standard library: the json module</a><small>Python Software Foundation · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/" rel="noopener">Site term: Structured output</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://datatracker.ietf.org/doc/html/rfc8259" rel="noopener">RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format</a><small>IETF · Official docs</small></li><li><a href="https://docs.python.org/zh-cn/3/library/json.html" rel="noopener">Python standard library: the json module</a><small>Python Software Foundation · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/" rel="noopener">Site term: Structured output</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/call-your-first-api/"><span>← Previous lesson</span><b>调 API：让你的脚本第一次开口问模型</b></a>
-<a class="next" href="/en/course/env-and-dependencies/"><span>Next lesson →</span><b>环境与依赖：让脚本在任何电脑上都能跑</b></a>
+<a href="/en/course/call-your-first-api/"><span>← Previous lesson</span><b>Calling an API: your script asks the model for the first time</b></a>
+<a class="next" href="/en/course/env-and-dependencies/"><span>Next lesson →</span><b>Environments and dependencies: making your scripts run on any computer</b></a>
 </div>
 </article>
 <aside class="rail">

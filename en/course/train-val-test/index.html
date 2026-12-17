@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Three sets of data: train, validation, and test — don't…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/train-val-test/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,76 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☕</span> Hands-on: split a dataset, then check for leakage</h2></header>
 <div class="ch-body"><p>First, the structure of the code. Building the data: one hundred twenty 'reviews' — twelve subjects, each with five positive and five negative comments, ten per subject; then six duplicate records are deliberately mixed in, simulating the same content being collected twice through two channels — the fuse for the accident in the next section. Splitting: shuffle with a fixed random seed, then cut into train, validation, and test in a six-to-two-to-two ratio. Leakage check: does any sentence in the test set also appear in the training set? Finally, the 'memorization model' takes the exam: a model that only recites the training set's answers and, for anything unseen, guesses the most frequent category in the training set. It is not real learning; it is a clean ruler: whatever score it gets depends entirely on how many questions on the paper it has 'seen.'</p><p>Why a memorization model instead of a real one? Because it is the cleanest mirror: it has no ability to generalize at all, so any score above the 'guess the majority class' baseline comes entirely from 'having seen that question.' If even it scores high on the test set, the only explanation is a problem with the data — there is no second one. This is also a good debugging habit: when a score looks anomalous, suspect the paper before the student — a contaminated exam makes any 'student' look excellent. The code also performs a control action: after deduplication it re-splits and lets the same model take the exam again; the gap between the two scores is the entire dividend of leakage. Action: run the code, note the three lines of numbers, and find the two leaked sentences.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import random
-from collections import Counter
-
-random.seed(7)
-
-subjects = ['手机', '耳机', '平板', '手表', '音箱', '键盘',
-            '鼠标', '屏幕', '路由器', '相机', '游戏机', '台灯']
-good_comments = ['流畅', '划算', '好用', '续航久', '做工好']
-bad_comments = ['卡顿', '发热', '太贵', '太复杂', '一周就坏']
-
-records = []
-for s in subjects:
-    for c in good_comments:
-        records.append((f'{s}{c}', '好评'))
-    for c in bad_comments:
-        records.append((f'{s}{c}', '差评'))
-
-dup_idx = random.sample(range(len(records)), 6)
-data = records + [records[i] for i in dup_idx]
-random.shuffle(data)
-
-n = len(data)
-n_train = int(n * 0.6)
-n_val = n - n_train - 25
-train = data[:n_train]
-val = data[n_train:n_train + n_val]
-test = data[n_train + n_val:]
-print(f'共 {n} 条 -&gt; 训练 {len(train)} / 验证 {len(val)} / 测试 {len(test)}')
-
-train_set = {text for text, _ in train}
-leaked = [(text, label) for text, label in test if text in train_set]
-print(f'测试集里与训练集同句的记录: {len(leaked)} 条')
-if leaked:
-    print('例子:', leaked[0][0])
-
-majority = Counter(label for _, label in train).most_common(1)[0][0]
-
-def memorize_predict(text):
-    for t2, label in train:
-        if t2 == text:
-            return label
-    return majority
-
-hits = sum(1 for text, label in test if memorize_predict(text) == label)
-print(f'兜底类别: {majority}；死记硬背模型测试准确率（含泄漏）: {hits}/{len(test)} = {hits / len(test):.1%}')
-
-seen = set()
-dedup = []
-for text, label in data:
-    if text not in seen:
-        seen.add(text)
-        dedup.append((text, label))
-random.seed(7)
-random.shuffle(dedup)
-train2 = dedup[:72]
-test2 = dedup[96:]
-majority2 = Counter(label for _, label in train2).most_common(1)[0][0]
-
-def memorize_predict2(text):
-    for t2, label in train2:
-        if t2 == text:
-            return label
-    return majority2
-
-hits2 = sum(1 for text, label in test2 if memorize_predict2(text) == label)
-print(f'去重后重切: 训练 {len(train2)} / 测试 {len(test2)}；死记硬背模型测试准确率: {hits2}/{len(test2)} = {hits2 / len(test2):.1%}')</code></pre><div class="code-expected"><b>Expected output</b><code>共 126 条 -&gt; 训练 75 / 验证 26 / 测试 25
-测试集里与训练集同句的记录: 2 条
-例子: 手机一周就坏
-兜底类别: 好评；死记硬背模型测试准确率（含泄漏）: 14/25 = 56.0%
-去重后重切: 训练 72 / 测试 24；死记硬背模型测试准确率: 11/24 = 45.8%</code></div><div class="code-note">Environment: Python 3.14, standard library only; random seed 7, output reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/train-val-test/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Environment: Python 3.14, standard library only; random seed 7, output reproducible.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A machine shuffles one hundred twenty-six review cards and splits them into three stacks; a student who only recites answers walks toward the test stack, and two cards have already slipped into his pocket.</p><code>Split 60/20/20 | Leakage check: test sentences also in train | The memorization model takes the exam</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -328,12 +259,12 @@ print(f'去重后重切: 训练 {len(train2)} / 测试 {len(test2)}；死记硬�
 <div class="mis-no"><b>× Leakage only happens when someone deliberately cheats.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Most leakage is unintentional process accident — duplicate collection, time order, preprocessing order; prevention relies on fixed process, not individual caution.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>数据切成三份各答一问：训练集学规律，验证集挑配置，测试集做最终报告。</li><li>测试集只能开封一次；本课的重复记录把死记硬背模型的分数从四十五点八虚高到五十六点零。</li><li>防泄漏靠流程：先去重再切分，按时间切，预处理参数只在训练集上计算。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State which question each of the three data sets — train, validation, test — answers.</li><li>Run the splitting script and report the sizes of the three splits and the leakage-check result.</li><li>Explain how duplicate records inflated the memorization model's score.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E6%90%AD%E4%B8%80%E6%9D%A1%E6%9C%80%E5%B0%8F%E8%AF%84%E6%B5%8B%E6%B5%81%E7%A8%8B/">Guide: how to build a minimal evaluation pipeline</a></li><li><a href="https://learn.specul.com/en/term/%E6%B3%9B%E5%8C%96/">Term: generalization</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" rel="noopener">scikit-learn official documentation: train_test_split (data splitting utility)</a><small>scikit-learn 开发者 · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E9%9B%86%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86/" rel="noopener">Site term: training and test sets</a><small>Specul Learn · 站点词条</small></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%B1%A1%E6%9F%93/" rel="noopener">Site term: data contamination</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" rel="noopener">scikit-learn official documentation: train_test_split (data splitting utility)</a><small>scikit-learn developers · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E9%9B%86%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86/" rel="noopener">Site term: training and test sets</a><small>Specul Learn · Glossary entry</small></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%B1%A1%E6%9F%93/" rel="noopener">Site term: data contamination</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/what-is-machine-learning/"><span>← Previous lesson</span><b>机器学习是什么——从手写规则到从数据里学</b></a>
-<a class="next" href="/en/course/overfitting-and-generalization/"><span>Next lesson →</span><b>过拟合与泛化：背题的学生考不好</b></a>
+<a href="/en/course/what-is-machine-learning/"><span>← Previous lesson</span><b>What is machine learning — from hand-written rules to learning from data</b></a>
+<a class="next" href="/en/course/overfitting-and-generalization/"><span>Next lesson →</span><b>Overfitting and generalization: the student who memorizes fails the exam</b></a>
 </div>
 </article>
 <aside class="rail">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Tokenizer design: implementing BPE by hand | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/tokenizer-design/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,95 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">✏</span> Hands-on: build a BPE by hand</h2></header>
 <div class="ch-body"><p>The code below is the hand-built BPE: pure Python, zero dependencies. The corpus is eight toy sentences. The script first runs BPE to completion and prints the merge rules in order of occurrence: the eight sentences contain twenty-eight distinct single characters, and after eleven merges the vocabulary grows to thirty-nine entries. Then the test sentence is split with the learned rules: ten characters compress into four tokens, with the two long phrases each becoming a single entry. Finally, check the round trip: paste the tokens back together and they match the original sentence exactly — tokenization must never lose information; that is the bottom line every tokenizer has to meet. Ask yourself why the script checks the round trip: if tokenization lost a single character, the model could never read that sentence; the round-trip check is tokenization's seatbelt.</p><p>The last part of the script compares vocabulary sizes: it splits the test sentence using zero, three, six, and one hundred merges, then computes the ratio of tokens to characters. The ratio falls from 1.0 to 0.4 — bigger vocabulary, shorter sequences. But note that at three merges the ratio is still 1.0, because none of the first three rules appears in the test sentence at all; all of them were wasted. Merges only pay off when they hit the text you actually use. That is lesson one of vocabulary design: a bigger vocabulary is not automatically better — it has to match your text. Your action here: run the script, replace the test sentence with one of your own, and see which merges get hit and which are wasted. If most of your sentence gets no hits, that is a signal: this vocabulary does not match your text domain.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># l402_bpe.py —— 手搓 BPE：统计、合并、切词、词表大小对比
-corpus = [
-    '机器学习很有趣',
-    '深度学习很有趣',
-    '机器会学习',
-    '我也喜欢学习',
-    '神经网络学习很快',
-    '机器学习改变世界',
-    '神经网络改变世界',
-    '机器也能理解语言',
-]
-
-def merge_word(w, a, b):
-    out, i = [], 0
-    while i &lt; len(w):
-        if i &lt; len(w) - 1 and w[i] == a and w[i + 1] == b:
-            out.append(a + b)
-            i += 2
-        else:
-            out.append(w[i])
-            i += 1
-    return out
-
-def train_bpe(corpus, num_merges):
-    words = [list(s) for s in corpus]
-    merges = []
-    for _ in range(num_merges):
-        counts = {}
-        for w in words:
-            for i in range(len(w) - 1):
-                p = (w[i], w[i + 1])
-                counts[p] = counts.get(p, 0) + 1
-        if not counts:
-            break
-        best = max(counts, key=counts.get)
-        if counts[best] &lt; 2:
-            break
-        a, b = best
-        merges.append((a, b, counts[best]))
-        words = [merge_word(w, a, b) for w in words]
-    vocab = set(ch for s in corpus for ch in s)
-    for a, b, _ in merges:
-        vocab.add(a + b)
-    return merges, vocab
-
-def encode(text, merges):
-    tokens = list(text)
-    for a, b, _ in merges:
-        tokens = merge_word(tokens, a, b)
-    return tokens
-
-merges, vocab = train_bpe(corpus, 100)
-print('合并规则（按发生顺序）:')
-for a, b, c in merges:
-    print(' ', a, '+', b, 'x', c, '-&gt;', a + b)
-base_chars = set(ch for s in corpus for ch in s)
-print('初始单字', len(base_chars), '个，最终词表', len(vocab), '个')
-
-test = '神经网络也能改变世界'
-toks = encode(test, merges)
-print('测试句按字切:', len(list(test)), '个单元')
-print('测试句按 BPE 切:', toks)
-print('还原检查:', ''.join(toks) == test)
-
-print('词表大小对比（测试句 token 数 / 字符数）:')
-for m in [0, 3, 6, 100]:
-    ms, _ = train_bpe(corpus, m)
-    t = encode(test, ms)
-    print('  合并次数', m, ':', len(t), '/', len(test), '=', round(len(t) / len(test), 2))</code></pre><div class="code-expected"><b>Expected output</b><code>合并规则（按发生顺序）:
-  学 + 习 x 6 -&gt; 学习
-  机 + 器 x 4 -&gt; 机器
-  学习 + 很 x 3 -&gt; 学习很
-  学习很 + 有 x 2 -&gt; 学习很有
-  学习很有 + 趣 x 2 -&gt; 学习很有趣
-  神 + 经 x 2 -&gt; 神经
-  神经 + 网 x 2 -&gt; 神经网
-  神经网 + 络 x 2 -&gt; 神经网络
-  改 + 变 x 2 -&gt; 改变
-  改变 + 世 x 2 -&gt; 改变世
-  改变世 + 界 x 2 -&gt; 改变世界
-初始单字 28 个，最终词表 39 个
-测试句按字切: 10 个单元
-测试句按 BPE 切: ['神经网络', '也', '能', '改变世界']
-还原检查: True
-词表大小对比（测试句 token 数 / 字符数）:
-  合并次数 0 : 10 / 10 = 1.0
-  合并次数 3 : 10 / 10 = 1.0
-  合并次数 6 : 9 / 10 = 0.9
-  合并次数 100 : 4 / 10 = 0.4</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/tokenizer-design/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Eight short sentences move along a conveyor, merged into ever-longer blocks, while the vocabulary counter on the right keeps rising</p><code>28 characters → 11 merges → vocabulary 39; test sentence: 10 characters → 4 tokens</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -347,12 +259,12 @@ for m in [0, 3, 6, 100]:
 <div class="mis-no"><b>× The tokenizer is unrelated to training and can be swapped at any time.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The vocabulary defines the model's input and output layers. Swapping the tokenizer means changing the model's 'alphabet' — the embedding layer must be retrained.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>BPE 从最小单元出发，反复合并出现频率最高的相邻对，长出一套纯频率驱动的子词词表。</li><li>本课手搓的 BPE 用三十九个条目把十字测试句压成四个 token；词表越大序列越短，代价是参数变多与稀有碎片训练不足。</li><li>词表大小与多语言覆盖决定用模型的真实成本，读一个模型先看它的「字母表」。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain why character-level and word-level splitting both fall short, and why subwords are the compromise.</li><li>Implement BPE by hand and narrate its merge order and the reason behind it.</li><li>Explain the trade-off between vocabulary size and sequence length / the embedding layer.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/">Term: Context window</a></li><li><a href="https://learn.specul.com/en/term/%E9%A2%84%E8%AE%AD%E7%BB%83/">Term: Pretraining</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1508.07909" rel="noopener">Neural Machine Translation of Rare Words with Subword Units (Sennrich et al.)</a><small>arXiv · Paper</small></li><li><a href="https://huggingface.co/learn/nlp-course/chapter2/4" rel="noopener">Hugging Face NLP Course: Tokenizers chapter</a><small>Hugging Face · Official docs</small></li><li><a href="https://arxiv.org/abs/1910.10683" rel="noopener">Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5 paper)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/pretraining-data-engineering/"><span>← Previous lesson</span><b>预训练：数据工程</b></a>
-<a class="next" href="/en/course/pretraining-engineering/"><span>Next lesson →</span><b>预训练工程：分布式、混合精度与断点续训</b></a>
+<a href="/en/course/pretraining-data-engineering/"><span>← Previous lesson</span><b>Pretraining: data engineering</b></a>
+<a class="next" href="/en/course/pretraining-engineering/"><span>Next lesson →</span><b>Pretraining engineering: distributed training, mixed precision, and checkpoint resume</b></a>
 </div>
 </article>
 <aside class="rail">

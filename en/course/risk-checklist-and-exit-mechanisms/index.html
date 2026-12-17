@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Risk checklist and exit mechanisms: think ahead about how…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/risk-checklist-and-exit-mechanisms/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,120 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: risk scoring and exit demo</h2></header>
 <div class="ch-body"><p>Now let us see risk scoring and exit mechanisms hands-on. We simulate four risk items (model hallucination, data leakage, license violation, provider interruption), estimate probability and impact for each, compute scores (probability × impact) and sort them, seeing which risk is highest and handled first; then demo three exit ways (degradation/switching/rollback) and trigger conditions. On the demo: risk scoring is coarse-grained — probability and impact are estimates (60%, 70%), not precise values. The purpose of scoring is sorting (who to handle first), not precise calculation. Coarse-grained sorting is more practical than precise calculation. On the scoring of the demo: after sorting, the highest risk (hallucination 0.42) and the lowest risk (license 0.08) differ by 5 times — resource allocation tilts toward the highest risk. A 5-fold gap means: the investment in handling hallucination should be 5 times that of handling licenses.</p><p>Run the code and look at the results: risk score sorting — model hallucination 0.42 (probability 60% × impact 70%) is highest, data leakage 0.18, provider interruption 0.15, license violation 0.08; the highest risk is handled first. Exit ways: degradation (turn off AI functions, fall back to rules), switching (change backup provider), rollback (back to old version). Trigger conditions: error rate &gt;5%, complaints &gt;10/day, safety incidents, compliance failure. The action for this segment: run the code once, then change probability and impact to see how the sorting changes. The connection with the L5-11 hyperparameter: hyperparameters cover lr being most sensitive, risk scoring covers hallucination being highest priority — both are grasping the main contradiction. With limited resources, handle the biggest impact first. This echoes the L4-19 observability: trigger conditions rely on monitoring — error rate, complaint volume, and safety incidents must all have monitoring data. Without monitoring, trigger conditions cannot be judged and exit mechanisms are just decoration.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === L6-07 风险清单与退出机制：上之前先想好怎么下 ===
-
-# 场景：上线一个 AI 方案前，先写风险清单与退出预案
-
-# 1) 风险清单（玩具：四类风险）
-risks = [
-    ("技术风险", "模型幻觉、性能不达标、兼容性问题", "高"),
-    ("数据风险", "数据隐私泄露、数据污染、数据偏差", "高"),
-    ("合规风险", "许可违规、监管要求、行业规范", "中"),
-    ("运营风险", "成本超支、用户投诉、供应商中断", "中"),
-]
-print("=== 风险清单（四类）===")
-for name, desc, level in risks:
-    print(f"  [{name}] {desc} | 风险级: {level}")
-
-# 2) 风险评分（玩具：概率 × 影响）
-print("\n=== 风险评分（概率 × 影响）===")
-risk_items = [
-    ("模型幻觉导致错误回答", 0.6, 0.7),   # 概率 60%、影响 70%
-    ("用户数据泄露", 0.2, 0.9),            # 概率 20%、影响 90%
-    ("许可违规被诉", 0.1, 0.8),            # 概率 10%、影响 80%
-    ("供应商中断服务", 0.3, 0.5),          # 概率 30%、影响 50%
-]
-scored = []
-for name, p, impact in risk_items:
-    score = p * impact
-    scored.append((name, p, impact, score))
-scored.sort(key=lambda x: -x[3])
-for name, p, impact, score in scored:
-    print(f"  {name}: 概率 {p:.0%} × 影响 {impact:.0%} = {score:.2f}")
-print(f"  最高风险: {scored[0][0]}（{scored[0][3]:.2f}）——优先处理")
-
-# 3) 退出机制（玩具：三种退出方式）
-print("\n=== 退出机制（三种方式）===")
-exits = [
-    ("降级", "关闭 AI 功能，回退到规则/人工", "用户影响小，功能损失大"),
-    ("切换", "切换到备用模型/备用供应商", "成本增加，服务连续"),
-    ("回滚", "回到上一个稳定版本", "丢失新功能，但稳定"),
-]
-for name, desc, note in exits:
-    print(f"  [{name}] {desc} | {note}")
-
-# 4) 退出触发条件（玩具）
-print("\n=== 退出触发条件 ===")
-triggers = [
-    "错误率超过阈值（如 &gt;5%）",
-    "用户投诉激增（如 &gt;10 起/天）",
-    "安全事件发生（如数据泄露）",
-    "合规检查不通过",
-]
-for t in triggers:
-    print(f"  - {t}")
-
-# 5) 风险清单与退出预案文档结构
-print("\n=== 决策文档结构（P6 产出）===")
-doc_structure = [
-    "1. 方案概述（做什么、为什么）",
-    "2. 风险清单（四类风险 + 评分）",
-    "3. 应对措施（每个风险的处理方案）",
-    "4. 退出机制（降级/切换/回滚 + 触发条件）",
-    "5. 责任人（谁负责监控、谁负责决策）",
-]
-for s in doc_structure:
-    print(f"  {s}")
-
-# 6) 决策清单
-print("\n=== 风险与退出决策清单 ===")
-checks = [
-    "有哪些风险？——四类风险清单",
-    "哪个风险最高？——概率 × 影响评分",
-    "怎么退出？——降级/切换/回滚",
-    "什么时候退出？——触发条件明确",
-]
-for c in checks:
-    print(f"  - {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 风险清单（四类）===
-  [技术风险] 模型幻觉、性能不达标、兼容性问题 | 风险级: 高
-  [数据风险] 数据隐私泄露、数据污染、数据偏差 | 风险级: 高
-  [合规风险] 许可违规、监管要求、行业规范 | 风险级: 中
-  [运营风险] 成本超支、用户投诉、供应商中断 | 风险级: 中
-
-=== 风险评分（概率 × 影响）===
-  模型幻觉导致错误回答: 概率 60% × 影响 70% = 0.42
-  用户数据泄露: 概率 20% × 影响 90% = 0.18
-  供应商中断服务: 概率 30% × 影响 50% = 0.15
-  许可违规被诉: 概率 10% × 影响 80% = 0.08
-  最高风险: 模型幻觉导致错误回答（0.42）——优先处理
-
-=== 退出机制（三种方式）===
-  [降级] 关闭 AI 功能，回退到规则/人工 | 用户影响小，功能损失大
-  [切换] 切换到备用模型/备用供应商 | 成本增加，服务连续
-  [回滚] 回到上一个稳定版本 | 丢失新功能，但稳定
-
-=== 退出触发条件 ===
-  - 错误率超过阈值（如 &gt;5%）
-  - 用户投诉激增（如 &gt;10 起/天）
-  - 安全事件发生（如数据泄露）
-  - 合规检查不通过
-
-=== 决策文档结构（P6 产出）===
-  1. 方案概述（做什么、为什么）
-  2. 风险清单（四类风险 + 评分）
-  3. 应对措施（每个风险的处理方案）
-  4. 退出机制（降级/切换/回滚 + 触发条件）
-  5. 责任人（谁负责监控、谁负责决策）
-
-=== 风险与退出决策清单 ===
-  - 有哪些风险？——四类风险清单
-  - 哪个风险最高？——概率 × 影响评分
-  - 怎么退出？——降级/切换/回滚
-  - 什么时候退出？——触发条件明确</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/risk-checklist-and-exit-mechanisms/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A scoring table: model hallucination 0.42, data leakage 0.18, provider interruption 0.15, license violation 0.08 — sorted by score</p><code>Risk scoring: probability × impact, sort by score to set priority — the highest risk is handled first</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -372,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Exit means turning everything off — there is no middle state.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Exit has three levels: degradation (turn off AI functions, keep rules), switching (change provider, keep service), rollback (back to old version, keep stability). Choose the exit way by problem type, not turning everything off.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>四类风险清单：技术（幻觉/性能）、数据（隐私/污染/偏差）、合规（许可/监管）、运营（成本/投诉/中断）——一个都不能少。</li><li>风险评分：概率 × 影响，评分排序定优先级——最高风险优先处理；资源有限时评分决定投入。</li><li>退出机制：降级/切换/回滚三种方式 + 触发条件明确——上之前先想好怎么下，决策文档是签字依据。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>List the risk checklist: four types of risk (technical/data/compliance/operations), each with specific items.</li><li>Do risk scoring: probability × impact, sort by score to set priority — the highest risk is handled first.</li><li>Design exit mechanisms: three ways (degradation/switching/rollback) + trigger conditions — think ahead about how to get down before going up.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/AI%20%E5%AE%89%E5%85%A8/">Term: AI safety</a></li><li><a href="https://learn.specul.com/en/term/%E6%9C%8D%E5%8A%A1%E4%B8%AD%E6%96%AD%E9%A3%8E%E9%99%A9/">Term: Service interruption risk</a></li><li><a href="https://learn.specul.com/en/term/%E7%94%9F%E6%88%90%E5%BC%8F%20AI%20%E5%90%88%E8%A7%84%E4%B9%89%E5%8A%A1/">Term: Generative AI compliance obligations</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a><small>NIST · Official docs</small></li><li><a href="https://arxiv.org/abs/2101.11071" rel="noopener">Managing Extreme AI Risks in an Era of Rapid Progress</a><small>arXiv:2101.11071 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/hallucination-and-bias-defense/"><span>← Previous lesson</span><b>幻觉与偏见的工程防线</b></a>
-<a class="next" href="/en/course/writing-and-copywriting/"><span>Next lesson →</span><b>写作与文案：从草稿到定稿</b></a>
+<a href="/en/course/hallucination-and-bias-defense/"><span>← Previous lesson</span><b>Engineering defenses against hallucination and bias</b></a>
+<a class="next" href="/en/course/writing-and-copywriting/"><span>Next lesson →</span><b>Writing and copywriting: from draft to final</b></a>
 </div>
 </article>
 <aside class="rail">

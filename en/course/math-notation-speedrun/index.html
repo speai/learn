@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Math Notation Speed-Run: Paper Formulas No Longer…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/math-notation-speedrun/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,96 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Symbol Table and Three Layers</h2></header>
 <div class="ch-body"><p>Now run the notation hands-on. We simulate: the ten-symbol quick reference with examples; the three-layer dissection method (read structure, recognize symbols, speak plainly); four common discouragement points with readings (nested subscripts, mixed super-subscripts, matrix notation, conditional expectation); and the four-week learning path. On the three-layer module of the demo: the demo deliberately picks a formula that looks scary but is actually a sum-plus-gradient combination for dissection demonstration — the purpose is to tell you: scary formulas are often plain when unpacked; do not be scared by appearance.</p><p>Run the code and see the result: the symbol table, the three layers, the discouragement points, and the path. The action of this section: pick one formula from a paper you know and run the three layers — structure, symbols, plain language. On symbol-card suggestion for the hands-on part: make the ten symbols into pocket cards (front symbol, back name and example) — glance at a few during commute; a week and they are familiar. Fragment time is most efficient for symbol learning. On dissection practice suggestion for the hands-on part: pick one formula from a paper you read recently, read only the structure (what blocks) without contents first — practice block-recognition eyes. When block recognition isfamiliar, then recognize symbols.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === G3 数学 notation 速通 ===
-# 场景：论文公式不再劝退
-
-# 1) 高频符号速查表（模拟）
-print("=== 高频符号速查表 ===")
-symbols = [
-    ("∑", "求和", "∑_{i=1}^{n} x_i = x_1+x_2+...+x_n"),
-    ("∏", "求积", "∏_{i=1}^{n} x_i = x_1·x_2·...·x_n"),
-    ("∫", "积分", "∫ f(x) dx"),
-    ("∂", "偏导数", "∂L/∂w 表示 L 对 w 的偏导"),
-    ("∇", "梯度", "∇f = (∂f/∂x_1, ..., ∂f/∂x_n)"),
-    ("∈", "属于", "x ∈ S 表示 x 是集合 S 的元素"),
-    ("∀ / ∃", "任意/存在", "∀x ∃y: P(x,y) 对任意 x 存在 y 使 P 成立"),
-    ("argmin", "取最小参数", "argmin_θ L(θ) 使损失最小的 θ"),
-    ("E[·]", "期望", "E[x] = ∑ x·P(x)"),
-    ("~", "服从分布/采样", "x ~ N(0,1) 表示 x 服从标准正态"),
-]
-for sym, name, example in symbols:
-    print(f"  [{sym}] {name}：{example}")
-print("  要点：十个符号覆盖论文公式八成场景——先记符号再记公式")
-
-# 2) 公式拆解三层法模拟（模拟流程）
-print("\n=== 公式拆解三层法 ===")
-layers = [
-    ("第一层：读结构", "公式由哪些块组成（求和块/分数块/指数块）", "先认块再认块里内容"),
-    ("第二层：认符号", "每个符号什么意思（查速查表）", "符号不懂就查，别硬猜"),
-    ("第三层：说人话", "用自然语言复述公式意思", "能说人话才算懂公式"),
-]
-for name, what, tip in layers:
-    print(f"  [{name}] {what}")
-    print(f"       要点：{tip}")
-print("  要点：三层递进——认块、认符号、说人话；能复述才叫懂")
-
-# 3) 常见公式劝退点（模拟）
-print("\n=== 常见公式劝退点 ===")
-points = [
-    ("下标套下标", "x_{i,j,k} 看不懂——从外往里剥：先 k 后 j 再 i"),
-    ("上下标同现", "∑_{i=1}^{n} 与 x_i^{(t)}——上标是版本/幂、下标是索引，分开读"),
-    ("矩阵记号", "W^{(l)} 表示第 l 层的 W——上标是层号不是幂"),
-    ("条件期望", "E[y|x] 表示给定 x 下 y 的期望——竖线是「给定」"),
-]
-for name, why in points:
-    print(f"  [{name}] {why}")
-print("  要点：劝退点都有读法——剥洋葱、分上下的、认语境")
-
-# 4) notation 学习路径（模拟）
-print("\n=== notation 学习路径（四周）===")
-path = [
-    ("第一周：符号表", "每天记 2-3 个高频符号，配论文实例"),
-    ("第二周：拆解练习", "每周拆 3 个论文公式，走三层法"),
-    ("第三周：说人话", "把拆过的公式用自然语言写给同学听"),
-    ("第四周：live practice", "读一篇带公式的论文，全程不查 notation 表"),
-]
-for week, action in path:
-    print(f"  [{week}] {action}")
-print("  要点：四周路径——记符号、拆公式、说人话、live practice；不背公式背读法")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 高频符号速查表 ===
-  [∑] 求和：∑_{i=1}^{n} x_i = x_1+x_2+...+x_n
-  [∏] 求积：∏_{i=1}^{n} x_i = x_1·x_2·...·x_n
-  [∫] 积分：∫ f(x) dx
-  [∂] 偏导数：∂L/∂w 表示 L 对 w 的偏导
-  [∇] 梯度：∇f = (∂f/∂x_1, ..., ∂f/∂x_n)
-  [∈] 属于：x ∈ S 表示 x 是集合 S 的元素
-  [∀ / ∃] 任意/存在：∀x ∃y: P(x,y) 对任意 x 存在 y 使 P 成立
-  [argmin] 取最小参数：argmin_θ L(θ) 使损失最小的 θ
-  [E[·]] 期望：E[x] = ∑ x·P(x)
-  [~] 服从分布/采样：x ~ N(0,1) 表示 x 服从标准正态
-  要点：十个符号覆盖论文公式八成场景——先记符号再记公式
-
-=== 公式拆解三层法 ===
-  [第一层：读结构] 公式由哪些块组成（求和块/分数块/指数块）
-       要点：先认块再认块里内容
-  [第二层：认符号] 每个符号什么意思（查速查表）
-       要点：符号不懂就查，别硬猜
-  [第三层：说人话] 用自然语言复述公式意思
-       要点：能说人话才算懂公式
-  要点：三层递进——认块、认符号、说人话；能复述才叫懂
-
-=== 常见公式劝退点 ===
-  [下标套下标] x_{i,j,k} 看不懂——从外往里剥：先 k 后 j 再 i
-  [上下标同现] ∑_{i=1}^{n} 与 x_i^{(t)}——上标是版本/幂、下标是索引，分开读
-  [矩阵记号] W^{(l)} 表示第 l 层的 W——上标是层号不是幂
-  [条件期望] E[y|x] 表示给定 x 下 y 的期望——竖线是「给定」
-  要点：劝退点都有读法——剥洋葱、分上下的、认语境
-
-=== notation 学习路径（四周）===
-  [第一周：符号表] 每天记 2-3 个高频符号，配论文实例
-  [第二周：拆解练习] 每周拆 3 个论文公式，走三层法
-  [第三周：说人话] 把拆过的公式用自然语言写给同学听
-  [第四周：live practice] 读一篇带公式的论文，全程不查 notation 表
-  要点：四周路径——记符号、拆公式、说人话、live practice；不背公式背读法</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/math-notation-speedrun/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A three-layer diagram: formula, recognize blocks, recognize symbols, speak plainly — three workbenches.</p><code>Three layers: structure blocks, symbol table, plain restatement — restating means understood.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -348,12 +259,12 @@ print("  要点：四周路径——记符号、拆公式、说人话、live pra
 <div class="mis-no"><b>× If a formula looks scary, I cannot understand the paper.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Scary-looking formulas are usually standard notation in disguise — sum, gradient, expectation combined. Learn the ten symbols and the scary becomes routine. Confidence comes from method, not from avoiding formulas.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>十个高频符号覆盖论文公式八成——先学词汇再读句子。</li><li>三层拆解：结构、符号、人话复述——复述是理解的考试。</li><li>四周路径：记符号、拆公式、说人话、live practice——学读法不背公式。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know ten high-frequency symbols: sum, product, integral, partial derivative, gradient, membership, forall/exists, argmin, expectation, distribution — covering eight tenths of paper formulas.</li><li>Run the three-layer dissection: read structure (blocks first), recognize symbols (check the table), speak plainly (restate in natural language) — able to restate means understood.</li><li>Follow the four-week path: week one symbols, week two dissection practice, week three speak plainly, week fourlive practice without the table.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%BC%95%E7%94%A8%E4%B8%8E%E5%8F%AF%E8%BF%BD%E6%BA%AF/">Term: Citations and traceability</a></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g3-notation" rel="noopener">Math notation consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/g3-citation" rel="noopener">Citations and traceability entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g3-notation" rel="noopener">Math notation consensus</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/g3-citation" rel="noopener">Citations and traceability entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/experiment-design-and-ablation/"><span>← Previous lesson</span><b>实验设计与消融：结论可信吗</b></a>
-<a class="next" href="/en/course/experiment-records-and-repro-reports/"><span>Next lesson →</span><b>实验记录与 repro 报告：可复现文化</b></a>
+<a href="/en/course/experiment-design-and-ablation/"><span>← Previous lesson</span><b>Experiment Design and Ablation: Are Conclusions Trustworthy</b></a>
+<a class="next" href="/en/course/experiment-records-and-repro-reports/"><span>Next lesson →</span><b>Experiment Records and Repro Reports: The Culture of Reproducibility</b></a>
 </div>
 </article>
 <aside class="rail">

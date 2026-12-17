@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Linear algebra II: matrix multiplication — what's inside a…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/matrix-multiplication/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -221,39 +221,7 @@
 <section class="chapter" id="s0">
 <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">➗</span> A matrix is just a table of numbers</h2></header>
 <div class="ch-body"><p>The relationship between a matrix and a vector is direct: line up several vectors side by side (or stack them vertically) and you get a matrix — essentially a table of numbers. The grade sheet in the code below has 3 rows and 2 columns: each row is one student, each column one subject; numpy calls it a 3×2 array, and scores.shape reads (3, 2). Fetching a value uses double indices, scores[1, 1] — row 2, column 2, because indexing starts at 0. Never swap rows and columns: shape reports 'rows × columns' first, and indexing likewise goes 'row first, then column.' The link to the last lesson is equally simple: a vector is just a special matrix with a single column (or row), and a room full of vectors stacked together is a matrix.</p><p>Remembering 'a matrix is a table' is enough for now; what matters is the next step: a matrix can not only store numbers but also process them. Matrix-vector multiplication is the most fundamental kind of processing inside a model — feed one vector in, and a transformed vector comes out; the 'transformation machine' image in the next section is built on this grade-sheet foundation. Action: run the code below, read the shape, and find student B's math score; then change any score casually and run again, confirming the double-index fetch has not slipped — swapping rows and columns is the most common beginner trap in matrices.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 一张 3 行 2 列的成绩表：每行一个学生，每列一门科目
-import numpy as np
-
-scores = np.array([
-    [80.0, 90.0],   # 甲同学：语文 80、数学 90
-    [70.0, 95.0],   # 乙同学
-    [85.0, 60.0],   # 丙同学
-])
-
-print(scores)
-print("行数 × 列数 =", scores.shape)
-print("乙同学的数学成绩（第 2 行第 2 列）=", scores[1, 1])</code></pre><div class="code-expected"><b>Expected output</b><code>[[80. 90.]
- [70. 95.]
- [85. 60.]]
-行数 × 列数 = (3, 2)
-乙同学的数学成绩（第 2 行第 2 列）= 95.0</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; NumPy's default print adds one alignment space per row and shows 90.0 as 90 — formatting, not lost precision.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A 3×2 grade sheet floats in the air, student faces on row headers and subject nameplates on column headers; a finger lights up cell (1,1).</p><code>Matrix = table of numbers: shape reads (rows × cols); scores[1, 1] = row 2, column 2 (indexing starts at 0)</code></div>
-</section>
-<section class="chapter" id="s1">
-<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> Matrix times vector: a transformation machine</h2></header>
-<div class="ch-body"><p>The rule for a matrix-times-vector product is plain: each row of the matrix takes a dot product with the vector and yields one number; however many rows the matrix has, that is how many components the result vector has. In the example below, W is 2 rows by 2 columns and x has 2 components; row one [2, 0] dots with x to give 2×1+0×3=2, row two [0, 0.5] dots to give 0×1+0.5×3=1.5, and together they form the result vector [2, 1.5]. The dot product from the last lesson goes straight to work here: matrix multiplication is essentially 'a queue of dot products computed one after another.' Remember the feel: the matrix lays out its rows, the vector gets dotted; finish one component, move to the next row, until every row is used. The shape follows too: the result's length equals the number of rows, while the number of columns must equal the vector's length — this 'inner-dimension match' is the first iron rule of matrix multiplication.</p><p>Why call it a 'transformation machine'? The numbers tell the story: the original vector [1, 3] is stretched horizontally to 2 and squeezed vertically to 1.5 — the whole vector has been stretched or squashed into a new shape by the machine W. The numbers inside W decide how: the diagonal holds 2 and 0.5, so horizontal and vertical each get their own factor; swap in a matrix with nonzero off-diagonal entries and the vector also gets 'twisted,' which is shear. However it twists or stretches, a few iron rules never change: the result's length depends only on W's row count, independent of the column count; the column count only has to line up with the vector's length. Every layer inside a model does exactly this: feed in the vector that represents the text, get out a freshly processed vector, and hand it to the next layer; one layer is not enough, so layers relay until the whole model is assembled. Action: run the code first, then change W to [[1, 1], [0, 1]] keeping x unchanged, predict the result vector out loud, then run it and check — a wrong guess is fine; finding which row you got wrong is the real gain.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 矩阵 × 向量：矩阵是一台「变换机器」
-import numpy as np
-
-W = np.array([[2.0, 0.0],
-              [0.0, 0.5]])   # 横着放大 2 倍、竖着缩到一半
-
-x = np.array([1.0, 3.0])
-y = W @ x                    # 手算：2×1+0×3=2；0×1+0.5×3=1.5
-
-print("x     =", x)
-print("W @ x =", y)</code></pre><div class="code-expected"><b>Expected output</b><code>x     = [1. 3.]
-W @ x = [2.  1.5]</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the spaces between numbers in [1. 3.] are NumPy's default alignment formatting, not lost precision.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/matrix-multiplication/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the spaces between numbers in [1. 3.] are NumPy's default alignment formatting, not lost precision.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A machine labeled W: vector [1, 3] is fed in from the left and [2, 1.5] rolls out; on the panel two rows of gears stretch the horizontal and vertical directions by different factors.</p><code>W @ x: each row dots with x to produce one component; (2×2) @ (2,) = (2,) — a column-count mismatch raises an error</code></div>
 </section>
 <section class="chapter" id="s2">
@@ -264,16 +232,7 @@ W @ x = [2.  1.5]</code></div><div class="code-note">Verified locally on Python 
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✍</span> Compute one layer by hand: y = Wx + b</h2></header>
 <div class="ch-body"><p>The most common 'layer' inside a model is just a matrix-vector product plus adding a bias vector: y = Wx + b. W is called the weight matrix; it decides 'how much each input contributes to each output'; b is called the bias; it decides 'where the whole result shifts up or down.' In real models an activation function usually follows this step, giving the network a bit of ability to 'turn corners,' but we leave that for a later lesson and focus here on the matrix part of the layer. Hand-compute the example below: W is [[0.5, -0.2], [0.3, 0.8]], x is [1, 2], b is [0.1, -0.4]. First component: 0.5×1 + (-0.2)×2 + 0.1 = 0.2; second component: 0.3×1 + 0.8×2 - 0.4 = 1.5. So the result is y = [0.2, 1.5]. Cover the program's output with your hand, write these two steps on paper, then run it and compare.</p><p>numpy does all of this in a single line: y = W @ x + b — first the matrix-vector product, then b is added dimension by dimension, and the shapes never budge. When the program's output matches your hand computation to the last digit, that moment is worth savoring: what lives inside a 'neural network layer' is not mysticism but multiplication, addition, and a careful check of shapes. This is also the core rhythm for reading code later: first look at the input's shape, then ask how W transforms it, and finally check whether the output shape matches your expectation. Action: change x to [0, 1], hand-compute the two components first, then run the code to verify; if they disagree, retrace the dot product step by step to find the slip — this habit will save you a lot of time when reading other people's code later.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 动手：手算一层前向传播 y = W @ x + b
-import numpy as np
-
-W = np.array([[0.5, -0.2],
-              [0.3,  0.8]])   # 权重：2 个输入、2 个输出
-b = np.array([0.1, -0.4])     # 偏置：给每个输出微调基准
-x = np.array([1.0, 2.0])      # 输入：两个数
-
-y = W @ x + b                 # 矩阵乘向量，再逐维加偏置
-print("y =", y)</code></pre><div class="code-expected"><b>Expected output</b><code>y = [0.2 1.5]</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; matches hand computation: component one 0.5×1+(-0.2)×2+0.1=0.2, component two 0.3×1+0.8×2-0.4=1.5.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/matrix-multiplication/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; matches hand computation: component one 0.5×1+(-0.2)×2+0.1=0.2, component two 0.3×1+0.8×2-0.4=1.5.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A workstation on a production line: vector x enters, is processed by the W cutter, fine-tuned by the +b dial, and finished product y leaves; beside it a scratch sheet of hand computation matches the numbers line by line.</p><code>y = W @ x + b: W weights control 'how much each contributes,' b bias controls 'where everything shifts'; hand computation 0.2 / 1.5 = program output</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -296,12 +255,12 @@ print("y =", y)</code></pre><div class="code-expected"><b>Expected output</b><co
 <div class="mis-no"><b>× The bias b is just a small number added on the side; it does not matter much.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>b sets the baseline position of the output: without it, every layer's transformation is nailed to 'passing through the origin,' and many simple shift relationships cannot be expressed at all. Within a layer it is only a few numbers, yet it is the foundation of that layer's expressive power.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>矩阵是一张数的表格：shape 先报行再报列，双下标先找行再找列取出任意一格。</li><li>矩阵乘向量是每一行与向量点积，等于一次变换；矩阵乘矩阵是行乘列，等于变换的复合，内维必须匹配。</li><li>模型里最常见的一层是 y = Wx + b，大模型是几百层这样的叠加，参数绝大多数住在权重矩阵 W 里。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Read a matrix's shape and fetch any cell with double indices.</li><li>Compute a matrix-vector product by hand and explain its 'transformation' meaning.</li><li>Run one forward pass y = Wx + b with numpy and check it against hand computation.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/">Term: Backpropagation</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.matmul.html" rel="noopener">NumPy Docs: numpy.matmul</a><small>NumPy 项目 · Official docs</small></li><li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html" rel="noopener">NumPy Docs: NumPy absolute beginner</a><small>NumPy 项目 · Official docs</small></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need</a><small>arXiv · Paper</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.matmul.html" rel="noopener">NumPy Docs: numpy.matmul</a><small>NumPy project · Official docs</small></li><li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html" rel="noopener">NumPy Docs: NumPy absolute beginner</a><small>NumPy project · Official docs</small></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/vectors/"><span>← Previous lesson</span><b>线性代数 I：向量——相似度是怎么算出来的</b></a>
-<a class="next" href="/en/course/derivatives-and-gradients/"><span>Next lesson →</span><b>微积分 I：导数与梯度——调参数的指南针</b></a>
+<a href="/en/course/vectors/"><span>← Previous lesson</span><b>Linear algebra I: vectors — how similarity gets computed</b></a>
+<a class="next" href="/en/course/derivatives-and-gradients/"><span>Next lesson →</span><b>Calculus I: derivatives and gradients — the compass for tuning parameters</b></a>
 </div>
 </article>
 <aside class="rail">

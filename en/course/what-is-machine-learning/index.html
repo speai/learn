@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>What is machine learning — from hand-written rules to…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/what-is-machine-learning/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,89 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> The learned version: letting the computer count from the data itself</h2></header>
 <div class="ch-body"><p>The learned version's quiet revolution is this: no 'which typo becomes which word' rule is hand-written at all. Instead, two pieces of data are handed to the computer — a vocabulary and word frequencies. The vocabulary lists which words the system knows; the frequencies record how many times each word appeared in the corpus. Together they are the entire 'knowledge,' counted straight out of data. The correction procedure shrinks to one simple decision: when an unknown word arrives, compute its edit distance to every word in the vocabulary — how many single-character changes it takes to turn the typo into that word — pick the closest one, and break ties by preferring the more frequent word. Notice that not a single typo-mapping line appears anywhere: what a word should become is decided entirely by the statistics of the data. This is the smallest complete form of 'learning from data': the data supplies the pattern, the decision function uses it. It is far from real intelligence, but the direction is right — rules driven by data, starting here.</p><p>Before walking through the code, note the structure: the script has three parts. First, the vocabulary and frequencies — fifteen words with their counts, simulating statistics counted out of a corpus. Second, the hand-written dictionary: those same five rules from the previous section, kept as the control group. Third, two correction functions — the table-lookup rule-based version, and the learned version using 'edit distance plus frequency.' The program then manufactures typos for ten target words in three ways: swapping two adjacent letters, dropping a letter, or doubling a letter, mimicking the three classic typing slips. Finally both versions take the test, printing each correction and both hit rates. Two details deserve attention: the edit-distance function is the standard dynamic-programming implementation counting character changes; and the learned version only considers candidates within distance two, giving up on corrections beyond that. Action: run the code, note the two hit rates, and find the one question the learned version got wrong.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import random
-
-random.seed(2026)
-
-VOCAB_COUNTS = {
-    'the': 40, 'cat': 12, 'sat': 10, 'mat': 6, 'dog': 9,
-    'ran': 5, 'home': 8, 'love': 7, 'learn': 15, 'machine': 14,
-    'data': 18, 'model': 16, 'train': 11, 'word': 6, 'text': 7,
-}
-VOCAB = list(VOCAB_COUNTS)
-
-RULES = {
-    'teh': 'the',
-    'lern': 'learn',
-    'modle': 'model',
-    'dataa': 'data',
-    'wrod': 'word',
-}
-
-def typo(word, rng):
-    while True:
-        t = list(word)
-        op = rng.choice(['swap', 'drop', 'double'])
-        if op == 'swap' and len(t) &gt;= 2:
-            i = rng.randrange(len(t) - 1)
-            t[i], t[i + 1] = t[i + 1], t[i]
-        elif op == 'drop' and len(t) &gt;= 2:
-            del t[rng.randrange(len(t))]
-        elif op == 'double':
-            t.insert(rng.randrange(len(t) + 1), rng.choice(t))
-        else:
-            continue
-        s = ''.join(t)
-        if s != word and s not in VOCAB_COUNTS:
-            return s
-
-def dist(a, b):
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        cur = [i]
-        for j, cb in enumerate(b, 1):
-            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
-        prev = cur
-    return prev[-1]
-
-def fix_rule(w):
-    return RULES.get(w, w)
-
-def fix_learned(w, max_d=2):
-    best, best_score = w, None
-    for v in VOCAB:
-        d = dist(w, v)
-        if d &gt; max_d:
-            continue
-        score = (d, -VOCAB_COUNTS[v])
-        if best_score is None or score &lt; best_score:
-            best, best_score = v, score
-    return best
-
-test_words = ['machine', 'learn', 'model', 'data', 'train', 'the', 'cat', 'dog', 'text', 'word']
-typos = [typo(w, random) for w in test_words]
-
-rule_hits = 0
-learn_hits = 0
-for w, t in zip(test_words, typos):
-    r = fix_rule(t)
-    l = fix_learned(t)
-    rule_hits += (r == w)
-    learn_hits += (l == w)
-    print(f'{t} -&gt; 规则版: {r} | 学习版: {l} | 目标: {w}')
-print(f'规则版命中率: {rule_hits}/10')
-print(f'学习版命中率: {learn_hits}/10')</code></pre><div class="code-expected"><b>Expected output</b><code>mahcine -&gt; 规则版: mahcine | 学习版: machine | 目标: machine
-learln -&gt; 规则版: learln | 学习版: learn | 目标: learn
-modle -&gt; 规则版: model | 学习版: model | 目标: model
-dataa -&gt; 规则版: data | 学习版: data | 目标: data
-trarin -&gt; 规则版: trarin | 学习版: train | 目标: train
-hte -&gt; 规则版: hte | 学习版: the | 目标: the
-cta -&gt; 规则版: cta | 学习版: data | 目标: cat
-dgo -&gt; 规则版: dgo | 学习版: dog | 目标: dog
-tetx -&gt; 规则版: tetx | 学习版: text | 目标: text
-wod -&gt; 规则版: wod | 学习版: word | 目标: word
-规则版命中率: 2/10
-学习版命中率: 9/10</code></div><div class="code-note">Environment: Python 3.14, standard library only; typo generation depends on random seed 2026, so the output is reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/what-is-machine-learning/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Environment: Python 3.14, standard library only; typo generation depends on random seed 2026, so the output is reproducible.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A computer spreads out a fifteen-word vocabulary and counts each entry; a typo walks up, compares 'how many steps away' with every word in the list, and finally circles the closest one.</p><code>Learned version = vocabulary + frequencies (data) | Correction = closest edit distance + frequency tie-break</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -341,12 +259,12 @@ wod -&gt; 规则版: wod | 学习版: word | 目标: word
 <div class="mis-no"><b>× Only complex algorithms count as machine learning; counting word frequencies does not.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The boundary of machine learning lies in 'rules coming from data,' not in algorithmic complexity; counting frequencies is already the smallest form of learning from data, and large models are its scaled-up version.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>传统编程由人写规则、机器执行；机器学习由人给数据和答案，机器归纳出规则。</li><li>拼写纠错对比实验里，手写字典十题对二，从词频数据学出的纠正器十题对九，覆盖面的差别来自规则的产生方式。</li><li>学习版的能力与错误都来自数据：没有上下文、会被词频带偏、学不到数据之外的东西，这是理解所有模型的起点。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State the dividing line between the rule-based and learned versions in terms of where the rules come from, in your own words.</li><li>Run the spelling-correction comparison and report both versions' hit rates.</li><li>Explain why the learned version turns 'cta' into 'data' instead of 'cat'.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/">Term: unsupervised learning</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E6%90%AD%E4%B8%80%E6%9D%A1%E6%9C%80%E5%B0%8F%E8%AF%84%E6%B5%8B%E6%B5%81%E7%A8%8B/">Guide: how to build a minimal evaluation pipeline</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 1: Introduction (machine learning and learning from data)</a><small>Goodfellow、Bengio、Courville（开放获取） · 教科书级共识</small></li><li><a href="https://learn.specul.com/en/term/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" rel="noopener">Site term: machine learning</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 1: Introduction (machine learning and learning from data)</a><small>Goodfellow, Bengio & Courville (open access) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" rel="noopener">Site term: machine learning</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/why-outputs-vary/"><span>← Previous lesson</span><b>为什么同一句话两次输出不同</b></a>
-<a class="next" href="/en/course/train-val-test/"><span>Next lesson →</span><b>三份数据：训练、验证与测试——别让模型偷看答案</b></a>
+<a href="/en/course/why-outputs-vary/"><span>← Previous lesson</span><b>Why the same prompt gives different outputs</b></a>
+<a class="next" href="/en/course/train-val-test/"><span>Next lesson →</span><b>Three sets of data: train, validation, and test — don't let the model peek at the answers</b></a>
 </div>
 </article>
 <aside class="rail">

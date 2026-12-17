@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Selection: how much memory runs how large a model | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/selection-how-much-vram/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,113 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: formula and quick table</h2></header>
 <div class="ch-body"><p>Now let us see the memory formula and quick-reference table hands-on. We simulate: ① three cases of the memory formula (7B fp16 short context 18.2GB, 7B int4 short context 5.1GB, 7B int4 long context 32k 12.6GB — KV rising from 1.07 to 8.59); ② six tiers of the selection quick-reference table (8GB running 7B int4 to 80GB running 70B int8); ③ three scenario questions (model/context/concurrency); ④ a pre-purchase accounting case (budget 4000 yuan, comparing three cards). On the formula module of the demo: parameter sensitivity of the formula — KV is linearly sensitive to context length (double length, double KV), linearly sensitive to head count, and linearly sensitive to layer count. Recalculate memory before changing any of these three parameters. On the quick-table module of the demo: the can-run in the quick table is the ideal value for single concurrency and short context — actual use (long context plus concurrency) must be discounted. The table numbers are ceilings; usage must leave headroom. On the three-question module of the demo: three-question answers must be quantified — what model means a specific model and precision (not just a large model), how long context means a specific number (not just longer). Quantified answers enable calculation.</p><p>Run the code and look at the results: three formula cases (KV exploding with context), six table tiers, three questions, pre-purchase case (4060 Ti 16GB within budget). The action for this segment: run the code once, then calculate the total memory for your card and target model. On the pre-purchase case module of the demo: price fluctuation is the norm — card prices fluctuate with supply and demand (new releases drop old-card prices); prices in the pre-purchase case are examples only. The accounting method does not change; price data must be checked current. On checking current price data: price-comparison platforms show historical price curves — buying before big promotions is a common strategy; calculate the account well and wait for a good price.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === D2 选型：多大显存跑多大模型 ===
-# 场景：买前算账——显存公式与选型案例
-
-# 1) 显存公式：三件套（模拟）
-print("=== 显存公式：权重 + KV + 开销 ===")
-def vram_estimate(params_b, bits, ctx_len=4096, layers=32, kv_heads=32, head_dim=128):
-    weight_gb = params_b * bits / 8
-    # KV 缓存：层数 × 2(K+V) × kv_heads × head_dim × ctx × 字节数
-    kv_bytes = 2 if bits &gt;= 8 else 1  # KV 通常 fp16 或量化
-    kv_gb = layers * 2 * kv_heads * head_dim * ctx_len * kv_bytes / 1e9
-    overhead_gb = weight_gb * 0.15  # 框架开销约 15%
-    total = weight_gb + kv_gb + overhead_gb
-    return weight_gb, kv_gb, overhead_gb, total
-
-print("  公式：总显存 = 权重 + KV 缓存 + 框架开销（约 15%）")
-cases = [
-    (7, 16, "7B fp16 短上下文"),
-    (7, 4, "7B int4 短上下文"),
-    (7, 4, "7B int4 长上下文 32k"),
-]
-for params, bits, name in cases:
-    ctx = 32768 if "32k" in name else 4096
-    w, kv, oh, total = vram_estimate(params, bits, ctx_len=ctx)
-    print(f"  [{name}] 权重 {w:.1f} + KV {kv:.2f} + 开销 {oh:.1f} = {total:.1f} GB")
-print("  要点：长上下文的 KV 缓存能超过权重本身——选型要按上下文长度算")
-
-# 2) 选型速查表（模拟）
-print("\n=== 选型速查表：显存 → 能跑什么 ===")
-table = [
-    (8, "7B int4（3.5GB）+ 短上下文"),
-    (12, "7B int8（7GB）或 13B int4（6.5GB）"),
-    (16, "13B int4 长上下文或 7B fp16 短上下文"),
-    (24, "13B int8（13GB）或 7B fp16 长上下文"),
-    (40, "30B int4 或 70B int4 多卡"),
-    (80, "70B int8（70GB）勉强单卡"),
-]
-for gb, can in table:
-    print(f"  {gb}GB 显存：{can}")
-print("  要点：速查表是估算不是精确——精确按公式算（权重 + KV + 开销）")
-
-# 3) 场景化选型（模拟）
-print("\n=== 场景化选型三问 ===")
-questions = [
-    ("① 跑什么模型", "目标模型与精度（7B int4 还是 13B fp16）"),
-    ("② 多长上下文", "上下文长度决定 KV 缓存大小"),
-    ("③ 单人还是多人", "并发数决定批处理与显存冗余"),
-]
-for q, desc in questions:
-    print(f"  {q}：{desc}")
-print("  要点：三问定选型——模型/上下文/并发，缺一算不准")
-
-# 4) 买前算账案例（模拟）
-print("\n=== 买前算账案例 ===")
-# 案例：个人本地助手，7B-13B，8k 上下文，单人
-budget = 4000  # 元
-options = [
-    ("RTX 4060 Ti 16GB", 3800, "13B int4 可跑（6.5GB + KV）"),
-    ("RTX 4070 12GB", 4200, "7B int8 可跑、13B int4 紧"),
-    ("RTX 3090 二手 24GB", 4500, "13B int8 可跑（13GB + KV）"),
-]
-for name, price, note in options:
-    fit = "✓ 预算内" if price &lt;= budget else "✗ 超预算"
-    print(f"  [{name}] {price} 元 {fit}——{note}")
-print("  要点：预算内选显存大的——显存是跑模型的硬门槛")
-
-# 5) 选型清单（模拟）
-print("\n=== 选型清单 ===")
-checks = [
-    "① 三问定需求：模型/上下文/并发",
-    "② 公式算显存：权重 + KV + 开销（按最坏上下文）",
-    "③ 速查表粗筛：显存档位对应模型档位",
-    "④ 预算内选大显存：显存是硬门槛",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 显存公式：权重 + KV + 开销 ===
-  公式：总显存 = 权重 + KV 缓存 + 框架开销（约 15%）
-  [7B fp16 短上下文] 权重 14.0 + KV 2.15 + 开销 2.1 = 18.2 GB
-  [7B int4 短上下文] 权重 3.5 + KV 1.07 + 开销 0.5 = 5.1 GB
-  [7B int4 长上下文 32k] 权重 3.5 + KV 8.59 + 开销 0.5 = 12.6 GB
-  要点：长上下文的 KV 缓存能超过权重本身——选型要按上下文长度算
-
-=== 选型速查表：显存 → 能跑什么 ===
-  8GB 显存：7B int4（3.5GB）+ 短上下文
-  12GB 显存：7B int8（7GB）或 13B int4（6.5GB）
-  16GB 显存：13B int4 长上下文或 7B fp16 短上下文
-  24GB 显存：13B int8（13GB）或 7B fp16 长上下文
-  40GB 显存：30B int4 或 70B int4 多卡
-  80GB 显存：70B int8（70GB）勉强单卡
-  要点：速查表是估算不是精确——精确按公式算（权重 + KV + 开销）
-
-=== 场景化选型三问 ===
-  ① 跑什么模型：目标模型与精度（7B int4 还是 13B fp16）
-  ② 多长上下文：上下文长度决定 KV 缓存大小
-  ③ 单人还是多人：并发数决定批处理与显存冗余
-  要点：三问定选型——模型/上下文/并发，缺一算不准
-
-=== 买前算账案例 ===
-  [RTX 4060 Ti 16GB] 3800 元 ✓ 预算内——13B int4 可跑（6.5GB + KV）
-  [RTX 4070 12GB] 4200 元 ✗ 超预算——7B int8 可跑、13B int4 紧
-  [RTX 3090 二手 24GB] 4500 元 ✗ 超预算——13B int8 可跑（13GB + KV）
-  要点：预算内选显存大的——显存是跑模型的硬门槛
-
-=== 选型清单 ===
-  ① 三问定需求：模型/上下文/并发
-  ② 公式算显存：权重 + KV + 开销（按最坏上下文）
-  ③ 速查表粗筛：显存档位对应模型档位
-  ④ 预算内选大显存：显存是硬门槛</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/selection-how-much-vram/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: three formula cases, KV 1.07→8.59, six table tiers, pre-purchase case</p><code>Hands-on demo: memory formula plus quick table plus three questions plus pre-purchase accounting</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -365,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Calculating memory by short context suffices — long contexts can come later.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not enough. KV cache of long contexts grows linearly with length (8k to 32k grows fourfold) — a card bought by short context explodes memory when long-context needs arrive. Selection calculates by the target maximum context, leaving enough KV headroom.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>显存公式：总显存 = 权重（参数量 × 字节数）+ KV 缓存（随上下文线性涨，长上下文能超权重）+ 框架开销（约 15%）——按最大上下文算。</li><li>速查表六档：8GB 跑 7B int4、12GB 跑 7B int8/13B int4、16GB 跑 13B int4 长上下文、24GB 跑 13B int8、40GB 跑 30B int4、80GB 跑 70B int8——粗筛用表精算用公式。</li><li>三问定需求：跑什么模型、多长上下文、单人还是多人；买卡铁律：预算内显存最大化——显存是硬门槛。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Calculate the memory formula: total memory equals weights (parameter count times bytes) plus KV cache (grows with context length) plus framework overhead (about 15%) — calculate long contexts by worst case.</li><li>Use the quick-reference table: 8GB runs 7B int4, 16GB runs 13B int4 long context, 24GB runs 13B int8, 80GB runs 70B int8 — six tiers; rough screening by table, precise calculation by formula.</li><li>Ask three scenario questions: what model, how long context, single or multi-user — three questions set requirements; choose larger memory within budget (memory is the hard threshold).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%98%BE%E5%AD%98/">Term: VRAM</a></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV cache</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/">Term: Context window</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" rel="noopener">NVIDIA graphics card specification pages</a><small>NVIDIA · Official docs</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">Term: KV cache</a><small>Specul · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" rel="noopener">NVIDIA graphics card specification pages</a><small>NVIDIA · Official docs</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">Term: KV cache</a><small>Specul · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/hardware-map/"><span>← Previous lesson</span><b>硬件地图：GPU、CPU、NPU、显存与带宽</b></a>
-<a class="next" href="/en/course/quantization-formats-in-depth/"><span>Next lesson →</span><b>量化格式全解：GGUF、AWQ、GPTQ 与 FP8</b></a>
+<a href="/en/course/hardware-map/"><span>← Previous lesson</span><b>Hardware map: GPU, CPU, NPU, memory, and bandwidth</b></a>
+<a class="next" href="/en/course/quantization-formats-in-depth/"><span>Next lesson →</span><b>Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8</b></a>
 </div>
 </article>
 <aside class="rail">

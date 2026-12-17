@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Alignment in practice: SFT, RLHF, and GRPO | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/alignment-in-practice/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,94 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: three-stage data</h2></header>
 <div class="ch-body"><p>Now let us see three-stage data hands-on. We simulate: ① an overview of the three alignment stages (SFT teaches format/RLHF teaches preferences/GRPO teaches reasoning); ② the SFT data form (instruction plus demonstration-answer pair: translation instruction → English answer); ③ RLHF preference pairs (question plus chosen/rejected: benefits of photosynthesis — a specific scientific answer chosen, empty words rejected); ④ GRPO in-group comparison (rewards of 4 answers to the same question [0.8, 0.2, 0.6, 0.4], group mean 0.50, advantages [0.3, -0.3, 0.1, -0.1]). On the three-stage module of the demo: the three stages are not all mandatory — simple tasks suffice with SFT (customer service scripts), preference tasks add RLHF/DPO, only reasoning tasks need GRPO. Choose stages by task, not deploying the full stack. On the SFT module of the demo: the number of demonstration-answer pairs matches task width — narrow tasks (single-domain Q&amp;A) a few hundred suffice, wide tasks (multi-domain assistants) need tens of thousands. Data volume is set by task width. On the RLHF module of the demo: the number of preference pairs matches task complexity — simple preference tasks (tone good or bad) a few hundred pairs suffice, complex preference tasks (usefulness-safety balance) need a few thousand pairs. Data volume is set by complexity.</p><p>Run the code and look at the results: three-stage overview, SFT instruction-answer pair, RLHF preference pair, GRPO in-group advantages (positive above mean, negative below). The action for this segment: run the code once, then change your reward scores to see how the in-group advantages change. On the GRPO module of the demo: the group size is a hyperparameter — 4 answers per group is a common value; groups too large are compute-expensive, groups too small make the baseline unstable. Group size is balanced between compute and stability. On the group-size balance: math reasoning commonly uses 8-16 (large groups stabilize the baseline), general dialogue commonly uses 4-8 (small groups save compute). Group size is taken by task type.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === C2 对齐实战：SFT/RLHF/GRPO ===
-# 场景：模型怎么变得听话——三阶段对齐
-
-# 1) 对齐三阶段：SFT → RLHF → GRPO（模拟）
-print("=== 对齐三阶段 ===")
-stages = [
-    ("SFT 监督微调", "人工示范答案", "教格式：按指令回答", "几千条示范数据"),
-    ("RLHF 人类反馈强化学习", "人类偏好排序", "教偏好：回答更符合人意", "奖励模型 + PPO"),
-    ("GRPO 组相对策略优化", "组内互相比较", "教推理：省价值网络", "同题一组回答比优劣"),
-]
-for name, data, goal, tech in stages:
-    print(f"  [{name}] 数据：{data}｜目标：{goal}｜技术：{tech}")
-print("  要点：三阶段递进——先教格式、再教偏好、后教推理")
-
-# 2) SFT 数据格式（模拟）
-print("\n=== SFT：示范数据长什么样 ===")
-sft_sample = {
-    "instruction": "把下面这句话翻译成英文：今天天气很好。",
-    "output": "The weather is nice today.",
-}
-print(f"  指令：{sft_sample['instruction']}")
-print(f"  示范答案：{sft_sample['output']}")
-print("  要点：SFT 数据 = 指令 + 示范答案对——模型学「按指令给答案」")
-
-# 3) RLHF 偏好对（模拟）
-print("\n=== RLHF：偏好对长什么样 ===")
-pref_pair = {
-    "question": "介绍一下光合作用的好处。",
-    "chosen": "光合作用把二氧化碳和水转化为有机物和氧气，是地球生命的基础。",
-    "rejected": "光合作用很好，非常重要，大家都需要它。",
-}
-print(f"  问题：{pref_pair['question']}")
-print(f"  优选（人类选这个）：{pref_pair['chosen']}")
-print(f"  劣选（人类不选）：{pref_pair['rejected']}")
-print("  要点：RLHF 数据 = 问题 + 优选/劣选对——奖励模型学人类偏好")
-
-# 4) GRPO 组内比较（模拟）
-print("\n=== GRPO：组内比较 ===")
-import numpy as np
-rng = np.random.default_rng(7)
-# 同一问题采样 4 个回答，打分后组内比较
-rewards = np.array([0.8, 0.2, 0.6, 0.4])  # 四个回答的奖励分
-mean_r = rewards.mean()
-advantages = rewards - mean_r  # 组内优势 = 分数 - 组均值
-print(f"  同题 4 个回答奖励分：{[float(r) for r in rewards]}")
-print(f"  组均值：{mean_r:.2f}")
-print(f"  组内优势：{[round(float(a), 2) for a in advantages]}")
-print("  要点：GRPO 用组均值当基线——高于均值 advantages 为正（鼓励）、低于为负（抑制）")
-
-# 5) 对齐实战清单（模拟）
-print("\n=== 对齐实战清单 ===")
-checks = [
-    "① SFT 先行：格式不对先 SFT（示范数据教格式）",
-    "② 偏好跟进：格式对了但偏好差，上 RLHF/DPO",
-    "③ 推理强化：复杂推理任务用 GRPO（组内比较）",
-    "④ 数据质量：三阶段数据都要人工把关",
-    "⑤ 评测闭环：每阶段后跑对齐评测集",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 对齐三阶段 ===
-  [SFT 监督微调] 数据：人工示范答案｜目标：教格式：按指令回答｜技术：几千条示范数据
-  [RLHF 人类反馈强化学习] 数据：人类偏好排序｜目标：教偏好：回答更符合人意｜技术：奖励模型 + PPO
-  [GRPO 组相对策略优化] 数据：组内互相比较｜目标：教推理：省价值网络｜技术：同题一组回答比优劣
-  要点：三阶段递进——先教格式、再教偏好、后教推理
-
-=== SFT：示范数据长什么样 ===
-  指令：把下面这句话翻译成英文：今天天气很好。
-  示范答案：The weather is nice today.
-  要点：SFT 数据 = 指令 + 示范答案对——模型学「按指令给答案」
-
-=== RLHF：偏好对长什么样 ===
-  问题：介绍一下光合作用的好处。
-  优选（人类选这个）：光合作用把二氧化碳和水转化为有机物和氧气，是地球生命的基础。
-  劣选（人类不选）：光合作用很好，非常重要，大家都需要它。
-  要点：RLHF 数据 = 问题 + 优选/劣选对——奖励模型学人类偏好
-
-=== GRPO：组内比较 ===
-  同题 4 个回答奖励分：[0.8, 0.2, 0.6, 0.4]
-  组均值：0.50
-  组内优势：[0.3, -0.3, 0.1, -0.1]
-  要点：GRPO 用组均值当基线——高于均值 advantages 为正（鼓励）、低于为负（抑制）
-
-=== 对齐实战清单 ===
-  ① SFT 先行：格式不对先 SFT（示范数据教格式）
-  ② 偏好跟进：格式对了但偏好差，上 RLHF/DPO
-  ③ 推理强化：复杂推理任务用 GRPO（组内比较）
-  ④ 数据质量：三阶段数据都要人工把关
-  ⑤ 评测闭环：每阶段后跑对齐评测集</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/alignment-in-practice/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: SFT answer pair, RLHF preference pair (chosen/rejected), GRPO advantages [0.3, -0.3, 0.1, -0.1]</p><code>Hands-on demo: three-stage data forms — answer pairs, preference pairs, in-group comparison</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -346,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× GRPO value networks are smaller than policy models — not much saved.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>A lot. The value network of traditional PPO is the same scale as the policy model (a 7B policy with a 7B value network); GRPO uses in-group comparison to eliminate the value network entirely — saving much memory and compute, which is why GRPO became popular.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>SFT 教格式：指令 + 示范答案对做监督信号——解决会不会按指令回答，几千条高质量示范常够。</li><li>RLHF 教偏好：问题 + 优选/劣选对训奖励模型、强化学习推高分——DPO 跳过奖励模型是轻量替代。</li><li>GRPO 教推理：同题一组回答组内比较、组均值当基线（高于鼓励低于抑制）——省价值网络，推理任务 RL 主力。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the three-stage progression: SFT teaches format (demonstration data) → RLHF teaches preferences (preference pairs plus reward model) → GRPO teaches reasoning (in-group comparison saving the value network).</li><li>Recognize data forms: SFT data equals instruction plus demonstration-answer pairs, RLHF data equals question plus chosen/rejected pairs, GRPO equals a group of answers to the same question compared.</li><li>Know the practical rhythm: SFT first, preferences follow (RLHF/DPO), reasoning strengthened (GRPO), data quality checked, evaluation loop after each stage.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/">Term: SFT</a></li><li><a href="https://learn.specul.com/en/term/RLHF%EF%BC%88%E4%BA%BA%E7%B1%BB%E5%8F%8D%E9%A6%88%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%EF%BC%89/">Term: RLHF</a></li><li><a href="https://learn.specul.com/en/term/GRPO/">Term: GRPO</a></li><li><a href="https://learn.specul.com/en/term/%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9E%8B/">Term: Reward model</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">Training language models to follow instructions with human feedback</a><small>arXiv:2203.02155 · Paper</small></li><li><a href="https://arxiv.org/abs/2402.03300" rel="noopener">DeepSeekMath: Pushing the Limits of Mathematical Reasoning</a><small>arXiv:2402.03300 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/when-fine-tuning-is-needed/"><span>← Previous lesson</span><b>微调：什么时候需要</b></a>
-<a class="next" href="/en/course/distillation-and-small-models/"><span>Next lesson →</span><b>蒸馏与小模型：能力下沉</b></a>
+<a href="/en/course/when-fine-tuning-is-needed/"><span>← Previous lesson</span><b>Fine-tuning: when is it needed</b></a>
+<a class="next" href="/en/course/distillation-and-small-models/"><span>Next lesson →</span><b>Distillation and small models: sinking capability</b></a>
 </div>
 </article>
 <aside class="rail">

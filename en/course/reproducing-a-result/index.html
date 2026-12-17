@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Reproducing a result: from paper to code to matching…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/reproducing-a-result/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,81 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: fitting the scaling law</h2></header>
 <div class="ch-body"><p>Now let us reproduce the scaling law hands-on. We follow the paper convention: loss = (Nc/N)^alpha, Nc=1e9, alpha=0.1. Step one, create data (20 parameter points + noise); step two, log-log fit (linear fit to back out alpha and Nc); step three, extrapolate to verify (test with the N=5e9 point the paper did not give). See how far the fitted parameters are from the paper values and how large the extrapolation error is. On the demo: the linearization idea of log-log fitting — taking the logarithm of the power law loss = (Nc/N)^alpha gives log(loss) = constant - alpha·log(N), turning nonlinear fitting into linear fitting (polyfit in one step). This is one of the most commonly used techniques in reproduction. This echoes the L2-10 matrix multiplication: the linear fitting of polyfit is essentially least squares — minimizing the sum of squared distances between the fit line and the scatter points. Many fits in reproduction are least squares; the L2 math is the foundation of reproduction.</p><p>Run the code and look at the results: fitted alpha = 0.1012 (paper value 0.1, off by 0.0012), fitted Nc = 9.82e8 (paper value 1e9, off by 1.8%) — the numbers match. Extrapolation verification: N=5e9 true value 0.8513, prediction 0.8481, error 0.38% — the fit is credible. The action for this segment: run the code once, then add noise to see how the fitted parameters drift. Cross-reference with the L2-17 information theory: whether loss uses nat or bit depends on the logarithm base — the paper loss convention must be copied clearly (nat or bit), otherwise the fitted alpha will differ by a coefficient. Unit convention is a hidden pitfall of reproduction. This pairs with the L3-17 scaling laws: the L3 power-law fit uses the log-log slope, and this lesson reproduction is also a log-log fit — the same method; L3 is the principle lesson, this is the reproduction lesson. The principle lesson gives intuition, the reproduction lesson gives operations.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === 复现一个结果：从论文到代码到数字对上 ===
-
-# 场景：复现一个玩具版的「缩放定律」幂律拟合（对应 L3-17 的口径）
-# 论文口径：loss = (Nc/N)^alpha，Nc=1e9，alpha=0.1
-
-def loss_of(n, Nc=1e9, alpha=0.1):
-    return (Nc / n) ** alpha
-
-# 1) 论文里的「真值」：几个参数量下的 loss
-true_points = [
-    (1e8, loss_of(1e8)),
-    (1e9, loss_of(1e9)),
-    (1e10, loss_of(1e10)),
-]
-print("=== 论文真值（loss = (Nc/N)^alpha）===")
-for n, l in true_points:
-    print(f"  N={n:.0e}: loss={l:.4f}")
-
-# 2) 复现第一步：读论文 + 抄公式
-# 常见坑：论文里 alpha 是「拟合值」，不是精确值；Nc 是「常数」
-# 这里我们按论文给的 alpha=0.1、Nc=1e9 复现
-
-# 3) 复现第二步：造数据 + 拟合，看能不能对上
-# 造数据：在 log-log 空间取点
-Ns = np.logspace(8, 10, 20)
-losses = np.array([loss_of(n) + rng.normal(0, 0.005) for n in Ns])  # 加噪声模拟真实实验
-
-# log-log 拟合：log(loss) = log(Nc^alpha) - alpha*log(N)
-log_n = np.log(Ns)
-log_l = np.log(losses)
-# 线性拟合 log_l = a + b * log_n
-coef = np.polyfit(log_n, log_l, 1)
-alpha_fit = -coef[0]  # 斜率取负
-Nc_fit = np.exp(coef[1]) ** (1 / alpha_fit)  # 反推 Nc
-print(f"\n=== 复现拟合结果 ===")
-print(f"  拟合 alpha = {alpha_fit:.4f}（论文真值 0.1）")
-print(f"  拟合 Nc = {Nc_fit:.2e}（论文真值 1e9）")
-
-# 4) 数字对上了吗？外推一个论文没给的点
-n_test = 5e9
-true_test = loss_of(n_test)
-pred_test = (Nc_fit / n_test) ** alpha_fit
-print(f"\n=== 外推验证（论文没给的点 N=5e9）===")
-print(f"  真值: {true_test:.4f}")
-print(f"  预测: {pred_test:.4f}")
-print(f"  误差: {abs(pred_test-true_test)/true_test:.2%}")
-
-# 5) 复现的坑（教学点）
-print(f"\n=== 复现常见坑 ===")
-print(f"  1. 论文 alpha 是拟合值，不同实验会差 0.01-0.03")
-print(f"  2. Nc 与 alpha 强耦合，单独对 Nc 没意义")
-print(f"  3. 噪声大时外推不可信——先检查拟合区间")
-print(f"  4. 随机种子不同，结果差一点——复现要固定种子")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 论文真值（loss = (Nc/N)^alpha）===
-  N=1e+08: loss=1.2589
-  N=1e+09: loss=1.0000
-  N=1e+10: loss=0.7943
-
-=== 复现拟合结果 ===
-  拟合 alpha = 0.1012（论文真值 0.1）
-  拟合 Nc = 9.82e+08（论文真值 1e9）
-
-=== 外推验证（论文没给的点 N=5e9）===
-  真值: 0.8513
-  预测: 0.8481
-  误差: 0.38%
-
-=== 复现常见坑 ===
-  1. 论文 alpha 是拟合值，不同实验会差 0.01-0.03
-  2. Nc 与 alpha 强耦合，单独对 Nc 没意义
-  3. 噪声大时外推不可信——先检查拟合区间
-  4. 随机种子不同，结果差一点——复现要固定种子</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/reproducing-a-result/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A log-log fit chart: horizontal axis N, vertical axis loss, scatter plus fit line; extrapolation point verification error 0.38%</p><code>Fitted alpha 0.1012 vs paper 0.1, extrapolation error 0.38% — the numbers match</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -333,12 +259,12 @@ print(f"  4. 随机种子不同，结果差一点——复现要固定种子")</
 <div class="mis-no"><b>× Reproducing successfully once is enough — no need to write notes.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Three months later you will forget how you reproduced it yourself — reproduction notes (steps, numbers, pitfalls) must be written down. Engineered reproduction relies on fixed seeds, recorded environment, and saved intermediate values.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>复现三步：读论文抄公式、造数据拟合、外推验证——对上才算真懂。</li><li>四个坑：参数是拟合值、参数强耦合、种子要固定、外推先查拟合区间。</li><li>工程化：固定种子、记录环境、保存中间值、写复现笔记——让数字可追溯。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Walk through the three steps of reproduction: read the paper and copy formulas → create data and fit → extrapolate to verify matching numbers.</li><li>Explain the pitfalls of reproduction: paper parameters are fitted values, parameters strongly couple, random seeds must be fixed, and extrapolation must first check the fitting range.</li><li>String L5 knowledge into a line: architecture (config) + data (recipe) + training (hyperparameters) + evaluation (logs) all used together for reproduction.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: Learning Rate</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2001.08361" rel="noopener">Scaling Laws for Neural Language Models</a><small>arXiv:2001.08361 · Paper</small></li><li><a href="https://numpy.org/doc/stable/reference/random/generator.html" rel="noopener">NumPy random seed documentation</a><small>NumPy · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/alignment-recipe/"><span>← Previous lesson</span><b>对齐配方：SFT 与 RL 的配比与遗忘</b></a>
-<a class="next" href="/en/course/paper-reading-method/"><span>Next lesson →</span><b>论文精读法：结构读法与证据检查</b></a>
+<a href="/en/course/alignment-recipe/"><span>← Previous lesson</span><b>Alignment recipe: the proportion of SFT and RL, and forgetting</b></a>
+<a class="next" href="/en/course/paper-reading-method/"><span>Next lesson →</span><b>Paper reading method: structural reading and evidence checking</b></a>
 </div>
 </article>
 <aside class="rail">

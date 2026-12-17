@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Tracking the frontier: releases and benchmark updates |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/tracking-the-frontier/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,102 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: system and response flow</h2></header>
 <div class="ch-body"><p>Now let us see the four-layer system and response flow hands-on. We simulate: ① the four-layer system (sources/credibility/budget 20/30/30/20 per layer); ② cross-validation (four-source checks of the same event: official has primary evidence, arXiv has a paper, leaderboard awaits third-party confirmation, media disagrees); ③ what to track and what not (track paradigms and domain breakthroughs, not noise and marketing); ④ the 48-hour response in four stages (0-4h collect, 4-24h trial, 24-48h evaluate, after 48h decide). On the cross-validation module of the demo: the conclusions of four-source checks must be graded — primary evidence plus two sources agreeing is high credibility; pending confirmation plus disagreeing accounts is low credibility. Graded conclusions make belief evidence-based. On the trade-off module of the demo: trade-offs must be executed thoroughly — what you decide not to track, really do not track (unsubscribe/block keywords); half-tracking is the most attention-consuming. Execution matters as much as decision. On the teaching point in the building-checklist module of the demo: the five checklist items must land into tools — sources via subscription tools, budget via calendar, records via notes, verification via checklists, review via quarterly meetings. Tooling makes the checklist executable.</p><p>Run the code and look at the results: four-layer system and budget, four-source cross-validation, track and not-track lists, 48-hour four stages. The action for this segment: run the code once, then walk a release you follow through the four-layer checks. On the response module of the demo: 48 hours is not a deadline but a rhythm — collection must be fast (information expires easily), trials must be real (demos may be beautified), evaluation must use your own questions (the B7 method), decisions must be careful (replacement has costs). On instance of careful decisions: replacing a model must pass regression testing (the B7 method) — the 48-hour response does not include regression; regression is the last gate before release.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === C6 追前沿：发布与 benchmark 更新 ===
-# 场景：建立信息源——该追什么不追什么
-
-# 1) 信息源四层体系（模拟）
-print("=== 信息源四层体系 ===")
-layers = [
-    ("L1 一手公告", "官方博客/论文/GitHub release", "可信度最高", "20%"),
-    ("L2 学术源", "arXiv/会议论文（NeurIPS/ICLR）", "可信度高", "30%"),
-    ("L3 榜单源", "公开 leaderboard（LMSYS/OpenCompass）", "可信度中", "30%"),
-    ("L4 二手解读", "媒体/自媒体解读", "可信度低（需交叉验证）", "20%"),
-]
-for name, sources, trust, budget in layers:
-    print(f"  [{name}] {sources}｜{trust}｜注意力预算 {budget}")
-print("  要点：注意力预算 20/30/30/20——越可信的源花越多时间")
-
-# 2) 同一事件交叉验证（模拟）
-print("\n=== 交叉验证：同一事件多源 ===")
-event = "某模型发布声称pushed新纪录"
-sources_check = [
-    ("官方公告", "有技术报告吗", "✓ 有一手证据"),
-    ("arXiv 论文", "方法可复现吗", "✓ 有论文"),
-    ("榜单实测", "第三方复测分数吗", "⚠ 待第三方确认"),
-    ("媒体解读", "转述一致吗", "⚠ 两媒体说法不一"),
-]
-for src, check, result in sources_check:
-    print(f"  [{src}] {check} → {result}")
-print("  要点：单一来源不轻信——至少两源一致才采信")
-
-# 3) 追什么不追什么（模拟）
-print("\n=== 追什么不追什么 ===")
-track = [
-    ("追", "范式级变化（新架构/新训练方法）", "影响技术路线"),
-    ("追", "与你任务相关的领域突破", "直接影响产品"),
-    ("不追", "分数波动 1-2 分的榜单更新", "噪声不是信号"),
-    ("不追", "营销驱动的发布（无技术细节）", "叙事不是能力"),
-]
-for action, what, why in track:
-    print(f"  [{action}] {what}——{why}")
-print("  要点：追范式与领域突破，不追分数噪声与营销叙事")
-
-# 4) 信息源建设清单（模拟）
-print("\n=== 信息源建设清单 ===")
-checks = [
-    "① 定源：每层选 1-2 个固定源（订阅制）",
-    "② 预算：每天固定时间看（如早晚各 30 min）",
-    "③ 记录：重要更新记进笔记（来源+日期+要点）",
-    "④ 验证：重大声称至少两源交叉验证",
-    "⑤ 复盘：每季度回顾哪些源真有用、哪些是噪音",
-]
-for c in checks:
-    print(f"  {c}")
-
-# 5) 48 小时响应流程（模拟）
-print("\n=== 重大发布 48 小时响应 ===")
-flow = [
-    ("0-4 小时", "信息收集：读官方公告 + 技术报告"),
-    ("4-24 小时", "快速试用：官方 demo 或 API 试跑"),
-    ("24-48 小时", "自建评测：用你的题集跑分对比"),
-    ("48 小时后", "决策：替换/分流/观察/不换"),
-]
-for stage, action in flow:
-    print(f"  [{stage}] {action}")
-print("  要点：48 小时四阶段——收集、试用、评测、决策")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 信息源四层体系 ===
-  [L1 一手公告] 官方博客/论文/GitHub release｜可信度最高｜注意力预算 20%
-  [L2 学术源] arXiv/会议论文（NeurIPS/ICLR）｜可信度高｜注意力预算 30%
-  [L3 榜单源] 公开 leaderboard（LMSYS/OpenCompass）｜可信度中｜注意力预算 30%
-  [L4 二手解读] 媒体/自媒体解读｜可信度低（需交叉验证）｜注意力预算 20%
-  要点：注意力预算 20/30/30/20——越可信的源花越多时间
-
-=== 交叉验证：同一事件多源 ===
-  [官方公告] 有技术报告吗 → ✓ 有一手证据
-  [arXiv 论文] 方法可复现吗 → ✓ 有论文
-  [榜单实测] 第三方复测分数吗 → ⚠ 待第三方确认
-  [媒体解读] 转述一致吗 → ⚠ 两媒体说法不一
-  要点：单一来源不轻信——至少两源一致才采信
-
-=== 追什么不追什么 ===
-  [追] 范式级变化（新架构/新训练方法）——影响技术路线
-  [追] 与你任务相关的领域突破——直接影响产品
-  [不追] 分数波动 1-2 分的榜单更新——噪声不是信号
-  [不追] 营销驱动的发布（无技术细节）——叙事不是能力
-  要点：追范式与领域突破，不追分数噪声与营销叙事
-
-=== 信息源建设清单 ===
-  ① 定源：每层选 1-2 个固定源（订阅制）
-  ② 预算：每天固定时间看（如早晚各 30 min）
-  ③ 记录：重要更新记进笔记（来源+日期+要点）
-  ④ 验证：重大声称至少两源交叉验证
-  ⑤ 复盘：每季度回顾哪些源真有用、哪些是噪音
-
-=== 重大发布 48 小时响应 ===
-  [0-4 小时] 信息收集：读官方公告 + 技术报告
-  [4-24 小时] 快速试用：官方 demo 或 API 试跑
-  [24-48 小时] 自建评测：用你的题集跑分对比
-  [48 小时后] 决策：替换/分流/观察/不换
-  要点：48 小时四阶段——收集、试用、评测、决策</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/tracking-the-frontier/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: four-layer budget, four-source cross-validation, track and not-track, 48-hour four stages</p><code>Hands-on demo: four-layer system, cross-validation, 48-hour response — systematized operation</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -354,12 +259,12 @@ print("  要点：48 小时四阶段——收集、试用、评测、决策")</c
 <div class="mis-no"><b>× Every new release must be followed — falling behind means being done.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No need. What to track needs criteria: only paradigm-level changes and domain breakthroughs (affecting routes and products); 1-2 point leaderboard fluctuations and marketing releases are not tracked (noise and narrative). Tracking everything equals tracking nothing: attention is a scarce budget.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>四层信息源：一手公告（20%）/ 学术源（30%）/ 榜单源（30%）/ 二手解读（20%）——越可信的源花越多注意力。</li><li>交叉验证：官方报告 + arXiv 论文 + 榜单复测 + 媒体一致性四查——两源一致加一手证据才采信，转述当线索。</li><li>取舍与响应：追范式与领域突破、不追噪声与营销；48 小时四阶段（收集/试用/评测/决策）+ 建设清单五件。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Build information sources: the four-layer system (primary/academic/leaderboard/secondary) stratified by credibility, attention budget 20/30/30/20.</li><li>Know cross-validation: do not trust a single source — major claims need at least two agreeing sources; media retellings must be traced back to primary sources.</li><li>Choose wisely: track paradigm shifts and domain breakthroughs, not 1-2 point noise or marketing narratives — the 48-hour response flow in four stages for decisions.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%9F%A5%E8%AF%86%E6%88%AA%E6%AD%A2/">Term: Knowledge cutoff</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E5%8D%A1/">Term: Model card</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/">Term: Open-weight model</a></li><li><a href="https://learn.specul.com/en/term/%E9%A2%84%E8%A7%88%E7%89%88%E4%B8%8E%E6%AD%A3%E5%BC%8F%E7%89%88/">Term: Preview versus release</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/" rel="noopener">arXiv.org</a><small>arXiv · Official docs</small></li><li><a href="https://arena.lmsys.org/" rel="noopener">LMSYS Chatbot Arena</a><small>LMSYS · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/reading-and-building-benchmarks/"><span>← Previous lesson</span><b>评测基准怎么读怎么造：不被榜单带偏</b></a>
-<a class="next" href="/en/course/multimodal-models-in-practice/"><span>Next lesson →</span><b>多模态模型实战：图文音怎么进模型</b></a>
+<a href="/en/course/reading-and-building-benchmarks/"><span>← Previous lesson</span><b>Reading and building benchmarks: not being misled by leaderboards</b></a>
+<a class="next" href="/en/course/multimodal-models-in-practice/"><span>Next lesson →</span><b>Multimodal models in practice: how images, text, and audio enter models</b></a>
 </div>
 </article>
 <aside class="rail">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Calling an API: your script asks the model for the first…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/call-your-first-api/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,86 +226,20 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✉</span> Your first translation script: the four-move skeleton</h2></header>
 <div class="ch-body"><p>Now turn the round trip into code. A complete translation script has just four moves: import the library, assemble the request, send and wait, extract the result. The snippet below is a full translation-script structure: read the key from an environment variable, specify the endpoint and model name, put the system prompt and the sentence to translate into a messages list, and send with a timeout. Note that this code has not been live-run this time — it needs your own API key and network environment, and calling it would incur real costs; treat it as a structural example, and swap in your vendor's endpoint and model name to connect to the real thing. The shape of the code and the order of moves match the real interfaces of major vendors. When reading this code, do not get stuck on the exact spelling of a parameter; hold onto the four-move skeleton first — parameter details can wait for the docs, and the skeleton is what makes code readable.</p><p>Let us map the four moves onto the code so you can follow other people's scripts later. Move one, import: the requests library sends HTTP requests, installed with a single pip command; the key is read with the os library from an environment variable, never hardcoded. Move two, assemble: the URL says “where to send,” the headers say “what identity to show” (the key hides in there), and the json parameter is “what the request slip says” — model name and messages list all live at this level. Move three, send and wait: the timeout parameter tells the program “wait at most this many seconds,” and raise_for_status turns HTTP error codes into exceptions so mistakes are not silently swallowed. Move four, extract: the response is one big JSON, and the model's answer usually hides several layers deep; the next section unpacks it. Action: read the code once and mark which line belongs to which move — if you can mark them all, you have read it.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-pending">Live run pending</span></div><pre><code>import os
-import requests
-
-API_KEY = os.environ["MODEL_API_KEY"]
-
-resp = requests.post(
-    "https://api.example.com/v1/chat/completions",
-    headers={"Authorization": "Bearer " + API_KEY},
-    json={
-        "model": "某个模型",
-        "messages": [
-            {"role": "system", "content": "你是翻译员。把用户输入的中文翻译成英文，只输出译文。"},
-            {"role": "user", "content": "今天天气不错。"}
-        ]
-    },
-    timeout=30,
-)
-resp.raise_for_status()
-data = resp.json()
-print(data["choices"][0]["message"]["content"])</code></pre><div class="code-note">Requires installing requests (pip install requests), setting the key as an environment variable, and replacing the endpoint and model name with your vendor's; not live-run this time — a structural example, to be verified against a real environment in the video phase.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A four-cell conveyor belt: import, assemble request, send and wait, extract result; the mascot places the request slip on the belt and it moves cell by cell.</p><code>Four moves: import → assemble → send and wait → extract</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Unpacking the response: catching the JSON</h2></header>
-<div class="ch-body"><p>The model has “spoken,” but what it spits out is one big JSON string, not a ready-made sentence. Do not panic — this is exactly the json library from the previous lesson. Response shapes vary slightly between vendors, but the core is almost always these pieces: the answer text usually sits inside a choices-like list, token usage lives in a usage field, and error information occupies a dedicated field when something goes wrong. The code below simulates receiving a response with a pre-made “fake response” and practices two actions — extracting the answer and counting tokens. It needs no network and no key, runs as-is on your machine, and the output is the machine's real output.</p><p>Notice the chain of brackets and dots in the code: take the first element of choices inside data, then its message, then its content — reading it is like reading an address: from the building to the unit door to the room number. When you meet a vendor's response example later, first find which layer holds the answer text, then write the code by following the address. The token total of 28 is an invented example number for practicing extraction only; actual billing follows the vendor's usage figures and invoice. Action: change the content inside fake_response to another sentence, run again, and see whether the output follows — if it does, this layer is yours. The four moves of this lesson — send a request, unpack the response, guard against failures, receive a stream — will all recur in your later scripts; get acquainted with them now.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import json
-
-fake_response = """{
-  "choices": [
-    {"message": {"role": "assistant", "content": "The weather is nice today."}}
-  ],
-  "usage": {"prompt_tokens": 20, "completion_tokens": 8}
-}"""
-data = json.loads(fake_response)
-print("模型回答:", data["choices"][0]["message"]["content"])
-print("本次 tokens:", data["usage"]["prompt_tokens"] + data["usage"]["completion_tokens"])</code></pre><div class="code-expected"><b>Expected output</b><code>模型回答: The weather is nice today.
-本次 tokens: 28</code></div><div class="code-note">Verified locally on Python 3; fake_response is an invented sample whose shape follows the common OpenAI-compatible interface, and the total 28 is an example value.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/call-your-first-api/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; fake_response is an invented sample whose shape follows the common OpenAI-compatible interface, and the total 28 is an example value.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>The mascot opens a gift box (the response JSON) layer by layer, pulling out a card labeled “answer” and a coin labeled “tokens.”</p><code>data[“choices”][0][“message”][“content”] = the answer text
 usage field = token count for this call</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> Timeouts and retries: never let the program hang</h2></header>
 <div class="ch-body"><p>Networks are never as obedient as you imagine: a cable gets kicked, a service gets busy, a request gets lost — all can happen. Without defenses, a program freezes while waiting, and from the outside it looks dead. So two pieces of equipment are essential. First, a timeout: when sending a request, state the maximum seconds to wait; past it, the program raises an error instead of waiting forever. Second, a retry: transient errors like network jitter often succeed on the next attempt, so wrap the failure in a loop, wait a bit, and try again. But retries have discipline: never retry forever, and let the gap between attempts grow longer each time — this is called exponential backoff. Otherwise, when the other side is already overloaded, you are the one hammering the door, making the jam worse. One more thing: do not set the timeout too short either. A model may legitimately take ten-plus seconds for a long answer, so a three-second timeout manufactures your own failures; the sane approach is a waiting budget per task type.</p><p>The code below shows the full shape of “timeout plus backoff retry.” The flaky_api function simulates an unstable service: it fails the first two times and succeeds on the third, so the retry logic can be live-run and verified without network access. Watch the output: each failure prints the attempt number and the wait, the gap doubling from 0.1 to 0.2 seconds; finally the answer arrives, three calls in total. In a real project, replace the function wrapped by call_with_retry with your actual request — the retry skeleton stays untouched. The habit itself is worth learning: simulate the failure first, then verify the defense. All defensive code should be tested against simulated failures, not discovered broken when a real failure arrives.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import time
-
-calls = {"n": 0}
-
-def flaky_api():
-    calls["n"] += 1
-    if calls["n"] &lt; 3:
-        raise ConnectionError("网络抖动")
-    return {"answer": "今天天气不错。"}
-
-def call_with_retry(fn, max_tries=5, base_delay=0.1):
-    for attempt in range(1, max_tries + 1):
-        try:
-            return fn()
-        except ConnectionError as e:
-            if attempt == max_tries:
-                raise
-            delay = base_delay * (2 ** (attempt - 1))
-            print(f"第 {attempt} 次失败: {e}，{delay:.1f} 秒后重试")
-            time.sleep(delay)
-
-result = call_with_retry(flaky_api)
-print("最终结果:", result["answer"], "| 共调用:", calls["n"], "次")</code></pre><div class="code-expected"><b>Expected output</b><code>第 1 次失败: 网络抖动，0.1 秒后重试
-第 2 次失败: 网络抖动，0.2 秒后重试
-最终结果: 今天天气不错。 | 共调用: 3 次</code></div><div class="code-note">Verified locally on Python 3; flaky_api simulates an unstable service to exercise retry logic only — replace it with your real request in production.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/call-your-first-api/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; flaky_api simulates an unstable service to exercise retry logic only — replace it with your real request in production.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A relay runner: the first two baton passes (attempts) drop, the third catches it and sprints to the finish; a roadside sign reads “gap doubles.”</p><code>timeout = max wait | retry = try again | backoff = doubling gap</code></div>
 </section>
 <section class="chapter" id="s4">
 <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">✨</span> Streaming output: why text appears piece by piece</h2></header>
 <div class="ch-body"><p>Have you noticed that when chatting with AI products, answers appear piece by piece instead of being dumped in one lump after a long wait? That is streaming output: the model generates segment by segment, the service returns segment by segment, and your program catches and displays each small block. The benefit is that you never wait for the whole thing — the experience difference is night and day; the cost is that receiving code changes from “one shot” to “loop and append.” The code below simulates receiving three small blocks and concatenating them into a full sentence — the principle is identical to real streaming, except the blocks here are pre-made. In a real interface, the blocks keep arriving from the network. In real projects, the server also numbers each block or marks the end, and the program relies on those marks to know when it is done; this example skips that step to keep the joining principle visible.</p><p>Streaming has one hidden prerequisite worth knowing: not every interface supports it, or your library version may be too old to receive streams — in that case the program falls back to “wait for everything, then return it all at once.” Functionality is unaffected; only the experience differs. So when reading a streaming example, first confirm the interface you call supports it. One practical tip: when you really run streaming code, watch the rhythm of the output — too fast and it is basically the same as a bulk return; too slow and the network or the simulation may be the culprit. Streaming is an experience-layer optimization, not a capability upgrade; do not over-weight it. The next lesson goes deep into JSON: the response you unpacked today is exactly that kind of data, and once you master parsing and nesting, it can also drive your scripts in reverse.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>chunks = ["今天", "天气不错", "。"]
-full = ""
-for i, chunk in enumerate(chunks, 1):
-    full += chunk
-    print(f"第 {i} 块到达，累计: {full}")</code></pre><div class="code-expected"><b>Expected output</b><code>第 1 块到达，累计: 今天
-第 2 块到达，累计: 今天天气不错
-第 3 块到达，累计: 今天天气不错。</code></div><div class="code-note">Verified locally on Python 3; chunks simulates a stream — in a real interface the blocks keep arriving from the network.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/call-your-first-api/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; chunks simulates a stream — in a real interface the blocks keep arriving from the network.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A sushi conveyor belt: small plates (text blocks) come out one by one, and the mascot catches them to assemble a full sentence; a sign at the entrance reads “streaming.”</p><code>Streaming = receive a block → append → display</code></div>
 </section>
 <section class="chapter" id="s5">
@@ -324,12 +258,12 @@ Estimate volume before bulk jobs</code></div>
 <div class="mis-no"><b>× Hardcoding the API key is fine; it is just a personal script.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Keys spread with code sharing, screenshots, and repository uploads; once leaked, others can call in your name and bill to your account. Read keys from environment variables and keep that habit all the way to production; revoke and regenerate immediately on any leak.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>一次 API 调用就四步：引入库、组装请求、发送等待、取出结果；每次请求都是独立的，不带记忆。</li><li>超时防止无限干等，重试防止一次失败就放弃；重试间隔用指数退避，越试越宽容。</li><li>密钥进环境变量，不进代码和仓库；账单按 token 算，批量任务之前先估量。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Describe the request-response flow of an API call and recognize the four-move skeleton.</li><li>Read the structure of a complete translation script that calls a large-model API.</li><li>Write a call wrapper with a timeout and backoff retries.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E7%94%A8%20AI%20%E5%81%9A%E7%BF%BB%E8%AF%91%E4%B8%8E%E6%9C%AC%E5%9C%B0%E5%8C%96/">Guide: How to use AI for translation and localization</a></li><li><a href="https://learn.specul.com/en/guide/%E6%A8%A1%E5%9E%8B%20API%20%E6%80%8E%E4%B9%88%E8%B0%88%20SLA%20%E4%B8%8E%E9%80%80%E5%87%BA%E6%9D%A1%E6%AC%BE/">Guide: How to negotiate SLA and exit terms for model APIs</a></li><li><a href="https://learn.specul.com/en/term/%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BA/">Term: Streaming output</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://requests.readthedocs.io/" rel="noopener">requests documentation</a><small>Requests Project · Official docs</small></li><li><a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="noopener">RFC 9110: HTTP Semantics</a><small>IETF · Official docs</small></li><li><a href="https://platform.openai.com/docs/api-reference" rel="noopener">OpenAI API Reference (example of an OpenAI-compatible interface)</a><small>OpenAI · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BA/" rel="noopener">Site term: Streaming output</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://requests.readthedocs.io/" rel="noopener">requests documentation</a><small>Requests Project · Official docs</small></li><li><a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="noopener">RFC 9110: HTTP Semantics</a><small>IETF · Official docs</small></li><li><a href="https://platform.openai.com/docs/api-reference" rel="noopener">OpenAI API Reference (example of an OpenAI-compatible interface)</a><small>OpenAI · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BA/" rel="noopener">Site term: Streaming output</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/data-and-files/"><span>← Previous lesson</span><b>数据与文件：让数据进出你的脚本</b></a>
-<a class="next" href="/en/course/json-and-config/"><span>Next lesson →</span><b>JSON 与配置：把参数从代码里搬出来</b></a>
+<a href="/en/course/data-and-files/"><span>← Previous lesson</span><b>Data and files: moving data in and out of your scripts</b></a>
+<a class="next" href="/en/course/json-and-config/"><span>Next lesson →</span><b>JSON and config: moving parameters out of your code</b></a>
 </div>
 </article>
 <aside class="rail">

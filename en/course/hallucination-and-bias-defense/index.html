@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Engineering defenses against hallucination and bias |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/hallucination-and-bias-defense/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,119 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: hallucination and bias demo</h2></header>
 <div class="ch-body"><p>Now let us see hallucination and bias hands-on. We simulate the hallucination probability distribution (the capital of France: Paris 0.95, Lille 0.02 — low-probability words may still be chosen) and the bias group distribution (group A samples 1000 accuracy 0.92, group B samples 50 accuracy 0.65 — fewer samples mean worse performance). On the demo: in the hallucination probability distribution, Lille 0.02 — the model may still choose at low probability (with temperature sampling). Hallucination is not random error but the long tail of the probability distribution — words at the long tail are hallucination candidates. This pairs with the L2-14 softmax: the hallucination probability distribution is the softmax output — Paris 0.95 is high probability, Lille 0.02 is low probability. With temperature sampling, low-probability words have a chance to be chosen; this is the mechanism of hallucination.</p><p>Run the code and look at the results: in the hallucination demo, the distribution of the capital of France — Paris 0.95 but Lille 0.02; the model may make things up at low probability; in the bias demo, group A (samples 1000) accuracy 0.92, group B (samples 50) accuracy 0.65 — uneven training data distribution causes uneven model performance. The action for this segment: run the code once, then change the sample sizes to see how bias changes. See also the L5-14 data recipe: group B samples 50 accuracy 0.65 — sample size directly determines performance. The data recipe covers proportion determines capability, the bias demo covers sample size determines fairness; the same logic. The connection with the L5-06 vocabulary: group B with few samples is like a vocabulary with low coverage — characters outside the vocabulary are unknown, groups with few samples perform poorly. Coverage determines capability; it is a common law of models and data.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === L6-06 幻觉与偏见的工程防线 ===
-
-# 场景：模型说错话（幻觉）怎么办、输出偏了（偏见）怎么发现
-
-# 1) 幻觉演示：模型为什么会编
-print("=== 幻觉成因演示 ===")
-# 玩具：模型按「预测下一个词」生成，不是按「查询」生成
-# 模拟：给定前文「法国的首都是」，模型按概率生成
-context = "法国的首都是"
-# 概率分布（玩具）：巴黎 0.95、伦敦 0.02、柏林 0.01、编造 0.02
-probs = {"巴黎": 0.95, "伦敦": 0.02, "柏林": 0.01, "里尔": 0.02}
-print(f"  前文: {context!r}")
-for word, p in probs.items():
-    print(f"    {word}: {p:.2f}")
-print(f"  问题: 模型按概率生成，不熟悉的地方就会「编」（低概率词也可能被选中）")
-print(f"  幻觉本质: 生成来自「预测下一个词」，不是「查询事实」")
-
-# 2) 幻觉检测信号（对应词条「幻觉检测信号」）
-print("\n=== 幻觉检测信号 ===")
-signals = [
-    "过度自信的语气（「肯定」「绝对」）",
-    "引用不存在的来源（假论文、假链接）",
-    "数字过于精确（模型不擅长精确数字）",
-    "前后矛盾（同一问题两次回答不同）",
-]
-for s in signals:
-    print(f"  - {s}")
-
-# 3) 幻觉工程防线
-print("\n=== 幻觉工程防线 ===")
-defences = [
-    ("检索增强（RAG）", "先查资料再生成，减少编造", "最常用"),
-    ("引用校验", "检查引用是否真实存在", "防假引用"),
-    ("置信度过滤", "低置信度回答标记「不确定」", "让用户知情"),
-    ("人工抽查", "定期抽查模型输出", "兜底"),
-]
-for name, desc, note in defences:
-    print(f"  [{name}] {desc} | {note}")
-
-# 4) 偏见演示：训练数据分布不均
-print("\n=== 偏见成因演示（玩具）===")
-# 玩具：训练数据里某群体样本少 → 模型表现差
-groups = {
-    "群体A（样本多）": {"样本数": 1000, "模型准确率": 0.92},
-    "群体B（样本少）": {"样本数": 50, "模型准确率": 0.65},
-}
-print("  训练数据分布不均 → 模型表现不均")
-for g, d in groups.items():
-    print(f"    {g}: 样本 {d['样本数']} → 准确率 {d['模型准确率']:.2f}")
-print(f"  偏见源头: 训练数据分布——模型只是学到了数据的偏")
-
-# 5) 偏见工程防线
-print("\n=== 偏见工程防线 ===")
-bias_defences = [
-    ("数据审计", "检查训练数据的群体分布", "源头治理"),
-    ("分层评测", "分群体评测，看表现差异", "发现偏见"),
-    ("数据平衡", "上采样少数群体、下采样多数群体", "缓解偏见"),
-    ("偏见监控", "上线后监控分群体指标", "持续防"),
-]
-for name, desc, note in bias_defences:
-    print(f"  [{name}] {desc} | {note}")
-
-# 6) 决策清单
-print("\n=== 幻觉与偏见决策清单 ===")
-checks = [
-    "模型会编吗？——查幻觉检测信号",
-    "有检索增强吗？——RAG 是最常用防线",
-    "输出有偏吗？——分层评测看群体差异",
-    "数据平衡吗？——少数群体要上采样",
-]
-for c in checks:
-    print(f"  - {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 幻觉成因演示 ===
-  前文: '法国的首都是'
-    巴黎: 0.95
-    伦敦: 0.02
-    柏林: 0.01
-    里尔: 0.02
-  问题: 模型按概率生成，不熟悉的地方就会「编」（低概率词也可能被选中）
-  幻觉本质: 生成来自「预测下一个词」，不是「查询事实」
-
-=== 幻觉检测信号 ===
-  - 过度自信的语气（「肯定」「绝对」）
-  - 引用不存在的来源（假论文、假链接）
-  - 数字过于精确（模型不擅长精确数字）
-  - 前后矛盾（同一问题两次回答不同）
-
-=== 幻觉工程防线 ===
-  [检索增强（RAG）] 先查资料再生成，减少编造 | 最常用
-  [引用校验] 检查引用是否真实存在 | 防假引用
-  [置信度过滤] 低置信度回答标记「不确定」 | 让用户知情
-  [人工抽查] 定期抽查模型输出 | 兜底
-
-=== 偏见成因演示（玩具）===
-  训练数据分布不均 → 模型表现不均
-    群体A（样本多）: 样本 1000 → 准确率 0.92
-    群体B（样本少）: 样本 50 → 准确率 0.65
-  偏见源头: 训练数据分布——模型只是学到了数据的偏
-
-=== 偏见工程防线 ===
-  [数据审计] 检查训练数据的群体分布 | 源头治理
-  [分层评测] 分群体评测，看表现差异 | 发现偏见
-  [数据平衡] 上采样少数群体、下采样多数群体 | 缓解偏见
-  [偏见监控] 上线后监控分群体指标 | 持续防
-
-=== 幻觉与偏见决策清单 ===
-  - 模型会编吗？——查幻觉检测信号
-  - 有检索增强吗？——RAG 是最常用防线
-  - 输出有偏吗？——分层评测看群体差异
-  - 数据平衡吗？——少数群体要上采样</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/hallucination-and-bias-defense/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison: hallucination probability distribution (Paris 0.95 vs Lille 0.02), bias group distribution (A 0.92 vs B 0.65)</p><code>Hallucination is a probability problem: low-probability words may still be chosen; bias is a data problem: fewer samples mean worse performance</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -371,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Bias is model discrimination — it requires moral judgment.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. It is not a moral problem but a data problem. The source of bias is training data distribution — the model only learned the bias of the data. Preventing bias relies on data auditing and balancing, not moral judgment.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>幻觉根因：生成来自「预测下一个词」不是「查询事实」；四道防线：RAG、引用校验、置信度过滤、人工抽查。</li><li>偏见根因：训练数据分布不均；四道防线：数据审计、分层评测、数据平衡、偏见监控。</li><li>四个检测信号：过度自信语气、假引用、数字过精、前后矛盾——质疑表面是共同 discipline。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the causes of hallucination: generation comes from predicting the next word, not querying facts — the model makes things up where it is unfamiliar.</li><li>Build hallucination defenses: retrieval augmentation (RAG), citation checking, confidence filtering, manual spot checks — four defenses block wrong words.</li><li>Prevent bias: data auditing, stratified evaluation, data balancing, bias monitoring — discover and mitigate uneven model performance.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89%E6%A3%80%E6%B5%8B%E4%BF%A1%E5%8F%B7/">Term: Hallucination detection signals</a></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E8%A7%81/">Term: Bias</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89%E7%9A%84%E6%88%90%E5%9B%A0/">Term: Causes of hallucination</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2311.05232" rel="noopener">A Survey of Hallucination in Large Language Models</a><small>arXiv:2311.05232 · Paper</small></li><li><a href="https://arxiv.org/abs/2107.03374" rel="noopener">On the Opportunities and Risks of Foundation Models</a><small>arXiv:2107.03374 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/prompt-injection-and-jailbreak-defense/"><span>← Previous lesson</span><b>提示注入与越狱防护：被人钻空子怎么办</b></a>
-<a class="next" href="/en/course/risk-checklist-and-exit-mechanisms/"><span>Next lesson →</span><b>风险清单与退出机制：上之前先想好怎么下</b></a>
+<a href="/en/course/prompt-injection-and-jailbreak-defense/"><span>← Previous lesson</span><b>Prompt injection and jailbreak defense: what to do when exploited</b></a>
+<a class="next" href="/en/course/risk-checklist-and-exit-mechanisms/"><span>Next lesson →</span><b>Risk checklist and exit mechanisms: think ahead about how to get down</b></a>
 </div>
 </article>
 <aside class="rail">

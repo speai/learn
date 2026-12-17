@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Linear algebra I: vectors — how similarity gets computed |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/vectors/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -221,31 +221,7 @@
 <section class="chapter" id="s0">
 <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">➗</span> A vector is just a row of numbers</h2></header>
 <div class="ch-body"><p>First, the attitude: don't be intimidated by the words 'linear algebra' — this lesson covers only the parts you will use and can see. In AI systems, text, images, and sound must all become sequences of numbers before a model can process them, and the most basic form of 'a sequence of numbers' is a vector: arrange several numbers in order, and that is it. The code below hand-makes a three-dimensional vector whose dimensions we tentatively call 'animal-ness, edibility, cuteness.' Do not take that analogy seriously — real word vectors have hundreds or even thousands of dimensions, none of them labeled with a meaning a human can name; the meaning lives in the combination of numbers. In numpy, one line of np.array turns a list into a vector: cat.shape[0] reads the dimension count, and cat[2] fetches the value of the third dimension. After-class mini experiment: pick a daily small task and do it once with the lesson method — compare against the lesson standard and score; the gap is the goal of the next practice.</p><p>Why numpy instead of a plain list? A list can also hold a row of numbers, but numpy arrays natively support whole-array operations: addition, multiplication, and dot products each fit on one line, with C speed underneath. Today it may feel like overkill; when you later meet matrix multiplications with hundreds of millions of parameters, you will thank this choice. Action: type the code below into your own computer and run it, watching how the vector prints; then change the value of any one dimension and run it again, getting fluent in the three moves of 'make a vector, fetch by index, read the dimension count' — every later section builds on these three. If you are curious about what happens inside numpy, print cat.dtype to see the data type, or cat.tolist() to convert back to a plain Python list — both come in handy when debugging later. If numpy is not installed on your machine yet, run pip install numpy first (covered in the environments-and-dependencies lesson).</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 向量 basics：一维数组、取维度、按下标取值
-import numpy as np
-
-cat = np.array([1.0, 0.0, 0.9])  # 三个维度姑且当作「动物性 / 可食用性 / 可爱度」
-print("cat =", cat)
-print("类型:", type(cat).__name__, "| 维度数:", cat.shape[0])
-print("第 3 个维度（可爱度）:", cat[2])</code></pre><div class="code-expected"><b>Expected output</b><code>cat = [1.  0.  0.9]
-类型: ndarray | 维度数: 3
-第 3 个维度（可爱度）: 0.9</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the three dimensions are a teaching toy setup, not real word features; note that NumPy prints numbers space-aligned and shows 1.0 as 1. — that is formatting, not lost precision.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A number-line arrow with three tick marks (animal-ness / edibility / cuteness), each tick holding a small number tile; the mascot reads the tiles aloud.</p><code>Vector = numbers in order: cat = [1.0, 0.0, 0.9]; cat.shape[0] reads the count, cat[2] fetches one dimension</code></div>
-</section>
-<section class="chapter" id="s1">
-<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☀</span> Addition and scaling: vectors operate as a whole</h2></header>
-<div class="ch-body"><p>Vector addition adds corresponding dimensions one by one, and subtraction works the same way; scalar multiplication multiplies every dimension by the same number. Geometrically, think of a vector as an arrow: addition means 'walk one stretch, then another,' and scaling means 'stretch or shrink the whole arrow by the same factor.' The code below shows real run results: cat + dog gives [2. 0. 1.6] — 'animal-ness doubled, cuteness added up'; cat - dog gives [0. 0. 0.2] — 'both animals, the only difference left is the cuteness dimension'; 2 * cat doubles every dimension. Note that numpy needs no loop over dimensions — the whole group operation fits on one line, however many dimensions you have. One small warning: addition and subtraction require both vectors to have the same number of dimensions; when they do not match, numpy raises an error on the spot instead of computing something half-baked — that loud failure is actually a protection.</p><p>What is this machinery good for in language? There is a classic analogy puzzle: king minus man plus woman comes close to queen — a semantic relation like 'gender conversion' turns out to be a direction in word-vector space, expressible with addition and subtraction. Of course, that trick only works with vectors learned by real models; toy vectors cannot reproduce it, and that is where the analogy's boundary lies. But the idea carries over: encode 'relations of meaning' as 'relations of direction,' and semantic operations become arithmetic. Action: predict cat + dog and 2 * cat on paper first, then run the code to check; if you miss, do not worry — find which dimension you added wrong. This 'predict, then verify' habit is used in every later lesson of the math line.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 向量加法与数乘：逐维运算
-import numpy as np
-
-cat = np.array([1.0, 0.0, 0.9])
-dog = np.array([1.0, 0.0, 0.7])
-
-print("cat + dog =", cat + dog)  # 对应维度相加
-print("cat - dog =", cat - dog)
-print("2 * cat  =", 2 * cat)     # 每个维度同倍数缩放</code></pre><div class="code-expected"><b>Expected output</b><code>cat + dog = [2.  0.  1.6]
-cat - dog = [0.  0.  0.2]
-2 * cat  = [2.  0.  1.8]</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the king−man+woman≈queen analogy in the text comes from the classic word-embedding paper (see sources) and refers to vectors trained on real data — toy vectors are not guaranteed to reproduce it.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/vectors/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the king−man+woman≈queen analogy in the text comes from the classic word-embedding paper (see sources) and refers to vectors trained on real data — toy vectors are not guaranteed to reproduce it.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Two arrows (cat, dog) joined head-to-tail into a new arrow; beside them a hand stretches an arrow to double length marked 2×; numbers pulse alongside the arrows.</p><code>Add/subtract: corresponding dimensions; scale: every dimension times the same factor — one line, whole-group operation</code></div>
 </section>
 <section class="chapter" id="s2">
@@ -256,26 +232,7 @@ cat - dog = [0.  0.  0.2]
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✍</span> Hands-on: computing word similarity with dot products</h2></header>
 <div class="ch-body"><p>The code below is this lesson's hands-on part: it defines four toy vectors and computes dot products and cosine similarities for four word pairs, with real run output — cat vs kitten gives cosine 0.987; cat vs dog, 0.939; cat vs bread, only 0.131. The ranking matches intuition: kitten is closest to cat because they are 'the same family,' differing only in the cuteness dimension; dog is also an animal, but its cuteness is set lower in the toy vector, so it falls slightly behind; bread belongs to a completely different world, with similarity near zero. The principle 'similarity equals semantic distance' already stands in this tiny example — the dot product reads directional agreement, and cosine removes the length factor. Notice one detail along the way: the dot product has no fixed bounds — its size depends on how long the vectors are — while cosine always lands between -1 and 1, which makes cross-group comparisons fairer.</p><p>But the boundary must be stated: this ranking comes from vectors we set by hand, with named dimensions and deliberately chosen values. Real models' word vectors are learned automatically from massive text — the word2vec paper paved this road, after which the embedding layer became standard equipment in language models; their dimensions have no names, and similarity comes from the statistical regularity of 'which words appear together.' The framework, however, is identical: turn words into vectors, compute similarity, find the nearest — semantic search is exactly this pipeline scaled up to massive data. Action: add one more word you like to the code (invent its vector yourself), or change any dimension, run it, and watch how the similarities shift — that is the fastest way to build intuition. Once comfortable, try a counterintuitive experiment: set the vectors of 'bread' and 'toast' very close — you will see that similarity is entirely determined by the numbers you choose, and the initiative is in your hands.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 动手：用点积和余弦相似度算「词与词有多亲近」
-import numpy as np
-
-vocab = {
-    "猫":   np.array([1.0, 0.0, 0.9]),
-    "小猫": np.array([0.8, 0.0, 1.0]),
-    "狗":   np.array([1.0, 0.0, 0.4]),
-    "面包": np.array([0.0, 1.0, 0.2]),
-}
-
-def cosine(a, b):
-    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))
-
-pairs = [("猫", "小猫"), ("猫", "狗"), ("猫", "面包"), ("小猫", "面包")]
-for w1, w2 in pairs:
-    dot = float(vocab[w1] @ vocab[w2])
-    print(f"{w1} vs {w2}: 点积={dot:.2f}  余弦={cosine(vocab[w1], vocab[w2]):.3f}")</code></pre><div class="code-expected"><b>Expected output</b><code>猫 vs 小猫: 点积=1.70  余弦=0.987
-猫 vs 狗: 点积=1.36  余弦=0.939
-猫 vs 面包: 点积=0.18  余弦=0.131
-小猫 vs 面包: 点积=0.20  余弦=0.153</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the vocabulary and vectors are a teaching toy setup and the numbers do not represent similarity in real language; @ is the dot-product operator and np.linalg.norm computes lengths.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/vectors/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the vocabulary and vectors are a teaching toy setup and the numbers do not represent similarity in real language; @ is the dot-product operator and np.linalg.norm computes lengths.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A small round table seats four word-vector pieces: cat and kitten sit close and shake hands, cat and dog sit one seat apart, and bread sits alone at the far end of the room; a printed sheet of the real run output lies on the table.</p><code>Real run: cat-kitten 0.987 &gt; cat-dog 0.939 &gt; cat-bread 0.131 — similarity = semantic distance</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -298,12 +255,12 @@ for w1, w2 in pairs:
 <div class="mis-no"><b>× Two words with similar spellings must have high vector similarity.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Similarity in real word vectors comes from statistics of usage contexts, not spelling: two words spelled completely differently can be close in meaning and adjacent as vectors, while two similarly spelled but unrelated words may sit far apart.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>向量就是一串数：AI 表示文字、图片、声音的最基本形态，每一维都能按下标取出，运算整体逐维进行。</li><li>加法、减法、数乘是基本运算；点积把对应维度相乘再求和，除以长度乘积得到余弦相似度，专门量方向合拍。</li><li>余弦相似度能量出语义远近：「猫」和「小猫」就近于「猫」和「面包」；语义搜索与 RAG 都建在这个地基上。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain what a vector is, and read a vector's dimension count and the value of any dimension.</li><li>Add, subtract, and scale vectors, and predict the results by hand.</li><li>Compute dot products and cosine similarity with numpy to measure how close two words are.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93/">Term: Vector database</a></li><li><a href="https://learn.specul.com/en/term/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">Term: Machine learning</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html" rel="noopener">NumPy Docs: NumPy absolute beginner</a><small>NumPy 项目 · Official docs</small></li><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.dot.html" rel="noopener">NumPy Docs: numpy.dot</a><small>NumPy 项目 · Official docs</small></li><li><a href="https://arxiv.org/abs/1301.3781" rel="noopener">Mikolov et al.: Efficient Estimation of Word Representations in Vector Space</a><small>arXiv · Paper</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html" rel="noopener">NumPy Docs: NumPy absolute beginner</a><small>NumPy project · Official docs</small></li><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.dot.html" rel="noopener">NumPy Docs: numpy.dot</a><small>NumPy project · Official docs</small></li><li><a href="https://arxiv.org/abs/1301.3781" rel="noopener">Mikolov et al.: Efficient Estimation of Word Representations in Vector Space</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/errors-and-debugging/"><span>← Previous lesson</span><b>读报错与调试：红字不是怪物，是路标</b></a>
-<a class="next" href="/en/course/matrix-multiplication/"><span>Next lesson →</span><b>线性代数 II：矩阵乘法——模型内部就是它</b></a>
+<a href="/en/course/errors-and-debugging/"><span>← Previous lesson</span><b>Reading errors and debugging: red text is a signpost, not a monster</b></a>
+<a class="next" href="/en/course/matrix-multiplication/"><span>Next lesson →</span><b>Linear algebra II: matrix multiplication — what's inside a model</b></a>
 </div>
 </article>
 <aside class="rail">

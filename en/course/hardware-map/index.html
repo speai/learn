@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Hardware map: GPU, CPU, NPU, memory, and bandwidth | Learn…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/hardware-map/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,108 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: memory and bandwidth accounts</h2></header>
 <div class="ch-body"><p>Now let us see the memory and bandwidth accounts hands-on. We simulate: ① five hardware division items (roles of GPU/CPU/NPU/memory/bandwidth); ② the memory account (four tiers of models 1B/7B/13B/70B times three precisions fp16/int8/int4: a 7B fp16 needs 14GB, int4 only 3.5GB); ③ the bandwidth account (under 900 GB/s bandwidth, a 7B fp16 about 64 tokens per second, a 70B about 6 tokens per second ceiling); ④ a four-scenario decision tree (learning/assistant/service/edge). On the decision-tree module of the demo: the decision tree is not mutually exclusive but progressive — learning experiments with consumer cards, upgrading to 16GB+ cards, teams moving to datacenter cards, edge using NPUs. Upgrade hardware by growth stage, not all at once. On the bandwidth-account module of the demo: the bandwidth account is a ceiling, not a measurement — actual speed is also affected by framework efficiency, KV cache reads, and sampling overhead (usually reaching 60-80% of the ceiling). Use the ceiling to estimate, use measurements to be accurate. On the division module of the demo: the cognitive value of hardware division lies in locating bottlenecks — when it cannot run, first ask: is memory enough (does it fit), is bandwidth enough (can it be read), is compute enough (can it compute fast). Three questions locate the bottleneck direction.</p><p>Run the code and look at the results: five division items, twelve cells of the memory account (four models three precisions), two tiers of the bandwidth account (64 and 6 tokens per second), four decision-tree scenarios. The action for this segment: run the code once, then calculate how large a model your card can run. On the memory-account module of the demo: fitting in the memory account is a necessary but not sufficient condition — fitting also requires running (enough bandwidth) and running stably (cooling and power). Fitting is only the first gate. Instance of fitting being only the first gate: an 8GB card fits 7B int4 (3.5GB weights) but when long contexts grow the KV cache to 2GB+ it gets tight — the fitting judgment must be calculated by worst case.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === D1 硬件地图 ===
-# 场景：GPU/CPU/NPU/显存/带宽——认识跑模型的硬件
-
-# 1) 硬件分工：谁做什么（模拟）
-print("=== 硬件分工 ===")
-roles = [
-    ("GPU", "矩阵运算主力", "跑大模型训练与推理"),
-    ("CPU", "通用控制", "数据预处理、调度、轻量推理"),
-    ("NPU/AI 芯片", "专用加速", "高效但生态封闭（手机/边缘）"),
-    ("显存（HBM）", "模型与 KV 缓存的家", "装不下就是硬装不下"),
-    ("内存/带宽", "数据搬运通道", "带宽决定喂数据速度"),
-]
-for name, role, note in roles:
-    print(f"  [{name}] {role}——{note}")
-print("  要点：GPU 算、显存装、带宽喂——三者缺一跑不动大模型")
-
-# 2) 显存账：模型权重占多少（模拟）
-print("\n=== 显存账：权重体积 ===")
-import numpy as np
-models = [(1, "1B"), (7, "7B"), (13, "13B"), (70, "70B")]
-for params_b, name in models:
-    for bits, prec in [(16, "fp16"), (8, "int8"), (4, "int4")]:
-        gb = params_b * bits / 8
-        print(f"  {name} 模型 {prec}：{gb:.1f} GB")
-    print()
-print("  要点：7B fp16 要 14GB——消费级 8GB 卡跑不了 fp16，要 int4（3.5GB）")
-
-# 3) 带宽账：推理速度上限（模拟）
-print("\n=== 带宽账：单路推理速度上限 ===")
-# 生成每个 token 要读一遍全部权重（memory-bound）
-bandwidth_gbs = 900  # GB/s（如 H100 HBM3）
-for params_b, name in [(7, "7B"), (70, "70B")]:
-    weight_gb = params_b * 2  # fp16
-    tps = bandwidth_gbs / weight_gb
-    print(f"  {name} fp16（权重 {weight_gb} GB）÷ 带宽 {bandwidth_gbs} GB/s ≈ {tps:.0f} tok/s 上限")
-print("  要点：推理是带宽活——每秒读一遍权重，带宽定速度上限")
-
-# 4) 硬件地图决策树（模拟）
-print("\n=== 硬件地图决策树 ===")
-tree = [
-    ("只是学习/试验", "消费级卡（RTX 4060/4090）或纯 CPU + 量化模型"),
-    ("个人本地助手", "16GB+ 显存消费卡 + int4 量化 7B-13B"),
-    ("团队服务", "数据中心卡（A100/H100）或多卡消费卡 + vLLM"),
-    ("边缘/移动", "NPU/手机芯片 + 1B-3B 小模型"),
-]
-for scene, hardware in tree:
-    print(f"  [{scene}] {hardware}")
-print("  要点：按场景选硬件——学习用消费卡、服务用数据中心卡、边缘用 NPU")
-
-# 5) 硬件入门清单（模拟）
-print("\n=== 硬件入门清单 ===")
-checks = [
-    "① 认清三件套：GPU 算、显存装、带宽喂",
-    "② 算显存账：权重量化后多大 + KV 缓存多少",
-    "③ 算带宽账：推理速度上限 = 带宽 ÷ 权重量",
-    "④ 按场景选：学习/助手/服务/边缘四场景四方案",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 硬件分工 ===
-  [GPU] 矩阵运算主力——跑大模型训练与推理
-  [CPU] 通用控制——数据预处理、调度、轻量推理
-  [NPU/AI 芯片] 专用加速——高效但生态封闭（手机/边缘）
-  [显存（HBM）] 模型与 KV 缓存的家——装不下就是硬装不下
-  [内存/带宽] 数据搬运通道——带宽决定喂数据速度
-  要点：GPU 算、显存装、带宽喂——三者缺一跑不动大模型
-
-=== 显存账：权重体积 ===
-  1B 模型 fp16：2.0 GB
-  1B 模型 int8：1.0 GB
-  1B 模型 int4：0.5 GB
-
-  7B 模型 fp16：14.0 GB
-  7B 模型 int8：7.0 GB
-  7B 模型 int4：3.5 GB
-
-  13B 模型 fp16：26.0 GB
-  13B 模型 int8：13.0 GB
-  13B 模型 int4：6.5 GB
-
-  70B 模型 fp16：140.0 GB
-  70B 模型 int8：70.0 GB
-  70B 模型 int4：35.0 GB
-
-  要点：7B fp16 要 14GB——消费级 8GB 卡跑不了 fp16，要 int4（3.5GB）
-
-=== 带宽账：单路推理速度上限 ===
-  7B fp16（权重 14 GB）÷ 带宽 900 GB/s ≈ 64 tok/s 上限
-  70B fp16（权重 140 GB）÷ 带宽 900 GB/s ≈ 6 tok/s 上限
-  要点：推理是带宽活——每秒读一遍权重，带宽定速度上限
-
-=== 硬件地图决策树 ===
-  [只是学习/试验] 消费级卡（RTX 4060/4090）或纯 CPU + 量化模型
-  [个人本地助手] 16GB+ 显存消费卡 + int4 量化 7B-13B
-  [团队服务] 数据中心卡（A100/H100）或多卡消费卡 + vLLM
-  [边缘/移动] NPU/手机芯片 + 1B-3B 小模型
-  要点：按场景选硬件——学习用消费卡、服务用数据中心卡、边缘用 NPU
-
-=== 硬件入门清单 ===
-  ① 认清三件套：GPU 算、显存装、带宽喂
-  ② 算显存账：权重量化后多大 + KV 缓存多少
-  ③ 算带宽账：推理速度上限 = 带宽 ÷ 权重量
-  ④ 按场景选：学习/助手/服务/边缘四场景四方案</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/hardware-map/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: twelve cells of the memory account (four models three precisions), bandwidth account 64/6 tokens per second, decision tree</p><code>Hands-on demo: two accounts plus decision tree — calculate before buying a card</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -360,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Bigger models are always slower — no hardware makes them fast.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. The speed ceiling is set by the bandwidth account (bandwidth divided by weight size), but batching amortizes the cost of reading weights (read once, use for many tokens) and quantization reduces weight size (int4 is a quarter of fp16) — engineering means can significantly speed up.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>硬件分工三件套：GPU 算（矩阵运算主力）、显存装（权重 + KV 缓存的家）、带宽喂（数据搬运通道）——缺一跑不动大模型。</li><li>显存账：权重体积 = 参数量 × 字节数（fp16 2/int8 1/int4 0.5）——7B fp16 要 14GB、int4 只要 3.5GB；实际显存还要加 KV 缓存与激活值。</li><li>带宽账：推理速度上限 = 带宽 ÷ 权重量（900 GB/s 下 7B 约 64 tok/s、70B 约 6）——批处理摊薄、量化减重、HBM 提带宽。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know hardware division: GPU computes (matrix operations), memory holds (weights plus KV cache), bandwidth feeds (data transfer) — missing any one, large models cannot run.</li><li>Calculate two accounts: the memory account (7B fp16 14GB/int4 3.5GB) and the bandwidth account (speed ceiling equals bandwidth divided by weight size; a 7B model about 64 tokens per second).</li><li>Choose hardware by scenario: learning uses consumer cards, assistants use 16GB+ cards with quantization, services use datacenter cards, edge uses NPUs with small models.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/GPU/">Term: GPU</a></li><li><a href="https://learn.specul.com/en/term/%E6%98%BE%E5%AD%98/">Term: VRAM</a></li><li><a href="https://learn.specul.com/en/term/HBM%EF%BC%88%E9%AB%98%E5%B8%A6%E5%AE%BD%E6%98%BE%E5%AD%98%EF%BC%89/">Term: HBM</a></li><li><a href="https://learn.specul.com/en/term/CPU%20%E6%8E%A8%E7%90%86/">Term: CPU inference</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://developer.nvidia.com/cuda-zone" rel="noopener">NVIDIA CUDA parallel computing platform</a><small>NVIDIA · Official docs</small></li><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp: running large models on CPUs</a><small>ggml-org · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/reproducing-a-result-model-line/"><span>← Previous lesson</span><b>复现一个结果：看懂变成做到</b></a>
-<a class="next" href="/en/course/selection-how-much-vram/"><span>Next lesson →</span><b>选型：多大显存跑多大模型</b></a>
+<a href="/en/course/reproducing-a-result-model-line/"><span>← Previous lesson</span><b>Reproducing a result: from understanding to doing</b></a>
+<a class="next" href="/en/course/selection-how-much-vram/"><span>Next lesson →</span><b>Selection: how much memory runs how large a model</b></a>
 </div>
 </article>
 <aside class="rail">

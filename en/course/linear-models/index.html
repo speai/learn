@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Linear models: a boundary drawn by a single straight line…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/linear-models/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,57 +226,7 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Squeezing a score into a probability: the sigmoid</h2></header>
 <div class="ch-body"><p>The problem left by the previous act is this: the weighted-sum score can be any real number — as small as negative infinity, as large as positive infinity — but classification wants a probability, and a probability must live between zero and one. How do the two ends connect? The answer is a function shaped like the letter S, called the sigmoid, sometimes translated as the S-shaped function. Its recipe is blunt: negate the score, exponentiate it, add one, then take the reciprocal. Feed it thirty or negative thirty; the result still lands steadily between zero and one. Three positions are worth memorizing: when the score equals zero, the output is exactly one half — a coin flip, maximum hesitation; when the score is a large positive number, the output hugs one — nearly certain to belong to the positive class; when the score is a large negative number, it hugs zero — nearly certain to belong to the negative class. The 'logistic' in logistic regression refers to this S-shaped curve: it compresses the infinitely wide score axis into the finitely wide probability axis.</p><p>Staring at the formula gives no feel; running it does. The code below defines the function, then computes a probability for each of five scores: negative six, negative two, zero, two, and six. The output has five lines, each pairing a score with a probability. When reading it, check three spots: on the zero-score line, is the probability exactly one half; as the score moves from two to six, does the probability creep closer to one without ever reaching it; are the two negative lines symmetrically close to zero. These five pairs of numbers are the fingerprint of the curve — from then on, wherever you meet a sigmoid in a textbook or a framework, you will recognize its temperament at a glance. Also notice: this function uses only one exponentiation, one addition, and one division — no training, no parameters to learn. It is not a model, just a gate at the model's mouth. Action: guess what the probability would be at score ten, then run the code to test your instinct.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-def sigmoid(z):
-    return 1 / (1 + np.exp(-z))
-
-for score in [-6, -2, 0, 2, 6]:
-    p = sigmoid(score)
-    print(f'score={score:&gt;3}  probability={p:.4f}')</code></pre><div class="code-expected"><b>Expected output</b><code>score= -6  probability=0.0025
-score= -2  probability=0.1192
-score=  0  probability=0.5000
-score=  2  probability=0.8808
-score=  6  probability=0.9975</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; no randomness, output matches word for word.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>An S-shaped curve sweeps across the frame: the horizontal axis is the score, the vertical axis is the probability; a dashed line crosses at one half, and the curve pierces its midpoint exactly at score zero.</p><code>sigmoid(score) = 1 / (1 + e^-score) | score 0 → probability 0.5</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> The ruler for classification, and an unexpectedly simple gradient</h2></header>
-<div class="ch-body"><p>With the probability in hand, one ruler is still missing: how do you judge whether that probability is a good report? The previous lesson measured numerical gaps with squared error; in classification settings you swap in cross-entropy — the button planted at the end of that lesson is now officially untied. Cross-entropy measures 'how surprised the model is by the truth': when the true class is one and the model reports zero point nine nine, there is little surprise and the loss is small; when it reports zero point zero one, the surprise is huge and the loss spikes. In other words, it does not look at how far the probability is numerically, only whether the probability stands on the side of the truth and how firmly. This property fits classification exactly: what classification wants was never 'numerical closeness' but 'the right stance.' The earlier information theory lesson computed the entropy of a Chinese sentence; here is the same account book: the loss equals the negative logarithm of the probability on the true side. The closer the probability to the truth, the closer the negative log to zero; the closer it to the opposite side, the more unboundedly large it grows.</p><p>With the ruler chosen, here comes the most elegant coincidence of this lesson. In the calculus lesson a level above, the chain rule was a tangle you had to chew on for a long time; but once the sigmoid meets cross-entropy, the gradient with respect to the weights simplifies to a surprising degree: each term is just 'predicted probability minus true label,' multiplied by the corresponding feature, then averaged over all samples. In other words, the size of the gradient equals exactly how much the model errs — when every prediction is right, the gradient is zero and not a step is needed; the more wildly a prediction errs, the larger the gradient and the fiercer the step. You do not need to derive the chain rule by hand in this lesson; just remember the conclusion: the error itself is the direction. So the whole training loop is identical to the previous lesson: compute probabilities, compute the loss, compute the gradient, update the weights, repeat. The engine is unchanged; the ruler changed and the gradient formula changed — that is all, two things. Action: predict first — if the model happens to report one half on some sample, what is the gradient of that term?</p></div>
-<div class="ch-visual"><b>Visual cue</b><p>A ruler labeled 'cross-entropy' stands beside the probability axis, its graduations dense on one side and sparse on the other: looser near the truth, stretching longer toward the opposite side; a small line beside it reads: the error itself is the direction.</p><code>Loss = negative log of the probability on the true side | Gradient = (prediction − truth) × feature, averaged</code></div>
-</section>
-<section class="chapter" id="s3">
-<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚡</span> Hands-on: training logistic regression from scratch in numpy</h2></header>
-<div class="ch-body"><p>First, how the data is built. Using random seed forty-two, generate sixty two-dimensional points: thirty around the center negative two, negative one, labeled class zero; another thirty around the center two, one, labeled class one; each cloud gets Gaussian noise with standard deviation zero point eight, so a small overlap zone remains between the two clouds. This recipe matches the most common classification scenario in reality: two classes that are broadly separable, with fuzzy samples always lingering near the boundary. The model starts from the most naive state: both weights zero, bias zero — at the opening it knows nothing about the data, every sample gets score zero and probability one half. Learning rate zero point five, five hundred steps, and each step does four things: compute scores and probabilities for all samples with the current weights; compute the loss by cross-entropy; compute the gradient as 'prediction minus truth'; update weights and bias. The small anti-overflow clamp in the code trims probabilities to between one millionth and one, so the logarithm never eats a zero. Action: before running, estimate — are fifty steps enough to converge?</p><p>The results live in the three output lines. Line one: the learned weights are about three point six two and one point seven nine, with bias zero point four two. The direction of these numbers carries meaning — the weight vector points roughly toward the class-one cloud, meaning the normal direction of the boundary line is exactly 'the direction where the score rises fastest toward class one'; a positive bias means the boundary as a whole shifted a bit toward the negative side, landing neatly in the middle of the overlap zone. Line two: accuracy one point zero zero zero — all sixty points judged correctly. Line three: final loss zero point zero zero three eight, near zero — every sample's probability stands firmly on its own class side. This experiment is small in scale, but the full kit of training parts is inside it: data, model, loss, gradient, looping updates, evaluation numbers. Whatever larger model you meet later, the skeleton is these same parts — just more parameters and bigger data. Action: change the seed, or pull the two centers closer, and watch how accuracy responds.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(42)
-n = 60
-x0 = rng.normal(loc=[-2, -1], scale=0.8, size=(n // 2, 2))
-x1 = rng.normal(loc=[2, 1], scale=0.8, size=(n - n // 2, 2))
-X = np.vstack([x0, x1])
-y = np.array([0] * (n // 2) + [1] * (n - n // 2))
-
-w = np.zeros(2)
-b = 0.0
-lr = 0.5
-loss = 0.0
-for step in range(500):
-    z = X @ w + b
-    p = 1 / (1 + np.exp(-z))
-    loss = -np.mean(y * np.log(np.clip(p, 1e-7, 1)) + (1 - y) * np.log(np.clip(1 - p, 1e-7, 1)))
-    gw = X.T @ (p - y) / n
-    gb = np.mean(p - y)
-    w -= lr * gw
-    b -= lr * gb
-
-pred = (X @ w + b &gt;= 0).astype(int)
-acc = np.mean(pred == y)
-print('w =', np.round(w, 2).tolist(), 'b =', round(float(b), 2))
-print('accuracy = {:.3f}'.format(acc))
-print('final loss = {:.4f}'.format(loss))</code></pre><div class="code-expected"><b>Expected output</b><code>w = [3.62, 1.79] b = 0.42
-accuracy = 1.000
-final loss = 0.0038</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; the random seed is fixed at forty-two, so the output is reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/linear-models/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; the random seed is fixed at forty-two, so the output is reproducible.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Two point clouds in a coordinate system: the lower-left cloud labeled class zero, the upper-right labeled class one; a straight line passes through the middle of the overlap zone, each cloud resting on one side; a small blackboard in the corner shows the three output lines.</p><code>seed 42 | w = [3.62, 1.79], b = 0.42 | accuracy = 1.000 | loss = 0.0038</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -299,12 +249,12 @@ final loss = 0.0038</code></div><div class="code-note">Verified locally with Pyt
 <div class="mis-no"><b>× With enough training, logistic regression can solve any classification problem.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Its boundary is always a straight line; for XOR-style problems no single line can cut, no number of steps helps — capacity is the limit, and you need another model family or stacked nonlinear transforms.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>线性模型的骨架是一次加权和加一条边界；逻辑回归用 sigmoid 把分数压成概率，再划出一条直线边界。</li><li>分类的尺子是交叉熵，量模型对真实答案有多意外；配上 sigmoid 后梯度化简成预测误差本身，下降循环直接复用。</li><li>线性模型的天花板是一条直线切不开数据；要突破，得叠非线性变换换神经网络上路，或者改用决策树这类会切方块的模型。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State the difference between regression and classification, and the role logistic regression plays within it.</li><li>Run the numpy logistic regression training and report the learned weights, bias, and accuracy.</li><li>Explain why classification uses cross-entropy as the loss and why its gradient formula is unusually simple.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/">Term: supervised learning</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E6%90%AD%E4%B8%80%E6%9D%A1%E6%9C%80%E5%B0%8F%E8%AF%84%E6%B5%8B%E6%B5%81%E7%A8%8B/">Guide: how to build a minimal evaluation pipeline</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html" rel="noopener">scikit-learn official documentation: LogisticRegression (the standard logistic regression implementation)</a><small>scikit-learn · Official docs</small></li><li><a href="https://hastie.su.domains/ElemStatLearn/" rel="noopener">An Introduction to Statistical Learning, Chapter 4: Linear methods for classification (the textbook treatment of logistic regression)</a><small>Hastie、Tibshirani 等（免费在线稿） · 教科书级共识</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy 项目 · Official docs</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html" rel="noopener">scikit-learn official documentation: LogisticRegression (the standard logistic regression implementation)</a><small>scikit-learn · Official docs</small></li><li><a href="https://hastie.su.domains/ElemStatLearn/" rel="noopener">An Introduction to Statistical Learning, Chapter 4: Linear methods for classification (the textbook treatment of logistic regression)</a><small>Hastie, Tibshirani et al. (free online draft) · Textbook consensus</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy project · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/loss-and-optimization/"><span>← Previous lesson</span><b>损失与优化：同一个问题，换把尺子量</b></a>
-<a class="next" href="/en/course/trees-and-clustering/"><span>Next lesson →</span><b>树与聚类：切问题的刀，找堆的眼</b></a>
+<a href="/en/course/loss-and-optimization/"><span>← Previous lesson</span><b>Loss and optimization: the same problem, measured with a different ruler</b></a>
+<a class="next" href="/en/course/trees-and-clustering/"><span>Next lesson →</span><b>Trees and clustering: the knife that cuts, the eye that groups</b></a>
 </div>
 </article>
 <aside class="rail">

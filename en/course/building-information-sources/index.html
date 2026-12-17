@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Building information sources: the subscription system and…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/building-information-sources/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,79 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: building a subscription system</h2></header>
 <div class="ch-body"><p>Now let us build a subscription system hands-on. We simulate the attention budget allocation of the four information source layers: first-hand announcements 20%, arXiv 30%, HF/leaderboards 30%, second-hand interpretations 20%. Then look at how the same event (new model release) is presented across the four layers, and finally pass the pitfall checklist. On the demo: budget allocation is a relative value — 20/30/30/20 is a reference starting point, not an iron rule. Different scenarios need different budgets: for research, increase the arXiv budget to 40%; for engineering, increase the HF leaderboard budget to 40%. The budget follows the scenario. On the demo: budget allocation is not a one-time configuration — review once a quarter: which layer of information helped you make correct decisions, which layer led you into pitfalls; adjust the budget by effect. The budget is alive, not dead.</p><p>Run the code and look at the results: the four-layer budget allocation is clear (20/30/30/20); the same event is presented differently across the four layers (the official release page has parameters and scores, the technical report has method details, the model card has community ratings, the official account may exaggerate); all four checkpoints of the pitfall checklist are present. The action for this segment: run the code once, then adjust the budget proportions to your own scenario. This pairs with the L5-11 hyperparameter: attention budget is like a hyperparameter — no standard answer, tune by task. lr has range intuition, budget has proportion intuition; both are empirical starting points adjusted by measurement. See also the L5-12 training stability: budget allocation is like training stability — over-biasing one layer (information overload) causes problems; balanced allocation is stable. Too few first-hand announcements lag, too much second-hand distorts; balance is stable.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === L5-18 建立信息源：arXiv/HF/榜单/一手公告的订阅体系 ===
-
-# 场景：模拟一个「信息源订阅体系」的构建过程
-# 四层信息源：一手公告 &gt; arXiv &gt; HF/榜单 &gt; 二手解读
-sources = [
-    ("一手公告", "官方博客/发布页", "权威但滞后", "最高"),
-    ("arXiv", "论文预印本", "最早但需甄别", "高"),
-    ("HF/榜单", "模型库/排行榜", "实用但易刷分", "中"),
-    ("二手解读", "公众号/媒体", "易读但可能失真", "低"),
-]
-print("=== 四层信息源体系 ===")
-for name, what, trait, trust in sources:
-    print(f"  [{name}] {what} | {trait} | 可信度: {trust}")
-
-# 订阅体系：按优先级配置「注意力预算」
-budget = {
-    "一手公告": 0.2,   # 每天看一次官方发布
-    "arXiv": 0.3,      # 每周扫一次新论文（标题+摘要）
-    "HF/榜单": 0.3,    # 每周看一次榜单变化
-    "二手解读": 0.2,   # 有空才看，用来补背景
-}
-print("\n=== 注意力预算分配 ===")
-for name, ratio in budget.items():
-    print(f"  {name}: {ratio:.0%}")
-
-# 信息源质量评估：同一事件（新模型发布）在不同源的呈现
-event = "某团队发布新模型"
-presentations = {
-    "一手公告": "官方发布页：模型名、参数、评测分数、开源链接",
-    "arXiv": "技术报告：方法细节、实验设置、消融研究",
-    "HF/榜单": "模型卡片：下载量、社区评分、使用示例",
-    "二手解读": "公众号文章：可能夸大、可能漏关键信息",
-}
-print("\n=== 同一事件在不同源的呈现 ===")
-for src, pres in presentations.items():
-    print(f"  [{src}] {pres}")
-
-# 建立信息源的「防坑」清单
-print("\n=== 信息源防坑清单 ===")
-pitfalls = [
-    "别只看二手解读——源头信息可能被扭曲",
-    "榜单分数要查样本量——刷分很常见",
-    "arXiv 论文要查是否被会议接收——质量参差",
-    "一手公告最权威，但注意发布时间（可能滞后）",
-]
-for p in pitfalls:
-    print(f"  - {p}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 四层信息源体系 ===
-  [一手公告] 官方博客/发布页 | 权威但滞后 | 可信度: 最高
-  [arXiv] 论文预印本 | 最早但需甄别 | 可信度: 高
-  [HF/榜单] 模型库/排行榜 | 实用但易刷分 | 可信度: 中
-  [二手解读] 公众号/媒体 | 易读但可能失真 | 可信度: 低
-
-=== 注意力预算分配 ===
-  一手公告: 20%
-  arXiv: 30%
-  HF/榜单: 30%
-  二手解读: 20%
-
-=== 同一事件在不同源的呈现 ===
-  [一手公告] 官方发布页：模型名、参数、评测分数、开源链接
-  [arXiv] 技术报告：方法细节、实验设置、消融研究
-  [HF/榜单] 模型卡片：下载量、社区评分、使用示例
-  [二手解读] 公众号文章：可能夸大、可能漏关键信息
-
-=== 信息源防坑清单 ===
-  - 别只看二手解读——源头信息可能被扭曲
-  - 榜单分数要查样本量——刷分很常见
-  - arXiv 论文要查是否被会议接收——质量参差
-  - 一手公告最权威，但注意发布时间（可能滞后）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/building-information-sources/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A budget allocation diagram: a pie chart of first-hand 20%, arXiv 30%, HF 30%, second-hand 20%</p><code>Attention budget: first-hand 20%, arXiv 30%, HF 30%, second-hand 20% — the budget is the priority</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -331,12 +259,12 @@ for p in pitfalls:
 <div class="mis-no"><b>× All arXiv papers have been peer-reviewed.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. arXiv is a preprint platform; most papers have not been peer-reviewed — quality varies. Check whether the paper is accepted by a conference or journal; accepted ones are more credible.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>四层信息源：一手公告（权威）、arXiv（最早）、HF 榜单（实用）、二手解读（背景），按可信度分层。</li><li>注意力预算：一手 20%、arXiv 30%、HF 30%、二手 20%——预算即优先级，交叉验证才是完整信息。</li><li>四项防坑：别只看二手、榜单查样本量、arXiv 查接收、一手公告看时间。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Build the four-layer information sources: first-hand announcements (authoritative), arXiv (earliest), HF/leaderboards (practical), second-hand interpretations (background), layered by credibility.</li><li>Allocate the attention budget: first-hand 20%, arXiv 30%, HF/leaderboards 30%, second-hand 20% — the budget determines information quality.</li><li>Avoid pitfalls: do not only read second-hand, check leaderboard sample sizes, check arXiv acceptance, check first-hand timing — four pitfalls guard information quality.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Limitations of model evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline and online evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%A5%B1%E5%92%8C/">Term: Evaluation saturation</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://huggingface.co/docs/hub/index" rel="noopener">Hugging Face model hub documentation</a><small>Hugging Face · Official docs</small></li><li><a href="https://info.arxiv.org/help/" rel="noopener">arXiv user guide</a><small>arXiv · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/paper-reading-method/"><span>← Previous lesson</span><b>论文精读法：结构读法与证据检查</b></a>
-<a class="next" href="/en/course/release-tracking-and-self-eval/"><span>Next lesson →</span><b>追发布与自建评测：新模型 48 小时评估</b></a>
+<a href="/en/course/paper-reading-method/"><span>← Previous lesson</span><b>Paper reading method: structural reading and evidence checking</b></a>
+<a class="next" href="/en/course/release-tracking-and-self-eval/"><span>Next lesson →</span><b>Release tracking and self-eval: the 48-hour evaluation of new models</b></a>
 </div>
 </article>
 <aside class="rail">

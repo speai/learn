@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Overfitting and generalization: the student who memorizes…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/overfitting-and-generalization/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,70 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☕</span> Hands-on: deliberately engineer an overfit</h2></header>
 <div class="ch-body"><p>First, how the data is built. The true curve is a cubic function, with noise of standard deviation zero point four added on top — simulating the real world, where observations always carry measurement error and chance. Fourteen points on the curve form the training set; forty-one other points form the test set. Note that the test set also carries noise: new data is never clean, and that is exactly the fairness of the assessment — it will not be gentle with you just because your training points were tidy. Then fit with three degrees: degree one is a straight line, degree three is close to the true curve's shape, and degree twelve has enough freedom to thread through every training point. The error measure is mean squared error, reported separately for training and test — six numbers, the complete medical report of this ailment.</p><p>About the code: polyfit performs least-squares fitting and returns the coefficients of the polynomial of the chosen degree; polyval evaluates the fitted curve at given positions; mse computes the mean squared error. The random seed is fixed at forty-two, so the data is fully reproducible — the numbers you get will match the expected output below word for word. Note one design detail: the training and test sets come from the same true curve, differing only in 'questions seen in the practice book' versus 'questions unseen in the exam,' so any difference in error is attributed to the model's degree, with no other factor interfering. This is the old trick of controlling variables: change one thing at a time. Action: run the code, write down the six numbers, and just record them for now — no judgment yet.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(42)
-
-def f(x):
-    return 0.5 * x**3 - x
-
-x_train = np.linspace(-2, 2, 14)
-y_train = f(x_train) + rng.normal(0, 0.4, 14)
-x_test = np.linspace(-2, 2, 41)
-y_test = f(x_test) + rng.normal(0, 0.4, 41)
-
-def mse(pred, y):
-    return float(np.mean((pred - y) ** 2))
-
-for deg in [1, 3, 12]:
-    coef = np.polyfit(x_train, y_train, deg)
-    tr = mse(np.polyval(coef, x_train), y_train)
-    te = mse(np.polyval(coef, x_test), y_test)
-    print(f'次数 {deg}: 训练误差 {tr:.3f} | 测试误差 {te:.3f}')</code></pre><div class="code-expected"><b>Expected output</b><code>次数 1: 训练误差 0.628 | 测试误差 0.531
-次数 3: 训练误差 0.100 | 测试误差 0.127
-次数 12: 训练误差 0.003 | 测试误差 2.129</code></div><div class="code-note">Environment: Python 3.14 with NumPy; random seed 42 — data and output reproducible.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>Fourteen data points scatter across graph paper, with three fitted curves passing through them: a straight line, a gentle arc, and a wildly swinging curve that 'threads' every single point.</p><code>14 train points + 41 test points | Degrees 1 / 3 / 12 | Error = mean squared error</code></div>
-</section>
-<section class="chapter" id="s3">
-<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">➗</span> Reading the results: three curves, three conditions</h2></header>
-<div class="ch-body"><p>Read the six numbers one by one. Degree one: training zero point six two eight, test zero point five one three — both high, underfitting: a straight line cannot bend, cannot even hold the training data, and of course cannot hold new data either. Its error is not 'memorizing too much' but 'learning too little': not enough capacity, the pattern never got in. Degree three: training zero point one zero zero, test zero point one two seven — both low and close, the ideal state: capacity happens to match the true curve's shape (it is a cubic function after all), so what is learned is pattern, and the noise is averaged away. The two errors being close means the model has not 'memorized' — what it learned can move house, staying accurate on a different test set. This is what good generalization looks like: not the highest training score, but the smallest gap between the two.</p><p>Degree twelve: training zero point zero zero three — near zero, the curve threads through all fourteen training points, catching the noise along with them; test two point one two nine — more than sixteen times the degree-three error. Where does the extra error come from? When degrees of freedom outnumber data points, the curve swings wildly between points to 'catch' every noise point, and on new data every swing is exposed. This is the standard face of overfitting: the training score is an illusion, the test score is the truth; the prettier the practice book, the more dangerous. Compare with the previous lesson: leakage inflates the test score, overfitting beats the test score back to its true shape — opposite directions, same root: when the relationship between paper and model is not clean, the score cannot be trusted. Action: resist the conclusion that 'high degree is simply bad' — the next section rescues degree twelve.</p></div>
-<div class="ch-visual"><b>Visual cue</b><p>Three groups of bar charts stand side by side: degree one has both bars tall, degree three has both bars short and level, and degree twelve has the left bar nearly flat on the ground while the right bar towers into the clouds.</p><code>Underfit: both high | Sweet spot: both low and close | Overfit: train near zero, test explodes</code></div>
-</section>
-<section class="chapter" id="s4">
-<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚡</span> The rescue: regularization and its two partners</h2></header>
-<div class="ch-body"><p>The idea behind regularization: add a 'penalty on large coefficients' to the loss — the curve may still hug the training points, but not by swinging wildly to do so; the strength of the penalty is controlled by lambda, the larger the harsher. About the code: vander builds the polynomial design matrix, each column being x to the zeroth, first, second, up to twelfth power; when solving the linear system, lambda times the identity matrix is added to the diagonal — this is the closed-form solution of ridge regression; the constant term is exempt from penalty, because shifting the curve does not change its shape, so penalizing it would be meaningless. Note that regularization does not change the model: it is still the same degree-twelve polynomial — only one extra rule has been added to the 'scoring standard': among curves that fit the data equally well, prefer the one that swings less. This is the original meaning of the word regularization: making the rules regular.</p><p>Reading the results: without regularization, degree twelve's test error is two point one two nine; with the penalty, at lambda equal to zero point zero one, zero point one, one, and one hundred, the test errors are zero point two seven one, zero point one eight one, zero point two two one, and zero point two zero seven — the best, zero point one eight one, is already close to degree three's zero point one two seven, meaning the model has been pulled back from the cliff edge. Note two things. First, lambda is not better when larger: at one hundred the error creeps back up, because the penalty strangles pattern and noise alike and underfitting peeks out again. Second, regularization is not 'making the model dumber'; it trades a prior — that a good curve should be smooth — for generalization. It has two partners as well: early stopping, where you stop when the validation error no longer falls — the training loop has not finished but the memory is already enough; and more data, where plentiful data takes away the stage on which surplus degrees of freedom perform. Action: run the second code block and verify these five numbers.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(42)
-
-def f(x):
-    return 0.5 * x**3 - x
-
-x_train = np.linspace(-2, 2, 14)
-y_train = f(x_train) + rng.normal(0, 0.4, 14)
-x_test = np.linspace(-2, 2, 41)
-y_test = f(x_test) + rng.normal(0, 0.4, 41)
-
-def mse(pred, y):
-    return float(np.mean((pred - y) ** 2))
-
-coef = np.polyfit(x_train, y_train, 12)
-print(f'次数 12（无正则）: 测试误差 {mse(np.polyval(coef, x_test), y_test):.3f}')
-
-def ridge_fit(x, y, deg, lam):
-    X = np.vander(x, deg + 1, increasing=True)
-    pen = lam * np.eye(deg + 1)
-    pen[0, 0] = 0.0
-    return np.linalg.solve(X.T @ X + pen, X.T @ y)
-
-for lam in [0.01, 0.1, 1.0, 100.0]:
-    coef = ridge_fit(x_train, y_train, 12, lam)
-    te = mse(np.vander(x_test, 13, increasing=True) @ coef, y_test)
-    print(f'lambda={lam}: 测试误差 {te:.3f}')</code></pre><div class="code-expected"><b>Expected output</b><code>次数 12（无正则）: 测试误差 2.129
-lambda=0.01: 测试误差 0.271
-lambda=0.1: 测试误差 0.181
-lambda=1.0: 测试误差 0.221
-lambda=100.0: 测试误差 0.207</code></div><div class="code-note">Same data as the previous code block (seed 42); lambda is the penalty strength, compared at four settings.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/overfitting-and-generalization/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Same data as the previous code block (seed 42); lambda is the penalty strength, compared at four settings.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A hand presses a spring against the wildly swinging curve, pulling the swings flat bit by bit; beside it a dial labeled lambda, its needle resting at the sweet spot left of center.</p><code>Regularization = penalty on large coefficients | lambda = penalty strength | Early stopping and more data are the other two weapons</code></div>
 </section>
 <section class="chapter" id="s5">
@@ -312,12 +249,12 @@ lambda=100.0: 测试误差 0.207</code></div><div class="code-note">Same data as
 <div class="mis-no"><b>× The harsher the regularization penalty, the safer the model.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>A penalty that is too harsh strangles the pattern along with the noise; in this lesson lambda at one hundred lets the test error creep back from zero point one eight one to zero point two zero seven — it is a knob to tune, not a switch.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>泛化是没见过的数据上照样准；训练误差低、测试误差高就是过拟合的标准诊断。</li><li>容量要匹配数据量：十四个点配十二次多项式，多余的自由度只会把噪声背下来。</li><li>正则化给大系数加罚分，把测试误差从二点一二九拉回零点一八附近；早停与加数据是另外两件武器。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Judge underfitting, the sweet spot, and overfitting from the combination of training and test errors.</li><li>Run the polynomial-fitting experiment and report the errors on both sides for the degree-12 polynomial.</li><li>Explain what regularization penalizes and why lambda is not better when larger.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E9%9B%86%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86/">Term: training and test sets</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E6%90%AD%E4%B8%80%E6%9D%A1%E6%9C%80%E5%B0%8F%E8%AF%84%E6%B5%8B%E6%B5%81%E7%A8%8B/">Guide: how to build a minimal evaluation pipeline</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1611.03530" rel="noopener">Zhang et al.: Understanding deep learning requires rethinking generalization (deep networks can memorize random labels, arXiv:1611.03530)</a><small>arXiv · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 5: Machine Learning Basics (capacity and generalization)</a><small>Goodfellow、Bengio、Courville（开放获取） · 教科书级共识</small></li><li><a href="https://learn.specul.com/en/term/%E8%BF%87%E6%8B%9F%E5%90%88/" rel="noopener">Site term: overfitting</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1611.03530" rel="noopener">Zhang et al.: Understanding deep learning requires rethinking generalization (deep networks can memorize random labels, arXiv:1611.03530)</a><small>arXiv · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 5: Machine Learning Basics (capacity and generalization)</a><small>Goodfellow, Bengio & Courville (open access) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E8%BF%87%E6%8B%9F%E5%90%88/" rel="noopener">Site term: overfitting</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/train-val-test/"><span>← Previous lesson</span><b>三份数据：训练、验证与测试——别让模型偷看答案</b></a>
-<a class="next" href="/en/course/loss-and-optimization/"><span>Next lesson →</span><b>损失与优化：同一个问题，换把尺子量</b></a>
+<a href="/en/course/train-val-test/"><span>← Previous lesson</span><b>Three sets of data: train, validation, and test — don't let the model peek at the answers</b></a>
+<a class="next" href="/en/course/loss-and-optimization/"><span>Next lesson →</span><b>Loss and optimization: the same problem, measured with a different ruler</b></a>
 </div>
 </article>
 <aside class="rail">

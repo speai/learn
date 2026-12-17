@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Chain-of-Thought Prompts: Making the Model Think Before…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/chain-of-thought-prompts/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,90 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Comparative Demo</h2></header>
 <div class="ch-body"><p>Now run the comparative demo: the same multi-step problem (Xiao Ming has 5 apples, buys 3 bags of 4 each, eats 2 — how many left); direct answering simulates a 15-35 percent error rate; chain-of-thought demonstrates five steps (5, plus 12, 17, minus 2, 15), each step checkable. The demo uses a fixed seed for reproducibility — the point of a teaching demo is not numeric precision but letting you see the difference between visible steps and one-shot answers. On the simulation: the direct-answer error rate in the demo is a simulated value (15-35 percent); the real error rate varies by problem — simple arithmetic is rarely wrong when answered directly, while multi-condition combination problems err more. The point of the simulation is demonstrating the mechanism difference, not predicting exact numbers.</p><p>Run the code and see the results: chain-of-thought principle, three usages, comparative demo, boundaries, cost account. The action for this part: try each problem on your list with the three usages; record which usage works best on which problem type — few-shot for fixed-format problems, zero-shot for casual use, voting for high-stakes problems; feel matters more than theory. On comparative experiment suggestion for the hands-on part: answer the same problem directly three times and with CoT three times, recording each — three direct answers may differ each time (unstable), while three CoT answers often agree (stable). Stability is a hidden benefit of CoT: not only right but steady. On recording habit for the hands-on part: record each trial problem, usage, answer, and correctness in a small table — as the table accumulates it becomes your own domain chain-of-thought effect baseline; selection is data-backed.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === L1-14 思维链提示：让模型「想清楚再答」 ===
-# 场景：模型答错是因为没想——思维链让它先想再答
-
-# 1) 为什么需要思维链（模拟）
-print("=== 为什么需要思维链 ===")
-why = [
-    ("直接答的缺陷", "模型一步输出答案，多步推理题容易跳步出错（算术/逻辑/常识组合）"),
-    ("思维链的解法", "让模型先输出推理步骤再输出答案——每一步都基于上一步"),
-    ("本质", "把「隐式计算」变成「显式书写」——写出来的步骤模型自己也能看"),
-]
-for s in why:
-    print(f"  {s[0]}: {s[1]}")
-
-# 2) 三种用法（模拟）
-print("\n=== 思维链三种用法 ===")
-uses = [
-    ("① Few-shot CoT", "给几个带推理步骤的示范例子——模型照着示范的步骤格式走"),
-    ("② Zero-shot CoT", "加一句「让我们一步步想」——零示范也能触发推理模式"),
-    ("③ Self-Consistency", "同一问题采样多次（不同温度），取多数答案——多路投票抗单路失误"),
-]
-for s in uses:
-    print(f"  {s[0]}: {s[1]}")
-
-# 3) 对比演示（模拟，固定种子）
-print("\n=== 对比演示：直接答 vs 思维链 ===")
-import random
-random.seed(42)
-problem = "小明有 5 个苹果，买了 3 袋每袋 4 个，又吃了 2 个，还剩几个？"
-print("  问题:", problem)
-print("  直接答（模拟错误率）: 直接输出数字，多步题错率约", round(random.uniform(0.15, 0.35) * 100), "%")
-steps = ["5 个苹果", "买 3 袋每袋 4 个 = 12 个", "5 + 12 = 17 个", "吃了 2 个 = 15 个", "答案: 15"]
-print("  思维链步骤:")
-for i, s in enumerate(steps, 1):
-    print(f"    步骤{i}: {s}")
-print("  思维链答案: 15（每步可检查，错在哪步一目了然）")
-
-# 4) 适用边界（模拟）
-print("\n=== 适用边界 ===")
-bounds = [
-    ("适合", "多步推理：算术、逻辑、规划、对比分析、代码调试思路"),
-    ("不适合", "简单事实问答（「北京是哪国首都」用 CoT 是浪费 token）"),
-    ("成本账", "CoT 输出 token 多 3-10 倍——简单题别用，复杂题才值"),
-]
-for s in bounds:
-    print(f"  {s[0]}: {s[1]}")
-
-# 5) 与推理模型的关系（模拟）
-print("\n=== 与推理模型的关系 ===")
-print("  思维链提示 = 用户侧技巧（在提示词里要求模型想）")
-print("  推理模型 = 模型侧能力（训练时就把「想」练进模型，如 o1/R1 路线）")
-print("  推理模型内部也在做思维链——只是训练成了默认行为，不用用户提示")
-
-print("\n完成！思维链三用法：Few-shot/Zero-shot/Self-Consistency——先想后答，多路投票。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 为什么需要思维链 ===
-  直接答的缺陷: 模型一步输出答案，多步推理题容易跳步出错（算术/逻辑/常识组合）
-  思维链的解法: 让模型先输出推理步骤再输出答案——每一步都基于上一步
-  本质: 把「隐式计算」变成「显式书写」——写出来的步骤模型自己也能看
-
-=== 思维链三种用法 ===
-  ① Few-shot CoT: 给几个带推理步骤的示范例子——模型照着示范的步骤格式走
-  ② Zero-shot CoT: 加一句「让我们一步步想」——零示范也能触发推理模式
-  ③ Self-Consistency: 同一问题采样多次（不同温度），取多数答案——多路投票抗单路失误
-
-=== 对比演示：直接答 vs 思维链 ===
-  问题: 小明有 5 个苹果，买了 3 袋每袋 4 个，又吃了 2 个，还剩几个？
-  直接答（模拟错误率）: 直接输出数字，多步题错率约 28 %
-  思维链步骤:
-    步骤1: 5 个苹果
-    步骤2: 买 3 袋每袋 4 个 = 12 个
-    步骤3: 5 + 12 = 17 个
-    步骤4: 吃了 2 个 = 15 个
-    步骤5: 答案: 15
-  思维链答案: 15（每步可检查，错在哪步一目了然）
-
-=== 适用边界 ===
-  适合: 多步推理：算术、逻辑、规划、对比分析、代码调试思路
-  不适合: 简单事实问答（「北京是哪国首都」用 CoT 是浪费 token）
-  成本账: CoT 输出 token 多 3-10 倍——简单题别用，复杂题才值
-
-=== 与推理模型的关系 ===
-  思维链提示 = 用户侧技巧（在提示词里要求模型想）
-  推理模型 = 模型侧能力（训练时就把「想」练进模型，如 o1/R1 路线）
-  推理模型内部也在做思维链——只是训练成了默认行为，不用用户提示
-
-完成！思维链三用法：Few-shot/Zero-shot/Self-Consistency——先想后答，多路投票。</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/chain-of-thought-prompts/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparative demo diagram: the same problem answered directly (15-35 percent error) beside five chain-of-thought steps (each checkable).</p><code>Comparison: direct answers err 15-35 percent; five CoT steps each checkable.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -342,12 +259,12 @@ print("\n完成！思维链三用法：Few-shot/Zero-shot/Self-Consistency——
 <div class="mis-no"><b>× After reasoning models arrived, chain-of-thought prompting is useless.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The two are at different levels: chain-of-thought prompting is a user-side skill (asking to think in the prompt); reasoning models are model-side capability (long chain-of-thought trained into default behavior). Ordinary models still need user prompts to reason; reasoning models reason by default but cost more. Choose the model-and-prompt combination by task complexity.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>思维链三用法：Few-shot 示范步骤、Zero-shot 一句触发、Self-Consistency 多路投票——先想后答。</li><li>适用边界：多步推理才值，简单事实问答别用——CoT 输出 token 多 3-10 倍。</li><li>与推理模型：用户侧技巧与模型侧能力是不同层次，按任务复杂度组合选择。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the chain-of-thought principle: turn implicit computation into explicit writing — output reasoning steps before the answer, each step based on the previous; which step erred is visible at a glance.</li><li>use three methods: few-shot (demonstrate step format), zero-shot (one line let us think step by step triggers), self-consistency (sample many times and take the majority).</li><li>Recognize boundaries: only multi-step reasoning is worth it (arithmetic, logic, planning); do not use for simple factual QA — CoT output costs 3-10 times more tokens; compute the cost account.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="L1-13">Lesson: L1-13 Function Calling</a></li><li><a href="L4-06">Lesson: L4-06 Training Reasoning Models</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2201.11903" rel="noopener">Chain-of-Thought Prompting (Wei et al., 2022)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2205.11916" rel="noopener">Large Language Models are Zero-Shot Reasoners (Kojima et al., 2022)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/function-calling/"><span>← Previous lesson</span><b>函数调用：让模型学会「动手」</b></a>
-<a class="next" href="/en/course/python-crash-course/"><span>Next lesson →</span><b>Python 速成：够你用 AI 的最少编程</b></a>
+<a href="/en/course/function-calling/"><span>← Previous lesson</span><b>Function Calling: Teaching the Model to Take Action</b></a>
+<a class="next" href="/en/course/python-crash-course/"><span>Next lesson →</span><b>Python crash course: the least coding you need to work with AI</b></a>
 </div>
 </article>
 <aside class="rail">

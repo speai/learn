@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>RAG full chain: chunking, retrieval, reranking, evaluation…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/rag-full-chain/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,111 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: full chain demo</h2></header>
 <div class="ch-body"><p>Now let us walk the full chain hands-on. We simulate: ① chunking (a 5-sentence document → 5 chunks, 2 sentences each with 1 overlap); ② retrieval (cosine similarity between the question How RAG works and 4 chunks, recall top-2: retrieval augmentation 0.984, context putting 0.970); ③ reranking (cross-encoder fine ranking, training details pushed to last); ④ evaluation (recall@1/2/3 all hit). On the chunking module of the demo: the overlap boundary — when the last chunk is shorter than the overlap count, it ends directly without forcing. Boundary handling of chunking must be natural; do not create incomplete chunks for the sake of rules. On the retrieval module of the demo: interpreting similarity scores — 0.98 and 0.97 differ very little (same topic), and 0.34 and 0.30 are also close (both irrelevant). The absolute value of scores is not important; the ranking and the gap are what matter. The connection with the L2-10 matrix multiplication: cosine similarity is the vector dot product divided by the norm — the retrieval computation of B2 is a direct application of L2 mathematics. The mathematical foundation appears everywhere in engineering.</p><p>Run the code and look at the results: chunking 5 chunks with overlap, retrieval recall top-2 correct, top-1 after reranking is retrieval augmentation, recall@1 hit. The action for this segment: run the code once, then change your question and chunks to see how recall changes. This echoes the L5-16 reproduction: the similarity in the demo is reproducible (fixed vectors and seed) — RAG tuning also needs reproducibility: fix the chunking strategy and retrieval parameters, change one variable to see the effect. Controlling variables is a basic skill of tuning. On the evaluation module of the demo: the larger k in recall@k, the easier to hit — but hitting does not equal usefulness. Evaluation must check whether the hit chunks are enough to answer, not just whether they are ranked in the top k.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === B2 RAG 全链路 ===
-# 场景：切分/检索/重排/评估——让模型带着资料回答
-
-# 1) 切分：文档变片段（模拟按句子切分 + 重叠）
-print("=== 切分：文档变片段 ===")
-doc = "RAG 是检索增强生成。模型回答前先检索资料。检索到的片段放进上下文。模型据此作答。这样回答有依据。"
-sentences = [s for s in doc.split("。") if s]
-chunk_size = 2  # 每片段 2 句
-overlap = 1     # 重叠 1 句
-chunks = []
-for i in range(0, len(sentences), chunk_size - overlap):
-    chunks.append("。".join(sentences[i:i + chunk_size]) + "。")
-print(f"  原文 {len(sentences)} 句 → 切分 {len(chunks)} 个片段（每段 {chunk_size} 句、重叠 {overlap} 句）")
-for i, c in enumerate(chunks):
-    print(f"  片段 {i + 1}：{c}")
-print("  要点：切分带重叠——跨片段的语义不被切断")
-
-# 2) 检索：向量相似度找相关片段（模拟）
-print("\n=== 检索：向量相似度 ===")
-import numpy as np
-rng = np.random.default_rng(7)
-# 模拟 6 维嵌入：问题与片段的语义向量
-q = np.array([0.9, 0.1, 0.2, 0.8, 0.1, 0.0])   # 「RAG 怎么工作」
-docs = {
-    "片段1 检索增强": np.array([0.85, 0.2, 0.1, 0.7, 0.2, 0.1]),
-    "片段2 切分方法": np.array([0.2, 0.9, 0.8, 0.1, 0.3, 0.2]),
-    "片段3 上下文放入": np.array([0.7, 0.3, 0.2, 0.9, 0.1, 0.0]),
-    "片段4 训练细节": np.array([0.1, 0.2, 0.9, 0.2, 0.8, 0.7]),
-}
-def cos(a, b):
-    return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)))
-scores = {name: cos(q, v) for name, v in docs.items()}
-top2 = sorted(scores.items(), key=lambda x: -x[1])[:2]
-print(f"  问题：RAG 怎么工作")
-for name, s in sorted(scores.items(), key=lambda x: -x[1]):
-    print(f"  {name}：{s:.3f}")
-print(f"  召回 top-2：{[n for n, _ in top2]}")
-print("  要点：余弦相似度排序——语义越近分越高，召回最相关片段")
-
-# 3) 重排：粗排后精排（模拟交叉编码器打分）
-print("\n=== 重排：粗排后精排 ===")
-coarse = [(n, s) for n, s in sorted(scores.items(), key=lambda x: -x[1])]
-print("  粗排（向量相似度）：", [f"{n} {s:.3f}" for n, s in coarse])
-# 模拟精排：交叉编码器对 top-3 重新打分（更精细但更慢）
-fine = {"片段1 检索增强": 0.92, "片段3 上下文放入": 0.88, "片段4 训练细节": 0.31}
-reranked = sorted(fine.items(), key=lambda x: -x[1])
-print("  精排（交叉编码器）：", [f"{n} {s:.2f}" for n, s in reranked])
-print(f"  重排后 top-1：{reranked[0][0]}——粗排第 3 的「训练细节」被精排压到末位")
-print("  要点：粗排快而粗、精排慢而准——重排提升 top-k 质量")
-
-# 4) 评估：recall@k（标准答案片段是否被召回）
-print("\n=== 评估：recall@k ===")
-gold = "片段1 检索增强"  # 标准答案片段
-for k in [1, 2, 3]:
-    topk = [n for n, _ in sorted(scores.items(), key=lambda x: -x[1])[:k]]
-    hit = gold in topk
-    print(f"  recall@{k}：{'命中' if hit else '未命中'}（top-{k} = {topk}）")
-print("  要点：先确认检索捞上来了，再谈生成写得好不好")
-
-# 5) RAG 全链路决策
-print("\n=== RAG 全链路决策 ===")
-steps = [
-    "① 切分：按语义切分 + 重叠，别让关键句被切断",
-    "② 检索：向量召回 top-k（k 取 5-20，宁多勿漏）",
-    "③ 重排：交叉编码器精排 top-k，提升质量",
-    "④ 生成：片段放进上下文，模型据此作答",
-    "⑤ 评估：recall@k 查检索质量，端到端查回答质量",
-]
-for s in steps:
-    print(f"  {s}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 切分：文档变片段 ===
-  原文 5 句 → 切分 5 个片段（每段 2 句、重叠 1 句）
-  片段 1：RAG 是检索增强生成。模型回答前先检索资料。
-  片段 2：模型回答前先检索资料。检索到的片段放进上下文。
-  片段 3：检索到的片段放进上下文。模型据此作答。
-  片段 4：模型据此作答。这样回答有依据。
-  片段 5：这样回答有依据。
-  要点：切分带重叠——跨片段的语义不被切断
-
-=== 检索：向量相似度 ===
-  问题：RAG 怎么工作
-  片段1 检索增强：0.984
-  片段3 上下文放入：0.970
-  片段2 切分方法：0.344
-  片段4 训练细节：0.303
-  召回 top-2：['片段1 检索增强', '片段3 上下文放入']
-  要点：余弦相似度排序——语义越近分越高，召回最相关片段
-
-=== 重排：粗排后精排 ===
-  粗排（向量相似度）： ['片段1 检索增强 0.984', '片段3 上下文放入 0.970', '片段2 切分方法 0.344', '片段4 训练细节 0.303']
-  精排（交叉编码器）： ['片段1 检索增强 0.92', '片段3 上下文放入 0.88', '片段4 训练细节 0.31']
-  重排后 top-1：片段1 检索增强——粗排第 3 的「训练细节」被精排压到末位
-  要点：粗排快而粗、精排慢而准——重排提升 top-k 质量
-
-=== 评估：recall@k ===
-  recall@1：命中（top-1 = ['片段1 检索增强']）
-  recall@2：命中（top-2 = ['片段1 检索增强', '片段3 上下文放入']）
-  recall@3：命中（top-3 = ['片段1 检索增强', '片段3 上下文放入', '片段2 切分方法']）
-  要点：先确认检索捞上来了，再谈生成写得好不好
-
-=== RAG 全链路决策 ===
-  ① 切分：按语义切分 + 重叠，别让关键句被切断
-  ② 检索：向量召回 top-k（k 取 5-20，宁多勿漏）
-  ③ 重排：交叉编码器精排 top-k，提升质量
-  ④ 生成：片段放进上下文，模型据此作答
-  ⑤ 评估：recall@k 查检索质量，端到端查回答质量</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/rag-full-chain/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: chunking 5 chunks, retrieval top-2 (0.984/0.970), reranking, recall@1 hit</p><code>Hands-on demo: chunking, retrieval, reranking, evaluation — four-step full chain simulation</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -363,12 +259,12 @@ for s in steps:
 <div class="mis-no"><b>× If RAG answers poorly, tune the generation prompt.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Check retrieval first. If the retrieval layer recall@k does not meet the standard, no matter how well the generation prompt is tuned it is useless — garbage in, garbage out. Evaluate in layers: first confirm retrieval caught the right chunks, then optimize generation.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>切分与检索：按语义切分带重叠（跨片段语义不断）、向量召回 top-k（k 取 5-20 宁多勿漏）。</li><li>重排与生成：粗排快而粗、精排慢而准（交叉编码器）；生成把片段放进上下文加指令「根据资料回答」并带引用。</li><li>评估两层：检索层 recall@k（标准答案片段有没有被召回）、生成层端到端（回答对不对有依据）——检索不达标先修检索。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Chunk and retrieve: semantic chunking with overlap (cross-chunk semantics unbroken), vector recall top-k (k is 5-20, more is better than missing).</li><li>Understand reranking and evaluation: coarse ranking is fast but coarse, fine ranking is slow but accurate; recall@k first confirms retrieval caught the right chunks, then discusses generation quality.</li><li>Walk the full chain: chunking → retrieval → reranking → generation → evaluation, five steps, each with its quality gate.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/">Term: RAG</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93/">Term: Vector database</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8D%E6%8E%92%EF%BC%88Reranking%EF%BC%89/">Term: Reranking</a></li><li><a href="https://learn.specul.com/en/term/%E6%A3%80%E7%B4%A2%E8%B4%A8%E9%87%8F%E5%BA%A6%E9%87%8F/">Term: Retrieval quality metrics</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2005.11401" rel="noopener">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a><small>arXiv:2005.11401 · Paper</small></li><li><a href="https://www.anthropic.com/news/contextual-retrieval" rel="noopener">Anthropic retrieval best practices</a><small>Anthropic · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/first-api-call-to-product/"><span>← Previous lesson</span><b>第一次 API 调用到产品</b></a>
-<a class="next" href="/en/course/agent-development/"><span>Next lesson →</span><b>Agent 开发：规划、工具、记忆、终止</b></a>
+<a href="/en/course/first-api-call-to-product/"><span>← Previous lesson</span><b>From the first API call to product</b></a>
+<a class="next" href="/en/course/agent-development/"><span>Next lesson →</span><b>Agent development: planning, tools, memory, termination</b></a>
 </div>
 </article>
 <aside class="rail">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>AI Governance and Ethics: From Principles to Landing |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/ai-governance-and-ethics/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,100 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Governance Decision Demo</h2></header>
 <div class="ch-body"><p>Now run the governance decision demo: the scenario is the company wants to launch an AI customer-service auto-reply for customer complaints. Four steps: one, risk assessment — impact (all complaining customers, large), reversibility (sent replies are irreversible, low), compliance (consumer-rights related, high). Two, human oversight — complaint scenarios must have a human-review node; AI drafts, humans send. Three, documentation — model versions, prompts, and reply records all kept. Four, contingency — strongly dissatisfied customers immediately transfer to humans; batch-recall process for wrong replies. Conclusion: launchable but must carry a human-review node — governance is not not-launching but launching with guardrails. Another point: replace the demo scenario with your own high-risk scenario (medical advice, financial decisions, education assessment); write one line for each of four steps — for scenarios with larger impact, lower reversibility, and stricter compliance, human-review nodes must be denser. The riskier the scenario the denser the guardrails is the basic governance intuition.</p><p>Run the code and see the results: four principles, three frameworks, decision demo, landing checklist, individual boundaries. The action for this part: use the four-step framework of the demo to assess an AI scenario at your own company — score impact, reversibility, and compliance; decide where the human-review node goes; decide what documentation to keep; decide the contingency. After writing the four steps you have a mini governance document — governance starts with writing the first document. Run the code and see the results: four principles, three frameworks, decision demo, landing checklist, individual boundaries. The action for this part: rewrite the conclusion sentence of the demo — replace governance is not not-launching but launching with guardrails with a conclusion sentence for your own scenario. Rewriting once means you truly understand the logic of the four-step framework. The four-step framework is the minimal complete set of governance decisions — assessment sets guardrails, oversight sets nodes, documentation sets evidence, contingency sets exits; only with all four is the decision complete.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === L6-08 AI 治理与伦理：从原则到落地 ===
-# 场景：伦理不是口号——治理是可以落地的清单
-
-# 1) 伦理四原则（模拟）
-print("=== 伦理四原则 ===")
-ethics = [
-    ("公平", "不歧视特定群体——训练数据偏差与输出偏差都要查"),
-    ("透明", "用户知道在与 AI 交互、知道数据怎么用——可解释可告知"),
-    ("问责", "出错有人负责——决策链条可追溯到人与规则"),
-    ("隐私", "个人数据最小化使用——采集、存储、使用全链路合规"),
-]
-for s in ethics:
-    print(f"  {s[0]}: {s[1]}")
-
-# 2) 治理框架要点（模拟）
-print("\n=== 治理框架要点 ===")
-frames = [
-    ("EU AI Act（欧盟）", "风险分级监管：不可接受风险禁止、高风险严格合规、有限风险告知、最小风险自愿"),
-    ("中国生成式 AI 管理办法", "备案制、内容安全、数据合规、标识要求（AI 生成内容要标识）"),
-    ("企业内控", "风险评估流程、人工监督节点、文档留痕、应急预案"),
-]
-for s in frames:
-    print(f"  {s[0]}: {s[1]}")
-
-# 3) 企业落地清单（模拟）
-print("\n=== 企业落地清单 ===")
-checklist = [
-    ("① 风险评估", "上线前评：影响面（多少人受影响）、可逆性（出错能否挽回）、合规要求"),
-    ("② 人工监督", "高风险场景有人审节点——AI 建议人决策，不是 AI 决策人执行"),
-    ("③ 文档留痕", "决策依据、数据来源、模型版本、评估结果全留痕——可审计"),
-    ("④ 应急预案", "出事了怎么办：下线条件、用户通知、补救流程"),
-]
-for s in checklist:
-    print(f"  {s[0]}: {s[1]}")
-
-# 4) 个人使用者视角（模拟）
-print("\n=== 个人使用者视角 ===")
-personal = [
-    ("数据边界", "不传敏感数据给 AI（身份证、病历、商业机密）——L6-04 已讲"),
-    ("输出核查", "AI 输出要核查（事实、版权、偏见）——A8 已讲"),
-    ("标识义务", "AI 生成内容按平台要求标识（部分平台强制）"),
-]
-for s in personal:
-    print(f"  {s[0]}: {s[1]}")
-
-# 5) 治理决策演示（模拟）
-print("\n=== 治理决策演示 ===")
-print("  场景: 公司想上线「AI 客服自动回复客户投诉」")
-print("  ① 风险评估: 影响面=全部投诉客户（大）| 可逆性=回复发出不可逆（低）| 合规=消费者权益相关（高）")
-print("  ② 人工监督: 投诉场景必须人审节点——AI 起草人发送")
-print("  ③ 文档留痕: 模型版本、提示词、回复记录全留痕")
-print("  ④ 应急预案: 客户强烈不满立即转人工、错误回复批量撤回流程")
-print("  结论: 可上线但必须带人审节点——治理不是不上线是带护栏上线")
-
-# 6) 与 L6 线其他课的关系（模拟）
-print("\n=== 与 L6 线其他课的关系 ===")
-print("  L6-04 隐私（数据层）/ L6-05 注入（安全层）/ L6-06 幻觉偏见（质量层）/ L6-07 风险退出（决策层）")
-print("  L6-08 治理 = 把各层功夫组织成制度——个人功夫变团队制度")
-
-print("\n完成！伦理四原则、治理三框架、落地四清单、个人三边界——治理是可落地的清单。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 伦理四原则 ===
-  公平: 不歧视特定群体——训练数据偏差与输出偏差都要查
-  透明: 用户知道在与 AI 交互、知道数据怎么用——可解释可告知
-  问责: 出错有人负责——决策链条可追溯到人与规则
-  隐私: 个人数据最小化使用——采集、存储、使用全链路合规
-
-=== 治理框架要点 ===
-  EU AI Act（欧盟）: 风险分级监管：不可接受风险禁止、高风险严格合规、有限风险告知、最小风险自愿
-  中国生成式 AI 管理办法: 备案制、内容安全、数据合规、标识要求（AI 生成内容要标识）
-  企业内控: 风险评估流程、人工监督节点、文档留痕、应急预案
-
-=== 企业落地清单 ===
-  ① 风险评估: 上线前评：影响面（多少人受影响）、可逆性（出错能否挽回）、合规要求
-  ② 人工监督: 高风险场景有人审节点——AI 建议人决策，不是 AI 决策人执行
-  ③ 文档留痕: 决策依据、数据来源、模型版本、评估结果全留痕——可审计
-  ④ 应急预案: 出事了怎么办：下线条件、用户通知、补救流程
-
-=== 个人使用者视角 ===
-  数据边界: 不传敏感数据给 AI（身份证、病历、商业机密）——L6-04 已讲
-  输出核查: AI 输出要核查（事实、版权、偏见）——A8 已讲
-  标识义务: AI 生成内容按平台要求标识（部分平台强制）
-
-=== 治理决策演示 ===
-  场景: 公司想上线「AI 客服自动回复客户投诉」
-  ① 风险评估: 影响面=全部投诉客户（大）| 可逆性=回复发出不可逆（低）| 合规=消费者权益相关（高）
-  ② 人工监督: 投诉场景必须人审节点——AI 起草人发送
-  ③ 文档留痕: 模型版本、提示词、回复记录全留痕
-  ④ 应急预案: 客户强烈不满立即转人工、错误回复批量撤回流程
-  结论: 可上线但必须带人审节点——治理不是不上线是带护栏上线
-
-=== 与 L6 线其他课的关系 ===
-  L6-04 隐私（数据层）/ L6-05 注入（安全层）/ L6-06 幻觉偏见（质量层）/ L6-07 风险退出（决策层）
-  L6-08 治理 = 把各层功夫组织成制度——个人功夫变团队制度
-
-完成！伦理四原则、治理三框架、落地四清单、个人三边界——治理是可落地的清单。</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/ai-governance-and-ethics/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A decision-demo diagram: an AI customer-service complaint scenario walks four steps (assessment, oversight, documentation, contingency); conclusion launch-with-guardrails marked green.</p><code>Decision demo: four-step assessment for AI complaint handling — launch with guardrails, not no launch.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -352,12 +259,12 @@ print("\n完成！伦理四原则、治理三框架、落地四清单、个人�
 <div class="mis-no"><b>× Individual users do not need to care about governance — that is the company business.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Individuals have three boundaries: do not send sensitive data to AI (ID cards, medical records, trade secrets — leakage is an incident); verify AI outputs (facts, copyright, bias); label AI-generated content as platforms require. If individual boundaries fail, company governance achievements are also breached by individual operations — governance is a full-chain skill.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>伦理四原则：公平、透明、问责、隐私——治理的价值地基。</li><li>落地四清单：风险评估、人工监督、文档留痕、应急预案——治理的落地抓手。</li><li>个人三边界：不传敏感数据、输出核查、内容标识——治理是全链路功夫。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know four ethics principles: fairness (no discrimination; check data and output bias), transparency (explainable and tellable), accountability (decision chain traceable), privacy (data minimization) — the four are the value foundation of governance.</li><li>Know three governance frameworks: EU AI Act risk tiers (prohibited/strict/notify/voluntary), China generative AI measures (filing/content safety/labeling), enterprise internal control (assessment/oversight/documentation/contingency) — frameworks are the boundary map of compliance.</li><li>land four checklist items: risk assessment (impact/reversibility/compliance), human oversight (AI suggests, humans decide), documentation (auditable), contingency plan (offline and remediation) — the four are governance landing handles.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="L6-07">Lesson: L6-07 Risk Checklist and Exit Mechanisms</a></li><li><a href="A8">Lesson: A8 Fact-Checking and Copyright</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://artificialintelligenceact.eu" rel="noopener">EU AI Act official text</a><small>EU · Official docs</small></li><li><a href="https://www.cac.gov.cn" rel="noopener">Interim Measures for the Management of Generative AI Services</a><small>国家网信办 · Official docs</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://artificialintelligenceact.eu" rel="noopener">EU AI Act official text</a><small>EU · Official docs</small></li><li><a href="https://www.cac.gov.cn" rel="noopener">Interim Measures for the Management of Generative AI Services</a><small>Cyberspace Administration of China · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/continued-pretraining-and-domain-adaptation/"><span>← Previous lesson</span><b>继续预训练与领域适配：医疗、法律、代码模型怎么来</b></a>
-<a class="next" href="/en/course/kv-cache-and-long-context/"><span>Next lesson →</span><b>KV Cache 与长上下文：长对话为何吃内存</b></a>
+<a href="/en/course/continued-pretraining-and-domain-adaptation/"><span>← Previous lesson</span><b>Continued pretraining and domain adaptation: how medical, legal, and code models are made</b></a>
+<a class="next" href="/en/course/kv-cache-and-long-context/"><span>Next lesson →</span><b>KV cache and long context: why long conversations eat memory</b></a>
 </div>
 </article>
 <aside class="rail">

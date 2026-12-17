@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Long-context architectures: sparse, hierarchical, and…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/long-context-architectures/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,62 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: token budgets of the three ideas</h2></header>
 <div class="ch-body"><p>Now let's compute the token budgets of the three ideas hands-on. Scenario: a 1-million-token document, with a limited model window. Sparse attention: global sampling 1/10 + local window 4096; hierarchical attention: level one coarse read 1/100 + level two fine read relevant segments 1/10; retrieval hybrid: documents stored in external bank, retrieve top-5 segments each time. See how many tokens each idea puts in the window and what compression ratios. The approach of this demo must be understood clearly: 1-million tokens and various sampling rates are teaching assumptions; real scenarios document volumes and sampling rates are set by task. But the trade-off between compression ratio and missing risk is consistent — the demo is enough to understand the trade-offs of the three ideas. The three ideas in the demo can also be combined: sparse + retrieval (sparse within window, retrieval outside window), hierarchical + retrieval (coarse read uses retrieval to locate, fine read uses window). Combined solutions are common in real systems — each single idea has shortcomings, combination fills the gaps.</p><p>Run the code and look at the results: sparse attention 104096 tokens (10x compression), hierarchical attention 20000 tokens (50x compression), retrieval hybrid 10000 tokens (100x compression). The rule: the more aggressive the strategy, the higher the compression ratio, but the greater the risk of missing things. Sparse is conservative (10x), hierarchical is medium (50x), retrieval is aggressive (100x) — selection must balance compression and missing. The action for this segment: run the code once, then change the sampling rate or number of retrieved segments and watch how the compression ratio changes. When running the code, note: the compression ratios of the three ideas differ greatly (10/50/100x), but this does not mean retrieval is definitely the best — a high compression ratio means a high missing risk. Selection depends on whether the task can accept missing: if yes choose retrieval, if no choose sparse. Another interpretation of compression ratio: it represents information loss. The higher the compression ratio, the less information enters the window and the greater the missing risk. So the compression ratio is not the higher the better — a balance must be found between saving tokens and preserving information, and this balance point varies by task.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-09 长上下文架构：稀疏/分层/检索混合的取舍
-# 口径：把上下文从几千扩到百万的三种架构思路，用玩具演示看 token 预算分配
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-# 场景：100 万 token 的文档，模型窗口有限
-total_tokens = 1_000_000
-
-# 思路 1：稀疏注意力——只看部分位置（比如每 10 个看 1 个 + 局部窗口）
-# 玩具：全局看 1/10 采样 + 局部窗口 4096
-global_sample = total_tokens // 10  # 全局采样
-local_window = 4096
-sparse_tokens = global_sample + local_window
-print("=== 稀疏注意力 ===")
-print(f"100 万 token 文档 → 全局采样 {global_sample} + 局部窗口 {local_window} = {sparse_tokens} token 进窗口")
-print(f"压缩比: {total_tokens / sparse_tokens:.0f} 倍")
-
-# 思路 2：分层注意力——先粗读（低分辨率）再细读（高分辨率）
-# 玩具：第一层读摘要（1/100），第二层读相关段（1/10）
-layer1_tokens = total_tokens // 100  # 粗读
-relevant = 100_000  # 相关段
-layer2_tokens = relevant // 10  # 细读
-hierarchical = layer1_tokens + layer2_tokens
-print(f"\n=== 分层注意力 ===")
-print(f"第一层粗读 {layer1_tokens} + 第二层细读 {layer2_tokens} = {hierarchical} token")
-print(f"压缩比: {total_tokens / hierarchical:.0f} 倍")
-
-# 思路 3：检索混合——外部记忆库 + 按需检索
-# 玩具：文档存外部库，每次检索 top-5 段（每段 2000 token）
-retrieval_topk = 5
-retrieval_seg_len = 2000
-retrieval_tokens = retrieval_topk * retrieval_seg_len
-print(f"\n=== 检索混合 ===")
-print(f"文档存外部库，每次检索 top-{retrieval_topk} 段 × {retrieval_seg_len} = {retrieval_tokens} token")
-print(f"压缩比: {total_tokens / retrieval_tokens:.0f} 倍")
-
-print(f"\n=== 三种思路对比 ===")
-print(f"稀疏注意力: {sparse_tokens} token（全局+局部）")
-print(f"分层注意力: {hierarchical} token（粗读+细读）")
-print(f"检索混合: {retrieval_tokens} token（按需检索）")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 稀疏注意力 ===
-100 万 token 文档 → 全局采样 100000 + 局部窗口 4096 = 104096 token 进窗口
-压缩比: 10 倍
-
-=== 分层注意力 ===
-第一层粗读 10000 + 第二层细读 10000 = 20000 token
-压缩比: 50 倍
-
-=== 检索混合 ===
-文档存外部库，每次检索 top-5 段 × 2000 = 10000 token
-压缩比: 100 倍
-
-=== 三种思路对比 ===
-稀疏注意力: 104096 token（全局+局部）
-分层注意力: 20000 token（粗读+细读）
-检索混合: 10000 token（按需检索）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/long-context-architectures/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison table: for a 1-million-token document, how many tokens each idea puts in the window and what compression ratios</p><code>Sparse 10x / hierarchical 50x / retrieval 100x compression ratios</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -314,12 +259,12 @@ print(f"检索混合: {retrieval_tokens} token（按需检索）")</code></pre><
 <div class="mis-no"><b>× Retrieval hybrid has the highest compression ratio, so it should be used in any scenario.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Retrieval depends on retrieval quality — inaccurate retrieval means the model cannot see key segments; it also has latency and poor multi-turn continuity. Retrieval suits scenarios with large document volumes and focused questions; small documents or continuous conversations are more natural with within-window attention.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>长上下文要换架构：稀疏（全局采样+局部窗口，O(n·k)）、分层（粗读定位+细读）、检索（外部库按需取）。</li><li>token 预算：稀疏 10 倍 / 分层 50 倍 / 检索 100 倍压缩比——越激进压缩越高但漏看风险越大。</li><li>选型：保守选稀疏、中等选分层、激进选检索；压缩与漏看之间平衡，检索依赖检索质量。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the idea of sparse attention: global sampling + local window, avoiding quadratic growth.</li><li>Explain the ideas of hierarchical attention and retrieval hybrid: coarse read then fine read / external memory bank on demand.</li><li>Compute the token budget of the three ideas: what compression ratios and what scenarios they suit.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/">Term: Long Context</a></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B9%B6%E8%A1%8C/">Term: Context Parallelism</a></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV Cache</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2004.05150" rel="noopener">Longformer: The Long-Document Transformer</a><small>arXiv:2004.05150 · Paper</small></li><li><a href="https://arxiv.org/abs/2007.14062" rel="noopener">Big Bird: Transformers for Longer Sequences</a><small>arXiv:2007.14062 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/beyond-transformer/"><span>← Previous lesson</span><b>非 Transformer 路线：状态空间模型与混合架构</b></a>
-<a class="next" href="/en/course/design-exercise/"><span>Next lesson →</span><b>设计练习：为自己场景画架构并论证每个选择</b></a>
+<a href="/en/course/beyond-transformer/"><span>← Previous lesson</span><b>Beyond Transformer: state space models and hybrid architectures</b></a>
+<a class="next" href="/en/course/design-exercise/"><span>Next lesson →</span><b>Design exercise: drawing an architecture for your scenario and justifying every choice</b></a>
 </div>
 </article>
 <aside class="rail">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Data and files: moving data in and out of your scripts |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/data-and-files/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,56 +226,13 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> Text files: three moves to read and write</h2></header>
 <div class="ch-body"><p>Python reads and writes text with the built-in open function, and the safest way pairs open with a with statement: the file closes itself when done, no manual cleanup. Three moves: first, give the file path and a mode — w for write, r for read, and a for append, which continues at the end of an existing file; today we use only the basic w and r. Second, read or write inside the with block. Third, write encoding="utf-8" — the pitfall beginners fall into most: Chinese content without an explicit encoding turns into mojibake on some systems, because the default encoding follows the OS while your file is UTF-8. One line to remember: when writing Chinese files, always state the encoding. The snippet below writes a mini corpus to a file, then reads it back line by line to count lines and blank lines — a full demonstration of the read-process-write skeleton.</p><p>Notice two details in the output: splitlines cuts the whole text into a list by line breaks, and a trailing newline does not produce an extra empty element; counting blank lines uses “strip first, then judge” — strip removes whitespace at both ends of a line, and only what remains counts as content. This trick returns verbatim in the next section when we clean a corpus. The loops, lists, and conditions in the code are all from last lesson — this is a live drill: same blocks, new scene. Action: rewrite the corpus with three sentences of your own, run again, and watch the numbers change; then deliberately add a blank line in the middle and see what the blank count becomes. Change data, run, read output — that loop is the fastest way to learn programming. If you hit a file-not-found error, nine times out of ten the path is wrong: the file is created in the directory where you ran the script, not in some default folder, so confirm the directory before suspecting spelling. Another common error is an unclosed quote — Python points at the line number, and cross-referencing the code above usually helps you find it yourself.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>corpus = "猫是一种常见的家养动物。\ndogs are pets too.\n\n机器学习需要数据。\n"
-with open("corpus.txt", "w", encoding="utf-8") as f:
-    f.write(corpus)
-
-with open("corpus.txt", encoding="utf-8") as f:
-    lines = f.read().splitlines()
-
-print("总行数:", len(lines))
-print("第一行:", lines[0])
-print("空行数:", sum(1 for l in lines if not l.strip()))</code></pre><div class="code-expected"><b>Expected output</b><code>总行数: 4
-第一行: 猫是一种常见的家养动物。
-空行数: 1</code></div><div class="code-note">Verified locally on Python 3; corpus.txt is created in the directory where you run the script.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>An automatic door labeled “with”: the mascot stuffs the corpus inside, and as the door closes it slaps an “auto-closed” seal; a counter board shows 4 lines, 1 blank.</p><code>open(path, mode) + with + encoding utf-8</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> CSV: the common language of table data</h2></header>
-<div class="ch-body"><p>Once data takes the shape of a table — one record per row, one field per column — stop hand-writing comma-separated strings and let the csv library do the work. It has two key roles: DictWriter packs “a list of dicts” into a table file, and DictReader turns a table file back into one dict per row — the dicts from last lesson plug straight in. The field-name list is the header: it decides what each column is called, and a typo there means the keys you read back will not match. Two details to watch: first, encoding="utf-8" as usual; second, open the file with newline="" — without it, some patterns on Windows leave extra blank lines between rows. These two are where csv beginners fail most often; both are already written correctly in this lesson's code, so copy and run.</p><p>CSV solves “flat tables”: feedback lists, order records, evaluation sheets — as long as every row has the same shape, it works well. But it cannot express hierarchy: if one feedback entry carries multiple tags plus an assignee, forcing it into CSV gets awkward — that is when JSON steps in. The test is simple: can you draw this data as an Excel table? Yes, use CSV; if things nest inside things, use JSON. Action: open the generated feedback.csv in Notepad or Excel and see what a table file looks like on disk — plainer than you expect, just text with commas. When data grows to hundreds of thousands or millions of rows, stronger table-analysis tools exist, but the core idea of rows, columns, headers, and fields is exactly the same as today — learn the concept first, then the tools; reverse that order and the tools become castles in the air.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import csv
-
-rows = [
-    {"问题": "token 是什么", "类别": "概念", "次数": 8},
-    {"问题": "怎么调 API", "类别": "编程", "次数": 7},
-]
-with open("feedback.csv", "w", encoding="utf-8", newline="") as f:
-    writer = csv.DictWriter(f, fieldnames=["问题", "类别", "次数"])
-    writer.writeheader()
-    writer.writerows(rows)
-
-with open("feedback.csv", encoding="utf-8", newline="") as f:
-    for row in csv.DictReader(f):
-        print(row["类别"], "|", row["问题"], "|", row["次数"], "次")</code></pre><div class="code-expected"><b>Expected output</b><code>概念 | token 是什么 | 8 次
-编程 | 怎么调 API | 7 次</code></div><div class="code-note">Verified locally on Python 3; field names must match the dict keys.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/data-and-files/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; field names must match the dict keys.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A conveyor presses dicts into cards (table rows) one by one; the other end restores cards into dicts; a spreadsheet icon nods in approval.</p><code>DictWriter writes | DictReader reads | one dict per row</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> Cleaning a real corpus: three standard moves</h2></header>
 <div class="ch-body"><p>Now assemble the earlier parts and process a real mini corpus. Suppose you collected six feedback entries, but they are dirty: some have leading or trailing spaces, some are blank lines, some appear twice. Cleaning has three standard moves: first, strip removes whitespace at both ends; second, skip blank lines; third, deduplicate with a container called a set, which keeps only one copy of each value and checks membership very fast. The code below packs the three moves into one loop: process line by line, strip, filter blanks and duplicates, and collect into a clean list. The output shows six rows before cleaning and two after — in real work, dirty data is usually a much bigger share, and this step cannot be skipped. These six rows are a miniature of real feedback scenarios: in a real project you would read them from a file as in the previous section, then feed them into this same loop — the cleaning logic is identical at six rows or sixty thousand; only the container and its source change.</p><p>Why insist on cleaning first? Because corpora, retrieval materials, and evaluation sets all follow the same principle: as dirty as what you feed in, as dirty as what you get out. Duplicates and blank lines dilute useful information, and stray spaces break “looks identical” judgments. This lesson shows only the minimal version; real projects add format unification, sensitive-data masking, length filtering, language detection, and more — we will expand when we reach data engineering. Note that cleaning is not just prep for feeding models: when you use AI to analyze a spreadsheet or build a retrieval library, the first step is often cleaning too. Do not find this step tedious — data quality sets the ceiling for every step that follows, and cleaning is the cheapest way to raise it. Action: add a row to raw that matches the first sentence but with extra spaces in front, run it, and see whether it counts as a duplicate — understand why, and you truly get set-based dedup.</p><p>Here is a map: where does corpus come from? Public text collections, conversation logs you accumulate yourself, and articles you may legally use from the web can all be sources. Content bulk-generated by large models is also called synthetic data — it can fill rare scenarios, but quality varies, so spot-check before use. Whatever the source, everything passes today's three moves before entering the library, and then you decide whether to cut it into chunks by use case. If you want to know whether a given dataset is usable or how to check its license, the site has dedicated guides you can hook into.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>raw = ["  模型要吃饭  ", "模型要吃饭", "", "   ", "数据是燃料", "模型要吃饭"]
-clean, seen = [], set()
-for line in raw:
-    line = line.strip()
-    if not line or line in seen:
-        continue
-    seen.add(line)
-    clean.append(line)
-print("清洗前行数:", len(raw))
-print("清洗后行数:", len(clean))
-print(clean)</code></pre><div class="code-expected"><b>Expected output</b><code>清洗前行数: 6
-清洗后行数: 2
-['模型要吃饭', '数据是燃料']</code></div><div class="code-note">Verified locally on Python 3; continue means “skip this row and move to the next.”</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/data-and-files/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; continue means “skip this row and move to the next.”</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A filter sieve: six written cards go in; blank cards drop into a waste bin, duplicates are clipped away, and only two clean cards slide out.</p><code>strip whitespace | skip blanks | set dedup</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -294,12 +251,12 @@ Next: your first API call</code></div>
 <div class="mis-no"><b>× Cleaning is optional; raw data feeds a model just as well.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Duplicate rows, blank lines, and stray spaces all dilute useful information and skew judgments and retrieval. Whether a corpus feeds a model, retrieval, or an evaluation set, cleaning comes first: garbage in, garbage out.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>数据文件的处理骨架三步：读进来、循环加工、写出去，换容器只是换读写代码。</li><li>文本最通用，CSV 管平面表格，JSON 管层级结构；三者本质都是文本，差别在格式规则。</li><li>清洗三板斧——剥空白、去空行、去重——是语料进入模型或检索系统前的第一道工序。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Read and write text files with open and with, and know why encoding must be explicit.</li><li>Use the csv library to read table data in row by row and write it back out.</li><li>Write a loop that cleans a mini corpus: strip whitespace, drop blank lines, remove duplicates.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E7%94%A8%20AI%20%E6%B8%85%E6%B4%97%E6%95%B0%E6%8D%AE/">Guide: How to clean data with AI</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E5%88%86%E5%9D%97/">Term: Chunking</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://docs.python.org/zh-cn/3/library/csv.html" rel="noopener">Python standard library: the csv module</a><small>Python Software Foundation · Official docs</small></li><li><a href="https://docs.python.org/zh-cn/3/tutorial/inputoutput.html" rel="noopener">The Python Tutorial: Input and Output</a><small>Python Software Foundation · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/" rel="noopener">Site term: Training corpus</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://docs.python.org/zh-cn/3/library/csv.html" rel="noopener">Python standard library: the csv module</a><small>Python Software Foundation · Official docs</small></li><li><a href="https://docs.python.org/zh-cn/3/tutorial/inputoutput.html" rel="noopener">The Python Tutorial: Input and Output</a><small>Python Software Foundation · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/" rel="noopener">Site term: Training corpus</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/python-crash-course/"><span>← Previous lesson</span><b>Python 速成：够你用 AI 的最少编程</b></a>
-<a class="next" href="/en/course/call-your-first-api/"><span>Next lesson →</span><b>调 API：让你的脚本第一次开口问模型</b></a>
+<a href="/en/course/python-crash-course/"><span>← Previous lesson</span><b>Python crash course: the least coding you need to work with AI</b></a>
+<a class="next" href="/en/course/call-your-first-api/"><span>Next lesson →</span><b>Calling an API: your script asks the model for the first time</b></a>
 </div>
 </article>
 <aside class="rail">

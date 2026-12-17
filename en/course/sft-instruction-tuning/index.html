@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>SFT: instruction fine-tuning | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/sft-instruction-tuning/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,140 +226,7 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> One standard sample</h2></header>
 <div class="ch-body"><p>SFT data is usually stored as JSON, its core being a conversation record: who said what, in order. The script below assembles a record into a training sample: the user's turn is wrapped in user and assistant markers, the model's turn follows the assistant marker, and an end symbol closes the sample. Run it and look at the output: the single-turn sample has 65 characters in total, of which 27 are response characters — 42 percent, less than half. Remember this ratio; the next act explains what it means. Vendors write the markers differently — some use special symbols, some role names — the forms vary but the idea is the same: make explicit where the model is supposed to speak. One easily overlooked role in samples: the system prompt. It sets the model's identity and boundaries, usually sits at the very front of the conversation, and must be carried along unchanged at inference time.</p><p>A multi-turn sample is just a longer conversation record: history accumulates into the same sample in order, and every turn the model should answer is marked. The multi-turn example in the script has 108 characters in total and 42 response characters. Note one detail: markers are only a convention; what really matters is that the template used in training matches the template used at inference character for character — train with one set of markers and infer with another, and the model meets unfamiliar symbols at inference time and the format collapses. This is the most common self-inflicted wound in SFT engineering, and it raises no error; the output just stops looking right. The longer the history the bigger the sample: multi-turn conversations keep growing, and both training and inference costs rise with them, so real systems truncate or summarize early history — another lesson of long-conversation engineering. Your action here: run the script, add one turn of your own to the conversation record, and watch how the totals and the response share change.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># l404_format.py —— SFT 数据格式：把对话拼成训练样本
-record = {
-    'conversations': [
-        {'from': 'human', 'value': '用一句话解释什么是分词器。'},
-        {'from': 'gpt', 'value': '分词器把文本切成模型词表里的单元，让句子变成一串编号。'},
-    ],
-}
-
-def build_sample(record):
-    text, resp_chars = '', 0
-    for turn in record['conversations']:
-        if turn['from'] == 'human':
-            text += '&lt;|user|&gt;\n' + turn['value'] + '\n&lt;|assistant|&gt;\n'
-        else:
-            text += turn['value'] + '\n'
-            resp_chars += len(turn['value'])
-    return text, resp_chars
-
-text, resp_chars = build_sample(record)
-print('--- 单轮样本 ---')
-print(text + '&lt;|endoftext|&gt;')
-print('总字符', len(text), '，其中计入损失的回复字符', resp_chars)
-print('回复占比: %.0f%%' % (100 * resp_chars / len(text)))
-
-multi = {'conversations': [
-    {'from': 'human', 'value': '什么是预训练？'},
-    {'from': 'gpt', 'value': '在大规模语料上让模型学会通用的语言规律。'},
-    {'from': 'human', 'value': '那为什么还要微调？'},
-    {'from': 'gpt', 'value': '预训练不懂指令格式，微调教它按对话方式回答。'},
-]}
-text, resp_chars = build_sample(multi)
-print('--- 多轮样本 ---')
-print(text + '&lt;|endoftext|&gt;')
-print('总字符', len(text), '，计入损失的回复字符', resp_chars)</code></pre><div class="code-expected"><b>Expected output</b><code>--- 单轮样本 ---
-&lt;|user|&gt;
-用一句话解释什么是分词器。
-&lt;|assistant|&gt;
-分词器把文本切成模型词表里的单元，让句子变成一串编号。
-&lt;|endoftext|&gt;
-总字符 65 ，其中计入损失的回复字符 27
-回复占比: 42%
---- 多轮样本 ---
-&lt;|user|&gt;
-什么是预训练？
-&lt;|assistant|&gt;
-在大规模语料上让模型学会通用的语言规律。
-&lt;|user|&gt;
-那为什么还要微调？
-&lt;|assistant|&gt;
-预训练不懂指令格式，微调教它按对话方式回答。
-&lt;|endoftext|&gt;
-总字符 108 ，计入损失的回复字符 42</code></div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A conversation is taken apart into blocks: user blocks and assistant blocks stacked alternately, assistant blocks highlighted</p><code>Single turn: 65 chars / 27 response / 42%; multi-turn: 108 / 42; train and inference templates must match exactly</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> The loss mask: gradients count only the response</h2></header>
-<div class="ch-body"><p>Why does the response share matter? Because during SFT training the loss is computed only on the 'response' part: questions, markers, and history are masked out and contribute no gradient. Intuitively this is right: what we want the model to learn is 'how to answer', not 'how to ask' — the question is input, not a learning target. In the single-turn sample, 27 response characters make up 42 percent; the remaining 58 percent only serves as context. In multi-turn samples, every turn's response counts toward the loss while all question parts are masked. The word 'mask' sounds mysterious, but the implementation is just a string of zeros and ones: ones count toward the loss, zeros do not. So the data-engineering emphasis on 'keep every sample clean' gains new meaning here: a dirty question pollutes response learning as context.</p><p>The mask has two practical consequences. First, data utilization: in samples with long questions and short answers, most characters are masked, so training is inefficient — when collecting data, keep the question part lean and let background not drown the signal. Second, format learning: the markers themselves are masked, so the model does not learn 'how to write markers' from the loss; it learns from context that 'after the assistant marker, response content should follow'. This also explains why template mismatch is so insidious: the model raises no error; it simply stops outputting in the format you expect. Common misconception: some think masking the question means storing less data, but the question is still stored in full in the sample — it simply does not count toward the loss. Your action here: estimate the response share of one of your own samples — if it is below 20 percent, ask whether the question part is too long.</p></div>
-<div class="ch-visual"><b>Visual cue</b><p>A sample is colored: the question part is gray (masked), the response part is lit (counted), with a row of zeros and ones beside it</p><code>Mask = a string of zeros and ones: ones count, zeros don't; long questions + short answers = wasted training</code></div>
-</section>
-<section class="chapter" id="s3">
-<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> Quality over quantity</h2></header>
-<div class="ch-body"><p>SFT data carries a counterintuitive conclusion: quality matters far more than quantity. The LIMA paper ran a classic experiment: aligning with just one thousand carefully curated samples brought performance close to what much larger datasets achieved. The script below simulates an 'illusion of quantity': two hundred instructions look like plenty, but after normalization and deduplication only twenty-eight remain — eight out of every ten are variants that differ only in punctuation or extra spaces; the quality gate then drops four more, leaving twenty-four truly effective items. The count is inflated 8.3-fold. In other words, if you plan training and evaluation around 'two hundred samples', you are really only studying twenty-four lessons. This also explains a phenomenon: some teams label instruction datasets with hundreds of thousands of entries, yet on inspection the content is highly homogeneous — the count is inflated; only the effective information is real.</p><p>Note one detail in the script output: the quality gate also dropped a legitimate instruction containing an English proper noun. This is no accident — coarse filters inevitably produce false positives, so real pipelines pair them with manual spot-checks: pull a few items from the dropped pile, confirm they deserve dropping, then apply the filter at scale. The lesson from duplicates runs deeper: repeated samples over-reinforce a few patterns, so at inference the model keeps circling the same sentences. The workflow order for SFT data is therefore: deduplicate first, then set the quality gate, then manual spot-checks, and only then talk about scale. The reverse also works: trial-train in small batches, confirm the data recipe with evaluation, then scale up — data engineering is always evaluation-driven. Your action here: run the script, change the quality gate's Chinese-share threshold from 0.5 to 0.3, and see whether the wrongly dropped instruction comes back to life.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># l404_quality.py —— 数量错觉：两百条看着多，真正有效的有几条
-bases = [
-    '用通俗语言解释 transformer 的结构',
-    '写一份周报，总结本周的进展',
-    '把这句话翻译成英文：今天天气不错',
-    '列出部署一个模型的三个风险',
-    '总结这份合同的关键条款',
-    '解释温度采样和 top-p 采样的区别',
-    '写一封会议邀请邮件',
-    '检查这段文字有没有错别字',
-    '用一句话解释梯度下降在做什么',
-    '写一条产品发布推文',
-    '比较两个分词器的优缺点',
-    '从这段文本里抽取关键实体',
-    '把这份邮件改写得更正式',
-    '生成五个面试问题',
-    '解释模型为什么会幻觉',
-    '把这个表格转成列表',
-    '写一份面向客户的退款说明',
-    '总结这篇论文的论点',
-    '给这个报错三个排查思路',
-    '解释 KV 缓存的作用',
-    '写一条欢迎新同事的消息',
-    '列出模型上线的步骤',
-    '把这些需求变成任务清单',
-    '解释这段报错信息的含义',
-    '起草一封感谢合作伙伴的邮件',
-]
-raw = []
-for i in range(197):
-    base = bases[i % 25]
-    variant = i % 8
-    if variant in (1, 3, 6):
-        base = base + '  '
-    if variant == 5:
-        base = base + '?'
-    raw.append(base)
-raw += ['aaaa bbbb', 'todo todo todo', '123456']
-
-def normalize(t):
-    return ''.join(ch for ch in t.lower() if '\u4e00' &lt;= ch &lt;= '\u9fff' or ch.isalnum())
-
-seen, unique = set(), []
-for t in raw:
-    key = normalize(t)
-    if key not in seen:
-        seen.add(key)
-        unique.append(key)
-print('原始条数:', len(raw))
-print('归一化去重后:', len(unique))
-
-def quality_ok(key):
-    if len(key) &lt; 6:
-        return False
-    cjk = sum(1 for ch in key if '\u4e00' &lt;= ch &lt;= '\u9fff')
-    return cjk / len(key) &gt;= 0.5
-
-final = []
-for u in unique:
-    if quality_ok(u):
-        final.append(u)
-    else:
-        print('质量门槛丢弃:', u[:16])
-print('最终有效指令:', len(final), '条')
-print('数量虚高倍数: %.1f 倍' % (len(raw) / len(final)))</code></pre><div class="code-expected"><b>Expected output</b><code>原始条数: 200
-归一化去重后: 28
-质量门槛丢弃: 用通俗语言解释transform
-质量门槛丢弃: aaaabbbb
-质量门槛丢弃: todotodotodo
-质量门槛丢弃: 123456
-最终有效指令: 24 条
-数量虚高倍数: 8.3 倍</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/sft-instruction-tuning/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A funnel with a sieve: two hundred instructions are poured in, only twenty-four fall out the bottom, and variant duplicates drop into a recycling bin</p><code>200 → 28 after dedup → 24 effective; inflated 8.3×; coarse filters misfire, pair with spot-checks</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -382,12 +249,12 @@ print('数量虚高倍数: %.1f 倍' % (len(raw) / len(final)))</code></pre><div
 <div class="mis-no"><b>× Small mismatches between training and inference templates are harmless.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>When templates mismatch, the model meets unfamiliar symbols at inference and the format collapses without any error. Training and inference templates must match character for character.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>SFT 用「指令 + 示范回答」的数据继续训练：目标函数没变，变的是数据形态与损失掩码。</li><li>损失只算回复部分，本课样本的回复占比 42%；提问长回答短的样本浪费训练。</li><li>质量大于数量：先去重、再门槛、再人工抽检；训练与推理模板必须一字不差。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain what SFT changes relative to pretraining: same objective, different data shape and loss mask.</li><li>Write a standard instruction and multi-turn sample and explain the loss mask.</li><li>Argue quality-over-quantity with dedup and quality-gate numbers.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%A2%84%E8%AE%AD%E7%BB%83/">Term: Pretraining</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">Term: Reinforcement learning</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">Training language models to follow instructions with human feedback (InstructGPT, Ouyang et al.)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2305.11206" rel="noopener">LIMA: Less Is More for Alignment (Zhou et al.)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/pretraining-engineering/"><span>← Previous lesson</span><b>预训练工程：分布式、混合精度与断点续训</b></a>
-<a class="next" href="/en/course/rlhf-and-dpo/"><span>Next lesson →</span><b>RLHF 与 DPO：偏好对齐两代方法</b></a>
+<a href="/en/course/pretraining-engineering/"><span>← Previous lesson</span><b>Pretraining engineering: distributed training, mixed precision, and checkpoint resume</b></a>
+<a class="next" href="/en/course/rlhf-and-dpo/"><span>Next lesson →</span><b>RLHF and DPO: two generations of preference alignment</b></a>
 </div>
 </article>
 <aside class="rail">

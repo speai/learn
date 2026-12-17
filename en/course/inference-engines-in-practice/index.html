@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Inference engines in practice: llama.cpp, vLLM, and Ollama…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/inference-engines-in-practice/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,95 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: positioning and decision tree</h2></header>
 <div class="ch-body"><p>Now let us see engine positioning and the decision tree hands-on. We simulate: ① positioning of three engines (llama.cpp lightweight local/Ollama one command/vLLM server high-throughput); ② four scenarios of the selection decision tree (personal computer/Ollama or llama.cpp, CPU-only/llama.cpp, team serving/vLLM, production/vLLM plus quantization plus multi-card); ③ four-dimension feature comparison (quantization/batching/interface/hardware); ④ three stages of the onboarding path (run/tune/serve). On the decision-tree module of the demo: decision-tree scenarios can combine — a personal computer both running models and serving friends (small team) walks a personal plus team mix in the decision tree: start with Ollama, switch to vLLM when serving is needed. Scenario evolution drives engine upgrades. Another point: the personal-computer column of the decision tree intentionally gives two options (Ollama or llama.cpp) — this is what real selection looks like: no unique answer, only trade-offs.</p><p>Run the code and look at the results: three engine positionings, four decision-tree scenarios, four-dimension feature comparison, three onboarding stages. The action for this segment: run the code once, then walk the decision tree for your scenario. On the onboarding-path module of the demo: the three stages are not one-time — changing models or hardware may return to the tuning stage. The onboarding path is a loop, not a straight line: run → tune → serve → (change) → tune. On mnemonic in the hands-on part: the decision tree is not an exam paper but a map — turning back and changing the route is allowed when walking; when the scenario changes, walk it again.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === D4 推理引擎实战 ===
-# 场景：llama.cpp/vLLM/Ollama——跑起来
-
-# 1) 三大引擎定位（模拟）
-print("=== 三大引擎定位 ===")
-engines = [
-    ("llama.cpp", "C/C++ 轻量引擎", "本地/CPU 也能跑", "个人电脑、树莓派"),
-    ("Ollama", "llama.cpp 的封装工具", "一条命令跑模型", "个人快速上手"),
-    ("vLLM", "服务器高吞吐引擎", "PagedAttention + 连续批处理", "团队/生产服务"),
-]
-for name, position, feature, use in engines:
-    print(f"  [{name}] 定位：{position}｜特点：{feature}｜适用：{use}")
-print("  要点：引擎按场景选——个人 llama.cpp/Ollama、服务 vLLM")
-
-# 2) 引擎选型决策（模拟）
-print("\n=== 引擎选型决策树 ===")
-tree = [
-    ("个人电脑跑模型", "Ollama（最快上手）或 llama.cpp（最大控制）"),
-    ("CPU-only 环境", "llama.cpp（CPU 优化最好）"),
-    ("团队多人服务", "vLLM（高并发、OpenAI 兼容接口）"),
-    ("生产高吞吐", "vLLM + AWQ/GPTQ 格式 + 多卡"),
-]
-for scene, choice in tree:
-    print(f"  [{scene}] {choice}")
-print("  要点：上手快选 Ollama、控制强选 llama.cpp、上服务选 vLLM")
-
-# 3) 关键特性对比（模拟）
-print("\n=== 关键特性对比 ===")
-features = [
-    ("量化支持", "GGUF 全档位", "AWQ/GPTQ/FP8"),
-    ("批处理", "基础批处理", "连续批处理（高并发关键）"),
-    ("接口", "自带 server", "OpenAI 兼容 API"),
-    ("硬件", "CPU+GPU 通吃", "GPU 为主"),
-]
-for name, lc, vllm in features:
-    print(f"  [{name}] llama.cpp：{lc}｜vLLM：{vllm}")
-print("  要点：特性差异决定场景差异——本地要灵活、服务要吞吐")
-
-# 4) 上手路径（模拟）
-print("\n=== 上手路径三阶段 ===")
-path = [
-    ("阶段 1：跑通", "Ollama 一条命令launch模型、对话验证"),
-    ("阶段 2：调优", "llama.cpp 调参数（线程数/GPU 层数/量化档位）"),
-    ("阶段 3：服务化", "vLLM 起服务（OpenAI 兼容接口、并发压测）"),
-]
-for stage, action in path:
-    print(f"  [{stage}] {action}")
-print("  要点：三阶段递进——先跑通、再调优、后服务化")
-
-# 5) 引擎实战清单（模拟）
-print("\n=== 引擎实战清单 ===")
-checks = [
-    "① 场景定引擎：个人 Ollama/llama.cpp、服务 vLLM",
-    "② 格式配引擎：GGUF 系或 AWQ/GPTQ 系（D3 课）",
-    "③ 参数调优：线程/GPU 层/批大小按硬件调",
-    "④ 服务验证：并发压测看吞吐与首字延迟",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 三大引擎定位 ===
-  [llama.cpp] 定位：C/C++ 轻量引擎｜特点：本地/CPU 也能跑｜适用：个人电脑、树莓派
-  [Ollama] 定位：llama.cpp 的封装工具｜特点：一条命令跑模型｜适用：个人快速上手
-  [vLLM] 定位：服务器高吞吐引擎｜特点：PagedAttention + 连续批处理｜适用：团队/生产服务
-  要点：引擎按场景选——个人 llama.cpp/Ollama、服务 vLLM
-
-=== 引擎选型决策树 ===
-  [个人电脑跑模型] Ollama（最快上手）或 llama.cpp（最大控制）
-  [CPU-only 环境] llama.cpp（CPU 优化最好）
-  [团队多人服务] vLLM（高并发、OpenAI 兼容接口）
-  [生产高吞吐] vLLM + AWQ/GPTQ 格式 + 多卡
-  要点：上手快选 Ollama、控制强选 llama.cpp、上服务选 vLLM
-
-=== 关键特性对比 ===
-  [量化支持] llama.cpp：GGUF 全档位｜vLLM：AWQ/GPTQ/FP8
-  [批处理] llama.cpp：基础批处理｜vLLM：连续批处理（高并发关键）
-  [接口] llama.cpp：自带 server｜vLLM：OpenAI 兼容 API
-  [硬件] llama.cpp：CPU+GPU 通吃｜vLLM：GPU 为主
-  要点：特性差异决定场景差异——本地要灵活、服务要吞吐
-
-=== 上手路径三阶段 ===
-  [阶段 1：跑通] Ollama 一条命令launch模型、对话验证
-  [阶段 2：调优] llama.cpp 调参数（线程数/GPU 层数/量化档位）
-  [阶段 3：服务化] vLLM 起服务（OpenAI 兼容接口、并发压测）
-  要点：三阶段递进——先跑通、再调优、后服务化
-
-=== 引擎实战清单 ===
-  ① 场景定引擎：个人 Ollama/llama.cpp、服务 vLLM
-  ② 格式配引擎：GGUF 系或 AWQ/GPTQ 系（D3 课）
-  ③ 参数调优：线程/GPU 层/批大小按硬件调
-  ④ 服务验证：并发压测看吞吐与首字延迟</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/inference-engines-in-practice/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: three engine positionings, four decision-tree scenarios, four feature dimensions, three onboarding stages</p><code>Hands-on demo: walk the decision tree for your scenario — scenario sets engine</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -347,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Use vLLM even for personal local serving — it is stronger anyway.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessary. vLLM is designed for high concurrency (GPU-focused, high memory requirements) — personal single-user scenarios cannot use vLLM advantages but face higher thresholds. For personal scenarios Ollama/llama.cpp fit better: lightweight, flexible, CPU can run too.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>三大引擎定位：llama.cpp 轻量本地（C/C++、CPU 也能跑、GGUF 标准）、Ollama 一条命令上手（封装工具）、vLLM 服务器高吞吐（PagedAttention + 连续批处理）。</li><li>选型决策树：个人电脑 Ollama/llama.cpp、纯 CPU llama.cpp、团队服务 vLLM（OpenAI 兼容）、生产 vLLM 加量化加多卡——场景定引擎、引擎定格式。</li><li>上手三阶段：跑通（Ollama launch验证）→ 调优（llama.cpp 参数）→ 服务化（vLLM 起服务压测）——能用→好用→能服务。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know engine positioning: llama.cpp lightweight local (CPU can run), Ollama one-command onboarding, vLLM server high-throughput (continuous batching).</li><li>Choose: personal Ollama/llama.cpp, CPU-only llama.cpp, team serving vLLM, production vLLM plus quantization plus multi-card — four scenarios four choices.</li><li>Onboard in three stages: run (Ollamalaunch and verify) → tune (llama.cpp parameter tuning) → serve (vLLM service and load test).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/llama.cpp/">Term: llama.cpp</a></li><li><a href="https://learn.specul.com/en/term/vLLM/">Term: vLLM</a></li><li><a href="https://learn.specul.com/en/term/Ollama/">Term: Ollama</a></li><li><a href="https://learn.specul.com/en/term/PagedAttention/">Term: PagedAttention</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp repository documentation</a><small>ggml-org · Official docs</small></li><li><a href="https://docs.vllm.ai/" rel="noopener">vLLM official documentation</a><small>vLLM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/quantization-formats-in-depth/"><span>← Previous lesson</span><b>量化格式全解：GGUF、AWQ、GPTQ 与 FP8</b></a>
-<a class="next" href="/en/course/cloud-rental-accounting/"><span>Next lesson →</span><b>云端租用算账：租卡、买卡还是调 API</b></a>
+<a href="/en/course/quantization-formats-in-depth/"><span>← Previous lesson</span><b>Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8</b></a>
+<a class="next" href="/en/course/cloud-rental-accounting/"><span>Next lesson →</span><b>Cloud Rental Accounting: Rent, Buy, or Call API</b></a>
 </div>
 </article>
 <aside class="rail">

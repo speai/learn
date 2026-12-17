@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Research Taste: What Problems Are Worth Doing | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/research-taste-what-problems-are-worth-doing/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,106 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Taste Simulation</h2></header>
 <div class="ch-body"><p>Now run the taste simulation. We simulate taste positioning (trained judgment), four features of worth-doing (real, solvable, timely, impactful), three taste drills (read good problems, watch good results, review choices), five checklist items (real, solvable, timely, impactful, fitting), and a complete taste-judgment simulation for two candidate topics. The simulated data in the hands-on part is a teaching sample — real topic selection is more complex than samples (multiple candidates in parallel, fuzzy features), but the four-feature structure is the same. Simulation walks through scoring; real selection is the enlarged version: framework unchanged, judgment difficulty changes. On candidate technique for the hands-on part: candidates come from three places — work pain (real), field blanks (G6 survey map), industrial needs (G7 gap). Candidates from three places beat those from thin air. Source decides candidate quality.</p><p>Run the code and see the results: four features, three drills, checklist, simulation. The action for this part: list your 2-3 candidate topics; score each with four features (0-2 per feature); rank by total — the highest-scoring topic is your next lesson. Taste simulation is topic-selection practice. On scoring technique for the hands-on part: 0-2 per feature (0 unsatisfied, 1 partially satisfied, 2 fully satisfied), total 8 full marks — above 6 worth doing, 4-6 revise and re-judge, below 4 abandon. Score bands are the anchor of scoring. On the hands-on part: after scoring multiple candidates, rank them — highest first, next as backup, low abandoned or revised; ranking turns selection from feeling into sequence. Sequence is the clarification of decision.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === G8 研究品味：什么问题值得做 ===
-# 场景：选题判断力——品味是研究者的最高功夫
-
-# 1) 品味定位（模拟）
-print("=== 品味定位 ===")
-pos = [
-    ("品味是什么", "对「什么问题值得做」的直觉判断——不是天赋是练出来的判断力"),
-    ("品味为什么重要", "研究资源有限（时间/算力/人力）——选题错全盘错"),
-    ("品味怎么练", "读好问题（范式级论文）+ 看好结果（工业落地案例）+ 复盘选题（对错都复盘）"),
-]
-for s in pos:
-    print(f"  {s[0]}: {s[1]}")
-
-# 2) 值得做的四特征（模拟）
-print("\n=== 值得做的四特征 ===")
-feats = [
-    ("① 真实痛点", "问题来自真实场景（不是想象的问题）——痛点真实性是第一特征"),
-    ("② 有解可能", "问题有解决路径（不是无解的幻想）——解可能是第二特征"),
-    ("③ 时机成熟", "问题现在能做（技术/数据/算力条件具备）——时机是第三特征"),
-    ("④ 影响深远", "解决后影响大于论文本身（推动领域或产品）——影响是第四特征"),
-]
-for s in feats:
-    print(f"  {s[0]}: {s[1]}")
-
-# 3) 品味练习三法（模拟）
-print("\n=== 品味练习三法 ===")
-drills = [
-    ("① 读好问题", "精读范式级论文的引言——看大师怎么定义问题（问题定义是品味核心）"),
-    ("② 看好结果", "追踪工业落地案例——看什么问题真的创造了价值"),
-    ("③ 复盘选题", "对错选题都复盘——对为什么对、错为什么错，复盘出品味模型"),
-]
-for s in drills:
-    print(f"  {s[0]}: {s[1]}")
-
-# 4) 选题检查清单（模拟）
-print("\n=== 选题检查清单 ===")
-checklist = [
-    ("问题真实吗", "有真实场景支撑吗（用户/业务/领域痛点）"),
-    ("有解吗", "解决路径存在吗（技术可行性）"),
-    ("时机对吗", "现在条件具备吗（技术/数据/算力成熟度）"),
-    ("影响大吗", "解决后推动什么（领域/产品/用户价值）"),
-    ("我适合吗", "我的资源与优势匹配吗（人题匹配）"),
-]
-for s in checklist:
-    print(f"  {s[0]}: {s[1]}")
-
-# 5) 品味模拟（教学样例）
-print("\n=== 品味模拟 ===")
-print("  候选选题 A: 提升某模型 0.5% 准确率")
-print("    → 真实痛点: 弱（刷榜边缘）| 有解: 有 | 时机: 有 | 影响: 小 | 适合: 一般")
-print("    → 判断: 不值得（刷榜优化）")
-print("  候选选题 B: 长上下文推理的 KV 缓存优化")
-print("    → 真实痛点: 强（长文本是刚需）| 有解: 有（量化/稀疏/压缩路径多）| 时机: 成熟（长上下文正爆发）| 影响: 大（推理成本降则普及快）| 适合: 匹配（有工程资源）")
-print("    → 判断: 值得做（四特征全中）")
-print("  结论: 品味判断让选题从碰运气变成有标准")
-
-# 6) G 线收官
-print("\n=== G 线收官 ===")
-print("  G1 精读论文 / G2 实验设计 / G3 notation / G4 记录报告")
-print("  G5 开源复现 / G6 综述写法 / G7 信息差 / G8 研究品味")
-print("  八课走完: 从读论文到选问题——研究能力全链路贯通")
-
-print("\n完成！品味四特征（真实/有解/时机/影响）、练习三法、清单五项——品味是练出来的。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 品味定位 ===
-  品味是什么: 对「什么问题值得做」的直觉判断——不是天赋是练出来的判断力
-  品味为什么重要: 研究资源有限（时间/算力/人力）——选题错全盘错
-  品味怎么练: 读好问题（范式级论文）+ 看好结果（工业落地案例）+ 复盘选题（对错都复盘）
-
-=== 值得做的四特征 ===
-  ① 真实痛点: 问题来自真实场景（不是想象的问题）——痛点真实性是第一特征
-  ② 有解可能: 问题有解决路径（不是无解的幻想）——解可能是第二特征
-  ③ 时机成熟: 问题现在能做（技术/数据/算力条件具备）——时机是第三特征
-  ④ 影响深远: 解决后影响大于论文本身（推动领域或产品）——影响是第四特征
-
-=== 品味练习三法 ===
-  ① 读好问题: 精读范式级论文的引言——看大师怎么定义问题（问题定义是品味核心）
-  ② 看好结果: 追踪工业落地案例——看什么问题真的创造了价值
-  ③ 复盘选题: 对错选题都复盘——对为什么对、错为什么错，复盘出品味模型
-
-=== 选题检查清单 ===
-  问题真实吗: 有真实场景支撑吗（用户/业务/领域痛点）
-  有解吗: 解决路径存在吗（技术可行性）
-  时机对吗: 现在条件具备吗（技术/数据/算力成熟度）
-  影响大吗: 解决后推动什么（领域/产品/用户价值）
-  我适合吗: 我的资源与优势匹配吗（人题匹配）
-
-=== 品味模拟 ===
-  候选选题 A: 提升某模型 0.5% 准确率
-    → 真实痛点: 弱（刷榜边缘）| 有解: 有 | 时机: 有 | 影响: 小 | 适合: 一般
-    → 判断: 不值得（刷榜优化）
-  候选选题 B: 长上下文推理的 KV 缓存优化
-    → 真实痛点: 强（长文本是刚需）| 有解: 有（量化/稀疏/压缩路径多）| 时机: 成熟（长上下文正爆发）| 影响: 大（推理成本降则普及快）| 适合: 匹配（有工程资源）
-    → 判断: 值得做（四特征全中）
-  结论: 品味判断让选题从碰运气变成有标准
-
-=== G 线收官 ===
-  G1 精读论文 / G2 实验设计 / G3 notation / G4 记录报告
-  G5 开源复现 / G6 综述写法 / G7 信息差 / G8 研究品味
-  八课走完: 从读论文到选问题——研究能力全链路贯通
-
-完成！品味四特征（真实/有解/时机/影响）、练习三法、清单五项——品味是练出来的。</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/research-taste-what-problems-are-worth-doing/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A taste simulation diagram: two candidate topics walk four-feature scoring, ranking exit labeled decision.</p><code>Taste simulation: candidate topics scored and ranked by four features — highest score is the next lesson.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -358,12 +259,12 @@ print("\n完成！品味四特征（真实/有解/时机/影响）、练习三�
 <div class="mis-no"><b>× Choose topics by hotspots — hotspots are worth-doing problems.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Hotspot and worth are different: hotspots may be gaming (no real value), marketing (masking substance), or irrelevant to you. The five-question checklist (real, solvable, timely, impactful, fitting) is a more reliable standard than hotspots. Checklist beats hotspot.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>值得做的四特征：真实痛点、有解可能、时机成熟、影响深远——四特征全中值得做。</li><li>品味练习三法：读好问题、看好结果、复盘选题——品味是练出来的。</li><li>选题清单五项：真实、有解、时机、影响、适合——五问全过才立项。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know taste positioning: taste is judgment about what problems are worth doing — not talent but trained; research resources are limited, wrong topics mean all wrong.</li><li>judge by four features: real pain, solvability, ripe timing, deep impact — topics hitting all four are worth doing.</li><li>drill taste three ways: read good problems (paradigm paper introductions), watch good results (industry deployments), review topic choices (right and wrong) — three drills train taste.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="G7">Lesson: G7 Academia-Industry Information Gap</a></li><li><a href="G1">Lesson: G1 Paper Structure Close Reading</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g8-taste" rel="noopener">Research taste consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/terms/citations" rel="noopener">Citations and traceability</a><small>Specul · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g8-taste" rel="noopener">Research taste consensus</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/terms/citations" rel="noopener">Citations and traceability</a><small>Specul · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/academia-industry-information-gap/"><span>← Previous lesson</span><b>学术与工业界信息差：该追什么不追什么</b></a>
-<a class="next" href="/en/course/"><span>课程首页 →</span><b>AI 课程</b></a>
+<a href="/en/course/academia-industry-information-gap/"><span>← Previous lesson</span><b>The Academia-Industry Information Gap: What to Follow and What Not</b></a>
+<a class="next" href="/en/course/"><span>Course home →</span><b>The Academia-Industry Information Gap: What to Follow and What Not</b></a>
 </div>
 </article>
 <aside class="rail">

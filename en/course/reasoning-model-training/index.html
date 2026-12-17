@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Reasoning-model training: learning to 'think' with…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/reasoning-model-training/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -236,46 +236,7 @@
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Hands-on: GRPO within-group comparison computes advantages</h2></header>
 <div class="ch-body"><p>In reinforcement-learning training, to judge 'how much better one answer is than average', the classic approach (PPO) needs to separately train a value network to estimate advantages — this network is as large as the policy model and is the bulk of training cost. GRPO's idea is direct: instead of training a value network, let a group of answers to the same question compare against each other. Sample a group of answers for a question, use the group mean as the baseline, and each answer's relative advantage is 'its own score minus the mean' — a score above the mean is a positive advantage, below the mean is negative. This toy demo omits details like sampling temperature, advantage normalization, and clipping in real training, but the core idea of "within-group comparison" is fully preserved. In real training a group is usually eight or more, making the within-group baseline more stable, but four in the toy is enough to see the direction.</p><p>Run the code to see a toy example: sample four answers for a question, two correct and two wrong. The group mean is zero point five, so the two correct ones each get a positive advantage of zero point five and the two wrong ones each get a negative advantage of zero point five. Then update the policy with the advantages: sampling probability rises for positive advantages and falls for negative ones. The second group switches to three correct and one wrong; the baseline automatically rises to zero point seven five, and the advantages become three positive and one negative — within-group comparison lets the baseline follow the problem's difficulty without an extra value network. The action for this segment: run the code once, then change the correct/wrong distribution and watch how the advantages change.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-06 推理模型训练：GRPO 组内比较玩具演示
-# 口径：同一道题采样一组回答，用组内平均分当基线算相对优势（GRPO 的核心思想）
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-# 一道题（玩具）：模型生成 4 个候选回答的「最终正确性」得分
-# 真实场景是数学题/代码题的对错，这里用 0/1 玩具分模拟
-question = "17 × 23 = ?"
-correct_answers = [0, 0, 1, 1]   # 4 个回答里 2 对 2 错（玩具）
-rewards = np.array(correct_answers, dtype=float)
-
-# GRPO：组内平均分作基线，相对优势 = 各自分数 - 平均分
-baseline = rewards.mean()
-advantages = rewards - baseline
-print(f"题目: {question}")
-print(f"4 个回答得分: {rewards.tolist()}")
-print(f"组内平均分（基线）: {baseline:.2f}")
-print(f"相对优势: {advantages.tolist()}")
-
-# 玩具更新方向：优势 &gt; 0 的回答提高其被采样概率，&lt; 0 的降低
-# 用 softmax 展示「策略」分布变化（教学用：把优势转成概率提升量）
-lr = 0.1
-policy = np.array([0.25, 0.25, 0.25, 0.25])  # 初始均匀
-new_policy = policy * np.exp(lr * advantages)
-new_policy = new_policy / new_policy.sum()
-print(f"更新前策略: {policy.tolist()}")
-print(f"更新后策略: {[round(float(x), 3) for x in new_policy]}")
-
-# 再采一组：这次 3 对 1 错，看基线自动抬高
-rewards2 = np.array([1, 1, 1, 0], dtype=float)
-baseline2 = rewards2.mean()
-print(f"\n第二组得分: {rewards2.tolist()} | 基线 {baseline2:.2f} | 优势 {(rewards2 - baseline2).tolist()}")</code></pre><div class="code-expected"><b>Expected output</b><code>题目: 17 × 23 = ?
-4 个回答得分: [0.0, 0.0, 1.0, 1.0]
-组内平均分（基线）: 0.50
-相对优势: [-0.5, -0.5, 0.5, 0.5]
-更新前策略: [0.25, 0.25, 0.25, 0.25]
-更新后策略: [0.238, 0.238, 0.262, 0.262]
-
-第二组得分: [1.0, 1.0, 1.0, 0.0] | 基线 0.75 | 优势 [0.25, 0.25, 0.25, -0.75]</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/reasoning-model-training/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: four answers' scores minus the group mean give positive and negative relative advantages</p><code>GRPO: sample a group of answers to the same question, use the group mean as the baseline, compute each answer's relative advantage</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -298,12 +259,12 @@ print(f"\n第二组得分: {rewards2.tolist()} | 基线 {baseline2:.2f} | 优势
 <div class="mis-no"><b>× GRPO's 'within-group comparison' is just comparing a few answers casually.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Within-group comparison is a formal algorithm in reinforcement learning: sample a group of answers for the same question, use the group mean as the baseline to compute relative advantages, then update the policy by the advantages — it has a clear mathematical form, not casual comparison.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>推理模型先生成中间推理过程再给结论，复杂题正确率明显更高，代价是更慢、更多 token。</li><li>强化学习把「想得好」变成奖励：奖励从人类偏好换成答案对错，可自动判分，模型学会自我纠错。</li><li>GRPO 用组内平均分当基线算相对优势，省掉与策略同规模的价值网络，训练成本降一大块。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the core difference between a reasoning model and an ordinary one: it first generates an intermediate reasoning process, then gives the conclusion.</li><li>Explain the mechanism of RL-driven chain of thought: the reward switches from 'human preference' to 'whether the answer is correct'.</li><li>Use a toy demo to understand GRPO's within-group comparison: use the group mean as the baseline to compute relative advantages.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%80%9D%E7%BB%B4%E9%93%BE/">Term: Chain of Thought</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">Term: Reinforcement learning</a></li><li><a href="https://learn.specul.com/en/term/GRPO/">Term: GRPO</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2201.11903" rel="noopener">Chain-of-thought prompting elicits reasoning in large language models (Wei et al.)</a><small>arXiv:2201.11903 · Paper</small></li><li><a href="https://arxiv.org/abs/2501.12948" rel="noopener">DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning</a><small>arXiv:2501.12948 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/rlhf-and-dpo/"><span>← Previous lesson</span><b>RLHF 与 DPO：偏好对齐两代方法</b></a>
-<a class="next" href="/en/course/continued-pretraining-and-domain-adaptation/"><span>Next lesson →</span><b>继续预训练与领域适配：医疗、法律、代码模型怎么来</b></a>
+<a href="/en/course/rlhf-and-dpo/"><span>← Previous lesson</span><b>RLHF and DPO: two generations of preference alignment</b></a>
+<a class="next" href="/en/course/continued-pretraining-and-domain-adaptation/"><span>Next lesson →</span><b>Continued pretraining and domain adaptation: how medical, legal, and code models are made</b></a>
 </div>
 </article>
 <aside class="rail">

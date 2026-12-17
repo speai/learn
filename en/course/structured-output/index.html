@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Structured output: making model answers readable by…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/structured-output/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -258,12 +258,12 @@
 <div class="mis-no"><b>× Structured output everywhere is always better engineering.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Use prose or Markdown when humans are the reader; a single-word verdict need not be wrapped in fields; quotes, field names, and escapes all cost tokens, so heavier structures cost more — layer by consumer instead.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>结构化输出让模型按固定格子交卷，把「程序读不懂」变成「程序按名字取值」，也是工具调用的前提。</li><li>三条路约束强度递增：提示约束适合试验，工具调用适合正式接入，结构化输出模式由接口层保证格式。</li><li>格式合规只是第一道关卡，范围、一致性、完整性三道内容校验加失败降级缺一不可；读者是人时别硬上 JSON。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain in your own words what JSON is and why programs prefer it.</li><li>Name the three routes to structured answers — prompt constraints, tool calling, and structured-output mode — and rank them by constraint strength.</li><li>Tell apart “format is valid” from “content is correct,” and list at least two program-side validation steps.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/">Term: Structured output</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E8%AE%A9AI%E6%8C%89%E6%A0%BC%E5%BC%8F%E8%BE%93%E5%87%BA/">Guide: Getting AI to output in a fixed format</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E9%AA%8C%E8%AF%81%20AI%20%E7%9A%84%E8%BE%93%E5%87%BA/">Guide: How to verify AI output</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">OpenAI Structured Outputs guide</a><small>OpenAI · Official docs</small></li><li><a href="https://pydantic.dev/docs/ai/core-concepts/output" rel="noopener">Pydantic AI: Output</a><small>Pydantic · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/" rel="noopener">Site term: Structured output</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">OpenAI Structured Outputs guide</a><small>OpenAI · Official docs</small></li><li><a href="https://pydantic.dev/docs/ai/core-concepts/output" rel="noopener">Pydantic AI: Output</a><small>Pydantic · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/" rel="noopener">Site term: Structured output</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/guardrails/"><span>← Previous lesson</span><b>护栏：模型外面那道安全线，到底拦得住什么</b></a>
-<a class="next" href="/en/course/cost-and-latency-intuition/"><span>Next lesson →</span><b>成本与延迟：把一次调用的账算明白</b></a>
+<a href="/en/course/guardrails/"><span>← Previous lesson</span><b>Guardrails: what the safety line outside a model actually catches</b></a>
+<a class="next" href="/en/course/cost-and-latency-intuition/"><span>Next lesson →</span><b>Cost and latency: doing the per-call math until it feels obvious</b></a>
 </div>
 </article>
 <aside class="rail">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Multimodal access: how the visual encoder connects to the…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/multimodal-access/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,45 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: image patching and access</h2></header>
 <div class="ch-body"><p>Now let's see image patching and access hands-on. We simulate an 8×8 image: cut into 4 large 4×4 blocks, average each block to get 4 visual tokens; then project the visual tokens to 16 dimensions (aligned with the language model hidden); finally concatenate with 3 text tokens into a sequence of 7 tokens. The approach of this demo must be understood clearly: 8×8 image, 4 large blocks, and 16-dimensional hidden are teaching scale; real models have images of hundreds or thousands of pixels, thousands of blocks, and hidden in thousands of dimensions. But the process of patching → token → projection → concatenation is consistent — the toy version is enough to understand the principle. The demo also has a teaching point: after visual tokens and text tokens are concatenated into a sequence, the language model processes them with the same attention — blocks can see each other, and blocks and text can see each other. This is the mechanism of describing images: attention connects across modalities.</p><p>Run the code and look at the results: 8×8 image → 4 visual tokens (each token from the average of a 4×4 block) → projected to 16 dimensions → concatenated with 3 text tokens into a 7-token sequence. Real multimodal: the higher the image resolution (such as 1024×1024), the more patches (16×16 blocks → 4096 visual tokens), the more context occupied. The action for this segment: run the code once, then change the image size or block size and watch how the token count changes. When running the code, note: the projection in the demo is a toy (scalar × vector); the real projection is matrix multiplication (a projection matrix of visual dimension × hidden). But the purpose of aligning dimensions is the same — letting visual tokens and text tokens be in the same space. In the sequence assembly of the demo: the positional encoding of visual tokens and text tokens must be distinguished (visual blocks have their own positions, text has its own positions), otherwise the model cannot tell which token is where in the image and which is where in the text.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-07 多模态接入：视觉编码器怎么接进语言模型
-# 口径：多模态 = 视觉编码器把图像转成 token，接入语言模型的嵌入空间
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-# 玩具：图像 8×8 像素 → 视觉编码器 → 4 个视觉 token → 接入语言模型
-# 视觉编码器（玩具：把 8×8 图分 2×2 个大块（每块 4×4），每块压成 1 个 token）
-img = rng.integers(0, 255, (8, 8))
-patches = img.reshape(2, 4, 2, 4)  # 2×2 个大块，每块 4×4
-visual_tokens = patches.reshape(4, 16).mean(axis=1)  # 每块平均 → 4 个 token
-print("=== 视觉编码玩具 ===")
-print(f"图像 8×8 → 2×2 个大块（每块 4×4）→ 4 个视觉 token")
-print(f"视觉 token 示例: {[round(float(v), 1) for v in visual_tokens]}")
-
-# 接入语言模型：视觉 token 与文本 token 共享嵌入空间
-# 玩具：语言模型 hidden 16 维，视觉 token（4 个标量）投影到 16 维
-proj = rng.normal(0, 1, (4, 16))
-visual_embedded = np.array([visual_tokens[i] * proj[i] for i in range(4)])  # 玩具：标量×向量
-print(f"\n=== 接入语言模型 ===")
-print(f"视觉 token 投影到 16 维（与语言模型 hidden 对齐）")
-
-# 多模态输入序列：[文本 token] [视觉 token] [文本 token]
-# 玩具：文本 3 个 token + 视觉 4 个 token = 7 个 token 进语言模型
-text_tokens = 3
-visual_token_count = 4
-total = text_tokens + visual_token_count
-print(f"\n=== 多模态序列 ===")
-print(f"文本 {text_tokens} + 视觉 {visual_token_count} = {total} 个 token 进语言模型")
-print(f"（真实多模态：图像分辨率越高、切块越多，视觉 token 越多——占上下文）")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 视觉编码玩具 ===
-图像 8×8 → 2×2 个大块（每块 4×4）→ 4 个视觉 token
-视觉 token 示例: [147.9, 123.6, 144.0, 128.6]
-
-=== 接入语言模型 ===
-视觉 token 投影到 16 维（与语言模型 hidden 对齐）
-
-=== 多模态序列 ===
-文本 3 + 视觉 4 = 7 个 token 进语言模型
-（真实多模态：图像分辨率越高、切块越多，视觉 token 越多——占上下文）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/multimodal-access/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A flowchart: 8×8 image → 4 large blocks → 4 visual tokens → projected to 16 dimensions → concatenated with text tokens</p><code>Multimodal sequence = text tokens + visual tokens, entering the language model together</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -297,12 +259,12 @@ print(f"（真实多模态：图像分辨率越高、切块越多，视觉 token
 <div class="mis-no"><b>× The higher the image resolution, the more accurate the multimodal model must be.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. High resolution means good details but many tokens and expensive context; low resolution saves tokens but loses details. Balance must be struck between tokens and quality — dynamic resolution is the mainstream approach.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>多模态接入：视觉编码器把图像转成 token、投影进嵌入空间，与文本 token 一起进语言模型。</li><li>token 账：视觉 token 数 = 图像块数；高清图吃掉几千 token，上下文预算要连图像一起算。</li><li>取舍：分辨率 vs token 数 vs 质量，动态分辨率平衡；多模态不保证看得准，关键信息要人工核对。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the core of multimodal access: the visual encoder turns images into tokens and connects them to the language model embedding space.</li><li>Compute the multimodal token ledger: more image patches mean more visual tokens, occupying more context.</li><li>Explain the trade-off of multimodal: resolution vs token count vs quality.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/">Term: Multimodal</a></li><li><a href="https://learn.specul.com/en/term/%E5%B5%8C%E5%85%A5%E5%B1%82/">Term: Embedding Layer</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/">Term: Embedding / Vector</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2010.11929" rel="noopener">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a><small>arXiv:2010.11929 · Paper</small></li><li><a href="https://arxiv.org/abs/2304.08485" rel="noopener">Visual Instruction Tuning</a><small>arXiv:2304.08485 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/vocabulary-and-embedding-design/"><span>← Previous lesson</span><b>词表与嵌入设计：多语言词表与嵌入共享</b></a>
-<a class="next" href="/en/course/beyond-transformer/"><span>Next lesson →</span><b>非 Transformer 路线：状态空间模型与混合架构</b></a>
+<a href="/en/course/vocabulary-and-embedding-design/"><span>← Previous lesson</span><b>Vocabulary and embedding design: multilingual vocabularies and embedding sharing</b></a>
+<a class="next" href="/en/course/beyond-transformer/"><span>Next lesson →</span><b>Beyond Transformer: state space models and hybrid architectures</b></a>
 </div>
 </article>
 <aside class="rail">

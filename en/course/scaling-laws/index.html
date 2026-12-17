@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Scaling laws: the power laws of parameters, data, and…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/scaling-laws/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,35 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">✏</span> Hands-on: fitting a scaling curve</h2></header>
 <div class="ch-body"><p>Now do a 'read the chart, make a prediction' exercise yourself. The code below uses a synthetic curve: suppose a scaling law with exponent 0.1 exists — the exponent is a demo assumption, not a measured value — and take five points between one hundred thousand and one billion parameters. The script does three things: fit a straight line in log space; read off from the slope how much loss drops per tenfold scale-up; then extrapolate one more step to ten billion parameters and check whether the prediction holds. Note the fit uses base-ten logs, so the slope equals the minus exponent directly. Run it once, then read the output. The script depends only on numpy and finishes in seconds on an ordinary laptop CPU; the output is four lines, each matching one conclusion in the text, so reading along after the run is the easiest path.</p><p>Read the output line by line. First line: the fitted slope is minus 0.1, matching the assumed exponent — power-law data is a straight line on log paper, and the slope is the exponent. Second line: tenfold parameters drop the loss by 0.23 nats, matching the previous act's conversion. The last two lines are the extrapolation: the predicted loss at ten billion parameters is 0.794, exactly equal to the true value — naturally, since the data came from that very curve. In reality data is noisy and architectures change generations, so extrapolation drifts; but extrapolating one or two steps linearly within the measured range remains a standard budget-planning move. Action: change the sampling grid — say, one million to one hundred million only — and see whether the slope stays stable. If you like tinkering, add a little random noise to the five points and refit, then watch where the slope drifts — noisy data is what reality looks like, and this is the most direct way to understand why extrapolation drifts.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-# A toy "scaling law": loss = (Nc / N) ** alpha
-# N is the number of parameters, alpha is the power-law exponent (made-up values for demo)
-alpha = 0.1
-Nc = 1e9
-
-def toy_loss(n_params):
-    return (Nc / n_params) ** alpha
-
-# Sample points on a grid of parameter counts (1e5 .. 1e9)
-Ns = 10.0 ** np.arange(5, 10)
-losses = np.array([toy_loss(n) for n in Ns])
-
-# In log10-log10 space, a power law becomes a straight line: fit it
-slope, intercept = np.polyfit(np.log10(Ns), np.log10(losses), 1)
-print('fitted slope:', round(slope, 3))
-
-# Prediction: if parameters grow 10x, how much does loss drop (in nats)?
-drop_10x = -slope * np.log(10.0)
-print('loss drop per 10x params (nats):', round(drop_10x, 3))
-
-# Extrapolate one step beyond the fitted range: N = 1e10
-pred_log10 = slope * np.log10(1e10) + intercept
-print('predicted loss at 1e10 params (nats):', round(10 ** pred_log10, 3))
-print('true toy loss at 1e10 params (nats):', round(toy_loss(1e10), 3))</code></pre><div class="code-expected"><b>Expected output</b><code>fitted slope: -0.1
-loss drop per 10x params (nats): 0.23
-predicted loss at 1e10 params (nats): 0.794
-true toy loss at 1e10 params (nats): 0.794</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/scaling-laws/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A script-running view: five scattered points land one by one on a straight line; at the line's end an extrapolated point lights up, annotated with predicted equal to true.</p><code>Slope = exponent; extrapolate one step: prediction matches truth</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -287,12 +259,12 @@ true toy loss at 1e10 params (nats): 0.794</code></div></div>
 <div class="mis-no"><b>× Kaplan and Chinchilla contradict each other, so scaling research is unreliable.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Both generations agree that loss is a power law; they disagree only on the parameter-versus-data split under a fixed budget, and Chinchilla corrected the allocation with larger-scale measurements. Empirical regularities being revised by later data is exactly how they earn reliability.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>幂律在双对数坐标下是直线，斜率的绝对值就是指数；指数决定规模翻十倍时损失降多少。</li><li>拟合一条缩放曲线就能外推未训练规模的损失，但外推只在已测范围附近可靠，架构与数据换代时曲线会折。</li><li>Kaplan 2020 与 Chinchilla 2022 都确认幂律，分歧在参数与数据的预算分配；后者主张两者等比例扩展，成为此后训练配比的默认参考。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain why a power law appears as a straight line on log-log axes, and read off from the slope how much loss drops per tenfold scale-up.</li><li>Use a fitting script to extrapolate the loss at an untrained scale from a set of scale-loss points, and state the limits of extrapolation.</li><li>Compare the two generations of conclusions on splitting the budget between parameters and data: Kaplan 2020 versus Chinchilla 2022.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B/">Term: Scaling laws</a></li><li><a href="https://learn.specul.com/en/course/autoregressive-generation/">L3-16 Autoregressive generation</a></li><li><a href="https://learn.specul.com/en/term/%E5%9B%B0%E6%83%91%E5%BA%A6/">Term: Perplexity</a></li><li><a href="https://learn.specul.com/en/course/compute-ledgers/">Related lesson</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2001.08361" rel="noopener">Scaling Laws for Neural Language Models (Kaplan et al., 2020)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2203.15556" rel="noopener">Training Compute-Optimal Large Language Models (Hoffmann et al., 2022, Chinchilla)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B/" rel="noopener">Site term: Scaling laws</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2001.08361" rel="noopener">Scaling Laws for Neural Language Models (Kaplan et al., 2020)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2203.15556" rel="noopener">Training Compute-Optimal Large Language Models (Hoffmann et al., 2022, Chinchilla)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B/" rel="noopener">Site term: Scaling laws</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/autoregressive-generation/"><span>← Previous lesson</span><b>自回归生成</b></a>
-<a class="next" href="/en/course/compute-ledgers/"><span>Next lesson →</span><b>算力三本账：FLOPs、显存与带宽</b></a>
+<a href="/en/course/autoregressive-generation/"><span>← Previous lesson</span><b>Autoregressive generation</b></a>
+<a class="next" href="/en/course/compute-ledgers/"><span>Next lesson →</span><b>The three ledgers of compute: FLOPs, memory, and bandwidth</b></a>
 </div>
 </article>
 <aside class="rail">

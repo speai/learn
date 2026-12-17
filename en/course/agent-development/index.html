@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Agent development: planning, tools, memory, termination |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/agent-development/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,113 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: call loop demo</h2></header>
 <div class="ch-body"><p>Now let us see the call loop hands-on. We simulate: ① planning (the task decomposed into three steps); ② tool call loop (round 1 the model decides to call get_weather, the program executes and returns light rain 18 degrees; round 2 the model judges to bring an umbrella, calls send_alert to send a reminder; round 3 the task completes); ③ memory (task state plus intermediate results retained across rounds); ④ termination (four conditions: completion/limit/circuit breaking/stop). On the loop module of the demo: rounds are natural counts — each round equals one model decision plus one program execution. Fewer rounds is not always better (complex tasks need multiple rounds), but there must be a limit (to prevent loss of control). On the termination module of the demo: termination conditions are the exits of the loop — every exit must have log records (why it stopped, which round it stopped at), making it easy to review why the Agent got stuck or stopped early. This pairs with the L4-19 observability: the observability lesson covers call-chain tracing — the Agent loop also needs tracing: every round of decisions, tool calls, and results go into logs. Logs are the first-hand material for Agent review. In the call loop of the demo: each round carries historical results in the context — the model relies on history for decisions; if history is lost, decisions break.</p><p>Run the code and look at the results: the task decomposed into three steps, the call loop completed in three rounds, memory stored task/weather/decision, four termination conditions listed. The action for this segment: run the code once, then change your task to see how decomposition and the loop change. See also the L3-16 autoregressive: the autoregressive lesson covers token-by-token generation — an Agent is round-by-round execution: each round is based on the result of the previous round. Autoregression is a token-level loop; an Agent is a task-level loop; isomorphic thinking. In the demo: single-turn Q&amp;A ends with one call, while an Agent loops multiple rounds until completion — the number of rounds is the complexity indicator of the task.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === B3 Agent 开发 ===
-# 场景：规划/工具/记忆/终止——让模型自己动手
-
-# 1) 规划：任务分解（模拟）
-print("=== 规划：任务分解 ===")
-task = "帮我查一下北京明天的天气，如果下雨就提醒我带伞"
-steps = [
-    "① 调天气 API 查北京明天天气",
-    "② 判断是否下雨",
-    "③ 如果下雨 → 生成带伞提醒",
-]
-print(f"  任务：{task}")
-for s in steps:
-    print(f"  {s}")
-print("  要点：Agent 先把任务拆成步骤——规划是执行的前置")
-
-# 2) 工具：模型决定调用、程序执行（模拟工具调用循环）
-print("\n=== 工具：调用循环 ===")
-tools = {
-    "get_weather": lambda city: f"{city}明天：小雨，18 度",
-    "send_alert": lambda msg: f"提醒已发送：{msg}",
-}
-# 模拟：模型输出调用意图 → 程序执行 → 结果喂回
-iteration = 0
-context = [task]
-while iteration &lt; 3:
-    iteration += 1
-    if iteration == 1:
-        call = ("get_weather", "北京")
-        result = tools[call[0]](call[1])
-        print(f"  第 {iteration} 轮：模型决定调用 get_weather('北京')")
-        print(f"  程序执行返回：{result}")
-        context.append(result)
-    elif iteration == 2:
-        print(f"  第 {iteration} 轮：模型判断「小雨 → 要带伞」")
-        call = ("send_alert", "明天北京下雨，记得带伞")
-        result = tools[call[0]](call[1])
-        print(f"  程序执行返回：{result}")
-        context.append(result)
-    else:
-        print(f"  第 {iteration} 轮：任务完成，模型输出最终回答")
-        break
-print("  要点：模型只输出调用意图，程序执行后把结果喂回——循环到完成")
-
-# 3) 记忆：跨轮保留状态（模拟）
-print("\n=== 记忆：跨轮状态 ===")
-memory = {}
-memory["task"] = task
-memory["weather"] = "小雨"
-memory["decision"] = "带伞"
-print(f"  记忆内容：{memory}")
-print("  要点：Agent 记忆存「任务状态 + 中间结果」——下一轮接着用，不用从零开始")
-
-# 4) 终止：什么时候停（模拟）
-print("\n=== 终止：停止条件 ===")
-conditions = [
-    "① 任务完成（模型说完成）——正常终止",
-    "② 达到最大轮数（如 10 轮）——强制终止防死循环",
-    "③ 连续失败（如 3 次工具报错）——熔断终止",
-    "④ 用户叫停——立即终止",
-]
-for c in conditions:
-    print(f"  {c}")
-print("  要点：终止条件要有上限——没有上限的 Agent 会无限循环烧钱")
-
-# 5) Agent 开发清单
-print("\n=== Agent 开发清单 ===")
-checks = [
-    "① 规划：任务分解成步骤，每步可验证",
-    "② 工具：工具定义清晰（名称/参数/返回），执行有日志",
-    "③ 记忆：状态存哪里、存多久、怎么更新",
-    "④ 终止：最大轮数 + 失败熔断 + 用户叫停",
-    "⑤ 权限：工具能碰什么（读/写/花钱）分级授权",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 规划：任务分解 ===
-  任务：帮我查一下北京明天的天气，如果下雨就提醒我带伞
-  ① 调天气 API 查北京明天天气
-  ② 判断是否下雨
-  ③ 如果下雨 → 生成带伞提醒
-  要点：Agent 先把任务拆成步骤——规划是执行的前置
-
-=== 工具：调用循环 ===
-  第 1 轮：模型决定调用 get_weather('北京')
-  程序执行返回：北京明天：小雨，18 度
-  第 2 轮：模型判断「小雨 → 要带伞」
-  程序执行返回：提醒已发送：明天北京下雨，记得带伞
-  第 3 轮：任务完成，模型输出最终回答
-  要点：模型只输出调用意图，程序执行后把结果喂回——循环到完成
-
-=== 记忆：跨轮状态 ===
-  记忆内容：{'task': '帮我查一下北京明天的天气，如果下雨就提醒我带伞', 'weather': '小雨', 'decision': '带伞'}
-  要点：Agent 记忆存「任务状态 + 中间结果」——下一轮接着用，不用从零开始
-
-=== 终止：停止条件 ===
-  ① 任务完成（模型说完成）——正常终止
-  ② 达到最大轮数（如 10 轮）——强制终止防死循环
-  ③ 连续失败（如 3 次工具报错）——熔断终止
-  ④ 用户叫停——立即终止
-  要点：终止条件要有上限——没有上限的 Agent 会无限循环烧钱
-
-=== Agent 开发清单 ===
-  ① 规划：任务分解成步骤，每步可验证
-  ② 工具：工具定义清晰（名称/参数/返回），执行有日志
-  ③ 记忆：状态存哪里、存多久、怎么更新
-  ④ 终止：最大轮数 + 失败熔断 + 用户叫停
-  ⑤ 权限：工具能碰什么（读/写/花钱）分级授权</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/agent-development/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: planning three steps, call loop three rounds (get_weather → send_alert → done), three memory items</p><code>Hands-on demo: call loop completed in three rounds — intent → execution → feed back</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -365,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× The Agent can loop until completion — no need for limits.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. An Agent without limits will loop infinitely and burn money (especially dangerous when the task is stuck). Four termination conditions are mandatory: maximum rounds (e.g., 10), consecutive failure circuit breaking (e.g., 3), user stop, task completion.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>规划与工具：任务分解成可验证步骤（ReAct 灵活 / Plan-and-Solve 稳定）、工具定义清晰（名称/参数/返回）、调用循环（意图 → 执行 → 喂回）。</li><li>记忆与终止：记忆存任务状态与中间结果（跨轮复用）、终止四条件（完成/最大轮数/连续失败熔断/用户叫停）——防无限循环烧钱。</li><li>权限：工具能碰什么（读/写/花钱）分级授权——读要批准、写要批准、删要确认，范围越大越容易出事。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Plan and use tools: decompose tasks into verifiable steps, define tools clearly (name/parameters/return), call loop (intent → execution → feed back).</li><li>Understand memory and termination: memory stores task state and intermediate results (cross-round reuse), termination must have limits (maximum rounds plus circuit breaking plus stop) — prevent infinite loops burning money.</li><li>Walk the development checklist: planning/tools/memory/termination/permission — five major items, each with key decision points.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%99%BA%E8%83%BD%E4%BD%93%20-%20Agent/">Term: Agent</a></li><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/">Term: Tool calling</a></li><li><a href="https://learn.specul.com/en/term/Agent%20Memory/">Term: Agent memory</a></li><li><a href="https://learn.specul.com/en/term/%E6%9D%83%E9%99%90/">Term: Permission</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2210.03629" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models</a><small>arXiv:2210.03629 · Paper</small></li><li><a href="https://docs.anthropic.com/en/build-with-claude/tool-use" rel="noopener">Anthropic agent building guide</a><small>Anthropic · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/rag-full-chain/"><span>← Previous lesson</span><b>RAG 全链路：切分、检索、重排、评估</b></a>
-<a class="next" href="/en/course/mcp-and-tool-ecosystem/"><span>Next lesson →</span><b>MCP 与工具生态：工具安全接入</b></a>
+<a href="/en/course/rag-full-chain/"><span>← Previous lesson</span><b>RAG full chain: chunking, retrieval, reranking, evaluation</b></a>
+<a class="next" href="/en/course/mcp-and-tool-ecosystem/"><span>Next lesson →</span><b>MCP and tool ecosystem: safe tool integration</b></a>
 </div>
 </article>
 <aside class="rail">

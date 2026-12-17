@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Continued pretraining and domain adaptation: how medical…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/continued-pretraining-and-domain-adaptation/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -236,49 +236,7 @@
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Hands-on: the mixing-ratio trade-off</h2></header>
 <div class="ch-body"><p>Now let's look at the mixing-ratio trade-off hands-on. We make a toy corpus: a general-word list (data, model, training, etc.) and a domain-word list (diagnosis, drug, medical record, etc.) randomly concatenated by proportion, to see how many domain words and general words there are at three domain shares. This toy formulation is of course not real training, but the direction 'the higher the domain share, the more general words are crowded out' is consistent. This toy demo approximates real corpus mixing with word frequency; in reality one must also consider document deduplication, length distribution, quality filtering of domain documents, and more. In real projects, the mixing ratio often starts at ten to thirty percent domain share, then adjusts gradually after evaluation — there is no one-size-fits-all number.</p><p>Run the code and you will see: at a ten-percent domain share, domain words are about eight and general words about ninety-four; at thirty percent, domain words about thirty-two and general words about seventy-two; at fifty percent, domain words about fifty-four and general words about fifty-two. The higher the domain share, the more domain words, but the more general words are crowded out. In real training this is the quantified expression of 'strong domain capability but declining general capability'. The action for this segment: run the code once, then change the domain share and watch how the two sets of numbers change. Adjust the ratio to extremes to see the effect: at ninety percent domain share general words almost disappear, at ten percent domain words are too few — the balance point must be found by evaluation.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-07 继续预训练与领域适配：领域语料混合比例演示
-# 口径：通用语料 + 领域语料按比例混合，展示不同比例下领域词占比与通用能力的权衡
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-# 玩具词表：通用词 + 医疗领域词
-common = ['数据', '模型', '训练', '系统', '问题', '方法', '结果', '分析']
-domain = ['诊断', '药物', '病历', '影像', '处方', '疗程']
-
-def make_corpus(n_common, n_domain, n=100):
-    # 玩具语料：通用词与领域词按给定比例随机拼接
-    words = []
-    for i in range(n):
-        if rng.random() &lt; n_common:
-            words.append(common[rng.integers(len(common))])
-        else:
-            words.append(domain[rng.integers(len(domain))])
-    return words
-
-def report(words, label):
-    total = len(words)
-    dom = sum(1 for w in words if w in domain)
-    print(f"{label}: 共 {total} 词 | 领域词 {dom} | 领域占比 {dom / total:.1%}")
-
-# 三种混合比例：领域词 10% / 30% / 50%
-for p in (0.10, 0.30, 0.50):
-    corpus = make_corpus(1 - p, p)
-    report(corpus, f"领域占比目标 {p:.0%}")
-
-# 玩具「通用能力」指标：领域词占比越高，通用词多样性越低（示意权衡）
-print("\n通用词出现次数（领域占比越高，通用词越被挤占）:")
-for p in (0.10, 0.30, 0.50):
-    corpus = make_corpus(1 - p, p)
-    common_count = sum(1 for w in corpus if w in common)
-    print(f"  领域 {p:.0%}: 通用词 {common_count} 次")</code></pre><div class="code-expected"><b>Expected output</b><code>领域占比目标 10%: 共 100 词 | 领域词 8 | 领域占比 8.0%
-领域占比目标 30%: 共 100 词 | 领域词 32 | 领域占比 32.0%
-领域占比目标 50%: 共 100 词 | 领域词 54 | 领域占比 54.0%
-
-通用词出现次数（领域占比越高，通用词越被挤占）:
-  领域 10%: 通用词 94 次
-  领域 30%: 通用词 72 次
-  领域 50%: 通用词 52 次</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/continued-pretraining-and-domain-adaptation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: at three domain shares, domain-word count rises while general-word count falls</p><code>The higher the domain-corpus share, the more domain words and the more general words are crowded out</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -301,12 +259,12 @@ for p in (0.10, 0.30, 0.50):
 <div class="mis-no"><b>× Retrieval augmentation and fine-tuning are competitors — pick one.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>They solve different problems: retrieval augmentation connects the latest materials and allows tracing to the original text; fine-tuning changes answer style and behavior. In practice they often stack, not either/or.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>领域模型 = 基座模型 + 领域语料继续训练；继续预训练只补领域知识，不重学语言。</li><li>三条路各解决不同问题：继续预训练改知识、检索增强接资料、微调改行为，选型看问题出在哪。</li><li>领域适配三个坑要防：灾难性遗忘、数据污染、过度自信；领域模型不是领域权威。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the difference between continued pretraining and pretraining from scratch: not re-learning language, but adding domain knowledge on top of existing capability.</li><li>Explain the three common domain-adaptation approaches: continued pretraining, retrieval augmentation, and fine-tuning — which scenario each suits.</li><li>Use a toy demo to understand the mixing-ratio trade-off: the higher the domain-word share, the more general words are crowded out.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/">Term: Fine-tuning</a></li><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/">Term: SFT (supervised fine-tuning)</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2305.11206" rel="noopener">LIMA: Less Is More for Alignment</a><small>arXiv:2305.11206 · Paper</small></li><li><a href="https://arxiv.org/abs/1909.08053" rel="noopener">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism</a><small>arXiv:1909.08053 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/reasoning-model-training/"><span>← Previous lesson</span><b>推理模型的训练：用强化学习学会「想」</b></a>
-<a class="next" href="/en/course/ai-governance-and-ethics/"><span>Next lesson →</span><b>AI 治理与伦理：从原则到落地</b></a>
+<a href="/en/course/reasoning-model-training/"><span>← Previous lesson</span><b>Reasoning-model training: learning to 'think' with reinforcement learning</b></a>
+<a class="next" href="/en/course/ai-governance-and-ethics/"><span>Next lesson →</span><b>AI Governance and Ethics: From Principles to Landing</b></a>
 </div>
 </article>
 <aside class="rail">

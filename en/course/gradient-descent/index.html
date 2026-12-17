@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Optimization: gradient descent — how a model walks down…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/gradient-descent/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,108 +226,13 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> The core update rule: all of training in one line</h2></header>
 <div class="ch-body"><p>Written as a formula, the walking rule is a single line: new parameter = old parameter − learning rate × gradient. The minus sign guarantees you go downhill, and the learning rate decides how big each step is. Now let us run a minimal example: fitting one parameter to four data points, where the model is y = w·x² and the data is generated from y = 2x²; the loss is the mean squared error — the average of squared differences between prediction and truth — and the gradient comes straight from the derivative formula. The code starts at w = 0 and takes eleven steps: the loss begins at 22.125, drops to 4.42 after one step, reaches 0.88 after two, only 0.18 after three, and stands at 0.000002 by the eleventh, while w hugs 2.0 — exactly the coefficient that generated the data. Note the rhythm: the first few steps fall like a rock, one stride covering more than half the distance; the closer to the valley floor, the slower the crawl. This 'fast first, slow later' curve is the most common face of gradient descent, and the first thing to learn to read in any training log later on.</p><p>One detail deserves a pause: why does the loss not reach exactly zero? Two reasons. First, the step size is fixed: near the valley floor the same big stride 'jumps over' the bottom and oscillates between the two sides; fortunately the closer to the floor the smaller the slope, so the actual steps shrink and the oscillation narrows too. Second, this is the shape of the terrain at work: small slopes where it is flat, big slopes where it is steep — the gradient naturally comes with a 'slow down near the valley floor' effect, a property we will reuse again and again. Real training is far from this ideal: the data carries noise, the terrain has many valleys, and the loss usually never reaches zero — but the fast-descending phase always exists. This also gives the first handle for reading curves: a loss that keeps dropping clearly means the fast phase is still on; a curve that flattens means it is approaching some valley floor — whether that valley is a good one comes in the fifth section. Action: run the code, change lr from 0.05 to 0.005, watch the first ten steps, then change it back.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 梯度下降最小骨架：拟合 y = w * x^2
-import numpy as np
-
-xs = np.array([0.5, 1.0, 1.5, 2.0])
-ys = np.array([0.5, 2.0, 4.5, 8.0])     # 由 y = 2x^2 生成的数据
-feats = xs ** 2                          # 特征：x^2
-
-w, lr = 0.0, 0.05
-for step in range(11):
-    pred = w * feats
-    loss = float(np.mean((pred - ys) ** 2))
-    grad = float(np.mean(2.0 * (pred - ys) * feats))   # 损失对 w 的导数
-    print(f"step {step:&gt;2}: w = {w:+.6f}  loss = {loss:.6f}")
-    w = w - lr * grad</code></pre><div class="code-expected"><b>Expected output</b><code>step  0: w = +0.000000  loss = 22.125000
-step  1: w = +1.106250  loss = 4.418302
-step  2: w = +1.600605  loss = 0.882323
-step  3: w = +1.821521  loss = 0.176197
-step  4: w = +1.920242  loss = 0.035186
-step  5: w = +1.964358  loss = 0.007027
-step  6: w = +1.984073  loss = 0.001403
-step  7: w = +1.992882  loss = 0.000280
-step  8: w = +1.996819  loss = 0.000056
-step  9: w = +1.998579  loss = 0.000011
-step 10: w = +1.999365  loss = 0.000002</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the data is generated from y = 2x² without noise, for teaching demonstration only; the gradient formula is the derivative of the mean squared error with respect to w.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A small figure pushes a huge metal ball down a smooth curved valley: near the top the ball moves fast and the footprints are far apart, near the valley floor the footprints are dense and tiny; on a screen at the right, a loss curve descends from 22.125 to nearly zero in sync with the ball's position.</p><code>w ← w − learning rate × gradient | Eleven steps: loss 22.125 → 0.000002 | Fast first, slow later</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Learning rate: the most important knob in deep learning</h2></header>
-<div class="ch-body"><p>Now let us turn the learning-rate knob and show you. The code runs three values side by side on the same data from the same starting point. The first, 0.005, is too small: after twenty-nine steps w has only crawled from 0 to 1.62, and the loss still stands at 0.82; at this speed a real model with billions of parameters would never finish training. The second, 0.05, is just right: three steps bring the loss down to 0.18, and nine steps later it hugs the true value 2.0. The third, 0.3, is too large: the very first step overshoots, jumping from 0 to 6.6; the second springs back to −8.8; from the third on the numbers lose all control, and by the fifth the loss is already past ninety thousand — keep going and it becomes astronomical. This is the typical face of divergence: zigzagging left and right, each jump landing further away. From now on, whenever you hear 'training blew up' or 'the loss took off,' nine times out of ten the learning rate was set too large.</p><p>Where is the boundary? This toy problem happens to let us compute it: the loss as a function of w is a parabola whose curvature equals twice the mean of x⁴ — 11.06 when computed; the mathematical conclusion is that the learning rate must stay below two divided by the curvature for stable descent, about 0.18 here. 0.05 is inside the boundary, 0.3 crossed it, and 0.005 is also inside but too close to zero — stable does not mean efficient. Real models have no such simple parabola: the 'curvature' differs from direction to direction, and gradient magnitudes vary by orders of magnitude across training stages, so in practice nobody computes the boundary; people rely on experience and routines: start small, increase gradually if stable, and use a learning-rate schedule that shrinks the step over time — run fast with big steps early, walk steadily with small steps later. Momentum and batch size also interact with the learning rate, same logic: the step size has a rough ceiling, and what you look for is 'the largest value that is still stable.' Action: in the code, replace 0.3 with 0.15 and with 0.2, run each once, and verify the 0.18 boundary yourself.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 三个学习率并排对比：同一份数据，同一起点
-import numpy as np
-
-xs = np.array([0.5, 1.0, 1.5, 2.0])
-ys = np.array([0.5, 2.0, 4.5, 8.0])
-feats = xs ** 2
-
-def run(lr, steps=30):
-    w = 0.0
-    hist = []
-    for _ in range(steps):
-        pred = w * feats
-        loss = float(np.mean((pred - ys) ** 2))
-        grad = float(np.mean(2.0 * (pred - ys) * feats))
-        hist.append((w, loss))
-        w = w - lr * grad
-    return hist
-
-for lr, marks in [(0.005, [0, 9, 19, 29]),
-                  (0.05,  [0, 2, 4, 9, 29]),
-                  (0.3,   [0, 1, 2, 3, 5])]:
-    hist = run(lr)
-    print(f"学习率 {lr}:")
-    for i in marks:
-        w, loss = hist[i]
-        print(f"  第 {i:&gt;2} 步: w = {w:+10.4f}  loss = {loss:14.4f}")</code></pre><div class="code-expected"><b>Expected output</b><code>学习率 0.005:
-  第  0 步: w =    +0.0000  loss =        22.1250
-  第  9 步: w =    +0.8015  loss =         7.9446
-  第 19 步: w =    +1.3216  loss =         2.5459
-  第 29 步: w =    +1.6160  loss =         0.8158
-学习率 0.05:
-  第  0 步: w =    +0.0000  loss =        22.1250
-  第  2 步: w =    +1.6006  loss =         0.8823
-  第  4 步: w =    +1.9202  loss =         0.0352
-  第  9 步: w =    +1.9986  loss =         0.0000
-  第 29 步: w =    +2.0000  loss =         0.0000
-学习率 0.3:
-  第  0 步: w =    +0.0000  loss =        22.1250
-  第  1 步: w =    +6.6375  loss =       118.9573
-  第  2 步: w =    -8.7532  loss =       639.5861
-  第  3 步: w =   +26.9340  loss =      3438.7994
-  第  5 步: w =  +136.0601  loss =     99408.2776</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the three learning rates each run for thirty steps and only key step numbers are printed; the diverging run's numbers grow exponentially and are not shown in full.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/gradient-descent/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the three learning rates each run for thirty steps and only key step numbers are printed; the diverging run's numbers grow exponentially and are not shown in full.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Three parallel downhill slopes: on the left a ball crawls at 0.005, in the middle a ball rolls steadily into the valley at 0.05, on the right a ball bounces between two cliff walls with ever-growing amplitude until it flies out of frame; beneath each slope hangs a small loss-curve label.</p><code>Too small = crawling | Just right = fast then slow | Too large = zigzag and diverge | Stability ceiling ≈ 2 ÷ curvature</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">☕</span> Momentum: let inertia push you downhill</h2></header>
 <div class="ch-body"><p>The second knob is momentum. Think about a real ball rolling downhill: it does not stop at the first small pit — its inertia carries it forward, and when the direction stays consistent it rolls faster and faster. Momentum brings this intuition into the update formula: keep a 'velocity' variable, add the current gradient into it at every step, then step along the velocity instead of along the gradient of the current step alone. The code uses a common form: velocity = old velocity × 0.9 + new gradient. The effect is immediate: on the same problem, plain gradient descent without momentum needs sixty-eight steps to push the loss below 0.01 at lr = 0.005, while with momentum it takes seven; raising lr to 0.02, plain needs sixteen steps and momentum needs three. The reason is equally intuitive: when the gradients of consecutive steps point the same way, velocity keeps accumulating and the effective step grows; when they swing back and forth, positives and negatives cancel and the oscillation is damped. One formula achieves both 'accelerate when acceleration is due and slow down when slowing is due.'</p><p>The inertia metaphor has boundaries, and they must be stated: momentum charges toward 'the average direction of recent gradients,' not 'the direction of the valley floor.' So when the terrain turns abruptly — say, entering a narrow valley whose side slopes change sharply — large inertia overshoots the floor and oscillates on the valley walls for a while before settling. You can verify this in the code: raising momentum from 0.9 to 0.99 drags the steps-to-target from seven out to eighty-six — inertia too large keeps passing the valley floor by. This is also why momentum and the learning rate must be tuned together: the product of the two knobs is the effective step, and the larger the momentum, the tighter the stability ceiling on the learning rate. In practice momentum is often set around 0.9, with the exact value depending on the task — there is no universal number. One more easily missed point: momentum is good at accelerating the early phase, but the ending still depends on the step size — if the learning rate is too small, inertia cannot save it; if too large, momentum only makes divergence more violent. Action: change the momentum in the code to 0.99, run it once, and count the steps to the target.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># momentum：冲下山谷要多少步（目标 loss &lt; 0.01）
-import numpy as np
-
-xs = np.array([0.5, 1.0, 1.5, 2.0])
-ys = np.array([0.5, 2.0, 4.5, 8.0])
-feats = xs ** 2
-
-def steps_to_target(lr, momentum=0.0, target=0.01):
-    w, v = 0.0, 0.0
-    for i in range(200):
-        pred = w * feats
-        loss = float(np.mean((pred - ys) ** 2))
-        if loss &lt; target:
-            return i
-        grad = float(np.mean(2.0 * (pred - ys) * feats))
-        v = momentum * v + grad
-        w = w - lr * v
-    return None
-
-print("无 momentum lr=0.005:", steps_to_target(0.005), "步")
-print("有 momentum lr=0.005:", steps_to_target(0.005, 0.9), "步")
-print("无 momentum lr=0.02 :", steps_to_target(0.02), "步")
-print("有 momentum lr=0.02 :", steps_to_target(0.02, 0.9), "步")</code></pre><div class="code-expected"><b>Expected output</b><code>无 momentum lr=0.005: 68 步
-有 momentum lr=0.005: 7 步
-无 momentum lr=0.02 : 16 步
-有 momentum lr=0.02 : 3 步</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the target is loss below 0.01 with a maximum of two hundred steps; the 0.99 comparison is left for the reader to verify via the action.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/gradient-descent/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the target is loss below 0.01 with a maximum of two hundred steps; the 0.99 comparison is left for the reader to verify via the action.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A small cart rolling down a long gentle slope: the momentum version carries a flywheel on its roof that keeps spinning and driving the cart forward, so the cart speeds up and trails a streak of light; in a corner inset, a cart with an oversized flywheel overshoots the valley floor, bumps the valley wall, and rattles around.</p><code>v ← 0.9 × v + gradient | 68 steps → 7 steps | Momentum charges toward the average direction, not the valley floor</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -350,12 +255,12 @@ print("有 momentum lr=0.02 :", steps_to_target(0.02, 0.9), "步")</code></pre><
 <div class="mis-no"><b>× When the gradient is nearly zero, you have reached the optimum.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>A zero gradient could be a valley floor, but it could also be a saddle point or a flat plateau — in high dimensions the latter two are far more common than in low dimensions. The right approach is to combine multiple signals: the trend of the loss curve, validation-set behaviour, and the size of the gradient in each direction — not merely whether the gradient is zero.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>梯度下降 = 问方向（负梯度）、迈小步（学习率）、反复做；更新公式「新参数 = 旧参数 − 学习率 × 梯度」就是全部训练。</li><li>学习率决定步长：太小爬行、太大发散；步长有由地形曲率决定的稳定上限，实践配合调度找最大的稳定值。</li><li>动量在方向一致时累积速度加速、方向交替时相消减震；真实训练用小批量随机梯度，曲线带噪声，鞍点与局部谷是常态。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State the gradient-descent update rule and the role of the learning rate, one sentence each.</li><li>Judge from the loss curve whether the learning rate is too large, too small, or just right.</li><li>Run a gradient descent by hand and recover the coefficient of the curve y = w·x².</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/">Term: Cross-entropy</a></li><li><a href="https://learn.specul.com/en/term/%E8%BF%87%E6%8B%9F%E5%90%88/">Term: Overfitting</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 5: vector calculus (partial derivatives and gradients)</a><small>Deisenroth, Faisal &amp; Ong（剑桥大学出版社，开放获取） · 教科书级共识</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 8: optimization for training deep models (learning rates and batch sizes)</a><small>Goodfellow, Bengio &amp; Courville（MIT Press，开放获取） · 教科书级共识</small></li><li><a href="https://arxiv.org/abs/1609.04747" rel="noopener">Ruder: An overview of gradient descent optimization algorithms (arXiv:1609.04747)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Site term: Gradient descent</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 5: vector calculus (partial derivatives and gradients)</a><small>Deisenroth, Faisal &amp; Ong (Cambridge University Press, open access) · Textbook consensus</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 8: optimization for training deep models (learning rates and batch sizes)</a><small>Goodfellow, Bengio &amp; Courville (MIT Press, open access) · Textbook consensus</small></li><li><a href="https://arxiv.org/abs/1609.04747" rel="noopener">Ruder: An overview of gradient descent optimization algorithms (arXiv:1609.04747)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Site term: Gradient descent</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/statistics-basics/"><span>← Previous lesson</span><b>统计基础：均值、方差与评测分数的置信区间</b></a>
-<a class="next" href="/en/course/entropy-and-cross-entropy/"><span>Next lesson →</span><b>信息论：熵与交叉熵——不确定性的账本</b></a>
+<a href="/en/course/statistics-basics/"><span>← Previous lesson</span><b>Statistical foundations: means, variances, and a confidence interval for evaluation scores</b></a>
+<a class="next" href="/en/course/entropy-and-cross-entropy/"><span>Next lesson →</span><b>Information theory: entropy and cross-entropy — the ledger of uncertainty</b></a>
 </div>
 </article>
 <aside class="rail">

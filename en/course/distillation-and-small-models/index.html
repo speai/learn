@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Distillation and small models: sinking capability | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/distillation-and-small-models/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,93 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: soft targets and KL distillation</h2></header>
 <div class="ch-body"><p>Now let us see soft targets and KL distillation hands-on. We simulate: ① the three parties of distillation (teacher large model/student small model/soft-target textbook); ② soft targets versus hard labels (teacher logits [5.0, 2.0, 1.0, 0.5], T=3 soft targets [0.539, 0.198, 0.142, 0.12] versus hard labels [1, 0, 0, 0]); ③ the KL distillation loss (KL between the student initial distribution and soft targets = 0.0219); ④ distillation effect (after 200 steps KL 0.0219→0.0148 drops). On the KL module of the demo: KL is not symmetric — KL(soft || student) differs from KL(student || soft). Distillation commonly uses forward KL (soft || student): the student approaches the mean mode of soft targets (mode-covering). On the three-parties module of the demo: the teacher and student do not have to share the same architecture — a 7B Transformer teacher can distill into a 1B CNN student (knowledge transfers across architectures). On the soft-target module of the demo: the temperature of soft targets and the temperature of sampling are the same formula with different purposes — distillation temperature flattens the distribution (more information), sampling temperature diversifies output (creativity). Teaching point in the distillation-effect module of the demo: the KL drop magnitude relates to task difficulty — simple tasks (four-class classification) drop KL fast, complex tasks (open generation) drop slowly. The KL drop speed is an indirect indicator of task difficulty.</p><p>Run the code and look at the results: three roles, soft targets carrying inter-class information, KL initially 0.0219, dropping to 0.0148 after training. The action for this segment: run the code once, then change the temperature T to see how soft targets flatten. On the temperature module of the demo: T=3 is the demo value — real distillation must try T=2-8. Temperature is the most sensitive distillation hyperparameter: tune temperature first, then others. On another reason to tune temperature first: temperature affects the information content of soft targets — if the temperature is wrong, tuning anything afterwards is wasted. Hyperparameter tuning has an order: temperature first.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === C3 蒸馏与小模型 ===
-# 场景：能力下沉——大模型教小模型
-
-# 1) 蒸馏三方：教师/学生/软目标（模拟）
-print("=== 蒸馏三方 ===")
-teacher = "大模型（教师）：能力强、成本高"
-student = "小模型（学生）：能力弱一半、成本低一半"
-soft = "软目标：教师的高温输出（概率分布）"
-print(f"  教师：{teacher}")
-print(f"  学生：{student}")
-print(f"  软目标：{soft}")
-print("  要点：学生学教师的「软输出」不只学硬标签——软目标带更多信息")
-
-# 2) 软目标 vs 硬标签（模拟）
-print("\n=== 软目标 vs 硬标签 ===")
-import numpy as np
-# 教师对「猫」图片的输出分布（高温 softmax）
-teacher_logits = np.array([5.0, 2.0, 1.0, 0.5])  # 猫/狗/鸟/车
-T = 3.0  # 高温
-soft_probs = np.exp(teacher_logits / T) / np.exp(teacher_logits / T).sum()
-hard_label = np.zeros(4); hard_label[0] = 1.0  # 只有猫是 1
-print(f"  教师 logits：{[float(x) for x in teacher_logits]}")
-print(f"  软目标（T={T}）：{[round(float(p), 3) for p in soft_probs]}")
-print(f"  硬标签：{[float(x) for x in hard_label]}")
-print("  要点：软目标说「猫 0.54、狗 0.20」——次高类也带信息；硬标签只说「是猫」")
-
-# 3) 蒸馏损失：软目标 KL（模拟）
-print("\n=== 蒸馏损失：KL 散度 ===")
-# 学生输出（初始随机）
-student_logits = np.array([2.0, 1.5, 1.0, 0.8])
-student_probs = np.exp(student_logits) / np.exp(student_logits).sum()
-# KL(soft || student)
-kl = float(np.sum(soft_probs * np.log(soft_probs / student_probs)))
-print(f"  学生初始分布：{[round(float(p), 3) for p in student_probs]}")
-print(f"  KL(软目标 || 学生)：{kl:.4f}")
-print("  要点：蒸馏就是最小化 KL——让学生分布逼近教师软目标")
-
-# 4) 蒸馏后效果对比（模拟）
-print("\n=== 蒸馏效果：训练前后 ===")
-# 模拟训练 200 步后学生逼近教师
-student_after = np.array([4.2, 2.2, 1.3, 0.7])
-student_after_probs = np.exp(student_after / T) / np.exp(student_after / T).sum()
-kl_after = float(np.sum(soft_probs * np.log(soft_probs / student_after_probs)))
-print(f"  训练前 KL：{kl:.4f}")
-print(f"  训练后 KL：{kl_after:.4f}（下降 {kl - kl_after:.4f}）")
-print(f"  训练后学生分布：{[round(float(p), 3) for p in student_after_probs]}")
-print("  要点：200 步蒸馏后学生分布逼近教师——能力下沉发生")
-
-# 5) 小模型适用场景（模拟）
-print("\n=== 小模型适用场景 ===")
-scenes = [
-    ("边缘部署", "手机/嵌入式设备", "1B-3B 小模型本地跑"),
-    ("高并发服务", "每秒上千请求", "小模型批量推理省成本"),
-    ("隐私敏感", "数据不能外发", "本地小模型不出网"),
-    ("简单任务", "分类/摘要/抽取", "小模型够用不必大模型"),
-]
-for scene, use, why in scenes:
-    print(f"  [{scene}] {use}——{why}")
-print("  要点：小模型不是万能——复杂推理仍需大模型，简单任务小模型够用")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 蒸馏三方 ===
-  教师：大模型（教师）：能力强、成本高
-  学生：小模型（学生）：能力弱一半、成本低一半
-  软目标：软目标：教师的高温输出（概率分布）
-  要点：学生学教师的「软输出」不只学硬标签——软目标带更多信息
-
-=== 软目标 vs 硬标签 ===
-  教师 logits：[5.0, 2.0, 1.0, 0.5]
-  软目标（T=3.0）：[0.539, 0.198, 0.142, 0.12]
-  硬标签：[1.0, 0.0, 0.0, 0.0]
-  要点：软目标说「猫 0.54、狗 0.20」——次高类也带信息；硬标签只说「是猫」
-
-=== 蒸馏损失：KL 散度 ===
-  学生初始分布：[0.439, 0.267, 0.162, 0.132]
-  KL(软目标 || 学生)：0.0219
-  要点：蒸馏就是最小化 KL——让学生分布逼近教师软目标
-
-=== 蒸馏效果：训练前后 ===
-  训练前 KL：0.0219
-  训练后 KL：0.0148（下降 0.0071）
-  训练后学生分布：[0.453, 0.233, 0.172, 0.141]
-  要点：200 步蒸馏后学生分布逼近教师——能力下沉发生
-
-=== 小模型适用场景 ===
-  [边缘部署] 手机/嵌入式设备——1B-3B 小模型本地跑
-  [高并发服务] 每秒上千请求——小模型批量推理省成本
-  [隐私敏感] 数据不能外发——本地小模型不出网
-  [简单任务] 分类/摘要/抽取——小模型够用不必大模型
-  要点：小模型不是万能——复杂推理仍需大模型，简单任务小模型够用</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/distillation-and-small-models/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: teacher logits, T=3 soft targets, KL 0.0219→0.0148</p><code>Hands-on demo: soft-target distribution, KL distillation loss, dropping before and after training</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -345,12 +259,12 @@ print("  要点：小模型不是万能——复杂推理仍需大模型，简�
 <div class="mis-no"><b>× The higher the temperature the more soft-target information and the better the distillation.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Too high a temperature makes the distribution too flat (information drowned by noise), too low makes it too peaked (back to hard labels) — T=2-8 is the empirical range. Temperature is a hyperparameter to tune: too high or too low hurts distillation.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>蒸馏三方：教师（大模型）出软目标、学生（小模型）学软目标——软目标带类间关系信息，硬标签只有单个 bit。</li><li>KL 蒸馏损失：最小化 KL(软目标 || 学生)、总损失 = 硬标签损失 + 软目标损失 × 权重——训练前后 KL 下降是生效证据。</li><li>小模型四场景：边缘部署（本地跑）、高并发（省成本）、隐私敏感（不出网）、简单任务（够用）——成本/隐私/简单度优先。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the distillation principle: the teacher outputs soft targets at high temperature, the student learns soft targets not just hard labels — soft targets carry inter-class relation information.</li><li>Read distillation loss: minimizing KL divergence makes the student distribution approach the teacher soft target — KL dropping before and after training is evidence distillation works.</li><li>Know small-model scenarios: edge deployment/high concurrency/privacy-sensitive/simple tasks use small models — complex reasoning still needs large models.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/">Term: Knowledge distillation</a></li><li><a href="https://learn.specul.com/en/term/%E5%B0%8F%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">Term: Small language model</a></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/">Term: Temperature</a></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/">Term: Cross entropy</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1503.02531" rel="noopener">Distilling the Knowledge in a Neural Network</a><small>arXiv:1503.02531 · Paper</small></li><li><a href="https://arxiv.org/abs/2305.07759" rel="noopener">TinyStories: How Small Can Language Models Be</a><small>arXiv:2305.07759 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/alignment-in-practice/"><span>← Previous lesson</span><b>对齐实战：SFT、RLHF 与 GRPO</b></a>
-<a class="next" href="/en/course/lora-and-parameter-efficient-finetuning/"><span>Next lesson →</span><b>LoRA 与参数高效微调：消费级卡也能微调</b></a>
+<a href="/en/course/alignment-in-practice/"><span>← Previous lesson</span><b>Alignment in practice: SFT, RLHF, and GRPO</b></a>
+<a class="next" href="/en/course/lora-and-parameter-efficient-finetuning/"><span>Next lesson →</span><b>LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards</b></a>
 </div>
 </article>
 <aside class="rail">

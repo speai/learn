@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Release tracking and self-eval: the 48-hour evaluation of…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/release-tracking-and-self-eval/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,72 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: walking through the evaluation process</h2></header>
 <div class="ch-body"><p>Now let us walk through the evaluation process hands-on. We simulate a scenario: a new model is released; run scores with a fixed evaluation set (math 30 questions, code 25 questions, Chinese understanding 40 questions) to compare with the old model, see where the stratified improvement is, then make a decision by the decision matrix. On the demo: stratified comparison looks at the improvement distribution — math +0.06, code +0.05, Chinese +0.02; improvement concentrated in math and code. The total masks the distribution: looking only at the total misses the structural information of which task is strong. On the demo: the improvement distribution is uneven — math +0.06, Chinese +0.02, a 3-fold difference. Real new models are like this too: some tasks improve greatly, some stay flat or even decline. Stratified comparison lets you see the structure, not be fooled by the total.</p><p>Run the code and look at the results: the new model math 0.72→0.78 (+0.06), code 0.65→0.70 (+0.05), Chinese understanding 0.81→0.83 (+0.02) — improvement concentrated in math and code, Chinese improvement is small. Decision matrix: new model comprehensively better → replace (but keep the old model for rollback). The action for this segment: run the code once, then change the scores to see how the decision changes. This echoes the L5-14 data recipe: the number of evaluation questions (30/25/40) is data volume — too few questions are not credible (sample size problem), question distribution must match task proportion (proportion problem). The evaluation set itself is also a recipe. Cross-reference with the L4-19 regression testing: new model evaluation is running the same questions with a new model — the fixed evaluation set is the core of regression testing. Running new model scores against the old model is the evaluation version of version regression.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === L5-19 追发布与自建评测：新模型发布 48 小时评估流程 ===
-
-# 场景：模拟「新模型发布 48 小时评估流程」的四个阶段
-stages = [
-    ("0-6 小时", "信息收集", "看官方公告、技术报告、社区初评"),
-    ("6-24 小时", "快速试用", "下载模型、跑几个任务、看社区反馈"),
-    ("24-48 小时", "自建评测", "用固定评测集跑分、与现有模型对比"),
-    ("48 小时后", "决策", "纳入观察 / 试用 / 替换现有模型"),
-]
-print("=== 48 小时评估流程 ===")
-for t, name, desc in stages:
-    print(f"  [{t}] {name}: {desc}")
-
-# 自建评测：固定评测集 + 分层对比（对应 L4-18）
-eval_set = {
-    "数学": {"题目数": 30, "旧模型": 0.72, "新模型": 0.78},
-    "代码": {"题目数": 25, "旧模型": 0.65, "新模型": 0.70},
-    "中文理解": {"题目数": 40, "旧模型": 0.81, "新模型": 0.83},
-}
-print("\n=== 自建评测：分层对比 ===")
-for task, d in eval_set.items():
-    delta = d["新模型"] - d["旧模型"]
-    print(f"  {task}: 旧 {d['旧模型']:.2f} → 新 {d['新模型']:.2f}（{delta:+.2f}，{d['题目数']} 题）")
-
-# 决策矩阵：新模型 vs 旧模型的取舍
-print("\n=== 决策矩阵 ===")
-decisions = [
-    ("新模型全面更好", "替换（但保留旧模型回滚）"),
-    ("新模型某任务强", "按任务分流：强任务用新、弱任务用旧"),
-    ("新模型不稳定", "纳入观察 1 周，再决定"),
-    ("新模型有坑（安全/合规）", "不替换，记录原因"),
-]
-for cond, act in decisions:
-    print(f"  {cond} → {act}")
-
-# 48 小时流程的防坑：别被首发评测带偏
-print("\n=== 防坑提示 ===")
-print("  1. 首发评测分数 ≠ 实际效果（样本量、口径可能不同）")
-print("  2. 社区初评有偏（早期用户样本小）——等 24 小时看更多反馈")
-print("  3. 自己的评测集才是裁判——固定题集、分层对比")
-print("  4. 决策要留退路——替换前先保留旧模型，能回滚")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 48 小时评估流程 ===
-  [0-6 小时] 信息收集: 看官方公告、技术报告、社区初评
-  [6-24 小时] 快速试用: 下载模型、跑几个任务、看社区反馈
-  [24-48 小时] 自建评测: 用固定评测集跑分、与现有模型对比
-  [48 小时后] 决策: 纳入观察 / 试用 / 替换现有模型
-
-=== 自建评测：分层对比 ===
-  数学: 旧 0.72 → 新 0.78（+0.06，30 题）
-  代码: 旧 0.65 → 新 0.70（+0.05，25 题）
-  中文理解: 旧 0.81 → 新 0.83（+0.02，40 题）
-
-=== 决策矩阵 ===
-  新模型全面更好 → 替换（但保留旧模型回滚）
-  新模型某任务强 → 按任务分流：强任务用新、弱任务用旧
-  新模型不稳定 → 纳入观察 1 周，再决定
-  新模型有坑（安全/合规） → 不替换，记录原因
-
-=== 防坑提示 ===
-  1. 首发评测分数 ≠ 实际效果（样本量、口径可能不同）
-  2. 社区初评有偏（早期用户样本小）——等 24 小时看更多反馈
-  3. 自己的评测集才是裁判——固定题集、分层对比
-  4. 决策要留退路——替换前先保留旧模型，能回滚</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/release-tracking-and-self-eval/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison table: new model vs old model scores on math/code/Chinese understanding tasks</p><code>Self-built evaluation: fixed question set stratified comparison — math +0.06, code +0.05, Chinese +0.02</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -324,12 +259,12 @@ print("  4. 决策要留退路——替换前先保留旧模型，能回滚")</c
 <div class="mis-no"><b>× Replacing with a new model is a one-way decision — once replaced, no going back.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Replacement in production must be rollback-able — keep the old model, keep a degradation contingency plan. Replacement is an upgrade with a way back, not a gamble. Rollback ability is the mark of production maturity.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>48 小时流程：0-6 小时信息收集、6-24 小时快速试用、24-48 小时自建评测、48 小时后决策。</li><li>自建评测：固定评测集 + 分层对比（对应 L4-18），自己跑分才是裁判——总分掩盖改进分布。</li><li>决策矩阵：替换 / 分流 / 观察 / 不换——决策要留退路，替换是有退路的升级。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Walk through the 48-hour process: 0-6 hours information gathering, 6-24 hours quick trial, 24-48 hours self-built evaluation, decision after 48 hours.</li><li>Use self-built evaluation: fixed evaluation set + stratified comparison (corresponding to L4-18); running scores yourself is the judge.</li><li>Make decisions: replace if comprehensively better, split by task if strong in one, observe if unstable, do not replace if problematic — leave a way back.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Evaluation set design</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline and online evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Limitations of model evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark testing</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/evals" rel="noopener">OpenAI evals guide</a><small>OpenAI · Official docs</small></li><li><a href="https://arxiv.org/abs/2306.05685" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><small>arXiv:2306.05685 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/building-information-sources/"><span>← Previous lesson</span><b>建立信息源：订阅体系与注意力预算</b></a>
-<a class="next" href="/en/course/graduation-project/"><span>Next lesson →</span><b>毕业设计：端到端训一个小模型</b></a>
+<a href="/en/course/building-information-sources/"><span>← Previous lesson</span><b>Building information sources: the subscription system and attention budget</b></a>
+<a class="next" href="/en/course/graduation-project/"><span>Next lesson →</span><b>Graduation project: end-to-end training of a small model</b></a>
 </div>
 </article>
 <aside class="rail">

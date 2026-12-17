@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Cost and latency: doing the per-call math until it feels…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/cost-and-latency-intuition/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -258,12 +258,12 @@
 <div class="mis-no"><b>× Prompt caching and batch calls are both promos — just pick whichever is cheaper.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Different mechanisms and scenarios: caching discounts repeated long prefixes, fitting multi-turn and fixed-material calls; batching trades real-time for discount, fitting offline bulk jobs. Queuing a live user's task into batch makes the user wait to sleep.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>单次调用成本 = 输入 token × 输入单价 + 输出 token × 输出单价；成本是任务的属性，不是模型的属性。</li><li>省钱两条路：缓存省重复计算，批量拿实时性换折扣；机制不同、场景不同，可以叠加使用。</li><li>延迟两个口径：首字延迟管体验，总完成时间管任务；流式只改前者的感知，压总时间最有效的办法是让它少写。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Compute a call's cost as input tokens × input price + output tokens × output price, and say which side usually dominates.</li><li>Explain what prompt caching and batch calls each save and when each fits; do not mix them up until the difference is clear.</li><li>Tell apart time-to-first-token from total completion time, and state which one streaming changes and which it does not.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%88%90%E6%9C%AC/">Term: Cost</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E4%BC%B0%E7%AE%97%E4%B8%80%E6%AC%A1%E4%B8%8A%E7%BA%BF%E7%9A%84%E5%AE%89%E5%85%A8%E6%88%90%E6%9C%AC/">Guide: Estimating the safety cost of a launch</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://openai.com/api/pricing/" rel="noopener">OpenAI API pricing (separate input/output rates, batch and caching notes)</a><small>OpenAI · Official docs</small></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic Claude pricing</a><small>Anthropic · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener">Site term: Cost per call</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://openai.com/api/pricing/" rel="noopener">OpenAI API pricing (separate input/output rates, batch and caching notes)</a><small>OpenAI · Official docs</small></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic Claude pricing</a><small>Anthropic · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener">Site term: Cost per call</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/structured-output/"><span>← Previous lesson</span><b>结构化输出：让程序读得懂模型的回答</b></a>
-<a class="next" href="/en/course/l1-judgment-selftest/"><span>Next lesson →</span><b>结段自测：判断一个方案靠不靠谱</b></a>
+<a href="/en/course/structured-output/"><span>← Previous lesson</span><b>Structured output: making model answers readable by programs</b></a>
+<a class="next" href="/en/course/l1-judgment-selftest/"><span>Next lesson →</span><b>End-of-section self-test: is this plan actually sound?</b></a>
 </div>
 </article>
 <aside class="rail">

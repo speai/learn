@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Anatomy of a modern LLM: reading a real model's…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/anatomy-of-a-modern-llm/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,55 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: how to compute the parameter ledger</h2></header>
 <div class="ch-body"><p>Now let's compute the parameter ledger hands-on. Model parameters are distributed in three blocks: the embedding layer (vocabulary × hidden dimension), per-layer attention and FFN, and the output head (hidden dimension × vocabulary). We compute once with a toy config to see how much each block takes and what the total is. In the parameter ledger algorithm: the QKV projections in attention are hidden × hidden × 3 (one matrix each for Q, K, V), plus KV projections (hidden × kv_dim × 2 for GQA). FFN is hidden × intermediate × 2 (two matrices for gate and up, one for down). Multiplying these matrices gives the parameters per layer. The field names of this toy config match the real HuggingFace config (hidden_size, num_hidden_layers, etc.), so after learning you can directly read real model config files. In the parameter ledger: MoE (mixture-of-experts) models have a different ledger — total parameters are large but activated parameters are small. This lesson first learns the dense model ledger; MoE is covered specially in lesson 5.5.</p><p>Run the code and look at the results: embedding 0.52B, per-layer attention 58.7M, per-layer FFN 90.2M, total 5.81B (toy scale, comparable to a real 8B-class model). Note two rules: FFN is more expensive than attention (larger intermediate dimension), and embedding and output head are the big blocks (vocabulary × hidden dimension). The action for this segment: run the code once, then change hidden_size or layers and watch how the parameters change. The practical value of the parameter ledger: estimating VRAM. Parameter count × bytes per parameter ≈ weight size — 8B parameters × 2 bytes (fp16) ≈ 16GB. Plus KV cache and activations, that is the total inference VRAM. The VRAM ledger of L4 closes the loop here. The third practical value of the parameter ledger: judging whether a model is worth it. An 8B model needs 16GB VRAM; if the task can be done well by a 4B model, why spend double the VRAM? The parameter ledger helps you compute clearly whether capability gain and cost gain match.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-01 现代 LLM 解剖：逐行读一个真实模型的 config.json
-# 口径：用玩具 config 展示现代 LLM 的关键配置项，逐行解释每个字段的含义
-import json
-
-# 模拟一个现代 LLM 的 config.json（字段名与真实 HuggingFace config 一致）
-config = {
-    "architectures": ["LlamaForCausalLM"],
-    "hidden_size": 4096,          # 隐藏维度：每个 token 的向量长度
-    "intermediate_size": 11008,   # FFN 中间维度：通常是 hidden 的 2.7 倍左右
-    "num_hidden_layers": 32,      # Transformer 层数
-    "num_attention_heads": 32,    # 注意力头数
-    "num_key_value_heads": 8,     # KV 头数（GQA：8 个 KV 头服务 32 个 Q 头）
-    "vocab_size": 128000,         # 词表大小
-    "max_position_embeddings": 8192,  # 最大位置（上下文长度）
-    "rms_norm_eps": 1e-6,         # RMSNorm 的 epsilon
-    "rope_theta": 500000.0,       # RoPE 的 theta（位置编码频率基数）
-    "torch_dtype": "bfloat16",    # 权重精度
-}
-
-print("=== 现代 LLM config.json 逐行解剖 ===")
-for k, v in config.items():
-    print(f"{k}: {v}")
-
-# 算一笔参数账（玩具）：嵌入 + 每层注意力 + 每层 FFN + 输出头
-V = config["vocab_size"]; H = config["hidden_size"]; L = config["num_hidden_layers"]
-I = config["intermediate_size"]; n_kv = config["num_key_value_heads"]
-embed = V * H
-attn_per_layer = H * H * 3 + H * n_kv * 2 * (H // config["num_attention_heads"])  # QKV + KV 投影（简化）
-ffn_per_layer = H * I * 2  # gate + up + down（简化为 2 个矩阵）
-head = H * V
-total = embed + L * (attn_per_layer + ffn_per_layer) + head
-print(f"\n=== 参数账（玩具估算）===")
-print(f"嵌入层: {embed/1e9:.2f}B | 每层注意力: {attn_per_layer/1e6:.1f}M | 每层 FFN: {ffn_per_layer/1e6:.1f}M")
-print(f"总计: {total/1e9:.2f}B 参数（玩具口径，与真实 8B 级模型同量级）")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 现代 LLM config.json 逐行解剖 ===
-architectures: ['LlamaForCausalLM']
-hidden_size: 4096
-intermediate_size: 11008
-num_hidden_layers: 32
-num_attention_heads: 32
-num_key_value_heads: 8
-vocab_size: 128000
-max_position_embeddings: 8192
-rms_norm_eps: 1e-06
-rope_theta: 500000.0
-torch_dtype: bfloat16
-
-=== 参数账（玩具估算）===
-嵌入层: 0.52B | 每层注意力: 58.7M | 每层 FFN: 90.2M
-总计: 5.81B 参数（玩具口径，与真实 8B 级模型同量级）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/anatomy-of-a-modern-llm/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A parameter distribution chart: embedding, attention, FFN, and output head shares</p><code>Parameter ledger: embedding V×H + per-layer attention/FFN + output head H×V</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -307,12 +259,12 @@ torch_dtype: bfloat16
 <div class="mis-no"><b>× num_key_value_heads can be the same as num_attention_heads — no need to distinguish.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not the same. kv_heads fewer than heads is GQA: multiple Q heads share one set of KV, saving KV cache. kv_heads equal to heads is the original MHA with a large cache; only fewer than heads saves.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>config.json 是模型的身份证：hidden_size 宽度、layers 深度、heads 视角、kv_heads 省缓存、vocab 词表。</li><li>参数账：嵌入 V×H + 每层注意力/FFN + 输出头 H×V；FFN 比注意力贵，嵌入和输出头是大头。</li><li>约束：头维度=hidden/heads、FFN≈2.7×hidden、kv_heads≤heads——设计模型要算账，不是随便填。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Read config.json line by line: the meaning of key fields such as hidden_size, num_hidden_layers, and num_attention_heads.</li><li>Compute the parameter ledger: how many parameters the embedding, attention, FFN, and output head each take.</li><li>Explain the constraints between configuration items: head dimension = hidden_size / heads, FFN intermediate dimension about 2.7x hidden, etc.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/">Term: Attention</a></li><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/">Term: Positional Encoding</a></li><li><a href="https://learn.specul.com/en/term/%E5%B1%82%E5%BD%92%E4%B8%80%E5%8C%96/">Term: Layer Normalization</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://huggingface.co/docs/transformers/model_doc/auto" rel="noopener">Hugging Face model config documentation</a><small>Hugging Face · Official docs</small></li><li><a href="https://arxiv.org/abs/2307.09288" rel="noopener">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><small>arXiv:2307.09288 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/video-generation-internals/"><span>← Previous lesson</span><b>视频生成原理：扩散与时序建模</b></a>
-<a class="next" href="/en/course/attention-variants/"><span>Next lesson →</span><b>注意力变体：GQA / MQA / MLA / 滑动窗口，各自换什么</b></a>
+<a href="/en/course/video-generation-internals/"><span>← Previous lesson</span><b>Video Generation Internals: Diffusion and Temporal Modeling</b></a>
+<a class="next" href="/en/course/attention-variants/"><span>Next lesson →</span><b>Attention variants: GQA / MQA / MLA / sliding window — what each swaps</b></a>
 </div>
 </article>
 <aside class="rail">

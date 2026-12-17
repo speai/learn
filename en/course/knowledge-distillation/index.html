@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Distillation: how large-model capability sinks into a…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/knowledge-distillation/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,97 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: soft targets and dark knowledge</h2></header>
 <div class="ch-body"><p>Now let's see hands-on how soft targets preserve dark knowledge. We simulate a 5-class task (cat/dog/bird/fish/insect); the teacher model outputs a soft distribution; the student model is initially uniform (knows nothing). Train the student one step with distillation (KL divergence as soft target) and watch how KL drops and the student distribution moves toward the teacher; then compare with hard labels (learning only top-1). On the demo: the teacher logits [3.2, 2.8, 0.5, 0.3, 0.2] are "raw scores"; only after softmax do they become probabilities. Distillation learns the distribution after softmax — a high score does not mean a high probability; look at the relative gap. On the demo: the student initial distribution is uniform 0.2 — a model that "knows nothing". After one distillation step it becomes [0.25, 0.24, 0.18, 0.17, 0.17] — moving toward the teacher but not there yet, showing one step is not enough; more training steps are needed.</p><p>Run the code and look at the results: the teacher soft output is cat 0.54, dog 0.36, bird 0.04; after temperature 4 softening, the distribution is flatter (dark knowledge emerges: bird 0.15, fish 0.14, insect 0.14 all have signal). After one distillation step, KL drops from 0.056 to 0.014 and the student distribution moves toward the teacher (cat 0.25, dog 0.24). Hard-label comparison: learning only 'cat 1.0', dog/bird/fish/insect are all 0 — all next-highest information is lost. The action for this segment: run the code once, then change the temperature to see how the distribution flattens. The connection with the L2-17 information theory: KL measures the gap between two distributions — distillation uses KL(teacher||student) as the loss, minimizing KL is the student moving toward the teacher. The information-theoretic KL lands as a training objective in distillation. This echoes the L4-04 SFT: SFT uses hard labels ("the standard answer is this one") — so SFT is "learning answers", distillation is "learning distributions". The two learning signals carry different amounts of information and suit different scenarios.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === 教师模型 vs 学生模型：蒸馏的软目标演示 ===
-# 场景：5 分类任务（5 个词），教师模型输出软分布，学生模型学它
-
-classes = ["猫", "狗", "鸟", "鱼", "虫"]
-
-# 教师模型 logits（真实能力：猫狗是宠物，鸟鱼虫是其他）
-teacher_logits = np.array([3.2, 2.8, 0.5, 0.3, 0.2])
-teacher_probs = np.exp(teacher_logits) / np.exp(teacher_logits).sum()
-print("=== 教师模型软输出 ===")
-for c, p in zip(classes, teacher_probs):
-    print(f"  {c}: {p:.4f}")
-
-# 温度 T=1：正常 softmax
-def softmax(x, T=1.0):
-    e = np.exp(x / T)
-    return e / e.sum()
-
-# 温度 T=4：软化（暗知识浮现——次高类别的相对信息）
-T = 4.0
-teacher_soft = softmax(teacher_logits, T)
-print(f"\n=== 温度 T={T} 软化后 ===")
-for c, p in zip(classes, teacher_soft):
-    print(f"  {c}: {p:.4f}")
-
-# 学生模型：初始 logits 接近均匀（未训练）
-student_logits = np.array([0.1, 0.1, 0.1, 0.1, 0.1])
-print(f"\n=== 学生模型初始 ===")
-for c, p in zip(classes, softmax(student_logits)):
-    print(f"  {c}: {p:.4f}")
-
-# 蒸馏：用 KL(teacher_soft || student) 做软目标，训练学生
-# 简化：一步更新（展示方向）
-def kl_div(p, q):
-    return np.sum(p * np.log(p / q))
-
-lr = 0.5
-student_soft = softmax(student_logits)
-print(f"\n=== 蒸馏前 KL(teacher||student) ===")
-print(f"  {kl_div(teacher_soft, student_soft):.4f}")
-
-# 学生朝软目标更新（logits 方向 = 软概率 - 学生概率）
-student_logits = student_logits + lr * (np.log(teacher_soft + 1e-9) - np.log(student_soft + 1e-9))
-student_soft = softmax(student_logits)
-print(f"\n=== 蒸馏一步后 KL ===")
-print(f"  {kl_div(teacher_soft, student_soft):.4f}")
-print(f"  学生分布: {[round(float(p), 4) for p in student_soft]}")
-
-# 对比：不用蒸馏（硬标签，只学 top-1）
-hard_target = np.zeros(5)
-hard_target[np.argmax(teacher_logits)] = 1.0
-student_logits2 = np.array([0.1, 0.1, 0.1, 0.1, 0.1])
-student_soft2 = softmax(student_logits2)
-print(f"\n=== 硬标签对比（只学 top-1 猫）===")
-print(f"  硬标签目标: {hard_target.tolist()}")
-print(f"  蒸馏保留暗知识：狗 {teacher_soft[1]:.4f}、鸟 {teacher_soft[2]:.4f} 等次高类也有信号")
-print(f"  硬标签只有猫 1.0，其余 0——次高类信息全丢")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 教师模型软输出 ===
-  猫: 0.5428
-  狗: 0.3638
-  鸟: 0.0365
-  鱼: 0.0299
-  虫: 0.0270
-
-=== 温度 T=4.0 软化后 ===
-  猫: 0.2967
-  狗: 0.2684
-  鸟: 0.1511
-  鱼: 0.1437
-  虫: 0.1401
-
-=== 学生模型初始 ===
-  猫: 0.2000
-  狗: 0.2000
-  鸟: 0.2000
-  鱼: 0.2000
-  虫: 0.2000
-
-=== 蒸馏前 KL(teacher||student) ===
-  0.0562
-
-=== 蒸馏一步后 KL ===
-  0.0141
-  学生分布: [0.247, 0.235, 0.1763, 0.1719, 0.1698]
-
-=== 硬标签对比（只学 top-1 猫）===
-  硬标签目标: [1.0, 0.0, 0.0, 0.0, 0.0]
-  蒸馏保留暗知识：狗 0.2684、鸟 0.1511 等次高类也有信号
-  硬标签只有猫 1.0，其余 0——次高类信息全丢</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/knowledge-distillation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: teacher soft distribution over five classes, student initially uniform, after distillation the student moves toward the teacher</p><code>Soft targets preserve dark knowledge: next-highest classes also have signal; hard labels only have top-1</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -349,12 +259,12 @@ print(f"  硬标签只有猫 1.0，其余 0——次高类信息全丢")</code><
 <div class="mis-no"><b>× A distilled small model is as strong as the teacher.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. The student keeps most of the capability, but shows a gap on complex tasks; and if the teacher is wrong the student follows — distillation cannot correct the teacher's errors, only sinks capability.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>蒸馏三方：教师（大）、学生（小）、软目标（教师概率分布）——学生学软目标不学硬标签。</li><li>温度控制软硬：T 越高分布越平、暗知识越多，常用 2-8；软目标 KL 下降说明学生向教师靠拢。</li><li>收益（能力保留大半、部署容易、成本降一个量级）换代价（损失一点上限、依赖教师质量）。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the three parties of distillation: teacher model (large), student model (small), and soft target (the teacher probability distribution) — the student learns the soft target instead of hard labels.</li><li>Explain the role of temperature: high temperature softens the distribution so the 'dark knowledge' of next-highest classes emerges, letting the student learn more.</li><li>Weigh the benefits and costs of distillation: the small model keeps most of the capability and is easy to deploy, but loses a bit of the ceiling.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/">Term: Knowledge distillation</a></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/">Term: Temperature</a></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1503.02531" rel="noopener">Distilling the Knowledge in a Neural Network</a><small>arXiv:1503.02531 · Paper</small></li><li><a href="https://huggingface.co/docs/transformers/tasks/distillation" rel="noopener">Hugging Face distillation documentation</a><small>Hugging Face · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/training-stability/"><span>← Previous lesson</span><b>训练稳定性：loss spike 与发散排查</b></a>
-<a class="next" href="/en/course/data-recipe/"><span>Next lesson →</span><b>数据配方：混合、合成与数据飞轮</b></a>
+<a href="/en/course/training-stability/"><span>← Previous lesson</span><b>Training stability: loss spike and divergence troubleshooting</b></a>
+<a class="next" href="/en/course/data-recipe/"><span>Next lesson →</span><b>Data recipe: mixing, synthesis, and the data flywheel</b></a>
 </div>
 </article>
 <aside class="rail">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Frontier Survey Writing: Reading 50 Papers into 1 | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/frontier-survey-writing/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,106 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Survey Simulation</h2></header>
 <div class="ch-body"><p>Now run the survey simulation. We simulate the survey positioning (not a platter but a map), the five-step survey method (scope, collect, classify, trace, assess), three classification dimensions (topic, method, time), four survey quality checks (scope clear, classification explicit, trace smooth, assessment real), and a complete simulation of reading 50 papers into 1. The simulated data in the hands-on part is a teaching sample — real survey fields are more complex than samples (thousands of papers, crossing sub-directions), but the five-step structure is the same. Simulation walks through five steps; the real survey is the enlarged version: steps unchanged, volume changes. On trend-assessment technique for the hands-on part: find evidence from three places for trend assessment — paper count change (explosion or convergence), citation growth (classic or outdated), top-conference tendency (mainstream or edge). Cross evidence from three places; trend judgment is stable.</p><p>Run the code and see the results: five-step method, three dimensions, four checks, 50-paper simulation. The action for this part: pick a small field you care about; walk the five-step method as a paper survey — write scope in one sentence, list the collection list (keywords plus citation tracking), think of classification dimensions, draw a time trace, assess three trends. The paper survey is the scratch paper of surveys. On list exercise for the hands-on part: list the collection list of your paper survey (keywords, search databases, time window, expected count) — a listable list means the scope is clear. The list is the concretization of scope. On scope exercise for the hands-on part: write a scope statement for your paper survey (what it covers, what it does not, why) — a writable statement means the scope is clearly thought. The statement is the touchstone of scope.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === G6 前沿综述写法 ===
-# 场景：把 50 篇读成 1 篇——综述是研究者的地图绘制术
-
-# 1) 综述定位（模拟）
-print("=== 综述定位 ===")
-pos = [
-    ("综述不是摘要拼盘", "50 篇摘要堆一起不是综述——综述是读成 1 篇的地图"),
-    ("综述是地图绘制", "把领域画成地图：哪里成熟、哪里空白、哪里争论"),
-    ("综述服务决策", "读者靠综述决定：进这个领域吗、做什么题、跟谁学"),
-]
-for s in pos:
-    print(f"  {s[0]}: {s[1]}")
-
-# 2) 综述五步法（模拟）
-print("\n=== 综述五步法 ===")
-steps = [
-    ("① 定范围", "领域边界（什么问题、什么时间窗、什么子方向）——范围不清综述白写"),
-    ("② 收论文", "系统收集（关键词检索+引用追踪+专家推荐）——收集要有清单"),
-    ("③ 分类", "按主题/方法/时间分类——分类是综述的骨架"),
-    ("④ 写脉络", "写领域发展脉络：什么问题、谁做的、怎么演进——脉络是综述的灵魂"),
-    ("⑤ 评趋势", "评成熟度、空白点、争论点、趋势——评价是综述的价值"),
-]
-for s in steps:
-    print(f"  {s[0]}: {s[1]}")
-
-# 3) 分类维度（模拟）
-print("\n=== 分类三维度 ===")
-dims = [
-    ("按主题", "子方向分类（如：注意力机制/ efficient inference/ 长上下文）"),
-    ("按方法", "技术路线分类（如：蒸馏/量化/剪枝/稀疏）"),
-    ("按时间", "发展阶段分类（如：2020 前奠基/2021-2023 爆发/2024 后收敛）"),
-]
-for s in dims:
-    print(f"  {s[0]}: {s[1]}")
-
-# 4) 综述质量四查（模拟）
-print("\n=== 综述质量四查 ===")
-checks = [
-    ("① 范围清", "读者知道综述覆盖什么不覆盖什么"),
-    ("② 分类明", "分类标准明确且互斥穷尽"),
-    ("③ 脉络顺", "发展脉络有时间线与因果线"),
-    ("④ 评价实", "成熟度/空白/争论有证据支撑"),
-]
-for s in checks:
-    print(f"  {s[0]}: {s[1]}")
-
-# 5) 综述模拟（教学样例）
-print("\n=== 综述模拟（50 篇读成 1 篇）===")
-print("  主题: efficient inference（示例领域）")
-print("  ① 定范围: 2020-2025、推理加速、不含训练加速")
-print("  ② 收论文: 关键词检索 30 篇 + 引用追踪 15 篇 + 专家推荐 5 篇 = 50 篇")
-print("  ③ 分类: 按方法分四类——蒸馏 12 篇/量化 15 篇/剪枝 10 篇/稀疏 13 篇")
-print("  ④ 写脉络: 2020 奠基（知识蒸馏）→ 2022 爆发（量化普及）→ 2024 收敛（组合优化）")
-print("  ⑤ 评趋势: 成熟（量化）、空白（硬件协同）、争论（蒸馏 vs 量化谁更优）")
-print("  产出: 1 篇综述地图——读者照图决定进领域、选题、学谁")
-
-# 6) 与 G1 呼应
-print("\n=== 与 G1 呼应 ===")
-print("  G1 教你精读一篇论文（单点深度）")
-print("  G6 教你综述一个领域（面上广度）")
-print("  点面结合 = 完整研究阅读能力")
-
-print("\n完成！综述五步法：定范围、收论文、分类、写脉络、评趋势——50 篇读成 1 篇地图。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 综述定位 ===
-  综述不是摘要拼盘: 50 篇摘要堆一起不是综述——综述是读成 1 篇的地图
-  综述是地图绘制: 把领域画成地图：哪里成熟、哪里空白、哪里争论
-  综述服务决策: 读者靠综述决定：进这个领域吗、做什么题、跟谁学
-
-=== 综述五步法 ===
-  ① 定范围: 领域边界（什么问题、什么时间窗、什么子方向）——范围不清综述白写
-  ② 收论文: 系统收集（关键词检索+引用追踪+专家推荐）——收集要有清单
-  ③ 分类: 按主题/方法/时间分类——分类是综述的骨架
-  ④ 写脉络: 写领域发展脉络：什么问题、谁做的、怎么演进——脉络是综述的灵魂
-  ⑤ 评趋势: 评成熟度、空白点、争论点、趋势——评价是综述的价值
-
-=== 分类三维度 ===
-  按主题: 子方向分类（如：注意力机制/ efficient inference/ 长上下文）
-  按方法: 技术路线分类（如：蒸馏/量化/剪枝/稀疏）
-  按时间: 发展阶段分类（如：2020 前奠基/2021-2023 爆发/2024 后收敛）
-
-=== 综述质量四查 ===
-  ① 范围清: 读者知道综述覆盖什么不覆盖什么
-  ② 分类明: 分类标准明确且互斥穷尽
-  ③ 脉络顺: 发展脉络有时间线与因果线
-  ④ 评价实: 成熟度/空白/争论有证据支撑
-
-=== 综述模拟（50 篇读成 1 篇）===
-  主题: efficient inference（示例领域）
-  ① 定范围: 2020-2025、推理加速、不含训练加速
-  ② 收论文: 关键词检索 30 篇 + 引用追踪 15 篇 + 专家推荐 5 篇 = 50 篇
-  ③ 分类: 按方法分四类——蒸馏 12 篇/量化 15 篇/剪枝 10 篇/稀疏 13 篇
-  ④ 写脉络: 2020 奠基（知识蒸馏）→ 2022 爆发（量化普及）→ 2024 收敛（组合优化）
-  ⑤ 评趋势: 成熟（量化）、空白（硬件协同）、争论（蒸馏 vs 量化谁更优）
-  产出: 1 篇综述地图——读者照图决定进领域、选题、学谁
-
-=== 与 G1 呼应 ===
-  G1 教你精读一篇论文（单点深度）
-  G6 教你综述一个领域（面上广度）
-  点面结合 = 完整研究阅读能力
-
-完成！综述五步法：定范围、收论文、分类、写脉络、评趋势——50 篇读成 1 篇地图。</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/frontier-survey-writing/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A three-dimension diagram: topic, method, time as three classification cards, each labeled with fitting field features.</p><code>Three dimensions: by topic, by method, by time — field features decide dimension choice.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -358,12 +259,12 @@ print("\n完成！综述五步法：定范围、收论文、分类、写脉络�
 <div class="mis-no"><b>× A survey needs no assessment — objective listing of papers suffices.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>A survey without assessment is a list, not a map: readers rely on surveys to decide entering the field, choosing topics, and learning from whom — maturity, blank, and contested assessments are exactly decision bases. Assessment is the survey value; objective listing completes only half.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>综述五步法：定范围、收论文、分类、写脉络、评趋势——50 篇读成 1 篇地图。</li><li>分类三维度：按主题、按方法、按时间——分类是综述骨架。</li><li>综述质量四查：范围清、分类明、脉络顺、评价实——四查全过才合格。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the survey positioning: a survey is not a summary platter but map-drawing — paint the field into a map (where mature, where blank, where contested), serving reader decisions.</li><li>walk the five-step survey method: scope, collect, classify, trace, assess — five steps turn 50 papers into 1.</li><li>use three classification dimensions: by topic, by method, by time — classification is the survey skeleton; standards clear and mutually exclusive exhaustive.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="G1">Lesson: G1 Paper Structure Close Reading</a></li><li><a href="G5">Lesson: G5 Open-Source Reproduction Engineering</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g6-survey" rel="noopener">Survey writing consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/terms/citations" rel="noopener">Citations and traceability</a><small>Specul · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g6-survey" rel="noopener">Survey writing consensus</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/terms/citations" rel="noopener">Citations and traceability</a><small>Specul · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/oss-reproduction-engineering/"><span>← Previous lesson</span><b>开源复现工程：读代码→跑通→改动</b></a>
-<a class="next" href="/en/course/academia-industry-information-gap/"><span>Next lesson →</span><b>学术与工业界信息差：该追什么不追什么</b></a>
+<a href="/en/course/oss-reproduction-engineering/"><span>← Previous lesson</span><b>Open-Source Reproduction Engineering: Read Code, Run It, Modify It</b></a>
+<a class="next" href="/en/course/academia-industry-information-gap/"><span>Next lesson →</span><b>The Academia-Industry Information Gap: What to Follow and What Not</b></a>
 </div>
 </article>
 <aside class="rail">

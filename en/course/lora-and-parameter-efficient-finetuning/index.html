@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>LoRA and parameter-efficient fine-tuning: fine-tuning on…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/lora-and-parameter-efficient-finetuning/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,106 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: patch structure and parameter accounts</h2></header>
 <div class="ch-body"><p>Now let us see patch structure and parameter accounts hands-on. We simulate: ① the LoRA patch structure (8×8 original weights 64 parameters frozen, patches B 8×2 plus A 2×8 totaling 32 trainable parameters, W' = W + B·A); ② parameter-count comparison (a 4096×4096 layer: full 16.77 million parameters versus LoRA r=8 65,000 parameters, saving 99.6%); ③ rank-r choice (r=1 to 32, patch parameters 0.05% to 1.56%); ④ the QLoRA memory account (7B fp16 full training state about 112GB versus 4-bit frozen about 3.5GB). On the QLoRA module of the demo: the QLoRA memory account must be complete — 4-bit weights 3.5GB plus LoRA patch training state (gradients plus optimizer) about 1-2GB plus activations about 1GB, totaling about 6GB. A 24GB card training 7B still has room for batch running. Teaching point in the parameter-comparison module of the demo: the accounting of the 7B full-layer estimate —estimated by the attention parameter share per layer, the full-model LoRA parameters are about 27M. The estimation rule: per-layer share times layer count equals the full-model magnitude. On the patch-structure module of the demo: the patch parameters of the 8×8 toy matrix are 32/64 = 50% — at toy scale the patch share is large; at real scale (4096×4096, r=8) the share is 0.39%. The rank share decreases as dimension grows; this is the beauty of low rank.</p><p>Run the code and look at the results: patch structure 32/64 parameters, full comparison saving 99.6%, five tiers of rank r, QLoRA memory account 112GB versus 3.5GB. The action for this segment: run the code once, then change the rank r to see how patch parameters change. On the rank module of the demo: the parameter share of rank r is a decimal — 0.39% at r=8 sounds few, but this 0.39% covers the key directions fine-tuning needs. Few parameters do not mean little capability; direction matters more. Another point: full fine-tuning has many parameters but scattered directions (all directions move together), LoRA has few parameters but accurate directions (only key directions move) — accuracy beats quantity.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === C4 LoRA 与参数高效微调 ===
-# 场景：消费级卡也能微调——冻住原权重、只训小补丁
-
-# 1) LoRA 原理：低秩分解补丁（模拟）
-print("=== LoRA：低秩分解补丁 ===")
-import numpy as np
-rng = np.random.default_rng(7)
-# 原权重 W（8x8，冻结）
-W = rng.normal(0, 1, (8, 8))
-# LoRA 补丁：B(8x2) × A(2x8)——秩 r=2
-B = rng.normal(0, 0.1, (8, 2))
-A = rng.normal(0, 0.1, (2, 8))
-delta = B @ A  # (8x8) 低秩补丁
-W_new = W + delta
-print(f"  原权重 W：8x8 = {W.size} 参数（冻结）")
-print(f"  补丁 B：8x2 = {B.size} 参数（可训练）")
-print(f"  补丁 A：2x8 = {A.size} 参数（可训练）")
-print(f"  补丁参数合计：{B.size + A.size} = 原权重的 {(B.size + A.size) / W.size:.1%}")
-print(f"  新权重 W' = W + B·A：{W_new.shape}")
-print("  要点：只训 B 和 A（秩 r=2 的低秩分解），原权重冻住不动")
-
-# 2) 参数量对比：全量微调 vs LoRA（模拟）
-print("\n=== 参数量对比：全量 vs LoRA ===")
-# 以 7B 模型单层 attention 为例：W_qkv 4096x4096
-d = 4096
-full_params = d * d  # 全量：训整个 W
-r = 8  # LoRA 秩
-lora_params = 2 * d * r  # LoRA：训 B(dxr) + A(rxd)
-print(f"  单层 W_qkv（{d}x{d}）：")
-print(f"  全量微调参数：{full_params:,}")
-print(f"  LoRA（r={r}）参数：{lora_params:,}")
-print(f"  LoRA 省了：{100 * (1 - lora_params / full_params):.1f}%")
-print(f"  7B 模型全层估算：全量 70 亿参数可训 vs LoRA 约 {7e9 * lora_params / full_params / 1e6:.0f}M 可训")
-print("  要点：LoRA 把可训练参数从 100% 降到 1% 以下——消费级卡可训")
-
-# 3) 秩 r 的选择（模拟）
-print("\n=== 秩 r 的选择 ===")
-for r in [1, 4, 8, 16, 32]:
-    params = 2 * d * r
-    print(f"  r={r:2d}：补丁参数 {params:,}（占原权重 {params / (d * d):.2%}）")
-print("  要点：r 越大补丁越大能力越强——r=8-16 是常见起点，任务难再加大")
-
-# 4) QLoRA：量化 + LoRA（模拟）
-print("\n=== QLoRA：量化 + LoRA ===")
-# 7B 模型显存账
-bits_full = 16  # fp16
-bits_qlora = 4  # 4-bit 量化冻结 + LoRA 补丁
-mem_full = 7e9 * bits_full / 8 / 1e9  # GB
-mem_qlora = 7e9 * bits_qlora / 8 / 1e9
-print(f"  7B 模型 fp16 全量训练态：约 {mem_full * 8:.0f}GB（权重+梯度+优化器）")
-print(f"  7B 模型 4-bit 冻结 + LoRA：权重约 {mem_qlora:.1f}GB + 补丁训练态")
-print(f"  单张 24GB 消费级卡：QLoRA 可训 7B 模型")
-print("  要点：QLoRA = 模型压到 4-bit 冻住 + 只训 LoRA 补丁——消费级卡微调")
-
-# 5) LoRA 实战清单（模拟）
-print("\n=== LoRA 实战清单 ===")
-checks = [
-    "① 秩 r 选择：r=8 起步，效果不够加到 16-32",
-    "② 注入位置：attention 层优先（qkv 投影），FFN 可选",
-    "③ 学习率：比全量微调大（补丁参数少、可以激进）",
-    "④ 合并导出：训练完把补丁合并进原权重（推理无开销）",
-    "⑤ 多补丁管理：不同任务不同补丁，基座模型共享",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== LoRA：低秩分解补丁 ===
-  原权重 W：8x8 = 64 参数（冻结）
-  补丁 B：8x2 = 16 参数（可训练）
-  补丁 A：2x8 = 16 参数（可训练）
-  补丁参数合计：32 = 原权重的 50.0%
-  新权重 W' = W + B·A：(8, 8)
-  要点：只训 B 和 A（秩 r=2 的低秩分解），原权重冻住不动
-
-=== 参数量对比：全量 vs LoRA ===
-  单层 W_qkv（4096x4096）：
-  全量微调参数：16,777,216
-  LoRA（r=8）参数：65,536
-  LoRA 省了：99.6%
-  7B 模型全层估算：全量 70 亿参数可训 vs LoRA 约 27M 可训
-  要点：LoRA 把可训练参数从 100% 降到 1% 以下——消费级卡可训
-
-=== 秩 r 的选择 ===
-  r= 1：补丁参数 8,192（占原权重 0.05%）
-  r= 4：补丁参数 32,768（占原权重 0.20%）
-  r= 8：补丁参数 65,536（占原权重 0.39%）
-  r=16：补丁参数 131,072（占原权重 0.78%）
-  r=32：补丁参数 262,144（占原权重 1.56%）
-  要点：r 越大补丁越大能力越强——r=8-16 是常见起点，任务难再加大
-
-=== QLoRA：量化 + LoRA ===
-  7B 模型 fp16 全量训练态：约 112GB（权重+梯度+优化器）
-  7B 模型 4-bit 冻结 + LoRA：权重约 3.5GB + 补丁训练态
-  单张 24GB 消费级卡：QLoRA 可训 7B 模型
-  要点：QLoRA = 模型压到 4-bit 冻住 + 只训 LoRA 补丁——消费级卡微调
-
-=== LoRA 实战清单 ===
-  ① 秩 r 选择：r=8 起步，效果不够加到 16-32
-  ② 注入位置：attention 层优先（qkv 投影），FFN 可选
-  ③ 学习率：比全量微调大（补丁参数少、可以激进）
-  ④ 合并导出：训练完把补丁合并进原权重（推理无开销）
-  ⑤ 多补丁管理：不同任务不同补丁，基座模型共享</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/lora-and-parameter-efficient-finetuning/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: 8×8 patch structure, 99.6% saving comparison, five tiers of rank r, QLoRA memory account</p><code>Hands-on demo: four parameter accounts — patch structure, full comparison, rank choice, memory account</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -358,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× After LoRA training, inference must always carry the patch — extra overhead.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. After training, merge B·A into the original weights (merged export); inference is just a normal model — zero extra overhead. This is where LoRA is cleaner than dynamic adaptation (e.g., adapter layers).</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>LoRA 原理：W' = W + B·A——原权重冻结、只训低秩补丁（r=8 时补丁参数 0.39%），训练完合并导出推理零开销。</li><li>参数账与秩选择：全量 100% 参数 vs LoRA 0.39%（省 99.6%）；r=8-16 常见起点、按任务难度加倍，attention 层优先注入。</li><li>QLoRA：4-bit 量化冻住原权重（7B 权重 3.5GB）+ 补丁补偿量化误差——单张 24GB 消费级卡可训 7B 模型。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the LoRA principle: freeze original weights W, train only low-rank patches B·A (with r=2 patch parameters far fewer than original) — new weight W' = W + B·A.</li><li>Calculate parameter accounts: full fine-tuning trains 100% parameters versus LoRA r=8 at 0.39% — saving 99.6%, consumer cards can train 7B models.</li><li>Know practical points: rank r=8 to start, attention layers prioritized for injection, learning rate larger than full fine-tuning, merge and export after training, multi-patches share the base.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/LoRA/">Term: LoRA</a></li><li><a href="https://learn.specul.com/en/term/QLoRA/">Term: QLoRA</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%82%E6%95%B0/">Term: Parameters</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2106.09685" rel="noopener">LoRA: Low-Rank Adaptation of Large Language Models</a><small>arXiv:2106.09685 · Paper</small></li><li><a href="https://arxiv.org/abs/2305.14314" rel="noopener">QLoRA: Efficient Finetuning of Quantized LLMs</a><small>arXiv:2305.14314 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/distillation-and-small-models/"><span>← Previous lesson</span><b>蒸馏与小模型：能力下沉</b></a>
-<a class="next" href="/en/course/reading-and-building-benchmarks/"><span>Next lesson →</span><b>评测基准怎么读怎么造：不被榜单带偏</b></a>
+<a href="/en/course/distillation-and-small-models/"><span>← Previous lesson</span><b>Distillation and small models: sinking capability</b></a>
+<a class="next" href="/en/course/reading-and-building-benchmarks/"><span>Next lesson →</span><b>Reading and building benchmarks: not being misled by leaderboards</b></a>
 </div>
 </article>
 <aside class="rail">

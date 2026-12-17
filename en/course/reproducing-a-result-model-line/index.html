@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Reproducing a result: from understanding to doing | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/reproducing-a-result-model-line/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,99 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: power-law fitting demo</h2></header>
 <div class="ch-body"><p>Now let us see the fitting demo hands-on. We simulate: ① an overview of the three-step method (three acceptances of reading/fitting/extrapolation); ② power-law parameter fitting: true parameter alpha=0.1, generating 12 data points (logspace 8-10, noise 0.01), log-log linear regression fitting slope 0.1022 with error 0.0022 — the fitted value is close to the true value; ③ a four-pitfall checklist (fitted values/strong coupling/seeds/extrapolation ranges); ④ a four-part report structure and a four-item decision checklist. On the fitting module of the demo: before fitting, plot first — draw data points on log-log coordinates and visually check the trend (linear? inflection?). Plotting is the health check of fitting: if the data shape is wrong, the fitting formula is wrong. On the report module of the demo: reproduction reports must have a re-run guide — environment (Python version/dependency libraries), seeds, and data-generation scripts, nothing missing. A report without a re-run guide is not complete. On the three-step module of the demo: the time distribution of the three steps — copying formulas half a day, fitting with data one day, extrapolation verification half a day. Reproducing one conclusion takes about two days: reproduction is a day-level project, not an hour-level impulse.</p><p>Run the code and look at the results: three acceptances of the three-step method, fitting slope 0.1022 with error 0.0022, four-pitfall checklist, report and checklist. The action for this segment: run the code once, then change the noise level to see how the fitting error changes. On the noise module of the demo: noise level affects fitting error — with noise 0.01 the error is 0.0022; more noise means more error. Reproduction reports must report noise levels: error matching noise is normal. Another point: error far greater than noise means method problems (not data noise); error far less than noise means possible overfitting (fitting the noise).</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === C8 复现一个结果 ===
-# 场景：看懂变成做到——复现三步法与四个坑
-
-# 1) 复现三步法（模拟）
-print("=== 复现三步法 ===")
-steps = [
-    ("① 读论文抄公式", "把方法写成数学式与伪代码", "搞懂「它说什么」"),
-    ("② 造数据拟合", "用论文数据/造模拟数据拟合参数", "验证「数据对得上」"),
-    ("③ 外推验证", "用论文没说的条件外推检验", "确认「结论可信」"),
-]
-for step, action, goal in steps:
-    print(f"  {step}：{action}——{goal}")
-print("  要点：三步递进——读懂、拟合、外推；每步有每步的验收")
-
-# 2) 拟合演示：缩放定律参数（模拟，与 L5-16 呼应）
-print("\n=== 拟合演示：幂律参数 ===")
-import numpy as np
-# 真参数（模拟论文值）
-alpha_true, Nc_true = 0.1, 1e9
-# 造数据：按真参数生成 (N, loss) 对
-rng = np.random.default_rng(7)
-Ns = np.logspace(8, 10, 12)
-losses = alpha_true * np.log10(Ns / Nc_true) + rng.normal(0, 0.01, Ns.shape)
-# 拟合：log-log 线性回归
-x = np.log10(Ns)
-y = losses
-A = np.vstack([x, np.ones_like(x)]).T
-slope, intercept = np.linalg.lstsq(A, y, rcond=None)[0]
-print(f"  真参数：alpha={alpha_true}")
-print(f"  拟合斜率：{slope:.4f}")
-print(f"  误差：{abs(slope - alpha_true):.4f}——拟合值接近真值")
-print("  要点：拟合值的误差就是复现的第一道验收——差太多说明数据或方法错了")
-
-# 3) 四个坑（模拟）
-print("\n=== 复现的四个坑 ===")
-pits = [
-    ("参数是拟合值不是真值", "论文参数可能本身就是估的——复现值接近即可，别指望完全一致"),
-    ("参数强耦合", "alpha 与 Nc 一起变才能匹配数据——单拟合一个参数会偏"),
-    ("种子要固定", "随机种子不固定，每次拟合结果不同——复现先固定种子"),
-    ("外推先查区间", "论文数据范围外的外推不可信——外推前查数据覆盖区间"),
-]
-for pit, note in pits:
-    print(f"  [{pit}] {note}")
-
-# 4) 复现报告结构（模拟）
-print("\n=== 复现报告结构 ===")
-report = [
-    "① 目标：复现什么结论（论文哪一节哪张表）",
-    "② 方法：数据/参数/步骤（可重跑的描述）",
-    "③ 结果：复现值 vs 论文值（差异与解释）",
-    "④ 结论：复现成功/部分成功/失败（证据链）",
-]
-for r in report:
-    print(f"  {r}")
-
-# 5) 复现决策清单（模拟）
-print("\n=== 复现决策清单 ===")
-checks = [
-    "① 值不值得复现：结论重要吗（影响你的决策吗）",
-    "② 数据有吗：论文数据可得或可模拟吗",
-    "③ 算力够吗：复现规模与算力匹配吗",
-    "④ 验收标准：复现到什么程度算成功（误差阈值）",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 复现三步法 ===
-  ① 读论文抄公式：把方法写成数学式与伪代码——搞懂「它说什么」
-  ② 造数据拟合：用论文数据/造模拟数据拟合参数——验证「数据对得上」
-  ③ 外推验证：用论文没说的条件外推检验——确认「结论可信」
-  要点：三步递进——读懂、拟合、外推；每步有每步的验收
-
-=== 拟合演示：幂律参数 ===
-  真参数：alpha=0.1
-  拟合斜率：0.1022
-  误差：0.0022——拟合值接近真值
-  要点：拟合值的误差就是复现的第一道验收——差太多说明数据或方法错了
-
-=== 复现的四个坑 ===
-  [参数是拟合值不是真值] 论文参数可能本身就是估的——复现值接近即可，别指望完全一致
-  [参数强耦合] alpha 与 Nc 一起变才能匹配数据——单拟合一个参数会偏
-  [种子要固定] 随机种子不固定，每次拟合结果不同——复现先固定种子
-  [外推先查区间] 论文数据范围外的外推不可信——外推前查数据覆盖区间
-
-=== 复现报告结构 ===
-  ① 目标：复现什么结论（论文哪一节哪张表）
-  ② 方法：数据/参数/步骤（可重跑的描述）
-  ③ 结果：复现值 vs 论文值（差异与解释）
-  ④ 结论：复现成功/部分成功/失败（证据链）
-
-=== 复现决策清单 ===
-  ① 值不值得复现：结论重要吗（影响你的决策吗）
-  ② 数据有吗：论文数据可得或可模拟吗
-  ③ 算力够吗：复现规模与算力匹配吗
-  ④ 验收标准：复现到什么程度算成功（误差阈值）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/reproducing-a-result-model-line/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: true parameter 0.1, 12 data points, fitted slope 0.1022, error 0.0022</p><code>Hands-on demo: fitted value close to true — error is the first acceptance</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -351,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Reproduction is unimportant — just use paper conclusions directly.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Important. Paper conclusions may be overfit (holding only in their data range), may have undeclared assumptions, may have been corrected by follow-up work — reproduction is the means of testing conclusion applicability. Conclusions affecting decisions must be reproduced.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>复现三步法：读论文抄公式（读懂验收：能复述）→ 造数据拟合（拟合验收：误差小）→ 外推验证（外推验收：预测准）——三步递进每步验收。</li><li>四个坑：参数是拟合值不是真值（接近即可）、参数强耦合（一起变才匹配）、种子要固定（第一道纪律）、外推先查区间（区间外推crash重灾区）。</li><li>报告四部分：目标（具体可检验）/ 方法（可重跑）/ 结果（复现值 vs 论文值 + 差异解释）/ 结论（证据链）——差异与解释是报告核心。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use the three-step method: read the paper and copy formulas (understand what it says) → fit with data (verify data matches) → extrapolation verification (confirm conclusions are credible).</li><li>Know four pitfalls: parameters are fitted values not true values, strongly coupled parameters must change together, seeds must be fixed, check data ranges before extrapolation — each pitfall a defense line.</li><li>Write reproduction reports: goal/method/results/conclusion four parts — the difference between reproduced and paper values with explanation is the report core.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B/">Term: Scaling laws</a></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/">Term: Training data provenance</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E5%8D%A1/">Term: Model card</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2001.08361" rel="noopener">Scaling Laws for Neural Language Models</a><small>arXiv:2001.08361 · Paper</small></li><li><a href="https://www.microsoft.com/en-us/research/project/how-to-read-a-paper/" rel="noopener">How to Read a Paper</a><small>S. Keshav · 教科书级共识</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2001.08361" rel="noopener">Scaling Laws for Neural Language Models</a><small>arXiv:2001.08361 · Paper</small></li><li><a href="https://www.microsoft.com/en-us/research/project/how-to-read-a-paper/" rel="noopener">How to Read a Paper</a><small>S. Keshav · Textbook consensus</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/multimodal-models-in-practice/"><span>← Previous lesson</span><b>多模态模型实战：图文音怎么进模型</b></a>
-<a class="next" href="/en/course/hardware-map/"><span>Next lesson →</span><b>硬件地图：GPU、CPU、NPU、显存与带宽</b></a>
+<a href="/en/course/multimodal-models-in-practice/"><span>← Previous lesson</span><b>Multimodal models in practice: how images, text, and audio enter models</b></a>
+<a class="next" href="/en/course/hardware-map/"><span>Next lesson →</span><b>Hardware map: GPU, CPU, NPU, memory, and bandwidth</b></a>
 </div>
 </article>
 <aside class="rail">

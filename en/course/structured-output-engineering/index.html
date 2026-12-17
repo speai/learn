@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Structured output engineering: schema, validation, repair…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/structured-output-engineering/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,111 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: validation and repair</h2></header>
 <div class="ch-body"><p>Now let us see validation and repair hands-on. We simulate: ① prose versus JSON (the same information in two forms); ② schema validation (three samples: complete and legal passes, age string type error, missing age field); ③ repair flow (age '42' auto-converted to int, hobbies 'mountaineering' wrapped into a list). Validation catches errors, repair fixes them; a two-step closed loop. On the validation module of the demo: validation errors must be readable — age type error (want int) is much more useful than validation failed. Error messages with field name, expected type, and actual value make repair targeted. On the repair module of the demo: repair is not omnipotent — semantic errors (fixing age 42 into name 42) cannot be repaired; only re-asking or manual work works. Repair covers format and type errors; semantic errors need other approaches. On the schema module of the demo: the validator implementation can be simple — a function checking field existence plus type matching is enough; no need for heavyweight frameworks. A simple reliable validator matters more than a complex powerful one.</p><p>Run the code and look at the results: prose versus JSON comparison, three validation samples (1 pass 2 errors), repair flow (age to integer, hobbies wrapped in list). The action for this segment: run the code once, then add one of your error samples to see how validation reports. See also the L2-13 probability: the probability lesson covers distribution sampling — model output has randomness; the same prompt may output differently multiple times. Validation always on prevents randomness from slipping through: every output must pass once. Cost perspective on validation always on: validation is pure computation (microsecond level), re-asking is a full call (second level plus money) — validation is so cheap there is no reason not to enable it.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === B5 结构化输出工程 ===
-# 场景：JSON schema/校验/修复——让模型输出机器可解析的结构
-
-# 1) 结构化输出：散文 vs JSON（模拟）
-print("=== 结构化输出：散文 vs JSON ===")
-prose = "这位用户叫张三，今年 35 岁，喜欢篮球和阅读。"
-structured = {
-    "name": "张三",
-    "age": 35,
-    "hobbies": ["篮球", "阅读"],
-}
-print(f"  散文版：{prose}")
-print(f"  结构化版：{structured}")
-print("  要点：散文人读、JSON 程序读——结构化输出让程序直接取字段")
-
-# 2) schema 校验：类型与必填（模拟）
-print("\n=== schema 校验：类型与必填 ===")
-schema = {"name": str, "age": int, "hobbies": list}
-samples = [
-    ({"name": "李四", "age": 28, "hobbies": ["足球"]}, "完整合法"),
-    ({"name": "王五", "age": "30", "hobbies": ["游泳"]}, "age 是字符串不是整数"),
-    ({"name": "赵六", "hobbies": ["跑步"]}, "缺 age 字段"),
-]
-for sample, note in samples:
-    errors = []
-    for key, typ in schema.items():
-        if key not in sample:
-            errors.append(f"缺 {key}")
-        elif not isinstance(sample[key], typ):
-            errors.append(f"{key} 类型错（要 {typ.__name__}）")
-    status = "✓ 通过" if not errors else "✗ " + "；".join(errors)
-    print(f"  [{note}] → {status}")
-print("  要点：校验抓三类错——缺字段、类型错、格式错")
-
-# 3) 修复：校验失败怎么办（模拟）
-print("\n=== 修复：三类策略 ===")
-fixes = [
-    ("缺字段", "给默认值或重问模型（age 缺失 → 默认 0 或追问）"),
-    ("类型错", "自动转换或重问（age '30' → int('30') = 30）"),
-    ("格式错", "重试生成（JSON 语法错 → 让模型重新输出）"),
-]
-for problem, strategy in fixes:
-    print(f"  [{problem}] {strategy}")
-print("  要点：修复先试便宜招（默认值/自动转换），不行再重问")
-
-# 4) 工程清单
-print("\n=== 结构化输出工程清单 ===")
-checks = [
-    "① schema 先行：先定义结构（字段/类型/必填）再让模型输出",
-    "② 校验常开：每次输出都过 schema 校验，别信一次就对",
-    "③ 修复分级：默认值 → 自动转换 → 重问，按成本排序",
-    "④ 重试上限：重问最多 2 次，还错就降级（人工/默认流程）",
-    "⑤ 日志留痕：校验失败率是质量指标，要监控",
-]
-for c in checks:
-    print(f"  {c}")
-
-# 5) 玩具演示：修复流程（模拟）
-print("\n=== 玩具：修复流程 ===")
-bad_output = {"name": "钱七", "age": "42", "hobbies": "登山"}  # age 类型错、hobbies 类型错
-print(f"  原始输出：{bad_output}")
-fixed = {}
-for key, typ in schema.items():
-    if key not in bad_output:
-        fixed[key] = None  # 默认值
-        print(f"  修复 {key}：缺失 → 默认值")
-    elif not isinstance(bad_output[key], typ):
-        if typ is int and str(bad_output[key]).isdigit():
-            fixed[key] = int(bad_output[key])
-            print(f"  修复 {key}：'{bad_output[key]}' → {fixed[key]}（自动转换）")
-        elif typ is list and isinstance(bad_output[key], str):
-            fixed[key] = [bad_output[key]]
-            print(f"  修复 {key}：'{bad_output[key]}' → {fixed[key]}（包装成列表）")
-        else:
-            fixed[key] = None
-            print(f"  修复 {key}：无法自动转换 → 重问模型")
-print(f"  修复后：{fixed}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 结构化输出：散文 vs JSON ===
-  散文版：这位用户叫张三，今年 35 岁，喜欢篮球和阅读。
-  结构化版：{'name': '张三', 'age': 35, 'hobbies': ['篮球', '阅读']}
-  要点：散文人读、JSON 程序读——结构化输出让程序直接取字段
-
-=== schema 校验：类型与必填 ===
-  [完整合法] → ✓ 通过
-  [age 是字符串不是整数] → ✗ age 类型错（要 int）
-  [缺 age 字段] → ✗ 缺 age
-  要点：校验抓三类错——缺字段、类型错、格式错
-
-=== 修复：三类策略 ===
-  [缺字段] 给默认值或重问模型（age 缺失 → 默认 0 或追问）
-  [类型错] 自动转换或重问（age '30' → int('30') = 30）
-  [格式错] 重试生成（JSON 语法错 → 让模型重新输出）
-  要点：修复先试便宜招（默认值/自动转换），不行再重问
-
-=== 结构化输出工程清单 ===
-  ① schema 先行：先定义结构（字段/类型/必填）再让模型输出
-  ② 校验常开：每次输出都过 schema 校验，别信一次就对
-  ③ 修复分级：默认值 → 自动转换 → 重问，按成本排序
-  ④ 重试上限：重问最多 2 次，还错就降级（人工/默认流程）
-  ⑤ 日志留痕：校验失败率是质量指标，要监控
-
-=== 玩具：修复流程 ===
-  原始输出：{'name': '钱七', 'age': '42', 'hobbies': '登山'}
-  修复 age：'42' → 42（自动转换）
-  修复 hobbies：'登山' → ['登山']（包装成列表）
-  修复后：{'age': 42, 'hobbies': ['登山']}</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/structured-output-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: prose versus JSON, three validation samples (1 pass 2 errors), repair flow</p><code>Hands-on demo: validation catches three error types, repair tiered by cost</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -363,12 +259,12 @@ print(f"  修复后：{fixed}")</code></pre><div class="code-expected"><b>Expect
 <div class="mis-no"><b>× Structured output is a one-time project — once the schema is defined, never mind it.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. The model drifts (the same prompt may output differently) and the business changes (fields must be added or modified) — validation always on plus failure-rate monitoring plus schema version management; structured output is a continuous project.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>schema 先行：字段（有哪些 key）、类型（值类型）、必填（哪些必须有）三要素——模型与程序的合同。</li><li>校验与修复：schema 校验抓三类错（缺字段/类型错/格式错）；修复分级默认值 → 自动转换 → 重问，重问上限 2 次。</li><li>工程清单五件：schema 先行、校验常开、修复分级、重试上限、日志留痕——校验失败率是质量指标要监控。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Understand structured output: prose for humans, JSON for programs — schema first defines the structure (fields/types/required), the premise of tool calling.</li><li>Validate and repair: schema validation catches three types (missing fields/wrong types/wrong formats), repair tiers (default values → auto conversion → re-ask) ordered by cost.</li><li>Know the engineering checklist: schema first, validation always on, repair tiers, retry limit (2 times), log tracing — validation failure rate is a quality metric.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/">Term: Structured output</a></li><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/">Term: Tool calling</a></li><li><a href="https://learn.specul.com/en/term/%E8%BE%93%E5%87%BA%E8%B6%8A%E7%95%8C%E4%B8%8E%E6%8B%92%E7%AD%94/">Term: Output overreach and refusal</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">OpenAI structured outputs guide</a><small>OpenAI · Official docs</small></li><li><a href="https://json-schema.org/specification" rel="noopener">JSON Schema specification</a><small>JSON Schema · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/mcp-and-tool-ecosystem/"><span>← Previous lesson</span><b>MCP 与工具生态：工具安全接入</b></a>
-<a class="next" href="/en/course/workflow-orchestration-and-observability/"><span>Next lesson →</span><b>工作流编排与可观测性：demo 到可交付</b></a>
+<a href="/en/course/mcp-and-tool-ecosystem/"><span>← Previous lesson</span><b>MCP and tool ecosystem: safe tool integration</b></a>
+<a class="next" href="/en/course/workflow-orchestration-and-observability/"><span>Next lesson →</span><b>Workflow orchestration and observability: from demo to deliverable</b></a>
 </div>
 </article>
 <aside class="rail">

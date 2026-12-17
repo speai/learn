@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Multimodal models in practice: how images, text, and audio…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/multimodal-models-in-practice/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,96 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: patching and token account</h2></header>
 <div class="ch-body"><p>Now let us see patching and the token account hands-on. We simulate: ① image patching (an 8×8 image patched at 4×4 → 4 patches → 4 visual tokens); ② the token account (a 224 image 256 tokens, a 448 image 1024 tokens, a 1024 image 5329 tokens — 1024 is about 21 times 224); ③ audio entering models (framing → mel spectrogram → encoder → audio tokens); ④ practical selection in four scenarios (image Q&amp;A VLM / document parsing VLM plus OCR / voice interaction pipeline / video understanding frame sampling). On the audio module of the demo: the frame-rate choice of audio tokenization — 20ms per frame is a common value (50 frames per second); frame rates too high explode tokens, too low lose information. The audio token account is like the image one: duration times frame rate equals token count. On the token-account module of the demo: the token account must calculate the context share — a 1024 image with 5329 tokens occupies 17% of a 32k context; multi-image scenarios (5 images at once) fill the context. The context budget of multi-image scenarios must be calculated first. On the patching module of the demo: patch boundary effects — patches at image edges are incomplete (cannot fill a patch); the handling is discard or padding. Boundary handling affects the preservation of edge information.</p><p>Run the code and look at the results: patching 4 tokens, three tiers of the token account (256/1024/5329), four audio steps, four selection scenarios. The action for this segment: run the code once, then change your image resolution to see how the token count changes. On the selection module of the demo: the solution differences of the four scenarios lie in pipeline length — image Q&amp;A is shortest (single model), document parsing is medium (dual models), voice interaction is longest (three-model pipeline). Longer pipelines mean higher controllability and higher latency. Trade-off for longer pipelines meaning higher controllability and higher latency: each segment can be independently optimized and replaced (swap in a better ASR), but the total latency of three chained segments is the sum of the three — real-time voice scenarios must compress each segment latency.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === C7 多模态模型实战 ===
-# 场景：图文音怎么进模型——模态接入与实战选型
-
-# 1) 图像怎么进模型：视觉编码器（模拟）
-print("=== 图像进模型：视觉编码器 ===")
-# 模拟：图像切块 → 每块变 token → 投影进嵌入空间
-image = "8x8 图像"
-patch_size = 4
-patches = (8 // patch_size) ** 2  # 16 块
-token_dim = 6
-print(f"  {image} 按 {patch_size}x{patch_size} 切块 → {patches} 个图块")
-print(f"  每块过视觉编码器 → 1 个视觉 token（{token_dim} 维）")
-print(f"  视觉 token 投影进文本嵌入空间 → 与文本 token 一起进模型")
-print(f"  一张图 = {patches} 个 token（高清图上千 token）")
-print("  要点：图像 = 图块 token 序列——分辨率越高 token 越多越贵")
-
-# 2) 高清图像的 token 账（模拟）
-print("\n=== 高清图像的 token 账 ===")
-resolutions = [(224, 224), (448, 448), (1024, 1024)]
-for w, h in resolutions:
-    n_patches = (w // 14) * (h // 14)  # 以 14x14 块为例
-    print(f"  {w}x{h} 图像（14 块）→ {n_patches} 个视觉 token")
-ratio = (1024 // 14) ** 2 / (224 // 14) ** 2
-print(f"  要点：token 数随分辨率平方增长——1024 图约是 224 图的 {ratio:.0f} 倍 token")
-
-# 3) 音频怎么进模型（模拟）
-print("\n=== 音频进模型 ===")
-audio_steps = [
-    "① 音频切帧（如每 20ms 一帧）",
-    "② 每帧提特征（梅尔频谱）",
-    "③ 特征序列过编码器 → 音频 token",
-    "④ 音频 token 与文本 token 同空间处理",
-]
-for s in audio_steps:
-    print(f"  {s}")
-print("  要点：音频 = 帧序列 token——与图像同构：切块/切帧 → token 化")
-
-# 4) 多模态实战选型（模拟）
-print("\n=== 多模态实战选型 ===")
-scenarios = [
-    ("看图问答", "VLM（视觉语言模型）", "截图/文档图直接问"),
-    ("文档解析", "VLM + OCR", "表格/发票/合同提取"),
-    ("语音交互", "ASR + LLM + TTS 串联", "语音转文字再回答"),
-    ("视频理解", "抽帧 + VLM", "关键帧分析代替全视频"),
-]
-for scene, solution, note in scenarios:
-    print(f"  [{scene}] {solution}——{note}")
-print("  要点：按场景选方案——不是所有多模态都要端到端大模型")
-
-# 5) 多模态实战清单（模拟）
-print("\n=== 多模态实战清单 ===")
-checks = [
-    "① 模态确认：要处理什么模态（图/音/视频/文档）",
-    "② token 预算：高清图/长音频的 token 量与成本",
-    "③ 方案选择：端到端 VLM 还是管线串联（ASR+LLM）",
-    "④ 质量验证：多模态输出的准确率评测（别只看文本指标）",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 图像进模型：视觉编码器 ===
-  8x8 图像 按 4x4 切块 → 4 个图块
-  每块过视觉编码器 → 1 个视觉 token（6 维）
-  视觉 token 投影进文本嵌入空间 → 与文本 token 一起进模型
-  一张图 = 4 个 token（高清图上千 token）
-  要点：图像 = 图块 token 序列——分辨率越高 token 越多越贵
-
-=== 高清图像的 token 账 ===
-  224x224 图像（14 块）→ 256 个视觉 token
-  448x448 图像（14 块）→ 1024 个视觉 token
-  1024x1024 图像（14 块）→ 5329 个视觉 token
-  要点：token 数随分辨率平方增长——1024 图约是 224 图的 21 倍 token
-
-=== 音频进模型 ===
-  ① 音频切帧（如每 20ms 一帧）
-  ② 每帧提特征（梅尔频谱）
-  ③ 特征序列过编码器 → 音频 token
-  ④ 音频 token 与文本 token 同空间处理
-  要点：音频 = 帧序列 token——与图像同构：切块/切帧 → token 化
-
-=== 多模态实战选型 ===
-  [看图问答] VLM（视觉语言模型）——截图/文档图直接问
-  [文档解析] VLM + OCR——表格/发票/合同提取
-  [语音交互] ASR + LLM + TTS 串联——语音转文字再回答
-  [视频理解] 抽帧 + VLM——关键帧分析代替全视频
-  要点：按场景选方案——不是所有多模态都要端到端大模型
-
-=== 多模态实战清单 ===
-  ① 模态确认：要处理什么模态（图/音/视频/文档）
-  ② token 预算：高清图/长音频的 token 量与成本
-  ③ 方案选择：端到端 VLM 还是管线串联（ASR+LLM）
-  ④ 质量验证：多模态输出的准确率评测（别只看文本指标）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/multimodal-models-in-practice/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: patching 4 tokens, three tiers 256/1024/5329, four audio steps, four selection scenarios</p><code>Hands-on demo: patching, token account, audio tokenization — modalities unified by tokenization</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -348,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Voice interaction must wait for end-to-end speech large models.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No need. The ASR plus LLM plus TTS pipeline works today: speech to text, model answers, text to speech — each segment picks the best tool; the experience does not lose to end-to-end and is more controllable (each segment independently optimizable).</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>token 化统一语言：图像切块（14×14）变视觉 token、音频切帧变音频 token、视频抽帧变关键帧 token——一切模态进同一嵌入空间。</li><li>token 账：token 数随分辨率平方增长（224 图 256、1024 图 5329，约 21 倍）——按需选分辨率、关键区域放大省成本。</li><li>实战选型：看图问答 VLM、文档解析 VLM+OCR、语音交互管线串联、视频理解抽帧分析——按场景配方案，端到端不是唯一解。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know modality access: images are patched into visual tokens, audio is framed into audio tokens — tokenization is the unified language of multimodal.</li><li>Calculate token accounts: token count grows with the square of resolution (a 1024 image is about 21 times a 224 image) — token costs of high-resolution images must be budgeted.</li><li>Choose in practice: image Q&amp;A uses VLM, document parsing VLM plus OCR, voice interaction pipeline chaining, video understanding frame sampling — choose solutions by scenario.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/">Term: Multimodal</a></li><li><a href="https://learn.specul.com/en/term/%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">Term: Vision-language model</a></li><li><a href="https://learn.specul.com/en/term/Token/">Term: Token</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB/">Term: Speech recognition</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2010.11929" rel="noopener">An Image is Worth 16x16 Words</a><small>arXiv:2010.11929 · Paper</small></li><li><a href="https://arxiv.org/abs/2304.08485" rel="noopener">Visual Instruction Tuning</a><small>arXiv:2304.08485 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/tracking-the-frontier/"><span>← Previous lesson</span><b>追前沿：发布与 benchmark 更新</b></a>
-<a class="next" href="/en/course/reproducing-a-result-model-line/"><span>Next lesson →</span><b>复现一个结果：看懂变成做到</b></a>
+<a href="/en/course/tracking-the-frontier/"><span>← Previous lesson</span><b>Tracking the frontier: releases and benchmark updates</b></a>
+<a class="next" href="/en/course/reproducing-a-result-model-line/"><span>Next lesson →</span><b>Reproducing a result: from understanding to doing</b></a>
 </div>
 </article>
 <aside class="rail">

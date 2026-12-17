@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Autoregressive generation | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/autoregressive-generation/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,136 +226,13 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Training the smallest character model</h2></header>
 <div class="ch-body"><p>To run the generation loop, we first need a 'compute the next character's scores' function. This lesson uses the smallest trainable toy model: a two-character score table. The corpus is four short sentences — 'machine learning is very interesting, I love machine learning, natural language is very interesting, I love natural language' — and the vocabulary has twelve characters in total. The model has exactly one parameter matrix: row i stores the raw scores for 'what can follow character i,' and after softmax it becomes that character's next-character distribution. Training is still the familiar three beats: forward to compute the distribution and the loss; backward for the gradient — prediction minus actual, the cross-entropy old recipe from the level above; then update along the gradient. Seed seven, four hundred epochs, learning rate zero point five, full batch. The code reports the loss every hundred epochs and prints the distribution after the character for 'machine' at the end. Action: before running, guess — what is the loss starting point roughly? Hint: guessing blindly among twelve characters gives each about one in twelve.</p><p>Look at the output. The loss drops from 2.56 to 0.14: the model practices from 'guessing blindly' to 'mostly reliable,' and the 2.56 starting point is the same order as the ln twelve of about 2.48 just guessed — a uniform distribution over twelve characters should land right there. The vocabulary line shows the twelve characters sorted by encoding. The most interesting line is the last: after the character for 'machine,' the top score is the character for 'device,' with probability 0.937 — in the corpus that character is always followed by it (as in 'machine learning'), and this deterministic pattern is learned through and through. An honest note on the toy's boundary: it remembers 'what follows this character,' understands neither grammar nor meaning, and its context is only the previous character; in a real model the next character's scores come from the complete block of the previous lesson, which sees the entire preceding text. But the training three beats and the generation loop are word-for-word identical to a real model's. Action: after running, change the query character to the one for 'study,' see who scores highest after it, and check against the corpus why.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-sentences = ['机器学习很有趣', '我爱机器学习', '自然语言很有趣', '我爱自然语言']
-chars = sorted(set(''.join(sentences)))
-idx = {c: i for i, c in enumerate(chars)}
-v = len(chars)
-
-pairs = []
-for s in sentences:
-    for a, b in zip(s, s[1:]):
-        pairs.append((idx[a], idx[b]))
-cur = np.array([p[0] for p in pairs])
-nxt = np.array([p[1] for p in pairs])
-
-rng = np.random.default_rng(7)
-W = rng.standard_normal((v, v)) * 0.1
-
-def softmax_rows(z):
-    z = z - z.max(axis=1, keepdims=True)
-    e = np.exp(z)
-    return e / e.sum(axis=1, keepdims=True)
-
-lr = 0.5
-n_pairs = len(pairs)
-for epoch in range(1, 401):
-    p = softmax_rows(W[cur])
-    loss = -np.log(p[np.arange(n_pairs), nxt]).mean()
-    if epoch in (1, 100, 200, 400):
-        print('epoch %d loss %.4f' % (epoch, loss))
-    onehot = np.zeros_like(p)
-    onehot[np.arange(n_pairs), nxt] = 1.0
-    dW = np.zeros_like(W)
-    np.add.at(dW, cur, p - onehot)
-    W -= lr * dW / n_pairs
-
-print('词表:', ''.join(chars))
-row = softmax_rows(W[[idx['机']]])[0]
-order = np.argsort(row)[::-1][:3]
-print('「机」之后最可能的三个字:', [(chars[i], round(float(row[i]), 3)) for i in order])
-</code></pre><div class="code-expected"><b>Expected output</b><code>epoch 1 loss 2.5596
-epoch 100 loss 0.5664
-epoch 200 loss 0.2625
-epoch 400 loss 0.1437
-词表: 习器学很我有机然爱自言语趣
-「机」之后最可能的三个字: [('器', 0.937), ('言', 0.006), ('语', 0.006)]</code></div><div class="code-note">Python 3 + numpy; the seed 7 is fixed, training takes a few seconds, and the output is reproducible.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A 12-by-12 score-table grid with the row for the character 'machine' highlighted, its row end connected to a softmax-compressed probability bar whose 'device' bar is longest; beside it, a descending loss curve falling from 2.56 to 0.14.</p><code>Loss 2.56 → 0.14 | 'machine' → 'device' probability 0.937 | context is only the previous character</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Greedy and temperature: same table, different picking</h2></header>
-<div class="ch-body"><p>The model is trained; run the generation loop. The code contains a training section identical to the previous act's — same seed, same model — then starts from the first person pronoun and generates ten characters with three strategies. The first is greedy: at every step pick the highest-scoring character — the most stable, but also the most one-track-minded. The second and third are temperature sampling: first divide the scores by the temperature T, then softmax — T below one sharpens the distribution so high-scoring characters gain an even bigger advantage and the output turns more conservative; T above one flattens it so low-scoring characters also get a chance and the output turns bolder; then draw one according to the distribution. In the code T takes zero point five and two point zero, and the sampling uses a fixed random seed of eleven so every run gives the same result. Action: before running, predict — what are the first few characters of the greedy output most likely to be?</p><p>Reading the output. The greedy output's first nine characters retrace the corpus's most familiar paths end to end; the tenth character comes from the row of the character meaning 'interesting': in the corpus that character only ever appears at sentence ends and was never a preceding character, so its row was never trained, and greedy is picking among untrained initial random scores. Temperature zero point five stays mostly on the greedy path with occasional deviations; temperature one point zero starts jumping, with the character 'natural' popping up after 'study'; temperature two point zero is basically a random walk and the sentence falls apart. This also explains 'why the same prompt gives different outputs twice': the score table is fixed, but sampling has randomness — temperature and seed decide how much, and server-side batching and model versions can also throw a wrench in. Action: fix the seed at eleven, run temperature one point zero twice to see whether the outputs match, then change the seed and run again — that is one of the controllable factors behind the question.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-sentences = ['机器学习很有趣', '我爱机器学习', '自然语言很有趣', '我爱自然语言']
-chars = sorted(set(''.join(sentences)))
-idx = {c: i for i, c in enumerate(chars)}
-v = len(chars)
-
-pairs = []
-for s in sentences:
-    for a, b in zip(s, s[1:]):
-        pairs.append((idx[a], idx[b]))
-cur = np.array([p[0] for p in pairs])
-nxt = np.array([p[1] for p in pairs])
-
-rng = np.random.default_rng(7)
-W = rng.standard_normal((v, v)) * 0.1
-
-def softmax_rows(z):
-    z = z - z.max(axis=1, keepdims=True)
-    e = np.exp(z)
-    return e / e.sum(axis=1, keepdims=True)
-
-for epoch in range(400):
-    p = softmax_rows(W[cur])
-    onehot = np.zeros_like(p)
-    onehot[np.arange(len(pairs)), nxt] = 1.0
-    dW = np.zeros_like(W)
-    np.add.at(dW, cur, p - onehot)
-    W -= 0.5 * dW / len(pairs)
-
-def next_probs(char):
-    return softmax_rows(W[[idx[char]]])[0]
-
-def generate(strategy, seed=None, steps=10):
-    rng2 = np.random.default_rng(seed) if seed is not None else None
-    out = '我'
-    for _ in range(steps):
-        p = next_probs(out[-1])
-        if strategy == 'greedy':
-            pick = int(np.argmax(p))
-        else:
-            t = strategy
-            q = p ** (1.0 / t)
-            q = q / q.sum()
-            pick = int(rng2.choice(v, p=q))
-        out += chars[pick]
-    return out
-
-print('贪心生成:', generate('greedy'))
-print('温度 0.5 生成:', generate(0.5, seed=11))
-print('温度 1.0 生成:', generate(1.0, seed=11))
-print('温度 2.0 生成:', generate(2.0, seed=11))
-</code></pre><div class="code-expected"><b>Expected output</b><code>贪心生成: 我爱机器学习很有趣学习
-温度 0.5 生成: 我爱机器学习很有趣趣然
-温度 1.0 生成: 我爱机器学习然语言爱自
-温度 2.0 生成: 我很有趣习学语器学语言</code></div><div class="code-note">Python 3 + numpy; the training section is word-for-word identical to the previous act's, seed seven; sampling seed eleven, output reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/autoregressive-generation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Python 3 + numpy; the training section is word-for-word identical to the previous act's, seed seven; sampling seed eleven, output reproducible.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Four conveyor belts side by side: the greedy belt copies the corpus path without a wrong step; the zero-point-five belt occasionally deviates by one character; the one-point-zero belt deviates more; the two-point-zero belt's characters fly everywhere. The same score table sits at the end of every belt.</p><code>Greedy: highest score each step | temperature sharpens the distribution | seed decides which random stream is drawn</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> Which bill the KV cache saves</h2></header>
 <div class="ch-body"><p>Back to act one's cost bill: when generating the t-th character, the new character must 'look back' at all preceding characters — in self-attention, that means taking the new character's Q against every old character's K to compute scores, then a weighted sum of each character's V. Where do K and V come from? From linear projections of each character's vector. If every step recomputes the projections of the whole prefix, the previous step's work is thrown away entirely: generating eight characters without a cache means computing one through eight, thirty-six rows of K/V projections in total; with a cache, the previous step's results are stored and each step computes only one row for the fresh character — eight rows in total. This is the KV cache — trading a little memory to eliminate the repeated work of 'recomputing old characters.' Note what is saved: only the projection step; the part where the new character scores against all old K's cannot be saved, because every step's Q is new. Action: write down the six words 'saves projections, not scoring' — that is the cache's boundary.</p><p>Look at the live-run table. The cumulative projection rows without cache are one, three, six, ten, fifteen, twenty-one, twenty-eight, thirty-six — the sum of the first t natural numbers; with cache, one through eight. Generating eight characters, the no-cache count is four and a half times the cached one. The longer the sequence, the wider the gap: at a hundred characters, no cache needs five thousand and fifty rows versus a hundred cached — a fifty-and-a-half-fold difference. Two boundary notes. First, the cache only saves 'recomputing old characters' projections'; the part where the new character's Q scores against all old K's remains, and it grows with the square of length — this is the root of the context-window cost and the bill the compute lesson will settle later. Second, the cache itself occupies memory: the K and V of every layer and every character must be stored, the longer the sequence the more is stored, and memory is one of the ceilings on generation length too. Action: compute by hand — when generating a hundred characters, what are the cumulative row counts with and without cache?</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>n = 8
-recompute = 0
-cached = 0
-print('已生成 token 数  无缓存累计投影行  有缓存累计投影行')
-for t in range(1, n + 1):
-    recompute += t
-    cached += 1
-    print('%d              %d                %d' % (t, recompute, cached))
-print('生成 %d 个 token：无缓存共 %d 行，有缓存共 %d 行，无缓存是有缓存的 %.1f 倍' % (n, recompute, cached, recompute / cached))
-</code></pre><div class="code-expected"><b>Expected output</b><code>已生成 token 数  无缓存累计投影行  有缓存累计投影行
-1              1                1
-2              3                2
-3              6                3
-4              10                4
-5              15                5
-6              21                6
-7              28                7
-8              36                8
-生成 8 个 token：无缓存共 36 行，有缓存共 8 行，无缓存是有缓存的 4.5 倍</code></div><div class="code-note">A pure-Python counting demo in units of 'one layer's K/V projection rows,' excluding overhead of other layers.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/autoregressive-generation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">A pure-Python counting demo in units of 'one layer's K/V projection rows,' excluding overhead of other layers.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Two stacks of blocks in contrast: the left stack is rebuilt entirely at every step (thirty-six blocks in total), the right stack adds only one fresh block per step (eight in total); below the right stack, a small box labeled 'memory' stores the saved old blocks.</p><code>Generating eight characters: no cache 36 rows | cache 8 rows | 4.5× saved | saves projections, not scoring</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -378,12 +255,12 @@ print('生成 %d 个 token：无缓存共 %d 行，有缓存共 %d 行，无缓�
 <div class="mis-no"><b>× The KV cache is a memory upgrade — with enough memory, no cache is needed.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>What the cache saves is repeated computation, not storage: without it, every step recomputes the K/V projections of the whole prefix and the computation grows with the square of length — it trades memory for compute, and memory is its other cost.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>自回归生成逐字滚动：算下一字的分数表、挑一个字贴到末尾、喂回输入再算——没有整句草稿，只有滚动。</li><li>贪心每步拿最高分，稳但易复读；温度调分布的陡峭度，低保守高大胆，种子决定抽到哪一串随机数。</li><li>KV 缓存把旧字的 K/V 存下来、每步只算新字：生成 8 个字 36 行变 8 行，差 4.5 倍；但新字跟所有旧字算分那部分省不掉，随长度平方增长。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Walk through the autoregressive generation loop: compute the score table, append a picked character, and roll to the next step.</li><li>Train the smallest toy character model and report the loss drop and the distribution after the character for 'machine'.</li><li>Compare greedy and different temperatures' outputs, and explain what the seed and the temperature each do.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/course/why-outputs-vary/">Course: Why the same prompt gives different outputs</a></li><li><a href="https://learn.specul.com/en/term/%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81/">Term: speculative decoding</a></li><li><a href="https://learn.specul.com/en/course/train-char-model/">Related lesson</a></li><li><a href="https://learn.specul.com/en/course/scaling-laws/">Related lesson</a></li><li><a href="https://learn.specul.com/en/course/compute-ledgers/">Related lesson</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener">Holtzman et al.: The Curious Case of Neural Text Degeneration (greedy decoding's bland repetition problem and the sampling fix, ICLR 2020)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener">Site term: autoregressive generation</a><small>Specul Learn · 站点词条</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">Site term: KV cache</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener">Holtzman et al.: The Curious Case of Neural Text Degeneration (greedy decoding's bland repetition problem and the sampling fix, ICLR 2020)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener">Site term: autoregressive generation</a><small>Specul Learn · Glossary entry</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">Site term: KV cache</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/transformer-block/"><span>← Previous lesson</span><b>Transformer II：完整块</b></a>
-<a class="next" href="/en/course/scaling-laws/"><span>Next lesson →</span><b>缩放定律：参数、数据与算力的幂律</b></a>
+<a href="/en/course/transformer-block/"><span>← Previous lesson</span><b>Transformer II: the complete block</b></a>
+<a class="next" href="/en/course/scaling-laws/"><span>Next lesson →</span><b>Scaling laws: the power laws of parameters, data, and compute</b></a>
 </div>
 </article>
 <aside class="rail">

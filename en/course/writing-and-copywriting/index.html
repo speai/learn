@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Writing and copywriting: from draft to final | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/writing-and-copywriting/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,74 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: three-iteration demo</h2></header>
 <div class="ch-body"><p>Now let us see three iterations hands-on. We simulate a product copy: round 1 AI draft (templated clichés), round 2 add specific information (12-hour battery/40% improvement/100 languages), round 3 adjust tone to finalize (targeting users, colloquial). See what changed in each round and why. On the three iterations of the demo: each round changes one type of thing — round 1 sets the tone (AI), round 2 adds information (data), round 3 adjusts tone (users). One type per round, not mixed — mixing means not knowing which round took effect. On the demo: after round 2 adds data, the copy grows from 20 to 35 characters — specific information makes the copy longer but more substantial. In real writing, adding information is often done together with deleting fluff: add specifics, delete clichés; length stays, quality rises.</p><p>Run the code and look at the results: round 1 draft This product uses advanced technology, has many advantages, and is your best choice — all clichés; round 2 adds data Battery life 12 hours, 40% improvement over the last generation; supports real-time translation in 100 languages — numbers and scenarios; round 3 adjusts tone A whole business trip without a power bank — 12-hour battery, 40% longer than the last generation. Speak 100 languages abroad, real-time translation without awkward silence — targeting users, colloquial. The action for this segment: run the code once, then walk your own product copy through the three rounds. The connection with the L5-16 reproduction: the finalized draft must be able to reproduce why it was written this way — the reasons for each round of changes must be recorded (why add 12 hours, why adjust colloquial). Writing must also be traceable. This echoes the L2-17 information theory: clichés have low information (predictable templates), specific information has high information (unexpected). Writing pursues high information: every word brings new information.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === A1 写作与文案：从草稿到定稿 ===
-
-# 场景：用 AI 写文案的完整流程：草稿 → 修改 → 定稿
-# 玩具：模拟一段产品文案的三轮迭代
-
-# 第 1 轮：AI 初稿（可能太模板化）
-draft_v1 = "本产品采用先进技术，具有众多优点，是您不二选择。"
-print("=== 第 1 轮：AI 初稿 ===")
-print(f"  {draft_v1}")
-print(f"  问题：模板化（先进技术/众多优点/不二选择都是套话）")
-
-# 第 2 轮：加具体信息（数据、场景、对比）
-draft_v2 = "本产品续航 12 小时，比上一代提升 40%；支持 100 种语言实时翻译。"
-print(f"\n=== 第 2 轮：加具体信息 ===")
-print(f"  {draft_v2}")
-print(f"  改进：有数字（12 小时/40%/100 种）、有场景（实时翻译）")
-
-# 第 3 轮：调语气（面向用户、口语化）
-final = "出差一整天不用带充电宝——12 小时续航，比上一代多撑 40%。出国讲 100 种语言，实时翻译不冷场。"
-print(f"\n=== 第 3 轮：调语气定稿 ===")
-print(f"  {final}")
-print(f"  改进：面向用户（不用带充电宝）、口语化（不冷场）")
-
-# 写作流程要点
-print("\n=== AI 写作流程要点 ===")
-points = [
-    "AI 出草稿：快速生成初稿，省起笔时间",
-    "人改内容：加具体信息（数字/场景/对比）——AI 不知道你的具体数据",
-    "人调语气：面向目标用户，口语化、有温度",
-    "人核事实：AI 可能编数据，要核对",
-]
-for p in points:
-    print(f"  - {p}")
-
-# 常见误区
-print("\n=== 常见误区 ===")
-mistakes = [
-    "直接发 AI 初稿——模板化一眼假",
-    "让 AI 编数据——数字会错",
-    "全篇 AI 味——没有个人风格",
-]
-for m in mistakes:
-    print(f"  - {m}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 第 1 轮：AI 初稿 ===
-  本产品采用先进技术，具有众多优点，是您不二选择。
-  问题：模板化（先进技术/众多优点/不二选择都是套话）
-
-=== 第 2 轮：加具体信息 ===
-  本产品续航 12 小时，比上一代提升 40%；支持 100 种语言实时翻译。
-  改进：有数字（12 小时/40%/100 种）、有场景（实时翻译）
-
-=== 第 3 轮：调语气定稿 ===
-  出差一整天不用带充电宝——12 小时续航，比上一代多撑 40%。出国讲 100 种语言，实时翻译不冷场。
-  改进：面向用户（不用带充电宝）、口语化（不冷场）
-
-=== AI 写作流程要点 ===
-  - AI 出草稿：快速生成初稿，省起笔时间
-  - 人改内容：加具体信息（数字/场景/对比）——AI 不知道你的具体数据
-  - 人调语气：面向目标用户，口语化、有温度
-  - 人核事实：AI 可能编数据，要核对
-
-=== 常见误区 ===
-  - 直接发 AI 初稿——模板化一眼假
-  - 让 AI 编数据——数字会错
-  - 全篇 AI 味——没有个人风格</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/writing-and-copywriting/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>An iteration diagram: draft (clichés) → add data (12 hours/40%/100 languages) → adjust tone (no awkward silence)</p><code>Three iterations: templated draft → add specific information → adjust tone to finalize</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -326,12 +259,12 @@ for m in mistakes:
 <div class="mis-no"><b>× AI writing means letting AI write everything.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. AI is a drafter, not an author — in the four-step process, humans are responsible for improving content, adjusting tone, and checking facts. Writing everything = templated + fabricated data + no style, three pitfalls.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>AI 写作四步流程：AI 出草稿、人改内容、人调语气、人核事实——四步定稿。</li><li>改内容是核心：AI 不知道你的具体数据——数字、场景、对比要人加。</li><li>避三误区：不直接发初稿（模板化）、不让 AI 编数据（幻觉）、不全篇 AI 味（无风格）。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Walk through the AI writing process: AI produces the draft, humans improve content, humans adjust tone, humans check facts — four steps to finalize.</li><li>State the boundaries of AI writing: AI does not know your specific data, AI fabricates numbers, all-AI flavor has no personal style.</li><li>Avoid common mistakes: sending the draft directly (templated), letting AI fabricate data (wrong numbers), all-AI flavor (no style).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/">Term: Temperature</a></li><li><a href="https://learn.specul.com/en/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/">Term: Prompt</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li><li><a href="https://learn.specul.com/en/term/%E6%80%9D%E7%BB%B4%E9%93%BE/">Term: Chain of thought</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/prompt-engineering" rel="noopener">OpenAI prompt engineering guide</a><small>OpenAI · Official docs</small></li><li><a href="https://www.gutenberg.org/ebooks/3016" rel="noopener">The Elements of Style</a><small>Strunk &amp; White · 教科书级共识</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/prompt-engineering" rel="noopener">OpenAI prompt engineering guide</a><small>OpenAI · Official docs</small></li><li><a href="https://www.gutenberg.org/ebooks/3016" rel="noopener">The Elements of Style</a><small>Strunk &amp; White · Textbook consensus</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/risk-checklist-and-exit-mechanisms/"><span>← Previous lesson</span><b>风险清单与退出机制：上之前先想好怎么下</b></a>
-<a class="next" href="/en/course/office-trio/"><span>Next lesson →</span><b>办公三件套：文档、表格、邮件自动化</b></a>
+<a href="/en/course/risk-checklist-and-exit-mechanisms/"><span>← Previous lesson</span><b>Risk checklist and exit mechanisms: think ahead about how to get down</b></a>
+<a class="next" href="/en/course/office-trio/"><span>Next lesson →</span><b>Office trio: document, spreadsheet, and email automation</b></a>
 </div>
 </article>
 <aside class="rail">

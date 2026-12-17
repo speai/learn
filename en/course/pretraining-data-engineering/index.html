@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Pretraining: data engineering | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/pretraining-data-engineering/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -241,120 +241,7 @@
 <section class="chapter" id="s4">
 <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚡</span> Hands-on: run the mini pipeline</h2></header>
 <div class="ch-body"><p>The code below is the complete mini pipeline. Pure Python, no third-party dependencies — save it and run. The output is a funnel: twelve raw documents, twelve after cleaning, ten after the language-and-length filter, nine after the spam filter, seven after exact deduplication, six after near-duplicate deduplication — six documents totaling 188 characters. Every dropped line carries its reason: too-short fragment, language mismatch, character spam, duplicate, similar to an existing document. When reading the output, check two things: whether the count at each stage matches your expectation, and whether each dropped sample really deserves to be dropped. When the two disagree, either the threshold or the data is at fault. That is the daily reality of data engineering: not writing complex algorithms, but constantly reconciling the funnel's numbers.</p><p>Do not underestimate this twelve-document funnel: it is the skeleton of a real data factory. At billion-document scale the four steps stay the same; only the implementations change: hashes move to distributed storage and compute, similarity comparison is replaced by approximate methods like MinHash, a model-scoring layer sits on top of the rules, and the single-machine script becomes a batch pipeline running for days. When large labs publish corpus technical reports, zoom in and it is the same funnel diagram: raw crawl volume, after cleaning, after filtering, after deduplication, ending with the final training total. When reading such reports, find the funnel first, then study the shrinkage ratio at each stage — that ratio is the data team's real craft. Your action here: change one threshold in the script, for example the near-duplicate 0.8 to 0.6, run it again, watch how the funnel numbers change, and explain why.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># l401_pipeline.py —— 迷你预训练数据管线：清洗、过滤、去重
-import hashlib
-
-raw_docs = [
-    '机器学习让计算机从数据中学习规律，而不是靠人手写规则。',
-    '梯度下降是训练神经网络最常用的优化方法，它沿着损失下降最快的方向更新参数。',
-    '注意力机制让模型在处理每个词时，都能关注到句子里的其他位置。',
-    '分词器把文本切成模型认识的单元，词表大小影响嵌入层规模。',
-    '机器学习让计算机从数据中学习规律，而不是靠人手写规则。',
-    '机器学习让计算机从数据中学习规律，而不是靠人手写规则！',
-    '总之',
-    '###%%%&amp;&amp;&amp;***!!!???@@@',
-    '首页 上一页 下一页 尾页 版权所有 备案号 联系我们 关于我们 网站地图',
-    '首页 上一页 下一页 尾页 版权所有 备案号 联系我们 关于我们 网站地图 ',
-    '啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊',
-    '&lt;p&gt;预训练之后的模型，还需要用指令数据做微调，才能听懂人的话。&lt;/p&gt;',
-]
-
-def clean(t):
-    t = t.replace('&lt;p&gt;', '').replace('&lt;/p&gt;', '')
-    return ' '.join(t.split())
-
-def language_ok(t):
-    body = t.replace(' ', '')
-    if len(body) &lt; 10:
-        return False, '过短碎片'
-    cjk = sum(1 for ch in body if '\u4e00' &lt;= ch &lt;= '\u9fff')
-    if cjk / len(body) &lt; 0.3:
-        return False, '语言不符'
-    return True, ''
-
-def spam_ok(t):
-    body = t.replace(' ', '')
-    if not body:
-        return False, '空文档'
-    top = max(body.count(ch) for ch in set(body))
-    if top / len(body) &gt; 0.5:
-        return False, '字符刷屏'
-    return True, ''
-
-def bigrams(t):
-    body = t.replace(' ', '')
-    return {body[i:i + 2] for i in range(len(body) - 1)}
-
-def jaccard(a, b):
-    if not a or not b:
-        return 0.0
-    return len(a &amp; b) / len(a | b)
-
-stage = list(raw_docs)
-print('原始语料', len(stage), '篇')
-
-stage = [clean(t) for t in stage]
-print('清洗（去标签、归一空白）后:', len(stage), '篇')
-
-kept = []
-for t in stage:
-    ok, why = language_ok(t)
-    if ok:
-        kept.append(t)
-    else:
-        print('语言长度过滤丢弃:', t[:10], '原因:', why)
-stage = kept
-print('语言长度过滤后:', len(stage), '篇')
-
-kept = []
-for t in stage:
-    ok, why = spam_ok(t)
-    if ok:
-        kept.append(t)
-    else:
-        print('刷屏过滤丢弃:', t[:10], '原因:', why)
-stage = kept
-print('刷屏过滤后:', len(stage), '篇')
-
-seen, kept = set(), []
-for t in stage:
-    h = hashlib.sha1(t.encode('utf-8')).hexdigest()
-    if h in seen:
-        print('精确去重丢弃重复:', t[:10])
-        continue
-    seen.add(h)
-    kept.append(t)
-stage = kept
-print('精确去重后:', len(stage), '篇')
-
-kept, grams = [], []
-for t in stage:
-    g = bigrams(t)
-    hit = None
-    for prev, pg in zip(kept, grams):
-        if jaccard(g, pg) &gt;= 0.8:
-            hit = prev
-            break
-    if hit is not None:
-        print('近似去重丢弃（与已有文档相似）:', t[:10])
-        continue
-    kept.append(t)
-    grams.append(g)
-stage = kept
-print('近似去重后:', len(stage), '篇')
-print('最终语料', len(stage), '篇，共', sum(len(t) for t in stage), '字')</code></pre><div class="code-expected"><b>Expected output</b><code>原始语料 12 篇
-清洗（去标签、归一空白）后: 12 篇
-语言长度过滤丢弃: 总之 原因: 过短碎片
-语言长度过滤丢弃: ###%%%&amp;&amp;&amp;* 原因: 语言不符
-语言长度过滤后: 10 篇
-刷屏过滤丢弃: 啊啊啊啊啊啊啊啊啊啊 原因: 字符刷屏
-刷屏过滤后: 9 篇
-精确去重丢弃重复: 机器学习让计算机从数
-精确去重丢弃重复: 首页 上一页 下一页
-精确去重后: 7 篇
-近似去重丢弃（与已有文档相似）: 机器学习让计算机从数
-近似去重后: 6 篇
-最终语料 6 篇，共 188 字</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/pretraining-data-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A vertical funnel: twelve documents enter at the top, six refined ones exit at the bottom, drop reasons annotated at each layer</p><code>12 → 12 → 10 → 9 → 7 → 6; final six documents, 188 characters</code></div>
 </section>
 <section class="chapter" id="s5">
@@ -372,12 +259,12 @@ print('最终语料', len(stage), '篇，共', sum(len(t) for t in stage), '字'
 <div class="mis-no"><b>× Deduplication means finding two exactly identical texts.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Exact copies are only the tip of the iceberg; variants with changed punctuation or word order are the bulk. Real pipelines layer hash-based exact dedup with similarity-based near-duplicate dedup.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>预训练数据管线有四道关卡：清洗去噪、过滤拦低质、去重删复制、溯源记全程。</li><li>本课的迷你管线把十二篇文档削到六篇，每一次丢弃都有原因，这套漏斗思维在十亿篇规模下依然成立。</li><li>数据质量决定模型上限：重复教模型死记硬背，样板文字教它胡说八道。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the four gates of a pretraining data pipeline: cleaning, filtering, deduplication, provenance.</li><li>Run the mini pipeline and explain why each document was dropped at which gate.</li><li>Tell exact deduplication apart from near-duplicate deduplication, including the limits of each.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%A2%84%E8%AE%AD%E7%BB%83/">Term: Pretraining</a></li><li><a href="https://arxiv.org/abs/2107.06499">Paper: Deduplicating Training Data Makes Language Models Better</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://commoncrawl.org/the-data/" rel="noopener">Common Crawl data (official site)</a><small>Common Crawl · Official docs</small></li><li><a href="https://arxiv.org/abs/2005.14165" rel="noopener">Language Models are Few-Shot Learners (GPT-3 paper, corpus in §2.2)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2107.06499" rel="noopener">Deduplicating Training Data Makes Language Models Better (Lee et al.)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/cost-and-latency/"><span>← Previous lesson</span><b>跑起来以后看成本与延迟</b></a>
-<a class="next" href="/en/course/tokenizer-design/"><span>Next lesson →</span><b>Tokenizer 设计：BPE 动手实现</b></a>
+<a href="/en/course/cost-and-latency/"><span>← Previous lesson</span><b>Cost and latency once it runs</b></a>
+<a class="next" href="/en/course/tokenizer-design/"><span>Next lesson →</span><b>Tokenizer design: implementing BPE by hand</b></a>
 </div>
 </article>
 <aside class="rail">

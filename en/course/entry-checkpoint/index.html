@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Entry checkpoint: ten questions to sort out the basics |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/entry-checkpoint/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -258,13 +258,13 @@
 <div class="mis-no"><b>× A bigger window is always better and costs the same.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Longer inputs cost more computation and cache, and not every position is used equally well.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>机器学习 ⊃ 深度学习 ⊃ 大模型，三者不是并列。</li><li>长度与计费看 token；窗口变长，成本和延迟通常上升。</li><li>流畅不等于正确，同提示也不保证同输出。</li></ul></div>
-<h2 class="block-title">自测</h2><details class="quiz"><summary>1. 向外行解释：大模型是怎么「学会」的，为什么按 Token 计费</summary><p>训练用样本调整模型参数，推理时依据输入生成输出。Token 是处理文本的单位；服务商通常分别统计输入与输出的用量，具体收费规则看产品说明。</p><small>回看：Token</small></details><details class="quiz"><summary>2. 说清「AI 产品」和「AI 模型」的区别，各举一个例子</summary><p>模型是生成或处理内容的核心；产品还包括界面、检索、存储和权限。例如，一个聊天网站是产品，它接入的语言模型是其中一个部件。</p><small>回看：AI 产品 vs AI 模型</small></details><details class="quiz"><summary>3. 说出大模型至少一件明确做不到的事</summary><p>没有可靠资料或相应工具时，模型不能保证给出最新事实，也不能仅凭流畅的回答证明内容正确。可举一个需要核对原始出处的例子。</p><small>回看：能力边界</small></details><details class="quiz"><summary>4. 机器学习、深度学习、大模型三者是什么关系？</summary><p>机器学习是让模型从数据中找规律的总称；深度学习是用多层神经网络做这件事；大模型通常指参数规模很大、以 Transformer 为主的深度学习模型。大模型不是机器学习的全部，也不等于某个产品。</p><small>回看：机器学习</small></details><details class="quiz"><summary>5. 把上下文窗口从 8k 扩到 128k，为什么成本和延迟通常会上升？</summary><p>模型要处理更多 token，注意力和缓存的计算/存储随长度增长；服务端还要为更长请求预留显存与带宽。窗口变大只说明能放更多输入，不代表每个位置都同样被有效利用。</p><small>回看：上下文窗口</small></details><details class="quiz"><summary>6. 生成式 AI 与只做分类的模型，输出目标有什么根本不同？</summary><p>分类模型输出有限标签上的概率；生成式模型输出 token 序列的分布，需要逐词采样。后者能写新内容，也带来事实不一致和不可复现的风险。</p><small>回看：生成式 AI</small></details><details class="quiz"><summary>7. AI Agent 与聊天机器人最大的区别是什么？各举一个任务。</summary><p>聊天机器人主要生成回答；Agent 还会规划步骤、调用工具、读取结果并继续行动。比如问答是聊天；查库存、改工单、发邮件则是 Agent 任务。是否自主调用工具与承担副作用，是分界线。</p><small>回看：AI Agent 与聊天机器人的区别</small></details><details class="quiz"><summary>8. 为什么「回答很流畅」不能当作正确性的证据？</summary><p>流畅只说明语言模型在预测下一个 token 上表现好，不保证每个断言有来源。核对要回到原始资料，尤其是数字、日期、引文和承诺。</p><small>回看：能力边界</small></details><details class="quiz"><summary>9. 同一句提示，为什么两次输出可能不同？</summary><p>生成时通常按概率采样，温度、随机种子和服务端批处理都会影响结果；模型版本或上下文变化也会改变输出。需要可复现时，要固定设置并记录版本。</p><small>回看：生成式 AI</small></details><details class="quiz"><summary>10. 拿到一个 AI 产品页，先用哪三个问题判断它是否适合？</summary><p>一问任务与验收标准是否能被它覆盖；二问数据去哪里、是否留存或跨境；三问总成本、许可和退出方式。先答这三题，再看演示效果。</p><small>回看：AI 产品 vs AI 模型</small></details>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain to a newcomer how a large model learns and why billing counts tokens.</li><li>Tell apart model, product and capability boundary.</li><li>Find the concepts you are still shaky on and go back to the matching term pages.</li></ul></div>
+<h2 class="block-title">Self-check</h2><p>The self-check quiz for this lesson is available in the <a href="/course/entry-checkpoint/">Chinese reference edition</a>. Before moving on, you should be able to explain every point in “Three lines to keep” above in your own words.</p>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/path/quick-start/">Route: The Half-Hour Primer</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E5%90%91%20AI%20%E6%8F%90%E9%97%AE/">Guide: how to ask AI</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/path/quick-start/" rel="noopener">Internal route: Half-Hour Primer (questions and answers)</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/term/Token/" rel="noopener">Internal term: Token</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener">Internal term: capability boundary</a><small>学 AI · internal</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/path/quick-start/" rel="noopener">Internal route: Half-Hour Primer (questions and answers)</a><small>Learn AI · internal</small></li><li><a href="https://learn.specul.com/en/term/Token/" rel="noopener">Internal term: Token</a><small>Learn AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener">Internal term: capability boundary</a><small>Learn AI · internal</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/clear-prompts/"><span>← Previous lesson</span><b>提示词怎么把话说清楚</b></a>
-<a class="next" href="/en/course/confident-errors/"><span>Next lesson →</span><b>它为什么会一本正经地错</b></a>
+<a href="/en/course/clear-prompts/"><span>← Previous lesson</span><b>How to phrase a prompt clearly</b></a>
+<a class="next" href="/en/course/confident-errors/"><span>Next lesson →</span><b>Why it can sound right while being wrong</b></a>
 </div>
 </article>
 <aside class="rail">

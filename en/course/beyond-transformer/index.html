@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Beyond Transformer: state space models and hybrid…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/beyond-transformer/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,59 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: RNN serial vs SSM parallel</h2></header>
 <div class="ch-body"><p>Now let's see the difference between RNN and SSM hands-on. We simulate a 20-step sequence: use RNN (fully connected A, tanh activation) to compute states step by step serially; then use SSM (diagonal A) to compute outputs. See the difference in computation method and results between the two. The approach of this demo must be understood clearly: 20-step sequence and 2-dimensional state are teaching scale; real Mamba has state dimensions of hundreds to thousands and sequences of tens of thousands. But the core difference of RNN serial vs SSM parallelizable is consistent — the toy version is enough to understand the principle. The demo also shows a key property: the state of SSM is a fixed dimension (2 dimensions) — no matter how long the sequence, the state size does not change. This is state compression: sequence information is compressed into a fixed-size state, contrasting with the KV cache of Transformer (growing with length).</p><p>Run the code and look at the results: RNN serially computes 20 steps of states (h depends on the previous step, must be step by step); the A of SSM is diagonal and can theoretically be expanded into convolution for parallel computation. The demo shows the difference in states/outputs between the two computation methods — real Mamba uses selective SSM + hardware-aware parallelism, combining the recursive expressiveness of RNN with the parallel training of Transformer. The action for this segment: run the code once, then change the A matrix and watch how the states change. When running the code, note: the SSM in the demo is the simplest diagonal A; the selective SSM of real Mamba has parameters changing with input (not fixed A). But the mathematical property of diagonal parallelizable is consistent — selectivity is an extension on the diagonal basis. The RNN in the demo uses tanh activation (bounded, preventing explosion), while SSM uses linear recurrence (no activation, controlled by diagonal A for stability) — this is also a difference between the two: RNN controls stability with activation functions, SSM controls stability with matrix structure.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-08 非 Transformer 路线：状态空间模型（Mamba）直觉
-# 口径：RNN 的极限是串行+遗忘；Mamba/SSM 用状态空间模型并行处理序列
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-# 玩具：对比 RNN 与 SSM 处理序列 20 步
-seq_len = 20
-x = rng.normal(0, 1, seq_len)
-
-# RNN：h_t = tanh(W_h * h_{t-1} + W_x * x_t)——串行，必须一步一步算
-W_h = np.array([[0.9, 0.1], [-0.1, 0.8]])
-W_x = np.array([[0.5], [0.3]])
-h = np.zeros((2, 1))
-rnn_states = []
-for t in range(seq_len):
-    h = np.tanh(W_h @ h + W_x @ x[t:t+1])
-    rnn_states.append(h.flatten())
-print("=== RNN（串行）===")
-print(f"20 步状态（前 3 步）: {[ [round(float(v),3) for v in s] for s in rnn_states[:3] ]}")
-print(f"最后一步状态: {[round(float(v),3) for v in rnn_states[-1]]}")
-
-# SSM（状态空间模型）：h_t = A h_{t-1} + B x_t；y_t = C h_t
-# 玩具：A 是对角矩阵（解耦），可以并行
-A = np.array([[0.9, 0.0], [0.0, 0.8]])
-B = np.array([[0.5], [0.3]])
-C = np.array([[1.0, 0.5]])
-h = np.zeros((2, 1))
-ssm_outputs = []
-for t in range(seq_len):
-    h = A @ h + B @ x[t:t+1]
-    y = C @ h
-    ssm_outputs.append(float(y.flatten()[0]))
-print(f"\n=== SSM（可并行）===")
-print(f"20 步输出（前 3 步）: {[round(v,3) for v in ssm_outputs[:3]]}")
-print(f"最后一步输出: {round(ssm_outputs[-1],3)}")
-
-# 关键对比：RNN 的 h 依赖前一步（串行），SSM 的 A 对角可以展开成卷积（并行）
-print(f"\n=== 关键对比 ===")
-print(f"RNN：h_t 依赖 h_(t-1)，必须串行算 {seq_len} 步")
-print(f"SSM：A 对角时 h_t = A^t h_0 + sum(A^i B x_(t-i))，可展开成卷积并行算")
-print(f"（真实 Mamba：选择性 SSM + 硬件感知并行，兼顾 RNN 的递归与 Transformer 的并行）")</code></pre><div class="code-expected"><b>Expected output</b><code>=== RNN（串行）===
-20 步状态（前 3 步）: [[0.001, 0.0, 0.001, 0.0], [0.149, 0.09, 0.149, 0.09], [0.012, 0.007, -0.033, -0.02]]
-最后一步状态: [-0.915, -0.816, -0.845, -0.678]
-
-=== SSM（可并行）===
-20 步输出（前 3 步）: [0.001, 0.225, -0.011]
-最后一步输出: -3.166
-
-=== 关键对比 ===
-RNN：h_t 依赖 h_(t-1)，必须串行算 20 步
-SSM：A 对角时 h_t = A^t h_0 + sum(A^i B x_(t-i))，可展开成卷积并行算
-（真实 Mamba：选择性 SSM + 硬件感知并行，兼顾 RNN 的递归与 Transformer 的并行）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/beyond-transformer/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Comparison chart: RNN computes states step by step serially, SSM expands into convolution for parallel output computation</p><code>RNN serial (h depends on the previous step), SSM parallel (A diagonal expanded into convolution)</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -311,12 +259,12 @@ SSM：A 对角时 h_t = A^t h_0 + sum(A^i B x_(t-i))，可展开成卷积并行�
 <div class="mis-no"><b>× Non-Transformer routes are all academic toys — unusable.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Mamba already has practical models (Mamba-1/2, Jamba, Falcon-Mamba); the constant long-context inference VRAM is a real advantage. Non-Transformer is not a toy but another engineering choice.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>SSM 原理：h_t = A h_(t-1) + B x_t 递归状态；A 对角时可展开成卷积并行——避开注意力平方增长。</li><li>Mamba = 选择性 SSM：参数随输入变化；推理不需 KV 缓存，长上下文显存常数是最大卖点。</li><li>混合架构：注意力层（全局检索）+ SSM 层（局部递归）组合——各取所长，不是谁取代谁。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the principle of SSM: recursive state h_t = A h_{t-1} + B x_t; when A is diagonal it can be parallelized.</li><li>Explain the difference between RNN and SSM: RNN is serial and prone to forgetting; SSM can be parallelized and has stable states.</li><li>Explain the idea of hybrid architectures: Transformer attention + SSM recursion, taking the strengths of both.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/">Term: Autoregressive generation</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/">Term: Long Context</a></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV Cache</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2312.00752" rel="noopener">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a><small>arXiv:2312.00752 · Paper</small></li><li><a href="https://arxiv.org/abs/2403.19887" rel="noopener">Jamba: A Hybrid Transformer-Mamba Language Model</a><small>arXiv:2403.19887 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/multimodal-access/"><span>← Previous lesson</span><b>多模态接入：视觉编码器怎么接进语言模型</b></a>
-<a class="next" href="/en/course/long-context-architectures/"><span>Next lesson →</span><b>长上下文架构：稀疏、分层与检索混合</b></a>
+<a href="/en/course/multimodal-access/"><span>← Previous lesson</span><b>Multimodal access: how the visual encoder connects to the language model</b></a>
+<a class="next" href="/en/course/long-context-architectures/"><span>Next lesson →</span><b>Long-context architectures: sparse, hierarchical, and retrieval hybrid</b></a>
 </div>
 </article>
 <aside class="rail">

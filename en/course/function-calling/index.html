@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Function Calling: Teaching the Model to Take Action |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/function-calling/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,114 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: The Tool-Call Loop</h2></header>
 <div class="ch-body"><p>Now run the tool-call loop simulation: the user asks how hot Beijing is today; the model outputs a get_weather call request (city=Beijing, unit=c); code executes and returns 12°C sunny; filled back to the model, which answers that Beijing is 12 degrees and sunny, good for going out. Three key points of the loop: the model does not execute code but outputs requests; execution results return to the conversation as tool messages; the model knows how to answer only after seeing results. Loops can nest — the model can request multiple tools in a row (check weather then check dressing index) until the task is done. On the simulation: the identity of the filled-back message matters — tool results must return to the conversation with the tool-message role, not disguised as user messages. The model relies on message roles to distinguish what the user said from what the tool returned; wrong roles make the model treat tool results as user input.</p><p>Run the code and see the results: four-step mechanism, schema example, call loop, three error moves, safety boundaries. The action for this part: plug your function signature into the simulation loop — write a fake execution function (returning a fixed result is fine), walk the full request-execute-fill-back-answer loop, and feel which step the model does what. Walking the loop once means function calling means getting started. On comparison game for the hands-on part: compare function calling with pure prompting — for the same check-weather task, pure prompting can only make the model guess (it has no real-time data), while function calling makes it actually check. Real-time data is the watershed: scenarios needing external data must use tools.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === L1-13 函数调用：让模型学会「动手」 ===
-# 场景：模型只会说话不会动手？函数调用给它装上手
-
-# 1) 函数调用机制四步（模拟）
-print("=== 函数调用机制四步 ===")
-steps = [
-    ("① 声明工具", "用 schema 描述函数名/参数/用途——模型看描述决定用不用"),
-    ("② 模型选择", "模型判断是否需要工具，需要则输出函数名+参数 JSON"),
-    ("③ 执行回填", "你的代码执行函数，把结果作为新消息回填给模型"),
-    ("④ 模型总结", "模型基于工具结果生成自然语言回答"),
-]
-for s in steps:
-    print(f"  {s[0]}: {s[1]}")
-
-# 2) schema 示例（模拟）
-print("\n=== 工具 schema 示例 ===")
-schema = {
-    "name": "get_weather",
-    "description": "查询指定城市当前天气",
-    "parameters": {
-        "city": {"type": "string", "description": "城市名"},
-        "unit": {"type": "string", "enum": ["c", "f"], "description": "温度单位"}
-    }
-}
-import json
-print(json.dumps(schema, ensure_ascii=False, indent=2))
-
-# 3) 工具调用循环模拟（教学样例）
-print("\n=== 工具调用循环模拟 ===")
-print("  用户: 北京今天多少度？")
-print("  → 模型输出: {\"function\": \"get_weather\", \"arguments\": {\"city\": \"北京\", \"unit\": \"c\"}}")
-print("  → 代码执行: get_weather(\"北京\", \"c\") → 12°C 晴")
-print("  → 回填模型: 工具结果 12°C 晴")
-print("  → 模型回答: 北京今天 12 度，晴天，适合出门。")
-print("  循环要点: 模型不执行代码——它只「决定调用」，执行永远在你的代码里")
-
-# 4) 错误处理三招（模拟）
-print("\n=== 错误处理三招 ===")
-errs = [
-    ("① 参数校验", "模型给的参数可能不合法（城市名错/单位缺）——执行前先校验"),
-    ("② 超时兜底", "工具调用可能超时——设超时上限，超时给模型兜底回复"),
-    ("③ 失败重试", "工具失败可让模型换参数重试一次——两次失败就人工兜底"),
-]
-for s in errs:
-    print(f"  {s[0]}: {s[1]}")
-
-# 5) 与 Agent 的关系（模拟）
-print("\n=== 与 Agent 的关系 ===")
-print("  函数调用 = 单次工具使用（模型决定调一次）")
-print("  Agent = 多轮工具循环（模型连续决定调多次，直到任务完成）")
-print("  函数调用是 Agent 的原子能力——Agent 是函数调用的循环编排")
-
-# 6) 安全边界（模拟）
-print("\n=== 安全边界 ===")
-print("  ① 危险函数要白名单（删库/转账类函数不给模型调）")
-print("  ② 参数注入防护（用户输入别直接拼进函数参数）")
-print("  ③ 执行权限最小化（函数只给需要的权限）")
-
-print("\n完成！函数调用四步：声明→选择→执行回填→总结——模型决定，代码执行。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 函数调用机制四步 ===
-  ① 声明工具: 用 schema 描述函数名/参数/用途——模型看描述决定用不用
-  ② 模型选择: 模型判断是否需要工具，需要则输出函数名+参数 JSON
-  ③ 执行回填: 你的代码执行函数，把结果作为新消息回填给模型
-  ④ 模型总结: 模型基于工具结果生成自然语言回答
-
-=== 工具 schema 示例 ===
-{
-  "name": "get_weather",
-  "description": "查询指定城市当前天气",
-  "parameters": {
-    "city": {
-      "type": "string",
-      "description": "城市名"
-    },
-    "unit": {
-      "type": "string",
-      "enum": [
-        "c",
-        "f"
-      ],
-      "description": "温度单位"
-    }
-  }
-}
-
-=== 工具调用循环模拟 ===
-  用户: 北京今天多少度？
-  → 模型输出: {"function": "get_weather", "arguments": {"city": "北京", "unit": "c"}}
-  → 代码执行: get_weather("北京", "c") → 12°C 晴
-  → 回填模型: 工具结果 12°C 晴
-  → 模型回答: 北京今天 12 度，晴天，适合出门。
-  循环要点: 模型不执行代码——它只「决定调用」，执行永远在你的代码里
-
-=== 错误处理三招 ===
-  ① 参数校验: 模型给的参数可能不合法（城市名错/单位缺）——执行前先校验
-  ② 超时兜底: 工具调用可能超时——设超时上限，超时给模型兜底回复
-  ③ 失败重试: 工具失败可让模型换参数重试一次——两次失败就人工兜底
-
-=== 与 Agent 的关系 ===
-  函数调用 = 单次工具使用（模型决定调一次）
-  Agent = 多轮工具循环（模型连续决定调多次，直到任务完成）
-  函数调用是 Agent 的原子能力——Agent 是函数调用的循环编排
-
-=== 安全边界 ===
-  ① 危险函数要白名单（删库/转账类函数不给模型调）
-  ② 参数注入防护（用户输入别直接拼进函数参数）
-  ③ 执行权限最小化（函数只给需要的权限）
-
-完成！函数调用四步：声明→选择→执行回填→总结——模型决定，代码执行。</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/function-calling/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A loop simulation diagram: user asks, model requests, code executes, result fills back, model answers — five nodes chained, the Beijing-weather case running through.</p><code>Loop points: model outputs request, code executes, result returns as a tool message.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -366,12 +259,12 @@ print("\n完成！函数调用四步：声明→选择→执行回填→总结�
 <div class="mis-no"><b>× Function calls have high success rates — no error handling needed.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Tool calls are not always right: arguments may be invalid, tools may time out, results may fail. Validation, timeout fallback, and retry are basic discipline — function calling without fallback is running naked.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>函数调用四步：声明工具、模型选择、执行回填、模型总结——模型决定，代码执行。</li><li>错误处理三招：参数校验、超时兜底、失败重试——没有兜底的调用是裸奔。</li><li>安全边界三条：危险函数白名单、参数注入防护、执行权限最小化——给了手也要给锁。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know four steps: declare tools (schema), model selects (outputs function name plus args), execute and fill back (code runs and returns result), model summarizes — the model decides to call; execution always stays in your code.</li><li>write a tool schema: function name, parameter types, and purpose description — a clear description tells the model when to use the tool.</li><li>Guard three error-handling moves: parameter validation (check legality before execution), timeout fallback (set limits and give fallback replies), failure retry (try once with different args) — tool calls are not always right.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="L1-10">Lesson: L1-10 Structured Output</a></li><li><a href="B3">Lesson: B3 Agent Development</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/function-calling" rel="noopener">OpenAI Function Calling docs</a><small>OpenAI · Official docs</small></li><li><a href="https://example.com/l113-tooluse" rel="noopener">Tool-use consensus</a><small>Specul · 教科书级共识</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/function-calling" rel="noopener">OpenAI Function Calling docs</a><small>OpenAI · Official docs</small></li><li><a href="https://example.com/l113-tooluse" rel="noopener">Tool-use consensus</a><small>Specul · Textbook consensus</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/l1-judgment-selftest/"><span>← Previous lesson</span><b>结段自测：判断一个方案靠不靠谱</b></a>
-<a class="next" href="/en/course/chain-of-thought-prompts/"><span>Next lesson →</span><b>思维链提示：让模型「想清楚再答」</b></a>
+<a href="/en/course/l1-judgment-selftest/"><span>← Previous lesson</span><b>End-of-section self-test: is this plan actually sound?</b></a>
+<a class="next" href="/en/course/chain-of-thought-prompts/"><span>Next lesson →</span><b>Chain-of-Thought Prompts: Making the Model Think Before Answering</b></a>
 </div>
 </article>
 <aside class="rail">

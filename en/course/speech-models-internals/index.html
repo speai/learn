@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Speech Model Internals: How ASR and TTS Work | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/speech-models-internals/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,102 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Waveform-to-Mel Toy Demo</h2></header>
 <div class="ch-body"><p>Now run the waveform-to-mel toy demo: use numpy to synthesize a 0.5-second dual-tone waveform (440Hz plus 880Hz, fixed seed 7), compute frame energies (one frame per 25ms, 20 frames), and view the energy sequence — this is the simplest version of waveform-to-feature. The real pipeline is STFT (short-time Fourier transform) plus mel filtering plus logarithm; here frame energy is a teaching simplification: the point is not reproducing the industrial pipeline but letting you see clearly the thing itself — one-dimensional waveform becoming a two-dimensional feature sequence. Another point: increase frame count (change frame length from 25ms to 10ms) and see how the resolution of the energy sequence changes — shorter frames mean higher resolution but more computation; this is the intuitive experience of the frame-length trade-off in audio processing. Time-frequency resolution cannot both be maxed — a basic constraint of audio.</p><p>Run the code and see the results: three representations, ASR pipeline, TTS pipeline, three differences, toy demo. The action for this part: modify the demo code — replace the dual tone with a 220Hz single tone and see how the energy sequence changes; then replace with white noise (np.random) and see what the energy sequence looks like. Modifying code is the fastest way to understand: the energy sequence changes with sound content — this is the meaning of feature. On the hands-on part: record the same sentence twice (once slow, once fast) and see the length difference of the energy sequences — speech rate directly affects frame count; this is why speech models must handle variable-length sequences. Variable length is the norm of speech; padding and masking are engineering countermeasures.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === L3-21 语音模型原理：ASR 与 TTS 怎么工作 ===
-# 场景：语音不是文本的翻译——它是另一套表示与管线
-
-# 1) 语音的表示（模拟）
-print("=== 语音的表示 ===")
-rep = [
-    ("波形", "原始声音是振幅随时间变化的波形（每秒 16000 个采样点 = 16kHz）"),
-    ("频谱图", "波形傅里叶变换成频谱图——时间×频率的二维图像（声音的「照片」）"),
-    ("梅尔频谱", "频谱再按人耳感知压缩（梅尔刻度）——模型实际吃的输入"),
-]
-for s in rep:
-    print(f"  {s[0]}: {s[1]}")
-
-# 2) ASR 管线（模拟）
-print("\n=== ASR（语音转文字）管线 ===")
-asr = [
-    ("① 音频输入", "16kHz 波形 → 切帧（每帧 25ms）→ 提特征（梅尔频谱）"),
-    ("② 编码", "频谱图进编码器（CNN/Transformer）→ 声学表示序列"),
-    ("③ 解码", "解码器（Transformer）输出文字序列——端到端（Whisper 式）或 CTC 对齐"),
-]
-for s in asr:
-    print(f"  {s[0]}: {s[1]}")
-
-# 3) TTS 管线（模拟）
-print("\n=== TTS（文字转语音）管线 ===")
-tts = [
-    ("① 文本前端", "文字 → 音素/拼音序列（g2p，图到音）"),
-    ("② 声学模型", "音素序列 → 梅尔频谱（Tacotron/Transformer 式）"),
-    ("③ 声码器", "梅尔频谱 → 波形（HiFi-GAN/WaveNet 式）——最后一步把频谱「唱」成声音"),
-]
-for s in tts:
-    print(f"  {s[0]}: {s[1]}")
-
-# 4) 与文本模型的差异（模拟）
-print("\n=== 与文本模型的差异 ===")
-diff = [
-    ("输入输出", "文本模型：token→token；语音模型：频谱↔token（跨模态）"),
-    ("序列长度", "一句话文本几个 token，频谱上千帧——语音序列天然长"),
-    ("对齐", "语音-文本对齐是核心难题（哪个帧对应哪个字）"),
-]
-for s in diff:
-    print(f"  {s[0]}: {s[1]}")
-
-# 5) 玩具演示：波形→频谱→梅尔（numpy，固定种子）
-print("\n=== 玩具演示：波形到梅尔 ===")
-import numpy as np
-np.random.seed(7)
-sr = 16000
-t = np.linspace(0, 0.5, int(sr * 0.5), endpoint=False)  # 0.5 秒
-# 合成一个 440Hz + 880Hz 的双音
-wave = 0.6 * np.sin(2 * np.pi * 440 * t) + 0.4 * np.sin(2 * np.pi * 880 * t)
-print("  波形采样点数:", len(wave), "(0.5 秒 @ 16kHz)")
-# 简单帧能量（教学简化：不做完整 STFT）
-frame_len = 400  # 25ms
-frames = len(wave) // frame_len
-energy = [float(np.sqrt(np.mean(wave[i*frame_len:(i+1)*frame_len]**2))) for i in range(frames)]
-print("  帧数（25ms/帧）:", frames)
-print("  帧能量前 5:", [round(e, 3) for e in energy[:5]])
-print("  要点：真实管线是 STFT→梅尔滤波→对数，这里用帧能量教学简化")
-
-# 6) 学习路线（模拟）
-print("\n=== 学习路线 ===")
-print("  想深入：Whisper 论文（语音识别）/ Tacotron 论文（TTS）/ HiFi-GAN 论文（声码器）")
-print("  想上手：whisper 库转写一段音频 / edge-tts 合成一句话——先会用再懂原理")
-
-print("\n完成！ASR：频谱→编码→解码出文字；TTS：文本→音素→频谱→声码器出波形。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 语音的表示 ===
-  波形: 原始声音是振幅随时间变化的波形（每秒 16000 个采样点 = 16kHz）
-  频谱图: 波形傅里叶变换成频谱图——时间×频率的二维图像（声音的「照片」）
-  梅尔频谱: 频谱再按人耳感知压缩（梅尔刻度）——模型实际吃的输入
-
-=== ASR（语音转文字）管线 ===
-  ① 音频输入: 16kHz 波形 → 切帧（每帧 25ms）→ 提特征（梅尔频谱）
-  ② 编码: 频谱图进编码器（CNN/Transformer）→ 声学表示序列
-  ③ 解码: 解码器（Transformer）输出文字序列——端到端（Whisper 式）或 CTC 对齐
-
-=== TTS（文字转语音）管线 ===
-  ① 文本前端: 文字 → 音素/拼音序列（g2p，图到音）
-  ② 声学模型: 音素序列 → 梅尔频谱（Tacotron/Transformer 式）
-  ③ 声码器: 梅尔频谱 → 波形（HiFi-GAN/WaveNet 式）——最后一步把频谱「唱」成声音
-
-=== 与文本模型的差异 ===
-  输入输出: 文本模型：token→token；语音模型：频谱↔token（跨模态）
-  序列长度: 一句话文本几个 token，频谱上千帧——语音序列天然长
-  对齐: 语音-文本对齐是核心难题（哪个帧对应哪个字）
-
-=== 玩具演示：波形到梅尔 ===
-  波形采样点数: 8000 (0.5 秒 @ 16kHz)
-  帧数（25ms/帧）: 20
-  帧能量前 5: [0.51, 0.51, 0.51, 0.51, 0.51]
-  要点：真实管线是 STFT→梅尔滤波→对数，这里用帧能量教学简化
-
-=== 学习路线 ===
-  想深入：Whisper 论文（语音识别）/ Tacotron 论文（TTS）/ HiFi-GAN 论文（声码器）
-  想上手：whisper 库转写一段音频 / edge-tts 合成一句话——先会用再懂原理
-
-完成！ASR：频谱→编码→解码出文字；TTS：文本→音素→频谱→声码器出波形。</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/speech-models-internals/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A toy-demo diagram: dual-tone waveform to 20-frame energy bar chart, fixed seed labeled.</p><code>Toy demo: dual-tone waveform to frame-energy sequence — one dimension becomes two.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -354,12 +259,12 @@ print("\n完成！ASR：频谱→编码→解码出文字；TTS：文本→音�
 <div class="mis-no"><b>× ASR and TTS are two sides of the same model.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Opposite directions, different pipelines: ASR is spectrum, encode, decode to text (listening); TTS is text, phonemes, spectrum, vocoder to waveform (speaking). What they share is only the sequence-modeling idea (Transformer applies to both); pipelines and training objectives are completely different.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>语音三层表示：波形→频谱图→梅尔频谱——模型吃梅尔频谱不吃波形。</li><li>两条管线：ASR 频谱编码解码出文字；TTS 文本音素频谱声码器出波形。</li><li>三差异：跨模态、序列长、对齐难——语音建模的独特性所在。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know speech three-layer representations: waveform (raw samples), spectrogram (Fourier-transformed sound photo), mel spectrum (human-perception compression) — models eat the mel spectrum, not the waveform.</li><li>Know the ASR pipeline: audio framing and feature extraction, encoder produces acoustic representation, decoder outputs text — end-to-end (Whisper style) or CTC alignment, two routes.</li><li>Know the TTS pipeline: text frontend (g2p to phonemes), acoustic model (phonemes to spectrum), vocoder (spectrum to waveform) — three-stage relay, none missing.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="C7">Lesson: C7 Multimodal Models in Practice</a></li><li><a href="A6">Lesson: A6 Audio and Video</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2212.04356" rel="noopener">Robust Speech Recognition via Large-Scale Weak Supervision (Radford et al., 2022, Whisper)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/1712.05884" rel="noopener">Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions (Tacotron 2)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/l3-selftest-transformer/"><span>← Previous lesson</span><b>结段自测：把 Transformer 讲给别人听</b></a>
-<a class="next" href="/en/course/training-stages/"><span>Next lesson →</span><b>训练三阶段：预训练、微调、对齐</b></a>
+<a href="/en/course/l3-selftest-transformer/"><span>← Previous lesson</span><b>End-of-section self-test: explain the Transformer to someone else</b></a>
+<a class="next" href="/en/course/training-stages/"><span>Next lesson →</span><b>Three training stages: pretraining, fine-tuning, alignment</b></a>
 </div>
 </article>
 <aside class="rail">

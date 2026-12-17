@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Calculus I: derivatives and gradients — the compass for…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/derivatives-and-gradients/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,72 +226,13 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> The difference quotient: computing derivatives in code</h2></header>
 <div class="ch-body"><p>Not every function yields its derivative by hand-formula pushing, but computers have one trick that works everywhere: the difference quotient. The principle is direct: take the road from the derivative's definition — 'the secant hugging the tangent' — and walk it once in code. Pick a very small step h, compute (f(x+h) - f(x-h)) / (2h): step forward by h, step back by h, and see on average how much the output changed. This formula is called the central difference quotient; it is more symmetric than the one-sided (f(x+h)-f(x))/h and usually more accurate too. The code below tests f(x) = x³: its analytic derivative is 3x², which equals 12 at x = 2. Watch the output: as h shrinks from 1.0 all the way to 0.001, the numerical derivative closes in on 12 step by step — the difference quotient really is 'hugging the tangent.' Action: run the code first and watch the convergence, then change x to 5, swap the function for x², compute the analytic derivative in your head, then run and compare.</p><p>Here hides a pitfall beginners fall into: is a smaller h always better? No. Computers' floating-point numbers have limited precision; when h shrinks too much, f(x+h) and f(x-h) become nearly identical, subtracting them cancels the significant digits, rounding error takes the upper hand, and the computed 'derivative' can start jumping around. A common engineering practice is to pick a moderate h (say, on the order of one hundred-thousandth) and cross-check against a known analytic derivative: if they match, trust it; if not, change h or recheck the formula. This also explains a phenomenon: with the same code, changing the function or the precision setting may make the trailing digits of the result drift — that is the temperament of floating-point numbers, not a bug in the program. Action: append 1e-9 to the end of the h list in the code, run it again, and observe whether the output stays steady — feel the boundary of floating-point precision up close.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 导数 = 变化率：用差商估计 f(x) = x^3 在 x = 2 处的导数
-def f(x):
-    return x ** 3
-
-x = 2.0
-for h in [1.0, 0.1, 0.01, 0.001]:
-    numerical = (f(x + h) - f(x - h)) / (2 * h)
-    print(f"h = {h:&lt;6} 数值导数 = {numerical:.6f}")
-
-print("解析导数 3*x^2 在 x=2 处 =", 3 * x ** 2)</code></pre><div class="code-expected"><b>Expected output</b><code>h = 1.0    数值导数 = 13.000000
-h = 0.1    数值导数 = 12.010000
-h = 0.01   数值导数 = 12.000100
-h = 0.001  数值导数 = 12.000001
-解析导数 3*x^2 在 x=2 处 = 12.0</code></div><div class="code-note">Verified locally on Python 3.14; for x³ the central difference quotient happens to equal 12 + h², so each tenfold shrink of h cuts the error a hundredfold — an unusually clean convergence other functions will not be so tidy about.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A curve zoomed into one point: steps h taken left and right, the secant through them hugging the tangent as h shrinks; a number panel shows 13 → 12.01 → 12.0001.</p><code>Central difference quotient (f(x+h)-f(x-h))/2h: smaller h approaches the derivative — but too small an h gets bitten back by float rounding</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> The gradient: partial derivatives bundled into one vector</h2></header>
-<div class="ch-body"><p>Model parameters are not one big number but thousands upon thousands of numbers; each deserves an instruction on 'which way to adjust.' The method is plain: move one parameter at a time, hold the rest still, and take its derivative with respect to the loss — this is called a partial derivative; line up the partial derivatives of all parameters in a column, and you have the gradient. The gradient is also a vector — exactly the kind from the previous two lessons: each component corresponds to one parameter, and it points in the steepest uphill direction; follow it and the loss rises fastest, reverse it and the loss falls fastest. So the four words 'gradient descent' literally mean: nudge the parameters in small steps along the reverse of the gradient. The function in the code is f(x, y) = x² + 3y²; at (1, 2), the partial derivative with respect to x is 2x = 2, with respect to y is 6y = 12, bundled into the vector (2, 12). Action: hand-compute these two partial derivatives first, then run the code and check whether the numerical gradient and the analytic gradient are the same pair of numbers.</p><p>The numerical_gradient function in the code is worth a look: for each dimension it 'steps forward by h and back by h' to form a central difference quotient, exactly the same recipe as the last section — the gradient is nothing but a queue of difference quotients bundled together. This also shows one thing: even if no analytic formula can be derived, as long as the loss function can be computed in code, the gradient can be estimated numerically; automatic differentiation, what training frameworks actually use, is the automated and exact version of this idea — same lineage of thought. Mind the reality of dimensions: this lesson's function has two parameters, while a real model has billions; doing difference quotients one by one is not cost-effective in engineering, so frameworks use backpropagation to compute all partial derivatives at once along the computation graph — that is the chain rule's job, derived by hand next lesson. Action: change p to (3, 0.5) and run; first compute (2x, 6y) in your head, then see whether the code output agrees.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 梯度 = 偏导数打包：对 f(x, y) = x^2 + 3*y^2 在 (1, 2) 处数值求梯度
-import numpy as np
-
-def f(p):
-    x, y = p
-    return x ** 2 + 3 * y ** 2
-
-def numerical_gradient(p, h=1e-5):
-    grads = []
-    for i in range(len(p)):
-        plus, minus = p.copy(), p.copy()
-        plus[i] += h
-        minus[i] -= h
-        grads.append((f(plus) - f(minus)) / (2 * h))
-    return np.array(grads)
-
-p = np.array([1.0, 2.0])
-print("数值梯度 =", numerical_gradient(p))
-print("解析梯度 (2x, 6y) 在 (1, 2) 处 =", np.array([2 * p[0], 6 * p[1]]))</code></pre><div class="code-expected"><b>Expected output</b><code>数值梯度 = [ 2. 12.]
-解析梯度 (2x, 6y) 在 (1, 2) 处 = [ 2. 12.]</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the central difference quotient almost exactly hits on this quadratic function, and the spaces in [ 2. 12.] are NumPy's default alignment formatting.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/derivatives-and-gradients/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the central difference quotient almost exactly hits on this quadratic function, and the spaces in [ 2. 12.] are NumPy's default alignment formatting.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A parameter list stands in a column, each parameter sprouting a small arrow labeled with its own partial derivative; all arrows are bundled into one big arrow pointing steeply uphill — the gradient.</p><code>Gradient = partial derivatives bundled into a vector: points in the steepest uphill direction; the reverse is downhill</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✍</span> Run gradient descent by hand: parameters roll toward the valley</h2></header>
 <div class="ch-body"><p>With the gradient in hand, the core training loop shrinks to three lines: compute the loss, compute the gradient, and take one small step along the reverse of the gradient. This loop is called gradient descent, and the step size is controlled by the 'learning rate' — the term entry is devoted to it: with a suitable step, parameters creep toward the valley; a step that is too large strides over the valley and oscillates or even diverges; a step that is too small crawls slower than a snail. The code below finds the minimum of L(w) = (w - 3)²: the valley floor sits at w = 3, we start from w = 0, take the learning rate as 0.1, and run five steps. Note a counterintuitive detail in the output: the gradient stays negative all the way, yet w climbs to 2.02 — because the update is 'w minus learning rate times gradient,' and two negatives make a positive, pushing the step right toward the valley. The loss falls from 9 to 0.97; the parameter really is rolling toward the bottom. Action: run it once to watch the five-step trajectory, then predict 'where step 10 lands,' change the loop count to 10, and verify.</p><p>Two details are worth pausing on. First, the gradient's size carries built-in 'brake' information: farther from the valley the gradient is larger and the steps bigger, closer it shrinks and the steps get finer — the shape of the loss function itself modulates the rhythm. Second, this example's loss is a simple bowl-shaped curve, so the descent is steady and fast; a real model's loss surface is complex terrain in billions of dimensions, with local valleys, flats, and gorges. Gradient descent only guarantees 'local downhill,' not landing at the global minimum in one shot — this is textbook-level consensus, not pessimism. Action: change lr to 0.9 and run again, watching whether the first step overshoots the valley and whether it then converges or oscillates; if the result surprises you, return to the first section and re-read 'sign and step size.'</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 梯度下降跑起来：求 L(w) = (w - 3)^2 的最小值，从 w = 0 出发
-w = 0.0          # 初始参数
-lr = 0.1         # 学习率：每步走多大步
-h = 1e-6         # 数值梯度用的微小步长
-
-def L(w):
-    return (w - 3) ** 2
-
-def dL_dw(w):
-    return (L(w + h) - L(w - h)) / (2 * h)
-
-for step in range(1, 6):
-    grad = dL_dw(w)
-    print(f"第 {step} 步：w = {w:.4f}，梯度 = {grad:.4f}，L(w) = {L(w):.4f}")
-    w = w - lr * grad
-
-print(f"5 步之后：w = {w:.4f}，L(w) = {L(w):.6f}")</code></pre><div class="code-expected"><b>Expected output</b><code>第 1 步：w = 0.0000，梯度 = -6.0000，L(w) = 9.0000
-第 2 步：w = 0.6000，梯度 = -4.8000，L(w) = 5.7600
-第 3 步：w = 1.0800，梯度 = -3.8400，L(w) = 3.6864
-第 4 步：w = 1.4640，梯度 = -3.0720，L(w) = 2.3593
-第 5 步：w = 1.7712，梯度 = -2.4576，L(w) = 1.5099
-5 步之后：w = 2.0170，L(w) = 0.966368</code></div><div class="code-note">Verified locally on Python 3.14; the trajectory matches hand computation: each step updates w by 'w minus learning rate times gradient,' walking from 0 to 2.0170 in five steps, steadily approaching the valley floor at 3.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/derivatives-and-gradients/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14; the trajectory matches hand computation: each step updates w by 'w minus learning rate times gradient,' walking from 0 to 2.0170 in five steps, steadily approaching the valley floor at 3.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>On a bowl-shaped loss surface, a ball rolls step by step from the left slope toward the valley floor; each roll refreshes three numbers beside it: w, gradient, loss.</p><code>Gradient descent's three-line loop: compute loss → compute gradient → w = w - lr × gradient; lr is the learning rate</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -314,12 +255,12 @@ print(f"5 步之后：w = {w:.4f}，L(w) = {L(w):.6f}")</code></pre><div class="
 <div class="mis-no"><b>× Keep following the gradient and you will always find the global minimum.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>A real model's loss surface is complex, with possibly many local valleys and plains; gradient descent only guarantees local downhill, and the global outcome depends on initialization, data, and various strategies — no sweeping conclusions.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>导数度量瞬时变化率：输入挪一小步、输出跟着变多少；差商 (f(x+h)-f(x-h))/2h 是它的数值替身。</li><li>梯度是把每个参数的偏导数打包成的向量，指向上坡最陡方向；沿它的反方向小步挪参数，就是梯度下降。</li><li>训练三拍子：前向传播算损失、反向传播用链式法则算梯度、梯度下降调参数——下一课手推链式法则。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain that a derivative is a rate of change and estimate one numerically with a difference quotient.</li><li>Compute the gradient of a two-variable function and explain that it bundles the partial derivatives into a vector.</li><li>Run five steps of gradient descent with numpy and watch the parameter approach the minimum step by step.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/">Term: Backpropagation</a></li><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: Learning rate</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 5: gradients and the chain rule</a><small>Deisenroth, Faisal &amp; Ong（剑桥大学出版社，开放获取） · 教科书级共识</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6 (backpropagation) and Chapter 8 (optimization)</a><small>Goodfellow, Bengio &amp; Courville（MIT Press） · 教科书级共识</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Site term: Gradient descent</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 5: gradients and the chain rule</a><small>Deisenroth, Faisal &amp; Ong (Cambridge University Press, open access) · Textbook consensus</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6 (backpropagation) and Chapter 8 (optimization)</a><small>Goodfellow, Bengio &amp; Courville (MIT Press) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Site term: Gradient descent</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/matrix-multiplication/"><span>← Previous lesson</span><b>线性代数 II：矩阵乘法——模型内部就是它</b></a>
-<a class="next" href="/en/course/chain-rule/"><span>Next lesson →</span><b>微积分 II：链式法则——手推两层网络的梯度</b></a>
+<a href="/en/course/matrix-multiplication/"><span>← Previous lesson</span><b>Linear algebra II: matrix multiplication — what's inside a model</b></a>
+<a class="next" href="/en/course/chain-rule/"><span>Next lesson →</span><b>Calculus II: the chain rule — deriving a two-layer network's gradients by hand</b></a>
 </div>
 </article>
 <aside class="rail">

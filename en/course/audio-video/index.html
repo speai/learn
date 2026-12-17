@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Audio and video: dubbing, subtitles, and short videos |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/audio-video/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,95 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: transcription and timeline</h2></header>
 <div class="ch-body"><p>Now let us see transcription and timelines hands-on. We simulate: an opening line transcription (22 words at 4.0 words per second gives about 5.5 seconds), TTS dubbing (the same text takes about 4.9 seconds, saving time versus the 7 seconds of studio recording), subtitle timelines (four sentences split by sentence, 0.3-second breathing gaps between sentences, about 22.4 seconds total). On the demo: speaking speed determines duration — 4.0 words per second is normal speed, 2.0 words per second is slow explanation. Before making a short video, set the speed first: fast-paced content 5-6 words per second, explanation content 3-4 words per second. With the speed set, the timeline can be arranged. On the demo: the duration difference between TTS and humans is not the point — the point is emotional density: TTS is fully sufficient for flat paragraphs, but emotional paragraphs must use human voice. Allocating dubbing methods by emotional density is the most efficient.</p><p>Run the code and look at the results: transcription 22 words about 5.5 seconds; TTS about 4.9 seconds (saving about 2 seconds); timelines four sentences [0.0-5.5][5.8-10.8][11.1-16.4][16.6-22.4] total 22.4 seconds. The action for this segment: run the code once, then change your opening line to see how the timeline changes. This echoes the L5-12 training stability: the stability lesson covers immediate-step shocks — subtitle timelines must also guard against immediate shocks: without breathing gaps between sentences, viewers cannot keep up. The 0.3-second gap is the stability margin of subtitles. Cross-reference with the L5-14 data recipe: the data recipe covers mixing ratios — dubbing also needs mixing: TTS as the base, human voice as the accent. Adjust the mixing ratio by content; the right ratio gives both efficiency and quality.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === A6 音视频：配音/字幕/短视频 ===
-# 场景：一个人做多媒体——语音识别转写、语音合成配音、字幕时间轴、短视频流程
-
-# 1) 语音识别：把录音转成文字（模拟转写：按「语速」估算时长）
-print("=== 语音识别：录音转文字 ===")
-transcript = "大家好，今天分享三个用 AI 提效的小技巧。"
-words = len(transcript)
-speed = 4.0  # 每秒字数（正常语速约 3-5 字/秒）
-duration = words / speed
-print(f"  转写文本：{transcript}")
-print(f"  字数：{words}，语速 {speed} 字/秒 → 时长约 {duration:.1f} 秒")
-print("  要点：ASR 转写质量决定后续字幕质量——先转写、再校对、后上字幕")
-
-# 2) 语音合成：文字配音（模拟：估算配音时长与成本）
-print("\n=== 语音合成：文字配音 ===")
-script = transcript
-tts_speed = 4.5  # TTS 语速略快于真人
-tts_duration = len(script) / tts_speed
-print(f"  配音文本：{script}")
-print(f"  TTS 时长：约 {tts_duration:.1f} 秒")
-print(f"  对比人工：录音棚配音约 {len(script) / 3.0:.0f} 秒（含停顿与 NG）")
-print("  要点：TTS 省时间省钱，但情感与停顿仍需人工调")
-
-# 3) 字幕时间轴：按句分配时间
-print("\n=== 字幕时间轴 ===")
-lines = [
-    "大家好，今天分享三个用 AI 提效的小技巧。",
-    "第一个：写作先让 AI 出草稿，人再改。",
-    "第二个：表格公式让 AI 生成，人核口径。",
-    "第三个：邮件让 AI 搭框架，语气按收件人调。",
-]
-cursor = 0.0
-for i, line in enumerate(lines):
-    dur = len(line) / 4.0
-    print(f"  [{i + 1}] {cursor:.1f}s - {cursor + dur:.1f}s  {line}")
-    cursor += dur + 0.3  # 句间留 0.3 秒
-print(f"  总时长：约 {cursor - 0.3:.1f} 秒")
-print("  要点：字幕按句切分、留呼吸间隙——时间轴对齐是短视频的第一关")
-
-# 4) 短视频流程决策
-print("\n=== 短视频流程决策 ===")
-steps = [
-    "① 脚本：AI 写脚本框架（开场钩子/正文/结尾），人改内容",
-    "② 配音：TTS 生成，情感段落人工补录",
-    "③ 字幕：ASR 转写 + 人工校对，按句上时间轴",
-    "④ 剪辑：素材拼接、转场、配乐——剪辑软件做",
-    "⑤ 合规：素材版权、AI 配音声明、别冒充真人",
-]
-for s in steps:
-    print(f"  {s}")
-
-# 5) 边界清单
-print("\n=== 边界清单 ===")
-cant = [
-    "克隆他人声音冒充本人——别做（声音权与诈骗风险）",
-    "用 AI 配音伪造名人采访——别做（深度伪造）",
-    "无授权搬运他人视频素材——别做（版权）",
-]
-for c in cant:
-    print(f"  [别做] {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 语音识别：录音转文字 ===
-  转写文本：大家好，今天分享三个用 AI 提效的小技巧。
-  字数：22，语速 4.0 字/秒 → 时长约 5.5 秒
-  要点：ASR 转写质量决定后续字幕质量——先转写、再校对、后上字幕
-
-=== 语音合成：文字配音 ===
-  配音文本：大家好，今天分享三个用 AI 提效的小技巧。
-  TTS 时长：约 4.9 秒
-  对比人工：录音棚配音约 7 秒（含停顿与 NG）
-  要点：TTS 省时间省钱，但情感与停顿仍需人工调
-
-=== 字幕时间轴 ===
-  [1] 0.0s - 5.5s  大家好，今天分享三个用 AI 提效的小技巧。
-  [2] 5.8s - 10.8s  第一个：写作先让 AI 出草稿，人再改。
-  [3] 11.1s - 16.4s  第二个：表格公式让 AI 生成，人核口径。
-  [4] 16.6s - 22.4s  第三个：邮件让 AI 搭框架，语气按收件人调。
-  总时长：约 22.4 秒
-  要点：字幕按句切分、留呼吸间隙——时间轴对齐是短视频的第一关
-
-=== 短视频流程决策 ===
-  ① 脚本：AI 写脚本框架（开场钩子/正文/结尾），人改内容
-  ② 配音：TTS 生成，情感段落人工补录
-  ③ 字幕：ASR 转写 + 人工校对，按句上时间轴
-  ④ 剪辑：素材拼接、转场、配乐——剪辑软件做
-  ⑤ 合规：素材版权、AI 配音声明、别冒充真人
-
-=== 边界清单 ===
-  [别做] 克隆他人声音冒充本人——别做（声音权与诈骗风险）
-  [别做] 用 AI 配音伪造名人采访——别做（深度伪造）
-  [别做] 无授权搬运他人视频素材——别做（版权）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/audio-video/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: transcription 5.5 seconds, TTS 4.9 seconds, four-sentence subtitle timeline (0.3-second breathing gaps)</p><code>Hands-on demo: transcription duration, TTS dubbing, subtitle timeline — split by sentence with breathing gaps</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -347,12 +259,12 @@ for c in cant:
 <div class="mis-no"><b>× Using AI to clone voices for content is fine — it is just technology.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Cloning others' voices to impersonate them carries voice rights and fraud risks — the more realistic the technology, the greater the risk. Red lines: do not clone, do not fake, do not impersonate; the impersonated must actively defend their rights.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>语音识别三步：转写（录音→文本）、校对（人工核同音字）、上字幕（按句切分）——顺序不能乱。</li><li>配音与时间轴：TTS 省时间（约省 2 秒/句）但情感要人调；字幕按句切分、句间留 0.3 秒呼吸间隙。</li><li>红线三条：不克隆他人声音（声音权/诈骗）、不伪造名人采访（深度伪造）、不无授权搬运素材（版权）。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use AI for dubbing: TTS generation saves time and money, but emotions and pauses need human tuning — AI dubbing is a draft, not a finished product.</li><li>Make subtitles: ASR transcription + human proofreading, timelines split by sentence with breathing gaps — timeline alignment is the first gate of short videos.</li><li>Understand compliance boundaries: do not clone others' voices, do not fake celebrity interviews, do not use unauthorized materials — the red lines of audio and video must be clear.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB/">Term: Speech recognition</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%AD%E9%9F%B3%E5%90%88%E6%88%90/">Term: Speech synthesis</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%AD%E9%9F%B3%E5%85%8B%E9%9A%86%E6%98%AF%E6%80%8E%E4%B9%88%E5%81%9A%E7%9A%84/">Term: How voice cloning works</a></li><li><a href="https://learn.specul.com/en/term/%E6%B7%B1%E5%BA%A6%E4%BC%AA%E9%80%A0/">Term: Deepfake</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2212.04356" rel="noopener">Robust Speech Recognition via Large-Scale Weak Supervision</a><small>arXiv:2212.04356 · Paper</small></li><li><a href="https://platform.openai.com/docs/guides/speech-to-text" rel="noopener">OpenAI audio API guide</a><small>OpenAI · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/image-and-design/"><span>← Previous lesson</span><b>图像与设计：文生图与编辑</b></a>
-<a class="next" href="/en/course/coding-assistant/"><span>Next lesson →</span><b>编程助手：和 AI 一起写代码</b></a>
+<a href="/en/course/image-and-design/"><span>← Previous lesson</span><b>Images and design: text-to-image generation and editing</b></a>
+<a class="next" href="/en/course/coding-assistant/"><span>Next lesson →</span><b>Coding assistant: writing code with AI</b></a>
 </div>
 </article>
 <aside class="rail">

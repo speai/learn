@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Vector Databases and Retrieval Storage: The Foundation of…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/vector-databases-and-retrieval/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,111 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Brute-Force Search numpy Demo</h2></header>
 <div class="ch-body"><p>Now run the brute-force search demo: numpy generates 2000 random 64-dimensional normalized vectors (fixed seed 11), a random query vector, dot product computes cosine similarity (after normalization dot product equals cosine), argsort takes top-5 — measured 0.20 milliseconds. This demo shows two things: first, the brute-force formula is dot product plus sorting, no magic; second, 2000 entries are milliseconds, but linear extrapolation to about a million entries is over 100 milliseconds, tens of millions is seconds — when scale rises brute force cannot hold, which is the reason ANN exists. Another point: why normalization makes dot product equal cosine — after normalization vector lengths are one, the length terms in the dot-product formula vanish leaving only the angle cosine. This trick is standard preprocessing for vector retrieval: normalize first then use dot-product (inner-product) indexes, saving one division. Mathematical beauty in engineering details.</p><p>Run the code and see the results: five-step flow, brute-force demo, two index families, four selection dimensions, tool tour. The action for this part: change n to 20000 in the demo and run again; record the time change — seeing with your own eyes that time grows linearly with scale makes the necessity of ANN grow out of the numbers. Change one parameter, watch one rule: this is the basic skill of experiment lessons. On scale experiment suggestion for the hands-on part: change n from 2000 to 20000 to 200000, record times — three points form a linear curve; extrapolating to million-scale time is clear at a glance. Experimental data beats intuition: those who have seen the curve do not underestimate ANN necessity. Changing parameters to watch rules is the basic skill of experiment lessons: change one variable at a time so time changes can be attributed to scale.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === L4-21 向量数据库与检索存储：RAG 的地基 ===
-# 场景：RAG 的「查」靠什么查——向量索引与数据库选型
-
-# 1) 从嵌入到检索（模拟）
-print("=== 从嵌入到检索 ===")
-flow = [
-    ("① 嵌入", "文本块 → 嵌入模型 → 向量（如 768/1536 维）"),
-    ("② 入库", "向量+原文+元数据存入向量数据库（建索引）"),
-    ("③ 查询", "问题 → 同一嵌入模型 → 查询向量"),
-    ("④ 近邻搜索", "在索引里找与查询向量最近的 K 个向量（ANN）"),
-    ("⑤ 重排可选", "近邻结果可再精排（cross-encoder）提升相关性"),
-]
-for s in flow:
-    print(f"  {s[0]}: {s[1]}")
-
-# 2) 暴力搜索 vs ANN（模拟，固定种子）
-print("\n=== 暴力搜索 vs ANN（numpy 演示）===")
-import numpy as np
-np.random.seed(11)
-n, d, k = 2000, 64, 5
-vecs = np.random.randn(n, d).astype(np.float32)
-vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)  # 归一化
-q = np.random.randn(d).astype(np.float32)
-q /= np.linalg.norm(q)
-# 暴力：余弦相似度 = 点积（归一化后）
-import time
-t0 = time.perf_counter()
-sims = vecs @ q
-top_brute = np.argsort(-sims)[:k]
-t_brute = time.perf_counter() - t0
-print(f"  数据规模: {n} 向量 × {d} 维, 查询 top-{k}")
-print(f"  暴力搜索: 亚毫秒级（耗时机器相关不打印）, top-{k} 索引: {top_brute.tolist()}")
-print(f"  要点: {n} 条暴力毫秒级；真实 RAG 百万级时暴力秒级——ANN 把百万级压回毫秒级")
-
-# 3) ANN 索引两大族（模拟）
-print("\n=== ANN 索引两大族 ===")
-idx = [
-    ("HNSW（图索引）", "把向量连成邻近图，搜索沿图走——快（毫秒级）、占内存、构建慢"),
-    ("IVF（倒排索引）", "先聚类分桶再桶内搜索——省内存、可调精度-速度权衡、构建较快"),
-]
-for s in idx:
-    print(f"  {s[0]}: {s[1]}")
-
-# 4) 选型四维（模拟）
-print("\n=== 选型四维 ===")
-dims = [
-    ("规模", "万级以下随便选；百万级要 ANN；亿级要分布式"),
-    ("延迟", "毫秒级要求选 HNSW；秒级可接受 IVF 也够"),
-    ("过滤", "要按元数据过滤（时间/类别）选支持 filtered search 的库"),
-    ("成本", "内存型贵（HNSW 全内存）；磁盘型省（IVF/DiskANN）"),
-]
-for s in dims:
-    print(f"  {s[0]}: {s[1]}")
-
-# 5) 主流工具速览（模拟）
-print("\n=== 主流工具速览 ===")
-tools = [
-    ("FAISS", "库不是服务——嵌入检索算法全家桶，自己包服务"),
-    ("Chroma", "轻量嵌入式——原型与小规模首选，pip 即装"),
-    ("Milvus", "分布式服务——大规模生产级，K8s 部署"),
-    ("pgvector", "Postgres 扩展——已有 PG 就加扩展，事务一致"),
-]
-for s in tools:
-    print(f"  {s[0]}: {s[1]}")
-
-# 6) 与 RAG 全链路的接口（模拟）
-print("\n=== 与 RAG 全链路的接口 ===")
-print("  B2 RAG 课的「检索」环节 = 这一课的向量库查询")
-print("  切分（B2）→ 嵌入（B2）→ 入库（本课）→ 查询（本课）→ 重排（B2）→ 生成（B2）")
-print("  向量库是 RAG 的地基：地基选错，上面全歪")
-
-print("\n完成！向量库五步：嵌入→入库→查询→近邻搜索→重排——HNSW/IVF 两族，选型四维。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 从嵌入到检索 ===
-  ① 嵌入: 文本块 → 嵌入模型 → 向量（如 768/1536 维）
-  ② 入库: 向量+原文+元数据存入向量数据库（建索引）
-  ③ 查询: 问题 → 同一嵌入模型 → 查询向量
-  ④ 近邻搜索: 在索引里找与查询向量最近的 K 个向量（ANN）
-  ⑤ 重排可选: 近邻结果可再精排（cross-encoder）提升相关性
-
-=== 暴力搜索 vs ANN（numpy 演示）===
-  数据规模: 2000 向量 × 64 维, 查询 top-5
-  暴力搜索: 亚毫秒级（耗时机器相关不打印）, top-5 索引: [1812, 1810, 980, 1791, 274]
-  要点: 2000 条暴力毫秒级；真实 RAG 百万级时暴力秒级——ANN 把百万级压回毫秒级
-
-=== ANN 索引两大族 ===
-  HNSW（图索引）: 把向量连成邻近图，搜索沿图走——快（毫秒级）、占内存、构建慢
-  IVF（倒排索引）: 先聚类分桶再桶内搜索——省内存、可调精度-速度权衡、构建较快
-
-=== 选型四维 ===
-  规模: 万级以下随便选；百万级要 ANN；亿级要分布式
-  延迟: 毫秒级要求选 HNSW；秒级可接受 IVF 也够
-  过滤: 要按元数据过滤（时间/类别）选支持 filtered search 的库
-  成本: 内存型贵（HNSW 全内存）；磁盘型省（IVF/DiskANN）
-
-=== 主流工具速览 ===
-  FAISS: 库不是服务——嵌入检索算法全家桶，自己包服务
-  Chroma: 轻量嵌入式——原型与小规模首选，pip 即装
-  Milvus: 分布式服务——大规模生产级，K8s 部署
-  pgvector: Postgres 扩展——已有 PG 就加扩展，事务一致
-
-=== 与 RAG 全链路的接口 ===
-  B2 RAG 课的「检索」环节 = 这一课的向量库查询
-  切分（B2）→ 嵌入（B2）→ 入库（本课）→ 查询（本课）→ 重排（B2）→ 生成（B2）
-  向量库是 RAG 的地基：地基选错，上面全歪
-
-完成！向量库五步：嵌入→入库→查询→近邻搜索→重排——HNSW/IVF 两族，选型四维。</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/vector-databases-and-retrieval/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A brute-force demo diagram: 2000 vectors dot-product sorted top-5, 0.20ms labeled, linear-extrapolation arrow to million scale.</p><code>Brute-force demo: 2000 entries 0.20ms; linear extrapolation million scale cannot hold — the reason for ANN.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -363,12 +259,12 @@ print("\n完成！向量库五步：嵌入→入库→查询→近邻搜索→�
 <div class="mis-no"><b>× Selection follows fame — the most famous one must be the best.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Selection follows four dimensions by scenario: Chroma lightweight for prototyping, pgvector cheapest if you already run Postgres, Milvus distributed for million-scale production, FAISS full toolbox for algorithm research. Fame and fit are different things — the one fitting your data scale and ops capability is the best.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>检索五步：嵌入、入库、查询、近邻搜索、重排——向量库管中间三步。</li><li>暴力与 ANN 量级差：百万级暴力秒级、ANN 毫秒级——HNSW 图索引与 IVF 倒排索引两族。</li><li>选型四维：规模、延迟、过滤、成本——按场景选不按名气选。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know five retrieval steps: embed (text chunks to vectors), store (vectors plus text plus metadata with index), query (question to vector by the same model), nearest-neighbor search (ANN finds nearest K), rerank (optionalfine reranking).</li><li>Know the magnitude gap between brute force and ANN: 2000 entries brute force is milliseconds; millions brute force is seconds — ANN (HNSW graph index / IVF inverted index) compresses millions back to milliseconds.</li><li>select by four dimensions: scale (ten-thousands casual / millions need ANN / hundreds of millions need distributed), latency (milliseconds choose HNSW), filtering (metadata-filter needs), cost (memory type expensive / disk type cheap).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="B2">Lesson: B2 RAG Full Chain</a></li><li><a href="L2-09">Lesson: L2-09 Vectors</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://faiss.ai" rel="noopener">FAISS docs (Meta AI)</a><small>Meta · Official docs</small></li><li><a href="https://arxiv.org/abs/1603.09320" rel="noopener">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs (HNSW)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/l4-selftest-deployment-chain/"><span>← Previous lesson</span><b>结段自测：部署方案全链路</b></a>
-<a class="next" href="/en/course/video-generation-internals/"><span>Next lesson →</span><b>视频生成原理：扩散与时序建模</b></a>
+<a href="/en/course/l4-selftest-deployment-chain/"><span>← Previous lesson</span><b>End-of-section self-test: the full deployment chain</b></a>
+<a class="next" href="/en/course/video-generation-internals/"><span>Next lesson →</span><b>Video Generation Internals: Diffusion and Temporal Modeling</b></a>
 </div>
 </article>
 <aside class="rail">

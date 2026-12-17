@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Fine-tuning: when is it needed | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/when-fine-tuning-is-needed/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,95 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: decision tree and diminishing returns</h2></header>
 <div class="ch-body"><p>Now let us see the decision tree and diminishing returns hands-on. We simulate: ① the decision tree for four problem types (knowledge gaps → RAG, wrong formats → prompts, unlike styles → few-shot, domain terms → fine-tuning); ② cost comparison of four paths (prompts minutes → few-shot hours → RAG days → fine-tuning weeks); ③ diminishing returns of data volume (the first hundred marginal +0.50, the fifth hundred only +0.04); ④ a five-item pre-fine-tuning checklist. On the cost module of the demo: cost is not just money — there are also time costs (fine-tuning cycles are week-level; the opportunity window may be missed) and labor costs (data annotation needs people). Comprehensive cost is the real cost. On the decision module of the demo: decisions must be recorded — why this path, what cheap tricks were tried, why they were not enough, all go into a decision log. Decision logs make experience inheritable, not leaving with people. On the cost module of the demo: the costs of the four paths change over time — fine-tuning service prices fall year by year (platform competition), RAG tools grow more mature (open-source vector databases are free). The cost account must be calculated by current market prices, not old data.</p><p>Run the code and look at the results: four decision-tree paths, four cost levels, five tiers of diminishing returns (cumulative 0.50 → 1.07), five checklist items. The action for this segment: run the code once, then walk your problem through the decision tree to see which path it takes. Teaching point in the diminishing-returns module of the demo: the diminishing curve is a toy model — the real fine-tuning returns curve varies by task (simple tasks diminish fast, complex tasks diminish slowly). The curve gives intuition, not precise prediction.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === C1 微调：什么时候需要 ===
-# 场景：不是所有问题都要微调——先试便宜招，微调是最后手段
-
-# 1) 决策树：问题类型 → 方案选择（模拟）
-print("=== 决策树：什么时候微调 ===")
-def decide(problem):
-    if problem["知识不够"]:
-        return "先试 RAG（检索增强）——知识外置比微调便宜"
-    if problem["格式不对"]:
-        return "先试提示词工程 + 结构化输出——prompt 就能改格式"
-    if problem["风格不像"]:
-        return "先试少样本示例（few-shot）——给几个例子就够"
-    if problem["领域术语不懂"]:
-        return "考虑微调——领域知识要进权重"
-    return "先试提示词——最便宜的招先试"
-
-cases = [
-    {"知识不够": True, "格式不对": False, "风格不像": False, "领域术语不懂": False},
-    {"知识不够": False, "格式不对": True, "风格不像": False, "领域术语不懂": False},
-    {"知识不够": False, "格式不对": False, "风格不像": True, "领域术语不懂": False},
-    {"知识不够": False, "格式不对": False, "风格不像": False, "领域术语不懂": True},
-]
-names = ["知识不够", "格式不对", "风格不像", "领域术语不懂"]
-for case, name in zip(cases, names):
-    print(f"  [{name}] → {decide(case)}")
-print("  要点：微调是最后手段——RAG/提示词/少样本都先试")
-
-# 2) 成本对比：四条路（模拟）
-print("\n=== 成本对比：四条路 ===")
-paths = [
-    ("提示词工程", "0 元训练 + 改 prompt 时间", "min级", "格式/风格问题"),
-    ("少样本示例", "0 元训练 + 例子编写", "小时级", "少量示例能覆盖的模式"),
-    ("RAG 检索增强", "向量库建设 + 检索开发", "天级", "知识不够（可更新）"),
-    ("微调", "数据标注 + 训练算力", "周级", "领域术语/深度行为改变"),
-]
-for name, cost, time_scale, use in paths:
-    print(f"  [{name}] 成本：{cost}｜周期：{time_scale}｜适用：{use}")
-print("  要点：成本与周期递增——能用便宜的就不用贵的")
-
-# 3) 数据量直觉（模拟：收益递减曲线）
-print("\n=== 数据量直觉：收益递减 ===")
-# 每增加 100 条数据的边际收益递减
-marginal = [0.50, 0.30, 0.15, 0.08, 0.04]  # 第 1-5 个百条的边际效果
-cum = 0
-for i, m in enumerate(marginal):
-    cum += m
-    print(f"  第 {i + 1} 个百条（{ (i + 1) * 100 } 条）：边际 +{m:.2f}，累计 {cum:.2f}")
-print("  要点：边际收益递减——前 100 条最值钱，后几百条收益越来越小")
-print("  真实微调经验：几百到几千条高质量样本常够一个窄任务")
-
-# 4) 微调前检查清单（模拟）
-print("\n=== 微调前检查清单 ===")
-checks = [
-    "① 便宜招试过了吗（prompt/少样本/RAG）",
-    "② 数据有吗（几百条高质量样本）",
-    "③ 数据质量把关了吗（错数据微调 = 学坏）",
-    "④ 评估方案有吗（微调前后对比题集）",
-    "⑤ 算力够吗（LoRA 消费级卡可试）",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 决策树：什么时候微调 ===
-  [知识不够] → 先试 RAG（检索增强）——知识外置比微调便宜
-  [格式不对] → 先试提示词工程 + 结构化输出——prompt 就能改格式
-  [风格不像] → 先试少样本示例（few-shot）——给几个例子就够
-  [领域术语不懂] → 考虑微调——领域知识要进权重
-  要点：微调是最后手段——RAG/提示词/少样本都先试
-
-=== 成本对比：四条路 ===
-  [提示词工程] 成本：0 元训练 + 改 prompt 时间｜周期：min级｜适用：格式/风格问题
-  [少样本示例] 成本：0 元训练 + 例子编写｜周期：小时级｜适用：少量示例能覆盖的模式
-  [RAG 检索增强] 成本：向量库建设 + 检索开发｜周期：天级｜适用：知识不够（可更新）
-  [微调] 成本：数据标注 + 训练算力｜周期：周级｜适用：领域术语/深度行为改变
-  要点：成本与周期递增——能用便宜的就不用贵的
-
-=== 数据量直觉：收益递减 ===
-  第 1 个百条（100 条）：边际 +0.50，累计 0.50
-  第 2 个百条（200 条）：边际 +0.30，累计 0.80
-  第 3 个百条（300 条）：边际 +0.15，累计 0.95
-  第 4 个百条（400 条）：边际 +0.08，累计 1.03
-  第 5 个百条（500 条）：边际 +0.04，累计 1.07
-  要点：边际收益递减——前 100 条最值钱，后几百条收益越来越小
-  真实微调经验：几百到几千条高质量样本常够一个窄任务
-
-=== 微调前检查清单 ===
-  ① 便宜招试过了吗（prompt/少样本/RAG）
-  ② 数据有吗（几百条高质量样本）
-  ③ 数据质量把关了吗（错数据微调 = 学坏）
-  ④ 评估方案有吗（微调前后对比题集）
-  ⑤ 算力够吗（LoRA 消费级卡可试）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/when-fine-tuning-is-needed/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: four decisions, four cost levels, diminishing marginal returns (+0.50 → +0.04)</p><code>Hands-on demo: walk the decision tree, see five tiers of diminishing returns — data is not the more the better</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -347,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× After fine-tuning the effect must improve — no evaluation needed.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. Fine-tuning may overfit (only good at training questions) or cause catastrophic forgetting (general ability drops) — the same question set must be run before and after fine-tuning for comparison (the method of the B7 evaluation lesson); only release when scores rise.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>决策树：知识不够先 RAG、格式不对先提示词、风格不像先少样本、领域术语才微调——便宜招先试贵招后置。</li><li>成本账：四条路成本与周期递增（提示词min级 → 少样本小时级 → RAG 天级 → 微调周级）——能用便宜的就不用贵的。</li><li>数据账：边际收益递减（前百条最值钱）——几百到几千条高质量样本常够窄任务，质量比数量重要；微调前后必须评测对比。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Decide: fine-tuning is the last resort — knowledge gaps try RAG first, wrong formats try prompts first, unlike styles try few-shot first; only domain terms consider fine-tuning.</li><li>Know the cost account: four paths with increasing costs and cycles (prompts minutes → few-shot hours → RAG days → fine-tuning weeks) — use cheap ones when they work.</li><li>Know the data account: diminishing marginal returns of data volume (the first hundred are most valuable) — a few hundred to a few thousand high-quality samples often suffice for a narrow task; quality matters more than quantity.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/">Term: Fine-tuning</a></li><li><a href="https://learn.specul.com/en/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/">Term: RAG</a></li><li><a href="https://learn.specul.com/en/term/%E9%9B%B6%E6%A0%B7%E6%9C%AC%E4%B8%8E%E5%B0%91%E6%A0%B7%E6%9C%AC/">Term: Zero-shot and few-shot</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/">Term: Training data provenance</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2305.11206" rel="noopener">LIMA: Less Is More for Alignment</a><small>arXiv:2305.11206 · Paper</small></li><li><a href="https://platform.openai.com/docs/guides/fine-tuning" rel="noopener">OpenAI fine-tuning guide</a><small>OpenAI · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/guardrails-permissions-and-degradation/"><span>← Previous lesson</span><b>护栏、权限与失败降级：出错时不炸</b></a>
-<a class="next" href="/en/course/alignment-in-practice/"><span>Next lesson →</span><b>对齐实战：SFT、RLHF 与 GRPO</b></a>
+<a href="/en/course/guardrails-permissions-and-degradation/"><span>← Previous lesson</span><b>Guardrails, permissions, and failure degradation: not exploding when errors happen</b></a>
+<a class="next" href="/en/course/alignment-in-practice/"><span>Next lesson →</span><b>Alignment in practice: SFT, RLHF, and GRPO</b></a>
 </div>
 </article>
 <aside class="rail">

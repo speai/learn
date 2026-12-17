@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Experiment Records and Repro Reports: The Culture of…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/experiment-records-and-repro-reports/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,98 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Records and Reports</h2></header>
 <div class="ch-body"><p>Now run the documentation hands-on. We simulate four things: the five record elements (with key points); the five-section repro report structure (summary, environment, steps, result comparison, conclusion); three difference types (random, environmental, substantive) with handling; and the six-item report checklist. The simulated data in the hands-on part is a teaching sample — real experiment records are more complex than samples (multiple iterations, multiple branches, multiple reruns), but the structure is the same: purpose, setup, results, conclusions, environment — five elements unchanged, only the content volume changes. Run the simulated code and write the four things (elements, report structure, difference types, checklist) into your own experiment notebook — simulation is rehearsal; the notebook is the asset.</p><p>Run the code and see the result: the elements, the report structure, the difference types, and the checklist. The action of this section: open your last experiment record and check the five elements — which are missing. On self-check action for the hands-on part: compare the simulated report against your last experiment report — summary one sentence, environment complete, steps followable, comparison with difference analysis, conclusion credible. Five-item self-check; missing items are documentation debt. On comparison exercise for the hands-on part: compare your experiment records with the simulated report section by section — which section is missing in records, which in report; the gap list is your documentation-completion plan. Comparing out gaps is the output of the hands-on part.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === G4 实验记录与 repro 报告 ===
-# 场景：可复现文化
-
-# 1) 实验记录五要素（模拟）
-print("=== 实验记录五要素 ===")
-elements = [
-    ("① 实验目的", "为什么做这个实验（验证假设/对比/调试）", "目的不明记录白记"),
-    ("② 实验设置", "数据/模型/超参/环境全记录", "设置不全复现不了"),
-    ("③ 实验结果", "指标数值+原始输出（日志/曲线）", "结果要可追溯"),
-    ("④ 结论与判断", "结果说明什么、下一步做什么", "结论连着决策"),
-    ("⑤ 环境与版本", "代码版本/数据版本/依赖版本", "版本漂移是复现杀手"),
-]
-for name, what, note in elements:
-    print(f"  [{name}] {what}")
-    print(f"       要点：{note}")
-print("  要点：五要素是实验的完整档案——缺一项三个月后自己都看不懂")
-
-# 2) repro 报告结构模拟（模拟模板）
-print("\n=== repro 报告结构（五段式）===")
-report = [
-    ("① 摘要", "一句话：复现了什么、结论是什么、与原论文差异"),
-    ("② 环境", "硬件/软件/依赖版本/数据版本——可重跑的前提"),
-    ("③ 步骤", "复现步骤清单（命令级）——照做能跑出同样结果"),
-    ("④ 结果对比", "复现结果 vs 论文结果（表格）——差异与原因分析"),
-    ("⑤ 结论", "复现成功/部分成功/失败——可信度评价"),
-]
-for name, content in report:
-    print(f"  [{name}] {content}")
-print("  要点：五段式报告——摘要给结论、环境保重跑、步骤可照做、对比见差异、结论定可信")
-
-# 3) 复现差异类型模拟（模拟分类）
-print("\n=== 复现差异三类型 ===")
-diffs = [
-    ("随机差异", "种子不同导致的小波动（±1% 内正常）", "可接受——报告方差即可"),
-    ("环境差异", "库版本/硬件不同导致的系统偏差", "要记录——版本锁定或说明"),
-    ("实质差异", "结果显著不同（超 5%）或方向相反", "要追查——论文有误或复现有误"),
-]
-for name, what, action in diffs:
-    print(f"  [{name}] {what}")
-    print(f"       处理：{action}")
-print("  要点：差异不是失败是信息——随机差异正常、环境差异记录、实质差异追查")
-
-# 4) repro 报告检查清单（模拟）
-print("\n=== repro 报告检查清单 ===")
-checks = [
-    "① 摘要一句话能说清吗（复现了什么+差异）",
-    "② 环境版本全吗（代码/数据/依赖三版本）",
-    "③ 步骤命令级吗（照做能跑吗）",
-    "④ 结果对比有表吗（复现 vs 论文）",
-    "⑤ 差异原因分析了吗（随机/环境/实质分类）",
-    "⑥ 结论可信度定了吗（成功/部分/失败）",
-]
-for c in checks:
-    print(f"  {c}")
-print("  要点：六项检查全过报告才可交付——repro 报告是复现文化的载体")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 实验记录五要素 ===
-  [① 实验目的] 为什么做这个实验（验证假设/对比/调试）
-       要点：目的不明记录白记
-  [② 实验设置] 数据/模型/超参/环境全记录
-       要点：设置不全复现不了
-  [③ 实验结果] 指标数值+原始输出（日志/曲线）
-       要点：结果要可追溯
-  [④ 结论与判断] 结果说明什么、下一步做什么
-       要点：结论连着决策
-  [⑤ 环境与版本] 代码版本/数据版本/依赖版本
-       要点：版本漂移是复现杀手
-  要点：五要素是实验的完整档案——缺一项三个月后自己都看不懂
-
-=== repro 报告结构（五段式）===
-  [① 摘要] 一句话：复现了什么、结论是什么、与原论文差异
-  [② 环境] 硬件/软件/依赖版本/数据版本——可重跑的前提
-  [③ 步骤] 复现步骤清单（命令级）——照做能跑出同样结果
-  [④ 结果对比] 复现结果 vs 论文结果（表格）——差异与原因分析
-  [⑤ 结论] 复现成功/部分成功/失败——可信度评价
-  要点：五段式报告——摘要给结论、环境保重跑、步骤可照做、对比见差异、结论定可信
-
-=== 复现差异三类型 ===
-  [随机差异] 种子不同导致的小波动（±1% 内正常）
-       处理：可接受——报告方差即可
-  [环境差异] 库版本/硬件不同导致的系统偏差
-       处理：要记录——版本锁定或说明
-  [实质差异] 结果显著不同（超 5%）或方向相反
-       处理：要追查——论文有误或复现有误
-  要点：差异不是失败是信息——随机差异正常、环境差异记录、实质差异追查
-
-=== repro 报告检查清单 ===
-  ① 摘要一句话能说清吗（复现了什么+差异）
-  ② 环境版本全吗（代码/数据/依赖三版本）
-  ③ 步骤命令级吗（照做能跑吗）
-  ④ 结果对比有表吗（复现 vs 论文）
-  ⑤ 差异原因分析了吗（随机/环境/实质分类）
-  ⑥ 结论可信度定了吗（成功/部分/失败）
-  要点：六项检查全过报告才可交付——repro 报告是复现文化的载体</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/experiment-records-and-repro-reports/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A five-section report: summary, environment, steps, comparison, conclusion in report layout, each section labeled with role.</p><code>Five-section report: summary conclusion, environment rerun, steps followable, comparison difference, conclusion credibility.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -350,12 +259,12 @@ print("  要点：六项检查全过报告才可交付——repro 报告是复�
 <div class="mis-no"><b>× A reproduction difference means the paper is wrong.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Differences have three sources: random (seeds), environmental (versions), substantive (real error). Classify first — random and environmental differences are normal; only substantive differences (over five percent or opposite direction) suggest paper error or reproduction error. Investigate before blaming.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>记录五要素：目的、设置、结果、结论、环境版本——完整档案是复现地基。</li><li>五段式报告：摘要、环境、步骤、对比、结论——每段服务它的读者。</li><li>差异三类型：随机可接受、环境要记录、实质要追查——差异是信息不是失败。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know five record elements: purpose (why), setup (data/model/hyperparams/env), results (numbers plus raw output), conclusions (next steps), environment versions (code/data/deps) — miss one and future-you cannot understand.</li><li>Write the five-section repro report: summary (one sentence), environment (rerun premise), steps (command-level), result comparison (table), conclusion (credibility verdict).</li><li>Classify differences into three types: random (acceptable, report variance), environmental (record versions), substantive (investigate — paper error or reproduction error).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%BC%95%E7%94%A8%E4%B8%8E%E5%8F%AF%E8%BF%BD%E6%BA%AF/">Term: Citations and traceability</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/">Term: Training data provenance</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g4-repro" rel="noopener">Reproducible research consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/g4-provenance" rel="noopener">Training data provenance entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g4-repro" rel="noopener">Reproducible research consensus</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/g4-provenance" rel="noopener">Training data provenance entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/math-notation-speedrun/"><span>← Previous lesson</span><b>数学 notation 速通：论文公式不再劝退</b></a>
-<a class="next" href="/en/course/oss-reproduction-engineering/"><span>Next lesson →</span><b>开源复现工程：读代码→跑通→改动</b></a>
+<a href="/en/course/math-notation-speedrun/"><span>← Previous lesson</span><b>Math Notation Speed-Run: Paper Formulas No Longer Discourage</b></a>
+<a class="next" href="/en/course/oss-reproduction-engineering/"><span>Next lesson →</span><b>Open-Source Reproduction Engineering: Read Code, Run It, Modify It</b></a>
 </div>
 </article>
 <aside class="rail">

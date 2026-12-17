@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Hardware-Line Self-Test and Deployment Chain: Eight-Lesson…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/hardware-line-selftest-and-deployment-chain/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,113 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Self-Test and Chain Walkthrough</h2></header>
 <div class="ch-body"><p>Now run the self-test hands-on. We simulate: the eight-question quiz with answers; a full deployment-chain walkthrough for a personal developer (need: learning plus coding assistant, 13B class; hardware: existing RTX 4060 8GB, 13B int4 about 6.5GB, tight but feasible; format: GGUF; engine: Ollama to start; deployment: run, verify, hook into the editor plugin; acceptance: all five pass); the seven-item self-check list; and the graduation standard. On quiz-usage note in the demo: the eight answers are in the demo output — but do not read them before answering. Answer first is verification; read after is learning. Reverse the order and the verification is lost. On self-test extension note in the demo: the eight questions are core questions — you can also set your own questions (one self-test question per lesson); the personal question bank grows thicker and review efficiency grows higher. On the comparison teaching point in the chain-walkthrough module of the demo: each of the six example links is labeled with the lesson knowledge it uses — when doing your own walkthrough, label the lesson numbers too; a link you cannot label is a knowledge blind spot; go back and fill that lesson.</p><p>Run the code and see the result: the quiz, the chain walkthrough, the self-check list, and the graduation standard. The action of this section: answer the eight questions from memory first, then check — the gap between your answers and the key is your review list. On re-test suggestion for the hands-on part: re-answer the eight questions after a week — wrong the first time and wrong again means that lesson is truly not understood; go back and relearn. Right the first time and right again means truly mastered. Re-testing is a simple way to keep knowledge fresh. On the hands-on part: finish the eight questions within ten minutes — the self-test measures familiarity, not depth; any question taking over a minute means that lesson is unfamiliar; mark it for relearning.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === D8 硬件线自测与部署链 ===
-# 场景：八课知识自测 + 完整部署链推演
-
-# 1) 硬件线八课知识自测（模拟题库）
-print("=== 硬件线八课知识自测 ===")
-quiz = [
-    ("D1", "GPU/CPU/NPU 各管什么？", "GPU 算矩阵、CPU 管调度、NPU 管边缘"),
-    ("D2", "7B int4 模型 8GB 显存够吗？", "权重 3.5GB + KV + 开销约 15%，短上下文够"),
-    ("D3", "GGUF 给哪个引擎系？", "llama.cpp/Ollama 系；AWQ/GPTQ 给 vLLM 系"),
-    ("D4", "团队高并发服务选哪个引擎？", "vLLM（连续批处理 + OpenAI 兼容接口）"),
-    ("D5", "每天 4 小时用，租还是买？", "租——买卡回本期 67 个月"),
-    ("D6", "部署链路五步是什么？", "选模型→选格式→下载→起服务→验证接入"),
-    ("D7", "调优先调哪两个参数？", "线程数与 GPU 层数——收益最大"),
-    ("D8", "部署验收五项是什么？", "功能/性能/并发/稳定/安全——全过才算完成"),
-]
-for lesson, q, a in quiz:
-    print(f"  [{lesson}] {q}")
-    print(f"       答：{a}")
-print("  要点：八题全对说明硬件线知识过关——错哪课回哪课")
-
-# 2) 完整部署链推演（模拟：个人开发者场景）
-print("\n=== 完整部署链推演（个人开发者）===")
-chain = [
-    ("需求", "个人学习+写代码助手，13B 级模型够用"),
-    ("硬件", "已有 RTX 4060 8GB——13B int4 约 6.5GB，紧但可行"),
-    ("格式", "GGUF（llama.cpp 系，个人场景）"),
-    ("引擎", "Ollama 起步（一条命令），不够再 llama.cpp 调优"),
-    ("部署", "ollama run 模型名 → 对话验证 → 接入编辑器插件"),
-    ("验收", "功能✓ 速度≥10 token/秒✓ 单人使用✓ 稳定✓ 不对公网✓"),
-]
-for step, detail in chain:
-    print(f"  [{step}] {detail}")
-print("  要点：八课知识串成一条链——从需求到验收全程贯通")
-
-# 3) 部署链自检清单（模拟）
-print("\n=== 部署链自检清单 ===")
-checks = [
-    "① 需求清楚吗：任务、规模、预算三定",
-    "② 硬件匹配吗：显存账算过（D2）",
-    "③ 格式对吗：引擎系匹配（D3/D4）",
-    "④ 账算过吗：租买调对比（D5）",
-    "⑤ 链路通吗：五步走完（D6）",
-    "⑥ 速度调了吗：基线+单变量（D7）",
-    "⑦ 验收全吗：五项全过（D6）",
-]
-for c in checks:
-    print(f"  {c}")
-print("  要点：七项自检全过，部署才算真正完成")
-
-# 4) 硬件线毕业标准（模拟）
-print("\n=== 硬件线毕业标准 ===")
-grad = [
-    "能看懂硬件参数表（GPU 显存/CPU 核数/内存带宽）",
-    "能算显存账（权重+KV+开销）",
-    "能选格式与引擎（场景定引擎、引擎定格式）",
-    "能算租用账（租买调三笔账）",
-    "能独立部署（五步链路+翻车排查）",
-    "能调优（基线+单变量+日志）",
-]
-for g in grad:
-    print(f"  ✓ {g}")
-print("  要点：六项能力全具备，硬件线毕业——去 F 线学场景应用")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 硬件线八课知识自测 ===
-  [D1] GPU/CPU/NPU 各管什么？
-       答：GPU 算矩阵、CPU 管调度、NPU 管边缘
-  [D2] 7B int4 模型 8GB 显存够吗？
-       答：权重 3.5GB + KV + 开销约 15%，短上下文够
-  [D3] GGUF 给哪个引擎系？
-       答：llama.cpp/Ollama 系；AWQ/GPTQ 给 vLLM 系
-  [D4] 团队高并发服务选哪个引擎？
-       答：vLLM（连续批处理 + OpenAI 兼容接口）
-  [D5] 每天 4 小时用，租还是买？
-       答：租——买卡回本期 67 个月
-  [D6] 部署链路五步是什么？
-       答：选模型→选格式→下载→起服务→验证接入
-  [D7] 调优先调哪两个参数？
-       答：线程数与 GPU 层数——收益最大
-  [D8] 部署验收五项是什么？
-       答：功能/性能/并发/稳定/安全——全过才算完成
-  要点：八题全对说明硬件线知识过关——错哪课回哪课
-
-=== 完整部署链推演（个人开发者）===
-  [需求] 个人学习+写代码助手，13B 级模型够用
-  [硬件] 已有 RTX 4060 8GB——13B int4 约 6.5GB，紧但可行
-  [格式] GGUF（llama.cpp 系，个人场景）
-  [引擎] Ollama 起步（一条命令），不够再 llama.cpp 调优
-  [部署] ollama run 模型名 → 对话验证 → 接入编辑器插件
-  [验收] 功能✓ 速度≥10 token/秒✓ 单人使用✓ 稳定✓ 不对公网✓
-  要点：八课知识串成一条链——从需求到验收全程贯通
-
-=== 部署链自检清单 ===
-  ① 需求清楚吗：任务、规模、预算三定
-  ② 硬件匹配吗：显存账算过（D2）
-  ③ 格式对吗：引擎系匹配（D3/D4）
-  ④ 账算过吗：租买调对比（D5）
-  ⑤ 链路通吗：五步走完（D6）
-  ⑥ 速度调了吗：基线+单变量（D7）
-  ⑦ 验收全吗：五项全过（D6）
-  要点：七项自检全过，部署才算真正完成
-
-=== 硬件线毕业标准 ===
-  ✓ 能看懂硬件参数表（GPU 显存/CPU 核数/内存带宽）
-  ✓ 能算显存账（权重+KV+开销）
-  ✓ 能选格式与引擎（场景定引擎、引擎定格式）
-  ✓ 能算租用账（租买调三笔账）
-  ✓ 能独立部署（五步链路+翻车排查）
-  ✓ 能调优（基线+单变量+日志）
-  要点：六项能力全具备，硬件线毕业——去 F 线学场景应用</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/hardware-line-selftest-and-deployment-chain/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A self-test flow table: answer from memory, check, mark the gap, list review items — a four-step loop.</p><code>Self-test flow: answer from memory, check, mark the gap, list review items — the gap is the review list.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -365,12 +259,12 @@ print("  要点：六项能力全具备，硬件线毕业——去 F 线学场�
 <div class="mis-no"><b>× Line F is optional after the hardware line.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Line F is where hardware knowledge meets real scenarios — without it, the eight lessons stay abstract. Foundation without building is incomplete; F is the natural next stop.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>八课一线：自测是镜子照差距，链推演把课串成实战。</li><li>完整链推演：需求、硬件、格式、引擎、部署、验收——六环每环对应一课。</li><li>毕业标准：六项能力从看参数表到调优；然后 F 线学场景应用。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Pass the eight-lesson self-test: one question per lesson (D1-D8), wrong answers point to the lesson to revisit.</li><li>Walk the full deployment chain: need, hardware, format, engine, deployment, acceptance — eight lessons strung into one line.</li><li>Meet the graduation standard: six capabilities from reading spec sheets to tuning; then move to line F for scenario application.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/">Term: Local deployment</a></li><li><a href="https://learn.specul.com/en/term/GPU/">Term: GPU</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp repository documentation</a><small>ggml-org · Official docs</small></li><li><a href="https://docs.vllm.ai/" rel="noopener">vLLM official documentation</a><small>vLLM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/inference-tuning/"><span>← Previous lesson</span><b>推理调优：让模型跑得快又好</b></a>
-<a class="next" href="/en/course/public-dataset-map/"><span>Next lesson →</span><b>数据从哪来：公开数据集地图</b></a>
+<a href="/en/course/inference-tuning/"><span>← Previous lesson</span><b>Inference Tuning: Making Models Fast and Good</b></a>
+<a class="next" href="/en/course/public-dataset-map/"><span>Next lesson →</span><b>Where Data Comes From: The Public Dataset Map</b></a>
 </div>
 </article>
 <aside class="rail">

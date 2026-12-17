@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Paper Structure Close Reading: Review Contribution…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/paper-structure-close-reading/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,95 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Six Parts and Three Passes</h2></header>
 <div class="ch-body"><p>Now run the structure hands-on. We simulate: the six parts with review focuses; the three-pass reading method (bird view 10 minutes, structure 30 minutes, close reading by need); the contribution review checklist (four questions); and four common reading mistakes. On the three-pass module of the demo: the time budgets (10/30/by need) are defaults — when paper quality is poor the bird view can stop (not worth deep reading); when the paper is key the close reading can exceed the structure pass. Budgets follow value. Teaching point in the contribution-checklist module of the demo: the four questions have a dependency chain — claim is the start (no claim nothing to review), authenticity relies on citations (no citation check cannot judge novelty), evidence relies on experiments (no experiment check cannot trust the claim), boundary relies on limits (no limit check cannot set scope). The four questions interlock.</p><p>Run the code and see the result: the six parts, the three passes, the contribution checklist, and the mistakes. The action of this section: take a paper you know and map its six parts — does each part answer its review question. On the hands-on part: take a paper you read recently and redo the three passes — first pass 10 minutes bird view to judge value, second pass 30 minutes to grasp the main line. Redo once and you will feel the difference from linear reading. On note-taking suggestion for the hands-on part: when reading papers keep review notes — one line per part (part name, review question, my answer). Notes are your paper-review ledger; comparing multiple papers side by side deepens the feel.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === G1 论文结构精读 ===
-# 场景：贡献/方法/实验分开审
-
-# 1) 论文结构六部件（模拟）
-print("=== 论文结构六部件 ===")
-parts = [
-    ("① 标题与摘要", "论文卖什么——30 秒判断值不值得读", "摘要含贡献声明吗"),
-    ("② 引言", "问题是什么、为什么重要、别人做到哪", "问题定义清晰吗"),
-    ("③ 方法", "怎么做的——核心贡献所在", "方法可复现吗（细节够吗）"),
-    ("④ 实验", "做得怎么样——证据所在", "基线公平吗、消融有吗"),
-    ("⑤ 结论与局限", "说明了什么、没说明什么", "局限诚实吗"),
-    ("⑥ 附录与引用", "细节在哪、来源是谁", "引用覆盖关键前人工作吗"),
-]
-for name, what, check in parts:
-    print(f"  [{name}] {what}")
-    print(f"       审什么：{check}")
-print("  要点：六部件各有审查重点——摘要判断价值、方法看可复现、实验看证据")
-
-# 2) 三遍读法模拟（模拟流程）
-print("\n=== 三遍读法 ===")
-passes = [
-    ("第一遍：鸟瞰（10 min）", "读标题摘要引言结论——判断论文类型与价值", "决定要不要深读"),
-    ("第二遍：结构（30 min）", "读方法骨架与实验设置——不纠结细节", "抓主线：问题→方法→证据"),
-    ("第三遍：精读（按需）", "挑关键章节深读——公式推导、实验细节", "带着问题读，不为读而读"),
-]
-for name, what, goal in passes:
-    print(f"  [{name}] {what}")
-    print(f"       目标：{goal}")
-print("  要点：三遍递进——鸟瞰定价值、结构抓主线、精读解问题；别从头到尾一遍读")
-
-# 3) 贡献审查清单（模拟）
-print("\n=== 贡献审查清单 ===")
-checks = [
-    "① 贡献声明：论文声称的新东西是什么（新方法/新数据/新分析）",
-    "② 贡献真实性：声称的新东西真是新的吗（查引用对比前人）",
-    "③ 贡献证据：实验支持贡献声明吗（证据与声明匹配吗）",
-    "④ 贡献边界：贡献在什么条件下成立（局限声明覆盖吗）",
-]
-for c in checks:
-    print(f"  {c}")
-print("  要点：贡献四问——声明、真实、证据、边界；四问都过才算读懂贡献")
-
-# 4) 常见读论文误区（模拟）
-print("\n=== 常见读论文误区 ===")
-mistakes = [
-    ("从头读到尾", "线性读法效率低——三遍读法省时且深入"),
-    ("纠结每个公式", "非核心公式跳过——主线通了再回头"),
-    ("只读结论", "结论没有证据支撑就是口号——必须看实验"),
-    ("不查引用", "贡献是否新要看引用对比——不查引用容易误判"),
-]
-for name, why in mistakes:
-    print(f"  [{name}] {why}")
-print("  要点：误区都违反同一原则——结构化阅读、证据优先")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 论文结构六部件 ===
-  [① 标题与摘要] 论文卖什么——30 秒判断值不值得读
-       审什么：摘要含贡献声明吗
-  [② 引言] 问题是什么、为什么重要、别人做到哪
-       审什么：问题定义清晰吗
-  [③ 方法] 怎么做的——核心贡献所在
-       审什么：方法可复现吗（细节够吗）
-  [④ 实验] 做得怎么样——证据所在
-       审什么：基线公平吗、消融有吗
-  [⑤ 结论与局限] 说明了什么、没说明什么
-       审什么：局限诚实吗
-  [⑥ 附录与引用] 细节在哪、来源是谁
-       审什么：引用覆盖关键前人工作吗
-  要点：六部件各有审查重点——摘要判断价值、方法看可复现、实验看证据
-
-=== 三遍读法 ===
-  [第一遍：鸟瞰（10 min）] 读标题摘要引言结论——判断论文类型与价值
-       目标：决定要不要深读
-  [第二遍：结构（30 min）] 读方法骨架与实验设置——不纠结细节
-       目标：抓主线：问题→方法→证据
-  [第三遍：精读（按需）] 挑关键章节深读——公式推导、实验细节
-       目标：带着问题读，不为读而读
-  要点：三遍递进——鸟瞰定价值、结构抓主线、精读解问题；别从头到尾一遍读
-
-=== 贡献审查清单 ===
-  ① 贡献声明：论文声称的新东西是什么（新方法/新数据/新分析）
-  ② 贡献真实性：声称的新东西真是新的吗（查引用对比前人）
-  ③ 贡献证据：实验支持贡献声明吗（证据与声明匹配吗）
-  ④ 贡献边界：贡献在什么条件下成立（局限声明覆盖吗）
-  要点：贡献四问——声明、真实、证据、边界；四问都过才算读懂贡献
-
-=== 常见读论文误区 ===
-  [从头读到尾] 线性读法效率低——三遍读法省时且深入
-  [纠结每个公式] 非核心公式跳过——主线通了再回头
-  [只读结论] 结论没有证据支撑就是口号——必须看实验
-  [不查引用] 贡献是否新要看引用对比——不查引用容易误判
-  要点：误区都违反同一原则——结构化阅读、证据优先</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/paper-structure-close-reading/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A three-pass diagram: bird view (10 minutes), structure (30 minutes), close reading (by need) three stages, each labeled with goal.</p><code>Three passes: bird view value, structure main line, close reading problems — progressive, not one linear read.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -347,12 +259,12 @@ print("  要点：误区都违反同一原则——结构化阅读、证据优�
 <div class="mis-no"><b>× Every formula in a paper must be understood.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Non-core formulas can be skipped on the first passes — grasp the main line first (problem, method, evidence), return to formulas when the main line is clear. Understanding everything before understanding anything means understanding nothing.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>六部件：标题摘要、引言、方法、实验、结论、附录——各有审查重点。</li><li>三遍读法：鸟瞰 10 min定价值、结构 30 min抓主线、精读按需解问题。</li><li>贡献审查：四问（声明、真实、证据、边界）——四问都过才懂；证据优先永远。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know six paper parts: title and abstract (what it sells), introduction (the problem), method (the contribution), experiments (the evidence), conclusion (limits), appendix (details).</li><li>Run three-pass reading: bird view (10 minutes, decide value), structure (30 minutes, grasp the main line), close reading (by need, solve problems).</li><li>Review contributions with four questions: claimed, real (check citations), evidenced (experiments match claims), bounded (limits cover conditions).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%BC%95%E7%94%A8%E4%B8%8E%E5%8F%AF%E8%BF%BD%E6%BA%AF/">Term: Citations and traceability</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g1-reading" rel="noopener">Paper reading method consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/g1-citation" rel="noopener">Citations and traceability entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g1-reading" rel="noopener">Paper reading method consensus</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/g1-citation" rel="noopener">Citations and traceability entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/dataset-cards-and-reproducibility/"><span>← Previous lesson</span><b>数据集卡片与可复现：别人能用你的数据</b></a>
-<a class="next" href="/en/course/experiment-design-and-ablation/"><span>Next lesson →</span><b>实验设计与消融：结论可信吗</b></a>
+<a href="/en/course/dataset-cards-and-reproducibility/"><span>← Previous lesson</span><b>Dataset Cards and Reproducibility: Making Your Data Usable by Others</b></a>
+<a class="next" href="/en/course/experiment-design-and-ablation/"><span>Next lesson →</span><b>Experiment Design and Ablation: Are Conclusions Trustworthy</b></a>
 </div>
 </article>
 <aside class="rail">

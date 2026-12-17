@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Fact-checking and copyright in creation | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/fact-checking-and-copyright/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,95 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: three-level checking demo</h2></header>
 <div class="ch-body"><p>Now let us see three-level checking hands-on. We simulate three claims: ① GPT-4 is released by OpenAI — core fact, check the official release page, high credibility; ② GPT-4 has 1.8 trillion parameters — precise number, not published officially, low credibility do not trust; ③ GPT-4 supports multimodal input — product capability, check official docs, medium credibility. Three claims, three checking methods. On the demo: credibility is relative — GPT-4 supports multimodal had low credibility initially (not published) and high credibility after release (docs confirmed). The same claim has different credibility at different times; checking must check primary sources of the present. On the demo: the present-ness of checking — the credibility of a claim changes over time; checking must check primary sources of the present, do not use old docs to check new claims. Information has timeliness; checking also needs timeliness awareness.</p><p>Run the code and look at the results: core facts high credibility, precise numbers low credibility, product capabilities medium credibility. The action for this segment: run the code once, then walk one AI claim in your own creation through the three-level checking. The connection with the L4-18 evaluation set: the evaluation set lesson covers fixed grading criteria — checking also needs fixed criteria: per official docs/paper originals, not per secondhand retellings. Fixed criteria give checking consistency. This echoes the L5-16 reproduction: the reproduction lesson covers fixing seeds for parameters — checking also needs fixed criteria: check the same claim with the same standard, do not check docs this time and retellings next time. Consistent criteria make checking reproducible.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === A8 创作中的事实核查与版权 ===
-# 场景：用得省心合规——事实核查流程、AI 内容检测、版权边界、署名习惯
-
-# 1) 事实核查：AI 生成内容的三级核查
-print("=== 事实核查：三级核查 ===")
-claims = [
-    ("GPT-4 是 OpenAI 发布的", "核心事实", "高——查官方发布页"),
-    ("GPT-4 有 1.8 万亿参数", "精确数字", "低——官方未公布，别信"),
-    ("GPT-4 支持多模态输入", "产品能力", "中——查官方文档"),
-]
-for claim, kind, level in claims:
-    print(f"  [{kind}] {claim} → 可信度 {level}")
-print("  要点：精确数字最可疑（幻觉高发区），核心事实查一手来源")
-
-# 2) AI 内容检测：水印与元数据
-print("\n=== AI 内容检测：两条路 ===")
-print("  水印：SynthID 把不可见水印嵌入生成内容（人眼不可见、可检测）")
-print("  元数据：C2PA 内容凭证记录创作来源（谁做的、改过什么）")
-print("  要点：检测是军备竞赛——能检测的只是部分，别依赖单一手段")
-
-# 3) 版权边界：哪些内容能用
-print("\n=== 版权边界 ===")
-can = [
-    "AI 生成的文字初稿：人改写后使用——通常可行（但别直接当原创发表）",
-    "公开数据集训练模型：看许可证——CC BY 要署名、非商用要留意",
-    "AI 生成的图：平台规则各异——商用前查平台政策",
-]
-cant = [
-    "把 AI 生成的作品直接当自己的原创发表——侵权风险",
-    "用 AI 复刻他人画作风格并署名原作者——风格不受版权保护但署名造假",
-    "把训练数据里的受版权保护内容原样输出——侵权",
-]
-for c in can:
-    print(f"  [可做] {c}")
-for c in cant:
-    print(f"  [别做] {c}")
-
-# 4) 署名习惯：创作记录
-print("\n=== 署名与创作记录 ===")
-records = [
-    "用了哪些 AI 工具？（模型名 + 版本）",
-    "AI 做了什么？（草稿/润色/配图）",
-    "人做了什么？（改写/核查/编排）",
-    "素材来源？（数据集/图片的许可证）",
-]
-for r in records:
-    print(f"  - {r}")
-print("  要点：记录创作链路——争议时自证清白，也方便复用")
-
-# 5) 核查清单
-print("\n=== 创作核查清单 ===")
-checks = [
-    "① 事实类内容：逐条核一手来源，数字最可疑",
-    "② 引用类内容：查引文是否真实存在（AI 会编造引用）",
-    "③ 版权类内容：查许可证与平台规则",
-    "④ 发布前：标注 AI 参与（平台要求时）",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 事实核查：三级核查 ===
-  [核心事实] GPT-4 是 OpenAI 发布的 → 可信度 高——查官方发布页
-  [精确数字] GPT-4 有 1.8 万亿参数 → 可信度 低——官方未公布，别信
-  [产品能力] GPT-4 支持多模态输入 → 可信度 中——查官方文档
-  要点：精确数字最可疑（幻觉高发区），核心事实查一手来源
-
-=== AI 内容检测：两条路 ===
-  水印：SynthID 把不可见水印嵌入生成内容（人眼不可见、可检测）
-  元数据：C2PA 内容凭证记录创作来源（谁做的、改过什么）
-  要点：检测是军备竞赛——能检测的只是部分，别依赖单一手段
-
-=== 版权边界 ===
-  [可做] AI 生成的文字初稿：人改写后使用——通常可行（但别直接当原创发表）
-  [可做] 公开数据集训练模型：看许可证——CC BY 要署名、非商用要留意
-  [可做] AI 生成的图：平台规则各异——商用前查平台政策
-  [别做] 把 AI 生成的作品直接当自己的原创发表——侵权风险
-  [别做] 用 AI 复刻他人画作风格并署名原作者——风格不受版权保护但署名造假
-  [别做] 把训练数据里的受版权保护内容原样输出——侵权
-
-=== 署名与创作记录 ===
-  - 用了哪些 AI 工具？（模型名 + 版本）
-  - AI 做了什么？（草稿/润色/配图）
-  - 人做了什么？（改写/核查/编排）
-  - 素材来源？（数据集/图片的许可证）
-  要点：记录创作链路——争议时自证清白，也方便复用
-
-=== 创作核查清单 ===
-  ① 事实类内容：逐条核一手来源，数字最可疑
-  ② 引用类内容：查引文是否真实存在（AI 会编造引用）
-  ③ 版权类内容：查许可证与平台规则
-  ④ 发布前：标注 AI 参与（平台要求时）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/fact-checking-and-copyright/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: three claims (core fact/precise number/product capability) three checking methods three credibility levels</p><code>Hands-on demo: three claims three checking methods — core facts high, precise numbers low, product capabilities medium</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -347,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Detection tools can find all AI content.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Detection is an arms race — watermarks can be removed, metadata can be stripped; a single method will miss. Detection can only be a reference; cross-signals plus human judgment are reliable.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>事实核查三级：核心事实查一手来源、精确数字最可疑（幻觉高发区）、产品能力查官方文档——数字 &gt; 引用 &gt; 案例 &gt; 观点。</li><li>内容检测两条路：SynthID 水印（嵌入内容）与 C2PA 元数据（记录出处）——检测是军备竞赛，组合信号才可靠。</li><li>版权与署名：分清红线（别当原创/别署名造假/别原样输出）与灰区（初稿人改可用/许可证要查）；署名四要素记录创作链路。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Do fact-checking: three levels (core facts check primary sources/precise numbers are the most suspicious/product capabilities check docs) — numbers written by AI cannot be trusted directly.</li><li>Understand copyright boundaries: drafts usable after human editing, licenses must be checked (CC BY must be credited), do not publish AI works as original — red lines and gray areas must be distinguished.</li><li>Keep creation records: which tools were used, what AI did, what humans did, material sources — record the creation chain; self-prove in disputes.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li><li><a href="https://learn.specul.com/en/term/%E6%B0%B4%E5%8D%B0%E4%B8%8E%E5%86%85%E5%AE%B9%E5%87%AD%E8%AF%81/">Term: Watermarks and content credentials</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%B8%E5%8F%AF%E8%AF%81/">Term: License</a></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%8E%88%E6%9D%83/">Term: Data licensing</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://c2pa.org/specifications/" rel="noopener">C2PA content credentials specification</a><small>C2PA · Official docs</small></li><li><a href="https://deepmind.google/science/synthid/" rel="noopener">SynthID watermarking research</a><small>Google DeepMind · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/coding-assistant/"><span>← Previous lesson</span><b>编程助手：和 AI 一起写代码</b></a>
-<a class="next" href="/en/course/first-api-call-to-product/"><span>Next lesson →</span><b>第一次 API 调用到产品</b></a>
+<a href="/en/course/coding-assistant/"><span>← Previous lesson</span><b>Coding assistant: writing code with AI</b></a>
+<a class="next" href="/en/course/first-api-call-to-product/"><span>Next lesson →</span><b>From the first API call to product</b></a>
 </div>
 </article>
 <aside class="rail">

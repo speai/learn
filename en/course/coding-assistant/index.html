@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Coding assistant: writing code with AI | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/coding-assistant/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,91 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: completion and debugging</h2></header>
 <div class="ch-body"><p>Now let us see completion and debugging hands-on. We simulate: ① code completion — AI completes a sorting function (input a list of three people, output sorted by score descending); completion is fast but tests must verify; ② pair debugging — AI reads the NameError (total not defined), interprets initialize total = 0 first, humans verify the fix (total = 6); ③ code review — AI finds the injection risk of f-string SQL concatenation, suggests parameterized queries, humans approve. On the demo: the root cause and the symptom of debugging must be separated — the symptom of NameError is total not defined, but the root cause may be that the initialization statement was accidentally deleted. AI interprets symptoms fast; the root cause relies on humans judging with code context. On the demo: review suggestions must be decided by humans — AI says parameterized queries are safer, but humans must judge whether this scenario really needs parameterization. AI gives suggestions, humans make decisions; suggestions do not equal decisions.</p><p>Run the code and look at the results: completion sorting [XiaoHong, XiaoMing, XiaoGang] (descending correct); debugging fix total = 6; review suggests parameterized queries. The action for this segment: run the code once, then walk one of your own errors through AI reads error, humans verify the fix. This echoes the L4-19 observability: the observability lesson covers four elements (call chain/input-output/token/duration) — debugging also needs four elements: error message, call stack, variable values, execution order. With all four elements, locating is easier. Cross-reference with the L4-20 end-of-section self-test: the self-test lesson covers walking through the whole deployment chain — coding learning also needs the whole chain walked: environment, Git, debugging, review, deployment. Walking the chain through is what it means to know coding. On the demo: the descending direction of sorting must be checked by humans — AI-completed sorting may have the reversed direction (ascending treated as descending); it runs but the result is wrong. Test cases (input a list of three people, expect descending) are the insurance written by humans.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === A7 编程助手：和 AI 一起写代码 ===
-# 场景：提效又不引入坑——代码补全、结对调试、代码审查、AI 代码的坑
-
-# 1) 代码补全：AI 补一段「看起来对」的代码
-print("=== 代码补全：补一段排序 ===")
-def sort_users(users):
-    return sorted(users, key=lambda u: u["score"], reverse=True)
-
-users = [{"name": "小明", "score": 82}, {"name": "小红", "score": 95}, {"name": "小刚", "score": 74}]
-result = sort_users(users)
-print(f"  输入：{[u['name'] for u in users]}")
-print(f"  排序后：{[u['name'] for u in result]}")
-print("  要点：AI 补全快，但「能跑」不等于「对」——测试用例要人写")
-
-# 2) 结对调试：AI 读报错、人核修复
-print("\n=== 结对调试：AI 读报错 ===")
-error_msg = '''Traceback (most recent call last):
-  File "demo.py", line 3, in &lt;module&gt;
-    total = total + n
-NameError: name 'total' is not defined'''
-print("  报错：NameError: name 'total' is not defined")
-print("  AI 解读：变量 total 没定义就使用——先初始化 total = 0")
-total = 0
-for n in [1, 2, 3]:
-    total = total + n
-print(f"  修复后运行：total = {total}")
-print("  要点：AI 解读报错快，但「怎么改」要人验证——改完必须重跑")
-
-# 3) 代码审查：AI 挑毛病、人拍板
-print("\n=== 代码审查：AI 挑毛病 ===")
-code_snippet = """def get_user(db, uid):
-    return db.query(f'SELECT * FROM users WHERE id = {uid}')"""
-print("  待审代码：f-string 拼 SQL（有注入风险）")
-print("  AI 建议：改参数化查询 db.query('SELECT * FROM users WHERE id = %s', (uid,))")
-print("  人工拍板：参数化查询更安全——采纳")
-print("  要点：AI 挑毛病广但浅，安全类问题要人复核")
-
-# 4) AI 代码的坑：幻觉函数/过时 API/过度工程
-print("\n=== AI 代码的坑 ===")
-pits = [
-    "幻觉函数：调用不存在的库函数——运行才报错，先查文档再信",
-    "过时 API：用了弃用写法——能跑但埋雷，看版本说明",
-    "过度工程：简单问题写复杂方案——先问「需要这么复杂吗」",
-    "安全盲区：SQL 注入/硬编码密钥——安全代码 AI 最容易漏",
-]
-for p in pits:
-    print(f"  - {p}")
-
-# 5) 使用清单
-print("\n=== AI 编程使用清单 ===")
-rules = [
-    "① AI 生成的代码：跑通 + 写测试 + 人读一遍再用",
-    "② 安全相关（认证/支付/SQL）：不直接信 AI，人工审",
-    "③ 复杂逻辑：让 AI 先解释思路，人判断再写码",
-    "④ 依赖安装：AI 推荐的包先看维护状态与许可证",
-]
-for r in rules:
-    print(f"  {r}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 代码补全：补一段排序 ===
-  输入：['小明', '小红', '小刚']
-  排序后：['小红', '小明', '小刚']
-  要点：AI 补全快，但「能跑」不等于「对」——测试用例要人写
-
-=== 结对调试：AI 读报错 ===
-  报错：NameError: name 'total' is not defined
-  AI 解读：变量 total 没定义就使用——先初始化 total = 0
-  修复后运行：total = 6
-  要点：AI 解读报错快，但「怎么改」要人验证——改完必须重跑
-
-=== 代码审查：AI 挑毛病 ===
-  待审代码：f-string 拼 SQL（有注入风险）
-  AI 建议：改参数化查询 db.query('SELECT * FROM users WHERE id = %s', (uid,))
-  人工拍板：参数化查询更安全——采纳
-  要点：AI 挑毛病广但浅，安全类问题要人复核
-
-=== AI 代码的坑 ===
-  - 幻觉函数：调用不存在的库函数——运行才报错，先查文档再信
-  - 过时 API：用了弃用写法——能跑但埋雷，看版本说明
-  - 过度工程：简单问题写复杂方案——先问「需要这么复杂吗」
-  - 安全盲区：SQL 注入/硬编码密钥——安全代码 AI 最容易漏
-
-=== AI 编程使用清单 ===
-  ① AI 生成的代码：跑通 + 写测试 + 人读一遍再用
-  ② 安全相关（认证/支付/SQL）：不直接信 AI，人工审
-  ③ 复杂逻辑：让 AI 先解释思路，人判断再写码
-  ④ 依赖安装：AI 推荐的包先看维护状态与许可证</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/coding-assistant/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: sorting completion (descending), NameError debugging (total = 6), SQL review (parameterized queries)</p><code>Hands-on demo: completion sorting, debugging fix, review suggestions — AI improves efficiency, humans gatekeep</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -343,12 +259,12 @@ for r in rules:
 <div class="mis-no"><b>× Security-related code can also be written by AI — no human review needed.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. AI most easily misses security blind spots (SQL injection/hard-coded keys/permission checks) — security-related code must be reviewed by humans. AI can draft, but the security decision must be made by humans.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>代码补全：快但「能跑」不等于「对」——测试用例要人写，AI 代码要人读一遍再用。</li><li>结对调试：AI 读报错快（解读 + 修复建议），但改完必须人验证 + 重跑——防治标不治本。</li><li>四类坑：幻觉函数（查文档）、过时 API（看版本）、过度工程（问复杂度）、安全盲区（人工审）。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use AI code completion: completion is fast but running does not equal correct — test cases must be written by humans; AI code must be read by humans before use.</li><li>Pair debugging: AI reads errors fast (interpretation + fix suggestions), but how to fix needs human verification — after fixing, re-run to confirm.</li><li>Know the pitfalls of AI code: four types (hallucinated functions/obsolete APIs/over-engineering/security blind spots) — do not trust AI directly for security-related code.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%85%8D%E5%AF%B9%E7%BC%96%E7%A8%8B/">Term: Pair programming</a></li><li><a href="https://learn.specul.com/en/term/%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8/">Term: Code completion</a></li><li><a href="https://learn.specul.com/en/term/%E7%BC%96%E7%A0%81%20Agent/">Term: Coding agent</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2107.03374" rel="noopener">Evaluating Large Language Models Trained on Code</a><small>arXiv:2107.03374 · Paper</small></li><li><a href="https://docs.github.com/en/copilot" rel="noopener">GitHub Copilot documentation</a><small>GitHub · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/audio-video/"><span>← Previous lesson</span><b>音视频：配音、字幕与短视频</b></a>
-<a class="next" href="/en/course/fact-checking-and-copyright/"><span>Next lesson →</span><b>创作中的事实核查与版权</b></a>
+<a href="/en/course/audio-video/"><span>← Previous lesson</span><b>Audio and video: dubbing, subtitles, and short videos</b></a>
+<a class="next" href="/en/course/fact-checking-and-copyright/"><span>Next lesson →</span><b>Fact-checking and copyright in creation</b></a>
 </div>
 </article>
 <aside class="rail">

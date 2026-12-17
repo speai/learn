@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>KV cache and long context: why long conversations eat…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/kv-cache-and-long-context/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,39 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: compute a KV-cache ledger</h2></header>
 <div class="ch-body"><p>Now let's compute a KV-cache VRAM ledger hands-on. The formula is: layers × 2 (K and V, one each) × heads × head dimension × sequence length × bytes per element. We use a typical 7B-class model configuration: 32 layers, 32 heads, head dimension 128, fp16 with 2 bytes per element. The assumption is clearly labeled: this is a teaching assumption — different models have different configurations, but the formula and order of magnitude are universal. Remember the formula first, then look at the numbers: each factor in the formula corresponds to a model configuration or runtime parameter — change any one and the ledger changes, which is why the KV ledger must be computed for your own model. Before computing, clarify the assumptions: model configuration (layers, heads, head dimension) and runtime parameters (sequence length, batch size, precision) all enter the formula — none can be missing. Do not miss the "2" in the formula: K and V are each stored once, so layers times two — many ledgers go wrong by missing this coefficient.</p><p>Run the code and look at the results: at a sequence of 1024 tokens the cache is 0.5GB, at 4096 it is 2GB, at 32768 it is 16GB, at 131072 it is 64GB. The most eye-catching line is: a single 32k-context KV cache of 16GB already exceeds the 7B model's own weights of 14GB — long context eats more VRAM than the weights. Batch scenarios are worse: batch 8 × 32k needs 128GB, which cannot fit on a single card. The action for this segment: run the code once, then plug in your own model configuration (layers, heads) and compute your own ledger. The ledger for batch scenarios is even harsher: the larger the batch, the more caches stored simultaneously, the more exaggerated the VRAM pressure — this is why high-concurrency services often limit single-context length.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-10 KV 缓存与长上下文：KV 缓存显存账
-# 口径：KV 缓存 = 层数 × 2(K和V) × 头数 × 头维度 × 序列长 × 每元素字节数
-# 假设（明确标注）：7B 级模型 32 层、32 头、头维 128、fp16 每元素 2 字节
-
-def kv_cache_bytes(layers, heads, head_dim, seq_len, dtype_bytes=2, batch=1):
-    # K 和 V 各一份，所以 ×2
-    return layers * 2 * heads * head_dim * seq_len * dtype_bytes * batch
-
-# 7B 级模型的典型配置
-layers, heads, head_dim = 32, 32, 128
-print("=== 单条对话的 KV 缓存（7B 级配置）===")
-for seq in (1024, 4096, 16384, 32768, 131072):
-    b = kv_cache_bytes(layers, heads, head_dim, seq)
-    print(f"序列 {seq:&gt;6} token: {b / 1024 / 1024:.1f} MB")
-
-print("\n=== 批量场景（batch=8，32k 上下文）===")
-b8 = kv_cache_bytes(layers, heads, head_dim, 32768, batch=8)
-print(f"batch 8 × 32k: {b8 / 1024 / 1024 / 1024:.2f} GB")
-
-print("\n=== 与权重大小的对比（7B fp16 ≈ 14 GB）===")
-b1 = kv_cache_bytes(layers, heads, head_dim, 32768, batch=1)
-print(f"单条 32k 上下文 KV: {b1 / 1024 / 1024 / 1024:.2f} GB | 权重 14 GB | KV 是权重的 {b1 / (14 * 1024 ** 3):.2f} 倍")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 单条对话的 KV 缓存（7B 级配置）===
-序列   1024 token: 512.0 MB
-序列   4096 token: 2048.0 MB
-序列  16384 token: 8192.0 MB
-序列  32768 token: 16384.0 MB
-序列 131072 token: 65536.0 MB
-
-=== 批量场景（batch=8，32k 上下文）===
-batch 8 × 32k: 128.00 GB
-
-=== 与权重大小的对比（7B fp16 ≈ 14 GB）===
-单条 32k 上下文 KV: 16.00 GB | 权重 14 GB | KV 是权重的 1.14 倍</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/kv-cache-and-long-context/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A table: from 1k to 128k sequence length, the KV cache grows from 0.5GB to 64GB</p><code>KV-cache ledger = layers × 2 × heads × head dimension × sequence length × bytes per element</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -291,12 +259,12 @@ batch 8 × 32k: 128.00 GB
 <div class="mis-no"><b>× If VRAM is not enough, just get a bigger card — it has nothing to do with the KV cache.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The KV cache is one of the main causes of VRAM blow-up in long contexts: a single 32k context can already exceed the model's own weights. Before getting a bigger card, compute the KV ledger — often reducing context or batch size solves it.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>KV 缓存用显存换计算：缓存已算的 K 和 V，只为新 token 算增量，省掉平方级重算。</li><li>长上下文贵在两处：注意力计算随长度平方增长，KV 缓存随长度线性增长，两头都涨。</li><li>塞得进不等于用得好：窗口长不保证读得准，最相关的材料才值得进窗口，检索增强常更省更准。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the role of the KV cache: when generating token by token, it avoids recomputing the whole sequence and only computes the increment for the new token.</li><li>Compute the KV-cache VRAM ledger: layers × 2 × heads × head dimension × sequence length × bytes per element.</li><li>Explain why long context is expensive, and that 'fitting it in' and 'using it well' are two different things.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV Cache</a></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/">Term: Long Context</a></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B9%B6%E8%A1%8C/">Term: Context Parallelism</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2205.14135" rel="noopener">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a><small>arXiv:2205.14135 · Paper</small></li><li><a href="https://arxiv.org/abs/2405.04434" rel="noopener">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a><small>arXiv:2405.04434 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/ai-governance-and-ethics/"><span>← Previous lesson</span><b>AI 治理与伦理：从原则到落地</b></a>
-<a class="next" href="/en/course/quantization-i-principles/"><span>Next lesson →</span><b>量化 I：原理——INT8 / INT4 / FP8 怎么压</b></a>
+<a href="/en/course/ai-governance-and-ethics/"><span>← Previous lesson</span><b>AI Governance and Ethics: From Principles to Landing</b></a>
+<a class="next" href="/en/course/quantization-i-principles/"><span>Next lesson →</span><b>Quantization I: principles — how INT8 / INT4 / FP8 compress</b></a>
 </div>
 </article>
 <aside class="rail">

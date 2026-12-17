@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Guardrails: what the safety line outside a model actually…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/guardrails/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -262,12 +262,12 @@ Next: structured output</code></div>
 <div class="mis-no"><b>× The model refuses dangerous requests itself, so the product needs no extra guardrails.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>A model's refusal training and product-layer guardrails are two layers; they can stack or mask each other. Especially once an agent can write files and run commands, guardrails between tool calls are mandatory, not optional.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>护栏是产品在模型外面加的检查层，可以站在输入侧、输出侧或工具调用之间，位置决定它能拦什么。</li><li>检查手段有关键词、分类器打分、另一个模型判断三种，交付的是类别加严重级别，阈值和动作由人配置。</li><li>评审护栏只问四件事：拦在哪侧、按什么标准、漏报误报怎么记、被误拦的用户走哪条路回来。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Name the three places guardrails can sit: input side, output side, and between tool calls.</li><li>Tell apart three checking methods: keywords and blocklists, classifier scores, and judgment by another model.</li><li>Given “we added guardrails,” press for at least three informative answers.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E5%8A%A0%E4%BA%86%E6%8A%A4%E6%A0%8F%E5%B0%B1%E5%AE%89%E5%85%A8%E4%BA%86/">Guide: Are guardrails enough to be safe?</a></li><li><a href="https://learn.specul.com/en/term/%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5/">Term: Prompt injection</a></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/">Term: Structured output</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview" rel="noopener">Azure AI Content Safety overview (risk categories, Prompt Shields, blocklists, review workflow)</a><small>Microsoft Learn · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F%E4%B8%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4/" rel="noopener">Site term: Guardrails and content filtering</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview" rel="noopener">Azure AI Content Safety overview (risk categories, Prompt Shields, blocklists, review workflow)</a><small>Microsoft Learn · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F%E4%B8%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4/" rel="noopener">Site term: Guardrails and content filtering</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/workflows-and-failures/"><span>← Previous lesson</span><b>工作流编排与失败处理</b></a>
-<a class="next" href="/en/course/structured-output/"><span>Next lesson →</span><b>结构化输出：让程序读得懂模型的回答</b></a>
+<a href="/en/course/workflows-and-failures/"><span>← Previous lesson</span><b>Workflow orchestration and failure handling</b></a>
+<a class="next" href="/en/course/structured-output/"><span>Next lesson →</span><b>Structured output: making model answers readable by programs</b></a>
 </div>
 </article>
 <aside class="rail">

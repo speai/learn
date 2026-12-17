@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Data recipe: mixing, synthesis, and the data flywheel |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/data-recipe/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,88 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: mixing proportions and synthetic scale</h2></header>
 <div class="ch-body"><p>Now let's see hands-on the effects of mixing proportions and synthetic scale. We simulate a legal-domain model: 5 general words and 5 domain words each, comparing word-count changes at pure-general, 10%, 30%, and 50% domain shares; then simulate data scale: 20 real items (all correct) vs 80 synthetic items (70% correct), seeing how synthesis expands scale and how the flywheel backflows. On the mixing part of the demo: the share of domain words and general words is a relative number — at a 30% share there are 30 domain words and 70 general words (example convention); changing the share is changing this relative proportion. In real data the share is computed by token count, not document count. On the demo: from a domain share of 10% to 50%, domain words rise from 10 to 50 and general words fall from 90 to 50 — the "crowding-out effect" is linear. In real data, crowding out is hidden (general words are still there, but relative frequency drops); you only know from evaluation.</p><p>Run the code and look at the results: at domain shares 10%/30%/50% domain words rise (10%→30%→50%) while general words are crowded out; on data scale, 80 synthetic items are 4 times the 20 real items, but 30% of the synthetic ones drift (24 items) — 56 usable, 24 drifting. Flywheel: backflowing 30 real questions grows the training set from 100 to 130 (+30%). The action for this segment: run the code once, then change the domain share to see how word counts change. On the synthetic part of the demo: of 80 synthetic items, 70% are correct (56) and 30% drift (24) — "usable rate" is the key metric of synthetic data. In real projects the synthetic usable rate may be only 50-70%, so synthetic data must be paired with a filtering pipeline and cannot be used directly. On the flywheel part of the demo: backflowing 30 real questions grows the training set by +30% — but "quantity" is not the whole flywheel. The quality of backflow data (real user questions) is higher than synthetic data, so for the same +30%, the 30 backflow items are worth more than the 30 synthetic items.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === 数据配方：混合比例 + 合成数据 + 数据飞轮 ===
-
-# 1) 混合比例：通用语料 vs 领域语料
-# 场景：训练一个法律领域模型
-general = ["合同", "条款", "违约", "赔偿", "诉讼"]  # 通用词
-domain = ["判例", "案由", "举证", "质证", "辩护"]    # 法律领域词
-
-# 不同混合比例下，模型「见过」的领域词 vs 通用词比例
-mixes = [
-    ("纯通用", 1.0, 0.0),
-    ("10% 领域", 0.9, 0.1),
-    ("30% 领域", 0.7, 0.3),
-    ("50% 领域", 0.5, 0.5),
-]
-print("=== 混合比例：领域词占比 ===")
-for name, g, d in mixes:
-    print(f"  {name}: 通用 {g:.0%} / 领域 {d:.0%}")
-
-# 2) 合成数据：用大模型造训练数据
-# 玩具：造一批「问答对」，合成数据比真实数据多，但质量参差
-def make_qa(count, quality):
-    """quality 越高，答案越接近标准"""
-    out = []
-    for i in range(count):
-        q = f"问题 {i}: 什么是 {rng.choice(general)}?"
-        # 真实答案 = 领域词
-        a_real = f"答案: 与 {rng.choice(domain)} 相关"
-        # 合成答案：按 quality 加噪声
-        if rng.random() &lt; quality:
-            a = a_real
-        else:
-            a = f"答案: {rng.choice(general)} 相关（可能跑偏）"
-        out.append((q, a))
-    return out
-
-real_qa = make_qa(20, 1.0)      # 真实数据：20 条全对
-syn_qa = make_qa(80, 0.7)       # 合成数据：80 条，70% 对
-print(f"\n=== 数据规模 ===")
-print(f"  真实: {len(real_qa)} 条（100% 准确）")
-print(f"  合成: {len(syn_qa)} 条（70% 准确，30% 跑偏）")
-
-# 3) 数据飞轮：上线后数据回流
-# 玩具：第一版模型线上收集用户问题，回流后扩充训练集
-round1 = len(real_qa) + len(syn_qa)
-# 飞轮：回流 30 条真实用户问题（质量高）
-feedback = make_qa(30, 1.0)
-round2 = round1 + len(feedback)
-print(f"\n=== 数据飞轮 ===")
-print(f"  第 1 轮训练集: {round1} 条")
-print(f"  回流真实问题: {len(feedback)} 条")
-print(f"  第 2 轮训练集: {round2} 条（+{len(feedback)/round1:.0%}）")
-
-# 4) 配方决策：合成数据 vs 真实数据的配比
-# 场景：合成数据量大但 30% 跑偏，真实数据少但全对
-syn_good = int(len(syn_qa) * 0.7)   # 合成数据里对的
-syn_bad = len(syn_qa) - syn_good    # 跑偏的
-print(f"\n=== 配方决策 ===")
-print(f"  合成可用: {syn_good} 条 | 合成跑偏: {syn_bad} 条")
-print(f"  真实保底: {len(real_qa)} 条")
-print(f"  策略: 合成扩规模 + 真实保质量，跑偏数据要过滤或降权")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 混合比例：领域词占比 ===
-  纯通用: 通用 100% / 领域 0%
-  10% 领域: 通用 90% / 领域 10%
-  30% 领域: 通用 70% / 领域 30%
-  50% 领域: 通用 50% / 领域 50%
-
-=== 数据规模 ===
-  真实: 20 条（100% 准确）
-  合成: 80 条（70% 准确，30% 跑偏）
-
-=== 数据飞轮 ===
-  第 1 轮训练集: 100 条
-  回流真实问题: 30 条
-  第 2 轮训练集: 130 条（+30%）
-
-=== 配方决策 ===
-  合成可用: 56 条 | 合成跑偏: 24 条
-  真实保底: 20 条
-  策略: 合成扩规模 + 真实保质量，跑偏数据要过滤或降权</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/data-recipe/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A table: word counts at pure-general/10%/30%/50% domain shares; scale comparison of 20 real vs 80 synthetic items</p><code>Synthetic expands scale, real preserves quality — drifting data must be filtered or down-weighted</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -340,12 +259,12 @@ print(f"  策略: 合成扩规模 + 真实保质量，跑偏数据要过滤或�
 <div class="mis-no"><b>× Model launch is the end — no need to manage data backflow.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Launch is the starting point of the flywheel: backflow real questions, expand the training set, re-iterate — the more data is used the more there is, the stronger the model. Without backflow, the model slowly falls behind changes in user distribution.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>数据混合：通用保基础、领域提专业，10-30% 起步，评测找平衡——数据是配出来的。</li><li>合成数据：省标注钱、扩规模，但防合成到真实迁移与跑偏——过滤、降权、抽检。</li><li>数据飞轮：上线回流真实数据、扩充训练集、再迭代——可观测性是入口，数据越用越多。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain data mixing: general corpora keep basic capability, domain corpora boost professional capability, and the proportion is tuned by task.</li><li>Explain synthetic data: using large models to create training data saves annotation money, but guards against the silent shift of synthetic-to-real and drifting data.</li><li>Explain the data flywheel: real data backflow after launch, expanding the training set, and re-iterating the model — the more data is used, the more there is; the more the model is used, the stronger it gets.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%90%88%E6%88%90%E6%95%B0%E6%8D%AE/">Term: Synthetic data</a></li><li><a href="https://learn.specul.com/en/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/">Term: Batch size and epochs</a></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2306.11644" rel="noopener">Textbooks Are All You Need</a><small>arXiv:2306.11644 · Paper</small></li><li><a href="https://arxiv.org/abs/2305.16264" rel="noopener">Scaling Data-Constrained Language Models</a><small>arXiv:2305.16264 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/knowledge-distillation/"><span>← Previous lesson</span><b>蒸馏：大模型能力怎么下沉到小模型</b></a>
-<a class="next" href="/en/course/alignment-recipe/"><span>Next lesson →</span><b>对齐配方：SFT 与 RL 的配比与遗忘</b></a>
+<a href="/en/course/knowledge-distillation/"><span>← Previous lesson</span><b>Distillation: how large-model capability sinks into a small model</b></a>
+<a class="next" href="/en/course/alignment-recipe/"><span>Next lesson →</span><b>Alignment recipe: the proportion of SFT and RL, and forgetting</b></a>
 </div>
 </article>
 <aside class="rail">

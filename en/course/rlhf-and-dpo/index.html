@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>RLHF and DPO: two generations of preference alignment |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/rlhf-and-dpo/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -236,41 +236,7 @@
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Hands-on: how preference pairs widen the gap</h2></header>
 <div class="ch-body"><p>Now let's see what preference pairs actually do. We use word-level scores as a toy 'scorer': each word has a score, and an answer's score is the sum of its words' scores. The good answer contains words like 'steps, safety, concise, backup, summary'; the bad answer contains 'staying up late, code'. First compute the log-probability gap before the update, then update in DPO's direction — add points to the preferred words, subtract from the dispreferred — and watch how the gap changes. This toy formulation is of course not a real model, but the update direction is consistent: preference pairs tell the model "which way to move", and the loss only decides how much to move. The toy is a toy, but it turns the abstract step of "preference pairs to update direction" into a numerical change you can see.</p><p>Run the code and you will see: before the update the log-probability gap between preferred and dispreferred is about six point four, and after the update it widens to seven point eight. The direction is exactly what DPO's classification loss intends: push the model toward 'more likely to say the preferred, less likely to say the dispreferred'. In a real model this logic applies to the generation probability of the whole answer with a vocabulary of tens of thousands of words, but the update direction is identical. The action for this segment: run the code once, then change the lr to see how fast the gap moves. In real training, this update acts on a vocabulary of tens of thousands of words and the generation probability of the whole answer — one step can change millions of parameters.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-05 RLHF 与 DPO 玩具演示：偏好对如何拉大「好回答」与「坏回答」的差距
-# 口径：把回答打分简化成词表上的 logits；DPO 更新 = 提高优选对数概率、压低劣选对数概率
-import numpy as np
-
-# 词表（玩具）：只保留与两个回答相关的几个词
-vocab = ['步骤', '安全', '简洁', '备份', '熬夜', '代码', '总结', '项目']
-# 每个词一个玩具分数（模拟模型对下一个词的倾向）
-scores = np.array([2.1, 1.4, 0.8, 1.2, -0.5, 0.6, 1.0, 0.9])
-
-def logprob(words):
-    # 玩具口径：回答的对数概率 = 所含关键词对应分数之和（教学用，简化）
-    p = 0.0
-    for w in words:
-        if w in vocab:
-            p += scores[vocab.index(w)]
-    return p
-
-good = ['步骤', '安全', '简洁', '备份', '总结']
-bad = ['熬夜', '代码']
-
-lp_good = logprob(good)
-lp_bad = logprob(bad)
-print(f"更新前: 优选 {lp_good:.2f} | 劣选 {lp_bad:.2f} | 差距 {lp_good - lp_bad:.2f}")
-
-# DPO 风格更新：对偏好对，提高优选的对数概率、压低劣选的（模拟分类损失方向）
-lr = 0.2
-for w in good:
-    scores[vocab.index(w)] += lr
-for w in bad:
-    scores[vocab.index(w)] -= lr
-
-lp_good = logprob(good)
-lp_bad = logprob(bad)
-print(f"更新后: 优选 {lp_good:.2f} | 劣选 {lp_bad:.2f} | 差距 {lp_good - lp_bad:.2f}")</code></pre><div class="code-expected"><b>Expected output</b><code>更新前: 优选 6.50 | 劣选 0.10 | 差距 6.40
-更新后: 优选 7.50 | 劣选 -0.30 | 差距 7.80</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/rlhf-and-dpo/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: before the update the gap between good and bad answers is small, after the update it widens clearly</p><code>Preference-pair update: raise the preferred log-probability, lower the dispreferred</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -293,12 +259,12 @@ print(f"更新后: 优选 {lp_good:.2f} | 劣选 {lp_bad:.2f} | 差距 {lp_good 
 <div class="mis-no"><b>× Alignment can make the model know the latest knowledge, like 'yesterday's news'.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Preference alignment only changes 'how to talk', not 'what is known'. Latest facts must come from retrieval augmentation or continued pretraining; stuffing knowledge into alignment will corrupt the model.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>偏好对齐是「会说话」到「可交付」的关键一跳：RLHF 用奖励模型把人类排序变成可优化的分数，再用强化学习与 KL 惩罚推模型。</li><li>DPO 跳过奖励模型，把成对偏好直接写成分类损失，更简单但更吃数据质量。</li><li>两条路都依赖偏好数据的质量，选型看场景不看潮流。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain what each of RLHF's three steps (reward model, reinforcement learning, KL penalty) solves.</li><li>State the core difference between DPO and RLHF: whether a reward model is needed and whether training-time sampling is needed.</li><li>Use a preference-pair toy demo to understand the update direction 'raise the preferred, lower the dispreferred'.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9E%8B/">Term: Reward model</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">Term: Reinforcement learning</a></li><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/">Term: SFT (supervised fine-tuning)</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/">Term: The three training stages</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">InstructGPT: Training language models to follow instructions with human feedback</a><small>arXiv:2203.02155 · Paper</small></li><li><a href="https://arxiv.org/abs/2305.18290" rel="noopener">DPO: Your Language Model is Secretly a Reward Model</a><small>arXiv:2305.18290 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/sft-instruction-tuning/"><span>← Previous lesson</span><b>SFT：指令微调</b></a>
-<a class="next" href="/en/course/reasoning-model-training/"><span>Next lesson →</span><b>推理模型的训练：用强化学习学会「想」</b></a>
+<a href="/en/course/sft-instruction-tuning/"><span>← Previous lesson</span><b>SFT: instruction fine-tuning</b></a>
+<a class="next" href="/en/course/reasoning-model-training/"><span>Next lesson →</span><b>Reasoning-model training: learning to 'think' with reinforcement learning</b></a>
 </div>
 </article>
 <aside class="rail">

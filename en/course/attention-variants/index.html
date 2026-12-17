@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Attention variants: GQA / MQA / MLA / sliding window —…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/attention-variants/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,45 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: the KV cache ledger of each variant</h2></header>
 <div class="ch-body"><p>Now let's compute the KV cache ledger of each variant hands-on. Formula: layers × 2 (K+V) × KV heads × head dimension × sequence length × bytes. We compute five schemes: MHA (32 KV heads), GQA (8 KV heads), MQA (1 KV head), MLA (latent vector 512 dimensions), sliding window (only counting within the window). See how much the cache differs between schemes. The approach of this demo must be understood clearly: 32 layers, 4096 sequence, and 128 head dimension are teaching assumptions; real model configurations differ. But the rule "the number of KV heads determines the cache" is unchanged — this is the core lever of variant design. The cache differences between the five schemes are huge: MHA is 4x GQA and 33x MQA. This difference is the value of variant design — the same model capability, cache differs by an order of magnitude, deployment cost differs by an order of magnitude.</p><p>Run the code and look at the results (32 layers, 4096 sequence): MHA 2.00 GB, GQA 0.50 GB, MQA 0.06 GB, MLA 0.25 GB, sliding window 2.00 GB (only counting within the 4096 window). The rule is clear at a glance: the number of KV heads determines the cache; MQA saves the most but quality drops, GQA is the compromise, MLA relies on compression, sliding window relies on limiting range. The action for this segment: run the code once, then change the sequence length or head count and watch how the cache changes. When running the code, note: MLA 0.25 GB is computed with "latent vector 512 dimensions" — the smaller the latent dimension, the smaller the cache, but the larger the decompression error. The latent dimension is the core hyperparameter of MLA, to be tuned between "saving VRAM" and "preserving quality". The third insight of the cache ledger: the benefit of variants is proportional to sequence length. In short contexts (4K), MHA cache is not large and the benefit of variants is small; in long contexts (100K+), MHA cache explodes and the benefit of variants is huge. So long-context models must use variants.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-02 注意力变体：GQA / MQA / MLA / 滑动窗口，各自换什么
-# 口径：用玩具演示看不同注意力变体的 KV 头数与缓存量差异
-import numpy as np
-
-# 假设：32 个 Q 头、头维度 128、序列长 4096、fp16 每元素 2 字节
-n_q_heads = 32
-head_dim = 128
-seq_len = 4096
-bytes_per = 2
-layers = 32
-
-def kv_cache_bytes(n_kv_heads):
-    # KV 缓存 = 层数 × 2(K+V) × KV 头数 × 头维度 × 序列长 × 字节数
-    return layers * 2 * n_kv_heads * head_dim * seq_len * bytes_per
-
-variants = [
-    ("MHA（原始多头）", 32),
-    ("GQA（分组查询，8 KV 头）", 8),
-    ("MQA（多查询，1 KV 头）", 1),
-]
-print("=== 注意力变体的 KV 缓存对比（32 层、4096 序列）===")
-for name, n_kv in variants:
-    b = kv_cache_bytes(n_kv)
-    print(f"{name}: KV 头 {n_kv} | 缓存 {b/1024/1024/1024:.2f} GB")
-
-# MLA：把 KV 压成低秩潜向量（玩具：潜维度 512）
-latent_dim = 512
-mla_bytes = layers * 2 * latent_dim * seq_len * bytes_per
-print(f"MLA（潜向量 {latent_dim} 维）: 缓存 {mla_bytes/1024/1024/1024:.2f} GB")
-
-# 滑动窗口：只缓存窗口内 token（玩具：窗口 4096，序列 32768）
-window = 4096
-sw_bytes = layers * 2 * n_q_heads * head_dim * window * bytes_per
-print(f"滑动窗口（窗口 {window}，序列 32768）: 缓存 {sw_bytes/1024/1024/1024:.2f} GB（只算窗口内）")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 注意力变体的 KV 缓存对比（32 层、4096 序列）===
-MHA（原始多头）: KV 头 32 | 缓存 2.00 GB
-GQA（分组查询，8 KV 头）: KV 头 8 | 缓存 0.50 GB
-MQA（多查询，1 KV 头）: KV 头 1 | 缓存 0.06 GB
-MLA（潜向量 512 维）: 缓存 0.25 GB
-滑动窗口（窗口 4096，序列 32768）: 缓存 2.00 GB（只算窗口内）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/attention-variants/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: cache comparison of MHA / GQA / MQA / MLA / sliding window</p><code>KV cache ledger = layers × 2 × KV heads × head dimension × sequence length × bytes</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -297,12 +259,12 @@ MLA（潜向量 512 维）: 缓存 0.25 GB
 <div class="mis-no"><b>× Sliding window suits all long-text tasks.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not suitable for global tasks. Sliding window only looks within the window — dependencies outside the window cannot be fully seen — long-text understanding (requiring global grasp) is not suitable; only local tasks (code, dialogue) are.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>MHA/GQA/MQA：KV 头数从多到少（32/8/1），缓存从大到小，质量从好到降——GQA 是主流折中。</li><li>MLA 压潜向量省显存（加计算），滑动窗口限缓存范围（牺牲全局视野）——两条路解决同一个问题。</li><li>选型按质量要求与缓存预算：高质量选 MHA/GQA，紧缓存选 MQA/MLA，局部长文选滑动窗口。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the difference between MHA / GQA / MQA: KV heads from many to few, cache from large to small.</li><li>Explain the ideas of MLA and sliding window: MLA compresses latent vectors, sliding window limits the cache range.</li><li>Compute the KV cache ledger of each variant: heads × dimension × sequence length × bytes.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/MLA/">Term: MLA</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/">Term: Attention</a></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV Cache</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2305.13245" rel="noopener">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</a><small>arXiv:2305.13245 · Paper</small></li><li><a href="https://arxiv.org/abs/2405.04434" rel="noopener">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a><small>arXiv:2405.04434 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/anatomy-of-a-modern-llm/"><span>← Previous lesson</span><b>现代 LLM 解剖：逐行读一个真实模型的 config.json</b></a>
-<a class="next" href="/en/course/positional-encoding-evolution/"><span>Next lesson →</span><b>位置编码演进：RoPE 原理与长度外推</b></a>
+<a href="/en/course/anatomy-of-a-modern-llm/"><span>← Previous lesson</span><b>Anatomy of a modern LLM: reading a real model's config.json line by line</b></a>
+<a class="next" href="/en/course/positional-encoding-evolution/"><span>Next lesson →</span><b>Positional encoding evolution: RoPE principle and length extrapolation</b></a>
 </div>
 </article>
 <aside class="rail">

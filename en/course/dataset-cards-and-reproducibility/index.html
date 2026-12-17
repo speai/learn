@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Dataset Cards and Reproducibility: Making Your Data Usable…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/dataset-cards-and-reproducibility/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,106 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Cards and Reproducibility</h2></header>
 <div class="ch-body"><p>Now run the card hands-on. We simulate: the seven elements with contents; three reproducibility elements (data obtainable, process re-runnable, results verifiable); a YAML card template example (a customer-service dataset card with source, license, privacy, specs, pipeline, quality scores, known issues); and the six-item delivery checklist. On the YAML-template module of the demo: the example card deliberately exposes a known defect (diversity 72 low) — a good card does not hide weaknesses; writing known defects builds trust. An honest card beats a perfect card.</p><p>Run the code and see the result: the elements, the reproducibility trio, the YAML template, and the checklist. The action of this section: draft a card for your best dataset — the seven elements are your outline; fill what you have, mark what you lack. On card-maintenance suggestion for the hands-on part: the card is not written once but maintained continuously — data updates, defect fixes, usage feedback all go into card updates. The card is a living document; it grows with the dataset. On template-reuse suggestion for the hands-on part: save your card YAML as a template file — next time copy the template and change content for a new dataset, card out in ten minutes. Templating turns card writing from creation to filling.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === F8 数据集卡片与可复现 ===
-# 场景：别人能用你的数据
-
-# 1) 数据集卡片七要素（模拟）
-print("=== 数据集卡片七要素 ===")
-elements = [
-    ("① 基本信息", "名称、版本、日期、作者、联系方式"),
-    ("② 数据来源", "数据从哪来（F1 四类源）、采集时间、采集方式"),
-    ("③ License 与合规", "许可证类型、使用限制、隐私处理说明（F6）"),
-    ("④ 数据规格", "格式、字段说明、样本量、大小"),
-    ("⑤ 清洗与标注", "清洗步骤（F2）、标注体系（F3）、合成说明（F4）"),
-    ("⑥ 质量评估", "六维得分（F5）、已知缺陷、适用范围"),
-    ("⑦ 使用示例", "加载代码、典型用法、注意事项"),
-]
-for name, content in elements:
-    print(f"  [{name}] {content}")
-print("  要点：七要素是数据集的身份证——缺一项别人就用不了你的数据")
-
-# 2) 可复现三要素（模拟）
-print("\n=== 可复现三要素 ===")
-repro = [
-    ("数据可获取", "数据集有稳定 URL/仓库、版本固定", "别人能找到同一份数据"),
-    ("流程可重跑", "清洗/标注/合成脚本入库、参数记录", "别人能重跑你的管线"),
-    ("结果可验证", "质量评分脚本与基准结果公开", "别人能验证你的质量声明"),
-]
-for name, what, why in repro:
-    print(f"  [{name}] {what}")
-    print(f"       意义：{why}")
-print("  要点：三要素齐了才叫可复现——可获取、可重跑、可验证")
-
-# 3) 卡片模板示例（模拟）
-print("\n=== 卡片模板示例（精简版）===")
-card = """dataset_card:
-  name: 中文客服对话数据集 v1.0
-  date: 2026-12-11
-  source: 企业客服日志（脱敏后）+ 公开客服数据集补充
-  license: CC BY-NC 4.0（非商用）
-  privacy: PII 已按 F6 流程脱敏（掩码+泛化），通过 k-匿名验证
-  specs: JSONL 格式、12 字段、50,000 条、约 80MB
-  pipeline: F2 五步清洗（去重 12%、过滤 3%）、F3 三人标注（Kappa 0.86）
-  quality: 六维得分 完整95/一致90/准确88/多样72/时效85/合规92，总分 87.4
-  known_issues: 多样性 72 偏低（场景覆盖窄），建议 augmentation 补充
-  usage: 见 examples/load.py"""
-for line in card.strip().split("\n"):
-    print(f"  {line}")
-print("  要点：卡片 YAML 化——机器可读、版本可控、diff 可查")
-
-# 4) 数据交付检查清单（模拟）
-print("\n=== 数据交付检查清单 ===")
-checks = [
-    "① 卡片七要素齐了吗",
-    "② 数据文件与卡片一致吗（版本/规格）",
-    "③ 管线脚本入库了吗（可重跑）",
-    "④ 质量评分可复现吗（评分脚本+基准）",
-    "⑤ 许可与隐私说明清晰吗（F6 合规）",
-    "⑥ 有人测试过「外人能用吗」吗",
-]
-for c in checks:
-    print(f"  {c}")
-print("  要点：六项检查全过才交付——数据集交付是工程不是扔文件")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 数据集卡片七要素 ===
-  [① 基本信息] 名称、版本、日期、作者、联系方式
-  [② 数据来源] 数据从哪来（F1 四类源）、采集时间、采集方式
-  [③ License 与合规] 许可证类型、使用限制、隐私处理说明（F6）
-  [④ 数据规格] 格式、字段说明、样本量、大小
-  [⑤ 清洗与标注] 清洗步骤（F2）、标注体系（F3）、合成说明（F4）
-  [⑥ 质量评估] 六维得分（F5）、已知缺陷、适用范围
-  [⑦ 使用示例] 加载代码、典型用法、注意事项
-  要点：七要素是数据集的身份证——缺一项别人就用不了你的数据
-
-=== 可复现三要素 ===
-  [数据可获取] 数据集有稳定 URL/仓库、版本固定
-       意义：别人能找到同一份数据
-  [流程可重跑] 清洗/标注/合成脚本入库、参数记录
-       意义：别人能重跑你的管线
-  [结果可验证] 质量评分脚本与基准结果公开
-       意义：别人能验证你的质量声明
-  要点：三要素齐了才叫可复现——可获取、可重跑、可验证
-
-=== 卡片模板示例（精简版）===
-  dataset_card:
-    name: 中文客服对话数据集 v1.0
-    date: 2026-12-11
-    source: 企业客服日志（脱敏后）+ 公开客服数据集补充
-    license: CC BY-NC 4.0（非商用）
-    privacy: PII 已按 F6 流程脱敏（掩码+泛化），通过 k-匿名验证
-    specs: JSONL 格式、12 字段、50,000 条、约 80MB
-    pipeline: F2 五步清洗（去重 12%、过滤 3%）、F3 三人标注（Kappa 0.86）
-    quality: 六维得分 完整95/一致90/准确88/多样72/时效85/合规92，总分 87.4
-    known_issues: 多样性 72 偏低（场景覆盖窄），建议 augmentation 补充
-    usage: 见 examples/load.py
-  要点：卡片 YAML 化——机器可读、版本可控、diff 可查
-
-=== 数据交付检查清单 ===
-  ① 卡片七要素齐了吗
-  ② 数据文件与卡片一致吗（版本/规格）
-  ③ 管线脚本入库了吗（可重跑）
-  ④ 质量评分可复现吗（评分脚本+基准）
-  ⑤ 许可与隐私说明清晰吗（F6 合规）
-  ⑥ 有人测试过「外人能用吗」吗
-  要点：六项检查全过才交付——数据集交付是工程不是扔文件</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/dataset-cards-and-reproducibility/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A card-drafting diagram: seven-element outline table, filled items ticked, missing items marked red pending.</p><code>Draft a card: seven-element outline — fill what you have, mark what you lack; the card is the face.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -358,12 +259,12 @@ print("  要点：六项检查全过才交付——数据集交付是工程不�
 <div class="mis-no"><b>× Data delivery is just sending files.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Delivery is engineering: six checklist items, scripts in repo, scores reproducible, outsider tested. A file dump without documentation and scripts invites misuse and distrust — treat data delivery like software release.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>卡片七要素：基本信息、来源、许可、规格、清洗、质量、示例——数据集的身份证。</li><li>复现三要素：可获取（前提）、可重跑（过程）、可验证（证明）——三件齐才科学可用。</li><li>交付六项：卡片、文件、脚本、评分、许可、外人测试——交付是工程不是扔文件。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know seven card elements: basic info, source, license and compliance, specs, cleaning and annotation, quality assessment, usage examples — the identity document of a dataset.</li><li>Achieve reproducibility: data obtainable (stable URL, fixed version), process re-runnable (scripts and parameters in repo), results verifiable (scoring scripts and benchmarks public).</li><li>Run the six-item delivery checklist: card complete, files match card, scripts in repo, scores reproducible, license clear, outsider test passed — delivery is engineering.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%8E%88%E6%9D%83/">Term: Data licensing</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1803.09010" rel="noopener">Datasheets for Datasets paper</a><small>Gebru et al. · Official docs</small></li><li><a href="https://example.com/f8-provenance" rel="noopener">Training data provenance entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1803.09010" rel="noopener">Datasheets for Datasets paper</a><small>Gebru et al. · Official docs</small></li><li><a href="https://example.com/f8-provenance" rel="noopener">Training data provenance entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/data-flywheel/"><span>← Previous lesson</span><b>数据飞轮：上线后数据怎么回流</b></a>
-<a class="next" href="/en/course/paper-structure-close-reading/"><span>Next lesson →</span><b>论文结构精读：贡献、方法、实验分开审</b></a>
+<a href="/en/course/data-flywheel/"><span>← Previous lesson</span><b>Data Flywheel: How Post-Launch Data Flows Back</b></a>
+<a class="next" href="/en/course/paper-structure-close-reading/"><span>Next lesson →</span><b>Paper Structure Close Reading: Review Contribution, Method, and Experiments Separately</b></a>
 </div>
 </article>
 <aside class="rail">

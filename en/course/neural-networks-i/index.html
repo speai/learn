@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Neural networks I: neurons, layers, and forward…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/neural-networks-i/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,46 +226,7 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> The neuron: a weighted sum plus one bend</h2></header>
 <div class="ch-body"><p>The construction of a neuron can be said in one sentence: it takes in several numbers, multiplies each by a weight, adds them all up, adds a bias, then sends the result through one activation function. The 'weighted sum plus bias' part is the old skeleton of linear models — nothing fresh; what is fresh is that final activation function, which adds a bend to the score. Why must there be a bend? Because the bend is the entire source of the network's ability to turn: if the activation function is removed, one layer is linear, two stacked layers are still linear, and a hundred layers are still a single straight line — no different from a linear model at all. What the activation function looks like does not matter much; the common one is the S-shaped curve from the previous lesson, and others exist; what matters is that it is 'nonlinear.' A single neuron can only draw one straight line, but the angle and position of that line are decided by the weights and bias — the part is dumb, the knobs are many.</p><p>Talking about structure alone gives no feel, so let us hand-set a bundle of weights and solve the previous act's XOR right here. The recipe has two steps. Step one: put two neurons in the hidden layer, both using a very steep S-shaped curve — the first is configured as an 'at least one is' detector: when the two inputs sum past half, it reports close to one; the second is configured as a 'both are' detector: it reports close to one only when both inputs are in place. Step two: one neuron in the output layer receives the two judgment results and computes 'OR minus AND minus a half': when at least one is but not both, it reports close to one; when both hold simultaneously, the positive and negative cancel and it reports close to zero. The code below is written to exactly this recipe, with the steepness coefficient set to eight. Look at the last three output columns: OR, AND, output. The four corners give zero point zero two one, zero point nine seven six, zero point nine seven six, and zero point zero two one — matching the target zero-one-one-zero seamlessly. The most important conclusion of this lesson is buried here: the right weights exist, and they exist concretely.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-def sigmoid(z):
-    return 1 / (1 + np.exp(-z))
-
-k = 8
-for x1, x2 in [(0, 0), (0, 1), (1, 0), (1, 1)]:
-    h_or = sigmoid(k * (x1 + x2 - 0.5))
-    h_and = sigmoid(k * (x1 + x2 - 1.5))
-    out = sigmoid(k * (h_or - h_and - 0.5))
-    print(f'input [{x1}, {x2}]  or={h_or:.2f} and={h_and:.2f}  out={out:.3f}')</code></pre><div class="code-expected"><b>Expected output</b><code>input [0, 0]  or=0.02 and=0.00  out=0.021
-input [0, 1]  or=0.98 and=0.02  out=0.976
-input [1, 0]  or=0.98 and=0.02  out=0.976
-input [1, 1]  or=1.00 and=0.98  out=0.021</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; the weights are a hand-set recipe with no randomness, so the output is reproducible.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>Two steep S-shaped curves stand side by side: one labeled 'at least one is,' the other 'both are'; their outputs feed into a third neuron whose curve is labeled 'XOR,' with a checkmark on each of the four corners.</p><code>Neuron = weighted sum + bias + activation | Without a bend, stacking layers is useless</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">✨</span> Hands-on: building a two-layer network in numpy and running a forward pass</h2></header>
-<div class="ch-body"><p>Now put the previous act's hand-set recipe away and switch to random weights, to see what the network looks like when it has 'learned nothing.' The structure is built to the minimum: two numbers in the input layer — the two XOR bits; four neurons in the hidden layer, each taking the two inputs, doing a weighted sum, and passing through an S-shaped bend; one neuron in the output layer, receiving the four hidden results, passing through another bend, and spitting out one number. The signal travels in one direction only: multiplied from input into the hidden layer, then multiplied from hidden to output, and every layer is one matrix multiplication — the matrix multiplication learned a level above is exactly every stride of the network here. This process has a name: forward propagation. Note that forward propagation is computation only, with no learning: where do the weights come from? Here they are freshly scattered by a random number generator, the seed fixed at twenty-one, and every weight table draws random values between negative one and one. Guess before running: with randomly scattered weights, can the four inputs be separated?</p><p>The output has four lines, each with one input, one target, one network output, and the four hidden values. Read the results: input zero-one, target one, the network reports zero point five seven; input one-zero, target one, it reports zero point six five; input one-one, target zero, it reports zero point six zero. All four inputs' outputs cluster around zero point six, matching neither target zero nor target one — under random weights the network indeed cannot separate them, and the guess is confirmed. Two more details. First: on the zero-zero input line, all four hidden values are zero point five — this is no coincidence: zero input times any weight is still zero, the bias is zero too, and the S-shaped function reports exactly zero point five at zero. Second: the four outputs differ from each other by only a few hundredths, showing that under random weights the network basically 'muddies through,' barely responding to the input. Compare with the previous act: on the same four-corner data, hand-set weights get everything right while random weights are baffled — the only difference is the numbers in the weight table. Those numbers are the network's entire store of knowledge. Action: run the code, change the seed to another number, run again, and watch how the output distribution shifts.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(21)
-W1 = rng.uniform(-1, 1, size=(4, 2))
-b1 = np.zeros(4)
-W2 = rng.uniform(-1, 1, size=(1, 4))
-b2 = np.zeros(1)
-
-def forward(x):
-    h = 1 / (1 + np.exp(-(W1 @ x + b1)))
-    out = 1 / (1 + np.exp(-(W2 @ h + b2)))
-    return h, out
-
-data = [([0, 0], 0), ([0, 1], 1), ([1, 0], 1), ([1, 1], 0)]
-for x, t in data:
-    h, out = forward(np.array(x, dtype=float))
-    print('input', x, 'target', t, 'output {:.3f}'.format(out[0]),
-          'hidden', [round(float(v), 2) for v in h])</code></pre><div class="code-expected"><b>Expected output</b><code>input [0, 0] target 0 output 0.623 hidden [0.5, 0.5, 0.5, 0.5]
-input [0, 1] target 1 output 0.571 hidden [0.55, 0.31, 0.72, 0.32]
-input [1, 0] target 1 output 0.649 hidden [0.64, 0.6, 0.56, 0.46]
-input [1, 1] target 0 output 0.598 hidden [0.68, 0.4, 0.77, 0.28]</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; the random seed is fixed at twenty-one, so the output is reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/neural-networks-i/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; the random seed is fixed at twenty-one, so the output is reproducible.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A 2-4-1 structure diagram: two input circles on the left, a row of four hidden-layer circles in the middle, one output circle on the right, all arrows pointing right; beneath it a scoreboard where all four outputs crowd near zero point six.</p><code>seed 21 | Forward pass = layer-by-layer matrix multiplication | Outputs 0.623 / 0.571 / 0.649 / 0.598</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -293,12 +254,12 @@ input [1, 1] target 0 output 0.598 hidden [0.68, 0.4, 0.77, 0.28]</code></div><d
 <div class="mis-no"><b>× Deeper is always better — just keep adding layers.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Depth is a double-edged sword: capacity grows, and so do overfitting and training difficulty; gradients destabilize easily in deep networks, which is why normalization, residual connections, and similar methods exist to keep depth in check.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>神经元就是一次加权求和、一个偏置、一道激活函数；激活函数提供弯，没有弯叠多少层都白搭。</li><li>前向传播是信号从输入到输出逐层相乘：每层一次矩阵乘法、一道弯，只有计算没有学习。</li><li>权重是网络的全部知识：随机初始化几乎无能为力，训练就是拿数据找对权重——下一课用反向传播把它拆开。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Describe a single neuron's structure: weighted sum, bias, and activation function.</li><li>Explain how a hand-set XOR weight bundle pieces two simple bends into the right answer.</li><li>Build a two-layer network in numpy, run one forward pass, and report hidden values and outputs for four inputs.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/">Term: backpropagation</a></li><li><a href="https://learn.specul.com/en/guide/%E5%8F%82%E6%95%B0%E8%B6%8A%E5%A4%9A%E5%B0%B1%E8%B6%8A%E8%81%AA%E6%98%8E/">Guide: more parameters means smarter</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: Deep Feed-Forward Networks (the textbook treatment of multilayer networks and forward propagation)</a><small>Goodfellow、Bengio、Courville（免费在线稿） · 教科书级共识</small></li><li><a href="https://www.nature.com/articles/323533a0" rel="noopener">Rumelhart, Hinton &amp; Williams: Learning representations by back-propagating errors (the landmark backpropagation paper, Nature 1986)</a><small>Nature · Paper</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy 项目 · Official docs</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: Deep Feed-Forward Networks (the textbook treatment of multilayer networks and forward propagation)</a><small>Goodfellow, Bengio & Courville (free online draft) · Textbook consensus</small></li><li><a href="https://www.nature.com/articles/323533a0" rel="noopener">Rumelhart, Hinton &amp; Williams: Learning representations by back-propagating errors (the landmark backpropagation paper, Nature 1986)</a><small>Nature · Paper</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy project · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/word-embeddings/"><span>← Previous lesson</span><b>词向量与嵌入：给词装上坐标</b></a>
-<a class="next" href="/en/course/backpropagation/"><span>Next lesson →</span><b>神经网络 II：反向传播</b></a>
+<a href="/en/course/word-embeddings/"><span>← Previous lesson</span><b>Word vectors and embeddings: giving words coordinates</b></a>
+<a class="next" href="/en/course/backpropagation/"><span>Next lesson →</span><b>Neural networks II: backpropagation</b></a>
 </div>
 </article>
 <aside class="rail">

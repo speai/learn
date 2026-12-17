@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Design exercise: drawing an architecture for your scenario…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/design-exercise/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,52 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: a complete design case</h2></header>
 <div class="ch-body"><p>Now let's do a complete design case hands-on. Scenario: Chinese dialogue assistant, parameter budget 8B, consumer-grade GPU deployment (24GB VRAM), requiring 32K context. Item-by-item decisions: width depth (hidden 4096 / layers 32), attention (GQA: heads 32 / kv_heads 8), position (RoPE theta 500000), normalization (Pre-LN + RMSNorm), MoE (not used, dense), vocabulary (150K Chinese-friendly), long context (32K within-window attention). Then compute the parameter ledger and VRAM ledger. The approach of this case must be understood clearly: 8B budget, 24GB VRAM, 32K context are teaching assumptions; real scenarios are set by product. But the process of constraint → decision → ledger → verification is consistent — the case is enough to understand the design process. The decisions of the case can also be extended: if the budget drops to 4B, how to adjust width depth? If context needs 128K, how to compute KV cache? If deployed to a phone, how to choose quantization? Every constraint change affects decisions — this is the dynamism of design.</p><p>Run the code and look at the results: parameter ledger — embedding 0.61B + per-layer attention 59M + per-layer FFN 90M + output head 0.61B = total parameters 5.99B (within 8B budget); VRAM ledger — weights 11.2GB + KV(32K) 4.0GB = 15.2GB (within 24GB budget). Both ledgers are within budget, and the design holds. The action for this segment: run the code once, then change the budget or context and watch how the ledger changes and whether the design still holds. When running the code, note: the attention computation in the parameter ledger is a simplified version (QKV projection + KV projection); real models also have LayerNorm parameters, bias, and other small items — but the big ledger is consistent, and the simplified version is enough to understand the parameter distribution. The third insight of the parameter ledger: design is not done after computing the ledger once, but iterating the ledger. The first version of the design exceeds the budget, so change decisions and recompute — change width, change vocabulary, change context, recompute each time, until the ledger is within budget. Iteration is the norm of design.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-10 设计练习：为自己场景画架构并论证每个选择
-# 口径：给定场景约束，逐项做架构决策（宽度/深度/注意力/位置/MoE/归一化），算参数账
-import numpy as np
-
-# 场景：中文对话助手，8B 参数预算、消费级显卡部署（24GB）、要长上下文（32K）
-budget_params = 8e9
-vram_budget_gb = 24
-target_context = 32768
-
-# 决策 1：宽度与深度（hidden / layers）
-hidden = 4096
-layers = 32
-# 决策 2：注意力（heads / kv_heads，GQA）
-heads = 32
-kv_heads = 8
-# 决策 3：FFN 中间维度
-intermediate = 11008
-# 决策 4：词表（中文友好）
-vocab = 150000
-# 决策 5：位置编码（RoPE theta）
-rope_theta = 500000.0
-
-# 参数账
-embed = vocab * hidden
-attn_per_layer = hidden * hidden * 3 + hidden * kv_heads * 2 * (hidden // heads)
-ffn_per_layer = hidden * intermediate * 2
-head = hidden * vocab
-total = embed + layers * (attn_per_layer + ffn_per_layer) + head
-
-print("=== 设计决策与参数账 ===")
-print(f"场景: 中文对话助手 | 预算 {budget_params/1e9:.0f}B | 显存 {vram_budget_gb}GB | 上下文 {target_context//1024}K")
-print(f"决策: hidden={hidden} layers={layers} heads={heads} kv_heads={kv_heads}(GQA) ffn={intermediate} vocab={vocab} theta={rope_theta}")
-print(f"参数账: 嵌入 {embed/1e9:.2f}B + 每层注意力 {attn_per_layer/1e6:.0f}M + 每层 FFN {ffn_per_layer/1e6:.0f}M + 输出头 {head/1e9:.2f}B")
-print(f"总参数: {total/1e9:.2f}B | 预算内: {'是' if total &lt;= budget_params else '否'}")
-
-# 显存账（fp16 推理）
-weight_gb = total * 2 / 1024**3
-kv_per_token = layers * 2 * kv_heads * (hidden // heads) * 2  # fp16
-kv_gb = kv_per_token * target_context / 1024**3
-print(f"\n显存账: 权重 {weight_gb:.1f}GB + KV({target_context//1024}K) {kv_gb:.1f}GB = {weight_gb + kv_gb:.1f}GB | 预算 {vram_budget_gb}GB 内: {'是' if weight_gb + kv_gb &lt;= vram_budget_gb else '否'}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 设计决策与参数账 ===
-场景: 中文对话助手 | 预算 8B | 显存 24GB | 上下文 32K
-决策: hidden=4096 layers=32 heads=32 kv_heads=8(GQA) ffn=11008 vocab=150000 theta=500000.0
-参数账: 嵌入 0.61B + 每层注意力 59M + 每层 FFN 90M + 输出头 0.61B
-总参数: 5.99B | 预算内: 是
-
-显存账: 权重 11.2GB + KV(32K) 4.0GB = 15.2GB | 预算 24GB 内: 是</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/design-exercise/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Design case: Chinese dialogue assistant 8B budget, 24GB VRAM, 32K context — item-by-item decisions + parameter ledger + VRAM ledger</p><code>Case: hidden 4096 / layers 32 / GQA 8 KV heads / vocab 150K / theta 500K</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -304,12 +259,12 @@ print(f"\n显存账: 权重 {weight_gb:.1f}GB + KV({target_context//1024}K) {kv_
 <div class="mis-no"><b>× The design exercise is complete once the parameter ledger is computed.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. The parameter ledger is only half — you must also compute the VRAM ledger (weights + KV + activations), pass deployment constraints (VRAM, engine, quantization), and justify the reason for every choice. Ledger + verification + justification is the complete closed loop.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>设计练习：给定约束 → 逐项决策（七项）→ 算账（参数+显存）→ 论证理由。</li><li>案例：8B 预算、24GB 显存、32K 上下文——参数账 5.99B、显存账 15.2GB，两账都在预算内。</li><li>设计能力清单：会翻译约束、会算账、会论证——三样具备才能独立设计架构。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Translate scenario constraints into architecture decisions: budget determines width and depth, task determines attention and vocabulary, deployment determines quantization and engine.</li><li>Compute the complete design ledger: parameter ledger (embedding + attention + FFN + output head) and VRAM ledger (weights + KV + activations).</li><li>Justify the reason for every choice: why this width, why GQA, why this vocabulary — unclear means not fully learned.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li><li><a href="https://learn.specul.com/en/term/MoE%20-%20%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6/">Term: Mixture of Experts</a></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV Cache</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%8D%E8%A1%A8/">Term: Vocabulary</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://huggingface.co/docs/transformers/model_doc/auto" rel="noopener">Hugging Face model config documentation (design reference)</a><small>Hugging Face · Official docs</small></li><li><a href="https://arxiv.org/abs/2307.09288" rel="noopener">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><small>arXiv:2307.09288 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/long-context-architectures/"><span>← Previous lesson</span><b>长上下文架构：稀疏、分层与检索混合</b></a>
-<a class="next" href="/en/course/hyperparameter-selection/"><span>Next lesson →</span><b>超参数怎么选：lr / warmup / batch / weight decay</b></a>
+<a href="/en/course/long-context-architectures/"><span>← Previous lesson</span><b>Long-context architectures: sparse, hierarchical, and retrieval hybrid</b></a>
+<a class="next" href="/en/course/hyperparameter-selection/"><span>Next lesson →</span><b>Hyperparameter selection: lr / warmup / batch / weight decay</b></a>
 </div>
 </article>
 <aside class="rail">

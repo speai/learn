@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Vocabulary and embedding design: multilingual vocabularies…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/vocabulary-and-embedding-design/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,57 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: vocabulary strategies and the embedding parameter ledger</h2></header>
 <div class="ch-body"><p>Now let's see the vocabulary strategies and embedding parameter ledger hands-on. We construct three vocabularies: Chinese only, Chinese-English mixed, and Chinese-English-code mixed, to see the word count differences; then compute the embedding parameter ledger — embedding matrix = vocab × hidden — to see how vocabulary size affects the parameter count. The vocabulary in this demo is toy scale (8-21 words); real vocabularies are tens of thousands to over a hundred thousand. But the logic of vocabulary strategy determining coverage and embedding parameters = vocab × hidden is consistent — the toy version is enough to understand the parameter ledger. The demo also shows an important property: different vocabulary strategies have different coverage — a Chinese-only vocabulary collapses when handling English (words not in the table), and a Chinese-English-code vocabulary can handle anything but is expensive. The balance of coverage and cost lies in the vocabulary strategy.</p><p>Run the code and look at the results: Chinese only 8 words, Chinese-English mixed 15 words, Chinese-English-code 21 words — the vocabulary strategy determines the coverage. Embedding parameter ledger: vocabulary 8000 × hidden 4096 = 32.8M, 32000 × 4096 = 131.1M, 128000 × 4096 = 524.3M — the larger the vocabulary, the more expensive the embedding. The action for this segment: run the code once, then change hidden or vocabulary size and watch how the parameters change. When running the code, note: the embedding matrix is randomly initialized, so the vector distance between the Chinese word for number and data is meaningless. After real embedding training, synonyms with similar meanings are close — this is trained semantics, not randomly assigned. The third insight of the parameter ledger: the choice of vocabulary size depends on the task proportion. If the task is Chinese-English mixed, the vocabulary must be enough for both; if pure Chinese, the vocabulary prioritizes Chinese. The vocabulary is not the more complete the better — extra words occupy parameters and slow training.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-06 词表与嵌入设计：多语言词表与嵌入共享
-# 口径：词表大小影响多语言/代码支持；嵌入层把 token 映射成向量
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-# 玩具词表：中文、英文、代码混合
-vocab_zh = ['你', '好', '世', '界', '数', '据', '模', '型']
-vocab_en = ['the', 'cat', 'sat', 'on', 'mat', 'data', 'model']
-vocab_code = ['def', 'return', 'for', 'in', 'range', 'print']
-
-def build_vocab(*lists):
-    vocab = []
-    for l in lists:
-        for w in l:
-            if w not in vocab:
-                vocab.append(w)
-    return vocab
-
-# 三种词表策略：只中文、中英混合、中英代码混合
-v_zh = build_vocab(vocab_zh)
-v_mix = build_vocab(vocab_zh, vocab_en)
-v_full = build_vocab(vocab_zh, vocab_en, vocab_code)
-print("=== 词表策略对比 ===")
-print(f"只中文词表: {len(v_zh)} 词 | 覆盖: 中文")
-print(f"中英混合词表: {len(v_mix)} 词 | 覆盖: 中文 + 英文")
-print(f"中英代码词表: {len(v_full)} 词 | 覆盖: 中文 + 英文 + 代码")
-
-# 嵌入层：token -&gt; 向量（玩具：8 维）
-emb_dim = 8
-embedding = rng.normal(0, 1, (len(v_full), emb_dim))
-print(f"\n=== 嵌入层 ===")
-print(f"嵌入矩阵: {len(v_full)} 词 × {emb_dim} 维 = {embedding.size} 参数")
-# 看两个相近词的向量距离
-zh_i = v_full.index('数'); en_i = v_full.index('data')
-dist = np.linalg.norm(embedding[zh_i] - embedding[en_i])
-print(f"「数」与「data」的向量距离: {dist:.3f}（随机嵌入，距离无意义——真实嵌入训练后相近义词距离近）")
-
-# 词表大小的代价：嵌入参数 = vocab × hidden
-for v in (8000, 32000, 128000):
-    print(f"词表 {v} × hidden 4096 = 嵌入参数 {v*4096/1e6:.1f}M")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 词表策略对比 ===
-只中文词表: 8 词 | 覆盖: 中文
-中英混合词表: 15 词 | 覆盖: 中文 + 英文
-中英代码词表: 21 词 | 覆盖: 中文 + 英文 + 代码
-
-=== 嵌入层 ===
-嵌入矩阵: 21 词 × 8 维 = 168 参数
-「数」与「data」的向量距离: 2.396（随机嵌入，距离无意义——真实嵌入训练后相近义词距离近）
-词表 8000 × hidden 4096 = 嵌入参数 32.8M
-词表 32000 × hidden 4096 = 嵌入参数 131.1M
-词表 128000 × hidden 4096 = 嵌入参数 524.3M</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/vocabulary-and-embedding-design/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison table: word counts of three vocabulary strategies + embedding parameter ledger (vocab × hidden)</p><code>Embedding parameters = vocab × hidden; the larger the vocabulary, the more expensive the embedding</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -309,12 +259,12 @@ for v in (8000, 32000, 128000):
 <div class="mis-no"><b>× Embedding sharing clearly reduces model quality; large models should not use it.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. Small model sharing is almost lossless; large model sharing may slightly reduce quality but saves many parameters (vocab × hidden doubled). Whether to share must be measured — not an absolute conclusion.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>词表 = 模型的字典；大小决定多语言与代码支持，大了贵小了窄，按目标语言平衡。</li><li>嵌入参数 = vocab × hidden；128K 词表 × 4096 hidden = 524M——词表越大嵌入越贵。</li><li>嵌入共享：输入嵌入与输出头同一张矩阵，参数省一半，小模型几乎无损。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the trade-off of vocabulary size: a large vocabulary supports multilingual and code but embedding parameters are expensive.</li><li>Compute the embedding parameter ledger: vocab × hidden, and why embedding sharing saves half.</li><li>Explain the role of the embedding layer: mapping tokens to vectors — the model's internal dictionary.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%8D%E8%A1%A8/">Term: Vocabulary</a></li><li><a href="https://learn.specul.com/en/term/%E5%B5%8C%E5%85%A5%E5%B1%82/">Term: Embedding Layer</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/">Term: Embedding / Vector</a></li><li><a href="https://learn.specul.com/en/term/MoE%20-%20%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6/">Term: Mixture of Experts</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2307.09288" rel="noopener">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><small>arXiv:2307.09288 · Paper</small></li><li><a href="https://huggingface.co/learn/nlp-course/chapter6/1" rel="noopener">Hugging Face tokenizers course (vocabulary and embedding)</a><small>Hugging Face · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/mixture-of-experts/"><span>← Previous lesson</span><b>MoE 混合专家：稀疏路由与激活参数</b></a>
-<a class="next" href="/en/course/multimodal-access/"><span>Next lesson →</span><b>多模态接入：视觉编码器怎么接进语言模型</b></a>
+<a href="/en/course/mixture-of-experts/"><span>← Previous lesson</span><b>Mixture of Experts: sparse routing and activated parameters</b></a>
+<a class="next" href="/en/course/multimodal-access/"><span>Next lesson →</span><b>Multimodal access: how the visual encoder connects to the language model</b></a>
 </div>
 </article>
 <aside class="rail">

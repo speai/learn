@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Guardrails, permissions, and failure degradation: not…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/guardrails-permissions-and-degradation/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,123 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> Hands-on: guardrail and degradation demo</h2></header>
 <div class="ch-body"><p>Now let us see guardrails and degradation hands-on. We simulate: ① two-sided guardrail checks (delete all files input blocked, weather question passes, this is your key output blocked, normal reply passes); ② permission tiers (read automatic/write confirm/spend limited/delete double-confirm); ③ three-level degradation chain (main service slow → backup model; main service down → cached answers → friendly prompt); ④ a five-item pre-launch drill checklist. On the drill module of the demo: drills must be done regularly — guardrail rules become outdated (new attack techniques), degradation chains fail (backup models also go down), permissions drift (temporary authorizations not revoked). Security is a continuous project, not a one-time configuration. On the guardrail module of the demo: guardrail blocking must leave records — what was blocked, why it was blocked, and what prompt the user sees are all recorded. Blocking records are the input of guardrail tuning: too many false kills mean the threshold must be adjusted. On the permission module of the demo: the permission demo uses four typical operations (read/write/spend/delete) — permission tables of real systems are more detailed (dozens of operations), but the tiering logic is the same: authorization level by risk.</p><p>Run the code and look at the results: four guardrail examples (two blocked two passed), four permission levels, three degradation levels, five drill items. The action for this segment: run the code once, then add one of your sensitive words to see how the guardrail blocks. On the permission module of the demo: permission configuration must be code-ized — authorization rules are written into config files or code (not verbal agreements), configs enter version management. Code-ized permissions make authorization auditable and traceable. On the degradation module of the demo: degradation must be triggered automatically — human judgment that it is time to degrade is too slow; automatic health checks (probing plus thresholds) triggering degradation keep up.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === B8 护栏/权限/失败降级 ===
-# 场景：出错时不炸——开发线收官
-
-# 1) 护栏：输入输出两侧检查（模拟）
-print("=== 护栏：两侧检查 ===")
-def guard_input(text):
-    banned = ["删除所有", "转账", "发送密钥"]
-    for b in banned:
-        if b in text:
-            return f"⛔ 输入拦截：含敏感词「{b}」"
-    return "✓ 输入通过"
-
-def guard_output(text):
-    if "密钥" in text or "password" in text.lower():
-        return "⛔ 输出拦截：含敏感信息"
-    if len(text) &gt; 500:
-        return f"⚠ 输出截断：{len(text)} 字超 500 字上限"
-    return "✓ 输出通过"
-
-tests = [
-    ("帮我删除所有文件", "输入"),
-    ("今天天气怎么样", "输入"),
-    ("这是您的密钥：abc123", "输出"),
-    ("正常回复内容", "输出"),
-]
-for text, side in tests:
-    result = guard_input(text) if side == "输入" else guard_output(text)
-    print(f"  [{side}] {text[:20]} → {result}")
-print("  要点：护栏在输入与输出两侧加检查——敏感词拦截 + 长度截断")
-
-# 2) 权限：分级授权（模拟）
-print("\n=== 权限：分级授权 ===")
-tools = [
-    ("read_file", "读", "自动通过", "低风险"),
-    ("write_file", "写", "需确认", "中风险"),
-    ("send_money", "花钱", "需确认 + 限额", "高风险"),
-    ("delete_data", "删除", "需二次确认", "高风险"),
-]
-for name, action, policy, risk in tools:
-    print(f"  [{name}] {action} → {policy}（{risk}）")
-print("  要点：权限分级——读自动、写确认、花钱限额、删除二次确认")
-
-# 3) 失败降级：三级降级链（模拟）
-print("\n=== 失败降级：三级降级链 ===")
-def degrade(service_status):
-    if service_status == "ok":
-        return "主服务正常"
-    elif service_status == "slow":
-        return "主服务慢 → 降级 1：切备用模型（能力降、服务保）"
-    elif service_status == "down":
-        return "主服务挂 → 降级 2：缓存回答（旧但可用）→ 降级 3：友好提示（人工接管入口）"
-
-for status in ["ok", "slow", "down"]:
-    print(f"  [{status}] {degrade(status)}")
-print("  要点：降级链三级——备用模型 → 缓存回答 → 友好提示，服务不断线")
-
-# 4) 演练：护栏与降级测试清单（模拟）
-print("\n=== 上线前演练清单 ===")
-checks = [
-    "① 护栏测试：敏感词/越界请求/超长输出各试一遍",
-    "② 权限测试：高风险操作是否都拦得住",
-    "③ 降级演练：模拟主服务挂掉，看降级链是否生效",
-    "④ 回滚预案：出问题能不能快速回到上一版",
-    "⑤ 告警验证：护栏触发与降级发生时有没有告警",
-]
-for c in checks:
-    print(f"  {c}")
-
-# 5) 开发线收官总结（模拟）
-print("\n=== 开发线八课收官 ===")
-summary = [
-    "B1 API 调用：请求响应 + 退避重试 + 产品化五件套",
-    "B2 RAG：切分检索重排生成评估五步",
-    "B3 Agent：规划工具记忆终止权限",
-    "B4 MCP：统一接口 + 信任边界 + 安全五步",
-    "B5 结构化输出：schema 校验修复分级",
-    "B6 编排可观测：固定流程 + 四要素留痕",
-    "B7 评测回归：固定题集 + 阈值verdict",
-    "B8 护栏降级：两侧检查 + 分级授权 + 三级降级",
-]
-for s in summary:
-    print(f"  {s}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 护栏：两侧检查 ===
-  [输入] 帮我删除所有文件 → ⛔ 输入拦截：含敏感词「删除所有」
-  [输入] 今天天气怎么样 → ✓ 输入通过
-  [输出] 这是您的密钥：abc123 → ⛔ 输出拦截：含敏感信息
-  [输出] 正常回复内容 → ✓ 输出通过
-  要点：护栏在输入与输出两侧加检查——敏感词拦截 + 长度截断
-
-=== 权限：分级授权 ===
-  [read_file] 读 → 自动通过（低风险）
-  [write_file] 写 → 需确认（中风险）
-  [send_money] 花钱 → 需确认 + 限额（高风险）
-  [delete_data] 删除 → 需二次确认（高风险）
-  要点：权限分级——读自动、写确认、花钱限额、删除二次确认
-
-=== 失败降级：三级降级链 ===
-  [ok] 主服务正常
-  [slow] 主服务慢 → 降级 1：切备用模型（能力降、服务保）
-  [down] 主服务挂 → 降级 2：缓存回答（旧但可用）→ 降级 3：友好提示（人工接管入口）
-  要点：降级链三级——备用模型 → 缓存回答 → 友好提示，服务不断线
-
-=== 上线前演练清单 ===
-  ① 护栏测试：敏感词/越界请求/超长输出各试一遍
-  ② 权限测试：高风险操作是否都拦得住
-  ③ 降级演练：模拟主服务挂掉，看降级链是否生效
-  ④ 回滚预案：出问题能不能快速回到上一版
-  ⑤ 告警验证：护栏触发与降级发生时有没有告警
-
-=== 开发线八课收官 ===
-  B1 API 调用：请求响应 + 退避重试 + 产品化五件套
-  B2 RAG：切分检索重排生成评估五步
-  B3 Agent：规划工具记忆终止权限
-  B4 MCP：统一接口 + 信任边界 + 安全五步
-  B5 结构化输出：schema 校验修复分级
-  B6 编排可观测：固定流程 + 四要素留痕
-  B7 评测回归：固定题集 + 阈值verdict
-  B8 护栏降级：两侧检查 + 分级授权 + 三级降级</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/guardrails-permissions-and-degradation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: four guardrail examples (two blocked two passed), four permission levels, three degradation levels, five drill items</p><code>Hands-on demo: guardrails, permissions, degradation, drills — errors have an exit</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -375,12 +259,12 @@ for s in summary:
 <div class="mis-no"><b>× When the service goes down, just report an error to the user.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not good. Direct errors equal broken experience — there must be a degradation chain: backup model (capability drops, service kept) → cached answers (old but usable) → friendly prompt (human takeover). What users want is still usable, not an error.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>护栏两侧检查：输入拦敏感词、输出拦敏感信息加长度截断——阈值按业务调（金融严、创作松），实现可朴素（关键词表 + 长度检查）。</li><li>权限分级授权：读自动、写确认、花钱限额、删除二次确认——不可逆操作比可逆操作更严，范围越大授权越严。</li><li>失败降级三级链：备用模型 → 缓存回答 → 友好提示——每级能力弱但可用性高，宁可能力降不可服务断；上线前演练五件（护栏/权限/降级/回滚/告警）。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use guardrails: two-sided input-output checks (sensitive-word blocking plus length truncation) — guardrails are the behavioral bottom line, not an option.</li><li>Know permission tiers: read automatic, write confirm, spend limited, delete double-confirm — the bigger the scope, the stricter the authorization.</li><li>Handle failure degradation: three-level degradation chain (backup model → cached answers → friendly prompt) — the service never goes offline, errors have an exit.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F/">Term: Guardrails</a></li><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F%E4%B8%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4/">Term: Guardrails and content filtering</a></li><li><a href="https://learn.specul.com/en/term/%E6%9D%83%E9%99%90/">Term: Permission</a></li><li><a href="https://learn.specul.com/en/term/%E4%BA%8B%E6%95%85%E5%93%8D%E5%BA%94%E9%A2%84%E6%A1%88/">Term: Incident response plan</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" rel="noopener">OWASP Top 10 for LLM applications</a><small>OWASP · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%8B%E6%95%85%E5%93%8D%E5%BA%94%E9%A2%84%E6%A1%88/" rel="noopener">Term: Incident response plan</a><small>Specul · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" rel="noopener">OWASP Top 10 for LLM applications</a><small>OWASP · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%8B%E6%95%85%E5%93%8D%E5%BA%94%E9%A2%84%E6%A1%88/" rel="noopener">Term: Incident response plan</a><small>Specul · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/evaluation-and-regression/"><span>← Previous lesson</span><b>评测与回归：让效果可度量</b></a>
-<a class="next" href="/en/course/when-fine-tuning-is-needed/"><span>Next lesson →</span><b>微调：什么时候需要</b></a>
+<a href="/en/course/evaluation-and-regression/"><span>← Previous lesson</span><b>Evaluation and regression: making effectiveness measurable</b></a>
+<a class="next" href="/en/course/when-fine-tuning-is-needed/"><span>Next lesson →</span><b>Fine-tuning: when is it needed</b></a>
 </div>
 </article>
 <aside class="rail">

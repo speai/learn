@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Evaluation and regression: making effectiveness measurable…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/evaluation-and-regression/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,96 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: comparison and regressionverdict</h2></header>
 <div class="ch-body"><p>Now let us see version comparison and regressionverdict hands-on. We simulate: ① a fixed 30-question layered set run on two versions (A 73.3% → B 83.3%, +10.0%); ② regression testing (baseline 73.3%, after change 66.7%, drop 6.6% exceeding the 2% threshold → block release); ③ three grading referees (exact match/containment match/model judge) chosen by question type; ④ a five-step evaluation process checklist. On the regression module of the demo: the threshold is not guessed — the 2% threshold comes from baseline fluctuation (natural fluctuation between historical versions is about 1-2%); only exceeding natural fluctuation is a real regression. Thresholds must be set by historical data. On the question-set module of the demo: questions must carry metadata — difficulty labels, source labels, and expected answer types are all marked; layered statistics and failure analysis rely on metadata. Metadata is the index of the set. On the comparison module of the demo: comparisons must be under the same conditions — the two versions run the same set, the same grading rules, the same environment. Different conditions make comparison invalid: comparing with changed grading rules equals changing the ruler to measure length.</p><p>Run the code and look at the results: version comparison +10.0% (layered view of improvement distribution), regressionverdict blocks (drop 6.6% exceeding threshold), three referees, five-step checklist. The action for this segment: run the code once, then change your threshold to see how theverdict changes. Cross-reference with the L2-15 statistics: the statistics lesson covers confidence intervals — the +10% of version comparison must also consider the fluctuation range: the 30-question sample is small, and +10% may partly come from luck. The larger the sample, the steadier the conclusion. Another point: the accuracy fluctuation of 30 questions is about ±8%, narrowing to ±3% only at 300 questions — the set scale decides conclusion precision.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === B7 评测与回归 ===
-# 场景：让效果可度量——固定题集与通过率
-
-# 1) 固定题集：版本 A vs 版本 B（模拟）
-print("=== 固定题集：版本对比 ===")
-# 30 题分层：简单 15 / 中等 10 / 困难 5
-questions = {"简单": 15, "中等": 10, "困难": 5}
-def run_version(name, correct):
-    total = sum(questions.values())
-    acc = sum(correct.values()) / total
-    print(f"  [{name}] 总正确率 {acc:.1%}（{sum(correct.values())}/{total}）")
-    for level in ["简单", "中等", "困难"]:
-        n = questions[level]
-        c = correct[level]
-        print(f"    {level}：{c}/{n} = {c / n:.1%}")
-    return acc
-
-version_a = {"简单": 13, "中等": 7, "困难": 2}
-version_b = {"简单": 14, "中等": 8, "困难": 3}
-acc_a = run_version("版本 A（基线）", version_a)
-acc_b = run_version("版本 B（改进）", version_b)
-print(f"  改进幅度：{acc_b - acc_a:+.1%}——改进集中在简单题与中等题")
-print("  要点：固定题集让版本对比可量化——同一批题跑两个版本")
-
-# 2) 回归测试：改动后跑基线（模拟）
-print("\n=== 回归测试：改动前后 ===")
-baseline = 0.733  # 版本 A 的正确率
-def regression_check(new_acc, threshold=0.02):
-    drop = baseline - new_acc
-    if drop &gt; threshold:
-        return f"✗ 回归：正确率降 {drop:.1%}（超阈值 {threshold:.0%}）——拦下上线"
-    return f"✓ 通过：正确率变化 {new_acc - baseline:+.1%}（阈值内）——可上线"
-
-new_acc = 0.667  # 假设改动后掉到 20/30
-print(f"  基线：{baseline:.1%}")
-print(f"  改动后：{new_acc:.1%}")
-print(f"  verdict：{regression_check(new_acc)}")
-print("  要点：回归测试 = 固定题集每次跑——通过率下降就拦下")
-
-# 3) 判分规则：三种裁判（模拟）
-print("\n=== 判分规则：三种裁判 ===")
-judges = [
-    ("精确匹配", "答案与标准答案字符串相等", "客观题（数字/日期/固定答案）"),
-    ("包含匹配", "答案包含关键信息即可", "要点题（关键事实覆盖）"),
-    ("模型裁判", "用另一个模型打分", "主观题（流畅度/帮助性）"),
-]
-for name, rule, use in judges:
-    print(f"  [{name}] {rule}——适用：{use}")
-print("  要点：判分规则要先定——不同裁判适用不同题型")
-
-# 4) 评测流程清单（模拟）
-print("\n=== 评测流程清单 ===")
-checks = [
-    "① 题集来源：真实用户问题 + 边界情况（别全是理想题）",
-    "② 判分依据：客观题精确匹配、主观题模型裁判 + 人抽检",
-    "③ 输入映射：题目字段与系统输入一一对应",
-    "④ 固定运行：每次改动都跑同一批题（版本可比）",
-    "⑤ 结果留痕：通过率/分层成绩/失败案例都存档",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 固定题集：版本对比 ===
-  [版本 A（基线）] 总正确率 73.3%（22/30）
-    简单：13/15 = 86.7%
-    中等：7/10 = 70.0%
-    困难：2/5 = 40.0%
-  [版本 B（改进）] 总正确率 83.3%（25/30）
-    简单：14/15 = 93.3%
-    中等：8/10 = 80.0%
-    困难：3/5 = 60.0%
-  改进幅度：+10.0%——改进集中在简单题与中等题
-  要点：固定题集让版本对比可量化——同一批题跑两个版本
-
-=== 回归测试：改动前后 ===
-  基线：73.3%
-  改动后：66.7%
-  verdict：✗ 回归：正确率降 6.6%（超阈值 2%）——拦下上线
-  要点：回归测试 = 固定题集每次跑——通过率下降就拦下
-
-=== 判分规则：三种裁判 ===
-  [精确匹配] 答案与标准答案字符串相等——适用：客观题（数字/日期/固定答案）
-  [包含匹配] 答案包含关键信息即可——适用：要点题（关键事实覆盖）
-  [模型裁判] 用另一个模型打分——适用：主观题（流畅度/帮助性）
-  要点：判分规则要先定——不同裁判适用不同题型
-
-=== 评测流程清单 ===
-  ① 题集来源：真实用户问题 + 边界情况（别全是理想题）
-  ② 判分依据：客观题精确匹配、主观题模型裁判 + 人抽检
-  ③ 输入映射：题目字段与系统输入一一对应
-  ④ 固定运行：每次改动都跑同一批题（版本可比）
-  ⑤ 结果留痕：通过率/分层成绩/失败案例都存档</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/evaluation-and-regression/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: version comparison +10%, regression drop 6.6% exceeding threshold blocked, three referees</p><code>Hands-on demo: version comparison, regressionverdict, three referees — data speaks</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -348,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Model judge scores are fully credible.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not fully credible. The model judge is also a model — with biases (favoring long answers/earlier answers) and hallucinations (fabricating scoring reasons). Judge scores need human spot-checks; key decisions need dual judges or human final review.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>固定题集：同一批题跑两个版本、分层看成绩（简单/中等/困难）——版本对比可量化，题集覆盖真实分布。</li><li>回归测试：改动后跑基线题集——阈值拦截（降超 2% 拦下）、分层查（某层大跌也查）、失败案例分析（为什么退步）。</li><li>判分三裁判：精确匹配（客观题）、包含匹配（要点题）、模型裁判（主观题 + 人抽检防偏见）——判分规则先定。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use fixed question sets: run the same set on two versions, view layered scores (easy/medium/hard) — version comparison is quantifiable.</li><li>Do regression testing: run the baseline question set after changes, block release when pass rate drops beyond the threshold — run the fixed set every time.</li><li>Know grading and process: three referees (exact/containment/model) chosen by question type, five evaluation steps (source/grading/mapping/fixed/tracing).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval set design</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline vs online evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark</a></li><li><a href="https://learn.specul.com/en/term/LLM-as-a-Judge%EF%BC%88%E6%A8%A1%E5%9E%8B%E8%AF%84%E5%AE%A1%EF%BC%89/">Term: LLM-as-a-Judge</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2306.05685" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><small>arXiv:2306.05685 · Paper</small></li><li><a href="https://platform.openai.com/docs/guides/evals" rel="noopener">OpenAI Evals guide</a><small>OpenAI · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/workflow-orchestration-and-observability/"><span>← Previous lesson</span><b>工作流编排与可观测性：demo 到可交付</b></a>
-<a class="next" href="/en/course/guardrails-permissions-and-degradation/"><span>Next lesson →</span><b>护栏、权限与失败降级：出错时不炸</b></a>
+<a href="/en/course/workflow-orchestration-and-observability/"><span>← Previous lesson</span><b>Workflow orchestration and observability: from demo to deliverable</b></a>
+<a class="next" href="/en/course/guardrails-permissions-and-degradation/"><span>Next lesson →</span><b>Guardrails, permissions, and failure degradation: not exploding when errors happen</b></a>
 </div>
 </article>
 <aside class="rail">

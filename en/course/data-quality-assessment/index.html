@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Data Quality Assessment: The Pre-Training Checkup | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/data-quality-assessment/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,96 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Checkup and Scoring</h2></header>
 <div class="ch-body"><p>Now run the checkup hands-on. We simulate: the six dimensions with bars; a quality-scoring simulation (six dimensions scored 92/88/75/68/85/95, weighted total 82.1, weak point diversity at 68); the four-layer toolchain (automatic statistics, model scoring, human sampling, trial training); and the pre-training decision tree with three-level responses. On the scoring module of the demo: the simulation deliberately gives diversity the lowest score (68) — diversity is the most easily overlooked dimension (more data looks like enough coverage). Scoring cures the illusion of enough.</p><p>Run the code and see the result: the dimensions, the scoring, the toolchain, and the decision tree. The action of this section: score your own dataset on the six dimensions — the weakest dimension is your first fix target. On self-check workflow suggestion for the hands-on part: after scoring your dataset on six dimensions, match the decision tree three-level response — pass trains, weak fixes, compliance stops. Scoring is not the end but the decision input. On the hands-on part: how to measure diversity — count the distribution entropy of scenarios, sentence patterns, and domains; low entropy means narrow coverage. Distribution entropy is the quantified indicator of diversity, more reliable than feeling.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === F5 数据质量评估 ===
-# 场景：训练前怎么知道数据行不行
-
-# 1) 数据质量六维度（模拟）
-print("=== 数据质量六维度 ===")
-dims = [
-    ("① 完整性", "字段缺失率、样本完整度", "缺失率 &lt; 5%"),
-    ("② 一致性", "格式/编码/标签统一度", "不一致率 &lt; 2%"),
-    ("③ 准确性", "标签正确率、内容事实性", "抽检错误率 &lt; 5%"),
-    ("④ 多样性", "场景/句式/领域覆盖度", "覆盖度按任务定"),
-    ("⑤ 时效性", "数据新旧程度", "过时数据占比 &lt; 10%"),
-    ("⑥ 合规性", "许可/隐私/敏感内容", "零容忍"),
-]
-for name, what, bar in dims:
-    print(f"  [{name}] 看什么：{what}｜达标线：{bar}")
-print("  要点：六维是数据质量的体检表——训练前逐维体检，不达标先修再训")
-
-# 2) 质量评分模拟（模拟数据）
-print("\n=== 数据集质量评分模拟 ===")
-scores = {
-    "完整性": 92, "一致性": 88, "准确性": 75,
-    "多样性": 68, "时效性": 85, "合规性": 95,
-}
-weights = {"完整性": 0.15, "一致性": 0.15, "准确性": 0.25, "多样性": 0.20, "时效性": 0.10, "合规性": 0.15}
-total = sum(scores[d] * weights[d] for d in scores)
-print(f"  各维得分：{ {k: v for k, v in scores.items()} }")
-print(f"  加权总分：{total:.1f} / 100")
-for d, s in scores.items():
-    status = "✓ 达标" if s &gt;= 80 else ("△ 关注" if s &gt;= 60 else "✗ 短板")
-    print(f"    {d}：{s} {status}")
-weak = [d for d, s in scores.items() if s &lt; 70]
-print(f"  判定：总分 {total:.1f}，短板维度：{'、'.join(weak) if weak else '无'}——补短板再训练")
-print(f"  要点：加权总分看整体、单维看短板——准确性权重最高因为标签错直接毒训练")
-
-# 3) 质量评估工具链（模拟）
-print("\n=== 质量评估工具链 ===")
-tools = [
-    ("自动统计", "缺失率/重复率/长度分布/语言分布——脚本一把梭"),
-    ("模型打分", "用困惑度模型给数据打质量分（低困惑度=通顺）"),
-    ("人工抽检", "每维抽 50-100 条人工看——自动测不出的靠人眼"),
-    ("小模型试训", "千条数据快训看 loss 曲线——数据质量的终极测试"),
-]
-for name, what in tools:
-    print(f"  [{name}] {what}")
-print("  要点：工具链四层递进——自动统计打底、模型打分提效、人工抽检保底、试训终极验证")
-
-# 4) 数据质量决策树（模拟）
-print("\n=== 训练前数据决策树 ===")
-tree = [
-    ("六维体检全过", "可以训练——但建议先小模型试训"),
-    ("单维短板（如多样性 68）", "补该维度（加数据/改写/augmentation）再训"),
-    ("合规性不达标", "立即停——合规问题不是质量问题是一票否决"),
-    ("总分低于 60", "回炉：回 F1 重找数据或 F2 重清洗"),
-]
-for scene, action in tree:
-    print(f"  [{scene}] {action}")
-print("  要点：合规一票否决、短板补维度、总分低回炉——决策树三级响应")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 数据质量六维度 ===
-  [① 完整性] 看什么：字段缺失率、样本完整度｜达标线：缺失率 &lt; 5%
-  [② 一致性] 看什么：格式/编码/标签统一度｜达标线：不一致率 &lt; 2%
-  [③ 准确性] 看什么：标签正确率、内容事实性｜达标线：抽检错误率 &lt; 5%
-  [④ 多样性] 看什么：场景/句式/领域覆盖度｜达标线：覆盖度按任务定
-  [⑤ 时效性] 看什么：数据新旧程度｜达标线：过时数据占比 &lt; 10%
-  [⑥ 合规性] 看什么：许可/隐私/敏感内容｜达标线：零容忍
-  要点：六维是数据质量的体检表——训练前逐维体检，不达标先修再训
-
-=== 数据集质量评分模拟 ===
-  各维得分：{'完整性': 92, '一致性': 88, '准确性': 75, '多样性': 68, '时效性': 85, '合规性': 95}
-  加权总分：82.1 / 100
-    完整性：92 ✓ 达标
-    一致性：88 ✓ 达标
-    准确性：75 △ 关注
-    多样性：68 △ 关注
-    时效性：85 ✓ 达标
-    合规性：95 ✓ 达标
-  判定：总分 82.1，短板维度：多样性——补短板再训练
-  要点：加权总分看整体、单维看短板——准确性权重最高因为标签错直接毒训练
-
-=== 质量评估工具链 ===
-  [自动统计] 缺失率/重复率/长度分布/语言分布——脚本一把梭
-  [模型打分] 用困惑度模型给数据打质量分（低困惑度=通顺）
-  [人工抽检] 每维抽 50-100 条人工看——自动测不出的靠人眼
-  [小模型试训] 千条数据快训看 loss 曲线——数据质量的终极测试
-  要点：工具链四层递进——自动统计打底、模型打分提效、人工抽检保底、试训终极验证
-
-=== 训练前数据决策树 ===
-  [六维体检全过] 可以训练——但建议先小模型试训
-  [单维短板（如多样性 68）] 补该维度（加数据/改写/augmentation）再训
-  [合规性不达标] 立即停——合规问题不是质量问题是一票否决
-  [总分低于 60] 回炉：回 F1 重找数据或 F2 重清洗
-  要点：合规一票否决、短板补维度、总分低回炉——决策树三级响应</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/data-quality-assessment/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A scoring simulation: six-dimension score bars, weighted total 82.1 line, diversity 68 weak point marked red.</p><code>Scoring simulation: total 82.1 passes, diversity 68 weak — total for whole, dimension for fixes.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -348,12 +259,12 @@ print("  要点：合规一票否决、短板补维度、总分低回炉——�
 <div class="mis-no"><b>× A high weighted total means the dataset is ready.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The total can hide weak points: a dataset scoring 85 overall may have diversity at 60 — the weak dimension still biases the model. Read total and single dimensions together; fix weak points before training.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>六维度：完整、一致、准确、多样、时效、合规——每维有达标线，合规零容忍。</li><li>加权评分：总分 80 线判整体、单维 70 线找短板——权重按伤害程度排。</li><li>四层工具链：自动统计、模型打分、人工抽检、试训；决策树：全过可训、短板补维、合规即停。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know six quality dimensions: completeness, consistency, accuracy, diversity, timeliness, compliance — each with a pass bar; compliance is zero-tolerance.</li><li>Score with weights: weighted total for the whole, single dimensions for weak points — accuracy carries the highest weight because wrong labels poison training directly.</li><li>Run the four-layer toolchain: automatic statistics as the base, model scoring for efficiency, human sampling as the floor, small-model trial training as the ultimate test.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval set design</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f5-dims" rel="noopener">Data quality dimension consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/f5-eval" rel="noopener">Eval set design entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f5-dims" rel="noopener">Data quality dimension consensus</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/f5-eval" rel="noopener">Eval set design entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/synthetic-data/"><span>← Previous lesson</span><b>合成数据：用大模型造训练数据</b></a>
-<a class="next" href="/en/course/privacy-and-compliance-deidentification/"><span>Next lesson →</span><b>隐私与合规脱敏：PII 处理全攻略</b></a>
+<a href="/en/course/synthetic-data/"><span>← Previous lesson</span><b>Synthetic Data: Using Large Models to Create Training Data</b></a>
+<a class="next" href="/en/course/privacy-and-compliance-deidentification/"><span>Next lesson →</span><b>Privacy and Compliance De-identification: The Complete PII Guide</b></a>
 </div>
 </article>
 <aside class="rail">

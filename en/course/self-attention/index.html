@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Transformer I: self-attention | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/self-attention/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,70 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Implementing single-head attention in numpy</h2></header>
 <div class="ch-body"><p>Turn the previous act's three roles into code, using only numpy, in about twenty lines. The input is a toy sentence: four tokens, each six-dimensional; the first few lines create the three lenses W_Q, W_K, and W_V — note the seed is fixed at 7, and the projection matrices are random and untrained, so this lesson's attention matrix will not yet show meaningful alignments like 'the cat looking at the butterfly'; the weights all hover near uniform. Do not be disappointed: this lesson verifies the mechanism, not the effect — whether the shapes are right, whether each row's weights sum to one, whether the output fuses information into every word. The code has four steps: first, multiply X by the three lenses to get Q, K, and V; second, multiply Q by the transpose of K to get the score matrix, then divide by the square root of the dimension — why divide is settled in act four; third, run softmax independently on each row, using the subtract-the-maximum trick for numerical stability; fourth, multiply the weight matrix by V to get each word's new representation. Action: before running, guess — what will the output shape be?</p><p>Look at the output. The four rows are the attention distributions of the four tokens: for instance, the row for the last token reads 0.258, 0.040, 0.370, 0.332 — the highest weight, 0.370, goes to the third token, its weight on itself is 0.332, while only 0.040 goes to the second token. Under random lenses these are accidental leanings, not learned alignments, but every row's sum is exactly 1.000 — softmax's guarantee. The output shape is (4, 6): four words, each still six-dimensional — attention does not change the representation dimension of the words; it only folds in 'information borrowed from other words,' which is the skeleton residual connections will later guard, detailed after act five. Note also a detail in the code: multiplying Q by the transpose of K computes all word pairs in one step, with no loop anywhere — the parallelism advantage from the previous lesson is literally one line of matrix multiplication here. Action: change the seed to 13 and run again; see which row's leanings change and whether the row sums stay at one.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-tokens = ['我', '爱', '深度', '学习']
-X = rng.standard_normal((4, 6))
-Wq = rng.standard_normal((6, 6)) * 0.5
-Wk = rng.standard_normal((6, 6)) * 0.5
-Wv = rng.standard_normal((6, 6)) * 0.5
-
-def softmax_rows(z):
-    z = z - z.max(axis=1, keepdims=True)
-    e = np.exp(z)
-    return e / e.sum(axis=1, keepdims=True)
-
-Q = X @ Wq
-K = X @ Wk
-V = X @ Wv
-d_k = 6
-scores = Q @ K.T / np.sqrt(d_k)
-A = softmax_rows(scores)
-out = A @ V
-
-for i, t in enumerate(tokens):
-    print(t, ['%.3f' % x for x in A[i]])
-print('每行权重之和:', ['%.3f' % s for s in A.sum(axis=1)])
-print('输出形状:', out.shape)
-</code></pre><div class="code-expected"><b>Expected output</b><code>我 ['0.282', '0.223', '0.194', '0.301']
-爱 ['0.237', '0.438', '0.157', '0.167']
-深度 ['0.329', '0.170', '0.227', '0.273']
-学习 ['0.258', '0.040', '0.370', '0.332']
-每行权重之和: ['1.000', '1.000', '1.000', '1.000']
-输出形状: (4, 6)</code></div><div class="code-note">Python 3 + numpy; the seed 7 is fixed, the projection matrices are random and untrained, so near-uniform weights are expected.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A four-step flow diagram: X passes through three lenses to yield Q/K/V; Q times the transpose of K gives the score matrix; each row passes through a softmax compressed into weights; weights times V fold back into each word, and the output is still four rows of six dimensions.</p><code>Four steps: project → score ÷ √d → per-row softmax → weighted fold-back | output (4, 6)</code></div>
-</section>
-<section class="chapter" id="s3">
-<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">➗</span> Why divide by the square root of the dimension</h2></header>
-<div class="ch-body"><p>Settle a bill: why must the scores be divided by the square root of the dimension? Suppose every component of Q and K is an independent random number with mean zero and variance one; the dot product then sums d such terms, each with variance one, so the whole has variance d and standard deviation the square root of d. The larger the dimension, the wider the spread of the scores. And softmax's temperament is 'the strong get stronger, the weak get weaker': once score gaps grow large, the output approaches a shape keeping only the single largest value with the rest hugging zero. At that point the softmax curve sits in its saturation region, its derivative approaches zero, gradients cannot travel back, and training cannot move. This illness is called saturation. At dimension six the symptoms are still mild; at dimensions in the hundreds they amplify many times over — so this step is not optional decoration but a prerequisite for training to run at all.</p><p>Dividing by the square root of d tames the variance right back: the dot product's variance is pulled from d back to roughly one, and the scores land in a range where softmax can discriminate without saturating. Run the contrast code and look at the live numbers: with the same random Q and K, without division the score range is -4.0 to 1.5 and the largest per-row weight spikes to 0.715; after dividing by the square root of six, the range shrinks to -1.6 to 0.6 and the largest weight drops to 0.438. The contrast at dimension six is still mild, because the dimension is too small for the spread to open up; in real models each head's dimension runs to dozens or hundreds, and the gap amplifies by orders of magnitude. This is also why the paper gives the method its full name, scaled dot-product attention — the scaling is a step named and emphasized in the text. Action: memorize this sentence — dividing by the square root of the dimension keeps scores from growing too large and pushing softmax into the saturation region.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-X = rng.standard_normal((4, 6))
-Wq = rng.standard_normal((6, 6)) * 0.5
-Wk = rng.standard_normal((6, 6)) * 0.5
-
-def softmax_rows(z):
-    z = z - z.max(axis=1, keepdims=True)
-    e = np.exp(z)
-    return e / e.sum(axis=1, keepdims=True)
-
-Q = X @ Wq
-K = X @ Wk
-raw = Q @ K.T
-scaled = raw / np.sqrt(6)
-
-A_raw = softmax_rows(raw)
-A_scaled = softmax_rows(scaled)
-print('不除 sqrt(6) 时每行最大权重:', ['%.3f' % m for m in A_raw.max(axis=1)])
-print('除以 sqrt(6) 后每行最大权重:', ['%.3f' % m for m in A_scaled.max(axis=1)])
-print('不缩放时打分范围: %.1f 到 %.1f' % (raw.min(), raw.max()))
-print('缩放后打分范围: %.1f 到 %.1f' % (scaled.min(), scaled.max()))
-</code></pre><div class="code-expected"><b>Expected output</b><code>不除 sqrt(6) 时每行最大权重: ['0.374', '0.715', '0.446', '0.457']
-除以 sqrt(6) 后每行最大权重: ['0.301', '0.438', '0.329', '0.370']
-不缩放时打分范围: -4.0 到 1.5
-缩放后打分范围: -1.6 到 0.6</code></div><div class="code-note">Python 3 + numpy; the seed 7 matches the previous code block, so Q and K are identical and only the scaling differs.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/self-attention/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Python 3 + numpy; the seed 7 matches the previous code block, so Q and K are identical and only the scaling differs.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison of two softmax curves: on the left, large score gaps push the curve into the flat saturation region at the top, its gradient arrow nearly invisible; on the right, after scaling the scores sit in the curve's middle stretch with moderate slope and a sturdy gradient arrow.</p><code>Dot-product variance = d | dividing by √d pulls it back to ≈ 1 | inside saturation, gradients approach zero</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -317,12 +254,12 @@ print('缩放后打分范围: %.1f 到 %.1f' % (scaled.min(), scaled.max()))
 <div class="mis-no"><b>× In self-attention each word mainly looks at its few neighbors, much like a CNN's local window.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>It looks at every word in the sentence — exactly where it differs from a CNN's local window; neighborhood is not the default rule, and who to look at, and how much, is decided entirely by learned scores.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>自注意力让同一句话里的词互相看：Q 是提问、K 是标签、V 是内容，三者都来自同一输入的线性投影。</li><li>缩放点积注意力是四步矩阵运算：投影、打分除以维度平方根、每行 softmax、加权融回；实跑里每行权重和为 1、输出形状与输入一致。</li><li>除以维度平方根是把点积方差从 d 拉回约 1、防止 softmax 饱和；n 平方两两比较是代价，并行是好处，生成阶段的重复计算靠 KV 缓存收回。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the division of labor among Q, K, and V, and point out that all three come from linear projections of the same input.</li><li>Implement single-head scaled dot-product attention in numpy and report the attention matrix and output shape.</li><li>Explain via variance why scores are divided by the square root of the dimension, and show the saturation contrast in a live run.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/course/transformer-attention/">Course: What Transformers and attention actually do</a></li><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/">Term: positional encoding</a></li><li><a href="https://learn.specul.com/en/course/l3-selftest-transformer/">Related lesson</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need (the original Transformer paper, 2017)</a><small>arXiv · Paper</small></li><li><a href="https://numpy.org/" rel="noopener">NumPy official documentation: array operations and random number generation</a><small>NumPy 项目 · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="noopener">Site term: attention mechanism</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need (the original Transformer paper, 2017)</a><small>arXiv · Paper</small></li><li><a href="https://numpy.org/" rel="noopener">NumPy official documentation: array operations and random number generation</a><small>NumPy project · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="noopener">Site term: attention mechanism</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/birth-of-attention/"><span>← Previous lesson</span><b>注意力的诞生</b></a>
-<a class="next" href="/en/course/transformer-block/"><span>Next lesson →</span><b>Transformer II：完整块</b></a>
+<a href="/en/course/birth-of-attention/"><span>← Previous lesson</span><b>The birth of attention</b></a>
+<a class="next" href="/en/course/transformer-block/"><span>Next lesson →</span><b>Transformer II: the complete block</b></a>
 </div>
 </article>
 <aside class="rail">

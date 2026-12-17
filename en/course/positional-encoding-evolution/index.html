@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Positional encoding evolution: RoPE principle and length…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/positional-encoding-evolution/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,52 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: RoPE rotation and extrapolation</h2></header>
 <div class="ch-body"><p>Now let's see the rotation and extrapolation of RoPE hands-on. The core of RoPE: group the vector in pairs, rotate each group by an angle according to position — the later the position and the higher the dimension, the faster the rotation. Then look at two properties: ① the same vector rotated at different positions gives different results (order is encoded into the vector); ② two pairs of positions with the same relative distance have the same dot product (the basis of extrapolation). The RoPE in this demo is a toy version: 8-dimensional vector, pairwise grouping, base=10000. Real RoPE is head_dim dimensions (such as 128), finer grouping, and base tuned by model (5000 to 500000). But the core of "rotate by position + dot product only recognizes relative distance" is exactly the same — the toy version is enough to understand the principle. The demo code also has a teaching point: rotation is done in "pairs" — every two dimensions form a group (x0,x1), (x2,x3)... each group rotates independently. This is why head_dim is usually even (128, 64) — pairwise rotation requires even dimensions.</p><p>Run the code and look at the results: the vector at position 0 is not rotated (original values), positions 1/4/16 are progressively rotated — low dimensions rotate fast, high dimensions rotate slow (decreasing frequency). Extrapolation demo: the dot product of positions 10 vs 13 (difference 3) = the dot product of positions 100 vs 103 (difference 3) = 1.9649 — the same relative distance gives the same dot product. This is the mathematical basis of RoPE extrapolation: the dot product only recognizes relative distance, not absolute position. When running the code, note a detail: the vector at position 0 is not rotated — because the rotation angle at position 0 is 0. This hints at a property of RoPE: position information is "relative" — the absolute position itself does not matter; what matters is "how much difference". This is exactly where RoPE beats absolute positional encoding.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-03 位置编码演进：RoPE 原理与长度外推
-# 口径：用玩具演示看 RoPE 的旋转机制与长度外推行为
-import numpy as np
-
-def rope_rotate(x, pos, base=10000.0):
-    # 玩具 RoPE：把向量两两分组，每组按位置旋转一个角度
-    d = len(x)
-    out = x.copy()
-    for i in range(0, d, 2):
-        # 频率：位置越靠后、维度越高，旋转越快
-        freq = 1.0 / (base ** (i / d))
-        angle = pos * freq
-        c, s = np.cos(angle), np.sin(angle)
-        a, b = out[i], out[i + 1]
-        out[i] = a * c - b * s
-        out[i + 1] = a * s + b * c
-    return out
-
-# 玩具向量 8 维，看不同位置的旋转
-x = np.array([1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0])
-print("=== RoPE 旋转演示（8 维向量，base=10000）===")
-for pos in (0, 1, 4, 16):
-    r = rope_rotate(x, pos)
-    print(f"位置 {pos}: [{', '.join(f'{v:.3f}' for v in r)}]")
-
-# 长度外推：训练时见过的位置 vs 推理时超出
-print("\n=== 长度外推行为 ===")
-# 相对位置差的保持：RoPE 的点积只依赖相对距离
-x1 = rope_rotate(x, 10)
-x2 = rope_rotate(x, 13)  # 差 3
-x3 = rope_rotate(x, 100)
-x4 = rope_rotate(x, 103)  # 差 3
-dot_a = np.dot(x1, x2)
-dot_b = np.dot(x3, x4)
-print(f"位置 10 vs 13（差 3）点积: {dot_a:.4f}")
-print(f"位置 100 vs 103（差 3）点积: {dot_b:.4f}")
-print(f"差值: {abs(dot_a - dot_b):.6f}（相对距离一致 → 点积一致，这是 RoPE 外推的基础）")</code></pre><div class="code-expected"><b>Expected output</b><code>=== RoPE 旋转演示（8 维向量，base=10000）===
-位置 0: [1.000, 0.000, 1.000, 0.000, 1.000, 0.000, 1.000, 0.000]
-位置 1: [0.540, 0.841, 0.995, 0.100, 1.000, 0.010, 1.000, 0.001]
-位置 4: [-0.654, -0.757, 0.921, 0.389, 0.999, 0.040, 1.000, 0.004]
-位置 16: [-0.958, -0.288, -0.029, 1.000, 0.987, 0.159, 1.000, 0.016]
-
-=== 长度外推行为 ===
-位置 10 vs 13（差 3）点积: 1.9649
-位置 100 vs 103（差 3）点积: 1.9649
-差值: 0.000000（相对距离一致 → 点积一致，这是 RoPE 外推的基础）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/positional-encoding-evolution/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Rotation demo: the same vector rotated at different positions + dot products consistent for the same relative distance</p><code>RoPE: rotate the vector by position; the dot product depends only on relative distance — the basis of extrapolation</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -304,12 +259,12 @@ print(f"差值: {abs(dot_a - dot_b):.6f}（相对距离一致 → 点积一致�
 <div class="mis-no"><b>× The larger rope_theta the better — extrapolation is more stable.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not the bigger the better. Large theta means stable extrapolation but weak short-position resolution; small theta means strong resolution but poor extrapolation. Compromise according to context-length needs — Llama 3's 500000 is tuned for long text.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>注意力不知道顺序——位置编码补上先后；「猫追狗」与「狗追猫」靠它区分。</li><li>RoPE 按位置旋转向量，点积只依赖相对距离——兼得简单与自然，还能外推。</li><li>外推难因训练只见过短位置；救法：调大 theta、NTK 缩放、YaRN 修正。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the principle of RoPE: rotate the vector by position, and the dot product depends only on relative distance.</li><li>Explain the evolution of positional encoding: absolute position → relative position → RoPE rotational encoding.</li><li>Explain why length extrapolation is hard and how rope_theta affects extrapolation.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/">Term: Positional Encoding</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/">Term: Attention</a></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/">Term: Long Context</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2104.09864" rel="noopener">RoFormer: Enhanced Transformer with Rotary Position Embedding</a><small>arXiv:2104.09864 · Paper</small></li><li><a href="https://arxiv.org/abs/2309.00071" rel="noopener">YaRN: Efficient Context Window Extension of Large Language Models</a><small>arXiv:2309.00071 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/attention-variants/"><span>← Previous lesson</span><b>注意力变体：GQA / MQA / MLA / 滑动窗口，各自换什么</b></a>
-<a class="next" href="/en/course/normalization-and-residual/"><span>Next lesson →</span><b>归一化与残差：Pre-LN / RMSNorm / 深层稳定性</b></a>
+<a href="/en/course/attention-variants/"><span>← Previous lesson</span><b>Attention variants: GQA / MQA / MLA / sliding window — what each swaps</b></a>
+<a class="next" href="/en/course/normalization-and-residual/"><span>Next lesson →</span><b>Normalization and residual: Pre-LN / RMSNorm / deep-layer stability</b></a>
 </div>
 </article>
 <aside class="rail">

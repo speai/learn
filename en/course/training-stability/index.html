@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Training stability: loss spike and divergence…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/training-stability/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,57 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: spike impact and troubleshooting means</h2></header>
 <div class="ch-body"><p>Now let's see the step impact of a spike and troubleshooting means hands-on. We simulate a 10-dimensional objective function, inject a large gradient at step 50 (simulating an abnormal batch), and compare three means: no intervention, gradient clipping (norm ≤ 1), reduced learning rate (0.01). See how much the parameter step size of the spike step differs. The spike injection method in this demo is multiplying the gradient by 50 at step 50 — simulating the extreme case of an abnormal batch. The gradient amplification factor of real spike is not necessarily 50; it may be 5x or 500x; but the mechanism of large gradient → large step is independent of the amplification factor — the demo is enough to understand the troubleshooting logic.</p><p>Run the code and look at the results: with no intervention the spike gradient norm is 8.8 and parameter step 0.44 (large step pushes parameters away); after gradient clipping the gradient norm is compressed to 1.0 and step to 0.05 (root cure — step is compressed); after reducing lr to 0.01 the step is 1.00 (symptom cure — step is smaller but gradient norm is still high, and small lr affects normal training). Conclusion: gradient clipping is the first-choice troubleshooting means for spike. The action for this segment: run the code once, then change the spike multiplier or clipping threshold and watch how the step changes. When running the code, note: the spike in the demo is injecting a fixed large gradient (50x); real spike sources are more complex (the gradient size of abnormal batches varies with data). But the mechanism of large gradient → large step → parameters pushed away is consistent — the demo is enough to understand the troubleshooting logic. The comparison of the three means in the demo also reveals an engineering principle: troubleshooting means should choose the root cure. Clipping directly compresses step (root cure), reducing lr only compresses step not gradient (symptom cure), no intervention leaves it to fate. When choosing a means, first ask: does it compress the cause or the effect?</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-12 训练稳定性：loss spike / 发散排查清单
-# 口径：用玩具演示 spike 当步的参数冲击（lr × 梯度范数 = 步长），对比三种排查手段
-import numpy as np
-
-def spike_impact(lr=0.05, clip=None, spike_scale=50, seed=7):
-    rng = np.random.default_rng(seed)
-    dim = 10
-    W_opt = rng.normal(0, 1, dim)
-    H = np.eye(dim) * 3.5
-    w = rng.normal(0, 1, dim)
-    # 先正常训练 50 步到附近
-    for t in range(50):
-        diff = w - W_opt
-        g = H @ diff + rng.normal(0, 0.1, dim)
-        w = w - lr * g
-    # 第 50 步注入 spike
-    diff = w - W_opt
-    g = H @ diff + rng.normal(0, 0.1, dim)
-    g = g * spike_scale  # 大梯度
-    g_before = float(np.linalg.norm(g))
-    if clip is not None:
-        gnorm = np.linalg.norm(g)
-        if gnorm &gt; clip:
-            g = g * (clip / gnorm)
-    g_after = float(np.linalg.norm(g))
-    step = lr * g  # spike 当步的参数更新量
-    step_norm = float(np.linalg.norm(step))
-    return g_before, g_after, step_norm
-
-print("=== spike 当步冲击对比（梯度范数 → 参数步长）===")
-gb, ga, sn = spike_impact(clip=None)
-print(f"无干预:        spike 梯度范数 {gb:6.1f} → 参数步长 {sn:6.2f}（大步长把参数推飞）")
-gb2, ga2, sn2 = spike_impact(clip=1.0)
-print(f"梯度裁剪(≤1):  spike 梯度范数 {gb2:6.1f} → 裁剪后 {ga2:4.1f} → 参数步长 {sn2:6.2f}（步长被压住）")
-gb3, ga3, sn3 = spike_impact(lr=0.01, clip=None)
-print(f"降学习率(0.01): spike 梯度范数 {gb3:6.1f} → 参数步长 {sn3:6.2f}（步长小但梯度仍大）")
-
-print("\n=== 结论 ===")
-print(f"参数步长 = 学习率 × 梯度范数。spike 时梯度范数大，步长跟着大——参数被推离最优解。")
-print(f"梯度裁剪把梯度范数压到阈值内，步长可控（{sn2:.2f}）——治本")
-print(f"降学习率减小步长（{sn3:.2f}），但梯度范数没变（{ga3:.1f}）——治标")
-print(f"无干预步长最大（{sn:.2f}）——spike 直接推飞参数")</code></pre><div class="code-expected"><b>Expected output</b><code>=== spike 当步冲击对比（梯度范数 → 参数步长）===
-无干预:        spike 梯度范数    8.8 → 参数步长   0.44（大步长把参数推飞）
-梯度裁剪(≤1):  spike 梯度范数    8.8 → 裁剪后  1.0 → 参数步长   0.05（步长被压住）
-降学习率(0.01): spike 梯度范数   99.7 → 参数步长   1.00（步长小但梯度仍大）
-
-=== 结论 ===
-参数步长 = 学习率 × 梯度范数。spike 时梯度范数大，步长跟着大——参数被推离最优解。
-梯度裁剪把梯度范数压到阈值内，步长可控（0.05）——治本
-降学习率减小步长（1.00），但梯度范数没变（99.7）——治标
-无干预步长最大（0.44）——spike 直接推飞参数</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/training-stability/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison table: parameter step size of the spike step under no intervention / gradient clipping / reduced learning rate</p><code>No intervention step 0.44, clipping compresses to 0.05 (root cure), reduced lr 1.00 (symptom cure)</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -309,12 +259,12 @@ print(f"无干预步长最大（{sn:.2f}）——spike 直接推飞参数")</cod
 <div class="mis-no"><b>× Training stability is the trainer business — architecture design does not need to care.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Architecture affects stability: Pre-LN is more robust than Post-LN, RMSNorm is more stable than LayerNorm, MoE routing needs stable lr. Choose architecture components with good stability during design — stability is designed, not just tuned.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>loss spike 成因：异常 batch、数值问题、大梯度步——参数被推离最优；spike 后往往能自愈。</li><li>排查清单：爆炸查裁剪、不动查 lr 与数据、spike 查异常 batch；梯度裁剪是 spike 首选（治本）。</li><li>预防四件套：裁剪常开、loss 监控、checkpoint 频存、数据检查——稳定性是训练的保险丝。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the causes of loss spike: abnormal batch, numerical problems, large gradient steps — parameters pushed away from the optimum.</li><li>Troubleshoot divergence: gradient clipping to compress step size, reducing learning rate to reduce impact, checking data to find abnormal batches.</li><li>Explain preventive means: gradient clipping always on, loss monitoring, frequent checkpoint saving — stability is the fuse of training.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: Learning Rate</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1811.04046" rel="noopener">Don't Decay the Learning Rate, Increase the Batch Size</a><small>arXiv:1811.04046 · Paper</small></li><li><a href="https://pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html" rel="noopener">PyTorch gradient clipping documentation</a><small>PyTorch · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/hyperparameter-selection/"><span>← Previous lesson</span><b>超参数怎么选：lr / warmup / batch / weight decay</b></a>
-<a class="next" href="/en/course/knowledge-distillation/"><span>Next lesson →</span><b>蒸馏：大模型能力怎么下沉到小模型</b></a>
+<a href="/en/course/hyperparameter-selection/"><span>← Previous lesson</span><b>Hyperparameter selection: lr / warmup / batch / weight decay</b></a>
+<a class="next" href="/en/course/knowledge-distillation/"><span>Next lesson →</span><b>Distillation: how large-model capability sinks into a small model</b></a>
 </div>
 </article>
 <aside class="rail">

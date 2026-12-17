@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Normalization and residual: Pre-LN / RMSNorm / deep-layer…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/normalization-and-residual/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,66 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: Pre-LN vs Post-LN and RMSNorm</h2></header>
 <div class="ch-body"><p>Now let's see hands-on how residual and normalization work together. We simulate a small 4-layer and 32-layer network, comparing the output norms of Post-LN (transform then normalize) and Pre-LN (normalize then transform) — seeing which is more stable; then comparing the results of LayerNorm and RMSNorm — seeing which is faster. The approach of this demo must be understood clearly: 4 layers and 32 layers are teaching scale; real models have 32-128 layers; W and b are random, real models are trained. But the rule "Pre-LN has smaller norm and is more stable" is consistent with reality — this is why Pre-LN became mainstream. The two functions in the demo code (post_ln_block and pre_ln_block) are the minimal implementations of the two orders: the difference is only whether normalization is placed before or after transformation — a one-line difference, deep-layer stability differs by double. This is an example of order equals correctness in engineering.</p><p>Run the code and look at the results: at 4 layers Post-LN norm 7.02, Pre-LN 7.75 (about the same); at 32 layers Post-LN 72.8, Pre-LN 42.3 — Pre-LN is clearly more stable (norm half smaller). LayerNorm vs RMSNorm comparison: LayerNorm subtracts mean and divides by standard deviation, RMSNorm only divides by root mean square — RMSNorm has one less computation step, with similar results. The action for this segment: run the code once, then change the number of layers and watch how the norm changes. When running the code, note: Post-LN 32-layer norm 72.8 is not "explosion", just "large" — in real training, a large norm combined with learning rate would explode. The demo uses norm as a proxy metric to intuitively show "which is more stable".</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-04 归一化与残差：Pre-LN / RMSNorm / 深层稳定性
-# 口径：用玩具演示看残差连接与归一化对深层网络稳定性的影响
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-def layer_norm(x):
-    return (x - x.mean()) / np.sqrt(x.var() + 1e-6)
-
-def rms_norm(x):
-    return x / np.sqrt(np.mean(x ** 2) + 1e-6)
-
-def post_ln_block(x, W, b):
-    # Post-LN：先变换再归一化（原论文顺序）
-    h = x @ W + b
-    return layer_norm(h) + x  # 残差
-
-def pre_ln_block(x, W, b):
-    # Pre-LN：先归一化再变换（现状主流）
-    h = layer_norm(x) @ W + b
-    return h + x  # 残差
-
-# 玩具：4 层网络，看输出范数随层数的变化
-W = rng.normal(0, 0.5, (8, 8))
-b = rng.normal(0, 0.1, 8)
-x = rng.normal(0, 1, 8)
-
-print("=== Post-LN vs Pre-LN：4 层输出范数 ===")
-x_post = x.copy()
-x_pre = x.copy()
-for i in range(4):
-    x_post = post_ln_block(x_post, W, b)
-    x_pre = pre_ln_block(x_pre, W, b)
-print(f"Post-LN 4 层输出范数: {np.linalg.norm(x_post):.3f}")
-print(f"Pre-LN 4 层输出范数: {np.linalg.norm(x_pre):.3f}")
-
-# 深层（32 层）稳定性对比
-print("\n=== 32 层输出范数（深层稳定性）===")
-x_post = x.copy(); x_pre = x.copy()
-for i in range(32):
-    x_post = post_ln_block(x_post, W, b)
-    x_pre = pre_ln_block(x_pre, W, b)
-print(f"Post-LN 32 层: {np.linalg.norm(x_post):.3f}")
-print(f"Pre-LN 32 层: {np.linalg.norm(x_pre):.3f}")
-
-# RMSNorm vs LayerNorm（去掉均值中心化）
-print("\n=== RMSNorm vs LayerNorm（8 维向量）===")
-v = np.array([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])
-print(f"LayerNorm: {[round(float(x), 3) for x in layer_norm(v)]}")
-print(f"RMSNorm:   {[round(float(x), 3) for x in rms_norm(v)]}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== Post-LN vs Pre-LN：4 层输出范数 ===
-Post-LN 4 层输出范数: 7.018
-Pre-LN 4 层输出范数: 7.748
-
-=== 32 层输出范数（深层稳定性）===
-Post-LN 32 层: 72.777
-Pre-LN 32 层: 42.339
-
-=== RMSNorm vs LayerNorm（8 维向量）===
-LayerNorm: [-1.528, -1.091, -0.655, -0.218, 0.218, 0.655, 1.091, 1.528]
-RMSNorm:   [0.198, 0.396, 0.594, 0.792, 0.99, 1.188, 1.386, 1.584]</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/normalization-and-residual/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Comparison chart: 32-layer output norms of Post-LN vs Pre-LN, and results of RMSNorm vs LayerNorm</p><code>Pre-LN is more stable in deep layers (smaller norm); RMSNorm is faster (no centering)</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -318,12 +259,12 @@ RMSNorm:   [0.198, 0.396, 0.594, 0.792, 0.99, 1.188, 1.386, 1.584]</code></div><
 <div class="mis-no"><b>× RMSNorm removes mean centering, so the effect must be worse.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Experiments show RMSNorm is close to LayerNorm in effect — mean centering contributes little to the effect. RMSNorm is also faster and more stable, so modern models all use it.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>残差连接：输出 = 加工结果 + 原始输入——信号直通通道，深层网络变浅层集成。</li><li>Pre-LN 先归一化再变换（皮实、现代主流），Post-LN 先变换再归一化（原论文、要预热）。</li><li>RMSNorm 只除均方根不减均值——少一步计算、效果接近、数值更稳，现代模型标配。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the role of residual connection: leaving a direct channel for the signal so deep layers do not lose it.</li><li>Explain the difference between Pre-LN and Post-LN: normalize then transform vs transform then normalize.</li><li>Explain why RMSNorm is faster than LayerNorm: removing mean centering, only dividing by root mean square.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%B1%82%E5%BD%92%E4%B8%80%E5%8C%96/">Term: Layer Normalization</a></li><li><a href="https://learn.specul.com/en/term/%E6%AE%8B%E5%B7%AE%E8%BF%9E%E6%8E%A5/">Term: Residual Connection</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/">Term: Positional Encoding</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1607.06450" rel="noopener">Layer Normalization (Ba et al.)</a><small>arXiv:1607.06450 · Paper</small></li><li><a href="https://arxiv.org/abs/1910.07467" rel="noopener">Root Mean Square Layer Normalization (Zhang &amp; Sennrich)</a><small>arXiv:1910.07467 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/positional-encoding-evolution/"><span>← Previous lesson</span><b>位置编码演进：RoPE 原理与长度外推</b></a>
-<a class="next" href="/en/course/mixture-of-experts/"><span>Next lesson →</span><b>MoE 混合专家：稀疏路由与激活参数</b></a>
+<a href="/en/course/positional-encoding-evolution/"><span>← Previous lesson</span><b>Positional encoding evolution: RoPE principle and length extrapolation</b></a>
+<a class="next" href="/en/course/mixture-of-experts/"><span>Next lesson →</span><b>Mixture of Experts: sparse routing and activated parameters</b></a>
 </div>
 </article>
 <aside class="rail">

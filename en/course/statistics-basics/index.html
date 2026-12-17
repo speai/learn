@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Statistical foundations: means, variances, and a…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/statistics-basics/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,53 +226,7 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> The law of large numbers: the more samples, the more stable</h2></header>
 <div class="ch-body"><p>The law of large numbers says something simple but powerful: the more samples, the closer the sample mean comes to the true expectation. Think of it this way — a single coin flip is pure luck, but flip it ten thousand times and the proportion of heads approaches one half ever more closely. The swing does not disappear; it is diluted by the mass of samples. This is the precise version of the line from the previous two lessons: 'small samples swing, large samples settle.' Here is a boundary easily crossed: the law says 'it converges to the true value,' not 'it converges quickly' — a single small sample can still be far off; nor does it say 'the error vanishes after convergence' — the error shrinks with the sample size, but generally never reaches zero. The code rolls a fair die ten thousand times and records the running mean at each milestone: the first, the tenth, the hundredth, the thousandth, the ten-thousandth. Action: guess first — at ten thousand rolls, will the running mean park near 3.5 or somewhere else?</p><p>Read the output: after the first roll the mean is 6.0 — a single die can completely mislead; after ten rolls it is 3.0, still wobbling; after a hundred rolls 3.43, already approaching 3.5; after ten thousand rolls 3.506, almost glued to the true value. This curve of 'wobble first, settle later' is the standard face of the law of large numbers. Note that the convergence improves one way: the mean does not swing wildly back and forth around the true value — it gets ever more accurate. This also explains why evaluation reports always stress sample size — scoring a model on ten questions is basically like computing the mean after one die roll: it looks like a number, but carries almost no information. Action: change size to 1000 and run it, see at which milestone the mean settles; then change it back to 10000.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 大数定律：掷骰子的滚动均值收敛到真值
-import numpy as np
-
-rng = np.random.default_rng(2026)
-
-draws = rng.integers(1, 7, size=10000)                 # 公平骰子：真均值 3.5
-running = np.cumsum(draws) / np.arange(1, len(draws) + 1)
-for k in (1, 10, 100, 1000, 10000):
-    print(f"n={k:&gt;5}: running mean = {running[k - 1]:.3f}")
-print("die true mean = 3.5")</code></pre><div class="code-expected"><b>Expected output</b><code>n=    1: running mean = 6.000
-n=   10: running mean = 3.000
-n=  100: running mean = 3.430
-n= 1000: running mean = 3.456
-n=10000: running mean = 3.506
-die true mean = 3.5</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the seed is 2026; np.cumsum computes the prefix sum, and dividing by the sequence 1 to 10000 gives the running mean.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A long rolling track: a small ball representing the mean starts at 6.0, wobbles wildly at first, grows steadier as it rolls, and finally parks beside the 3.5 finish line; milestone signs read 1, 10, 100, 1000, 10000.</p><code>Law of large numbers: the more samples, the closer the sample mean to the true expectation; the swing is diluted but never reaches zero</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☕</span> Population and sample: why the denominator is n-1</h2></header>
-<div class="ch-body"><p>Before computing intervals, one conceptual bridge must be crossed: the difference between population and sample. The population is the 'totality' — every question this model might encounter, every output it might produce; the sample is the part actually drawn and measured. What statistics does every day is inferring the population from the sample, and inference inevitably carries uncertainty. There is a detail in the computation: the denominator of the sample variance uses n-1 rather than n. The reason in one sentence: the sample mean itself is computed from these n numbers, so the data sits naturally closer to its own mean, and the deviations come out systematically smaller; dividing by n-1 compensates for exactly this 'homesickness.' This compensation has a name: Bessel's correction. When n is large the difference between the two is small, but when n is small (like the thirty scores coming up next) it cannot be skipped. Action: recall the previous section's die example — why can't you conclude 'this die is unfair' from only three rolls?</p><p>This distinction directly determines how evaluation conclusions should be read. A benchmark test is essentially 'drawing a sample of questions from the population of all tasks and computing an average score' — so however high the score, it is essentially an estimate carrying uncertainty, not a verdict. This is also the stance of the site's misconception guide: a high evaluation score does not equal reliability. Two corollaries follow. First, comparing two models requires checking whether the gap exceeds the range of wobble — a 0.5-point difference on a thirty-question evaluation is probably noise. Second, the smaller the sample, the wider the interval, and the more conservative the conclusion should be. These two pieces of common sense will be made precise by the confidence interval shortly. Action: think first — two models score 85 and 83 on ten questions each; can you say the first is better?</p></div>
-<div class="ch-visual"><b>Visual cue</b><p>A large spread-out map labeled 'the population of all tasks,' with a hand tearing off a small piece labeled 'sample questions'; a magnifier in the middle reads 'infer the large from the small,' and a correction knob labeled 'n-1' glimmers softly in the corner.</p><code>Population = the totality | Sample = the drawn part; the sample variance's denominator uses n-1 (Bessel's correction)</code></div>
-</section>
-<section class="chapter" id="s3">
-<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✍</span> Hands-on: computing a confidence interval for evaluation scores</h2></header>
-<div class="ch-body"><p>Now let us compute an interval by hand. Scenario setup: a model takes a thirty-question exam (the scores are simulated data, for teaching only), and we want to know 'what range its true level falls in.' Three steps: first compute the sample mean 81.22 as the center; second compute the sample standard deviation 9.00 (remember to divide by n-1) to measure the wobble; third compute the interval half-width — 1.96 times the standard deviation divided by the square root of the sample size, giving 3.22, so the 95% confidence interval is [78.00, 84.44]. Where 1.96 comes from: under a normal approximation, 'the mean plus or minus 1.96 standard errors' covers roughly ninety-five percent of the probability. The code ends with one more comparison: double the sample size to sixty, and the half-width shrinks from 3.22 to 2.28 — exactly one over the square root of two of the original. Action: run the code, then hand-compute the half-width formula 1.96 × 9.00 ÷ square root of 30 and check whether it matches.</p><p>Take apart the three numbers in the interval. First, the center 81.22 is only an estimate — change the thirty questions and it changes; the true level hides behind the data. Second, the half-width 3.22 is determined by two things: the wobble of the data (standard deviation 9.00) and the sample size (thirty) — the larger the standard deviation, the wider the interval; the larger the sample, the narrower the interval, and it narrows at the speed of the square root of n: to halve the width again, the sample must quadruple. Third, the 'ninety-five percent' speaks of the long-run performance of this method: if you repeated 'draw thirty questions and compute one interval' many times, about ninety-five percent of the computed intervals would cover the true value; it does not mean 'the probability that this one interval covers the true value is ninety-five percent' — the difference between these two sentences is the focus of the next section. Action: change the seed and rerun, compute a new interval, and see how much the center and the half-width move.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 动手：30 个（模拟）评测分数 -&gt; 95% 置信区间
-import numpy as np
-
-rng = np.random.default_rng(82)
-
-scores = np.round(rng.normal(loc=82.0, scale=8.0, size=30), 1).tolist()  # 模拟数据
-print("scores =", scores)
-n = len(scores)
-mean = float(np.mean(scores))
-sd = float(np.std(scores, ddof=1))                     # 样本标准差：除以 n-1
-margin = 1.96 * sd / np.sqrt(n)                        # 正态近似下的 95% 置信区间半宽
-print(f"mean = {mean:.2f}, sd = {sd:.2f}")
-print(f"95% CI = [{mean - margin:.2f}, {mean + margin:.2f}]")
-
-# 样本量翻倍，区间收窄多少
-margin2 = 1.96 * sd / np.sqrt(2 * n)
-print(f"margin at n    = {margin:.2f}")
-print(f"margin at 2n   = {margin2:.2f}")</code></pre><div class="code-expected"><b>Expected output</b><code>scores = [95.8, 90.2, 90.9, 74.2, 77.2, 75.9, 68.3, 78.7, 88.9, 83.5, 80.2, 69.7, 96.7, 70.2, 91.1, 75.5, 83.3, 82.8, 75.2, 76.5, 69.4, 73.9, 81.1, 82.2, 87.4, 92.6, 65.6, 79.7, 80.5, 99.4]
-mean = 81.22, sd = 9.00
-95% CI = [78.00, 84.44]
-margin at n    = 3.22
-margin at 2n   = 2.28</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the scores are simulated data generated with seed 82, not real evaluation results; ddof=1 denotes the sample standard deviation.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/statistics-basics/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the scores are simulated data generated with seed 82, not real evaluation results; ddof=1 denotes the sample standard deviation.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>An evaluation blackboard: thirty score cards lined up in a row, a scale in the middle weighing out the mean 81.22, a spring beside it measuring the spread 9.00, and finally a ruler marking the interval [78.00, 84.44] on a number line; 'simulated data' is written in the corner of the board.</p><code>95% CI = mean ± 1.96 × standard deviation ÷ square root of n; double the sample and the half-width shrinks to one over square root of two</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -295,12 +249,12 @@ margin at 2n   = 2.28</code></div><div class="code-note">Verified locally on Pyt
 <div class="mis-no"><b>× The wider the confidence interval, the more the data itself varies.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Do not mix two things: the spread of the data is described by the standard deviation; the width of the confidence interval is determined by the standard deviation and the sample size together, describing the uncertainty of the mean estimate. With the same data, doubling the sample narrows the interval, while the data's own spread does not change.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>均值描述中心、方差描述分散、期望是按概率加权的长期平均；三者都由样本数据算出，而数据本身会飘。</li><li>大数定律：样本越多，样本均值越贴近真实期望；波动被样本量稀释但到不了零；样本方差的分母用 n-1。</li><li>95% 置信区间 = 均值 ± 1.96 × 标准误；区间描述均值估计的不确定度，95% 指方法的长期覆盖率，不是单个区间的概率。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Describe the center and spread of a set of numbers with mean and variance.</li><li>Explain the meaning of expectation and the law of large numbers, one sentence each.</li><li>Compute a 95% confidence interval for a set of evaluation scores.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E8%AF%84%E6%B5%8B%E5%88%86%E6%95%B0%E9%AB%98%E5%B0%B1%E7%AD%89%E4%BA%8E%E5%8F%AF%E9%9D%A0/">Guide: A high evaluation score equals reliability</a></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark testing</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.itl.nist.gov/div898/handbook/" rel="noopener">NIST/SEMATECH e-Handbook of Statistical Methods (confidence intervals and sampling)</a><small>NIST（美国国家标准与技术研究院） · Official docs</small></li><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 6: probability distributions (measures such as mean and variance)</a><small>Deisenroth, Faisal &amp; Ong（剑桥大学出版社，开放获取） · 教科书级共识</small></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener">Site term: Benchmark testing</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.itl.nist.gov/div898/handbook/" rel="noopener">NIST/SEMATECH e-Handbook of Statistical Methods (confidence intervals and sampling)</a><small>NIST (US National Institute of Standards and Technology) · Official docs</small></li><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 6: probability distributions (measures such as mean and variance)</a><small>Deisenroth, Faisal &amp; Ong (Cambridge University Press, open access) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener">Site term: Benchmark testing</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/softmax-and-temperature/"><span>← Previous lesson</span><b>概率 II：softmax 与温度——从分数到采样</b></a>
-<a class="next" href="/en/course/gradient-descent/"><span>Next lesson →</span><b>优化：梯度下降——模型怎么沿损失下山</b></a>
+<a href="/en/course/softmax-and-temperature/"><span>← Previous lesson</span><b>Probability II: softmax and temperature — from scores to sampling</b></a>
+<a class="next" href="/en/course/gradient-descent/"><span>Next lesson →</span><b>Optimization: gradient descent — how a model walks down the loss hill</b></a>
 </div>
 </article>
 <aside class="rail">

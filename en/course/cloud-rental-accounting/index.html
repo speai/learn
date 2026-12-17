@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Cloud Rental Accounting: Rent, Buy, or Call API | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/cloud-rental-accounting/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,86 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☑</span> Hands-On: The Three Bills</h2></header>
 <div class="ch-body"><p>Now run the numbers hands-on. We simulate a personal developer who uses the model four hours a day for thirty days: rent a 4090 at 2 yuan per hour, 120 hours a month, 240 yuan a month. Buy a 4090 for 16000 yuan once, plus electricity. Call a 13B-class API by usage, about 4800 yuan a month at the assumed traffic. The payback period of buying is 67 months — under this usage intensity, renting beats buying by a landslide, and the API cost sits in between. On the three-bills module of the demo: the simulated numbers are deliberately round so you can replace them with your real data — plug in your actual daily hours, card price, and API traffic, and the conclusion may change completely. The homework of the accounting lesson: compute your own bill. On the three bills: this lesson demonstrates the method with simulated numbers — your first step after getting started is to replace the simulated prices with the live prices of your platform; the method stays, the numbers change.</p><p>Run the code and see the result: the price tiers, the monthly comparison of the three bills, the five-question decision checklist, and the scenario quick table. The action of this section: run the code once, then plug your own usage hours and card price into the comparison to see which route wins for you. On the hands-on part: after computing the three bills, do not rush to place an order — first pass the five-question checklist (next act); place the order only after the checklist passes. Keep the order straight. On the hands-on part: check your result against the quick table (next act) — if your scenario has no role in the table, you are a new role; decide the plan yourself by the five questions.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === D5 云端租用算账 ===
-# 场景：租云 GPU vs 买卡 vs 调 API 的成本对比
-
-# 1) 云 GPU 租用价格档（模拟行情）
-print("=== 云 GPU 租用价格档（按小时，人民币）===")
-tiers = [
-    ("RTX 4090 单卡", 2.0, "个人实验/轻量推理"),
-    ("RTX 3090 单卡", 1.5, "预算型个人"),
-    ("A100 80G 单卡", 12.0, "70B 模型/大上下文"),
-    ("H100 单卡", 20.0, "生产级/大吞吐"),
-]
-for name, price, use in tiers:
-    print(f"  [{name}] {price:.1f} 元/小时｜适合：{use}")
-print("  要点：档位越高越贵，但「按小时计费」免掉了买卡的沉没成本")
-
-# 2) 月度成本对比（模拟）
-print("\n=== 月度成本对比：租 vs 买 vs API ===")
-# 场景：个人开发者，每天用 4 小时，跑 13B 模型
-hours_per_day = 4
-days = 30
-monthly_hours = hours_per_day * days
-rent_4090 = 2.0 * monthly_hours
-print(f"  场景：每天 4 小时 × 30 天 = {monthly_hours} 小时/月")
-print(f"  租 4090：{rent_4090:.0f} 元/月")
-buy_4090 = 16000  # 买卡一次投入
-print(f"  买 4090：{buy_4090} 元一次性（+电费约 {monthly_hours * 0.45:.0f} 元/月）")
-api_13b = 0.02 * monthly_hours * 2000  # 假设每小时 2000 次调用 × 0.02 元
-print(f"  调 API（13B 级）：约 {api_13b:.0f} 元/月（按量）")
-payback = buy_4090 / rent_4090
-print(f"  结论：买卡回本期 {payback:.0f} 个月（≈{payback/12:.1f} 年）——每天 4 小时强度下租卡远比买卡划算")
-
-# 3) 租用决策清单（模拟）
-print("\n=== 租用决策清单 ===")
-checks = [
-    "① 需求时长：偶尔用→API；每天用→租卡；常年用→买卡",
-    "② 数据敏感：敏感数据→本地/私有云；不敏感→公有云",
-    "③ 模型规模：13B 以下→4090/3090；70B→A100/H100",
-    "④ 计费模式：按小时 vs 包月 vs 竞价实例（竞价最便宜但可能被抢）",
-    "⑤ 退出成本：数据下载费/迁移时间——租之前想好退路",
-]
-for c in checks:
-    print(f"  {c}")
-
-# 4) 成本敏感场景速查（模拟）
-print("\n=== 场景速查表 ===")
-table = [
-    ("学生/爱好者", "API 免费额度 + 租卡竞价实例", "月预算 &lt; 50 元"),
-    ("独立开发者", "租 4090 包月", "月预算 500-1500 元"),
-    ("创业团队", "租 A100/H100 + 包月", "月预算 5000-20000 元"),
-    ("企业生产", "私有云/自建集群", "预算另计"),
-]
-for who, choice, budget in table:
-    print(f"  [{who}] {choice}｜{budget}")
-print("  要点：先定角色再定方案——角色错配是浪费的头号原因")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 云 GPU 租用价格档（按小时，人民币）===
-  [RTX 4090 单卡] 2.0 元/小时｜适合：个人实验/轻量推理
-  [RTX 3090 单卡] 1.5 元/小时｜适合：预算型个人
-  [A100 80G 单卡] 12.0 元/小时｜适合：70B 模型/大上下文
-  [H100 单卡] 20.0 元/小时｜适合：生产级/大吞吐
-  要点：档位越高越贵，但「按小时计费」免掉了买卡的沉没成本
-
-=== 月度成本对比：租 vs 买 vs API ===
-  场景：每天 4 小时 × 30 天 = 120 小时/月
-  租 4090：240 元/月
-  买 4090：16000 元一次性（+电费约 54 元/月）
-  调 API（13B 级）：约 4800 元/月（按量）
-  结论：买卡回本期 67 个月（≈5.6 年）——每天 4 小时强度下租卡远比买卡划算
-
-=== 租用决策清单 ===
-  ① 需求时长：偶尔用→API；每天用→租卡；常年用→买卡
-  ② 数据敏感：敏感数据→本地/私有云；不敏感→公有云
-  ③ 模型规模：13B 以下→4090/3090；70B→A100/H100
-  ④ 计费模式：按小时 vs 包月 vs 竞价实例（竞价最便宜但可能被抢）
-  ⑤ 退出成本：数据下载费/迁移时间——租之前想好退路
-
-=== 场景速查表 ===
-  [学生/爱好者] API 免费额度 + 租卡竞价实例｜月预算 &lt; 50 元
-  [独立开发者] 租 4090 包月｜月预算 500-1500 元
-  [创业团队] 租 A100/H100 + 包月｜月预算 5000-20000 元
-  [企业生产] 私有云/自建集群｜预算另计
-  要点：先定角色再定方案——角色错配是浪费的头号原因</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/cloud-rental-accounting/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Three-bill comparison: rent 240/month, buy 16000 once plus electricity, API about 4800/month, with the payback annotation.</p><code>Three bills: rent 240/month, buy 16000 once, API about 4800/month; the card payback is 67 months.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -338,12 +259,12 @@ print("  要点：先定角色再定方案——角色错配是浪费的头号�
 <div class="mis-no"><b>× The scenario table prices are the real market quotes.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>They are simulated industry references for direction. Real prices vary by provider, region, and promotion — always check live prices before committing.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>三条路三种成本形态：租是流水、买是资本、调 API 是按量表——形态决定适配角色。</li><li>价格档与回本期算术：租 240 元/月对买 16000 元对 API 约 4800 元/月——67 个月回本期说明中等强度下租卡赢。</li><li>决策五问与角色诚实：时长、敏感度、规模、计费、退出——按你现在的角色选方案。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the three routes: rent by hour, buy once, or call API by usage — each with its cost shape.</li><li>Compute bills: price tiers by card level, billing modes (hourly / monthly / spot), and the payback logic of rent versus buy.</li><li>Use the decision checklist: five questions (usage duration / data sensitivity / model scale / billing mode / exit cost) and the scenario quick table.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/">Term: Local deployment</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/d5-billing" rel="noopener">Cloud compute billing mode guide</a><small>示例 · Official docs</small></li><li><a href="https://example.com/d5-industry" rel="noopener">Compute cost industry observation</a><small>示例 · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/d5-billing" rel="noopener">Cloud compute billing mode guide</a><small>Example · Official docs</small></li><li><a href="https://example.com/d5-industry" rel="noopener">Compute cost industry observation</a><small>Example · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/inference-engines-in-practice/"><span>← Previous lesson</span><b>推理引擎实战：llama.cpp、vLLM 与 Ollama</b></a>
-<a class="next" href="/en/course/local-deployment-full-chain/"><span>Next lesson →</span><b>本地部署全链路：从模型文件到可用服务</b></a>
+<a href="/en/course/inference-engines-in-practice/"><span>← Previous lesson</span><b>Inference engines in practice: llama.cpp, vLLM, and Ollama</b></a>
+<a class="next" href="/en/course/local-deployment-full-chain/"><span>Next lesson →</span><b>Local Deployment Full Chain: From Model File to Usable Service</b></a>
 </div>
 </article>
 <aside class="rail">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Workflow orchestration and observability: from demo to…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/workflow-orchestration-and-observability/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,108 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: four-element statistics</h2></header>
 <div class="ch-body"><p>Now let us see four-element statistics hands-on. We simulate: ① a fixed four-step process (extract/confirm/generate/spot-check); ② three orchestration patterns (serial/parallel/evaluate-optimize); ③ four observability elements (5 calls: call chain c1-c5, input-output 600+300 tokens, average duration 1000ms, error rate 20%); ④ a five-gap checklist from demo to deliverable. On the statistics module of the demo: statistics must have time windows — the 20% error rate is the window value of these 5 calls; a longer window (a day/a week) is the true level. Small-sample statistics deceive; windows must be long enough. On the process module of the demo: processes must be visualized — draw the four-step process as a flowchart (steps plus arrows plus confirmation-point marks); team alignment relies on diagrams not documents. Flowcharts are the universal language of orchestration. On the pattern module of the demo: patterns can be nested — each subtask in parallel can be a small serial process. Nested orchestration organizes complex systems in layers: big processes wrapping small ones, each layer simple.</p><p>Run the code and look at the results: a fixed four-step process, three patterns, four-element statistics (5 calls/900 tokens/average 1000ms/error rate 20%), a five-gap checklist. The action for this segment: run the code once, then add a few calls to see how the statistics change. See also the L2-15 statistics: the statistics lesson covers the law of large numbers — the more samples, the closer to truth. The error rate of 5 calls fluctuates greatly; 500 calls are stable. Statistical thinking runs through observability. Another point: error rates must be viewed by dimension — statistics by model version, by feature, by time period locate the problem source.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === B6 工作流编排与可观测性 ===
-# 场景：demo 到可交付——固定流程与监控
-
-# 1) 工作流编排：固定步骤 vs 全交给模型（模拟）
-print("=== 编排：固定步骤 vs 自由发挥 ===")
-fixed_flow = [
-    ("步骤 1", "AI 提取订单信息", "结构化输出"),
-    ("步骤 2", "人工确认关键项", "金额/地址必须人确认"),
-    ("步骤 3", "AI 生成回复", "按模板生成"),
-    ("步骤 4", "人工抽检", "抽检 10% 回复"),
-]
-print("  固定流程（代码写死步骤顺序）：")
-for step, desc, note in fixed_flow:
-    print(f"  {step}：{desc}（{note}）")
-print("  要点：可靠的生产系统大多是人机协作的固定流程，不是全交给模型")
-
-# 2) 编排模式：三种常用模式（模拟）
-print("\n=== 编排模式：三种 ===")
-patterns = [
-    ("串行", "A → B → C 顺序执行", "步骤有依赖时用"),
-    ("并行", "A/B/C 同时跑再汇总", "子任务独立时用（省时）"),
-    ("评估-优化", "生成 → 评估 → 不达标重生成", "质量要求高时用"),
-]
-for name, flow, use in patterns:
-    print(f"  [{name}] {flow}——{use}")
-
-# 3) 可观测性四要素（模拟）
-print("\n=== 可观测性：四要素 ===")
-import time
-rng_state = 42
-calls = []
-for i in range(5):
-    calls.append({
-        "call_id": f"c{i + 1}",
-        "input_tokens": 100 + i * 10,
-        "output_tokens": 50 + i * 5,
-        "duration_ms": 800 + i * 100,
-        "status": "ok" if i &lt; 4 else "error",
-    })
-total_in = sum(c["input_tokens"] for c in calls)
-total_out = sum(c["output_tokens"] for c in calls)
-avg_dur = sum(c["duration_ms"] for c in calls) / len(calls)
-errors = sum(1 for c in calls if c["status"] == "error")
-print(f"  调用链：{len(calls)} 次调用（c1-c5）")
-print(f"  输入输出：{total_in} + {total_out} tokens")
-print(f"  平均耗时：{avg_dur:.0f} ms")
-print(f"  错误率：{errors}/{len(calls)} = {errors / len(calls):.0%}")
-print("  要点：调用链/输入输出/token/耗时四要素——问题可追溯")
-
-# 4) demo 到可交付的差距清单（模拟）
-print("\n=== demo 到可交付差距清单 ===")
-gaps = [
-    "① demo：单次调用能跑 → 可交付：固定流程 + 异常处理",
-    "② demo：一个人用 → 可交付：多人用（并发/限流）",
-    "③ demo：出问题重启 → 可交付：日志可追溯 + 告警",
-    "④ demo：成本不计 → 可交付：用量监控 + 预算告警",
-    "⑤ demo：效果凭感觉 → 可交付：评测集 + 回归测试",
-]
-for g in gaps:
-    print(f"  {g}")
-
-# 5) 编排决策清单（模拟）
-print("\n=== 编排决策清单 ===")
-checks = [
-    "① 哪些步骤必须人确认（关键决策点）",
-    "② 哪些步骤可以自动（低风险重复劳动）",
-    "③ 失败怎么处理（重试/降级/人工接管）",
-    "④ 监控什么指标（成功率/耗时/成本/质量）",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 编排：固定步骤 vs 自由发挥 ===
-  固定流程（代码写死步骤顺序）：
-  步骤 1：AI 提取订单信息（结构化输出）
-  步骤 2：人工确认关键项（金额/地址必须人确认）
-  步骤 3：AI 生成回复（按模板生成）
-  步骤 4：人工抽检（抽检 10% 回复）
-  要点：可靠的生产系统大多是人机协作的固定流程，不是全交给模型
-
-=== 编排模式：三种 ===
-  [串行] A → B → C 顺序执行——步骤有依赖时用
-  [并行] A/B/C 同时跑再汇总——子任务独立时用（省时）
-  [评估-优化] 生成 → 评估 → 不达标重生成——质量要求高时用
-
-=== 可观测性：四要素 ===
-  调用链：5 次调用（c1-c5）
-  输入输出：600 + 300 tokens
-  平均耗时：1000 ms
-  错误率：1/5 = 20%
-  要点：调用链/输入输出/token/耗时四要素——问题可追溯
-
-=== demo 到可交付差距清单 ===
-  ① demo：单次调用能跑 → 可交付：固定流程 + 异常处理
-  ② demo：一个人用 → 可交付：多人用（并发/限流）
-  ③ demo：出问题重启 → 可交付：日志可追溯 + 告警
-  ④ demo：成本不计 → 可交付：用量监控 + 预算告警
-  ⑤ demo：效果凭感觉 → 可交付：评测集 + 回归测试
-
-=== 编排决策清单 ===
-  ① 哪些步骤必须人确认（关键决策点）
-  ② 哪些步骤可以自动（低风险重复劳动）
-  ③ 失败怎么处理（重试/降级/人工接管）
-  ④ 监控什么指标（成功率/耗时/成本/质量）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/workflow-orchestration-and-observability/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: fixed process, three patterns, four-element statistics (5 calls/900 tokens/1000ms/20%)</p><code>Hands-on demo: four-element statistics — error rates, durations, and costs can all be calculated</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -360,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× If the demo runs, delivery is not far.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Far from it. From demo to deliverable lie five mountains: fixed process plus exception handling, concurrency and rate limiting, log alerts, cost monitoring, evaluation and regression. Every mountain is engineering effort; the demo is only the start.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>固定流程与人机协作：可靠生产系统大多是人机协作的固定流程——关键决策点留人、重复劳动给 AI。</li><li>三种编排模式：串行（步骤依赖）、并行（子任务独立省时）、评估-优化（质量要求高多轮迭代）——按任务选。</li><li>可观测性四要素：调用链、输入输出、token 消耗、耗时——错误率/平均耗时/成本可统计，问题可追溯。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Understand orchestration: fixed process plus human-machine collaboration (key decision points confirmed by humans), three patterns (serial dependency/parallel independence/evaluate-optimize quality).</li><li>Do observability: four-element tracing (call chain/input-output/token/duration) — error rates, average durations, and costs must all be statable.</li><li>Know the delivery gaps: five gaps from demo to deliverable (process/concurrency/logs/cost/evaluation) — each gap a delivery item.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BC%96%E6%8E%92/">Term: Workflow orchestration</a></li><li><a href="https://learn.specul.com/en/term/%E7%BC%96%E6%8E%92%E6%A8%A1%E5%BC%8F/">Term: Orchestration patterns</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li><li><a href="https://learn.specul.com/en/term/Workflow%20%E8%BF%98%E6%98%AF%20Agent/">Term: Workflow or agent</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Anthropic building effective agents guide</a><small>Anthropic · Official docs</small></li><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry specification</a><small>OpenTelemetry · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/structured-output-engineering/"><span>← Previous lesson</span><b>结构化输出工程：schema、校验、修复</b></a>
-<a class="next" href="/en/course/evaluation-and-regression/"><span>Next lesson →</span><b>评测与回归：让效果可度量</b></a>
+<a href="/en/course/structured-output-engineering/"><span>← Previous lesson</span><b>Structured output engineering: schema, validation, repair</b></a>
+<a class="next" href="/en/course/evaluation-and-regression/"><span>Next lesson →</span><b>Evaluation and regression: making effectiveness measurable</b></a>
 </div>
 </article>
 <aside class="rail">

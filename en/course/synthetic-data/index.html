@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Synthetic Data: Using Large Models to Create Training Data…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/synthetic-data/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,91 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Scenarios and Risks</h2></header>
 <div class="ch-body"><p>Now run the scenarios hands-on. We simulate: the three scenarios with uses; four quality risks with countermeasures (model-bias transfer, diversity collapse, factual errors, model collapse); the five-step synthetic pipeline (seed, prompt, batch generate, filter-clean, sample-review); and a synthetic-versus-real decision table for four situations. On the three-scenario module of the demo: the seed forms of the three scenarios differ — augmentation seeds are existing data, instruction-generation seeds are prompt templates, preference-generation seeds are questions plus comparison standards. Seed form determines scenario usage.</p><p>Run the code and see the result: the scenarios, the risk list, the pipeline, and the decision table. The action of this section: match your data shortage to a scenario — volume short means augmentation, instruction short means generation, alignment short means preference pairs. On the hands-on part: trial-run on small scale before synthesizing (generate 100 entries to check quality) — problems exposed by a 100-entry trial (bias, sentence-pattern convergence) are much cheaper than discovering them after generating 10,000. Trial first, scale later. On comparison experiment for the hands-on part: process the same batch of seeds with augmentation and instruction generation respectively, compare output diversity — augmentation output stays close to seeds, generation output is more open. The two techniques complement rather than exclude.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === F4 合成数据 ===
-# 场景：用大模型造训练数据
-
-# 1) 合成数据三场景（模拟）
-print("=== 合成数据三场景 ===")
-scenes = [
-    ("① 数据增强", "改写/扩写已有数据（同义改写、回译）", "扩样本量防过拟合"),
-    ("② 指令生成", "用大模型生成 instruction-response 对", "SFT 数据的主要来源"),
-    ("③ 偏好对生成", "生成 chosen/rejected 对比样本", "RLHF/DPO 数据来源"),
-]
-for name, what, use in scenes:
-    print(f"  [{name}] {what}")
-    print(f"       用途：{use}")
-print("  要点：三场景覆盖合成数据主流用法——augmentation 扩量、指令生成造 SFT、偏好生成造对齐数据")
-
-# 2) 合成数据质量风险模拟（模拟数据）
-print("\n=== 合成数据质量风险模拟 ===")
-risks = [
-    ("模型偏见传递", "生成模型的偏见会复制进数据", "换模型生成/多模型交叉验证"),
-    ("多样性坍缩", "同一模型反复生成句式趋同", "调高温度/多 prompt 模板/混真实数据"),
-    ("事实错误", "生成的事实性内容可能错", "事实类数据必须人工审核"),
-    ("模型自噬", "用模型输出训练下一代模型会退化", "控制合成数据占比（&lt;30%）"),
-]
-for name, risk, fix in risks:
-    print(f"  [{name}] 风险：{risk}")
-    print(f"       对策：{fix}")
-print("  要点：合成数据不是免费午餐——四大风险各有对策，混真实数据是万能解")
-
-# 3) 合成数据 pipeline（模拟）
-print("\n=== 合成数据 pipeline 五步 ===")
-pipeline = [
-    ("① 定种子", "选真实数据做种子（prompt 模板的输入）"),
-    ("② 写 prompt", "给生成模型写指令模板（含few-shot示例）"),
-    ("③ 批量生成", "调生成模型批量造数据（控温度与多样性）"),
-    ("④ 过滤清洗", "走 F2 清洗管线（去重/过滤/质量检查）"),
-    ("⑤ 抽检人审", "合成数据同样要人审（5-10% 抽检）"),
-]
-for step, action in pipeline:
-    print(f"  [{step}] {action}")
-print("  要点：合成不是免清洗——合成数据照样走 F2 管线与人审")
-
-# 4) 合成 vs 真实数据决策（模拟）
-print("\n=== 合成 vs 真实数据决策表 ===")
-table = [
-    ("数据稀缺", "合成补充（种子+生成）", "真实数据不够时"),
-    ("事实要求高", "真实为主（合成需审核）", "医疗/法律等"),
-    ("风格多样", "合成 augmentation", "改写扩量"),
-    ("对齐数据", "合成偏好对+人审", "RLHF 成本高时"),
-]
-for scene, choice, note in table:
-    print(f"  [{scene}] {choice}｜{note}")
-print("  要点：决策逻辑——稀缺靠合成、事实靠真实、多样靠改写、对齐靠合成加审核")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 合成数据三场景 ===
-  [① 数据增强] 改写/扩写已有数据（同义改写、回译）
-       用途：扩样本量防过拟合
-  [② 指令生成] 用大模型生成 instruction-response 对
-       用途：SFT 数据的主要来源
-  [③ 偏好对生成] 生成 chosen/rejected 对比样本
-       用途：RLHF/DPO 数据来源
-  要点：三场景覆盖合成数据主流用法——augmentation 扩量、指令生成造 SFT、偏好生成造对齐数据
-
-=== 合成数据质量风险模拟 ===
-  [模型偏见传递] 风险：生成模型的偏见会复制进数据
-       对策：换模型生成/多模型交叉验证
-  [多样性坍缩] 风险：同一模型反复生成句式趋同
-       对策：调高温度/多 prompt 模板/混真实数据
-  [事实错误] 风险：生成的事实性内容可能错
-       对策：事实类数据必须人工审核
-  [模型自噬] 风险：用模型输出训练下一代模型会退化
-       对策：控制合成数据占比（&lt;30%）
-  要点：合成数据不是免费午餐——四大风险各有对策，混真实数据是万能解
-
-=== 合成数据 pipeline 五步 ===
-  [① 定种子] 选真实数据做种子（prompt 模板的输入）
-  [② 写 prompt] 给生成模型写指令模板（含few-shot示例）
-  [③ 批量生成] 调生成模型批量造数据（控温度与多样性）
-  [④ 过滤清洗] 走 F2 清洗管线（去重/过滤/质量检查）
-  [⑤ 抽检人审] 合成数据同样要人审（5-10% 抽检）
-  要点：合成不是免清洗——合成数据照样走 F2 管线与人审
-
-=== 合成 vs 真实数据决策表 ===
-  [数据稀缺] 合成补充（种子+生成）｜真实数据不够时
-  [事实要求高] 真实为主（合成需审核）｜医疗/法律等
-  [风格多样] 合成 augmentation｜改写扩量
-  [对齐数据] 合成偏好对+人审｜RLHF 成本高时
-  要点：决策逻辑——稀缺靠合成、事实靠真实、多样靠改写、对齐靠合成加审核</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/synthetic-data/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A scenario-matching diagram: three data shortages (volume/instruction/alignment) against three scenarios, arrows one-to-one.</p><code>Scenario matching: volume short to augmentation, instruction short to generation, alignment short to preference pairs — shortage decides scenario.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -343,12 +259,12 @@ print("  要点：决策逻辑——稀缺靠合成、事实靠真实、多样�
 <div class="mis-no"><b>× Synthetic data does not need cleaning because it is already model-generated.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Synthetic data carries the same dirty-data problems as real data: duplicates from repetitive generation, bias, factual errors. It still goes through the F2 pipeline and human review — the discipline does not relax.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>三场景：增强扩量、指令生成造 SFT、偏好对生成造对齐——都从种子出发都要质控。</li><li>四大风险有对策：偏见传递、多样性坍缩、事实错误、模型自噬——混真实数据是万能解。</li><li>pipeline 五步：定种子、写 prompt、生成、清洗、人审——合成照样走 F2 纪律，占比控制在 30% 以下。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know three scenarios: augmentation (rewrite/expand), instruction generation (SFT data), preference-pair generation (alignment data).</li><li>Avoid four risks: model-bias transfer, diversity collapse, factual errors, model collapse — mixing real data is the universal solution.</li><li>Run the synthetic pipeline: seed, prompt, batch generate, filter-clean, sample-review — synthetic data still goes through the F2 pipeline and human review.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%90%88%E6%88%90%E6%95%B0%E6%8D%AE/">Term: Synthetic data</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f4-synthetic" rel="noopener">Synthetic data research consensus</a><small>Specul · Paper</small></li><li><a href="https://example.com/f4-entry" rel="noopener">Synthetic data entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f4-synthetic" rel="noopener">Synthetic data research consensus</a><small>Specul · Paper</small></li><li><a href="https://example.com/f4-entry" rel="noopener">Synthetic data entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/annotation-system-design/"><span>← Previous lesson</span><b>标注体系设计：规范、一致性与质检</b></a>
-<a class="next" href="/en/course/data-quality-assessment/"><span>Next lesson →</span><b>数据质量评估：训练前的体检</b></a>
+<a href="/en/course/annotation-system-design/"><span>← Previous lesson</span><b>Annotation System Design: Standards, Consistency, and QC</b></a>
+<a class="next" href="/en/course/data-quality-assessment/"><span>Next lesson →</span><b>Data Quality Assessment: The Pre-Training Checkup</b></a>
 </div>
 </article>
 <aside class="rail">

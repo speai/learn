@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Inference Tuning: Making Models Fast and Good | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/inference-tuning/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,88 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☰</span> Hands-On: Parameter Map and Gains</h2></header>
 <div class="ch-body"><p>Now run the numbers hands-on. We simulate: the five-parameter map with roles and suggestions; a tuning-gain simulation on a 13B model on a consumer card (default 8.2 tokens per second, GPU layers all on 22.5, plus batching 28.0, Q4 tier 35.6 — gains stack up to more than four times); the five-step decision flow; and four common mistakes. On the parameter-map module of the demo: the suggested values of the five parameters are starting points, not endpoints — physical cores is the thread start, memory-allowing is the layer start, Q4 is the tier start. Fine-tune above the starts by your measurements. On the demo: the gains-simulation numbers are typical for a consumer card running a 13B model — your hardware differs so numbers differ, but the law of stacking gains does not change. The law matters more than the numbers. On the decision-flow module of the demo: the five-step flow is a loop, not a straight line — after freezing config, when a new workload arrives (concurrency up, task changed), return to step one and measure the baseline again. Looping is the norm of tuning.</p><p>Run the code and see the result: the parameter map, the stacked gains, the decision flow, and the mistake list. The action of this section: find the two parameters most relevant to your setup (usually threads and GPU layers) and predict the gain before you measure. On prediction exercise for the hands-on part: look at the gains simulation before running it — guess by intuition how much faster GPU-layers-all-on would be, then compare with the actual 22.5. The closer the guess, the better your hardware feel. On the hands-on part: compare the gains-simulation numbers with your measurements — if your machine cannot reach the simulated multiple after tuning, check the bottleneck (it may be memory bandwidth or PCIe, not parameters). On closing exercise for the hands-on part: draw the four-step gains ladder into your own tuning roadmap — label each step with the parameter and expected gain; follow the roadmap and tuning no longer gets lost.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === D7 推理调优 ===
-# 场景：llama.cpp/vLLM 的关键参数与调优策略
-
-# 1) 关键参数地图（模拟）
-print("=== 关键参数地图 ===")
-params = [
-    ("线程数 (threads)", "CPU 推理的并行度", "设为物理核数（超线程减半）"),
-    ("GPU 层数 (-ngl)", "多少层放 GPU", "显存允许就全放（层数=总层数）"),
-    ("批大小 (batch)", "一次处理多少 token", "服务场景调大、单用户默认"),
-    ("上下文长度", "模型能记多少", "按任务需要设，别默认最大"),
-    ("量化档位", "精度与速度的取舍", "Q4_K_M 是质量速度平衡点"),
-]
-for name, role, tip in params:
-    print(f"  [{name}] 作用：{role}｜建议：{tip}")
-print("  要点：五个参数覆盖九成调优场景——先调前两个，收益最大")
-
-# 2) 调优收益模拟（模拟数据）
-print("\n=== 调优收益模拟（13B 模型，消费卡）===")
-scenarios = [
-    ("默认参数", 8.2),
-    ("GPU 层全放", 22.5),
-    ("加批处理", 28.0),
-    ("降量化档位 Q4", 35.6),
-]
-base = scenarios[0][1]
-for name, speed in scenarios:
-    gain = (speed - base) / base * 100
-    print(f"  [{name}] {speed:.1f} token/秒（较默认 +{gain:.0f}%）")
-print("  要点：调优收益叠加——从默认到调好，速度可以翻几倍")
-
-# 3) 调优决策流程（模拟）
-print("\n=== 调优决策流程 ===")
-flow = [
-    "① 先量基线：默认参数跑一遍，记录 token/秒",
-    "② 查瓶颈：GPU 利用率低→层数问题；CPU 满载→线程问题",
-    "③ 单变量调：一次只改一个参数，看变化",
-    "④ 记录对比：每次调整记录前后速度，形成调优日志",
-    "⑤ 固化配置：调到满意后把参数写进启动脚本",
-]
-for f in flow:
-    print(f"  {f}")
-print("  要点：调优是实验不是玄学——量基线、单变量、记日志")
-
-# 4) 常见调优误区（模拟）
-print("\n=== 常见调优误区 ===")
-mistakes = [
-    ("盲目加线程", "线程超过物理核数反而更慢（上下文切换开销）"),
-    ("上下文拉满", "上下文越长显存占用越大、速度越慢——按任务设"),
-    ("迷信低量化", "Q2 虽然快但质量崩——Q4 是平衡点"),
-    ("不改基线", "不调优就抱怨慢——先量基线再谈优化"),
-]
-for name, why in mistakes:
-    print(f"  [{name}] {why}")
-print("  要点：误区都违反同一原则——单变量实验、按需求设参数")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 关键参数地图 ===
-  [线程数 (threads)] 作用：CPU 推理的并行度｜建议：设为物理核数（超线程减半）
-  [GPU 层数 (-ngl)] 作用：多少层放 GPU｜建议：显存允许就全放（层数=总层数）
-  [批大小 (batch)] 作用：一次处理多少 token｜建议：服务场景调大、单用户默认
-  [上下文长度] 作用：模型能记多少｜建议：按任务需要设，别默认最大
-  [量化档位] 作用：精度与速度的取舍｜建议：Q4_K_M 是质量速度平衡点
-  要点：五个参数覆盖九成调优场景——先调前两个，收益最大
-
-=== 调优收益模拟（13B 模型，消费卡）===
-  [默认参数] 8.2 token/秒（较默认 +0%）
-  [GPU 层全放] 22.5 token/秒（较默认 +174%）
-  [加批处理] 28.0 token/秒（较默认 +241%）
-  [降量化档位 Q4] 35.6 token/秒（较默认 +334%）
-  要点：调优收益叠加——从默认到调好，速度可以翻几倍
-
-=== 调优决策流程 ===
-  ① 先量基线：默认参数跑一遍，记录 token/秒
-  ② 查瓶颈：GPU 利用率低→层数问题；CPU 满载→线程问题
-  ③ 单变量调：一次只改一个参数，看变化
-  ④ 记录对比：每次调整记录前后速度，形成调优日志
-  ⑤ 固化配置：调到满意后把参数写进启动脚本
-  要点：调优是实验不是玄学——量基线、单变量、记日志
-
-=== 常见调优误区 ===
-  [盲目加线程] 线程超过物理核数反而更慢（上下文切换开销）
-  [上下文拉满] 上下文越长显存占用越大、速度越慢——按任务设
-  [迷信低量化] Q2 虽然快但质量崩——Q4 是平衡点
-  [不改基线] 不调优就抱怨慢——先量基线再谈优化
-  要点：误区都违反同一原则——单变量实验、按需求设参数</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/inference-tuning/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A stacked-gains bar chart: default 8.2, all layers 22.5, batching 28.0, Q4 tier 35.6, rising in four steps.</p><code>Gains simulation: default 8.2, all layers 22.5, batching 28.0, Q4 tier 35.6 tokens per second — tuning quadruples speed.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -340,12 +259,12 @@ print("  要点：误区都违反同一原则——单变量实验、按需求�
 <div class="mis-no"><b>× Tuning is about trial and error — just change everything and see.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Changing everything at once makes attribution impossible. Single-variable tuning with a recorded log is the difference between experiment and gambling.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>参数五件：线程数、GPU 层数、批大小、上下文、量化档位——先调前两个收益最大。</li><li>调优流程：量基线、查瓶颈、单变量调、记日志、固化配置——是实验不是玄学。</li><li>避四个误区：盲加线程、上下文拉满、迷信低量化、不改基线——都违反单变量原则。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the five-key-parameter map: threads, GPU layers, batch size, context length, quantization tier — covering nine tenths of tuning scenarios.</li><li>Run the tuning flow: measure the baseline, find the bottleneck, single-variable tuning, record the log, freeze the configuration.</li><li>Avoid four mistakes: blind thread addition, max context, low-quantization superstition, no baseline — all violate single-variable experiment.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/GPU%20%E5%B1%82%E5%8D%B8%E8%BD%BD/">Term: GPU layer offloading</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp parameter documentation</a><small>ggml-org · Official docs</small></li><li><a href="https://docs.vllm.ai/" rel="noopener">vLLM performance tuning documentation</a><small>vLLM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/local-deployment-full-chain/"><span>← Previous lesson</span><b>本地部署全链路：从模型文件到可用服务</b></a>
-<a class="next" href="/en/course/hardware-line-selftest-and-deployment-chain/"><span>Next lesson →</span><b>硬件线自测与部署链：八课收官</b></a>
+<a href="/en/course/local-deployment-full-chain/"><span>← Previous lesson</span><b>Local Deployment Full Chain: From Model File to Usable Service</b></a>
+<a class="next" href="/en/course/hardware-line-selftest-and-deployment-chain/"><span>Next lesson →</span><b>Hardware-Line Self-Test and Deployment Chain: Eight-Lesson Capstone</b></a>
 </div>
 </article>
 <aside class="rail">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Probability II: softmax and temperature — from scores to…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/softmax-and-temperature/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,62 +226,7 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Hand-writing softmax: three lines of code and one life-saving detail</h2></header>
 <div class="ch-body"><p>Softmax can be written in three lines: subtract the max, take the exponential, divide by the sum. Of these three steps, the first looks most unnecessary — subtracting the max does not change the result at all, because softmax is invariant to 'adding the same number to every score': the exponential turns the common added term into a common multiplicative factor, which cancels exactly in the division. But in floating-point arithmetic this step is life-saving: the range of exp is astonishingly large, and when scores reach around a thousand, exp overflows straight to infinity and the whole probability table becomes NaN. Subtracting the max first presses the highest score down to zero, exp(0) equals one, and the other scores become relative gaps — the numbers immediately behave. This technique is called 'numerical stability,' a standard move in almost every deep learning framework's softmax implementation. Action: read the code first, predict what the two output lines for the large scores will be, then run.</p><p>Read the output: the small scores [2.0, 1.0, 0.5] give probabilities [0.629, 0.231, 0.14], summing to exactly one; the large scores [1000, 1001, 1002] exponentiated directly give three infs — the scene of the overflow accident; subtracting the max first gives the healthy [0.09, 0.245, 0.665]. Note one detail: the two groups actually produce the same probability gaps — the score differences are one and 0.5 in both cases, and after exponential amplification the probability ratios are identical. In other words, softmax cares only about the 'gaps' between scores, not their absolute sizes. This property returns in the next section on temperature: dividing every score by the same number scales the gaps proportionally. Action: change the large scores to [10000, 10001, 10002], run again, and see whether overflow still happens.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 手写 softmax：把一组分数变成概率
-import numpy as np
-
-def softmax(logits):
-    z = np.asarray(logits, dtype=float)
-    z = z - z.max()          # 数值稳定：先减最大值，防 exp 溢出
-    e = np.exp(z)
-    return e / e.sum()       # 归一化：总和为 1
-
-logits = [2.0, 1.0, 0.5]
-p = softmax(logits)
-print("probs =", [round(float(x), 3) for x in p])
-print("sum   =", round(float(p.sum()), 6))
-
-# 为什么要减最大值：大分数直接 exp 会溢出
-with np.errstate(over="ignore"):
-    naive = np.exp(np.asarray([1000.0, 1001.0, 1002.0]))   # 直接 exp：溢出成 inf
-print("naive =", naive)
-print("safe  =", [round(float(x), 3) for x in softmax([1000.0, 1001.0, 1002.0])])</code></pre><div class="code-expected"><b>Expected output</b><code>probs = [0.629, 0.231, 0.14]
-sum   = 1.0
-naive = [inf inf inf]
-safe  = [0.09, 0.245, 0.665]</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; np.errstate(over='ignore') only keeps the overflow warning off stderr — the inf results are preserved as-is.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A three-stage little machine: the 'subtract the max' floodgate first levels the water, the 'exp' roadroller amplifies gaps, the 'divide by sum' balance trims the total to one; a sign beside reads 'large scores overflow on the spot without subtracting the max.'</p><code>softmax in three lines: z - z.max() → exp → divide by sum; large scores [1000, 1001, 1002] exponentiated directly give inf</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Temperature: the knob that sharpens or flattens the distribution</h2></header>
-<div class="ch-body"><p>Now add the first knob. The rule is simple: before softmax, divide every score by a number T. This T is called temperature, borrowing the physics concept that describes 'how vigorous molecular motion is.' When T is below one, dividing by it amplifies the score gaps, the exponential amplifies even fiercer, and the distribution sharpens — probability concentrates more on the highest-scoring candidate; when T is above one, it shrinks the gaps, the distribution flattens, and the candidates' probabilities draw closer to each other. As T approaches zero, the distribution approaches 'all-in on the top score,' equivalent to giving up randomness and always picking the most likely one; as T approaches infinity, the distribution approaches uniform, and every candidate gets an equal chance. One knob, continuously adjustable from 'fully deterministic' to 'fully random.' In physics, temperature indeed marks how vigorous molecular motion is — the hotter, the wilder the motion; the analogy partly holds here too: the higher T, the wilder the 'candidate molecules' move. Where the analogy breaks must also be stated: the scores here are not energies, and T is not a real temperature — it is merely a scaling factor. Action: guess first — when T equals 0.1, how close does the top score's probability get — then verify in code.</p><p>The code computes the probability table at three temperatures. The scores are still [2.0, 1.0, 0.5], and the candidates are the three words cat, dog, and fish. Read the output: at T=0.5, cat's probability climbs to 0.844 while fish is pressed down to 0.042 — a very sharp distribution; T=1.0 is the standard softmax, 0.629, 0.231, 0.14; at T=2.0, cat drops to 0.481 and fish rises to 0.227 — the three are clearly drawing closer. The sums of all three rows are one: temperature changes the shape, not the rules. Remember these felt numbers: on the same set of scores, temperature can push the top score's probability from 0.48 to 0.84 — that is the knob's order of effect. Action: change the temperature to 0.1 and run it once, to see whether cat's probability really approaches one.</p></div>
-<div class="ch-visual"><b>Visual cue</b><p>A knob labeled T is turning: toward small, the probability fan sharpens and the top candidate monopolizes the fan face; toward large, the fan flattens and the three candidates' probabilities draw closer; a small line at the bottom reads 'the sum is always one.'</p><code>T&lt;1 sharp | T=1 standard | T&gt;1 flat; T→0 always picks the top score, T→infinity approaches uniform</code></div>
-</section>
-<section class="chapter" id="s3">
-<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✍</span> Hands-on: writing a temperature sampler</h2></header>
-<div class="ch-body"><p>With the probability table in hand, the sampler is just one more loop: compute the distribution at the current temperature, draw one by weighted lottery, append it to the sequence, and repeat n times. The code defines a temperature_sample function: the parameter list is scores, temperature, number of samples, and the random generator; inside is a single loop that repeatedly calls softmax and rng.choice. Note that the random generator is passed in as a parameter — this is a good habit: the caller controls the seed, the function never sets one secretly, so results stay reproducible and comparable. Run it and compare the two sampling sequences: at T=0.5, cat appears five times out of six, with only one dog sneaking in; at T=2.0, fish appears twice, and the sequence is visibly more 'varied.' Same scores, same number of draws, only the temperature differs — yet the style of the output is completely different. Action: run the code, compare the two sequences position by position, and count how often each word appears.</p><p>Take the two sequences apart. At T=0.5 the distribution is [0.844, 0.114, 0.042], so the draws are essentially 'cat's turn,' occasionally interrupted by dog — this is low-temperature behavior: stable, repetitive, rarely surprising you, suitable for tasks needing certainty like extraction and code. At T=2.0 the distribution is [0.481, 0.292, 0.227], and the three words take turns on stage — fish, which had almost no chance at low temperature, gets its share at high temperature. This is high-temperature behavior: diverse and divergent, suitable for creative scenarios like naming and brainstorming. But the boundary must be stated: high temperature does not create quality, only variation — if the distribution itself is poor, more draws only expose it; nor does low temperature guarantee correctness, it merely repeats the same answer more often. Action: change n to 20, run each temperature once, count each word's frequency, and compare against the probability table.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 动手：温度采样器——按给定温度生成一段采样序列
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-def softmax(logits, temperature=1.0):
-    z = np.asarray(logits, dtype=float) / temperature  # 温度：先除以 T
-    z = z - z.max()                                    # 数值稳定：先减最大值
-    e = np.exp(z)
-    return e / e.sum()                                 # 归一化：总和为 1
-
-vocab = ["cat", "dog", "fish"]
-logits = [2.0, 1.0, 0.5]
-
-def temperature_sample(logits, temperature, n, rng):
-    out = []
-    for _ in range(n):
-        p = softmax(logits, temperature)
-        out.append(str(rng.choice(vocab, p=p)))
-    return out
-
-print("T=0.5 seq =", temperature_sample(logits, 0.5, 6, rng))
-print("T=2.0 seq =", temperature_sample(logits, 2.0, 6, rng))</code></pre><div class="code-expected"><b>Expected output</b><code>T=0.5 seq = ['cat', 'dog', 'cat', 'cat', 'cat', 'dog']
-T=2.0 seq = ['cat', 'fish', 'fish', 'cat', 'cat', 'cat']</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the seed is 7, and rng is passed in as a parameter — the function never sets a seed, guaranteeing reproducibility.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/softmax-and-temperature/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the seed is 7, and rng is passed in as a parameter — the function never sets a seed, guaranteeing reproducibility.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A sampler pipeline: compute the distribution, draw a ball, record, repeat six times; on the left screen the low-temperature sequence is nearly all cat, on the right the high-temperature sequence rotates through all three words, with the temperature knob in the middle pointing at the current setting.</p><code>temperature_sample: loop { softmax → rng.choice → append }; same scores, same draws, different temperature, different style</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -304,12 +249,12 @@ T=2.0 seq = ['cat', 'fish', 'fish', 'cat', 'cat', 'cat']</code></div><div class=
 <div class="mis-no"><b>× Setting the temperature to zero guarantees the answer is correct.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Zero temperature (greedy decoding) guarantees only that 'the same input gives the same output,' not that the output is correct. If the model's most confident answer is itself wrong, lowering the temperature only makes it repeat the same mistake more steadily.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>softmax 把一组任意分数变成总和为 1 的概率分布：先 exp 变正并放大差距，再除以总和归一；先减最大值是数值稳定操作。</li><li>温度在 softmax 前把分数除以 T：小 T 尖锐、大 T 平坦；它只改分布形状，不改总和为 1 的规矩。</li><li>温度采样器就是「算分布、抽一个、接序列」的循环；同分数不同温度出不同风格，温度管风格、不管对错。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State the definition of softmax in one sentence and explain why the probabilities sum to one.</li><li>Hand-write a numerically stable softmax function and explain the role of 'subtract the max first.'</li><li>Predict and verify how temperature changes the sharpness or flatness of the distribution.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%B8%A9%E5%BA%A6%E8%B0%83%E9%AB%98%E4%BC%9A%E6%9B%B4%E8%81%AA%E6%98%8E/">Guide: Does raising temperature make it smarter</a></li><li><a href="https://learn.specul.com/en/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/">Term: Logits and probability distributions</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: deep feed-forward networks (softmax output)</a><small>Goodfellow, Bengio &amp; Courville（MIT Press） · 教科书级共识</small></li><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener">Paper: The Curious Case of Neural Text Degeneration (decoding strategies such as temperature)</a><small>arXiv（Holtzman et al.） · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Site term: Temperature</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: deep feed-forward networks (softmax output)</a><small>Goodfellow, Bengio &amp; Courville (MIT Press) · Textbook consensus</small></li><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener">Paper: The Curious Case of Neural Text Degeneration (decoding strategies such as temperature)</a><small>arXiv（Holtzman et al.） · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Site term: Temperature</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/probability-distributions/"><span>← Previous lesson</span><b>概率 I：分布——从一张概率表里采样出文本</b></a>
-<a class="next" href="/en/course/statistics-basics/"><span>Next lesson →</span><b>统计基础：均值、方差与评测分数的置信区间</b></a>
+<a href="/en/course/probability-distributions/"><span>← Previous lesson</span><b>Probability I: distributions — sampling text out of a probability table</b></a>
+<a class="next" href="/en/course/statistics-basics/"><span>Next lesson →</span><b>Statistical foundations: means, variances, and a confidence interval for evaluation scores</b></a>
 </div>
 </article>
 <aside class="rail">

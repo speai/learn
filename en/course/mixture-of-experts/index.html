@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Mixture of Experts: sparse routing and activated…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/mixture-of-experts/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,45 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: routing and the parameter ledger</h2></header>
 <div class="ch-body"><p>Now let's see the routing and parameter ledger of MoE hands-on. We simulate 8 experts, hidden 64, top-2 routing: which two experts each of the 4 tokens is assigned by the gating; then compute the parameter ledger — total parameters (8 experts) vs activated parameters (2 experts per token) — seeing what the activation ratio is. The approach of this demo must be understood clearly: 8 experts and hidden 64 are teaching scale; real MoE has hundreds of experts and hidden in thousands of dimensions. But the core logic of gating division of labor + parameter ledger is consistent — the toy version is enough to understand the principle. The demo also shows a key property of MoE: different tokens choose different experts — this is the prototype of division of labor. In real MoE, code tokens and math tokens stably choose different expert combinations; the gating learns the fingerprint of tasks.</p><p>Run the code and look at the results: the top-2 experts of the 4 tokens are all different (token 0 chooses experts 7 and 4, token 1 chooses 4 and 2...) — the gating is indeed dividing labor. Parameter ledger: total parameters 0.03M, activated parameters 0.01M, activation ratio 26.2% (toy scale; real MoE activation ratio is about 10-20%). The action for this segment: run the code once, then change the number of experts or top-k and watch how the activation ratio changes. When running the code, note: gating scores are random (untrained), so routing is random. After real MoE training, the gating will learn to divide labor — different task types stably route to different experts. The demo shows the structure, not the post-training division of labor. The third insight of the parameter ledger: MoE VRAM looks at total parameters (all experts must be loaded), computation looks at activated parameters (only top-k is computed). So MoE saves computation but not VRAM — the VRAM of an 8-expert model is still that of 8 experts.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L5-05 MoE 混合专家：稀疏路由玩具演示
-# 口径：每层放多个专家，每个 token 只激活少数几个；总参数大、激活参数小
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-# 玩具配置：8 个专家、hidden 64、每 token 激活 top-2
-n_experts = 8
-hidden = 64
-top_k = 2
-
-# 门控网络：给每个 token 对每个专家打分
-W_gate = rng.normal(0, 1, (hidden, n_experts))
-
-# 模拟 4 个 token 的路由
-tokens = rng.normal(0, 1, (4, hidden))
-scores = tokens @ W_gate  # (4, 8) 每个 token 对 8 个专家的分数
-
-print("=== MoE 路由演示（8 专家、top-2）===")
-for i in range(4):
-    top2 = np.argsort(scores[i])[-top_k:][::-1]
-    print(f"token {i}: 专家分数 top-2 = 专家 {top2.tolist()}（分数 {scores[i][top2[0]]:.2f}, {scores[i][top2[1]]:.2f}）")
-
-# 参数账：总参数 vs 激活参数
-expert_params = n_experts * hidden * hidden  # 每个专家一个 hidden×hidden 矩阵
-gate_params = hidden * n_experts
-total = expert_params + gate_params
-activated = top_k * hidden * hidden + gate_params
-print(f"\n=== 参数账 ===")
-print(f"总参数: {total/1e6:.2f}M | 每 token 激活: {activated/1e6:.2f}M | 激活占比: {activated/total:.1%}")
-print(f"（玩具口径：真实 MoE 激活占比约 10-20%，总参数大但计算省）")</code></pre><div class="code-expected"><b>Expected output</b><code>=== MoE 路由演示（8 专家、top-2）===
-token 0: 专家分数 top-2 = 专家 [7, 4]（分数 9.67, 3.84）
-token 1: 专家分数 top-2 = 专家 [4, 2]（分数 12.46, 6.03）
-token 2: 专家分数 top-2 = 专家 [2, 6]（分数 12.61, 4.84）
-token 3: 专家分数 top-2 = 专家 [5, 0]（分数 7.67, 0.90）
-
-=== 参数账 ===
-总参数: 0.03M | 每 token 激活: 0.01M | 激活占比: 26.2%
-（玩具口径：真实 MoE 激活占比约 10-20%，总参数大但计算省）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/mixture-of-experts/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A routing table: which two experts each of the 4 tokens chose + parameter ledger comparison</p><code>Total parameters = experts × expert size; activated parameters = top-k × expert size</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -297,12 +259,12 @@ token 3: 专家分数 top-2 = 专家 [5, 0]（分数 7.67, 0.90）
 <div class="mis-no"><b>× The lower the MoE activation ratio the better — the more computation saved.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not the lower the better. If the activation ratio is too low (k=1), each token enters only one expert and quality may drop; k=2 is the mainstream compromise. The activation ratio must be balanced between saving computation and preserving quality.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>MoE 结构：专家子网络 + 门控路由，每 token 激活 top-k 专家——总参数大、激活参数小。</li><li>参数账：总参数 = 专家数 × 大小，激活 = top-k × 大小；激活占比 10-30%，计算省。</li><li>工程难点：路由不均（负载均衡损失）、分布式通信（专家并行）、训练不稳（软路由）。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the structure of MoE: expert sub-networks + gating routing, each token activates top-k experts.</li><li>Compute the MoE parameter ledger: total parameters large, activated parameters small — what is the activation ratio.</li><li>Explain the trade-off of MoE: many parameters but saved computation; unbalanced routing and load balancing are engineering difficulties.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/MoE%20-%20%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6/">Term: Mixture of Experts</a></li><li><a href="https://learn.specul.com/en/term/%E8%B7%AF%E7%94%B1/">Term: Routing</a></li><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/">Term: Fine-tuning</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2401.04088" rel="noopener">Mixtral of Experts</a><small>arXiv:2401.04088 · Paper</small></li><li><a href="https://arxiv.org/abs/2405.04434" rel="noopener">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a><small>arXiv:2405.04434 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/normalization-and-residual/"><span>← Previous lesson</span><b>归一化与残差：Pre-LN / RMSNorm / 深层稳定性</b></a>
-<a class="next" href="/en/course/vocabulary-and-embedding-design/"><span>Next lesson →</span><b>词表与嵌入设计：多语言词表与嵌入共享</b></a>
+<a href="/en/course/normalization-and-residual/"><span>← Previous lesson</span><b>Normalization and residual: Pre-LN / RMSNorm / deep-layer stability</b></a>
+<a class="next" href="/en/course/vocabulary-and-embedding-design/"><span>Next lesson →</span><b>Vocabulary and embedding design: multilingual vocabularies and embedding sharing</b></a>
 </div>
 </article>
 <aside class="rail">

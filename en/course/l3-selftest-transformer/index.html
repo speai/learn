@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>End-of-section self-test: explain the Transformer to…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/l3-selftest-transformer/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,32 +226,7 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚡</span> Scenario one: what is attention actually computing?</h2></header>
 <div class="ch-body"><p>Scenario: a friend asks, 'I heard your model has something called attention — what is it actually computing?' Do not rush to cite jargon; run the small script below first. It is a hand-crafted mini attention demo: five characters, each with a four-dimensional vector marking 'is it an animal, a pronoun, an action, an adjective'. The query vector of the character for 'it' goes looking for 'animal'; dot it against the key vectors of all five characters, pass the scores through softmax, and you get a weight table. Before running, guess first: which character will receive the pronoun's highest weight? Then run and compare — this step is a mini reenactment of 3.13's hand-computed attention. The script is short — about twenty lines, each matching one term from the text: token, key, query, dot product, softmax, weight. After running it you will have muscle memory for the whole pipeline.</p><p>Comparison. The output shows the pronoun's highest weight landing on the character for 'cat' — exactly the answer a human gives when reading 'the cat did not jump onto the table because it was too tired': the tired one is the cat. Now you can explain it to your friend like this: attention is each character holding a query vector and asking 'whom should I look at', each character holding a key vector and answering 'what I am', the dot product being the match score, softmax normalizing scores into weights, and the weighted sum producing the character's new context-aware representation. But the metaphor's boundaries must be stated too: the vectors in the script are hand-set, while in a real model the queries and keys come from learned matrices; attention has no intent — 'looking' is only a metaphor, and the weights come from training, not interest. Action: retell scenario one to a colleague in your own words; wherever you stumble, revisit 3.13 and 3.14. Here is the bar for 'explained clearly': after listening, your friend can retell 'dot-product scores, normalize, weighted sum' in their own words — that counts; if they can only repeat your phrasing, it has not dissolved yet — explain again, perhaps with a different metaphor.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-# Hand-crafted mini attention demo: 5 characters, 4-dim vectors
-# Vector dimensions: [animal, pronoun, action, adjective]
-tokens = ['猫', '跳', '桌', '它', '累']
-keys = {
-    '猫': np.array([1.0, 0.0, 0.0, 0.0]),
-    '跳': np.array([0.0, 0.0, 1.0, 0.0]),
-    '桌': np.array([0.0, 0.0, 0.5, 0.0]),
-    '它': np.array([0.0, 1.0, 0.0, 0.0]),
-    '累': np.array([0.0, 0.0, 0.0, 1.0]),
-}
-q_it = np.array([1.0, 0.2, 0.0, 0.0])   # query of the pronoun: looking for "animal"
-
-def softmax(z):
-    e = np.exp(z - z.max())
-    return e / e.sum()
-
-scores = np.array([q_it @ keys[t] for t in tokens])
-weights = softmax(scores)
-for t, w in zip(tokens, weights):
-    print(t, round(float(w), 3))</code></pre><div class="code-expected"><b>Expected output</b><code>猫 0.392
-跳 0.144
-桌 0.144
-它 0.176
-累 0.144</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/l3-selftest-transformer/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Five characters stand in a row holding up their 'business cards' (key vectors); 'it' sweeps a searchlight (query vector) across them, brightest on 'cat', as the weight table lights up beside them.</p><code>Dot-product scores → softmax → weighted sum; the pronoun's top weight lands on 'cat'</code></div>
 </section>
 <section class="chapter" id="s2">
@@ -279,12 +254,12 @@ for t, w in zip(tokens, weights):
 <div class="mis-no"><b>× With enough compute, pretraining a domain model from scratch is always feasible.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>From-scratch pretraining must pass three gates at once: 6ND-scale training FLOPs, training-state memory (about 16 bytes per parameter), and data quality at scale. For most teams the reasonable options are calling an API or fine-tuning an open model, not pretraining from scratch.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>注意力在算的是「每个 token 该从哪些位置拿多少信息」：点积打分、softmax 归一、加权求和，比喻的边界是向量来自学习而非兴趣。</li><li>Transformer 取代 RNN 靠的是并行训练与长程依赖，不是单步更省；省算力的正路是优化注意力模式。</li><li>选型先算账：训练过 FLOPs 与显存两关，推理过显存与吞吐两关，缩放定律帮你在开训前估损失与数据量。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain in your own words what attention computes, and point out where the metaphor breaks.</li><li>Judge the proposal to 'swap attention for RNNs' using the trade-off between parallelism and long-range dependence.</li><li>Use the three compute ledgers and scaling laws to reach a grounded choice between training your own model and calling an API.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/Transformer/">Term: Transformer</a></li><li><a href="https://learn.specul.com/en/course/self-attention/">L3-14 Self-attention</a></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/">Term: Attention mechanism</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Attention Is All You Need (Vaswani et al., 2017)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/Transformer/" rel="noopener">Site term: Transformer</a><small>Specul Learn · 站点词条</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning (Goodfellow et al.; the textbook account of sequence modeling and recurrent networks)</a><small>MIT Press · 教科书级共识</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Attention Is All You Need (Vaswani et al., 2017)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/Transformer/" rel="noopener">Site term: Transformer</a><small>Specul Learn · Glossary entry</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning (Goodfellow et al.; the textbook account of sequence modeling and recurrent networks)</a><small>MIT Press · Textbook consensus</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/train-char-model/"><span>← Previous lesson</span><b>实战：训练一个字符级小模型</b></a>
-<a class="next" href="/en/course/speech-models-internals/"><span>Next lesson →</span><b>语音模型原理：ASR 与 TTS 怎么工作</b></a>
+<a href="/en/course/train-char-model/"><span>← Previous lesson</span><b>Hands-on: training a character-level model</b></a>
+<a class="next" href="/en/course/speech-models-internals/"><span>Next lesson →</span><b>Speech Model Internals: How ASR and TTS Work</b></a>
 </div>
 </article>
 <aside class="rail">

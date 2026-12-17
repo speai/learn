@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Alignment recipe: the proportion of SFT and RL, and…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/alignment-recipe/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,83 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: how forgetting happens</h2></header>
 <div class="ch-body"><p>Now let us see hands-on how catastrophic forgetting happens and how to save it. We simulate a toy score system: the model scores on general tasks and dialogue tasks. Before SFT, general 0.85, dialogue 0.30; after SFT, general drops to 0.62 and dialogue rises to 0.80 — general capability drops 0.23 (catastrophic forgetting). Then demo two ways to save: mixing in 20% general data recovers 0.16, and a KL penalty in the RL stage prevents drift. On the demo: the toy score system (0-1 points) is abstract; real evaluation is multi-dimensional (knowledge, reasoning, safety, format each a score). But the rule that general drops and dialogue rises after SFT holds in real evaluation too — the abstract demo captures the rule. On the demo: after mixing in 20% general data, dialogue capability basically holds (0.80 does not drop) — showing replay is not sacrificing dialogue for general, but holding both. The crowding-out of dialogue capability by 20% general data is small.</p><p>Run the code and look at the results: after SFT general capability 0.85→0.62 (drops 0.23) — this is catastrophic forgetting, because the SFT data distribution is narrow (dialogue only), the model 'forgets' general knowledge. After mixing in 20% general data, general capability recovers to 0.78 (+0.16) — replay works. In the RL stage, general capability drops another 0.08 (0.78→0.70) while preference alignment rises to 0.88 — RL needs a KL penalty to prevent drift. The action for this segment: run the code once, then change the mixing proportion to see how much recovery it brings. The connection with the L4-19 regression testing: comparing general and dialogue dual metrics before and after SFT is the application of regression testing to training — run the same metrics before and after a change (SFT); if a pointer drops, explain it. Every adjustment in the alignment recipe should pass this gate. This echoes the L5-10 design exercise: when designing a model, reserve an alignment budget — the base is chosen, the data is allocated, but time and data for SFT and RL must still be reserved. Alignment is not something to think about after training; it is planned at the design stage.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === 对齐配方：SFT 与 RL 的配比 / 灾难性遗忘 ===
-
-# 1) SFT 与 RL 的配比
-# 场景：基座模型先 SFT（学会对话格式），再 RL（对齐偏好）
-# 玩具：两个阶段各调多少数据
-
-stages = [
-    ("只 SFT", 100, 0),      # 全 SFT
-    ("SFT 80% + RL 20%", 80, 20),
-    ("SFT 50% + RL 50%", 50, 50),
-    ("SFT 20% + RL 80%", 20, 80),
-]
-print("=== SFT 与 RL 配比 ===")
-for name, s, r in stages:
-    print(f"  {name}: SFT {s} / RL {r}")
-
-# 2) 灾难性遗忘：SFT 后通用能力掉多少
-# 玩具：模型在「通用任务」与「对话任务」上的分数
-# SFT 前
-before_general = 0.85   # 通用能力（知识问答）
-before_chat = 0.30      # 对话能力（还不会聊天）
-
-# SFT 后（只学对话，通用能力掉）
-after_general = 0.62    # 通用能力掉了 0.23（灾难性遗忘）
-after_chat = 0.80       # 对话能力上来了
-
-print(f"\n=== 灾难性遗忘（SFT 前后）===")
-print(f"  通用能力: {before_general:.2f} -&gt; {after_general:.2f}（掉 {before_general-after_general:.2f}）")
-print(f"  对话能力: {before_chat:.2f} -&gt; {after_chat:.2f}（升 {after_chat-before_chat:.2f}）")
-
-# 3) 缓解：混入通用数据（replay）
-# 在 SFT 数据里混 20% 通用任务数据，保住通用能力
-mixed_general = 0.78    # 混入 replay 后通用能力回到 0.78
-print(f"\n=== 缓解灾难性遗忘（混入 20% 通用数据）===")
-print(f"  通用能力: {after_general:.2f} -&gt; {mixed_general:.2f}（回升 {mixed_general-after_general:.2f}）")
-print(f"  对话能力: {after_chat:.2f}（基本保持）")
-
-# 4) RL 阶段的遗忘风险
-# RL 只优化偏好，可能过度优化（reward hacking）导致通用能力再掉
-rl_general = 0.70       # RL 后通用能力又掉一点
-rl_pref = 0.88          # 偏好对齐度升
-print(f"\n=== RL 阶段风险 ===")
-print(f"  通用能力: {mixed_general:.2f} -&gt; {rl_general:.2f}（再掉 {mixed_general-rl_general:.2f}）")
-print(f"  偏好对齐: {after_chat:.2f} -&gt; {rl_pref:.2f}（升 {rl_pref-after_chat:.2f}）")
-print(f"  教训: RL 要加 KL 惩罚防跑偏（见 L4-05）")
-
-# 5) 配比决策：SFT 与 RL 各占多少 + 遗忘监控
-print(f"\n=== 对齐配方决策 ===")
-print(f"  SFT 为主（学会格式），RL 为辅（对齐偏好）")
-print(f"  SFT 混 20% 通用数据防遗忘，RL 加 KL 惩罚防跑偏")
-print(f"  上线前监控通用 + 对话双指标，防顾此失彼")</code></pre><div class="code-expected"><b>Expected output</b><code>=== SFT 与 RL 配比 ===
-  只 SFT: SFT 100 / RL 0
-  SFT 80% + RL 20%: SFT 80 / RL 20
-  SFT 50% + RL 50%: SFT 50 / RL 50
-  SFT 20% + RL 80%: SFT 20 / RL 80
-
-=== 灾难性遗忘（SFT 前后）===
-  通用能力: 0.85 -&gt; 0.62（掉 0.23）
-  对话能力: 0.30 -&gt; 0.80（升 0.50）
-
-=== 缓解灾难性遗忘（混入 20% 通用数据）===
-  通用能力: 0.62 -&gt; 0.78（回升 0.16）
-  对话能力: 0.80（基本保持）
-
-=== RL 阶段风险 ===
-  通用能力: 0.78 -&gt; 0.70（再掉 0.08）
-  偏好对齐: 0.80 -&gt; 0.88（升 0.08）
-  教训: RL 要加 KL 惩罚防跑偏（见 L4-05）
-
-=== 对齐配方决策 ===
-  SFT 为主（学会格式），RL 为辅（对齐偏好）
-  SFT 混 20% 通用数据防遗忘，RL 加 KL 惩罚防跑偏
-  上线前监控通用 + 对话双指标，防顾此失彼</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/alignment-recipe/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: before SFT general 0.85 dialogue 0.30, after SFT general 0.62 dialogue 0.80 — general drops, dialogue rises</p><code>Catastrophic forgetting: general capability drops 0.23 after SFT — the training distribution narrows</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -335,12 +259,12 @@ print(f"  上线前监控通用 + 对话双指标，防顾此失彼")</code></pr
 <div class="mis-no"><b>× The more RL the better in the RL stage — the more thorough the alignment.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Excessive RL leads to reward hacking — the model learns to say what the judge likes to hear, losing general capability. RL needs a KL penalty to prevent drift, and dual-metric monitoring before launch.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>SFT 与 RL 分工：SFT 教格式（怎么对话）、RL 教偏好（怎么答好），先 SFT 后 RL。</li><li>灾难性遗忘：SFT 后通用能力掉，混入 10-30% 通用数据（replay）能救；RL 加 KL 惩罚防跑偏。</li><li>上线前监控通用 + 对话双指标，防顾此失彼——每次改动都要有双指标数据支撑。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the division of labor between SFT and RL: SFT teaches the format (how to converse), RL teaches preferences (how to answer well), SFT first then RL.</li><li>Explain catastrophic forgetting: general capability drops after SFT because the training distribution narrows — mixing in general data (replay) can mitigate it.</li><li>Explain the risks of RL: over-optimizing preferences leads to reward hacking, KL penalties prevent drifting; monitor general and dialogue dual metrics before launch.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/">Term: SFT (supervised fine-tuning)</a></li><li><a href="https://learn.specul.com/en/term/RLHF%EF%BC%88%E4%BA%BA%E7%B1%BB%E5%8F%8D%E9%A6%88%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%EF%BC%89/">Term: RLHF (reinforcement learning from human feedback)</a></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E5%A5%BD%E5%AF%B9%E9%BD%90/">Term: Preference alignment</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/">Term: Three training stages</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">Training language models to follow instructions with human feedback</a><small>arXiv:2203.02155 · Paper</small></li><li><a href="https://arxiv.org/abs/1612.00796" rel="noopener">Overcoming catastrophic forgetting in neural networks</a><small>arXiv:1612.00796 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/data-recipe/"><span>← Previous lesson</span><b>数据配方：混合、合成与数据飞轮</b></a>
-<a class="next" href="/en/course/reproducing-a-result/"><span>Next lesson →</span><b>复现一个结果：从论文到代码到数字对上</b></a>
+<a href="/en/course/data-recipe/"><span>← Previous lesson</span><b>Data recipe: mixing, synthesis, and the data flywheel</b></a>
+<a class="next" href="/en/course/reproducing-a-result/"><span>Next lesson →</span><b>Reproducing a result: from paper to code to matching numbers</b></a>
 </div>
 </article>
 <aside class="rail">

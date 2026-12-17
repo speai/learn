@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Reading and building benchmarks: not being misled by…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/reading-and-building-benchmarks/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,99 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: saturation curve and comparison</h2></header>
 <div class="ch-body"><p>Now let us see the saturation curve and comparison table hands-on. We simulate: ① three reading questions (what/how/still new); ② benchmark saturation (a benchmark scoring 68.0→93.8 from 2020 to 2024, headroom 6.2 points weakening); ③ four building steps (real questions/grading criteria/layered design/regular updates); ④ a four-dimension leaderboard versus self-built comparison (coverage/authenticity/timeliness/cost). On the saturation module of the demo: the saturation curve must watch the slope change — 2020-2021 rose 10.5 points (the benchmark still discriminates), 2023-2024 only 3.7 points (discrimination decaying). Slope decay warns of saturation earlier than absolute scores. On the three-question module of the demo: three-question answers must be verifiable — general Q&amp;A measured must point to the specific benchmark name and question type. Verifiable three questions are effective three questions; off-the-cuff three questions are formality. On the building module of the demo: the outputs of the four building steps must be documented — the set documentation (questions/answers/grading/sources) is the evaluation asset; when people leave, documentation stays. Documentation is the insurance of evaluation assets.</p><p>Run the code and look at the results: three-question checklist, saturation curve (headroom 6.2 points), four building steps, four-dimension comparison table. The action for this segment: run the code once, then check the headroom of the benchmark you follow. On the comparison module of the demo: the conclusion of the four-dimension comparison is each manages a segment — leaderboards manage broad-coverage screening, self-built manages real decisions. Not either-or but division of labor. Another point: screening uses leaderboards (MMLU above 80 then domain leaderboards), final selection uses self-built (your 100-question scores) — a two-stage selection process.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === C5 评测基准怎么读怎么造 ===
-# 场景：不被榜单带偏——读榜三问与造榜四步
-
-# 1) 读榜三问：分数可信吗（模拟）
-print("=== 读榜三问 ===")
-questions = [
-    ("① 测的是什么", "榜单题目与我的任务像吗（领域/语言/长度）"),
-    ("② 怎么测的", "判分标准客观吗（精确匹配 vs 模型裁判）"),
-    ("③ 还新吗", "基准被pushed到满分了吗（评测饱和信号）"),
-]
-for q, desc in questions:
-    print(f"  {q}：{desc}")
-print("  要点：榜单分数 ≠ 你的实际效果——三问过完再信榜")
-
-# 2) 评测饱和演示（模拟）
-print("\n=== 评测饱和：分数天花板 ===")
-import numpy as np
-rng = np.random.default_rng(7)
-# 模拟：某基准逐年被pushed分
-years = [2020, 2021, 2022, 2023, 2024]
-scores = [68.0, 78.5, 85.2, 90.1, 93.8]  # 逐年上升接近满分
-for y, s in zip(years, scores):
-    bar = "#" * int(s / 5)
-    print(f"  {y}：{s:.1f} {bar}")
-headroom = 100 - scores[-1]
-print(f"  当前头部余量：{headroom:.1f} 分——余量小于 7 分基准区分度趋弱，要盯新基准")
-print("  要点：基准被pushed到接近满分就失去区分度——要看新基准")
-
-# 3) 造榜四步：自建评测集（模拟）
-print("\n=== 造榜四步 ===")
-steps = [
-    "① 题目来源：真实用户问题 + 边界情况（30-100 题起步）",
-    "② 判分依据：客观题精确匹配、主观题模型裁判 + 人抽检",
-    "③ 分层设计：简单/中等/困难三档（看结构不只看总分）",
-    "④ 定期更新：题目防泄露（模型可能背题）、每季度补充新题",
-]
-for s in steps:
-    print(f"  {s}")
-
-# 4) 榜单 vs 自建对比（模拟）
-print("\n=== 榜单 vs 自建 ===")
-compare = [
-    ("覆盖面", "榜单广（多任务）", "自建窄（你的任务）"),
-    ("真实性", "理想题目多", "真实分布（含脏数据）"),
-    ("时效性", "基准可能过时", "随业务更新"),
-    ("成本", "零成本用", "建题集要人力"),
-]
-for dim, leaderboard, selfbuilt in compare:
-    print(f"  [{dim}] 榜单：{leaderboard}｜自建：{selfbuilt}")
-print("  要点：榜单入门、自建决策——两个都要，各管一段")
-
-# 5) 读榜决策清单（模拟）
-print("\n=== 读榜决策清单 ===")
-checks = [
-    "① 三问过榜：测什么/怎么测/还新吗",
-    "② 饱和检查：头部余量 &lt; 7 分的基准降级参考",
-    "③ 自建补位：核心任务建 30-100 题自建集",
-    "④ 交叉验证：榜单 + 自建 + 试用三口径对照",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 读榜三问 ===
-  ① 测的是什么：榜单题目与我的任务像吗（领域/语言/长度）
-  ② 怎么测的：判分标准客观吗（精确匹配 vs 模型裁判）
-  ③ 还新吗：基准被pushed到满分了吗（评测饱和信号）
-  要点：榜单分数 ≠ 你的实际效果——三问过完再信榜
-
-=== 评测饱和：分数天花板 ===
-  2020：68.0 #############
-  2021：78.5 ###############
-  2022：85.2 #################
-  2023：90.1 ##################
-  2024：93.8 ##################
-  当前头部余量：6.2 分——余量小于 7 分基准区分度趋弱，要盯新基准
-  要点：基准被pushed到接近满分就失去区分度——要看新基准
-
-=== 造榜四步 ===
-  ① 题目来源：真实用户问题 + 边界情况（30-100 题起步）
-  ② 判分依据：客观题精确匹配、主观题模型裁判 + 人抽检
-  ③ 分层设计：简单/中等/困难三档（看结构不只看总分）
-  ④ 定期更新：题目防泄露（模型可能背题）、每季度补充新题
-
-=== 榜单 vs 自建 ===
-  [覆盖面] 榜单：榜单广（多任务）｜自建：自建窄（你的任务）
-  [真实性] 榜单：理想题目多｜自建：真实分布（含脏数据）
-  [时效性] 榜单：基准可能过时｜自建：随业务更新
-  [成本] 榜单：零成本用｜自建：建题集要人力
-  要点：榜单入门、自建决策——两个都要，各管一段
-
-=== 读榜决策清单 ===
-  ① 三问过榜：测什么/怎么测/还新吗
-  ② 饱和检查：头部余量 &lt; 7 分的基准降级参考
-  ③ 自建补位：核心任务建 30-100 题自建集
-  ④ 交叉验证：榜单 + 自建 + 试用三口径对照</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/reading-and-building-benchmarks/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: three-question checklist, saturation curve 68→93.8, four building steps, four-dimension comparison table</p><code>Hands-on demo: saturation curve, four-dimension comparison — data shows saturation</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -351,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Building self-built evaluation sets is too troublesome — leaderboards suffice.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not enough. Leaderboards cannot cover your specific tasks (domain/language/length) nor prevent saturation misleading. A self-built set starting with 30-100 questions has controllable cost but is the only reliable basis for decisions — core tasks must be self-built.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>读榜三问：测的是什么（任务匹配吗）、怎么测的（判分客观吗）、还新吗（饱和了吗）——任何一问不过，分数打折。</li><li>评测饱和：题目公开 → 针对性优化 → 分数涨 → 区分度消失；头部余量小的基准降级参考，盯新基准、信自建。</li><li>造榜四步：真实题目（30-100 题起步）、判分依据（三裁判）、分层设计（三档）、定期更新（防背题）——榜单入门、自建决策。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Read leaderboards: three questions (what is measured/how is it measured/is it still new) — leaderboard scores do not equal your actual effectiveness.</li><li>Know benchmark saturation: a benchmark pushed to near full marks loses discrimination — benchmarks with headroom below 7 points are downgraded to reference.</li><li>Build benchmark sets: four steps (real questions/grading criteria/layered design/regular updates) — leaderboards for introduction, self-built for decisions.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Evaluation limits</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%A5%B1%E5%92%8C/">Term: Benchmark saturation</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval set design</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2310.11812" rel="noopener">The Impact of Benchmark Saturation</a><small>arXiv · Paper</small></li><li><a href="https://crfm.stanford.edu/helm/" rel="noopener">HELM: Comprehensive Language Model Evaluation</a><small>Stanford CRFM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/lora-and-parameter-efficient-finetuning/"><span>← Previous lesson</span><b>LoRA 与参数高效微调：消费级卡也能微调</b></a>
-<a class="next" href="/en/course/tracking-the-frontier/"><span>Next lesson →</span><b>追前沿：发布与 benchmark 更新</b></a>
+<a href="/en/course/lora-and-parameter-efficient-finetuning/"><span>← Previous lesson</span><b>LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards</b></a>
+<a class="next" href="/en/course/tracking-the-frontier/"><span>Next lesson →</span><b>Tracking the frontier: releases and benchmark updates</b></a>
 </div>
 </article>
 <aside class="rail">

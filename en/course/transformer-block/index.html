@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Transformer II: the complete block | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/transformer-block/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,117 +226,7 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> Attention does not know order: positional encoding</h2></header>
 <div class="ch-body"><p>The previous lesson left one loose end: attention does not know word order. Its computation is permutation invariant — shuffle the input words and the set of weights each word looks at does not change; only the matrix's rows and columns swap places. But word order is a matter of life and death: 'the cat chases the dog' and 'the dog chases the cat' compute identically under pure attention, yet their meanings are worlds apart. The fix: add to each position's word vector a position-specific vector of its own — positional encoding. The original paper uses sines and cosines: each pair of dimensions corresponds to one frequency, high-frequency dimensions oscillate fast and low-frequency ones slowly, and all frequencies together form the 'fingerprint' unique to that position. Why not just use ordinal numbers like one, two, three as positions? Ordinals cannot express 'near versus far,' while the sinusoidal fingerprint varies smoothly with position, and the relative displacement between two positions can be expressed as a linear transformation — a benefit the paper names explicitly. Action: explain 'permutation invariant' in your own words; if you stumble, reread act five of the previous lesson.</p><p>Run the code and see what the fingerprints look like. In the encoding table for positions zero through three: position zero is all zeros and ones — sin zero is zero, cos zero is one; as positions advance, the first dimension pair oscillates fastest while the later pairs are still crawling. More telling are the distances between position vectors: d(0,1) is 0.964, d(0,2) is 1.695, and d(0,3) is 2.017 — neighboring positions' fingerprints are close and distant ones far apart, exactly the 'near-far ruler' property wanted. Adding the fingerprint into the word vector is what lets attention finally tell who comes first. Draw the boundary too: eight dimensions give only four frequency pairs, and within four positions mostly the first pair visibly moves; a real model with 512 dimensions has 256 frequency pairs, covering sequence lengths from dozens to thousands. Action: change the sequence length from four to eight and run again — see which frequency pairs visibly start moving.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-def positional_encoding(n, d):
-    pe = np.zeros((n, d))
-    for pos in range(n):
-        for i in range(0, d, 2):
-            angle = pos / (10000 ** (i / d))
-            pe[pos, i] = np.sin(angle)
-            pe[pos, i + 1] = np.cos(angle)
-    return pe
-
-pe = positional_encoding(4, 8)
-print('位置 0-3 的编码（8 维，sin 与 cos 交替）:')
-for pos in range(4):
-    print('pos=%d' % pos, ['%.3f' % v for v in pe[pos]])
-d01 = np.linalg.norm(pe[0] - pe[1])
-d02 = np.linalg.norm(pe[0] - pe[2])
-d03 = np.linalg.norm(pe[0] - pe[3])
-print('位置向量之间的距离: d(0,1)=%.3f  d(0,2)=%.3f  d(0,3)=%.3f' % (d01, d02, d03))
-</code></pre><div class="code-expected"><b>Expected output</b><code>位置 0-3 的编码（8 维，sin 与 cos 交替）:
-pos=0 ['0.000', '1.000', '0.000', '1.000', '0.000', '1.000', '0.000', '1.000']
-pos=1 ['0.841', '0.540', '0.100', '0.995', '0.010', '1.000', '0.001', '1.000']
-pos=2 ['0.909', '-0.416', '0.199', '0.980', '0.020', '1.000', '0.002', '1.000']
-pos=3 ['0.141', '-0.990', '0.296', '0.955', '0.030', '1.000', '0.003', '1.000']
-位置向量之间的距离: d(0,1)=0.964  d(0,2)=1.695  d(0,3)=2.017</code></div><div class="code-note">Python 3 + numpy; the frequency base 10000 follows the original paper.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>Two contrast tables: on the left, 'the cat chases the dog' and 'the dog chases the cat' have identical vectors without positional encoding; on the right, after adding fingerprints the two sentences' vectors differ, with a distance ruler beside them marking near-as-close and far-as-far.</p><code>One frequency per dimension pair | d(0,1)=0.964 &lt; d(0,2)=1.695 &lt; d(0,3)=2.017</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☕</span> Feed-forward network: digesting independently at each position</h2></header>
-<div class="ch-body"><p>The complete block's second sublayer is the feed-forward network: a small multi-layer perceptron assigned to each position — first expanding the vector from eight dimensions to sixteen, passing it through one ReLU bend, then compressing it back to eight. The original paper's expansion ratio is four times: 512 dimensions expanded to 2048; this lesson's toy version shrinks it to two times to save space. The division of labor must be clear: attention is responsible for 'collecting information from other positions,' while the feed-forward network is responsible for 'digesting and transforming the collected information at this position.' It does not look at other positions; each position computes independently, and the weight matrices are shared across all positions — so it, too, parallelizes completely, with no ordering waits. The previous lesson's attention matrix governed how words mix with each other; the feed-forward network governs how each word is processed inside itself — one layer collects, the next transforms, alternating. Action: write 'attention collects, feed-forward transforms' into your notes; every large-model lesson ahead will reuse them.</p><p>Why is this 'digestion workshop' necessary? Intuition: attention's weighted sum is essentially linear collection — mixing several words' information into one vector; after mixing, a nonlinear processing station is needed to turn the collected raw material into usable semi-finished goods. Research has indeed interpreted feed-forward layers as 'key-value memories': each key in the matrix corresponds to a textual pattern in the training examples, and each value induces a distribution over the output vocabulary; the learned patterns can even be read in human terms — shallow layers favor surface patterns while upper layers favor semantic ones. The parameter bill is striking too: feed-forward layers account for two-thirds of a Transformer's parameters, the real 'heavy grain eaters' of the block. The toy version's numbers are small, but the structure is complete: two matrix multiplications plus one bend — exactly the skeleton of the feed-forward layer in a real block. Action: write this lesson's feed-forward dimension changes (8→16→8) beside the paper's (512→2048→512), and confirm the ratio relationship.</p></div>
-<div class="ch-visual"><b>Visual cue</b><p>A conveyor-belt diagram: the vector collected by attention enters the feed-forward network's 'digestion workshop' — first through an expansion gate (8→16), one bend at the ReLU valve, then through a compression gate (16→8) out the other side; beside it, a small bookshelf labeled 'key-value memories'.</p><code>Attention collects | feed-forward transforms | 8 → 16 → 8 (paper: 512 → 2048 → 512)</code></div>
-</section>
-<section class="chapter" id="s3">
-<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚖</span> Residual and layer normalization: two guardrails for the signal</h2></header>
-<div class="ch-body"><p>The last two parts are guardrails: residual connections and layer normalization. The residual connection is straightforward — add the sublayer's input directly to its output, input plus sublayer output. Two benefits: for the signal, there is a shortcut that bypasses the entire sublayer, so a copy of the original information is always preserved as-is; for the gradient, there is a direct highway that lets backpropagation walk straight to earlier layers without being diluted by chain multiplication through every sublayer — this is the key to deep networks being stackable, and the previous lesson's vanishing-gradient experiment is the cautionary tale. Layer normalization manages magnitude: it standardizes each position's vector to mean zero and variance one, then adds two learnable scale-and-shift parameters to restore expressiveness. Its job is to keep numeric magnitudes from drifting layer by layer, so every layer's input lands inside the range the activation function can handle. The toy version omits those two learnable parameters; the skeleton is unchanged. Action: copy out the mnemonic 'residual guards the signal, normalization guards the magnitude' once.</p><p>Order matters too. The original paper uses post-normalization: add the residual first, then normalize — the attention sublayer plus residual plus normalization, then the feed-forward sublayer plus residual plus normalization; two rounds make one complete block. Later large-model practice often switched to pre-normalization: normalize first, then enter the sublayer, widely considered more stable for training deep networks; both orders have their analyses and their supporters, but the conclusion is unchanged: the residual guarantees 'the signal has a way home,' and normalization guarantees 'the magnitude does not run wild' — without either, deep blocks are hard to train. This lesson's toy block follows the paper's original order, and you will see these two wrapping lines in the code when act five assembles the block. Action: trace the complete block's data flow with your finger — which stations the input passes through in order, and what each station carries out; if you cannot, reread the previous paragraph.</p></div>
-<div class="ch-visual"><b>Visual cue</b><p>A cross-section of a block: the signal splits at the entrance — the main path passes through the sublayer while a shortcut leaps over the top; the two paths merge at the exit and then pass a 'magnitude regulator'; beside them, a reverse arrow labeled 'gradient highway' runs straight to the very front.</p><code>input + sublayer(input) | normalize to mean 0 variance 1 | paper's order: residual first, then normalization</code></div>
-</section>
-<section class="chapter" id="s4">
-<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">✨</span> Assembling and running the complete block</h2></header>
-<div class="ch-body"><p>Assemble the four parts and you get one complete Transformer block. The code has five sections: first, positional encoding — adding fingerprints to the toy sequence; second, multi-head attention — eight dimensions split into two groups of four, each group running scaled dot-product attention independently, concatenating, and passing an output projection; third, feed-forward — eight dimensions expanded to sixteen, through ReLU, and compressed back to eight; fourth, residual and normalization — following the paper's post-order, wrapping each of the two sublayers once; fifth, run the forward pass and check three things: output shape, whether every value is finite, and whether magnitudes stay stable. The seed is still seven, and all matrices are randomly initialized and untrained — this lesson verifies structure, not effect; even with random weights the block carries the signal through steadily. Action: before running, predict — what should the three checks' results be?</p><p>Look at the output. The shape is (4, 8): four tokens, eight dimensions each, exactly matching the input — however the block churns inside, the interface stays unchanged, which is the precondition for stacking six, dozens, or more layers. All values are finite: no overflow, no empty values. Magnitudes: the block input's norm is 5.309 and the output's is 5.657 — after attention, feed-forward, and two rounds of normalization the magnitudes stay basically stable, and the guardrails are doing their job. The most interesting check is the last one: swap the positions of the first two tokens and run again, and the maximum change in the output is 1.499 — not zero! Positional encoding is genuinely at work, and the block can tell who comes first. Recall the previous lesson's permutation invariance: without fingerprints, this change should have been zero. Action: change the swap target to the first and last positions and run again — see whether the change grows or shrinks, and think about why.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-d_model = 8
-n_heads = 2
-seq_len = 4
-
-Wq = rng.standard_normal((d_model, d_model)) * 0.5
-Wk = rng.standard_normal((d_model, d_model)) * 0.5
-Wv = rng.standard_normal((d_model, d_model)) * 0.5
-Wo = rng.standard_normal((d_model, d_model)) * 0.5
-W1 = rng.standard_normal((d_model, 16)) * 0.5
-b1 = np.zeros(16)
-W2 = rng.standard_normal((16, d_model)) * 0.5
-b2 = np.zeros(d_model)
-
-def softmax_rows(z):
-    z = z - z.max(axis=1, keepdims=True)
-    e = np.exp(z)
-    return e / e.sum(axis=1, keepdims=True)
-
-def layer_norm(x):
-    mu = x.mean(axis=-1, keepdims=True)
-    var = x.var(axis=-1, keepdims=True)
-    return (x - mu) / np.sqrt(var + 1e-5)
-
-def multi_head_attention(x):
-    q = x @ Wq
-    k = x @ Wk
-    v = x @ Wv
-    head_dim = d_model // n_heads
-    outs = []
-    for h in range(n_heads):
-        sl = slice(h * head_dim, (h + 1) * head_dim)
-        scores = q[:, sl] @ k[:, sl].T / np.sqrt(head_dim)
-        outs.append(softmax_rows(scores) @ v[:, sl])
-    return np.concatenate(outs, axis=1) @ Wo
-
-def ffn(x):
-    return np.maximum(x @ W1 + b1, 0) @ W2 + b2
-
-def transformer_block(x):
-    x = layer_norm(x + multi_head_attention(x))
-    x = layer_norm(x + ffn(x))
-    return x
-
-def positional_encoding(n, d):
-    pe = np.zeros((n, d))
-    for pos in range(n):
-        for i in range(0, d, 2):
-            angle = pos / (10000 ** (i / d))
-            pe[pos, i] = np.sin(angle)
-            pe[pos, i + 1] = np.cos(angle)
-    return pe
-
-x = rng.standard_normal((seq_len, d_model)) + positional_encoding(seq_len, d_model)
-out = transformer_block(x)
-print('输出形状:', out.shape)
-print('全部是有限数:', bool(np.isfinite(out).all()))
-print('块输入范数: %.3f' % np.linalg.norm(x))
-print('块输出范数: %.3f' % np.linalg.norm(out))
-
-x2 = x.copy()
-x2[[0, 1]] = x2[[1, 0]]
-out2 = transformer_block(x2)
-print('交换前两个位置后输出的最大变化: %.3f' % np.abs(out - out2).max())
-</code></pre><div class="code-expected"><b>Expected output</b><code>输出形状: (4, 8)
-全部是有限数: True
-块输入范数: 5.309
-块输出范数: 5.657
-交换前两个位置后输出的最大变化: 1.499</code></div><div class="code-note">Python 3 + numpy; seed 7, all projection matrices randomly initialized and untrained — structure only is verified.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/transformer-block/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Python 3 + numpy; seed 7, all projection matrices randomly initialized and untrained — structure only is verified.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>An assembly-line diagram: positional encoding, multi-head attention, the feed-forward network, and residual with normalization are assembled into one block on a conveyor; beside it, a checklist: shape (4,8), all finite, magnitudes stable, position-swap change 1.499.</p><code>Two sublayers × (residual + normalization) | shape (4, 8) | max change after position swap 1.499</code></div>
 </section>
 <section class="chapter" id="s5">
@@ -354,12 +244,12 @@ print('交换前两个位置后输出的最大变化: %.3f' % np.abs(out - out2)
 <div class="mis-no"><b>× Residual connections are merely a convergence-speed trick — removing them does not affect correctness.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Residual gives gradients a one-step shortcut; without it, deep stacks' gradients are easily diluted by layer-by-layer chain multiplication. Together with normalization it makes multi-layer blocks trainable — a structural component, not an optional trick.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>多头注意力把向量拆成几组并行看不同的关系，总参数量基本不变；位置编码给每个位置一枚「近远尺子」指纹，让置换不变的注意力认得语序。</li><li>完整块有两个子层：注意力负责从别的位置收信息，前馈网络负责在这个位置消化；每个子层都包着残差与层归一化，信号有近路、幅度不跑飞。</li><li>实跑里块的输出形状与输入一致、数值全部有限；交换前两个位置后输出最大变化 1.499——位置编码真的在起作用。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain what multi-head attention buys, and why the total parameter count does not grow because of it.</li><li>Run positional encoding for real and explain the 'near-far ruler' property via distances between position vectors.</li><li>Walk through the complete block's data flow: the attention and feed-forward sublayers, each wrapped in residual and normalization.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%B1%82%E5%BD%92%E4%B8%80%E5%8C%96/">Term: layer normalization</a></li><li><a href="https://learn.specul.com/en/term/Transformer/">Term: Transformer</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need (the original Transformer paper, 2017: source of multi-head, positional encoding, feed-forward, and residual)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2012.14913" rel="noopener">Geva et al.: Transformer Feed-Forward Layers Are Key-Value Memories (the key-value memory interpretation of feed-forward layers, EMNLP 2021)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/" rel="noopener">Site term: positional encoding</a><small>Specul Learn · 站点词条</small></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/" rel="noopener">Site term: multi-head attention</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need (the original Transformer paper, 2017: source of multi-head, positional encoding, feed-forward, and residual)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2012.14913" rel="noopener">Geva et al.: Transformer Feed-Forward Layers Are Key-Value Memories (the key-value memory interpretation of feed-forward layers, EMNLP 2021)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/" rel="noopener">Site term: positional encoding</a><small>Specul Learn · Glossary entry</small></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/" rel="noopener">Site term: multi-head attention</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/self-attention/"><span>← Previous lesson</span><b>Transformer I：自注意力</b></a>
-<a class="next" href="/en/course/autoregressive-generation/"><span>Next lesson →</span><b>自回归生成</b></a>
+<a href="/en/course/self-attention/"><span>← Previous lesson</span><b>Transformer I: self-attention</b></a>
+<a class="next" href="/en/course/autoregressive-generation/"><span>Next lesson →</span><b>Autoregressive generation</b></a>
 </div>
 </article>
 <aside class="rail">

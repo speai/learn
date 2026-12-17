@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Education scenarios: lesson preparation, question…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/education-scenarios/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,84 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: three-scenario demo</h2></header>
 <div class="ch-body"><p>Now let us see the three-scenario demo hands-on. We simulate: lesson preparation (quadratic function lesson plan generation: goals/key points/difficulties/segments), question generation (same knowledge point three levels: basic find vertex/improvement find vertex and axis/challenge find expression), tutoring (three student levels: weak foundation more examples/medium formulas + examples/top derivations + challenges). On the demo: the three scenarios have different AI participation levels — lesson framework 80% AI (class situation 20% human adjust), question generation 70% AI (answers 30% human verify), tutoring 60% AI (anti-cheating 40% human do). Participation is set by risk: the higher the risk, the higher the human participation. On the demo: the three difficulty levels increase (basic 1 step/improvement 2 steps/challenge 3 steps) — the essence of layering is step-count layering. Real layering also has knowledge-point combination layering (single knowledge point/multi-knowledge-point combination); steps and combinations are two dimensions.</p><p>Run the code and look at the results: lesson preparation generates a 124-character lesson plan framework; question generation three difficulty levels (basic/improvement/challenge); tutoring three strategies (weak foundation/medium/top). What teachers must do: adjust the lesson plan by class situation, verify question answers (AI fabricates wrong), anti-cheating design (students can use AI to copy answers). The action for this segment: run the code once, then walk the subject you teach through the three scenarios. This echoes the L5-19 release tracking: the three scenarios are like the 48-hour process — lesson preparation is information gathering (framework preparation), question generation is quick trial (layered testing), tutoring is self-built evaluation (personalized adaptation). The process ideas are connected. Cross-reference with the L5-12 training stability: question generation must be stable — same knowledge point same difficulty, multiple generations should give consistent answers. Drifting-answer question generation is unreliable (like unstable training models). Stable generation relies on fixed templates and verification.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === A4 教育场景：备课/出题/个性化辅导 ===
-
-# 场景：老师怎么用 AI——备课、出题、个性化辅导
-
-# 1) 备课：教案生成
-print("=== 备课：教案生成 ===")
-topic = "二次函数图像性质"
-lesson_plan = f"""# {topic} 教案
-教学目标：理解二次函数图像开口方向、对称轴、顶点
-重点：a 的正负决定开口方向
-难点：顶点坐标公式推导
-课时：1 课时（45 min）
-环节：导入（5min）→ 讲解（15min）→ 练习（20min）→ 小结（5min）"""
-print(f"  课题：{topic}")
-print(f"  教案生成：{len(lesson_plan)} 字符")
-print(f"  要点：AI 生成教案框架，老师按班情调整")
-
-# 2) 出题：分层题目
-print("\n=== 出题：分层题目 ===")
-# 玩具：同一知识点出三种难度
-knowledge = "二次函数顶点坐标"
-levels = [
-    ("基础", "求 y = x² - 4x + 3 的顶点坐标"),
-    ("提高", "求 y = 2x² - 8x + 5 的顶点坐标与对称轴"),
-    ("挑战", "已知顶点 (2, -3) 且过点 (0, 1)，求二次函数解析式"),
-]
-for level, q in levels:
-    print(f"  [{level}] {q}")
-print("  要点：AI 按知识点分层出题，老师选题组卷")
-
-# 3) 个性化辅导：按学生水平调整讲解
-print("\n=== 个性化辅导：按学生水平调整 ===")
-student_levels = [
-    ("基础薄弱", "多用具体例子、少用公式、一步步带"),
-    ("中等水平", "公式 + 例题结合、适当拓展"),
-    ("拔尖水平", "直接讲公式推导、做挑战题"),
-]
-for level, strategy in student_levels:
-    print(f"  [{level}] 讲解策略：{strategy}")
-print("  要点：AI 按学生水平调整讲解深度，老师把关")
-
-# 教育场景决策清单
-print("\n=== 教育场景决策清单 ===")
-checks = [
-    "备课要快？——AI 生成教案框架",
-    "出题要分层？——AI 按知识点分层",
-    "辅导要个性化？——AI 按水平调整讲解",
-    "题目答案对吗？——老师必须核对（AI 会出错）",
-    "学生能用 AI 抄答案吗？——防作弊设计",
-]
-for c in checks:
-    print(f"  - {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 备课：教案生成 ===
-  课题：二次函数图像性质
-  教案生成：124 字符
-  要点：AI 生成教案框架，老师按班情调整
-
-=== 出题：分层题目 ===
-  [基础] 求 y = x² - 4x + 3 的顶点坐标
-  [提高] 求 y = 2x² - 8x + 5 的顶点坐标与对称轴
-  [挑战] 已知顶点 (2, -3) 且过点 (0, 1)，求二次函数解析式
-  要点：AI 按知识点分层出题，老师选题组卷
-
-=== 个性化辅导：按学生水平调整 ===
-  [基础薄弱] 讲解策略：多用具体例子、少用公式、一步步带
-  [中等水平] 讲解策略：公式 + 例题结合、适当拓展
-  [拔尖水平] 讲解策略：直接讲公式推导、做挑战题
-  要点：AI 按学生水平调整讲解深度，老师把关
-
-=== 教育场景决策清单 ===
-  - 备课要快？——AI 生成教案框架
-  - 出题要分层？——AI 按知识点分层
-  - 辅导要个性化？——AI 按水平调整讲解
-  - 题目答案对吗？——老师必须核对（AI 会出错）
-  - 学生能用 AI 抄答案吗？——防作弊设计</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/education-scenarios/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: quadratic function lesson plan generation, three difficulty levels of questions, three student level explanation strategies</p><code>Three-scenario demo: lesson framework, layered question generation, personalized tutoring — AI improves efficiency, teachers oversee</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -336,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Students using AI to study is cheating — it should be banned.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not entirely. Students using AI for Q&amp;A is a learning tool (should learn to use), using AI to copy answers for submission is cheating (should be prevented). The difference is in usage: AI guidance for learning, independent completion for submission. Anti-cheating design distinguishes the two.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>备课：AI 生成教案框架（目标/重点/难点/环节）、老师按班情调整——框架与班情分工。</li><li>出题：AI 按知识点分层出题（基础/提高/挑战）、老师选题组卷——但题目答案老师必须逐题核对。</li><li>辅导：AI 按学生水平调整讲解深度——但防作弊设计（过程考核/口头答辩/原创题）老师要做。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use AI for lesson preparation: lesson plan framework AI generates, teachers adjust by class situation — division of framework and class situation.</li><li>Use AI for question generation: layered questions by knowledge point (basic/improvement/challenge), teachers select and compose papers — but teachers must verify question answers.</li><li>Use AI for tutoring: adjust explanation depth by student level — but anti-cheating design (students can use AI to copy answers) must be done by teachers.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/">Term: Prompt</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/">Term: Temperature</a></li><li><a href="https://learn.specul.com/en/term/%E6%80%9D%E7%BB%B4%E9%93%BE/">Term: Chain of thought</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.khanacademy.org/khan-labs" rel="noopener">Khanmigo (AI education assistant reference)</a><small>Khan Academy · Official docs</small></li><li><a href="https://arxiv.org/abs/2306.17147" rel="noopener">Could an Artificial Intelligence Tutor Enhance Learning?</a><small>arXiv:2306.17147 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/research-and-reading/"><span>← Previous lesson</span><b>研究与阅读：摘要、综述与资料整理</b></a>
-<a class="next" href="/en/course/image-and-design/"><span>Next lesson →</span><b>图像与设计：文生图与编辑</b></a>
+<a href="/en/course/research-and-reading/"><span>← Previous lesson</span><b>Research and reading: summarization, review, and material organization</b></a>
+<a class="next" href="/en/course/image-and-design/"><span>Next lesson →</span><b>Images and design: text-to-image generation and editing</b></a>
 </div>
 </article>
 <aside class="rail">

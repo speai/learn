@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Information theory: entropy and cross-entropy — the ledger…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/entropy-and-cross-entropy/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,43 +226,7 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✍</span> Hands-on: computing the entropy of a Chinese sentence</h2></header>
 <div class="ch-body"><p>Now for the real calculation: the entropy of a single Chinese sentence. The corpus reuses that toy text from the probability lessons — fourteen characters with eleven distinct ones. The method is the plainest unigram approximation: count each character's occurrences, divide by the total to get frequencies, treat frequencies as probabilities, and plug them into the entropy formula. The code computes: entropy about 3.379 bits per character, with the uniform-distribution ceiling at log2(11) ≈ 3.459 bits — practically touching the roof. Why? Because in this toy corpus the character frequencies are all alike (eight of the eleven characters occur exactly once), so the distribution is near-uniform and the uncertainty is near its maximum — nicely confirming the first section's conclusion: the more uniform the distribution, the higher the entropy. Real Chinese is far from this 'uniform': frequent characters dominate and neighbors are predictable, so real unigram entropy sits well below the uniform ceiling — text carries redundancy, and that redundancy is exactly what a model has to learn. Action: run the code, change the corpus to the extreme case of repeating a single character, and see what the entropy becomes.</p><p>To read this result, hold two points firmly. First, 3.379 bits per character means: if you were to 'encode' each character of this sentence — say, by guessing with yes-or-no questions — you would need on average about 3.4 questions per character to pin it down. That is the price of uncertainty. Second, this number sits almost at the 3.459 ceiling, showing the toy corpus is 'nearly unpredictable': eleven characters take turns appearing, and guessing right is pure luck. Contrast: real Chinese text has far lower entropy — its character-frequency distribution is deeply skewed, with the most frequent function words appearing extremely often, and the context often predicts what comes next — text carries massive redundancy. This also explains why language models are worth existing: what they learn is precisely this 'skew' of real language, pressing down the uncertainty at every position. Action: think — if every character in the corpus occurred exactly once, what would the entropy equal?</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 算一句中文的熵（单字近似）
-from collections import Counter
-from math import log2
-
-corpus = "小猫坐在垫子上小狗睡在木头上"
-counts = Counter(corpus)
-total = len(corpus)
-
-H = 0.0
-for ch, c in counts.items():
-    p = c / total
-    H -= p * log2(p)
-
-print(f"语料长度 {total}，不同字 {len(counts)} 个")
-print(f"熵 = {H:.3f} 比特/字")
-print(f"均匀分布上限 = {log2(len(counts)):.3f} 比特")</code></pre><div class="code-expected"><b>Expected output</b><code>语料长度 14，不同字 11 个
-熵 = 3.379 比特/字
-均匀分布上限 = 3.459 比特</code></div><div class="code-note">Verified locally on Python 3.14; the corpus is the same toy text as in lesson L2-13; the unigram approximation ignores context, so the result serves for teaching demonstration only.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A character-frequency bar chart: eleven bars of nearly equal height (scale topping near 3.4 bits) with a dashed ceiling line at 3.459; in a desk corner, a smaller comparison chart of real Chinese frequencies — a few tall bars plus a long tail — sits with its entropy gauge visibly lower.</p><code>Entropy of fourteen characters ≈ 3.379 bits/char | Uniform ceiling log2(11) ≈ 3.459 | The more uniform, the closer to the ceiling</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Cross-entropy: how many extra bits does the wrong map cost</h2></header>
-<div class="ch-body"><p>What entropy measures is 'how hard the real world itself is to guess.' Cross-entropy measures a different bill: 'if you used the wrong map to find your way, how many extra bits would you pay.' Set up a minimal scenario: the next character has only four candidates, and the true character frequencies are p = [0.4, 0.3, 0.2, 0.1] (simulated data). Two models exist: the bad one splits 0.25 equally among all four candidates, while the good one assigns [0.5, 0.3, 0.15, 0.05], closer to the truth. The average cost of 'encoding' the character that actually occurred under each model's distribution is the cross-entropy H(p, q) = −Σ p·log₂q. The results: true entropy 1.846 bits; the bad model's cross-entropy 2.000 bits; the good model's 1.901 bits. The bad model spends 0.1 extra bits per character, and cross-entropy is never below entropy — that extra 0.154 bits is exactly the KL divergence, the cost of 'the map diverging from the true terrain.'</p><p>Take the bill apart in three layers. Layer one: the cost of a single character is −log₂q. If the model gives the true character a probability of 0.5, the cost is one bit; if it gives 0.05, the cost is 4.3 bits — the smaller the probability, the more surprising a correct guess, and the pricier the bill. Layer two: the average cost is cross-entropy, obtained by multiplying each character's probability by its true frequency and summing. Layer three: the gap between cross-entropy and entropy is the KL divergence. The closer the map matches the true terrain, the smaller the KL and the closer cross-entropy comes to entropy; a completely wrong map means a huge KL, and the bits paid per character far exceed what is necessary. What model training does is the work of layer three: the true distribution p cannot be changed — only q can be adjusted again and again to drive the KL toward zero. Note one directional detail: KL divergence is asymmetric — p against q and q against p are two different numbers; in practice the direction with 'the true one in front' is the one used. Action: hand-compute the bad model's cross-entropy — with all four candidates at 0.25, what does the formula simplify to?</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 真分布 vs 模型分布：坏模型每个字多花多少比特
-import numpy as np
-
-p = np.array([0.4, 0.3, 0.2, 0.1])           # 真实的字频（模拟数据）
-q_bad = np.full(4, 0.25)                      # 坏模型：四个候选一律平分
-q_good = np.array([0.5, 0.3, 0.15, 0.05])     # 好模型：贴近真实分布
-
-H_p = -float(np.sum(p * np.log2(p)))
-for name, q in [("均匀模型", q_bad), ("好模型", q_good)]:
-    H_pq = -float(np.sum(p * np.log2(q)))
-    print(f"{name}: 交叉熵 {H_pq:.3f} 比特, KL 散度 {H_pq - H_p:.3f}, 困惑度 {2 ** H_pq:.2f}")
-print(f"真实熵 {H_p:.3f} 比特")</code></pre><div class="code-expected"><b>Expected output</b><code>均匀模型: 交叉熵 2.000 比特, KL 散度 0.154, 困惑度 4.00
-好模型: 交叉熵 1.901 比特, KL 散度 0.054, 困惑度 3.73
-真实熵 1.846 比特</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; p is a simulated character frequency, not real statistics; only four candidates are used, purely to make the bill's structure clear.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/entropy-and-cross-entropy/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; p is a simulated character frequency, not real statistics; only four candidates are used, purely to make the bill's structure clear.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Two maps side by side seen from above: on the left, a distorted map where the delivery truck takes detours and its fuel gauge drops fast (bad model, 2.000 bits); on the right, a map nearly matching the terrain where the truck drives straight (good model, 1.901 bits); at the bottom, a small ruler marks the 0.154-bit fuel difference, labeled 'KL divergence.'</p><code>H(p,q) = −Σ p·log₂q | Cross-entropy = entropy + KL divergence | Bad 2.000 &gt; good 1.901 &gt; true entropy 1.846</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -290,12 +254,12 @@ print(f"真实熵 {H_p:.3f} 比特")</code></pre><div class="code-expected"><b>E
 <div class="mis-no"><b>× The lower a model's output entropy, the better — low entropy means accurate predictions.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Training aims to minimize cross-entropy, not to push output entropy to zero. Output entropy that is too low means the model almost always produces the same result — diversity is gone, and it forces guesses where hesitation is due; generation tasks need a balance between 'accuracy' and 'diversity,' which is what sampling parameters are for.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>熵 = −Σ p·log₂p，量不确定性：分布越均匀熵越大；单位是比特，等于压缩后平均每个事件的编码长度。</li><li>交叉熵 = 熵 + KL 散度，量「用模型分布编码真实世界」的平均代价，永远不小于熵；语言模型的训练损失就是给真实字所配概率的负对数平均。</li><li>困惑度是交叉熵取 2 的幂，直觉是「平均在几个候选里犹豫」；只能在同词表、同评测集、同口径下互相比。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use the entropy formula to say how uncertain a die roll or a Chinese sentence is.</li><li>Compute the unigram entropy of a Chinese sentence by hand and explain its relation to the uniform-distribution ceiling.</li><li>Explain the relation among entropy, cross-entropy, and KL divergence, and why cross-entropy is a language model's loss.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/">Term: Logits and probability distributions</a></li><li><a href="https://learn.specul.com/en/guide/%E6%B8%A9%E5%BA%A6%E8%B0%83%E9%AB%98%E4%BC%9A%E6%9B%B4%E8%81%AA%E6%98%8E/">Guide: Does raising temperature make it smarter</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 3: probability and information theory (entropy, cross-entropy, KL divergence)</a><small>Goodfellow, Bengio &amp; Courville（MIT Press，开放获取） · 教科书级共识</small></li><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 6: probability and distributions</a><small>Deisenroth, Faisal &amp; Ong（剑桥大学出版社，开放获取） · 教科书级共识</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/" rel="noopener">Site term: Cross-entropy</a><small>Specul Learn · 站点词条</small></li><li><a href="https://learn.specul.com/en/term/%E5%9B%B0%E6%83%91%E5%BA%A6/" rel="noopener">Site term: Perplexity</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 3: probability and information theory (entropy, cross-entropy, KL divergence)</a><small>Goodfellow, Bengio &amp; Courville (MIT Press, open access) · Textbook consensus</small></li><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 6: probability and distributions</a><small>Deisenroth, Faisal &amp; Ong (Cambridge University Press, open access) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/" rel="noopener">Site term: Cross-entropy</a><small>Specul Learn · Glossary entry</small></li><li><a href="https://learn.specul.com/en/term/%E5%9B%B0%E6%83%91%E5%BA%A6/" rel="noopener">Site term: Perplexity</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/gradient-descent/"><span>← Previous lesson</span><b>优化：梯度下降——模型怎么沿损失下山</b></a>
-<a class="next" href="/en/course/low-rank-and-eigenvalues/"><span>Next lesson →</span><b>低秩与特征值：矩阵里藏了多少信息</b></a>
+<a href="/en/course/gradient-descent/"><span>← Previous lesson</span><b>Optimization: gradient descent — how a model walks down the loss hill</b></a>
+<a class="next" href="/en/course/low-rank-and-eigenvalues/"><span>Next lesson →</span><b>Low rank and eigenvalues: how much information hides inside a matrix</b></a>
 </div>
 </article>
 <aside class="rail">

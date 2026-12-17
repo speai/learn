@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Speculative decoding and batching: intuition for…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/speculative-decoding-and-batching/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,50 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: compute the speculative-decoding speedup</h2></header>
 <div class="ch-body"><p>Now let's compute the speculative-decoding speedup hands-on. We set the small model's guessing hit rate to 0.6 (each position independent), and compute how many tokens the large model can produce on average per forward pass when the small model guesses 1/2/3/4/6 words. The more guessed, the higher the average output — but with diminishing marginal returns; guessing 6 words only slightly more than guessing 4. The hit rate of 0.6 in this demo is a teaching assumption. In real scenarios the hit rate varies greatly: code generation may be very high (fixed patterns), open dialogue may be very low (high randomness). So the benefit of speculative decoding must be evaluated per task — do not copy others' speedup ratios. This demo can also be extended: if the hit rate is raised from 0.6 to 0.8, the output of guessing 4 words will rise from 2.31 to about 2.9 — every bit of hit-rate improvement brings obvious returns. So "improving the quality of the small model" is the most effective optimization direction for speculative decoding.</p><p>Run the code and look at the results: guessing 1 word averages 1.60 tokens/forward, guessing 2 words 1.96, guessing 3 words 2.18, guessing 4 words 2.31, guessing 6 words 2.43. Note two rules: first, at a hit rate of 0.6, guessing 4 words is close to the ceiling; second, the more guessed, the more work the small model does, with diminishing returns. So in practice guessing 3-5 words is a common configuration. One more detail to add: the "average output" formula in the demo is 1 + p + p² + … + pᵏ, where p is the hit rate. The intuition of this formula is: the i-th position is accepted if and only if the previous i-1 are all accepted, with probability p to the i-th power. Understand this formula and you understand the math of speculative decoding.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># L4-14 投机解码与批处理：吞吐优化直觉
-# 口径 1：投机解码——小模型猜词，大模型验证，赌对了就省一次大模型前向
-# 口径 2：连续批处理——不同时刻到达的请求拼在一起算，而不是排队
-
-import numpy as np
-
-rng = np.random.default_rng(7)
-
-# --- 投机解码玩具 ---
-# 大模型每步生成 1 个 token；小模型能猜 4 个
-# 假设小模型猜测命中率 p=0.6（每个位置独立）
-p_hit = 0.6
-# 赌对 k 个词的概率：连续 k 个都命中
-# 大模型验证一次能接受前缀命中的部分
-def expected_tokens_per_big_forward(p, k):
-    # 大模型每做一次前向，平均产出 token 数 = 1 + 期望接受数
-    # 期望接受数 = sum_{i=1..k} p^i（第 i 个位置被接受的条件是前 i-1 个都被接受）
-    accept = sum(p ** i for i in range(1, k + 1))
-    return 1 + accept
-
-print("=== 投机解码：大模型每次前向平均产出 token ===")
-for k in (1, 2, 3, 4, 6):
-    e = expected_tokens_per_big_forward(p_hit, k)
-    print(f"小模型猜 {k} 词 (p={p_hit}): 平均产出 {e:.2f} token/前向")
-
-# --- 连续批处理玩具 ---
-# 排队制：每个请求独占一次批，处理完才下一个
-# 连续批处理：请求随到随拼，生成完一个就换下一个进来
-# 简化：10 个请求，每个生成 5 步；排队制总时长 vs 连续批处理总时长
-n_req, steps = 10, 5
-# 排队制：每个请求串行跑完
-queue_time = n_req * steps
-# 连续批处理：理想情况下所有请求同时跑，总时长 = steps（拼满时）
-cont_time = steps
-print(f"\n=== 连续批处理：{n_req} 个请求各 {steps} 步 ===")
-print(f"排队制总时长: {queue_time} 步 | 连续批处理总时长: {cont_time} 步 | 加速 {queue_time / cont_time:.0f} 倍（理想拼满）")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 投机解码：大模型每次前向平均产出 token ===
-小模型猜 1 词 (p=0.6): 平均产出 1.60 token/前向
-小模型猜 2 词 (p=0.6): 平均产出 1.96 token/前向
-小模型猜 3 词 (p=0.6): 平均产出 2.18 token/前向
-小模型猜 4 词 (p=0.6): 平均产出 2.31 token/前向
-小模型猜 6 词 (p=0.6): 平均产出 2.43 token/前向
-
-=== 连续批处理：10 个请求各 5 步 ===
-排队制总时长: 50 步 | 连续批处理总时长: 5 步 | 加速 10 倍（理想拼满）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/speculative-decoding-and-batching/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: when the small model guesses 1/2/3/4/6 words, the average tokens produced per large-model forward pass</p><code>The more guessed and the higher the hit rate, the more average output — but with a ceiling</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -302,12 +259,12 @@ print(f"排队制总时长: {queue_time} 步 | 连续批处理总时长: {cont_t
 <div class="mis-no"><b>× Throughput optimization can also reduce first-token latency.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Speculative decoding and continuous batching improve throughput (generation speed); first-token latency may not change or even rise. Reducing first-token latency requires other means, such as prefill optimization.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>投机解码：小模型猜词、大模型验证，赌对了省大模型前向，输出分布不变——纯加速。</li><li>连续批处理：请求随到随拼，高并发下加速接近请求数；个人单请求帮不上忙。</li><li>两个优化都有代价：投机解码要养小模型，批处理可能加等待；吞吐优化不等于延迟优化。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the principle of speculative decoding: a small model guesses a few words first, the large model verifies at once, and if the guess is right it saves one large-model forward pass.</li><li>Explain the principle of continuous batching: requests arriving at different times are computed together instead of queuing.</li><li>Compute the speedup ratios of the two optimizations: speculative decoding depends on hit rate, batching on batching rate.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81/">Term: Speculative Decoding</a></li><li><a href="https://learn.specul.com/en/term/%E8%BF%9E%E7%BB%AD%E6%89%B9%E5%A4%84%E7%90%86/">Term: Continuous Batching</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li><li><a href="https://learn.specul.com/en/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/">Term: First-token latency</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2211.17192" rel="noopener">Fast Inference from Transformers via Speculative Decoding (Leviathan et al.)</a><small>arXiv:2211.17192 · Paper</small></li><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener">vLLM official documentation (continuous batching)</a><small>vLLM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/inference-engines/"><span>← Previous lesson</span><b>推理引擎：llama.cpp / vLLM / Ollama 怎么选</b></a>
-<a class="next" href="/en/course/serving-from-one-to-a-thousand/"><span>Next lesson →</span><b>服务化：一人用到千人用</b></a>
+<a href="/en/course/inference-engines/"><span>← Previous lesson</span><b>Inference engines: how to choose llama.cpp / vLLM / Ollama</b></a>
+<a class="next" href="/en/course/serving-from-one-to-a-thousand/"><span>Next lesson →</span><b>Serving: from one user to a thousand</b></a>
 </div>
 </article>
 <aside class="rail">

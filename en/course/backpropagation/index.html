@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Neural networks II: backpropagation | Learn AI</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/backpropagation/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,77 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Running one backpropagation pass for real</h2></header>
 <div class="ch-body"><p>With the formulas derived, verify directly on the previous lesson's seed-twenty-one network. Forward-propagate all four samples at once: the loss is zero point two six three five — all four outputs sit neither near nor far from their targets, the quantified version of 'everyone is baffled.' Then run exactly one backward pass and print the two gradient tables: W2's four output-layer gradients hover around zero point zero five — zero point zero six five, zero point zero five two, zero point zero six six, zero point zero four six; b1's four hidden-layer biases have mixed signs and smaller magnitudes — zero point zero two two, zero point zero one one, minus zero point zero one three, zero point zero zero eight. Note two things. First, a single backward pass computes the responsibility of all seventeen knobs at once — no need to ask each knob separately. Second, these numbers carry mixed signs and mixed sizes: precisely the basis for 'whoever bears more moves more.' Action: run the code, stare at the W2 line, and think about why the four values are close in size.</p><p>Staring at these lines, a natural question arises: isn't backpropagation doing the same job as numerical differentiation? Numerical differentiation nudges each parameter one small step on its own and watches how much the loss moves — one query per parameter; seventeen parameters mean seventeen extra forward passes, and at hundreds of millions of parameters the trick collapses entirely. Backpropagation takes one forward pass and one backward pass, and every parameter's gradient arrives together — where the savings lie is tallied in the fifth act. This act only needs two conclusions: those few lines of matrix multiplication in the code are the batch-executed version of the chain rule; and the intermediates dO, dA, and dH are respectively 'responsibility at the output layer,' 'responsibility on the hidden activations,' and 'responsibility on the hidden weighted sums,' with shapes one-row-four-columns, four-rows-four-columns, and four-rows-four-columns — when the shapes line up, the chain is right. Action: write out the three intermediates' shapes by hand, then run the code to check.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(21)
-W1 = rng.uniform(-1, 1, size=(4, 2))
-b1 = np.zeros(4)
-W2 = rng.uniform(-1, 1, size=(1, 4))
-b2 = np.zeros(1)
-
-X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
-T = np.array([[0], [1], [1], [0]])
-
-# forward for all four samples at once
-H = W1 @ X.T + b1[:, None]
-A = 1 / (1 + np.exp(-H))
-Z = W2 @ A + b2[:, None]
-O = 1 / (1 + np.exp(-Z))
-print('forward loss {:.4f}'.format(float(np.mean((O - T.T) ** 2))))
-
-# one backprop pass (MSE, averaged over 4 samples)
-dO = (O - T.T)
-dW2 = dO @ A.T / 4
-db2 = dO.sum(axis=1) / 4
-dA = W2.T @ dO
-dH = dA * A * (1 - A)
-dW1 = dH @ X / 4
-db1 = dH.sum(axis=1) / 4
-print('dW2 =', [round(float(v), 3) for v in dW2[0]])
-print('db1 =', [round(float(v), 3) for v in db1])</code></pre><div class="code-expected"><b>Expected output</b><code>forward loss 0.2635
-dW2 = [0.065, 0.052, 0.066, 0.046]
-db1 = [0.022, 0.011, -0.013, 0.008]</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; the seed is fixed at twenty-one, the same initial weight bundle as the previous lesson.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>Two gradient tables side by side on screen: the left labeled 'gradients of W2' with four positive numbers, the right 'gradients of b1' with two positive and two negative; above them one small line: one backward pass, all seventeen knobs accounted for at once.</p><code>loss 0.2635 | dW2 = [0.065, 0.052, 0.066, 0.046] | db1 = [0.022, 0.011, -0.013, 0.008]</code></div>
-</section>
-<section class="chapter" id="s3">
-<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✨</span> Writing a training loop from scratch</h2></header>
-<div class="ch-body"><p>Wire the three beats into a loop and you have a complete trainer. The code keeps the same seed-twenty-one network, learning rate zero point five, four thousand steps, printing one line of loss and accuracy at intervals. Read the results: at step one the loss is zero point two six three five and accuracy zero point five — no better than guessing; at step one hundred the loss has only eased to zero point two four nine six, the early climbing phase slow and laborious; at step one thousand the loss is zero point zero one two six and accuracy one point zero zero — all four corners right; at four thousand steps the loss falls to zero point zero zero zero zero, the network has fully digested this four-point problem. The previous lesson's nonsense-spouting random network, with no human hand ever adjusting a weight, grew on its own into the effect of the hand-set recipe from act two. That is the complete proof that 'training means finding weights': direction comes from the gradients, effort comes from the loop. Action: run the code once, then change the learning rate to five and run again — watch what happens.</p><p>Why is the start so grindable? Look at the step-one-hundred line and see: gradients are small, steps are small, every direction shifts only a little at first; only when the direction is right and the slope steep does the loss slide down faster. This is also why the learning rate exists: steps too small and four thousand steps are not enough; steps too large and one step leaps past the valley floor, oscillating back and forth, or even getting worse with every move — setting the learning rate to five shows exactly that fate. Zero point five is not a theoretical optimum; it is an empirical value that works on this problem. Choosing learning rates is big content for the later optimization lessons and is set aside here. One more small detail deserves note: this loop computes the average gradient over all four samples together, called full-batch training; when samples grow numerous you switch to small batches, that is stochastic batching — a topic belonging to the data lessons. Action: mark the line numbers of the 'forward, backward, update' segments in the code and confirm the execution order of each step.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(21)
-W1 = rng.uniform(-1, 1, size=(4, 2))
-b1 = np.zeros(4)
-W2 = rng.uniform(-1, 1, size=(1, 4))
-b2 = np.zeros(1)
-
-X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
-T = np.array([[0], [1], [1], [0]])
-
-lr = 0.5
-for step in range(1, 4001):
-    A = 1 / (1 + np.exp(-(W1 @ X.T + b1[:, None])))
-    O = 1 / (1 + np.exp(-(W2 @ A + b2[:, None])))
-    loss = float(np.mean((O - T.T) ** 2))
-
-    dO = (O - T.T)
-    dW2 = dO @ A.T / 4
-    db2 = dO.sum(axis=1) / 4
-    dA = W2.T @ dO
-    dH = dA * A * (1 - A)
-    dW1 = dH @ X / 4
-    db1 = dH.sum(axis=1) / 4
-
-    W1 -= lr * dW1
-    b1 -= lr * db1
-    W2 -= lr * dW2
-    b2 -= lr * db2
-
-    if step in (1, 100, 1000, 4000):
-        acc = float(np.mean((O[0] &gt; 0.5).astype(int).ravel() == T.ravel()))
-        print('step {:4d}  loss {:.4f}  acc {:.2f}'.format(step, loss, acc))</code></pre><div class="code-expected"><b>Expected output</b><code>step    1  loss 0.2635  acc 0.50
-step  100  loss 0.2496  acc 0.50
-step 1000  loss 0.0126  acc 1.00
-step 4000  loss 0.0000  acc 1.00</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; learning rate zero point five, four thousand steps, output reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/backpropagation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; learning rate zero point five, four thousand steps, output reproducible.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A loss curve easing down from zero point two six, diving and flattening to zero near step one thousand; beside it a scoreboard where the step counter ticks up step by step and the accuracy flips from zero point five to one point zero zero.</p><code>lr 0.5 | step 1 loss 0.2635 → step 1000 loss 0.0126 (acc 1.00) → step 4000 loss 0.0000</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -324,12 +254,12 @@ step 4000  loss 0.0000  acc 1.00</code></div><div class="code-note">Verified loc
 <div class="mis-no"><b>× The more training steps, the better the network learns.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Whether extra steps help depends on the learning rate and the problem: here one thousand steps already gets everything right; with too large a learning rate, more steps only oscillate around the valley floor, or even make things worse.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>训练循环只有三拍：前向算损失、反向算梯度、沿负梯度挪一步，循环到损失够低为止。</li><li>两层网络的梯度全是链式法则：输出层是误差乘隐藏值，隐藏层再多过一道激活函数的导数。</li><li>反向传播一趟让全部参数的梯度同时到齐，这是它相对数值差分的根本优势；弯与起点两个选型留给下一课。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Recite the training loop's three beats: forward for the loss, backward for gradients, step along the negative gradient.</li><li>Derive by hand the output-layer and hidden-layer gradients of a two-layer network with the chain rule.</li><li>Run one backpropagation pass on the previous lesson's random network in numpy and report several gradient values.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: learning rate</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83/">Term: training</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nature.com/articles/323533a0" rel="noopener">Rumelhart, Hinton &amp; Williams: Learning representations by back-propagating errors (the landmark backpropagation paper, Nature 1986)</a><small>Nature · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: Deep Feed-Forward Networks (the textbook treatment of backpropagation and multilayer networks)</a><small>Goodfellow、Bengio、Courville（免费在线稿） · 教科书级共识</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy 项目 · Official docs</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nature.com/articles/323533a0" rel="noopener">Rumelhart, Hinton &amp; Williams: Learning representations by back-propagating errors (the landmark backpropagation paper, Nature 1986)</a><small>Nature · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: Deep Feed-Forward Networks (the textbook treatment of backpropagation and multilayer networks)</a><small>Goodfellow, Bengio & Courville (free online draft) · Textbook consensus</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy project · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/neural-networks-i/"><span>← Previous lesson</span><b>神经网络 I：神经元、层与前向传播</b></a>
-<a class="next" href="/en/course/activations-and-initialization/"><span>Next lesson →</span><b>激活与初始化：弯的形状与起点的大小</b></a>
+<a href="/en/course/neural-networks-i/"><span>← Previous lesson</span><b>Neural networks I: neurons, layers, and forward propagation</b></a>
+<a class="next" href="/en/course/activations-and-initialization/"><span>Next lesson →</span><b>Activations and initialization: the shape of the bend and the size of the starting point</b></a>
 </div>
 </article>
 <aside class="rail">

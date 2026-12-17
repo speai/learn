@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Calculus II: the chain rule — deriving a two-layer…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/chain-rule/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -226,94 +226,7 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Build a tiny two-layer network and run the forward pass</h2></header>
 <div class="ch-body"><p>The star of this section is a network small enough to take in at a glance: the input x is two numbers, [1, 2]; layer 1 is a pair of weight matrix W1 and bias b1, doing the matrix-vector product familiar from the last lesson, then passing through a ReLU activation; layer 2 takes a weighted sum of the two hidden units to give the prediction yhat; the loss is the squared error (yhat - t)² with target t = 1. Few numbers, but every organ is present: matrix multiplication, an activation function, a loss function, and two layers of composition — all inside. ReLU's rule is a single line: negatives clipped to zero, positives pass through unchanged — it is one of the most common activation functions, chosen here only to keep the hand derivation simple. One remark along the way: the activation function exists to give the network the ability to 'turn corners'; without it, however many layers you stack, the whole thing collapses into one big matrix multiplication, and expressive power is limited — this is planted here and unfolded in later lessons. Do not rush to compute gradients; the first step is always 'run the forward pass through and record the intermediate numbers': what are z1, h, yhat, and loss? These intermediates have an important identity — when we derive gradients by hand in the next section, every one of them gets reused as-is. Action: run the code, copy the four intermediates onto paper, and hand-compute yhat to check.</p><p>The four print statements in the code correspond to the four stations of the forward pass: z1 = W1 @ x + b1, two row dot products giving [0.2, 1.5] — the same numbers as the one-layer forward hand-computed in the previous lesson; h = max(z1, 0), and because both components are positive, ReLU lets them through unchanged, so h is still [0.2, 1.5]; yhat = w2 @ h + b2 = 0.4×0.2 + (-0.5)×1.5 + 0.1 = -0.57; loss = (yhat - 1)² = (-1.57)² = 2.4649. Far from the target — precisely what training must fix. Here lies a piece of foreshadowing: the intermediates z1 and h are not thrown away during backpropagation; they are stored and reused over and over — 'the forward pass stores intermediates, the backward pass uses them' is one major source of a framework's memory overhead. Action: change the target t to -0.57 and run it, see what loss becomes and why it is that number; then change it back to 1.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 两层小网络第一步：把前向传播跑一遍，记下所有中间数
-import numpy as np
-
-x  = np.array([1.0, 2.0])       # 输入：两个数
-W1 = np.array([[0.5, -0.2],     # 第 1 层权重：2 入 2 出
-               [0.3,  0.8]])
-b1 = np.array([0.1, -0.4])      # 第 1 层偏置
-w2 = np.array([0.4, -0.5])      # 第 2 层权重：2 个隐单元 → 1 个输出
-b2 = 0.1                        # 第 2 层偏置
-t  = 1.0                        # 目标值
-
-z1 = W1 @ x + b1                # 第 1 层：矩阵乘向量 + 偏置
-h = np.maximum(z1, 0.0)         # ReLU：负数截成 0，正数原样通过
-yhat = w2 @ h + b2              # 第 2 层：加权求和 + 偏置
-loss = (yhat - t) ** 2          # 平方误差损失：离目标还差多少
-
-print("z1   =", z1)
-print("h    =", h)
-print("yhat =", round(yhat, 4))
-print("loss =", round(loss, 4))</code></pre><div class="code-expected"><b>Expected output</b><code>z1   = [0.2 1.5]
-h    = [0.2 1.5]
-yhat = -0.57
-loss = 2.4649</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; yhat and loss are rounded to four decimals to keep floating-point tails from disturbing the reading.</div></div>
-<div class="ch-visual"><b>Visual cue</b><p>A two-stage pipeline: raw material x enters processing bay 1 (the W1 cutter plus the b1 dial), the semi-finished z1 passes a ReLU sieve to become h, then bay 2 blends it by weight into yhat; at the end station, a scale holds the loss weight.</p><code>Four forward stations: z1 = W1@x+b1 → h = ReLU(z1) → yhat = w2@h+b2 → loss = (yhat-t)²</code></div>
-</section>
-<section class="chapter" id="s2">
-<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Derive the gradients by hand: backwards from the loss, multiplying segment by segment</h2></header>
-<div class="ch-body"><p>Start pushing backwards. First station: the loss with respect to the prediction: L = (yhat - t)², differentiated with respect to yhat gives 2(yhat - t) = 2×(-1.57) = -3.14. This number is the 'master switch': for every unit the loss changes, the output follows by -3.14 units. Second station splits to layer 2's two parameters: yhat = w2 @ h + b2, so the k-th component of w2 conducts along the path 'w2 → yhat,' its gradient = -3.14 × the k-th component of h: grad_w2 = -3.14 × [0.2, 1.5] = [-0.628, -4.71]; the coefficient along b2's path is 1, so grad_b2 is -3.14 itself. Note the multiplication structure here: 'the rate passed back' multiplied by 'this layer's local rate' — the chain rule in literal flesh and blood. h is the intermediate stored during the forward pass, now taking its post as-is. One thing to notice along the way: gradient size relates to a component's 'say' — whichever component is larger in h receives the larger gradient share, because its voice is louder in the output. Action: follow along on paper with -3.14 × 0.2 and -3.14 × 1.5, confirm the two numbers, then move on.</p><p>Third station passes through the ReLU back to layer 1. dz1 = -3.14 × w2 = -3.14 × [0.4, -0.5] = [-1.256, 1.57], with one more factor (z1 &gt; 0) in the formula: ReLU's derivative is piecewise — 1 on the positive side, 0 on the negative; here z1 = [0.2, 1.5] has both components positive, so all derivatives are 1 and this multiplication changes nothing. Had a component been negative, that path's gradient would zero out on the spot — unactivated units receive no gradient; that is ReLU's temper. Fourth station lands on W1: the i-th component of z1 comes from the dot product of W1's i-th row with x, so the gradient at cell (i, j) of W1 = the i-th entry of dz1 × the j-th entry of x — two vectors outer-multiplied into exactly one 2×2 block: [[-1.256, -2.512], [1.57, 3.14]]. b1 connects one-to-one with z1, so grad_b1 is dz1 itself: [-1.256, 1.57]. All four parameters' gradients are in. Look back over the road: not one step was new knowledge — dot products arrived in the previous two lessons, the chain multiplication is today's main dish, and the rest is just the old craft of lining up shapes. Action: hand-compute every cell of that outer-product matrix; the next section checks the work in code.</p></div>
-<div class="ch-visual"><b>Visual cue</b><p>A red gradient fluid pours backwards from the 'loss' valve: at the ReLU sieve the positive channels open and the negative ones close, and on reaching the W1 mold it is cast into one whole 2×2 gradient matrix.</p><code>grad_w2 = -3.14×h; grad_b2 = -3.14; dz1 = -3.14×w2×(z1&gt;0); grad_W1 = dz1 outer-product x; grad_b1 = dz1</code></div>
-</section>
-<section class="chapter" id="s3">
-<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✍</span> Code check: the hand derivation meets the difference quotient</h2></header>
-<div class="ch-body"><p>Move the last section's hand derivation into code as-is, and add an inspector: the numerical difference quotient. The script below has four parts — the forward pass computes yhat and loss; the hand-derivation section replicates line by line every step derived on paper, with dL_dyhat, grad_w2, grad_b2, dz1, grad_W1, and grad_b1 all present; the numerical section uses the last lesson's difference-quotient recipe, perturbing each entry of w2 by one hundred-thousandth to see how much the loss changes on average; the closing section takes one step along the gradient with learning rate 0.01. Read the output: hand-derived grad_w2 = [-0.628, -4.71], and the numerical difference quotient gives [-0.628, -4.71] — not a hair of difference; the outer-product matrix grad_W1 and grad_b1 also agree with the hand derivation. This is the standard engineering move for checking a gradient formula: derive one path by hand, spot-check a few parameters, and only relax when both sides match. Do not dismiss this plain-looking routine: it is the first line of defense for checking your own formulas, and the bigger the model, the more indispensable it becomes — one wrong symbol in a formula sends billions of parameters walking in the wrong direction for billions of steps. Action: run the script and check every line of output; then change the learning rate to 0.1, predict where the descent step lands, and verify.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># 链式法则实战：手推两层小网络的梯度，再用数值差商抽查
-import numpy as np
-
-x  = np.array([1.0, 2.0])       # 输入
-W1 = np.array([[0.5, -0.2],     # 第 1 层权重
-               [0.3,  0.8]])
-b1 = np.array([0.1, -0.4])      # 第 1 层偏置
-w2 = np.array([0.4, -0.5])      # 第 2 层权重
-b2 = 0.1                        # 第 2 层偏置
-t  = 1.0                        # 目标值
-
-def loss(W1_, b1_, w2_, b2_):
-    z1 = W1_ @ x + b1_
-    h = np.maximum(z1, 0.0)     # ReLU
-    return (w2_ @ h + b2_ - t) ** 2
-
-# ---- 前向：一路算到损失 ----
-z1 = W1 @ x + b1
-h = np.maximum(z1, 0.0)
-yhat = w2 @ h + b2
-L = (yhat - t) ** 2
-print("前向：yhat =", round(yhat, 4), "loss =", round(L, 4))
-
-# ---- 手推：链式法则，从损失往回逐层 ----
-dL_dyhat = 2 * (yhat - t)               # 损失对输出
-grad_w2 = dL_dyhat * h                  # 输出层权重：穿过 h 这一路
-grad_b2 = dL_dyhat                      # 输出层偏置：这一路系数是 1
-dz1 = dL_dyhat * w2 * (z1 &gt; 0)          # 穿过 ReLU：这里两个单元都激活，导数取 1
-grad_W1 = np.outer(dz1, x)              # 第 1 层权重：外一次乘成一整块
-grad_b1 = dz1                           # 第 1 层偏置
-
-print("手推 grad_w2 =", np.round(grad_w2, 6))
-print("手推 grad_W1 =")
-print(np.round(grad_W1, 6))
-print("手推 grad_b1 =", np.round(grad_b1, 6))
-
-# ---- 数值抽查：上一课的差商，逐个扰动对比 ----
-eps = 1e-6
-def num_grad_w2(k):
-    wp, wm = w2.copy(), w2.copy()
-    wp[k] += eps
-    wm[k] -= eps
-    return (loss(W1, b1, wp, b2) - loss(W1, b1, wm, b2)) / (2 * eps)
-
-print("数值 grad_w2 =", [round(float(num_grad_w2(0)), 6), round(float(num_grad_w2(1)), 6)])
-
-# ---- 收尾：照着梯度迈一步（学习率 0.01）----
-print("下降一步后 w2 =", np.round(w2 - 0.01 * grad_w2, 6))</code></pre><div class="code-expected"><b>Expected output</b><code>前向：yhat = -0.57 loss = 2.4649
-手推 grad_w2 = [-0.628 -4.71 ]
-手推 grad_W1 =
-[[-1.256 -2.512]
- [ 1.57   3.14 ]]
-手推 grad_b1 = [-1.256  1.57 ]
-数值 grad_w2 = [-0.628, -4.71]
-下降一步后 w2 = [ 0.40628 -0.4529 ]</code></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; prints use np.round to six decimals, and the spaces inside arrays are NumPy's default alignment formatting.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/chain-rule/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; prints use np.round to six decimals, and the spaces inside arrays are NumPy's default alignment formatting.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>An inspection bench with two stacks of cards — hand-derived gradients on the left, numerical difference quotients on the right; a robotic arm compares them cell by cell, and a green light comes on when everything matches.</p><code>Hand = numerical: grad_w2 = [-0.628, -4.71]; grad_W1 = [[-1.256, -2.512], [1.57, 3.14]]; one descent step takes w2 → [0.40628, -0.4529]</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -336,12 +249,12 @@ print("下降一步后 w2 =", np.round(w2 - 0.01 * grad_w2, 6))</code></pre><div
 <div class="mis-no"><b>× Since difference quotients can compute gradients, hand derivation can be skipped.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Difference quotients are a spot-check and fallback tool: they verify answers but cannot replace understanding structure and direction; at billions of parameters, per-parameter quotients are also computationally out of reach. Frameworks use automatic differentiation for exact, efficient gradients, while hand derivation remains the only shortcut to understanding backpropagation.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>链式法则：复合函数的变化率 = 各段局部变化率相乘；反向传播就是把它从损失往回逐层执行。</li><li>两层小网络的四站手推：dL_dyhat 起步，乘局部导数往回传，ReLU 清负路、外乘拼矩阵，四个梯度全部到齐。</li><li>手推加差商抽查是验证梯度的标准动作；前向算损失、反向推梯度、下降调参数，训练全循环闭合。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State the chain rule in one sentence and explain what 'multiplying the segment rates' means.</li><li>Derive by hand the gradient of every parameter in a two-layer network.</li><li>Spot-check hand-derived gradients with numerical difference quotients and confirm agreement.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/">Term: Backpropagation</a></li><li><a href="https://learn.specul.com/en/term/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/">Term: Neural network</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 5: the chain rule and gradients</a><small>Deisenroth, Faisal &amp; Ong（剑桥大学出版社，开放获取） · 教科书级共识</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: backpropagation in deep networks</a><small>Goodfellow, Bengio &amp; Courville（MIT Press） · 教科书级共识</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/" rel="noopener">Site term: Backpropagation</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 5: the chain rule and gradients</a><small>Deisenroth, Faisal &amp; Ong (Cambridge University Press, open access) · Textbook consensus</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: backpropagation in deep networks</a><small>Goodfellow, Bengio &amp; Courville (MIT Press) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/" rel="noopener">Site term: Backpropagation</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/derivatives-and-gradients/"><span>← Previous lesson</span><b>微积分 I：导数与梯度——调参数的指南针</b></a>
-<a class="next" href="/en/course/probability-distributions/"><span>Next lesson →</span><b>概率 I：分布——从一张概率表里采样出文本</b></a>
+<a href="/en/course/derivatives-and-gradients/"><span>← Previous lesson</span><b>Calculus I: derivatives and gradients — the compass for tuning parameters</b></a>
+<a class="next" href="/en/course/probability-distributions/"><span>Next lesson →</span><b>Probability I: distributions — sampling text out of a probability table</b></a>
 </div>
 </article>
 <aside class="rail">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8 |…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/quantization-formats-in-depth/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,93 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: format map and tier accounts</h2></header>
 <div class="ch-body"><p>Now let us see the format map and tier accounts hands-on. We simulate: ① four families of the format map (ecosystems and characteristics of GGUF/AWQ/GPTQ/FP8); ② bpw tier accounts (a 7B model at 16 bpw 14GB, 8 bpw 7GB, 4 bpw 3.5GB — halving twice); ③ a format-selection decision tree (local GGUF, serving AWQ/GPTQ, new cards FP8, uncertain start with GGUF); ④ three tiers of quality expectations (16 baseline/8 very small loss/4 visible loss). On the format-map module of the demo: ecosystem activity determines tool availability — the GGUF ecosystem has the most tools (conversion/merging/fine-tuning complete), FP8 tools are maturing. Choosing an ecosystem also means choosing a toolchain. On the decision-tree module of the demo: decision-tree branches must be mutually exclusive and exhaustive — the four scenarios (local/serving/new cards/uncertain) cover all cases with a unique branch each. Decision-tree exhaustiveness prevents unconsidered cases. On the format-map module of the demo: format-engine version compatibility — GGUF format has versions (v1/v2); old engines may not recognize new-version files. Check the format versions supported by the engine before downloading.</p><p>Run the code and look at the results: four format-map families, three tiers of accounts (14/7/3.5 GB), four decision-tree scenarios, three tiers of quality expectations. The action for this segment: run the code once, then see which format corresponds to your engine. On the tier-account module of the demo: tier accounts are weight accounts — actual files also add metadata and vocabularies (GGUF includes tokenizer); actual size is slightly larger than pure weight accounts. Leave 5-10% headroom in estimates. In estimates: a 7B Q4_K weight account is 3.5GB, the actual file about 3.8-4.0GB (plus metadata and vocabularies) — check the file list before downloading, do not only look at the theoretical account.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === D3 量化格式全解 ===
-# 场景：GGUF/AWQ/GPTQ/FP8——压体积的门道
-
-# 1) 量化格式地图：谁绑谁（模拟）
-print("=== 量化格式地图 ===")
-formats = [
-    ("GGUF", "llama.cpp / Ollama 生态", "本地跑的事实标准", "CPU+GPU 混合、量化档位全"),
-    ("AWQ", "vLLM 等服务器引擎", "激活感知权重量化", "GPU 服务场景质量优"),
-    ("GPTQ", "vLLM / Text Generation Inference", "逐层量化 + 校准", "GPU 服务场景经典"),
-    ("FP8", "H100/新架构 GPU", "8 位浮点原生支持", "新卡原生、质量损失小"),
-]
-for name, ecosystem, feature, note in formats:
-    print(f"  [{name}] 生态：{ecosystem}｜特点：{feature}｜{note}")
-print("  要点：格式绑生态——选引擎定格式、选格式看生态")
-
-# 2) bpw 档位与质量（模拟）
-print("\n=== bpw 档位与体积 ===")
-import numpy as np
-params_b = 7  # 7B 模型
-for bpw in [16, 8, 4]:
-    size_gb = params_b * bpw / 8
-    print(f"  {bpw} bpw：7B 模型约 {size_gb:.1f} GB")
-print("  要点：bpw 是平均每个权重的比特数——16→8→4 体积减半再减半")
-
-# 3) 格式选择决策（模拟）
-print("\n=== 格式选择决策树 ===")
-tree = [
-    ("本地跑（个人电脑）", "GGUF（llama.cpp/Ollama）——量化档位全、CPU 也能跑"),
-    ("GPU 服务（vLLM）", "AWQ 或 GPTQ——服务场景质量优、生态成熟"),
-    ("新卡（H100+）", "FP8——原生支持、质量损失最小"),
-    ("不确定", "GGUF 起步——生态最大、工具最多"),
-]
-for scene, choice in tree:
-    print(f"  [{scene}] {choice}")
-print("  要点：按场景选格式——本地 GGUF、服务 AWQ/GPTQ、新卡 FP8")
-
-# 4) 量化质量预期（模拟）
-print("\n=== 量化质量预期 ===")
-quality = [
-    ("16 bpw（fp16）", "基准", "无损失（体积大）"),
-    ("8 bpw（int8/fp8）", "损失很小", "多数场景无感"),
-    ("4 bpw（int4）", "损失可见", "复杂任务掉点、简单任务无感"),
-]
-for level, loss, note in quality:
-    print(f"  [{level}] {loss}——{note}")
-print("  要点：4 bpw 是常见底线——再低损失加速扩大")
-
-# 5) 格式实战清单（模拟）
-print("\n=== 格式实战清单 ===")
-checks = [
-    "① 先定引擎：本地 llama.cpp/Ollama、服务 vLLM",
-    "② 引擎定格式：GGUF 系、AWQ/GPTQ 系、FP8",
-    "③ 质量预期：4 bpw 是底线、复杂任务先测",
-    "④ 转换工具：格式转换用官方工具链（llama-quantize 等）",
-]
-for c in checks:
-    print(f"  {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 量化格式地图 ===
-  [GGUF] 生态：llama.cpp / Ollama 生态｜特点：本地跑的事实标准｜CPU+GPU 混合、量化档位全
-  [AWQ] 生态：vLLM 等服务器引擎｜特点：激活感知权重量化｜GPU 服务场景质量优
-  [GPTQ] 生态：vLLM / Text Generation Inference｜特点：逐层量化 + 校准｜GPU 服务场景经典
-  [FP8] 生态：H100/新架构 GPU｜特点：8 位浮点原生支持｜新卡原生、质量损失小
-  要点：格式绑生态——选引擎定格式、选格式看生态
-
-=== bpw 档位与体积 ===
-  16 bpw：7B 模型约 14.0 GB
-  8 bpw：7B 模型约 7.0 GB
-  4 bpw：7B 模型约 3.5 GB
-  要点：bpw 是平均每个权重的比特数——16→8→4 体积减半再减半
-
-=== 格式选择决策树 ===
-  [本地跑（个人电脑）] GGUF（llama.cpp/Ollama）——量化档位全、CPU 也能跑
-  [GPU 服务（vLLM）] AWQ 或 GPTQ——服务场景质量优、生态成熟
-  [新卡（H100+）] FP8——原生支持、质量损失最小
-  [不确定] GGUF 起步——生态最大、工具最多
-  要点：按场景选格式——本地 GGUF、服务 AWQ/GPTQ、新卡 FP8
-
-=== 量化质量预期 ===
-  [16 bpw（fp16）] 基准——无损失（体积大）
-  [8 bpw（int8/fp8）] 损失很小——多数场景无感
-  [4 bpw（int4）] 损失可见——复杂任务掉点、简单任务无感
-  要点：4 bpw 是常见底线——再低损失加速扩大
-
-=== 格式实战清单 ===
-  ① 先定引擎：本地 llama.cpp/Ollama、服务 vLLM
-  ② 引擎定格式：GGUF 系、AWQ/GPTQ 系、FP8
-  ③ 质量预期：4 bpw 是底线、复杂任务先测
-  ④ 转换工具：格式转换用官方工具链（llama-quantize 等）</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/quantization-formats-in-depth/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: four format families, tier accounts 14/7/3.5 GB, decision tree, three quality tiers</p><code>Hands-on demo: format map plus bpw tier accounts — size halving twice</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -345,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Quality after quantization is surely similar — no need to test.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. 4 bpw drops points on complex tasks (math/code), unaffected on simple ones (chat) — before and after quantization, run a comparison with your self-built set (the C5 evaluation lesson method); only release when drops are acceptable.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>格式地图：GGUF 绑 llama.cpp/Ollama（本地标准、档位全）、AWQ/GPTQ 绑 vLLM（服务经典、质量优）、FP8 绑新卡（原生低损）——格式绑生态。</li><li>bpw 档位账：平均每个权重的比特数，16→8→4 体积减半再减半（7B 模型 14→7→3.5 GB）；GGUF 档位更细（Q2_K 到 Q8_0）。</li><li>决策与预期：先定引擎再定格式（本地 GGUF/服务 AWQ-GPTQ/新卡 FP8）；4 bpw 是质量底线、量化后用自建题集验证。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the format map: GGUF bound to llama.cpp/Ollama (local standard), AWQ/GPTQ bound to vLLM (serving classic), FP8 bound to new cards (native low-loss) — formats bind ecosystems.</li><li>Calculate tier accounts: bpw is the average bits per weight — 16 to 8 to 4 halves size twice (a 7B model 14 to 7 to 3.5 GB).</li><li>Choose formats: by scenario — local GGUF, serving AWQ/GPTQ, new cards FP8; quality expectation 4 bpw is the baseline, test complex tasks first.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/GGUF/">Term: GGUF</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96%E6%96%B9%E6%B3%95/">Term: Quantization methods</a></li><li><a href="https://learn.specul.com/en/term/bpw/">Term: bpw</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96%E6%84%9F%E7%9F%A5%E8%AE%AD%E7%BB%83/">Term: Quantization-aware training</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/ggml/blob/master/docs/gguf.md" rel="noopener">GGUF format specification</a><small>ggml-org · Official docs</small></li><li><a href="https://arxiv.org/abs/2306.00978" rel="noopener">AWQ: Activation-aware Weight Quantization</a><small>arXiv:2306.00978 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/selection-how-much-vram/"><span>← Previous lesson</span><b>选型：多大显存跑多大模型</b></a>
-<a class="next" href="/en/course/inference-engines-in-practice/"><span>Next lesson →</span><b>推理引擎实战：llama.cpp、vLLM 与 Ollama</b></a>
+<a href="/en/course/selection-how-much-vram/"><span>← Previous lesson</span><b>Selection: how much memory runs how large a model</b></a>
+<a class="next" href="/en/course/inference-engines-in-practice/"><span>Next lesson →</span><b>Inference engines in practice: llama.cpp, vLLM, and Ollama</b></a>
 </div>
 </article>
 <aside class="rail">

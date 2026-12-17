@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Research and reading: summarization, review, and material…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/research-and-reading/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,84 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: summary, review, and organization demo</h2></header>
 <div class="ch-body"><p>Now let us see the trio demo hands-on. We simulate: summarization (157 characters compressed to 56), review (three papers integrated into three pillars), classification index (six materials classified by architecture/training/deployment/evaluation). See what AI did for each and what humans still need to do. On the demo: the three have different verification intensities — summary checks whether key points are lost (spot-check 1-2 places), review checks mix-ups (trace every viewpoint to source), classification checks misfiling (spot-check filing). Verification intensity is set by risk. On the demo: the classification index shows architecture 2/training 1/deployment 2/evaluation 1 — uneven distribution (deployment and architecture more, training and evaluation fewer). Real materials are like this too: hot categories more, cold categories fewer; classification follows actual distribution.</p><p>Run the code and look at the results: summary compresses 36% retaining key points; three papers (attention mechanism/scaling laws/instruction tuning) integrated into a three-pillar review; six materials classified and indexed (architecture 2/training 1/deployment 2/evaluation 1). What humans must do: spot-check whether the summary loses key information, verify whether the review mixes up sources, verify whether the classification misfiles. The action for this segment: run the code once, then walk your own materials through the trio. See also the L5-19 release tracking: the trio is like the 48-hour process — summarization is information gathering (quick understanding), review is quick trial (integrating viewpoints), classification is self-built evaluation (systematic organization). The process ideas are connected. The connection with the L5-11 hyperparameter: the verification intensity of the trio is like a hyperparameter — tuned by task. Important materials get high verification intensity, general materials get low. Verification resources are allocated by value.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
-
-rng = np.random.default_rng(7)
-
-# === A3 研究与阅读：摘要/综述/资料整理 ===
-
-# 场景：资料读不过来——用 AI 做摘要、综述、资料整理
-
-# 1) 摘要：长文变短
-print("=== 摘要：长文变短 ===")
-long_text = """本研究分析了 2020-2025 年间 500 篇大语言模型论文，发现：(1) 参数规模从 1 亿增长到万亿；
-(2) 数据规模从 10GB 增长到 10TB；(3) 训练成本从百万美元增长到亿美元；
-(4) 评测基准从单一任务扩展到多任务多语言。结论：大模型研发进入规模化时代，
-数据质量与算法效率成为竞争关键。"""
-# 玩具摘要：提取要点
-summary = "500 篇论文分析：参数 1 亿→万亿、数据 10GB→10TB、成本百万→亿级；数据质量与算法效率成竞争关键。"
-print(f"  原文：{len(long_text)} 字符")
-print(f"  摘要：{len(summary)} 字符（压缩 {len(summary)/len(long_text):.0%}）")
-print(f"  {summary}")
-
-# 2) 综述：多资料整合
-print("\n=== 综述：多资料整合 ===")
-papers = [
-    {"title": "论文 A：注意力机制", "key": "Transformer 架构"},
-    {"title": "论文 B：缩放定律", "key": "参数-数据-损失幂律"},
-    {"title": "论文 C：指令微调", "key": "SFT 对齐人类偏好"},
-]
-for p in papers:
-    print(f"  {p['title']} → 要点：{p['key']}")
-review = "综述：Transformer 架构 + 缩放定律 + 指令微调，构成现代大模型三大支柱。"
-print(f"  整合综述：{review}")
-
-# 3) 资料整理：分类与索引
-print("\n=== 资料整理：分类与索引 ===")
-materials = [
-    ("论文 1", "架构"), ("论文 2", "训练"), ("工具 3", "部署"),
-    ("论文 4", "评测"), ("工具 5", "部署"), ("论文 6", "架构"),
-]
-from collections import defaultdict
-by_cat = defaultdict(list)
-for name, cat in materials:
-    by_cat[cat].append(name)
-for cat, items in by_cat.items():
-    print(f"  [{cat}] {len(items)} 篇：{', '.join(items)}")
-print("  要点：AI 分类整理，人核对归类")
-
-# 研究阅读决策清单
-print("\n=== 研究阅读决策清单 ===")
-checks = [
-    "资料太多读不完？——AI 摘要压缩",
-    "多资料要整合？——AI 综述整合",
-    "资料要分类？——AI 分类索引",
-    "摘要/综述准确吗？——抽查原文核对",
-]
-for c in checks:
-    print(f"  - {c}")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 摘要：长文变短 ===
-  原文：157 字符
-  摘要：56 字符（压缩 36%）
-  500 篇论文分析：参数 1 亿→万亿、数据 10GB→10TB、成本百万→亿级；数据质量与算法效率成竞争关键。
-
-=== 综述：多资料整合 ===
-  论文 A：注意力机制 → 要点：Transformer 架构
-  论文 B：缩放定律 → 要点：参数-数据-损失幂律
-  论文 C：指令微调 → 要点：SFT 对齐人类偏好
-  整合综述：综述：Transformer 架构 + 缩放定律 + 指令微调，构成现代大模型三大支柱。
-
-=== 资料整理：分类与索引 ===
-  [架构] 2 篇：论文 1, 论文 6
-  [训练] 1 篇：论文 2
-  [部署] 2 篇：工具 3, 工具 5
-  [评测] 1 篇：论文 4
-  要点：AI 分类整理，人核对归类
-
-=== 研究阅读决策清单 ===
-  - 资料太多读不完？——AI 摘要压缩
-  - 多资料要整合？——AI 综述整合
-  - 资料要分类？——AI 分类索引
-  - 摘要/综述准确吗？——抽查原文核对</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/research-and-reading/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: summary compression 36%, three-paper review integration, six-material classification index</p><code>Trio demo: summary compression, review integration, classification index — AI improves efficiency, humans verify</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -336,12 +259,12 @@ for c in checks:
 <div class="mis-no"><b>× Material classification can be left to AI — no need to manage.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. AI classification may misfile — misfiled materials are equivalent to unfindable (looking in the wrong classification when needed). After classification, spot-check whether the filing is correct.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>摘要：长文变短抓要点（有损压缩）——用于判断值不值得精读，重要结论回原文核对。</li><li>综述：多资料整合成观点——但可能张冠李戴，每个观点要追溯到来源论文。</li><li>分类索引：AI 分类整理、人核归类——错归的资料等于找不到，分类后抽查。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use AI summarization: long text to short, grasp key points — but summaries may lose key information; spot-check the original.</li><li>Use AI review: integrate multiple materials into viewpoints — but reviews may mix up sources; verify sources.</li><li>Use AI to organize materials: classification and index — but classification may misfile; verify the filing.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%80%9D%E7%BB%B4%E9%93%BE/">Term: Chain of thought</a></li><li><a href="https://learn.specul.com/en/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/">Term: Prompt</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Attention Is All You Need</a><small>arXiv:1706.03762 · Paper</small></li><li><a href="https://www.zotero.org/support/" rel="noopener">Zotero reference management documentation</a><small>Zotero · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/office-trio/"><span>← Previous lesson</span><b>办公三件套：文档、表格、邮件自动化</b></a>
-<a class="next" href="/en/course/education-scenarios/"><span>Next lesson →</span><b>教育场景：备课、出题与个性化辅导</b></a>
+<a href="/en/course/office-trio/"><span>← Previous lesson</span><b>Office trio: document, spreadsheet, and email automation</b></a>
+<a class="next" href="/en/course/education-scenarios/"><span>Next lesson →</span><b>Education scenarios: lesson preparation, question generation, and personalized tutoring</b></a>
 </div>
 </article>
 <aside class="rail">

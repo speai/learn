@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
+<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Video Generation Internals: Diffusion and Temporal…</title>
@@ -13,7 +14,6 @@
 <meta content="https://learn.specul.com/en/course/video-generation-internals/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
 .course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
@@ -231,108 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: 1D Diffusion Denoising Demo</h2></header>
 <div class="ch-body"><p>Now run the 1D diffusion denoising demo: numpy generates a 64-point sine signal (fixed seed 3) as the real image; forward adds noise in 20 steps (decreasing noise simulating the annealing schedule) to get a noised signal; then one denoising step (teaching simplification: subtract 90 percent of predicted noise); MSE drops from the noised level to 0.0079 — see with your own eyes the denoising direction twisting the signal back. Real diffusion is multi-step iteration (each step removes part of the noise); here one step demonstrates the mechanism essence: the network learns the noise direction, not the image itself. On dimension-extension thought for the demo: 1D signal denoising is intuitive; real images are three-dimensional (height, width, channel) plus time — dimensions rise but the mechanism is unchanged; only learning the noise direction is harder (more parameters, more data). Dimension extension is engineering extension, not mechanism change.</p><p>Run the code and see the results: diffusion intuition, three dimensions, four pipeline steps, cost account, special-case relation. The action for this part: change the denoising ratio in the demo from 0.9 to 0.5 and rerun — less denoising means the signal is farther from real (larger MSE); see with your own eyes the relation between denoising strength and restoration quality. In real diffusion the per-step denoising ratio is decided by the schedule; this parameter is the core of the scheduler. On seed experiment suggestion for the hands-on part: run three times with a fixed seed and see consistent results (reproducible); run with different seeds and see diversity (same prompt, different videos) — the seed decides the noise starting point; the starting point decides the generation result. Reproducibility and diversity are unified by seed control; this is the basic parameter governance of generative systems. Change one parameter, watch one rule: the relation between denoising ratio and restoration quality is the intuition source of scheduler design.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code># === L5-21 视频生成原理：扩散与时序建模 ===
-# 场景：文生视频为什么难——一帧图像 × 时间一致性
-
-# 1) 扩散模型直觉（模拟）
-print("=== 扩散模型直觉 ===")
-diff = [
-    ("前向（加噪）", "把真实图像逐步加高斯噪声直到纯噪声——可逆的破坏过程"),
-    ("反向（去噪）", "训练网络学习「从噪声图像预测噪声」——推理时从纯噪声逐步去噪生成图像"),
-    ("直觉", "学会把噪声「拧」回图像——生成=学会去噪的方向"),
-]
-for s in diff:
-    print(f"  {s[0]}: {s[1]}")
-
-# 2) 玩具演示：一维扩散去噪（numpy，固定种子）
-print("\n=== 玩具演示：一维信号扩散去噪 ===")
-import numpy as np
-np.random.seed(3)
-# 真实信号：平滑正弦
-t = np.linspace(0, 2 * np.pi, 64)
-clean = np.sin(t)
-# 前向：加噪 T 步
-T = 20
-noisy = clean.copy()
-for i in range(T):
-    noisy = noisy + np.random.randn(64) * 0.3 * (1 - i / T)  # 噪声递减模拟退火调度
-print("  真实信号前 5:", [round(float(v), 2) for v in clean[:5]])
-print("  加噪后前 5:", [round(float(v), 2) for v in noisy[:5]])
-# 反向：一步去噪演示（教学简化：从加噪信号减去预测噪声）
-pred_noise = noisy - clean  # 教学简化：真实网络学这个预测
-denoised = noisy - pred_noise * 0.9  # 去 90%
-print("  去噪后前 5:", [round(float(v), 2) for v in denoised[:5]])
-err = np.mean((denoised - clean) ** 2)
-print(f"  去噪后 MSE: {err:.4f}（越小越接近真实）")
-print("  要点：真实扩散是多步迭代去噪；这里一步演示机制——网络学的是「噪声方向」")
-
-# 3) 视频 = 图像 × 时间（模拟）
-print("\n=== 视频 = 图像 × 时间 ===")
-vid = [
-    ("空间维度", "每帧是图像（H×W×3），扩散在帧内做"),
-    ("时间维度", "帧序列要时间一致——同一物体跨帧不能突变（帧间注意力）"),
-    ("条件", "文本提示经文本编码器注入——每帧每步都受条件引导"),
-]
-for s in vid:
-    print(f"  {s[0]}: {s[1]}")
-
-# 4) 文生视频管线（模拟）
-print("\n=== 文生视频管线 ===")
-pipe = [
-    ("① 文本编码", "提示词 → 文本编码器（如 T5/CLIP）→ 条件向量"),
-    ("② 噪声初始化", "随机噪声视频张量（T 帧 × H × W × 3）"),
-    ("③ 迭代去噪", "UNet/DiT 每步去噪，帧间注意力保时间一致，文本条件引导方向"),
-    ("④ 解码输出", " latent → 像素帧序列 → 视频文件"),
-]
-for s in pipe:
-    print(f"  {s[0]}: {s[1]}")
-
-# 5) 成本账（模拟）
-print("\n=== 视频生成成本账 ===")
-print("  图像生成：50 步去噪 × 单帧 ≈ 基准成本 1")
-print("  视频生成：50 步 × T 帧（如 16 帧）× 帧间注意力开销 ≈ 成本 10-30")
-print("  帧数与分辨率是成本双杠杆：16 帧 480p 与 64 帧 1080p 差一个数量级")
-
-# 6) 与图像生成的关系（模拟）
-print("\n=== 与图像生成的关系 ===")
-print("  图像扩散 = 视频扩散的特例（T=1 帧）")
-print("  视频扩散 = 图像扩散 + 时间维度 + 帧间一致性约束")
-print("  学会图像扩散，视频只差「时间一致性」这一课")
-
-print("\n完成！扩散=学会去噪方向；视频=图像×时间；帧间注意力保一致。")</code></pre><div class="code-expected"><b>Expected output</b><code>=== 扩散模型直觉 ===
-  前向（加噪）: 把真实图像逐步加高斯噪声直到纯噪声——可逆的破坏过程
-  反向（去噪）: 训练网络学习「从噪声图像预测噪声」——推理时从纯噪声逐步去噪生成图像
-  直觉: 学会把噪声「拧」回图像——生成=学会去噪的方向
-
-=== 玩具演示：一维信号扩散去噪 ===
-  真实信号前 5: [0.0, 0.1, 0.2, 0.29, 0.39]
-  加噪后前 5: [0.29, 0.33, 0.85, 0.06, 1.11]
-  去噪后前 5: [0.03, 0.12, 0.26, 0.27, 0.46]
-  去噪后 MSE: 0.0079（越小越接近真实）
-  要点：真实扩散是多步迭代去噪；这里一步演示机制——网络学的是「噪声方向」
-
-=== 视频 = 图像 × 时间 ===
-  空间维度: 每帧是图像（H×W×3），扩散在帧内做
-  时间维度: 帧序列要时间一致——同一物体跨帧不能突变（帧间注意力）
-  条件: 文本提示经文本编码器注入——每帧每步都受条件引导
-
-=== 文生视频管线 ===
-  ① 文本编码: 提示词 → 文本编码器（如 T5/CLIP）→ 条件向量
-  ② 噪声初始化: 随机噪声视频张量（T 帧 × H × W × 3）
-  ③ 迭代去噪: UNet/DiT 每步去噪，帧间注意力保时间一致，文本条件引导方向
-  ④ 解码输出:  latent → 像素帧序列 → 视频文件
-
-=== 视频生成成本账 ===
-  图像生成：50 步去噪 × 单帧 ≈ 基准成本 1
-  视频生成：50 步 × T 帧（如 16 帧）× 帧间注意力开销 ≈ 成本 10-30
-  帧数与分辨率是成本双杠杆：16 帧 480p 与 64 帧 1080p 差一个数量级
-
-=== 与图像生成的关系 ===
-  图像扩散 = 视频扩散的特例（T=1 帧）
-  视频扩散 = 图像扩散 + 时间维度 + 帧间一致性约束
-  学会图像扩散，视频只差「时间一致性」这一课
-
-完成！扩散=学会去噪方向；视频=图像×时间；帧间注意力保一致。</code></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/video-generation-internals/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A toy-demo diagram: sine signal, noised, one-step denoised as three columns, MSE 0.0079 labeled.</p><code>Toy demo: sine, noised, denoised; MSE drops to 0.0079 — the denoising direction twists the signal back.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -360,12 +259,12 @@ print("\n完成！扩散=学会去噪方向；视频=图像×时间；帧间注�
 <div class="mis-no"><b>× Video generation costs about the same as image generation.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Costs differ by an order of magnitude: image 50 denoising steps on one frame is baseline 1; video 50 steps times T frames (16 and up) times inter-frame attention overhead costs 10-30. Frames and resolution are double levers — lowering frames and resolution is the first handle of cost control. Budgeting video by image cost severely underestimates.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>扩散直觉：前向加噪可逆破坏、反向去噪学习生成——生成等于学会去噪方向。</li><li>视频等于图像乘时间：帧内扩散、帧间注意力保一致、文本条件引导——三维度合成。</li><li>成本账：视频是图像 10-30 倍；帧数与分辨率双杠杆是成本控制抓手。</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know diffusion intuition: forward noising is reversible destruction (real image to pure noise); reverse denoising is learning generation (the network learns to predict noise) — generation equals learning the denoising direction.</li><li>Know video equals images times time: spatial dimension is intra-frame diffusion; temporal dimension is inter-frame attention for consistency; condition dimension is text-encoder injection for guidance — three dimensions compose video generation.</li><li>walk four pipeline steps: text encoding to condition vectors, noise-initialized tensor, iterative denoising (UNet or DiT plus inter-frame attention plus text condition), decode output frame sequence.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="L5-07">Lesson: L5-07 Multimodal Access</a></li><li><a href="A5">Lesson: A5 Image and Design</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2006.11239" rel="noopener">Denoising Diffusion Probabilistic Models (Ho et al., 2020)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2212.09748" rel="noopener">Scalable Diffusion Models with Transformers (DiT, Peebles and Xie, 2022)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/vector-databases-and-retrieval/"><span>← Previous lesson</span><b>向量数据库与检索存储：RAG 的地基</b></a>
-<a class="next" href="/en/course/anatomy-of-a-modern-llm/"><span>Next lesson →</span><b>现代 LLM 解剖：逐行读一个真实模型的 config.json</b></a>
+<a href="/en/course/vector-databases-and-retrieval/"><span>← Previous lesson</span><b>Vector Databases and Retrieval Storage: The Foundation of RAG</b></a>
+<a class="next" href="/en/course/anatomy-of-a-modern-llm/"><span>Next lesson →</span><b>Anatomy of a modern LLM: reading a real model's config.json line by line</b></a>
 </div>
 </article>
 <aside class="rail">
