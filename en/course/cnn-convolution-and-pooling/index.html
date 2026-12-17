@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>CNN: convolution and pooling | Learn AI</title>
-<meta content="L3-11 · L3 · ML and deep learning principles A 28-by-28 grayscale picture is 784 numbers, and a fully connected layer blows up the parameter count at the ver…" name="description"/>
+<title>CNN: convolution and pooling | AI Course</title>
+<meta content="A 28-by-28 grayscale picture is 784 numbers, and a fully connected layer blows up the parameter count at the very first step." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/cnn-convolution-and-pooling/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="CNN: convolution and pooling | Learn AI" property="og:title"/>
-<meta content="L3-11 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="CNN: convolution and pooling | AI Course" property="og:title"/>
+<meta content="A 28-by-28 grayscale picture is 784 numbers, and a fully connected layer blows up the parameter count at the very first step." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/cnn-convolution-and-pooling/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,15 +138,15 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="CNN: convolution and pooling | Learn AI" name="twitter:title"/><meta content="L3-11 · L3 · ML and deep learning principles" name="twitter:description"/><link href="https://learn.specul.com/course/cnn-convolution-and-pooling/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/cnn-convolution-and-pooling/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/cnn-convolution-and-pooling/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CNN: convolution and pooling | Learn AI","description":"L3-11 · L3 · ML and deep learning principles A 28-by-28 grayscale picture is 784 numbers, and a fully connected layer blows up the parameter count at the ver…","url":"https://learn.specul.com/en/course/cnn-convolution-and-pooling/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
-</head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="CNN: convolution and pooling | AI Course" name="twitter:title"/><meta content="A 28-by-28 grayscale picture is 784 numbers, and a fully connected layer blows up the parameter count at the very first step." name="twitter:description"/><link href="https://learn.specul.com/course/cnn-convolution-and-pooling/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/cnn-convolution-and-pooling/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/cnn-convolution-and-pooling/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CNN: convolution and pooling | AI Course","description":"A 28-by-28 grayscale picture is 784 numbers, and a fully connected layer blows up the parameter count at the very first step.","url":"https://learn.specul.com/en/course/cnn-convolution-and-pooling/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -168,7 +169,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/cnn-convolution-and-pooling/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -204,9 +205,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-11 · L3 · ML and deep learning principles</div>
 <h1>CNN: convolution and pooling</h1>
@@ -227,19 +227,77 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚡</span> Hand-running one 3×3 convolution</h2></header>
 <div class="ch-body"><p>Talking about the two ideas gives no feel — build the smallest possible image and run it. Take an 8-by-8 picture: the left four columns all zero, the right four columns all one hundred — one straight vertical boundary in the middle, half bright, half dark. The kernel is a 3-by-3 vertical-edge detector: the left column all minus one, the middle column all zero, the right column all plus one — nine numbers in total. Its reading is 'subtract the window's left half from its right half': when the window's right side is brighter than its left, it reports positive; when both sides are equally bright, it reports zero. The window slides across the image cell by cell, and at each stop computes 'multiply window pixels by the kernel, add everything up,' filling the result into the response grid. The number of stops need not be guessed: eight minus three plus one equals six — the response grid is 6 by 6, because the window can stop no further right than column six. Action: draw the 8-by-8 image and the 3-by-3 kernel on paper first, and mentally compute the first stop's sum.</p><p>The response grid that comes out — its third row is zero, zero, three hundred, three hundred, zero, zero. Only two cells are nonzero, positioned exactly where the window straddles the boundary: when the window covers 'three dark columns plus one bright' or 'two bright plus one dark,' right minus left equals one hundred either way, and three kernel rows multiply it up to three hundred. Positions that are uniformly dark or uniformly bright all report zero — this kernel has no reaction to 'even brightness,' only sensitivity to 'abrupt change.' That is the entire meaning of a feature detector: nine numbers define one pattern, and wherever the kernel walks, it detects; weight sharing shows itself most plainly here — all thirty-six positions of the response grid use the same bundle of nine numbers, and the knob count stays nine. Real networks carry dozens or hundreds of kernels, each detecting one pattern, and the response grids stack into dozens or hundreds of layers — patterns piece together from edges and corners into parts, then into wholes, connecting to the layered picture from the neural-networks-I lesson. Action: run the code and check the output, then change the picture to a bright bottom half — guess which row the response lands in before verifying.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/cnn-convolution-and-pooling/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; no randomness, output fully deterministic.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
+
+img = np.zeros((8, 8))
+img[:, 4:] = 100
+
+kernel = np.array([[-1, 0, 1],
+                   [-1, 0, 1],
+                   [-1, 0, 1]])
+
+n = img.shape[0] - 2
+resp = np.zeros((n, n))
+for i in range(n):
+    for j in range(n):
+        resp[i, j] = float(np.sum(img[i:i + 3, j:j + 3] * kernel))
+
+print('response shape', resp.shape)
+print('row 3:', [int(v) for v in resp[3]])</code></pre><div class="code-expected"><b>Expected output</b><code>response shape (6, 6)
+row 3: [0, 0, 300, 300, 0, 0]</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; no randomness, output fully deterministic.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>An 8-by-8 pixel grid: left half gray, right half bright; a 3-by-3 kernel hovers over the grid, containing minus one, zero, plus one; on the right, a 6-by-6 response grid with two cells lit at three hundred and the rest dark.</p><code>kernel = [[-1,0,1] ×3] | response 6×6 | row 3: [0, 0, 300, 300, 0, 0]</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⏳</span> Pooling: keeping the strongest response</h2></header>
+<div class="ch-body"><p>After the kernels finish sliding, every position has accumulated a response value; with so many positions, the accounting starts growing heavy again. Pooling does the lightening: cut the response grid into non-overlapping small blocks, and keep only one representative number per block — most commonly the largest, called max pooling; the average is called average pooling. The code experiments on a 4-by-4 patch of numbers, cutting it into 2-by-2 blocks and keeping each block's maximum: the largest in the upper-left block is 6, upper-right 8, lower-left 9, lower-right 5 — 4 by 4 compressed into 2 by 2, one line of code. Pooling buys three things: resolution halves, so the computation and parameters of every later layer shrink along with it; only the strongest response stays, because 'where roughly the boundary is' matters more than 'which exact cell the boundary sits in'; and position information within each block gets smoothed over, incidentally buying tolerance to small shifts — move the pattern by half a cell and the block's maximum often does not change. Action: run the code and check the result, then mentally name the upper-left block's three losers.</p><p>Pooling has its price too, and the boundary must be stated. The steepest cost is exact position: keeping only one number per block discards the information of 'which cell inside the block holds the 6' — so pooling cannot be stacked too many layers, or localization grows blurrier. Precisely for this reason, modern networks often take another road: replacing pooling with strided convolution, letting the network learn how to downsample itself — same idea, more knobs. The textbook-level lineage: LeCun's team's 1998 LeNet established the 'convolution and pooling alternating' skeleton and used it to read handwritten zip-code digits — the ancestor of every later vision network; for the twenty-odd years since, this skeleton has swapped countless parts while the alternating main rhythm has barely changed. Action: mentally compute what the same 4-by-4 patch would give under average pooling — four blocks' worth; compute first, then check: the upper-left block is three point seven five.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
+
+region = np.array([[1, 3, 2, 4],
+                   [5, 6, 7, 8],
+                   [9, 8, 0, 1],
+                   [2, 3, 4, 5]])
+
+pooled = region.reshape(2, 2, 2, 2).max(axis=(1, 3))
+print([[int(v) for v in row] for row in pooled])</code></pre><div class="code-expected"><b>Expected output</b><code>[[6, 8], [9, 5]]</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; no randomness, output fully deterministic.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A 4-by-4 grid of numbers cut by dashed lines into four 2-by-2 blocks; each block's largest number is circled and jumps to the right, landing in a 2-by-2 mini-grid; beside it, a pencil strikes out the block's other numbers.</p><code>Max pooling 2×2: [[6, 8], [9, 5]] | resolution halved, strongest kept, shift-tolerant</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">➗</span> The parameter account: 7840 versus 320</h2></header>
 <div class="ch-body"><p>Put the first act's waste into numbers. Two accounts side by side. Account one, the fully connected way — wiring 784 pixels straight to 10 classification scores, one knob per pixel per score: 784 times 10, seven thousand eight hundred forty. Account two, the convolutional way — one layer of 32 filters at 3 by 3: each filter is 3 by 3 by 1 channel plus one bias, ten numbers in all, so 32 filters make three hundred twenty. On the same 28-by-28 image, the two ways of organizing connections differ by a factor of twenty-four point five in knobs. The bookkeeping must be stated plainly: this account compares 'one fully connected layer going straight to classification scores' with 'one convolutional layer' — it does not declare convolution better everywhere. In real networks, convolutional layers extract features and a fully connected layer still aggregates them for classification. What it shows is something else: the parameter scales of the two connection styles are of fundamentally different orders. Action: run the code and check the three numbers.</p><p>Hidden inside this account is a more durable conclusion: a convolutional layer's knob count is independent of the image size. The knob count equals 'kernel size times filter count'; when the image grows, only the response grid grows and the sliding stops multiply — the knobs do not increase by one. Fully connected is the opposite: one more pixel means one more knob for every output. That is the confidence with which convolutional networks dare to eat high-resolution images — as photos grow from 28 square to several hundred square, the first layer's account does not budge. Meanwhile, take a look at the skeleton too: LeNet's structure of 'alternating convolution and pooling, capped by a fully connected layer at the end' became the standard opening of later vision networks; it later gained new parts like batch normalization and residual connections, but the main line — local windows extract features, layer-by-layer aggregation makes judgments — never changed. Action: compute the parameters of a convolutional layer with 64 filters and a 5-by-5 kernel — 5 by 5 by 1 plus 1, then times 64.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/cnn-convolution-and-pooling/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Pure arithmetic, verified locally with Python 3.14.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>full = 28 * 28 * 10
+conv = (3 * 3 * 1 + 1) * 32
+print('fully connected first layer:', full)
+print('conv layer (32 filters):', conv)
+print('ratio: {:.1f}'.format(full / conv))</code></pre><div class="code-expected"><b>Expected output</b><code>fully connected first layer: 7840
+conv layer (32 filters): 320
+ratio: 24.5</code></div><div class="code-note">Pure arithmetic, verified locally with Python 3.14.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Two open ledgers: the left page densely packed with 7840 tiny knob squares, the right page drawing only 32 small groups totaling 320; between the pages a large greater-than sign, marked 24.5 beside it.</p><code>Fully connected 784×10 = 7840 | convolution (3×3×1+1)×32 = 320 | 24.5× apart | convolution knobs are image-size-independent</code></div>
 </section>
 <section class="chapter" id="s4">
 <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚙</span> For real: a minimal skeleton on MNIST</h2></header>
 <div class="ch-body"><p>The previous three acts practiced on artificial little images; this one points the camera at MNIST, the classic dataset for handwritten-digit recognition: sixty thousand 28-by-28 handwritten digit pictures, each labeled with one of zero through nine — the public runway on which vision networks post their scores. Training a real classifier on it stretches pure numpy thin — you need a deep learning framework to manage tensors, automatic differentiation, and data loading. The code below is a minimal PyTorch skeleton: two 'convolution, activation, pooling' stages, capped by a fully connected layer emitting ten scores, with cross-entropy loss, the Adam optimizer, and a single epoch. Nothing new in the skeleton: the 3-by-3 convolution is act two's small window, the activation is the previous lesson's ReLU, pooling is act three's keep-the-largest, and cross-entropy is an old friend from the loss lessons — every part is familiar, merely assembled inside a framework. Action: match each layer of the skeleton to the concepts of the previous three acts, one by one.</p><p>First, state the code's running prerequisites, then read its structure. Prerequisites: PyTorch and torchvision must be installed, and the first run downloads the MNIST dataset online; this lesson's writing environment is pure numpy without the framework installed, so this block is marked pending live run, with numbers to come from measured runs at the video stage — an honest annotation, not laziness. Read the structure layer by layer: the input is 28 by 28 single-channel; the first convolution produces 8 response maps of 26 by 26, pooling shrinks them to 13 by 13; the second convolution produces 16 maps of 11 by 11, pooling to 5 by 5; flattened into 400 numbers, the fully connected layer emits 10 scores. After one epoch it prints the average loss — normally you will see the loss clearly descend; the exact numbers await the live run. To dig further, double the filter count or raise epochs to five, and accuracy will climb again — a direction you can verify with your own hands. Action: read through the code once and mark which lines correspond to 'local window' and which to 'weight sharing.'</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/cnn-convolution-and-pooling/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Requires PyTorch, torchvision, and an online MNIST download; this lesson's writing environment is pure numpy, so it was not run — loss numbers will come from the video-stage live run.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-pending">Live run pending</span></div><pre><code>import torch
+import torch.nn as nn
+from torchvision import datasets, transforms
+
+train = datasets.MNIST('data', train=True, download=True,
+                       transform=transforms.ToTensor())
+loader = torch.utils.data.DataLoader(train, batch_size=64, shuffle=True)
+
+net = nn.Sequential(
+    nn.Conv2d(1, 8, 3), nn.ReLU(), nn.MaxPool2d(2),
+    nn.Conv2d(8, 16, 3), nn.ReLU(), nn.MaxPool2d(2),
+    nn.Flatten(), nn.Linear(16 * 5 * 5, 10))
+loss_fn = nn.CrossEntropyLoss()
+opt = torch.optim.Adam(net.parameters(), lr=1e-3)
+
+for epoch in range(1):
+    for x, y in loader:
+        opt.zero_grad()
+        loss = loss_fn(net(x), y)
+        loss.backward()
+        opt.step()
+    print('epoch', epoch, 'loss {:.3f}'.format(loss.item()))</code></pre><div class="code-note">Requires PyTorch, torchvision, and an online MNIST download; this lesson's writing environment is pure numpy, so it was not run — loss numbers will come from the video-stage live run.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A cross-section of an assembly line: a 28-by-28 grid enters at the left, passes a convolution drum, a rolling press, another set of drums, another press, and spits out 10 score slots at the right end; above the line hangs a yellow 'pending live run' sign.</p><code>28×28 → conv(8) → pool → 13×13 → conv(16) → pool → 5×5 → fully connected → 10 scores</code></div>
 </section>
 <section class="chapter" id="s5">
@@ -257,12 +315,12 @@
 <div class="mis-no"><b>× A convolutional network's first layer can already learn whole concepts like 'cat.'</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Textbook-level consensus: early layers learn local patterns like edges and color blobs; parts and wholes are pieced together layer by layer — the layered picture from the first lesson applies here just the same.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State convolution's two core ideas: the local window and weight sharing.</li><li>Hand-run a 3×3 convolution kernel, report where the response grid is nonzero, and explain why.</li><li>Use 2×2 max pooling to compress 4×4 into 2×2, and say what pooling buys.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Convolution's two core ideas are the local window and weight sharing: a small window sees one block of pixels, one bundle of numbers slides across the whole image, buying a translation-invariance prior.</li><li>The 3×3 vertical-edge kernel reports only where it straddles a boundary, and pooling compresses 4×4 into 2×2 — the first demos feature detection, the second demos load-lightening and shift tolerance.</li><li>A convolutional layer's parameters equal kernel size times filter count, independent of image size; the skeleton of alternating convolution and pooling capped by a fully connected layer has run from LeNet to today.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%9C%BA%E5%99%A8%E8%A7%86%E8%A7%89/">Term: machine vision</a></li><li><a href="https://learn.specul.com/en/term/%E6%AE%8B%E5%B7%AE%E8%BF%9E%E6%8E%A5/">Term: residual connection</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="http://yann.lecun.com/exdb/publis/pdf/lecun-01a.pdf" rel="noopener">LeCun, Bottou, Bengio &amp; Hinton: Gradient-Based Learning Applied to Document Recognition (LeNet and handwritten-digit recognition, 1998)</a><small>Proceedings of the IEEE · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 9: Convolutional Networks (the textbook treatment of convolution, pooling, and the skeleton)</a><small>Goodfellow, Bengio & Courville (free online draft) · Textbook consensus</small></li><li><a href="https://pytorch.org/docs/stable/nn.html" rel="noopener">PyTorch official documentation: neural network modules (the nn package, interfaces used by the MNIST skeleton)</a><small>PyTorch project · Official docs</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="http://yann.lecun.com/exdb/publis/pdf/lecun-01a.pdf" rel="noopener">LeCun, Bottou, Bengio &amp; Hinton: Gradient-Based Learning Applied to Document Recognition (LeNet and handwritten-digit recognition, 1998)</a><small>Proceedings of the IEEE · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 9: Convolutional Networks (the textbook treatment of convolution, pooling, and the skeleton)</a><small>Goodfellow, Bengio &amp; Courville (free online draft) · Textbook consensus</small></li><li><a href="https://pytorch.org/docs/stable/nn.html" rel="noopener">PyTorch official documentation: neural network modules (the nn package, interfaces used by the MNIST skeleton)</a><small>PyTorch project · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/activations-and-initialization/"><span>← Previous lesson</span><b>Activations and initialization: the shape of the bend and the size of the starting point</b></a>
-<a class="next" href="/en/course/rnns-and-their-limits/"><span>Next lesson →</span><b>RNNs and their limits</b></a>
+<a href="../activations-and-initialization/"><span>← Previous</span><b>Activations and initialization: the shape of the bend and the size of the starting point</b></a>
+<a class="next" href="../rnns-and-their-limits/"><span>Next →</span><b>RNNs and their limits</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -274,12 +332,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -344,13 +401,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

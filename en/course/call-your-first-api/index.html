@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Calling an API: your script asks the model for the first…</title>
-<meta content="L2-03 · L2 · Coding and math foundations" name="description"/>
+<title>Calling an API | AI Course</title>
+<meta content="Your script can read and write files; this lesson makes it ask the model: your first large-model API call…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/call-your-first-api/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Calling an API: your script asks the model for the first…" property="og:title"/>
-<meta content="L2-03 · L2 · Coding and math foundations" property="og:description"/>
+<meta content="Calling an API | AI Course" property="og:title"/>
+<meta content="Your script can read and write files; this lesson makes it ask the model: your first large-model API call…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/call-your-first-api/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Calling an API: your script asks the model for the first…" name="twitter:title"/><meta content="L2-03 · L2 · Coding and math foundations" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Calling an API | AI Course" name="twitter:title"/><meta content="Your script can read and write files; this lesson makes it ask the model: your first large-model API call…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Calling an API | AI Course","description":"Your script can read and write files; this lesson makes it ask the model: your first large-model API call…","url":"https://learn.specul.com/en/course/call-your-first-api/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/call-your-first-api/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L2 · Coding and math foundations</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L2 · Coding and math foundations</div>
 <section class="course-hero">
 <div class="kicker">L2-03 · L2 · Coding and math foundations</div>
 <h1>Calling an API: your script asks the model for the first time</h1>
@@ -226,20 +226,26 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✉</span> Your first translation script: the four-move skeleton</h2></header>
 <div class="ch-body"><p>Now turn the round trip into code. A complete translation script has just four moves: import the library, assemble the request, send and wait, extract the result. The snippet below is a full translation-script structure: read the key from an environment variable, specify the endpoint and model name, put the system prompt and the sentence to translate into a messages list, and send with a timeout. Note that this code has not been live-run this time — it needs your own API key and network environment, and calling it would incur real costs; treat it as a structural example, and swap in your vendor's endpoint and model name to connect to the real thing. The shape of the code and the order of moves match the real interfaces of major vendors. When reading this code, do not get stuck on the exact spelling of a parameter; hold onto the four-move skeleton first — parameter details can wait for the docs, and the skeleton is what makes code readable.</p><p>Let us map the four moves onto the code so you can follow other people's scripts later. Move one, import: the requests library sends HTTP requests, installed with a single pip command; the key is read with the os library from an environment variable, never hardcoded. Move two, assemble: the URL says “where to send,” the headers say “what identity to show” (the key hides in there), and the json parameter is “what the request slip says” — model name and messages list all live at this level. Move three, send and wait: the timeout parameter tells the program “wait at most this many seconds,” and raise_for_status turns HTTP error codes into exceptions so mistakes are not silently swallowed. Move four, extract: the response is one big JSON, and the model's answer usually hides several layers deep; the next section unpacks it. Action: read the code once and mark which line belongs to which move — if you can mark them all, you have read it.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/call-your-first-api/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; fake_response is an invented sample whose shape follows the common OpenAI-compatible interface, and the total 28 is an example value.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/call-your-first-api/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A four-cell conveyor belt: import, assemble request, send and wait, extract result; the mascot places the request slip on the belt and it moves cell by cell.</p><code>Four moves: import → assemble → send and wait → extract</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Unpacking the response: catching the JSON</h2></header>
+<div class="ch-body"><p>The model has “spoken,” but what it spits out is one big JSON string, not a ready-made sentence. Do not panic — this is exactly the json library from the previous lesson. Response shapes vary slightly between vendors, but the core is almost always these pieces: the answer text usually sits inside a choices-like list, token usage lives in a usage field, and error information occupies a dedicated field when something goes wrong. The code below simulates receiving a response with a pre-made “fake response” and practices two actions — extracting the answer and counting tokens. It needs no network and no key, runs as-is on your machine, and the output is the machine's real output.</p><p>Notice the chain of brackets and dots in the code: take the first element of choices inside data, then its message, then its content — reading it is like reading an address: from the building to the unit door to the room number. When you meet a vendor's response example later, first find which layer holds the answer text, then write the code by following the address. The token total of 28 is an invented example number for practicing extraction only; actual billing follows the vendor's usage figures and invoice. Action: change the content inside fake_response to another sentence, run again, and see whether the output follows — if it does, this layer is yours. The four moves of this lesson — send a request, unpack the response, guard against failures, receive a stream — will all recur in your later scripts; get acquainted with them now.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/call-your-first-api/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>The mascot opens a gift box (the response JSON) layer by layer, pulling out a card labeled “answer” and a coin labeled “tokens.”</p><code>data[“choices”][0][“message”][“content”] = the answer text
 usage field = token count for this call</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> Timeouts and retries: never let the program hang</h2></header>
 <div class="ch-body"><p>Networks are never as obedient as you imagine: a cable gets kicked, a service gets busy, a request gets lost — all can happen. Without defenses, a program freezes while waiting, and from the outside it looks dead. So two pieces of equipment are essential. First, a timeout: when sending a request, state the maximum seconds to wait; past it, the program raises an error instead of waiting forever. Second, a retry: transient errors like network jitter often succeed on the next attempt, so wrap the failure in a loop, wait a bit, and try again. But retries have discipline: never retry forever, and let the gap between attempts grow longer each time — this is called exponential backoff. Otherwise, when the other side is already overloaded, you are the one hammering the door, making the jam worse. One more thing: do not set the timeout too short either. A model may legitimately take ten-plus seconds for a long answer, so a three-second timeout manufactures your own failures; the sane approach is a waiting budget per task type.</p><p>The code below shows the full shape of “timeout plus backoff retry.” The flaky_api function simulates an unstable service: it fails the first two times and succeeds on the third, so the retry logic can be live-run and verified without network access. Watch the output: each failure prints the attempt number and the wait, the gap doubling from 0.1 to 0.2 seconds; finally the answer arrives, three calls in total. In a real project, replace the function wrapped by call_with_retry with your actual request — the retry skeleton stays untouched. The habit itself is worth learning: simulate the failure first, then verify the defense. All defensive code should be tested against simulated failures, not discovered broken when a real failure arrives.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/call-your-first-api/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; flaky_api simulates an unstable service to exercise retry logic only — replace it with your real request in production.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/call-your-first-api/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A relay runner: the first two baton passes (attempts) drop, the third catches it and sprints to the finish; a roadside sign reads “gap doubles.”</p><code>timeout = max wait | retry = try again | backoff = doubling gap</code></div>
 </section>
 <section class="chapter" id="s4">
 <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">✨</span> Streaming output: why text appears piece by piece</h2></header>
 <div class="ch-body"><p>Have you noticed that when chatting with AI products, answers appear piece by piece instead of being dumped in one lump after a long wait? That is streaming output: the model generates segment by segment, the service returns segment by segment, and your program catches and displays each small block. The benefit is that you never wait for the whole thing — the experience difference is night and day; the cost is that receiving code changes from “one shot” to “loop and append.” The code below simulates receiving three small blocks and concatenating them into a full sentence — the principle is identical to real streaming, except the blocks here are pre-made. In a real interface, the blocks keep arriving from the network. In real projects, the server also numbers each block or marks the end, and the program relies on those marks to know when it is done; this example skips that step to keep the joining principle visible.</p><p>Streaming has one hidden prerequisite worth knowing: not every interface supports it, or your library version may be too old to receive streams — in that case the program falls back to “wait for everything, then return it all at once.” Functionality is unaffected; only the experience differs. So when reading a streaming example, first confirm the interface you call supports it. One practical tip: when you really run streaming code, watch the rhythm of the output — too fast and it is basically the same as a bulk return; too slow and the network or the simulation may be the culprit. Streaming is an experience-layer optimization, not a capability upgrade; do not over-weight it. The next lesson goes deep into JSON: the response you unpacked today is exactly that kind of data, and once you master parsing and nesting, it can also drive your scripts in reverse.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/call-your-first-api/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; chunks simulates a stream — in a real interface the blocks keep arriving from the network.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/call-your-first-api/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A sushi conveyor belt: small plates (text blocks) come out one by one, and the mascot catches them to assemble a full sentence; a sign at the entrance reads “streaming.”</p><code>Streaming = receive a block → append → display</code></div>
 </section>
 <section class="chapter" id="s5">
@@ -258,12 +264,12 @@ Estimate volume before bulk jobs</code></div>
 <div class="mis-no"><b>× Hardcoding the API key is fine; it is just a personal script.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Keys spread with code sharing, screenshots, and repository uploads; once leaked, others can call in your name and bill to your account. Read keys from environment variables and keep that habit all the way to production; revoke and regenerate immediately on any leak.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Describe the request-response flow of an API call and recognize the four-move skeleton.</li><li>Read the structure of a complete translation script that calls a large-model API.</li><li>Write a call wrapper with a timeout and backoff retries.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>An API call has four moves: import, assemble the request, send and wait, extract the result; every request is stateless.</li><li>Timeouts prevent waiting forever; retries prevent giving up after one failure — with exponential backoff between attempts.</li><li>Keys live in environment variables, never in code or repos; bills count tokens, so estimate volume before bulk jobs.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E7%94%A8%20AI%20%E5%81%9A%E7%BF%BB%E8%AF%91%E4%B8%8E%E6%9C%AC%E5%9C%B0%E5%8C%96/">Guide: How to use AI for translation and localization</a></li><li><a href="https://learn.specul.com/en/guide/%E6%A8%A1%E5%9E%8B%20API%20%E6%80%8E%E4%B9%88%E8%B0%88%20SLA%20%E4%B8%8E%E9%80%80%E5%87%BA%E6%9D%A1%E6%AC%BE/">Guide: How to negotiate SLA and exit terms for model APIs</a></li><li><a href="https://learn.specul.com/en/term/%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BA/">Term: Streaming output</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://requests.readthedocs.io/" rel="noopener">requests documentation</a><small>Requests Project · Official docs</small></li><li><a href="https://datatracker.ietf.org/doc/html/rfc9110" rel="noopener">RFC 9110: HTTP Semantics</a><small>IETF · Official docs</small></li><li><a href="https://platform.openai.com/docs/api-reference" rel="noopener">OpenAI API Reference (example of an OpenAI-compatible interface)</a><small>OpenAI · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BA/" rel="noopener">Site term: Streaming output</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/data-and-files/"><span>← Previous lesson</span><b>Data and files: moving data in and out of your scripts</b></a>
-<a class="next" href="/en/course/json-and-config/"><span>Next lesson →</span><b>JSON and config: moving parameters out of your code</b></a>
+<a href="../data-and-files/"><span>← Previous</span><b>Data and files: moving data in and out of your scripts</b></a>
+<a class="next" href="../json-and-config/"><span>Next →</span><b>JSON and config: moving parameters out of your code</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -275,12 +281,11 @@ Estimate volume before bulk jobs</code></div>
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -345,13 +350,6 @@ Estimate volume before bulk jobs</code></div>
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

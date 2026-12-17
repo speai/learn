@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Autoregressive generation | Learn AI</title>
-<meta content="L3-16 · L3 · ML and deep learning principles" name="description"/>
+<title>Autoregressive generation | AI Course</title>
+<meta content="How does a model 'write' a sentence? One character at a time: compute the next character's score table, pick one and append it, then compute again." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/autoregressive-generation/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Autoregressive generation | Learn AI" property="og:title"/>
-<meta content="L3-16 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="Autoregressive generation | AI Course" property="og:title"/>
+<meta content="How does a model 'write' a sentence? One character at a time: compute the next character's score table, pick one and append it, then compute again." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/autoregressive-generation/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Autoregressive generation | Learn AI" name="twitter:title"/><meta content="L3-16 · L3 · ML and deep learning principles" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Autoregressive generation | AI Course" name="twitter:title"/><meta content="How does a model 'write' a sentence? One character at a time: compute the next character's score table, pick one and append it, then compute again." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Autoregressive generation | AI Course","description":"How does a model 'write' a sentence? One character at a time: compute the next character's score table, pick one and append it, then compute again.","url":"https://learn.specul.com/en/course/autoregressive-generation/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/autoregressive-generation/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-16 · L3 · ML and deep learning principles</div>
 <h1>Autoregressive generation</h1>
@@ -226,13 +226,19 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Training the smallest character model</h2></header>
 <div class="ch-body"><p>To run the generation loop, we first need a 'compute the next character's scores' function. This lesson uses the smallest trainable toy model: a two-character score table. The corpus is four short sentences — 'machine learning is very interesting, I love machine learning, natural language is very interesting, I love natural language' — and the vocabulary has twelve characters in total. The model has exactly one parameter matrix: row i stores the raw scores for 'what can follow character i,' and after softmax it becomes that character's next-character distribution. Training is still the familiar three beats: forward to compute the distribution and the loss; backward for the gradient — prediction minus actual, the cross-entropy old recipe from the level above; then update along the gradient. Seed seven, four hundred epochs, learning rate zero point five, full batch. The code reports the loss every hundred epochs and prints the distribution after the character for 'machine' at the end. Action: before running, guess — what is the loss starting point roughly? Hint: guessing blindly among twelve characters gives each about one in twelve.</p><p>Look at the output. The loss drops from 2.56 to 0.14: the model practices from 'guessing blindly' to 'mostly reliable,' and the 2.56 starting point is the same order as the ln twelve of about 2.48 just guessed — a uniform distribution over twelve characters should land right there. The vocabulary line shows the twelve characters sorted by encoding. The most interesting line is the last: after the character for 'machine,' the top score is the character for 'device,' with probability 0.937 — in the corpus that character is always followed by it (as in 'machine learning'), and this deterministic pattern is learned through and through. An honest note on the toy's boundary: it remembers 'what follows this character,' understands neither grammar nor meaning, and its context is only the previous character; in a real model the next character's scores come from the complete block of the previous lesson, which sees the entire preceding text. But the training three beats and the generation loop are word-for-word identical to a real model's. Action: after running, change the query character to the one for 'study,' see who scores highest after it, and check against the corpus why.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/autoregressive-generation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Python 3 + numpy; the training section is word-for-word identical to the previous act's, seed seven; sampling seed eleven, output reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/autoregressive-generation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A 12-by-12 score-table grid with the row for the character 'machine' highlighted, its row end connected to a softmax-compressed probability bar whose 'device' bar is longest; beside it, a descending loss curve falling from 2.56 to 0.14.</p><code>Loss 2.56 → 0.14 | 'machine' → 'device' probability 0.937 | context is only the previous character</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Greedy and temperature: same table, different picking</h2></header>
+<div class="ch-body"><p>The model is trained; run the generation loop. The code contains a training section identical to the previous act's — same seed, same model — then starts from the first person pronoun and generates ten characters with three strategies. The first is greedy: at every step pick the highest-scoring character — the most stable, but also the most one-track-minded. The second and third are temperature sampling: first divide the scores by the temperature T, then softmax — T below one sharpens the distribution so high-scoring characters gain an even bigger advantage and the output turns more conservative; T above one flattens it so low-scoring characters also get a chance and the output turns bolder; then draw one according to the distribution. In the code T takes zero point five and two point zero, and the sampling uses a fixed random seed of eleven so every run gives the same result. Action: before running, predict — what are the first few characters of the greedy output most likely to be?</p><p>Reading the output. The greedy output's first nine characters retrace the corpus's most familiar paths end to end; the tenth character comes from the row of the character meaning 'interesting': in the corpus that character only ever appears at sentence ends and was never a preceding character, so its row was never trained, and greedy is picking among untrained initial random scores. Temperature zero point five stays mostly on the greedy path with occasional deviations; temperature one point zero starts jumping, with the character 'natural' popping up after 'study'; temperature two point zero is basically a random walk and the sentence falls apart. This also explains 'why the same prompt gives different outputs twice': the score table is fixed, but sampling has randomness — temperature and seed decide how much, and server-side batching and model versions can also throw a wrench in. Action: fix the seed at eleven, run temperature one point zero twice to see whether the outputs match, then change the seed and run again — that is one of the controllable factors behind the question.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/autoregressive-generation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>Four conveyor belts side by side: the greedy belt copies the corpus path without a wrong step; the zero-point-five belt occasionally deviates by one character; the one-point-zero belt deviates more; the two-point-zero belt's characters fly everywhere. The same score table sits at the end of every belt.</p><code>Greedy: highest score each step | temperature sharpens the distribution | seed decides which random stream is drawn</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> Which bill the KV cache saves</h2></header>
 <div class="ch-body"><p>Back to act one's cost bill: when generating the t-th character, the new character must 'look back' at all preceding characters — in self-attention, that means taking the new character's Q against every old character's K to compute scores, then a weighted sum of each character's V. Where do K and V come from? From linear projections of each character's vector. If every step recomputes the projections of the whole prefix, the previous step's work is thrown away entirely: generating eight characters without a cache means computing one through eight, thirty-six rows of K/V projections in total; with a cache, the previous step's results are stored and each step computes only one row for the fresh character — eight rows in total. This is the KV cache — trading a little memory to eliminate the repeated work of 'recomputing old characters.' Note what is saved: only the projection step; the part where the new character scores against all old K's cannot be saved, because every step's Q is new. Action: write down the six words 'saves projections, not scoring' — that is the cache's boundary.</p><p>Look at the live-run table. The cumulative projection rows without cache are one, three, six, ten, fifteen, twenty-one, twenty-eight, thirty-six — the sum of the first t natural numbers; with cache, one through eight. Generating eight characters, the no-cache count is four and a half times the cached one. The longer the sequence, the wider the gap: at a hundred characters, no cache needs five thousand and fifty rows versus a hundred cached — a fifty-and-a-half-fold difference. Two boundary notes. First, the cache only saves 'recomputing old characters' projections'; the part where the new character's Q scores against all old K's remains, and it grows with the square of length — this is the root of the context-window cost and the bill the compute lesson will settle later. Second, the cache itself occupies memory: the K and V of every layer and every character must be stored, the longer the sequence the more is stored, and memory is one of the ceilings on generation length too. Action: compute by hand — when generating a hundred characters, what are the cumulative row counts with and without cache?</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/autoregressive-generation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">A pure-Python counting demo in units of 'one layer's K/V projection rows,' excluding overhead of other layers.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/autoregressive-generation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>Two stacks of blocks in contrast: the left stack is rebuilt entirely at every step (thirty-six blocks in total), the right stack adds only one fresh block per step (eight in total); below the right stack, a small box labeled 'memory' stores the saved old blocks.</p><code>Generating eight characters: no cache 36 rows | cache 8 rows | 4.5× saved | saves projections, not scoring</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -255,12 +261,12 @@
 <div class="mis-no"><b>× The KV cache is a memory upgrade — with enough memory, no cache is needed.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>What the cache saves is repeated computation, not storage: without it, every step recomputes the K/V projections of the whole prefix and the computation grows with the square of length — it trades memory for compute, and memory is its other cost.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Walk through the autoregressive generation loop: compute the score table, append a picked character, and roll to the next step.</li><li>Train the smallest toy character model and report the loss drop and the distribution after the character for 'machine'.</li><li>Compare greedy and different temperatures' outputs, and explain what the seed and the temperature each do.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Autoregressive generation rolls character by character: compute the next character's score table, append a picked character, feed it back, and compute again — no whole-sentence draft, only rolling.</li><li>Greedy takes the highest score every step, stable but prone to repetition; temperature sharpens or flattens the distribution, low is conservative and high is bold, and the seed decides which random stream is drawn.</li><li>The KV cache stores old characters' K and V so each step computes only the fresh one: generating eight characters, thirty-six rows become eight, a four-and-a-half-fold difference; but scoring the new character against all old K's remains and grows with the square of length.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/course/why-outputs-vary/">Course: Why the same prompt gives different outputs</a></li><li><a href="https://learn.specul.com/en/term/%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81/">Term: speculative decoding</a></li><li><a href="https://learn.specul.com/en/course/train-char-model/">Related lesson</a></li><li><a href="https://learn.specul.com/en/course/scaling-laws/">Related lesson</a></li><li><a href="https://learn.specul.com/en/course/compute-ledgers/">Related lesson</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener">Holtzman et al.: The Curious Case of Neural Text Degeneration (greedy decoding's bland repetition problem and the sampling fix, ICLR 2020)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener">Site term: autoregressive generation</a><small>Specul Learn · Glossary entry</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">Site term: KV cache</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/transformer-block/"><span>← Previous lesson</span><b>Transformer II: the complete block</b></a>
-<a class="next" href="/en/course/scaling-laws/"><span>Next lesson →</span><b>Scaling laws: the power laws of parameters, data, and compute</b></a>
+<a href="../transformer-block/"><span>← Previous</span><b>Transformer II: the complete block</b></a>
+<a class="next" href="../scaling-laws/"><span>Next →</span><b>Scaling laws: the power laws of parameters, data, and compute</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -272,12 +278,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -342,13 +347,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

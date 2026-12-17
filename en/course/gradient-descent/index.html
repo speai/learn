@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Optimization: gradient descent — how a model walks down…</title>
-<meta content="L2-16 · L2 · Coding and math foundations" name="description"/>
+<title>Optimization: gradient descent | AI Course</title>
+<meta content="The gradient tells us which way is uphill, but knowing is not arriving. Training walks down the hill step by step along the gradient, toward the valley floor." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/gradient-descent/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Optimization: gradient descent — how a model walks down…" property="og:title"/>
-<meta content="L2-16 · L2 · Coding and math foundations" property="og:description"/>
+<meta content="Optimization: gradient descent | AI Course" property="og:title"/>
+<meta content="The gradient tells us which way is uphill, but knowing is not arriving. Training walks down the hill step by step along the gradient, toward the valley floor." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/gradient-descent/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Optimization: gradient descent — how a model walks down…" name="twitter:title"/><meta content="L2-16 · L2 · Coding and math foundations" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Optimization: gradient descent | AI Course" name="twitter:title"/><meta content="The gradient tells us which way is uphill, but knowing is not arriving. Training walks down the hill step by step along the gradient, toward the valley floor." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Optimization: gradient descent | AI Course","description":"The gradient tells us which way is uphill, but knowing is not arriving. Training walks down the hill step by step along the gradient, toward the valley floor.","url":"https://learn.specul.com/en/course/gradient-descent/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/gradient-descent/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L2 · Coding and math foundations</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L2 · Coding and math foundations</div>
 <section class="course-hero">
 <div class="kicker">L2-16 · L2 · Coding and math foundations</div>
 <h1>Optimization: gradient descent — how a model walks down the loss hill</h1>
@@ -226,13 +226,19 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> The core update rule: all of training in one line</h2></header>
 <div class="ch-body"><p>Written as a formula, the walking rule is a single line: new parameter = old parameter − learning rate × gradient. The minus sign guarantees you go downhill, and the learning rate decides how big each step is. Now let us run a minimal example: fitting one parameter to four data points, where the model is y = w·x² and the data is generated from y = 2x²; the loss is the mean squared error — the average of squared differences between prediction and truth — and the gradient comes straight from the derivative formula. The code starts at w = 0 and takes eleven steps: the loss begins at 22.125, drops to 4.42 after one step, reaches 0.88 after two, only 0.18 after three, and stands at 0.000002 by the eleventh, while w hugs 2.0 — exactly the coefficient that generated the data. Note the rhythm: the first few steps fall like a rock, one stride covering more than half the distance; the closer to the valley floor, the slower the crawl. This 'fast first, slow later' curve is the most common face of gradient descent, and the first thing to learn to read in any training log later on.</p><p>One detail deserves a pause: why does the loss not reach exactly zero? Two reasons. First, the step size is fixed: near the valley floor the same big stride 'jumps over' the bottom and oscillates between the two sides; fortunately the closer to the floor the smaller the slope, so the actual steps shrink and the oscillation narrows too. Second, this is the shape of the terrain at work: small slopes where it is flat, big slopes where it is steep — the gradient naturally comes with a 'slow down near the valley floor' effect, a property we will reuse again and again. Real training is far from this ideal: the data carries noise, the terrain has many valleys, and the loss usually never reaches zero — but the fast-descending phase always exists. This also gives the first handle for reading curves: a loss that keeps dropping clearly means the fast phase is still on; a curve that flattens means it is approaching some valley floor — whether that valley is a good one comes in the fifth section. Action: run the code, change lr from 0.05 to 0.005, watch the first ten steps, then change it back.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/gradient-descent/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the three learning rates each run for thirty steps and only key step numbers are printed; the diverging run's numbers grow exponentially and are not shown in full.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/gradient-descent/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A small figure pushes a huge metal ball down a smooth curved valley: near the top the ball moves fast and the footprints are far apart, near the valley floor the footprints are dense and tiny; on a screen at the right, a loss curve descends from 22.125 to nearly zero in sync with the ball's position.</p><code>w ← w − learning rate × gradient | Eleven steps: loss 22.125 → 0.000002 | Fast first, slow later</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Learning rate: the most important knob in deep learning</h2></header>
+<div class="ch-body"><p>Now let us turn the learning-rate knob and show you. The code runs three values side by side on the same data from the same starting point. The first, 0.005, is too small: after twenty-nine steps w has only crawled from 0 to 1.62, and the loss still stands at 0.82; at this speed a real model with billions of parameters would never finish training. The second, 0.05, is just right: three steps bring the loss down to 0.18, and nine steps later it hugs the true value 2.0. The third, 0.3, is too large: the very first step overshoots, jumping from 0 to 6.6; the second springs back to −8.8; from the third on the numbers lose all control, and by the fifth the loss is already past ninety thousand — keep going and it becomes astronomical. This is the typical face of divergence: zigzagging left and right, each jump landing further away. From now on, whenever you hear 'training blew up' or 'the loss took off,' nine times out of ten the learning rate was set too large.</p><p>Where is the boundary? This toy problem happens to let us compute it: the loss as a function of w is a parabola whose curvature equals twice the mean of x⁴ — 11.06 when computed; the mathematical conclusion is that the learning rate must stay below two divided by the curvature for stable descent, about 0.18 here. 0.05 is inside the boundary, 0.3 crossed it, and 0.005 is also inside but too close to zero — stable does not mean efficient. Real models have no such simple parabola: the 'curvature' differs from direction to direction, and gradient magnitudes vary by orders of magnitude across training stages, so in practice nobody computes the boundary; people rely on experience and routines: start small, increase gradually if stable, and use a learning-rate schedule that shrinks the step over time — run fast with big steps early, walk steadily with small steps later. Momentum and batch size also interact with the learning rate, same logic: the step size has a rough ceiling, and what you look for is 'the largest value that is still stable.' Action: in the code, replace 0.3 with 0.15 and with 0.2, run each once, and verify the 0.18 boundary yourself.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/gradient-descent/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>Three parallel downhill slopes: on the left a ball crawls at 0.005, in the middle a ball rolls steadily into the valley at 0.05, on the right a ball bounces between two cliff walls with ever-growing amplitude until it flies out of frame; beneath each slope hangs a small loss-curve label.</p><code>Too small = crawling | Just right = fast then slow | Too large = zigzag and diverge | Stability ceiling ≈ 2 ÷ curvature</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">☕</span> Momentum: let inertia push you downhill</h2></header>
 <div class="ch-body"><p>The second knob is momentum. Think about a real ball rolling downhill: it does not stop at the first small pit — its inertia carries it forward, and when the direction stays consistent it rolls faster and faster. Momentum brings this intuition into the update formula: keep a 'velocity' variable, add the current gradient into it at every step, then step along the velocity instead of along the gradient of the current step alone. The code uses a common form: velocity = old velocity × 0.9 + new gradient. The effect is immediate: on the same problem, plain gradient descent without momentum needs sixty-eight steps to push the loss below 0.01 at lr = 0.005, while with momentum it takes seven; raising lr to 0.02, plain needs sixteen steps and momentum needs three. The reason is equally intuitive: when the gradients of consecutive steps point the same way, velocity keeps accumulating and the effective step grows; when they swing back and forth, positives and negatives cancel and the oscillation is damped. One formula achieves both 'accelerate when acceleration is due and slow down when slowing is due.'</p><p>The inertia metaphor has boundaries, and they must be stated: momentum charges toward 'the average direction of recent gradients,' not 'the direction of the valley floor.' So when the terrain turns abruptly — say, entering a narrow valley whose side slopes change sharply — large inertia overshoots the floor and oscillates on the valley walls for a while before settling. You can verify this in the code: raising momentum from 0.9 to 0.99 drags the steps-to-target from seven out to eighty-six — inertia too large keeps passing the valley floor by. This is also why momentum and the learning rate must be tuned together: the product of the two knobs is the effective step, and the larger the momentum, the tighter the stability ceiling on the learning rate. In practice momentum is often set around 0.9, with the exact value depending on the task — there is no universal number. One more easily missed point: momentum is good at accelerating the early phase, but the ending still depends on the step size — if the learning rate is too small, inertia cannot save it; if too large, momentum only makes divergence more violent. Action: change the momentum in the code to 0.99, run it once, and count the steps to the target.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/gradient-descent/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the target is loss below 0.01 with a maximum of two hundred steps; the 0.99 comparison is left for the reader to verify via the action.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/gradient-descent/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A small cart rolling down a long gentle slope: the momentum version carries a flywheel on its roof that keeps spinning and driving the cart forward, so the cart speeds up and trails a streak of light; in a corner inset, a cart with an oversized flywheel overshoots the valley floor, bumps the valley wall, and rattles around.</p><code>v ← 0.9 × v + gradient | 68 steps → 7 steps | Momentum charges toward the average direction, not the valley floor</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -255,12 +261,12 @@
 <div class="mis-no"><b>× When the gradient is nearly zero, you have reached the optimum.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>A zero gradient could be a valley floor, but it could also be a saddle point or a flat plateau — in high dimensions the latter two are far more common than in low dimensions. The right approach is to combine multiple signals: the trend of the loss curve, validation-set behaviour, and the size of the gradient in each direction — not merely whether the gradient is zero.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State the gradient-descent update rule and the role of the learning rate, one sentence each.</li><li>Judge from the loss curve whether the learning rate is too large, too small, or just right.</li><li>Run a gradient descent by hand and recover the coefficient of the curve y = w·x².</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Gradient descent = ask for the direction (negative gradient), take a small step (learning rate), repeat; the update rule 'new parameter = old parameter − learning rate × gradient' is the whole of training.</li><li>The learning rate sets the step size: too small crawls, too large diverges; there is a curvature-set stability ceiling, and practice combines a schedule to find the largest stable value.</li><li>Momentum accelerates by accumulating velocity in consistent directions and damps by cancelling oscillation; real training uses stochastic gradients from small batches, curves carry noise, and saddle points and local valleys are the norm.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/">Term: Cross-entropy</a></li><li><a href="https://learn.specul.com/en/term/%E8%BF%87%E6%8B%9F%E5%90%88/">Term: Overfitting</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 5: vector calculus (partial derivatives and gradients)</a><small>Deisenroth, Faisal &amp; Ong (Cambridge University Press, open access) · Textbook consensus</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 8: optimization for training deep models (learning rates and batch sizes)</a><small>Goodfellow, Bengio &amp; Courville (MIT Press, open access) · Textbook consensus</small></li><li><a href="https://arxiv.org/abs/1609.04747" rel="noopener">Ruder: An overview of gradient descent optimization algorithms (arXiv:1609.04747)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Site term: Gradient descent</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/statistics-basics/"><span>← Previous lesson</span><b>Statistical foundations: means, variances, and a confidence interval for evaluation scores</b></a>
-<a class="next" href="/en/course/entropy-and-cross-entropy/"><span>Next lesson →</span><b>Information theory: entropy and cross-entropy — the ledger of uncertainty</b></a>
+<a href="../statistics-basics/"><span>← Previous</span><b>Statistical foundations: means, variances, and a confidence interval for evaluation scores</b></a>
+<a class="next" href="../entropy-and-cross-entropy/"><span>Next →</span><b>Information theory: entropy and cross-entropy — the ledger of uncertainty</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -272,12 +278,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -342,13 +347,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

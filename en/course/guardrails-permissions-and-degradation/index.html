@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Guardrails, permissions, and failure degradation: not…</title>
-<meta content="B8 · Track B · Integrating AI into systems" name="description"/>
+<title>Guardrails, permissions, and failure degradation | AI Course</title>
+<meta content="Not exploding when errors happen. This lesson covers the three finale items of the development line: guardrails (two-sided input-output checks: sensitive-word…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/guardrails-permissions-and-degradation/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Guardrails, permissions, and failure degradation: not…" property="og:title"/>
-<meta content="B8 · Track B · Integrating AI into systems" property="og:description"/>
+<meta content="Guardrails, permissions, and failure degradation | AI Course" property="og:title"/>
+<meta content="Not exploding when errors happen. This lesson covers the three finale items of the development line: guardrails (two-sided input-output checks: sensitive-word…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/guardrails-permissions-and-degradation/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Guardrails, permissions, and failure degradation: not…" name="twitter:title"/><meta content="B8 · Track B · Integrating AI into systems" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Guardrails, permissions, and failure degradation | AI Course" name="twitter:title"/><meta content="Not exploding when errors happen. This lesson covers the three finale items of the development line: guardrails (two-sided input-output checks: sensitive-word…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Guardrails, permissions, and failure degradation | AI Course","description":"Not exploding when errors happen. This lesson covers the three finale items of the development line: guardrails (two-sided input-output checks: sensitive-word…","url":"https://learn.specul.com/en/course/guardrails-permissions-and-degradation/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/guardrails-permissions-and-degradation/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track B · Integrating AI into systems</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track B · Integrating AI into systems</div>
 <section class="course-hero">
 <div class="kicker">B8 · Track B · Integrating AI into systems</div>
 <h1>Guardrails, permissions, and failure degradation: not exploding when errors happen</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> Hands-on: guardrail and degradation demo</h2></header>
 <div class="ch-body"><p>Now let us see guardrails and degradation hands-on. We simulate: ① two-sided guardrail checks (delete all files input blocked, weather question passes, this is your key output blocked, normal reply passes); ② permission tiers (read automatic/write confirm/spend limited/delete double-confirm); ③ three-level degradation chain (main service slow → backup model; main service down → cached answers → friendly prompt); ④ a five-item pre-launch drill checklist. On the drill module of the demo: drills must be done regularly — guardrail rules become outdated (new attack techniques), degradation chains fail (backup models also go down), permissions drift (temporary authorizations not revoked). Security is a continuous project, not a one-time configuration. On the guardrail module of the demo: guardrail blocking must leave records — what was blocked, why it was blocked, and what prompt the user sees are all recorded. Blocking records are the input of guardrail tuning: too many false kills mean the threshold must be adjusted. On the permission module of the demo: the permission demo uses four typical operations (read/write/spend/delete) — permission tables of real systems are more detailed (dozens of operations), but the tiering logic is the same: authorization level by risk.</p><p>Run the code and look at the results: four guardrail examples (two blocked two passed), four permission levels, three degradation levels, five drill items. The action for this segment: run the code once, then add one of your sensitive words to see how the guardrail blocks. On the permission module of the demo: permission configuration must be code-ized — authorization rules are written into config files or code (not verbal agreements), configs enter version management. Code-ized permissions make authorization auditable and traceable. On the degradation module of the demo: degradation must be triggered automatically — human judgment that it is time to degrade is too slow; automatic health checks (probing plus thresholds) triggering degradation keep up.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/guardrails-permissions-and-degradation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/guardrails-permissions-and-degradation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: four guardrail examples (two blocked two passed), four permission levels, three degradation levels, five drill items</p><code>Hands-on demo: guardrails, permissions, degradation, drills — errors have an exit</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× When the service goes down, just report an error to the user.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not good. Direct errors equal broken experience — there must be a degradation chain: backup model (capability drops, service kept) → cached answers (old but usable) → friendly prompt (human takeover). What users want is still usable, not an error.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use guardrails: two-sided input-output checks (sensitive-word blocking plus length truncation) — guardrails are the behavioral bottom line, not an option.</li><li>Know permission tiers: read automatic, write confirm, spend limited, delete double-confirm — the bigger the scope, the stricter the authorization.</li><li>Handle failure degradation: three-level degradation chain (backup model → cached answers → friendly prompt) — the service never goes offline, errors have an exit.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Two-sided guardrail checks: input blocks sensitive words, output blocks sensitive information plus length truncation — thresholds tuned by business (finance strict, creation loose), implementation can be plain (keyword list plus length check).</li><li>Tiered permission authorization: read automatic, write confirm, spend limited, delete double-confirm — irreversible operations are stricter than reversible ones; the bigger the scope, the stricter the authorization.</li><li>Three-level failure degradation chain: backup model → cached answers → friendly prompt — each level weaker in capability but higher in availability; better capability drops than service breaks; five pre-launch drill items (guardrails/permissions/degradation/rollback/alerts).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F/">Term: Guardrails</a></li><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F%E4%B8%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4/">Term: Guardrails and content filtering</a></li><li><a href="https://learn.specul.com/en/term/%E6%9D%83%E9%99%90/">Term: Permission</a></li><li><a href="https://learn.specul.com/en/term/%E4%BA%8B%E6%95%85%E5%93%8D%E5%BA%94%E9%A2%84%E6%A1%88/">Term: Incident response plan</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" rel="noopener">OWASP Top 10 for LLM applications</a><small>OWASP · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%8B%E6%95%85%E5%93%8D%E5%BA%94%E9%A2%84%E6%A1%88/" rel="noopener">Term: Incident response plan</a><small>Specul · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/evaluation-and-regression/"><span>← Previous lesson</span><b>Evaluation and regression: making effectiveness measurable</b></a>
-<a class="next" href="/en/course/when-fine-tuning-is-needed/"><span>Next lesson →</span><b>Fine-tuning: when is it needed</b></a>
+<a href="../evaluation-and-regression/"><span>← Previous</span><b>Evaluation and regression: making effectiveness measurable</b></a>
+<a class="next" href="../when-fine-tuning-is-needed/"><span>Next →</span><b>Fine-tuning: when is it needed</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

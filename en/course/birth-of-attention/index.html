@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>The birth of attention | Learn AI</title>
-<meta content="L3-13 · L3 · ML and deep learning principles" name="description"/>
+<title>The birth of attention | AI Course</title>
+<meta content="RNNs can walk but not far. The first fix for sequences did not strengthen memory — it changed how looking works: instead of compressing a whole sentence into…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/birth-of-attention/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="The birth of attention | Learn AI" property="og:title"/>
-<meta content="L3-13 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="The birth of attention | AI Course" property="og:title"/>
+<meta content="RNNs can walk but not far. The first fix for sequences did not strengthen memory — it changed how looking works: instead of compressing a whole sentence into…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/birth-of-attention/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="The birth of attention | Learn AI" name="twitter:title"/><meta content="L3-13 · L3 · ML and deep learning principles" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="The birth of attention | AI Course" name="twitter:title"/><meta content="RNNs can walk but not far. The first fix for sequences did not strengthen memory — it changed how looking works: instead of compressing a whole sentence into…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The birth of attention | AI Course","description":"RNNs can walk but not far. The first fix for sequences did not strengthen memory — it changed how looking works: instead of compressing a whole sentence into…","url":"https://learn.specul.com/en/course/birth-of-attention/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/birth-of-attention/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-13 · L3 · ML and deep learning principles</div>
 <h1>The birth of attention</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">✏</span> Computing attention once by hand</h2></header>
 <div class="ch-body"><p>The code is short: pure Python, no framework involved. I hand-set a four-dimensional toy vector for each of four English source words and four Chinese target words; the four dimensions stand for person, action, abstractness, and sharedness, in that order. One emphasis: the vectors are made up, only to demonstrate the mechanism — they are not trained embeddings. The task is to compute the attention weights of the target word meaning 'love' over the source words, exactly the three steps from the previous act: first dot products — multiply its vector with each source word's vector elementwise and sum, giving four scores; then softmax — subtract the maximum from the scores, exponentiate, and normalize; finally a weighted sum — weights times each source vector, summed, giving the context vector for that word. The code also computes the full matrix for all four target words along the way. Run it and look at the results. Action: before running, predict by hand — which source word would you bet on for the love-word's highest score?</p><p>Reading the output. The word meaning 'love' gets four scores of 0.25, 2.80, 0.25, and 0.85; after normalization the weights become 0.060, 0.770, 0.060, and 0.110 — roughly eighty percent of the attention goes to love, matching intuition. The resulting context vector [0.145, 1.155, 0.200, 0.631] is also dominated by love's vector [0, 1.5, 0, 0.5]: the action dimension 1.155 is the largest, because love's action dimension 1.5 carries seventy-seven percent of the weight. The three steps line up one-to-one with the three steps of the previous act. Note also a softmax detail: subtracting the maximum from the scores before exponentiating leaves the result unchanged but keeps the numbers stable — a standard engineering trick, already written into the code. Action: change the love-word's action dimension from 1.7 to 0.5, predict how the four weights will change, then run to verify — the peak should stay on love, but the distribution will visibly flatten.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/birth-of-attention/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Pure Python with no third-party dependencies; the toy vectors are hand-set to demonstrate the mechanism, not trained embeddings.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/birth-of-attention/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A hand-calculation worksheet: on the left, the four-dimensional vector of the word meaning 'love'; in the middle, four columns of dot-product multiply-add arithmetic; on the right, a bar chart of softmax weights with the love bar clearly the tallest.</p><code>Scores [0.25, 2.80, 0.25, 0.85] → weights [0.060, 0.770, 0.060, 0.110]</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Since attention can look at any word, the model remembers all information in a long text.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Looking is not remembering: weights are recomputed on the spot and nothing is stored; moreover all-pairs comparison costs grow with the square of length and the context window caps it — seeing far and remembering everything are different things.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain what the seq2seq 'compress the sentence into one vector' bottleneck is, and why longer sentences make it worse.</li><li>Complete attention's three steps by hand: dot-product scoring, softmax normalization, and a weighted sum.</li><li>Read a 4×4 attention weight matrix and point out which word each row mainly looks at, and why.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>seq2seq compresses the whole source sentence into one fixed-length vector; the longer the sentence, the more the container overflows and the more the translation drops content — that is the bottleneck.</li><li>Attention changed the way of looking: dot-product scoring, softmax normalization, and a weighted sum for the context vector; this lesson computed by hand a weight of 0.770 from a target word to its counterpart.</li><li>Attention reaches any distance in one step and parallelizes all-pairs comparison, curing the RNN's two vital spots of serial waiting and distance decay; but word order must be supplied separately, and the n-squared cost is real.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/Transformer/">Term: Transformer</a></li><li><a href="https://learn.specul.com/en/course/transformer-attention/">Course: What Transformers and attention actually do</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1409.0473" rel="noopener">Bahdanau, Cho &amp; Bengio: Neural Machine Translation by Jointly Learning to Align and Translate (the first attention paper, 2014)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/1409.1259" rel="noopener">Sutskever, Vinyals &amp; Le: Sequence to Sequence Learning with Neural Networks (the original seq2seq paper, 2014)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="noopener">Site term: attention mechanism</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/rnns-and-their-limits/"><span>← Previous lesson</span><b>RNNs and their limits</b></a>
-<a class="next" href="/en/course/self-attention/"><span>Next lesson →</span><b>Transformer I: self-attention</b></a>
+<a href="../rnns-and-their-limits/"><span>← Previous</span><b>RNNs and their limits</b></a>
+<a class="next" href="../self-attention/"><span>Next →</span><b>Transformer I: self-attention</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

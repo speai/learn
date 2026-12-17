@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Build your own eval set: representative questions and…</title>
-<meta content="Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated. This…" name="description"/>
+<title>Build your own eval set | AI Course</title>
+<meta content="Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/build-your-own-eval-set/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Build your own eval set: representative questions and…" property="og:title"/>
-<meta content="Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated. This…" property="og:description"/>
+<meta content="Build your own eval set | AI Course" property="og:title"/>
+<meta content="Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/build-your-own-eval-set/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Build your own eval set: representative questions and…" name="twitter:title"/><meta content="Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated. This…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Build your own eval set | AI Course" name="twitter:title"/><meta content="Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Build your own eval set | AI Course","description":"Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated.","url":"https://learn.specul.com/en/course/build-your-own-eval-set/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/build-your-own-eval-set/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-18 · L4 · The LLM stack</div>
 <h1>Build your own eval set: representative questions and scoring rules</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: how to read version comparisons</h2></header>
 <div class="ch-body"><p>Now let's see hands-on how to read version comparisons. We simulate a 30-question eval set (10 easy / 10 medium / 10 hard), run two versions once each: version A is the baseline, version B is the improved version. Look at the total and stratified scores — where improvements concentrate and whether there are regressions — you can see it at a glance. The simulation approach of this demo must be understood clearly: 30 questions is a teaching scale; real eval sets usually have hundreds; accuracy is simulated — real scenarios require actually running the model. But the reading method of total + stratification is unchanged — this is the universal method of eval set design. Although the simulation approach is simplified, the process of the same batch of questions, the same scoring, and comparing two versions is exactly the same as real evaluation — this is the core value of an eval set: reproducibility.</p><p>Run the code and look at the results: version A total 70.0% (easy 8/10, medium 8/10, hard 5/10), version B total 76.7% (easy 10/10, medium 8/10, hard 5/10), improvement +6.7%. Note the stratification: improvements all concentrate in easy questions (8→10), medium and hard unchanged — this suggests the improvement may be 'tuned for easy questions', with complex capability untouched. The action for this segment: run the code once, then change the per-level accuracy and watch how the total and stratification change. When running the code, note another detail: versions A and B use the same seed (11), so a same-config rerun gives consistent results — this is exactly the reproducibility an eval set requires. If the seeds differed, the same version would score differently on two runs, and the comparison would lose its meaning.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/build-your-own-eval-set/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/build-your-own-eval-set/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison table: version A/B total and stratified scores, improvement concentrated in easy questions</p><code>How to read version comparison: total for overall, stratification for distribution, regressions to watch</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Online score fluctuations mean the model got worse.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. Online data is affected by user distribution — today more questions, tomorrow fewer; score fluctuations may just be distribution changes. Use offline fixed question sets for version comparison, online only for experience monitoring.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain why to build your own eval set: benchmark scores do not equal actual effect; public evaluations risk contamination and obsolescence.</li><li>Design the four elements of an eval set: question source, scoring basis, input mapping, and judging method.</li><li>Read version comparisons: total score + stratification, see where improvements concentrate and whether there are regressions.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Benchmark scores do not equal actual effect: public evaluations have three risks — contamination, obsolescence, insufficient coverage — so build your own eval set.</li><li>Four elements of an eval set: question source (real sampling), scoring basis (rules or judge), input mapping, sample size (30-50 per dimension).</li><li>How to read version comparison: total for overall, stratification for distribution; offline for versions, online for experience — both are indispensable.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval Set Design</a></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Evaluation Limits</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline vs Online Evaluation</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2304.15004" rel="noopener">Are Emergent Abilities of Large Language Models a Mirage?</a><small>arXiv:2304.15004 · Paper</small></li><li><a href="https://platform.openai.com/docs/guides/evals" rel="noopener">OpenAI evals guide</a><small>OpenAI · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/serving-from-one-to-a-thousand/"><span>← Previous lesson</span><b>Serving: from one user to a thousand</b></a>
-<a class="next" href="/en/course/regression-testing-and-observability/"><span>Next lesson →</span><b>Regression testing and observability: did the change make it better</b></a>
+<a href="../serving-from-one-to-a-thousand/"><span>← Previous</span><b>Serving: from one user to a thousand</b></a>
+<a class="next" href="../regression-testing-and-observability/"><span>Next →</span><b>Regression testing and observability: did the change make it better</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

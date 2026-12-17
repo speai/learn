@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Coding assistant: writing code with AI | Learn AI</title>
-<meta content="Improving efficiency without introducing pitfalls. This lesson covers the AI usage of coding: code completion (running does not equal correct; tests must…" name="description"/>
+<title>Coding assistant: writing code with AI | AI Course</title>
+<meta content="Improving efficiency without introducing pitfalls. This lesson covers the AI usage of coding: code completion (running does not equal correct…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/coding-assistant/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Coding assistant: writing code with AI | Learn AI" property="og:title"/>
-<meta content="Improving efficiency without introducing pitfalls. This lesson covers the AI usage of coding: code completion (running does not equal correct; tests must…" property="og:description"/>
+<meta content="Coding assistant: writing code with AI | AI Course" property="og:title"/>
+<meta content="Improving efficiency without introducing pitfalls. This lesson covers the AI usage of coding: code completion (running does not equal correct…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/coding-assistant/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Coding assistant: writing code with AI | Learn AI" name="twitter:title"/><meta content="Improving efficiency without introducing pitfalls. This lesson covers the AI usage of coding: code completion (running does not equal correct; tests must…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Coding assistant: writing code with AI | AI Course" name="twitter:title"/><meta content="Improving efficiency without introducing pitfalls. This lesson covers the AI usage of coding: code completion (running does not equal correct…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Coding assistant: writing code with AI | AI Course","description":"Improving efficiency without introducing pitfalls. This lesson covers the AI usage of coding: code completion (running does not equal correct…","url":"https://learn.specul.com/en/course/coding-assistant/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/coding-assistant/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track A · Applying AI to real work</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track A · Applying AI to real work</div>
 <section class="course-hero">
 <div class="kicker">A7 · Track A · Applying AI to real work</div>
 <h1>Coding assistant: writing code with AI</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: completion and debugging</h2></header>
 <div class="ch-body"><p>Now let us see completion and debugging hands-on. We simulate: ① code completion — AI completes a sorting function (input a list of three people, output sorted by score descending); completion is fast but tests must verify; ② pair debugging — AI reads the NameError (total not defined), interprets initialize total = 0 first, humans verify the fix (total = 6); ③ code review — AI finds the injection risk of f-string SQL concatenation, suggests parameterized queries, humans approve. On the demo: the root cause and the symptom of debugging must be separated — the symptom of NameError is total not defined, but the root cause may be that the initialization statement was accidentally deleted. AI interprets symptoms fast; the root cause relies on humans judging with code context. On the demo: review suggestions must be decided by humans — AI says parameterized queries are safer, but humans must judge whether this scenario really needs parameterization. AI gives suggestions, humans make decisions; suggestions do not equal decisions.</p><p>Run the code and look at the results: completion sorting [XiaoHong, XiaoMing, XiaoGang] (descending correct); debugging fix total = 6; review suggests parameterized queries. The action for this segment: run the code once, then walk one of your own errors through AI reads error, humans verify the fix. This echoes the L4-19 observability: the observability lesson covers four elements (call chain/input-output/token/duration) — debugging also needs four elements: error message, call stack, variable values, execution order. With all four elements, locating is easier. Cross-reference with the L4-20 end-of-section self-test: the self-test lesson covers walking through the whole deployment chain — coding learning also needs the whole chain walked: environment, Git, debugging, review, deployment. Walking the chain through is what it means to know coding. On the demo: the descending direction of sorting must be checked by humans — AI-completed sorting may have the reversed direction (ascending treated as descending); it runs but the result is wrong. Test cases (input a list of three people, expect descending) are the insurance written by humans.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/coding-assistant/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/coding-assistant/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: sorting completion (descending), NameError debugging (total = 6), SQL review (parameterized queries)</p><code>Hands-on demo: completion sorting, debugging fix, review suggestions — AI improves efficiency, humans gatekeep</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Security-related code can also be written by AI — no human review needed.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. AI most easily misses security blind spots (SQL injection/hard-coded keys/permission checks) — security-related code must be reviewed by humans. AI can draft, but the security decision must be made by humans.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use AI code completion: completion is fast but running does not equal correct — test cases must be written by humans; AI code must be read by humans before use.</li><li>Pair debugging: AI reads errors fast (interpretation + fix suggestions), but how to fix needs human verification — after fixing, re-run to confirm.</li><li>Know the pitfalls of AI code: four types (hallucinated functions/obsolete APIs/over-engineering/security blind spots) — do not trust AI directly for security-related code.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Code completion: fast but running does not equal correct — test cases must be written by humans; AI code must be read by humans before use.</li><li>Pair debugging: AI reads errors fast (interpretation + fix suggestions), but after fixing, humans must verify and re-run — prevent treating symptoms not causes.</li><li>Four pitfalls: hallucinated functions (check docs), obsolete APIs (check versions), over-engineering (question complexity), security blind spots (human review).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%85%8D%E5%AF%B9%E7%BC%96%E7%A8%8B/">Term: Pair programming</a></li><li><a href="https://learn.specul.com/en/term/%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8/">Term: Code completion</a></li><li><a href="https://learn.specul.com/en/term/%E7%BC%96%E7%A0%81%20Agent/">Term: Coding agent</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2107.03374" rel="noopener">Evaluating Large Language Models Trained on Code</a><small>arXiv:2107.03374 · Paper</small></li><li><a href="https://docs.github.com/en/copilot" rel="noopener">GitHub Copilot documentation</a><small>GitHub · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/audio-video/"><span>← Previous lesson</span><b>Audio and video: dubbing, subtitles, and short videos</b></a>
-<a class="next" href="/en/course/fact-checking-and-copyright/"><span>Next lesson →</span><b>Fact-checking and copyright in creation</b></a>
+<a href="../audio-video/"><span>← Previous</span><b>Audio and video: dubbing, subtitles, and short videos</b></a>
+<a class="next" href="../fact-checking-and-copyright/"><span>Next →</span><b>Fact-checking and copyright in creation</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

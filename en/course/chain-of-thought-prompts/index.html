@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Chain-of-Thought Prompts: Making the Model Think Before…</title>
-<meta content="Models often answer wrong because they did not think: outputting answers in one step makes multi-step reasoning problems skip steps and err.…" name="description"/>
+<title>Chain-of-Thought Prompts | AI Course</title>
+<meta content="Models often answer wrong because they did not think: outputting answers in one step makes multi-step reasoning problems skip steps and err." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/chain-of-thought-prompts/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Chain-of-Thought Prompts: Making the Model Think Before…" property="og:title"/>
-<meta content="Models often answer wrong because they did not think: outputting answers in one step makes multi-step reasoning problems skip steps and err.…" property="og:description"/>
+<meta content="Chain-of-Thought Prompts | AI Course" property="og:title"/>
+<meta content="Models often answer wrong because they did not think: outputting answers in one step makes multi-step reasoning problems skip steps and err." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/chain-of-thought-prompts/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Chain-of-Thought Prompts: Making the Model Think Before…" name="twitter:title"/><meta content="Models often answer wrong because they did not think: outputting answers in one step makes multi-step reasoning problems skip steps and err.…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Chain-of-Thought Prompts | AI Course" name="twitter:title"/><meta content="Models often answer wrong because they did not think: outputting answers in one step makes multi-step reasoning problems skip steps and err." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Chain-of-Thought Prompts | AI Course","description":"Models often answer wrong because they did not think: outputting answers in one step makes multi-step reasoning problems skip steps and err.","url":"https://learn.specul.com/en/course/chain-of-thought-prompts/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/chain-of-thought-prompts/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L1 · Using AI well</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L1 · Using AI well</div>
 <section class="course-hero">
 <div class="kicker">L1-14 · L1 · Using AI well</div>
 <h1>Chain-of-Thought Prompts: Making the Model Think Before Answering</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Comparative Demo</h2></header>
 <div class="ch-body"><p>Now run the comparative demo: the same multi-step problem (Xiao Ming has 5 apples, buys 3 bags of 4 each, eats 2 — how many left); direct answering simulates a 15-35 percent error rate; chain-of-thought demonstrates five steps (5, plus 12, 17, minus 2, 15), each step checkable. The demo uses a fixed seed for reproducibility — the point of a teaching demo is not numeric precision but letting you see the difference between visible steps and one-shot answers. On the simulation: the direct-answer error rate in the demo is a simulated value (15-35 percent); the real error rate varies by problem — simple arithmetic is rarely wrong when answered directly, while multi-condition combination problems err more. The point of the simulation is demonstrating the mechanism difference, not predicting exact numbers.</p><p>Run the code and see the results: chain-of-thought principle, three usages, comparative demo, boundaries, cost account. The action for this part: try each problem on your list with the three usages; record which usage works best on which problem type — few-shot for fixed-format problems, zero-shot for casual use, voting for high-stakes problems; feel matters more than theory. On comparative experiment suggestion for the hands-on part: answer the same problem directly three times and with CoT three times, recording each — three direct answers may differ each time (unstable), while three CoT answers often agree (stable). Stability is a hidden benefit of CoT: not only right but steady. On recording habit for the hands-on part: record each trial problem, usage, answer, and correctness in a small table — as the table accumulates it becomes your own domain chain-of-thought effect baseline; selection is data-backed.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/chain-of-thought-prompts/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/chain-of-thought-prompts/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparative demo diagram: the same problem answered directly (15-35 percent error) beside five chain-of-thought steps (each checkable).</p><code>Comparison: direct answers err 15-35 percent; five CoT steps each checkable.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× After reasoning models arrived, chain-of-thought prompting is useless.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The two are at different levels: chain-of-thought prompting is a user-side skill (asking to think in the prompt); reasoning models are model-side capability (long chain-of-thought trained into default behavior). Ordinary models still need user prompts to reason; reasoning models reason by default but cost more. Choose the model-and-prompt combination by task complexity.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the chain-of-thought principle: turn implicit computation into explicit writing — output reasoning steps before the answer, each step based on the previous; which step erred is visible at a glance.</li><li>use three methods: few-shot (demonstrate step format), zero-shot (one line let us think step by step triggers), self-consistency (sample many times and take the majority).</li><li>Recognize boundaries: only multi-step reasoning is worth it (arithmetic, logic, planning); do not use for simple factual QA — CoT output costs 3-10 times more tokens; compute the cost account.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Three usages: few-shot step demonstrations, zero-shot one-line triggers, self-consistency majority voting — think before answering.</li><li>Boundaries: only multi-step reasoning is worth it; skip for simple factual QA — CoT costs 3-10 times more tokens.</li><li>Relation to reasoning models: user-side skill and model-side capability are different levels; combine by task complexity.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="L1-13">Lesson: L1-13 Function Calling</a></li><li><a href="L4-06">Lesson: L4-06 Training Reasoning Models</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2201.11903" rel="noopener">Chain-of-Thought Prompting (Wei et al., 2022)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2205.11916" rel="noopener">Large Language Models are Zero-Shot Reasoners (Kojima et al., 2022)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/function-calling/"><span>← Previous lesson</span><b>Function Calling: Teaching the Model to Take Action</b></a>
-<a class="next" href="/en/course/python-crash-course/"><span>Next lesson →</span><b>Python crash course: the least coding you need to work with AI</b></a>
+<a href="../function-calling/"><span>← Previous</span><b>Function Calling: Teaching the Model to Take Action</b></a>
+<a class="next" href="../python-crash-course/"><span>Next →</span><b>Python crash course: the least coding you need to work with AI</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

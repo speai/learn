@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Neural networks II: backpropagation | Learn AI</title>
-<meta content="L3-09 · L3 · ML and deep learning principles The baffled random network from the previous lesson gets trained to perfection in this one. Derive the two-layer…" name="description"/>
+<title>Neural networks II: backpropagation | AI Course</title>
+<meta content="The baffled random network from the previous lesson gets trained to perfection in this one." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/backpropagation/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Neural networks II: backpropagation | Learn AI" property="og:title"/>
-<meta content="L3-09 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="Neural networks II: backpropagation | AI Course" property="og:title"/>
+<meta content="The baffled random network from the previous lesson gets trained to perfection in this one." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/backpropagation/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,15 +138,15 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Neural networks II: backpropagation | Learn AI" name="twitter:title"/><meta content="L3-09 · L3 · ML and deep learning principles" name="twitter:description"/><link href="https://learn.specul.com/course/backpropagation/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/backpropagation/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/backpropagation/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Neural networks II: backpropagation | Learn AI","description":"L3-09 · L3 · ML and deep learning principles The baffled random network from the previous lesson gets trained to perfection in this one. Derive the two-layer…","url":"https://learn.specul.com/en/course/backpropagation/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
-</head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Neural networks II: backpropagation | AI Course" name="twitter:title"/><meta content="The baffled random network from the previous lesson gets trained to perfection in this one." name="twitter:description"/><link href="https://learn.specul.com/course/backpropagation/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/backpropagation/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/backpropagation/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Neural networks II: backpropagation | AI Course","description":"The baffled random network from the previous lesson gets trained to perfection in this one.","url":"https://learn.specul.com/en/course/backpropagation/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -168,7 +169,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/backpropagation/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -204,9 +205,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-09 · L3 · ML and deep learning principles</div>
 <h1>Neural networks II: backpropagation</h1>
@@ -232,7 +232,77 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Running one backpropagation pass for real</h2></header>
 <div class="ch-body"><p>With the formulas derived, verify directly on the previous lesson's seed-twenty-one network. Forward-propagate all four samples at once: the loss is zero point two six three five — all four outputs sit neither near nor far from their targets, the quantified version of 'everyone is baffled.' Then run exactly one backward pass and print the two gradient tables: W2's four output-layer gradients hover around zero point zero five — zero point zero six five, zero point zero five two, zero point zero six six, zero point zero four six; b1's four hidden-layer biases have mixed signs and smaller magnitudes — zero point zero two two, zero point zero one one, minus zero point zero one three, zero point zero zero eight. Note two things. First, a single backward pass computes the responsibility of all seventeen knobs at once — no need to ask each knob separately. Second, these numbers carry mixed signs and mixed sizes: precisely the basis for 'whoever bears more moves more.' Action: run the code, stare at the W2 line, and think about why the four values are close in size.</p><p>Staring at these lines, a natural question arises: isn't backpropagation doing the same job as numerical differentiation? Numerical differentiation nudges each parameter one small step on its own and watches how much the loss moves — one query per parameter; seventeen parameters mean seventeen extra forward passes, and at hundreds of millions of parameters the trick collapses entirely. Backpropagation takes one forward pass and one backward pass, and every parameter's gradient arrives together — where the savings lie is tallied in the fifth act. This act only needs two conclusions: those few lines of matrix multiplication in the code are the batch-executed version of the chain rule; and the intermediates dO, dA, and dH are respectively 'responsibility at the output layer,' 'responsibility on the hidden activations,' and 'responsibility on the hidden weighted sums,' with shapes one-row-four-columns, four-rows-four-columns, and four-rows-four-columns — when the shapes line up, the chain is right. Action: write out the three intermediates' shapes by hand, then run the code to check.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/backpropagation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; learning rate zero point five, four thousand steps, output reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
+
+rng = np.random.default_rng(21)
+W1 = rng.uniform(-1, 1, size=(4, 2))
+b1 = np.zeros(4)
+W2 = rng.uniform(-1, 1, size=(1, 4))
+b2 = np.zeros(1)
+
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+T = np.array([[0], [1], [1], [0]])
+
+# forward for all four samples at once
+H = W1 @ X.T + b1[:, None]
+A = 1 / (1 + np.exp(-H))
+Z = W2 @ A + b2[:, None]
+O = 1 / (1 + np.exp(-Z))
+print('forward loss {:.4f}'.format(float(np.mean((O - T.T) ** 2))))
+
+# one backprop pass (MSE, averaged over 4 samples)
+dO = (O - T.T)
+dW2 = dO @ A.T / 4
+db2 = dO.sum(axis=1) / 4
+dA = W2.T @ dO
+dH = dA * A * (1 - A)
+dW1 = dH @ X / 4
+db1 = dH.sum(axis=1) / 4
+print('dW2 =', [round(float(v), 3) for v in dW2[0]])
+print('db1 =', [round(float(v), 3) for v in db1])</code></pre><div class="code-expected"><b>Expected output</b><code>forward loss 0.2635
+dW2 = [0.065, 0.052, 0.066, 0.046]
+db1 = [0.022, 0.011, -0.013, 0.008]</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; the seed is fixed at twenty-one, the same initial weight bundle as the previous lesson.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>Two gradient tables side by side on screen: the left labeled 'gradients of W2' with four positive numbers, the right 'gradients of b1' with two positive and two negative; above them one small line: one backward pass, all seventeen knobs accounted for at once.</p><code>loss 0.2635 | dW2 = [0.065, 0.052, 0.066, 0.046] | db1 = [0.022, 0.011, -0.013, 0.008]</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✨</span> Writing a training loop from scratch</h2></header>
+<div class="ch-body"><p>Wire the three beats into a loop and you have a complete trainer. The code keeps the same seed-twenty-one network, learning rate zero point five, four thousand steps, printing one line of loss and accuracy at intervals. Read the results: at step one the loss is zero point two six three five and accuracy zero point five — no better than guessing; at step one hundred the loss has only eased to zero point two four nine six, the early climbing phase slow and laborious; at step one thousand the loss is zero point zero one two six and accuracy one point zero zero — all four corners right; at four thousand steps the loss falls to zero point zero zero zero zero, the network has fully digested this four-point problem. The previous lesson's nonsense-spouting random network, with no human hand ever adjusting a weight, grew on its own into the effect of the hand-set recipe from act two. That is the complete proof that 'training means finding weights': direction comes from the gradients, effort comes from the loop. Action: run the code once, then change the learning rate to five and run again — watch what happens.</p><p>Why is the start so grindable? Look at the step-one-hundred line and see: gradients are small, steps are small, every direction shifts only a little at first; only when the direction is right and the slope steep does the loss slide down faster. This is also why the learning rate exists: steps too small and four thousand steps are not enough; steps too large and one step leaps past the valley floor, oscillating back and forth, or even getting worse with every move — setting the learning rate to five shows exactly that fate. Zero point five is not a theoretical optimum; it is an empirical value that works on this problem. Choosing learning rates is big content for the later optimization lessons and is set aside here. One more small detail deserves note: this loop computes the average gradient over all four samples together, called full-batch training; when samples grow numerous you switch to small batches, that is stochastic batching — a topic belonging to the data lessons. Action: mark the line numbers of the 'forward, backward, update' segments in the code and confirm the execution order of each step.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
+
+rng = np.random.default_rng(21)
+W1 = rng.uniform(-1, 1, size=(4, 2))
+b1 = np.zeros(4)
+W2 = rng.uniform(-1, 1, size=(1, 4))
+b2 = np.zeros(1)
+
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+T = np.array([[0], [1], [1], [0]])
+
+lr = 0.5
+for step in range(1, 4001):
+    A = 1 / (1 + np.exp(-(W1 @ X.T + b1[:, None])))
+    O = 1 / (1 + np.exp(-(W2 @ A + b2[:, None])))
+    loss = float(np.mean((O - T.T) ** 2))
+
+    dO = (O - T.T)
+    dW2 = dO @ A.T / 4
+    db2 = dO.sum(axis=1) / 4
+    dA = W2.T @ dO
+    dH = dA * A * (1 - A)
+    dW1 = dH @ X / 4
+    db1 = dH.sum(axis=1) / 4
+
+    W1 -= lr * dW1
+    b1 -= lr * db1
+    W2 -= lr * dW2
+    b2 -= lr * db2
+
+    if step in (1, 100, 1000, 4000):
+        acc = float(np.mean((O[0] &gt; 0.5).astype(int).ravel() == T.ravel()))
+        print('step {:4d}  loss {:.4f}  acc {:.2f}'.format(step, loss, acc))</code></pre><div class="code-expected"><b>Expected output</b><code>step    1  loss 0.2635  acc 0.50
+step  100  loss 0.2496  acc 0.50
+step 1000  loss 0.0126  acc 1.00
+step 4000  loss 0.0000  acc 1.00</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; learning rate zero point five, four thousand steps, output reproducible.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A loss curve easing down from zero point two six, diving and flattening to zero near step one thousand; beside it a scoreboard where the step counter ticks up step by step and the accuracy flips from zero point five to one point zero zero.</p><code>lr 0.5 | step 1 loss 0.2635 → step 1000 loss 0.0126 (acc 1.00) → step 4000 loss 0.0000</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -255,12 +325,12 @@
 <div class="mis-no"><b>× The more training steps, the better the network learns.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Whether extra steps help depends on the learning rate and the problem: here one thousand steps already gets everything right; with too large a learning rate, more steps only oscillate around the valley floor, or even make things worse.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Recite the training loop's three beats: forward for the loss, backward for gradients, step along the negative gradient.</li><li>Derive by hand the output-layer and hidden-layer gradients of a two-layer network with the chain rule.</li><li>Run one backpropagation pass on the previous lesson's random network in numpy and report several gradient values.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>The training loop has only three beats: forward for the loss, backward for the gradients, a step along the negative gradient, looping until the loss is low enough.</li><li>The two-layer network's gradients are all chain rule: the output layer is error times hidden value; the hidden layer adds one pass through the activation's derivative.</li><li>One backward pass delivers every parameter's gradient at once — backpropagation's fundamental advantage over numerical differentiation; the choices of bend and starting point are left to the next lesson.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: learning rate</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83/">Term: training</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nature.com/articles/323533a0" rel="noopener">Rumelhart, Hinton &amp; Williams: Learning representations by back-propagating errors (the landmark backpropagation paper, Nature 1986)</a><small>Nature · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: Deep Feed-Forward Networks (the textbook treatment of backpropagation and multilayer networks)</a><small>Goodfellow, Bengio & Courville (free online draft) · Textbook consensus</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy project · Official docs</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nature.com/articles/323533a0" rel="noopener">Rumelhart, Hinton &amp; Williams: Learning representations by back-propagating errors (the landmark backpropagation paper, Nature 1986)</a><small>Nature · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: Deep Feed-Forward Networks (the textbook treatment of backpropagation and multilayer networks)</a><small>Goodfellow, Bengio &amp; Courville (free online draft) · Textbook consensus</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy project · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/neural-networks-i/"><span>← Previous lesson</span><b>Neural networks I: neurons, layers, and forward propagation</b></a>
-<a class="next" href="/en/course/activations-and-initialization/"><span>Next lesson →</span><b>Activations and initialization: the shape of the bend and the size of the starting point</b></a>
+<a href="../neural-networks-i/"><span>← Previous</span><b>Neural networks I: neurons, layers, and forward propagation</b></a>
+<a class="next" href="../activations-and-initialization/"><span>Next →</span><b>Activations and initialization: the shape of the bend and the size of the starting point</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -272,12 +342,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -342,13 +411,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

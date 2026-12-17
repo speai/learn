@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Hyperparameter selection: lr / warmup / batch / weight…</title>
-<meta content="The architecture is designed — how to train it? Hyperparameters are the first gate of training: learning rate determines step size, warmup stabilizes…" name="description"/>
+<title>Hyperparameter selection | AI Course</title>
+<meta content="The architecture is designed — how to train it? Hyperparameters are the first gate of training: learning rate determines step size…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/hyperparameter-selection/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Hyperparameter selection: lr / warmup / batch / weight…" property="og:title"/>
-<meta content="The architecture is designed — how to train it? Hyperparameters are the first gate of training: learning rate determines step size, warmup stabilizes…" property="og:description"/>
+<meta content="Hyperparameter selection | AI Course" property="og:title"/>
+<meta content="The architecture is designed — how to train it? Hyperparameters are the first gate of training: learning rate determines step size…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/hyperparameter-selection/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Hyperparameter selection: lr / warmup / batch / weight…" name="twitter:title"/><meta content="The architecture is designed — how to train it? Hyperparameters are the first gate of training: learning rate determines step size, warmup stabilizes…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Hyperparameter selection | AI Course" name="twitter:title"/><meta content="The architecture is designed — how to train it? Hyperparameters are the first gate of training: learning rate determines step size…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Hyperparameter selection | AI Course","description":"The architecture is designed — how to train it? Hyperparameters are the first gate of training: learning rate determines step size…","url":"https://learn.specul.com/en/course/hyperparameter-selection/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/hyperparameter-selection/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L5 · Model design and research</div>
 <section class="course-hero">
 <div class="kicker">L5-11 · L5 · Model design and research</div>
 <h1>Hyperparameter selection: lr / warmup / batch / weight decay</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: learning-rate divergence and warmup</h2></header>
 <div class="ch-body"><p>Now let's see learning-rate divergence and the role of warmup hands-on. We simulate a 10-dimensional quadratic objective function (with noise), train with gradient descent: compare convergence trajectories of different learning rates (0.01/0.05/0.2/0.6) to see which diverges and which converges; then compare the startup difference of lr=0.6 with and without warmup. The approach of this demo must be understood clearly: a 10-dimensional quadratic function + noise is teaching scale; real models have billions of parameters and much more complex loss surfaces. But the rule of too-large learning rate diverging and warmup stabilizing startup is consistent — the demo is enough to understand the principle. The divergence critical point of the demo can also be precisely located: try several values between lr 0.2 and 0.6 (0.3/0.4/0.5) to find the critical lr that just diverges — this number is the stability boundary of this configuration. Train within the boundary, danger outside.</p><p>Run the code and look at the results: lr=0.01/0.05/0.2 all converge (final distance to optimum 0.01-0.08); lr=0.6 without warmup diverges (final distance 630 million — step too large, parameters pushed away). Warmup comparison: lr=0.6 without warmup, the first 5 steps distance 3.71→5.41 rising all the way; with warmup (50 steps linear warming) the first 5 steps 3.18→1.68 falling all the way — warmup lets a large learning rate also start stably. The action for this segment: run the code once, then change the learning rate to see where the divergence critical point is. When running the code, note: the curvature 3.5 in the demo is a teaching assumption determining the divergence critical point. The curvature of real models changes with training (large early, small late), so the divergence critical point also changes with training — the fixed curvature of the demo is to see the rule clearly. An observable detail of warmup in the demo: during the warmup phase the distance falls from 3.18 to 1.68 (falling all the way), showing parameters are steadily approaching the optimum during warming; in the no-warmup phase the distance rises from 3.71 to 5.41 (rising all the way), showing the large learning rate directly pushes parameters away.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/hyperparameter-selection/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/hyperparameter-selection/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>Comparison chart: convergence trajectories of different learning rates, startup difference with and without warmup</p><code>lr=0.6 without warmup diverges; after 50 warmup steps it is significantly alleviated</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Hyperparameter ranges are iron rules — they must be copied exactly.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not iron rules. lr 1e-4~3e-4 etc. are empirical ranges; new architectures and optimizers may break through. Start with empirical ranges for direction, but ultimately adjust by task and architecture measurement.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the intuition of learning rate: too large diverges, too small is slow — the most sensitive hyperparameter of training.</li><li>Explain the role of warmup: small steps in the first few steps stabilize startup, avoiding large initial gradients exploding.</li><li>Read hyperparameter ranges: lr commonly 1e-4 to 3e-4, warmup proportion 1-10%, batch by VRAM, weight decay 0.01-0.1.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Learning rate is most sensitive: too large diverges, too small is slow; pretraining 1e-4~3e-4, fine-tuning 1e-5~5e-5.</li><li>Warmup stabilizes startup: learning rate rises linearly, proportion 1-10%; large learning rates rely on it to stabilize.</li><li>Batch determines throughput by VRAM; weight decay 0.01-0.1 prevents overfitting (does not apply to bias and LN).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: Learning Rate</a></li><li><a href="https://learn.specul.com/en/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/">Term: Batch size and epochs</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1711.05101" rel="noopener">Decoupled Weight Decay Regularization</a><small>arXiv:1711.05101 · Paper</small></li><li><a href="https://arxiv.org/abs/1905.11885" rel="noopener">On the Variance of the Adaptive Learning Rate and Beyond</a><small>arXiv:1905.11885 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/design-exercise/"><span>← Previous lesson</span><b>Design exercise: drawing an architecture for your scenario and justifying every choice</b></a>
-<a class="next" href="/en/course/training-stability/"><span>Next lesson →</span><b>Training stability: loss spike and divergence troubleshooting</b></a>
+<a href="../design-exercise/"><span>← Previous</span><b>Design exercise: drawing an architecture for your scenario and justifying every choice</b></a>
+<a class="next" href="../training-stability/"><span>Next →</span><b>Training stability: loss spike and divergence troubleshooting</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

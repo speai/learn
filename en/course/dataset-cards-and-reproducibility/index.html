@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Dataset Cards and Reproducibility: Making Your Data Usable…</title>
-<meta content="Dataset cards and reproducibility: seven card elements (identity of a dataset), three reproducibility elements (obtainable, re-runnable, verifiable), the…" name="description"/>
+<title>Dataset Cards and Reproducibility | AI Course</title>
+<meta content="Dataset cards and reproducibility: seven card elements (identity of a dataset), three reproducibility elements (obtainable, re-runnable, verifiable)…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/dataset-cards-and-reproducibility/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Dataset Cards and Reproducibility: Making Your Data Usable…" property="og:title"/>
-<meta content="Dataset cards and reproducibility: seven card elements (identity of a dataset), three reproducibility elements (obtainable, re-runnable, verifiable), the…" property="og:description"/>
+<meta content="Dataset Cards and Reproducibility | AI Course" property="og:title"/>
+<meta content="Dataset cards and reproducibility: seven card elements (identity of a dataset), three reproducibility elements (obtainable, re-runnable, verifiable)…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/dataset-cards-and-reproducibility/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Dataset Cards and Reproducibility: Making Your Data Usable…" name="twitter:title"/><meta content="Dataset cards and reproducibility: seven card elements (identity of a dataset), three reproducibility elements (obtainable, re-runnable, verifiable), the…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Dataset Cards and Reproducibility | AI Course" name="twitter:title"/><meta content="Dataset cards and reproducibility: seven card elements (identity of a dataset), three reproducibility elements (obtainable, re-runnable, verifiable)…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Dataset Cards and Reproducibility | AI Course","description":"Dataset cards and reproducibility: seven card elements (identity of a dataset), three reproducibility elements (obtainable, re-runnable, verifiable)…","url":"https://learn.specul.com/en/course/dataset-cards-and-reproducibility/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/dataset-cards-and-reproducibility/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track F · Data engineering</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track F · Data engineering</div>
 <section class="course-hero">
 <div class="kicker">F8 · Track F · Data engineering</div>
 <h1>Dataset Cards and Reproducibility: Making Your Data Usable by Others</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Cards and Reproducibility</h2></header>
 <div class="ch-body"><p>Now run the card hands-on. We simulate: the seven elements with contents; three reproducibility elements (data obtainable, process re-runnable, results verifiable); a YAML card template example (a customer-service dataset card with source, license, privacy, specs, pipeline, quality scores, known issues); and the six-item delivery checklist. On the YAML-template module of the demo: the example card deliberately exposes a known defect (diversity 72 low) — a good card does not hide weaknesses; writing known defects builds trust. An honest card beats a perfect card.</p><p>Run the code and see the result: the elements, the reproducibility trio, the YAML template, and the checklist. The action of this section: draft a card for your best dataset — the seven elements are your outline; fill what you have, mark what you lack. On card-maintenance suggestion for the hands-on part: the card is not written once but maintained continuously — data updates, defect fixes, usage feedback all go into card updates. The card is a living document; it grows with the dataset. On template-reuse suggestion for the hands-on part: save your card YAML as a template file — next time copy the template and change content for a new dataset, card out in ten minutes. Templating turns card writing from creation to filling.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/dataset-cards-and-reproducibility/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/dataset-cards-and-reproducibility/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A card-drafting diagram: seven-element outline table, filled items ticked, missing items marked red pending.</p><code>Draft a card: seven-element outline — fill what you have, mark what you lack; the card is the face.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Data delivery is just sending files.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Delivery is engineering: six checklist items, scripts in repo, scores reproducible, outsider tested. A file dump without documentation and scripts invites misuse and distrust — treat data delivery like software release.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know seven card elements: basic info, source, license and compliance, specs, cleaning and annotation, quality assessment, usage examples — the identity document of a dataset.</li><li>Achieve reproducibility: data obtainable (stable URL, fixed version), process re-runnable (scripts and parameters in repo), results verifiable (scoring scripts and benchmarks public).</li><li>Run the six-item delivery checklist: card complete, files match card, scripts in repo, scores reproducible, license clear, outsider test passed — delivery is engineering.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Seven card elements: basic info, source, license, specs, cleaning, quality, usage examples — the identity document of a dataset.</li><li>Three reproducibility elements: obtainable (premise), re-runnable (process), verifiable (proof) — all three make a dataset scientifically usable.</li><li>Six delivery checks: card, files, scripts, scores, license, outsider test — delivery is engineering, not file dumping.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%8E%88%E6%9D%83/">Term: Data licensing</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1803.09010" rel="noopener">Datasheets for Datasets paper</a><small>Gebru et al. · Official docs</small></li><li><a href="https://example.com/f8-provenance" rel="noopener">Training data provenance entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/data-flywheel/"><span>← Previous lesson</span><b>Data Flywheel: How Post-Launch Data Flows Back</b></a>
-<a class="next" href="/en/course/paper-structure-close-reading/"><span>Next lesson →</span><b>Paper Structure Close Reading: Review Contribution, Method, and Experiments Separately</b></a>
+<a href="../data-flywheel/"><span>← Previous</span><b>Data Flywheel: How Post-Launch Data Flows Back</b></a>
+<a class="next" href="../paper-structure-close-reading/"><span>Next →</span><b>Paper Structure Close Reading: Review Contribution, Method, and Experiments Separately</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

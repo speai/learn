@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Engineering defenses against hallucination and bias |…</title>
-<meta content="L6-06 · L6 · Responsibility and decisions" name="description"/>
+<title>Engineering defenses against hallucination and bias | AI Course</title>
+<meta content="What to do when the model says wrong things (hallucination) or outputs biased results? This lesson covers engineering defenses against hallucination and bias…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/hallucination-and-bias-defense/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Engineering defenses against hallucination and bias |…" property="og:title"/>
-<meta content="L6-06 · L6 · Responsibility and decisions" property="og:description"/>
+<meta content="Engineering defenses against hallucination and bias | AI Course" property="og:title"/>
+<meta content="What to do when the model says wrong things (hallucination) or outputs biased results? This lesson covers engineering defenses against hallucination and bias…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/hallucination-and-bias-defense/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Engineering defenses against hallucination and bias |…" name="twitter:title"/><meta content="L6-06 · L6 · Responsibility and decisions" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Engineering defenses against hallucination and bias | AI Course" name="twitter:title"/><meta content="What to do when the model says wrong things (hallucination) or outputs biased results? This lesson covers engineering defenses against hallucination and bias…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engineering defenses against hallucination and bias | AI Course","description":"What to do when the model says wrong things (hallucination) or outputs biased results? This lesson covers engineering defenses against hallucination and bias…","url":"https://learn.specul.com/en/course/hallucination-and-bias-defense/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/hallucination-and-bias-defense/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L6 · Responsibility and decisions</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L6 · Responsibility and decisions</div>
 <section class="course-hero">
 <div class="kicker">L6-06 · L6 · Responsibility and decisions</div>
 <h1>Engineering defenses against hallucination and bias</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: hallucination and bias demo</h2></header>
 <div class="ch-body"><p>Now let us see hallucination and bias hands-on. We simulate the hallucination probability distribution (the capital of France: Paris 0.95, Lille 0.02 — low-probability words may still be chosen) and the bias group distribution (group A samples 1000 accuracy 0.92, group B samples 50 accuracy 0.65 — fewer samples mean worse performance). On the demo: in the hallucination probability distribution, Lille 0.02 — the model may still choose at low probability (with temperature sampling). Hallucination is not random error but the long tail of the probability distribution — words at the long tail are hallucination candidates. This pairs with the L2-14 softmax: the hallucination probability distribution is the softmax output — Paris 0.95 is high probability, Lille 0.02 is low probability. With temperature sampling, low-probability words have a chance to be chosen; this is the mechanism of hallucination.</p><p>Run the code and look at the results: in the hallucination demo, the distribution of the capital of France — Paris 0.95 but Lille 0.02; the model may make things up at low probability; in the bias demo, group A (samples 1000) accuracy 0.92, group B (samples 50) accuracy 0.65 — uneven training data distribution causes uneven model performance. The action for this segment: run the code once, then change the sample sizes to see how bias changes. See also the L5-14 data recipe: group B samples 50 accuracy 0.65 — sample size directly determines performance. The data recipe covers proportion determines capability, the bias demo covers sample size determines fairness; the same logic. The connection with the L5-06 vocabulary: group B with few samples is like a vocabulary with low coverage — characters outside the vocabulary are unknown, groups with few samples perform poorly. Coverage determines capability; it is a common law of models and data.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/hallucination-and-bias-defense/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/hallucination-and-bias-defense/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison: hallucination probability distribution (Paris 0.95 vs Lille 0.02), bias group distribution (A 0.92 vs B 0.65)</p><code>Hallucination is a probability problem: low-probability words may still be chosen; bias is a data problem: fewer samples mean worse performance</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Bias is model discrimination — it requires moral judgment.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. It is not a moral problem but a data problem. The source of bias is training data distribution — the model only learned the bias of the data. Preventing bias relies on data auditing and balancing, not moral judgment.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the causes of hallucination: generation comes from predicting the next word, not querying facts — the model makes things up where it is unfamiliar.</li><li>Build hallucination defenses: retrieval augmentation (RAG), citation checking, confidence filtering, manual spot checks — four defenses block wrong words.</li><li>Prevent bias: data auditing, stratified evaluation, data balancing, bias monitoring — discover and mitigate uneven model performance.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Root cause of hallucination: generation comes from predicting the next word, not querying facts; four defenses: RAG, citation checking, confidence filtering, manual spot checks.</li><li>Root cause of bias: uneven training data distribution; four defenses: data auditing, stratified evaluation, data balancing, bias monitoring.</li><li>Four detection signals: overconfident tone, fake citations, overly precise numbers, contradictions — questioning the surface is the common discipline.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89%E6%A3%80%E6%B5%8B%E4%BF%A1%E5%8F%B7/">Term: Hallucination detection signals</a></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E8%A7%81/">Term: Bias</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89%E7%9A%84%E6%88%90%E5%9B%A0/">Term: Causes of hallucination</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2311.05232" rel="noopener">A Survey of Hallucination in Large Language Models</a><small>arXiv:2311.05232 · Paper</small></li><li><a href="https://arxiv.org/abs/2107.03374" rel="noopener">On the Opportunities and Risks of Foundation Models</a><small>arXiv:2107.03374 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/prompt-injection-and-jailbreak-defense/"><span>← Previous lesson</span><b>Prompt injection and jailbreak defense: what to do when exploited</b></a>
-<a class="next" href="/en/course/risk-checklist-and-exit-mechanisms/"><span>Next lesson →</span><b>Risk checklist and exit mechanisms: think ahead about how to get down</b></a>
+<a href="../prompt-injection-and-jailbreak-defense/"><span>← Previous</span><b>Prompt injection and jailbreak defense: what to do when exploited</b></a>
+<a class="next" href="../risk-checklist-and-exit-mechanisms/"><span>Next →</span><b>Risk checklist and exit mechanisms: think ahead about how to get down</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

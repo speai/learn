@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Git basics: putting a time machine on your code | Learn AI</title>
-<meta content="L2-07 · L2 · Coding and math foundations" name="description"/>
+<title>Git basics: putting a time machine on your code | AI Course</title>
+<meta content="Roll back bad edits, dare to let AI edit your files, and publish your practice — this lesson meets repository, commit, diff…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/git-basics/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Git basics: putting a time machine on your code | Learn AI" property="og:title"/>
-<meta content="L2-07 · L2 · Coding and math foundations" property="og:description"/>
+<meta content="Git basics: putting a time machine on your code | AI Course" property="og:title"/>
+<meta content="Roll back bad edits, dare to let AI edit your files, and publish your practice — this lesson meets repository, commit, diff…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/git-basics/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Git basics: putting a time machine on your code | Learn AI" name="twitter:title"/><meta content="L2-07 · L2 · Coding and math foundations" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Git basics: putting a time machine on your code | AI Course" name="twitter:title"/><meta content="Roll back bad edits, dare to let AI edit your files, and publish your practice — this lesson meets repository, commit, diff…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Git basics: putting a time machine on your code | AI Course","description":"Roll back bad edits, dare to let AI edit your files, and publish your practice — this lesson meets repository, commit, diff…","url":"https://learn.specul.com/en/course/git-basics/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/git-basics/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L2 · Coding and math foundations</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L2 · Coding and math foundations</div>
 <section class="course-hero">
 <div class="kicker">L2-07 · L2 · Coding and math foundations</div>
 <h1>Git basics: putting a time machine on your code</h1>
@@ -226,20 +226,26 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">☑</span> Repository and commits: the three saving moves</h2></header>
 <div class="ch-body"><p>A repository, plainly put, is 'a folder with a history ledger.' The first step is git init, which marks the folder as a repository so Git starts keeping books. Writing a save page into the ledger is called a commit; the standard rhythm has three beats: change a file, run git add to tell Git 'these changes go on the books,' then git commit to formally write the snapshot into history with a note about what was done. The note is the commit message, written for you six months from now: 'what was done' is a hundred times more useful than 'changed some stuff.' These three moves are Git's most-used actions — master them first, because everything else is built on them. The first commit carries a special name (root-commit), meaning 'the first save of history' — every commit after it grows from there.</p><p>Two commands keep you oriented: git log --oneline shows history, one commit per line, with the leading string of digits and letters being the commit's identifier (hash) and the text after it being your message; git status shows the current state, telling you which files are not yet on the books and which changed but are not added. The code below is a complete record really run in a temporary directory: initialize a repository, write a study note, add and commit, then view history. Hashes and paths differ on every machine; the format is the same. Action: run these three steps in your own practice folder — once through, you will never rewrite from memory again. Do not panic if the output is unfamiliar: it is all fixed-format, and familiarity comes with looking; when unsure which line matters, find the ones in brackets first.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/git-basics/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on git 2.56; the hash pair in the index line (86c1cbc..cfd5675) depends on your machine; diff compares the working directory against the latest commit by default.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/git-basics/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>The mascot keeps a ledger before the folder (repository): add spreads the changed page open, commit stamps and signs it with a date, and the log on the wall is history written line by line.</p><code>Three saving moves: init → add → commit; log shows history, status shows the present</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">✏</span> Reading the diff: seeing exactly what changed</h2></header>
+<div class="ch-body"><p>After a few commits, a new question naturally rises: what exactly did I change? Git's answer is the diff. Before committing, git diff shows the changes not yet added: lines starting with a minus are the old content, lines starting with a plus are the new content, and the @ numbers in the middle mark line positions. This habit is worth building: add is only a declaration; diff is the confirmation — see clearly what changed before deciding to put it on the books. Reviewing AI-edited code follows the same first step: diff first, everything else later. This is the safety premise the site's diff term keeps emphasizing — AI changes stay inside version control, diffable and reversible, and only then can you confidently say 'okay to merge.' One detail in diffs: lines starting with a space are untouched context that help locate where the change happened — staring only at plus and minus lines makes you lose the way.</p><p>git status and git diff have a clear division of labor: status tells you which files moved; diff tells you how each line moved. The code below continues the previous act: a second note was added to notes.txt; check status first, then diff — the plus line is exactly the sentence just written, and there is not a single minus line, meaning new content was added without touching the old. The real output is in the code block. Action: build the habit of typing git diff before every commit — those ten seconds of confirmation catch most 'broke it without knowing' accidents, especially when AI helps you edit code. If you need to take an added change back, git restore --staged plus the file name puts it back into 'not yet on the books' — the tool always leaves you a way to regret.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/git-basics/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison mirror: the old note on the left, the new one on the right, the added line glowing; the mascot checks line by line at the mirror and only then hands the paper to the ledger.</p><code>status: which files moved; diff: how each line moved
 Look at the diff before committing</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚡</span> Branches: experiments in parallel universes</h2></header>
 <div class="ch-body"><p>What if you want to try a new idea without disturbing the main line? Cut a branch. A branch is like a parallel universe: it forks from the current history, and commits inside it never touch the main line. git switch -c followed by a branch name creates and switches in one step. The code below really runs the drill: cut a note-expand branch, add a third draft note on it, commit, then switch back to main — watch closely: after switching back, notes.txt shows the main line's two entries, while the third draft stays safely in the branch universe, the two never disturbing each other. This was verified by a real run: the same file shows different content on different branches — the most intuitive face of branch isolation. Branch names are free-form, but a readable name (like note-expand) saves your future self a lot of confusion.</p><p>To see the shape of all branches, use git log --oneline --graph --all: one commit per line, with graph symbols drawing the forks. In real collaboration branches matter even more: new features are developed on a branch, finished, tested, and only then merged into the main line — merging itself is advanced material; this lesson only asks you to experience one loop: switch out, experiment, switch back. Action: cut a branch in your own repository, change something at random and commit, then switch back to the main line and watch the file revert — the moment the file content follows the branch back, you will truly understand 'parallel universe' instead of merely reciting commands. Another common question: do branches eat space? No — a branch is just an extra label in the history ledger, costing almost nothing.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/git-basics/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on git 2.56: after switching back to main, notes.txt was checked — it holds the main line's two entries, and the third exists only on the branch; the hash 3138eb6 depends on your machine.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/git-basics/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>The notebook grows a fork: the main line quietly holds two notes while a third draft is posted in the branch universe; the mascot hops between universes and the file content follows.</p><code>switch -c name: cut a parallel universe; switch main: return and the main line is restored</code></div>
 </section>
 <section class="chapter" id="s4">
 <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">✉</span> Hands-on: publishing your practice to GitHub</h2></header>
 <div class="ch-body"><p>Git's records all live on your machine: if the computer dies, everything is gone. The fix is plain: sync the repository to a cloud platform. The most mainstream is GitHub — a 'cloud drive' for Git repositories. The flow has two stages: first create an empty repository on GitHub's website and get its address; then, in your local repository, use git remote add to tell Git where to ship, and git push to send the commits up. The first push uses -u to bind the two, and after that a plain git push suffices. The published repository comes with backup and full history, and can be shared with anyone — your practice now has a home, and the next lesson's error-fixing records can move in too. A repository address looks like https://github.com/username/repo-name — its street number in the cloud.</p><p>Before uploading, remember the convention planted in the environment lesson: the .venv folder never enters the repository — it is a consumable, bulky, and rebuildable by anyone. Create a .gitignore file with an editor and write .venv/ inside; Git will then ignore it automatically. The requirements.txt, however, belongs in the repository — it is the project's ingredient list. The code below is the complete command sequence; the first step happens on GitHub's website (register, click New repository, copy the address). Since it depends on an account and the network, it is marked pending live run, with a real demonstration to be added at the video stage. When pushing, GitHub will ask you to sign in — follow the page's current instructions. Action: after the next lesson, publish these weeks of practice — that moment is when your programming-line learning truly lands. If you do not have a GitHub account yet, registration is free; the username appears publicly in the repository address, so pick one you do not mind.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/git-basics/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Depends on a GitHub account and network; not run locally. The flow follows Git's official documentation; pushing requires sign-in authentication per the page's current instructions. Live run and screenshots to be added at the video stage.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/git-basics/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>The mascot packs the repository into a box and ships it to a cloud warehouse (GitHub); a seal reading 'do not ship: .venv' is stuck on the box, with the ingredient list requirements.txt riding at the bottom.</p><code>Create empty repo on web → remote add → push -u origin main
 .gitignore blocks .venv; the list goes in</code></div>
 </section>
@@ -259,12 +265,12 @@ Next: reading errors and debugging</code></div>
 <div class="mis-no"><b>× If the code is broken, it is over and must be rewritten.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>With version control you can roll back to any save point at any time, and diff shows what each step changed. This is why it is safe to let AI edit files — mistakes are reversible and changes reviewable, not left to fate.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the respective roles of Git and GitHub, and what a repository is.</li><li>Complete a save with init, add, and commit, and view history with log.</li><li>Use status and diff to see which files changed and how each line changed.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>A repository is a folder with a history ledger: init, add, and commit write save points you can roll back to at any time.</li><li>status tells which files moved and diff tells how each line moved — check the diff before committing, the safety premise for reviewing AI changes.</li><li>Branches are parallel universes for experiments; pushing to GitHub adds a cloud backup, and .venv belongs in .gitignore.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/">Term: Continuous integration</a></li><li><a href="https://learn.specul.com/en/guide/%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%80%8E%E4%B9%88%E7%89%88%E6%9C%AC%E5%8C%96/">Guide: How to version prompts</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://git-scm.com/book/zh/v2" rel="noopener">Pro Git (Chinese online book)</a><small>Scott Chacon, Ben Straub · Textbook consensus</small></li><li><a href="https://git-scm.com/doc" rel="noopener">Git official documentation</a><small>Git project · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" rel="noopener">Site term: Version control</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/notebook-workflow/"><span>← Previous lesson</span><b>Notebook workflow: lab notes you can run as you write</b></a>
-<a class="next" href="/en/course/errors-and-debugging/"><span>Next lesson →</span><b>Reading errors and debugging: red text is a signpost, not a monster</b></a>
+<a href="../notebook-workflow/"><span>← Previous</span><b>Notebook workflow: lab notes you can run as you write</b></a>
+<a class="next" href="../errors-and-debugging/"><span>Next →</span><b>Reading errors and debugging: red text is a signpost, not a monster</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +282,11 @@ Next: reading errors and debugging</code></div>
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +351,6 @@ Next: reading errors and debugging</code></div>
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

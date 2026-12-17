@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Beyond Transformer: state space models and hybrid…</title>
+<title>Beyond Transformer | AI Course</title>
 <meta content="Transformer is not the only choice for sequence modeling. This lesson covers non-Transformer routes: state space models (Mamba) challenge the attention…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/beyond-transformer/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Beyond Transformer: state space models and hybrid…" property="og:title"/>
+<meta content="Beyond Transformer | AI Course" property="og:title"/>
 <meta content="Transformer is not the only choice for sequence modeling. This lesson covers non-Transformer routes: state space models (Mamba) challenge the attention…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/beyond-transformer/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Beyond Transformer: state space models and hybrid…" name="twitter:title"/><meta content="Transformer is not the only choice for sequence modeling. This lesson covers non-Transformer routes: state space models (Mamba) challenge the attention…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Beyond Transformer | AI Course" name="twitter:title"/><meta content="Transformer is not the only choice for sequence modeling. This lesson covers non-Transformer routes: state space models (Mamba) challenge the attention…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Beyond Transformer | AI Course","description":"Transformer is not the only choice for sequence modeling. This lesson covers non-Transformer routes: state space models (Mamba) challenge the attention…","url":"https://learn.specul.com/en/course/beyond-transformer/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/beyond-transformer/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L5 · Model design and research</div>
 <section class="course-hero">
 <div class="kicker">L5-08 · L5 · Model design and research</div>
 <h1>Beyond Transformer: state space models and hybrid architectures</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: RNN serial vs SSM parallel</h2></header>
 <div class="ch-body"><p>Now let's see the difference between RNN and SSM hands-on. We simulate a 20-step sequence: use RNN (fully connected A, tanh activation) to compute states step by step serially; then use SSM (diagonal A) to compute outputs. See the difference in computation method and results between the two. The approach of this demo must be understood clearly: 20-step sequence and 2-dimensional state are teaching scale; real Mamba has state dimensions of hundreds to thousands and sequences of tens of thousands. But the core difference of RNN serial vs SSM parallelizable is consistent — the toy version is enough to understand the principle. The demo also shows a key property: the state of SSM is a fixed dimension (2 dimensions) — no matter how long the sequence, the state size does not change. This is state compression: sequence information is compressed into a fixed-size state, contrasting with the KV cache of Transformer (growing with length).</p><p>Run the code and look at the results: RNN serially computes 20 steps of states (h depends on the previous step, must be step by step); the A of SSM is diagonal and can theoretically be expanded into convolution for parallel computation. The demo shows the difference in states/outputs between the two computation methods — real Mamba uses selective SSM + hardware-aware parallelism, combining the recursive expressiveness of RNN with the parallel training of Transformer. The action for this segment: run the code once, then change the A matrix and watch how the states change. When running the code, note: the SSM in the demo is the simplest diagonal A; the selective SSM of real Mamba has parameters changing with input (not fixed A). But the mathematical property of diagonal parallelizable is consistent — selectivity is an extension on the diagonal basis. The RNN in the demo uses tanh activation (bounded, preventing explosion), while SSM uses linear recurrence (no activation, controlled by diagonal A for stability) — this is also a difference between the two: RNN controls stability with activation functions, SSM controls stability with matrix structure.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/beyond-transformer/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/beyond-transformer/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>Comparison chart: RNN computes states step by step serially, SSM expands into convolution for parallel output computation</p><code>RNN serial (h depends on the previous step), SSM parallel (A diagonal expanded into convolution)</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Non-Transformer routes are all academic toys — unusable.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Mamba already has practical models (Mamba-1/2, Jamba, Falcon-Mamba); the constant long-context inference VRAM is a real advantage. Non-Transformer is not a toy but another engineering choice.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the principle of SSM: recursive state h_t = A h_{t-1} + B x_t; when A is diagonal it can be parallelized.</li><li>Explain the difference between RNN and SSM: RNN is serial and prone to forgetting; SSM can be parallelized and has stable states.</li><li>Explain the idea of hybrid architectures: Transformer attention + SSM recursion, taking the strengths of both.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>SSM principle: h_t = A h_(t-1) + B x_t recursive state; when A is diagonal it can be expanded into convolution for parallelism — avoiding quadratic attention growth.</li><li>Mamba = selective SSM: parameters change with input; inference needs no KV cache, and constant long-context VRAM is the biggest selling point.</li><li>Hybrid architectures: attention layers (global retrieval) + SSM layers (local recursion) combination — taking the strengths of both, not one replacing the other.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/">Term: Autoregressive generation</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/">Term: Long Context</a></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV Cache</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2312.00752" rel="noopener">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a><small>arXiv:2312.00752 · Paper</small></li><li><a href="https://arxiv.org/abs/2403.19887" rel="noopener">Jamba: A Hybrid Transformer-Mamba Language Model</a><small>arXiv:2403.19887 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/multimodal-access/"><span>← Previous lesson</span><b>Multimodal access: how the visual encoder connects to the language model</b></a>
-<a class="next" href="/en/course/long-context-architectures/"><span>Next lesson →</span><b>Long-context architectures: sparse, hierarchical, and retrieval hybrid</b></a>
+<a href="../multimodal-access/"><span>← Previous</span><b>Multimodal access: how the visual encoder connects to the language model</b></a>
+<a class="next" href="../long-context-architectures/"><span>Next →</span><b>Long-context architectures: sparse, hierarchical, and retrieval hybrid</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

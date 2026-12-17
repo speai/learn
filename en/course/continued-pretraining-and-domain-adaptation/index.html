@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Continued pretraining and domain adaptation: how medical…</title>
-<meta content="You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base…" name="description"/>
+<title>Continued pretraining and domain adaptation | AI Course</title>
+<meta content="You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base model." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/continued-pretraining-and-domain-adaptation/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Continued pretraining and domain adaptation: how medical…" property="og:title"/>
-<meta content="You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base…" property="og:description"/>
+<meta content="Continued pretraining and domain adaptation | AI Course" property="og:title"/>
+<meta content="You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base model." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/continued-pretraining-and-domain-adaptation/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Continued pretraining and domain adaptation: how medical…" name="twitter:title"/><meta content="You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Continued pretraining and domain adaptation | AI Course" name="twitter:title"/><meta content="You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base model." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Continued pretraining and domain adaptation | AI Course","description":"You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base model.","url":"https://learn.specul.com/en/course/continued-pretraining-and-domain-adaptation/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/continued-pretraining-and-domain-adaptation/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-07 · L4 · The LLM stack</div>
 <h1>Continued pretraining and domain adaptation: how medical, legal, and code models are made</h1>
@@ -236,7 +236,7 @@
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Hands-on: the mixing-ratio trade-off</h2></header>
 <div class="ch-body"><p>Now let's look at the mixing-ratio trade-off hands-on. We make a toy corpus: a general-word list (data, model, training, etc.) and a domain-word list (diagnosis, drug, medical record, etc.) randomly concatenated by proportion, to see how many domain words and general words there are at three domain shares. This toy formulation is of course not real training, but the direction 'the higher the domain share, the more general words are crowded out' is consistent. This toy demo approximates real corpus mixing with word frequency; in reality one must also consider document deduplication, length distribution, quality filtering of domain documents, and more. In real projects, the mixing ratio often starts at ten to thirty percent domain share, then adjusts gradually after evaluation — there is no one-size-fits-all number.</p><p>Run the code and you will see: at a ten-percent domain share, domain words are about eight and general words about ninety-four; at thirty percent, domain words about thirty-two and general words about seventy-two; at fifty percent, domain words about fifty-four and general words about fifty-two. The higher the domain share, the more domain words, but the more general words are crowded out. In real training this is the quantified expression of 'strong domain capability but declining general capability'. The action for this segment: run the code once, then change the domain share and watch how the two sets of numbers change. Adjust the ratio to extremes to see the effect: at ninety percent domain share general words almost disappear, at ten percent domain words are too few — the balance point must be found by evaluation.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/continued-pretraining-and-domain-adaptation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/continued-pretraining-and-domain-adaptation/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: at three domain shares, domain-word count rises while general-word count falls</p><code>The higher the domain-corpus share, the more domain words and the more general words are crowded out</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Retrieval augmentation and fine-tuning are competitors — pick one.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>They solve different problems: retrieval augmentation connects the latest materials and allows tracing to the original text; fine-tuning changes answer style and behavior. In practice they often stack, not either/or.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the difference between continued pretraining and pretraining from scratch: not re-learning language, but adding domain knowledge on top of existing capability.</li><li>Explain the three common domain-adaptation approaches: continued pretraining, retrieval augmentation, and fine-tuning — which scenario each suits.</li><li>Use a toy demo to understand the mixing-ratio trade-off: the higher the domain-word share, the more general words are crowded out.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>A domain model = base model + continued training on domain corpora; continued pretraining only adds domain knowledge, not re-learning language.</li><li>Three paths solve different problems: continued pretraining changes knowledge, retrieval augmentation connects materials, fine-tuning changes behavior — choose by where the problem lies.</li><li>Three pitfalls of domain adaptation must be guarded against: catastrophic forgetting, data contamination, overconfidence; a domain model is not a domain authority.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/">Term: Fine-tuning</a></li><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/">Term: SFT (supervised fine-tuning)</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2305.11206" rel="noopener">LIMA: Less Is More for Alignment</a><small>arXiv:2305.11206 · Paper</small></li><li><a href="https://arxiv.org/abs/1909.08053" rel="noopener">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism</a><small>arXiv:1909.08053 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/reasoning-model-training/"><span>← Previous lesson</span><b>Reasoning-model training: learning to 'think' with reinforcement learning</b></a>
-<a class="next" href="/en/course/ai-governance-and-ethics/"><span>Next lesson →</span><b>AI Governance and Ethics: From Principles to Landing</b></a>
+<a href="../reasoning-model-training/"><span>← Previous</span><b>Reasoning-model training: learning to 'think' with reinforcement learning</b></a>
+<a class="next" href="../ai-governance-and-ethics/"><span>Next →</span><b>AI Governance and Ethics: From Principles to Landing</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

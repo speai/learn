@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Building information sources: the subscription system and…</title>
+<title>Building information sources | AI Course</title>
 <meta content="Close reading solves how to read; this lesson solves what to read and where to read it. It covers the four-layer information source system (first-hand…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/building-information-sources/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Building information sources: the subscription system and…" property="og:title"/>
+<meta content="Building information sources | AI Course" property="og:title"/>
 <meta content="Close reading solves how to read; this lesson solves what to read and where to read it. It covers the four-layer information source system (first-hand…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/building-information-sources/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Building information sources: the subscription system and…" name="twitter:title"/><meta content="Close reading solves how to read; this lesson solves what to read and where to read it. It covers the four-layer information source system (first-hand…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Building information sources | AI Course" name="twitter:title"/><meta content="Close reading solves how to read; this lesson solves what to read and where to read it. It covers the four-layer information source system (first-hand…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Building information sources | AI Course","description":"Close reading solves how to read; this lesson solves what to read and where to read it. It covers the four-layer information source system (first-hand…","url":"https://learn.specul.com/en/course/building-information-sources/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/building-information-sources/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L5 · Model design and research</div>
 <section class="course-hero">
 <div class="kicker">L5-18 · L5 · Model design and research</div>
 <h1>Building information sources: the subscription system and attention budget</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: building a subscription system</h2></header>
 <div class="ch-body"><p>Now let us build a subscription system hands-on. We simulate the attention budget allocation of the four information source layers: first-hand announcements 20%, arXiv 30%, HF/leaderboards 30%, second-hand interpretations 20%. Then look at how the same event (new model release) is presented across the four layers, and finally pass the pitfall checklist. On the demo: budget allocation is a relative value — 20/30/30/20 is a reference starting point, not an iron rule. Different scenarios need different budgets: for research, increase the arXiv budget to 40%; for engineering, increase the HF leaderboard budget to 40%. The budget follows the scenario. On the demo: budget allocation is not a one-time configuration — review once a quarter: which layer of information helped you make correct decisions, which layer led you into pitfalls; adjust the budget by effect. The budget is alive, not dead.</p><p>Run the code and look at the results: the four-layer budget allocation is clear (20/30/30/20); the same event is presented differently across the four layers (the official release page has parameters and scores, the technical report has method details, the model card has community ratings, the official account may exaggerate); all four checkpoints of the pitfall checklist are present. The action for this segment: run the code once, then adjust the budget proportions to your own scenario. This pairs with the L5-11 hyperparameter: attention budget is like a hyperparameter — no standard answer, tune by task. lr has range intuition, budget has proportion intuition; both are empirical starting points adjusted by measurement. See also the L5-12 training stability: budget allocation is like training stability — over-biasing one layer (information overload) causes problems; balanced allocation is stable. Too few first-hand announcements lag, too much second-hand distorts; balance is stable.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/building-information-sources/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/building-information-sources/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A budget allocation diagram: a pie chart of first-hand 20%, arXiv 30%, HF 30%, second-hand 20%</p><code>Attention budget: first-hand 20%, arXiv 30%, HF 30%, second-hand 20% — the budget is the priority</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× All arXiv papers have been peer-reviewed.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. arXiv is a preprint platform; most papers have not been peer-reviewed — quality varies. Check whether the paper is accepted by a conference or journal; accepted ones are more credible.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Build the four-layer information sources: first-hand announcements (authoritative), arXiv (earliest), HF/leaderboards (practical), second-hand interpretations (background), layered by credibility.</li><li>Allocate the attention budget: first-hand 20%, arXiv 30%, HF/leaderboards 30%, second-hand 20% — the budget determines information quality.</li><li>Avoid pitfalls: do not only read second-hand, check leaderboard sample sizes, check arXiv acceptance, check first-hand timing — four pitfalls guard information quality.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Four information source layers: first-hand announcements (authoritative), arXiv (earliest), HF leaderboards (practical), second-hand interpretations (background), layered by credibility.</li><li>Attention budget: first-hand 20%, arXiv 30%, HF 30%, second-hand 20% — the budget is the priority; cross-verification is complete information.</li><li>Four pitfall avoidances: do not only read second-hand, check leaderboard sample sizes, check arXiv acceptance, check first-hand announcement timing.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Limitations of model evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline and online evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%A5%B1%E5%92%8C/">Term: Evaluation saturation</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://huggingface.co/docs/hub/index" rel="noopener">Hugging Face model hub documentation</a><small>Hugging Face · Official docs</small></li><li><a href="https://info.arxiv.org/help/" rel="noopener">arXiv user guide</a><small>arXiv · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/paper-reading-method/"><span>← Previous lesson</span><b>Paper reading method: structural reading and evidence checking</b></a>
-<a class="next" href="/en/course/release-tracking-and-self-eval/"><span>Next lesson →</span><b>Release tracking and self-eval: the 48-hour evaluation of new models</b></a>
+<a href="../paper-reading-method/"><span>← Previous</span><b>Paper reading method: structural reading and evidence checking</b></a>
+<a class="next" href="../release-tracking-and-self-eval/"><span>Next →</span><b>Release tracking and self-eval: the 48-hour evaluation of new models</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

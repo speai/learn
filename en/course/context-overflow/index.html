@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>When the context window overflows | Learn AI</title>
-<meta content="Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not…" name="description"/>
+<title>When the context window overflows | AI Course</title>
+<meta content="Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/context-overflow/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="When the context window overflows | Learn AI" property="og:title"/>
-<meta content="Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not…" property="og:description"/>
+<meta content="When the context window overflows | AI Course" property="og:title"/>
+<meta content="Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/context-overflow/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,15 +138,15 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="When the context window overflows | Learn AI" name="twitter:title"/><meta content="Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not…" name="twitter:description"/><link href="https://learn.specul.com/course/context-overflow/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/context-overflow/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/context-overflow/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"When the context window overflows | Learn AI","description":"Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not…","url":"https://learn.specul.com/en/course/context-overflow/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
-</head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="When the context window overflows | AI Course" name="twitter:title"/><meta content="Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out." name="twitter:description"/><link href="https://learn.specul.com/course/context-overflow/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/context-overflow/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/context-overflow/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"When the context window overflows | AI Course","description":"Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out.","url":"https://learn.specul.com/en/course/context-overflow/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -168,7 +169,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/context-overflow/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -204,9 +205,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L1 · Using AI well</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L1 · Using AI well</div>
 <section class="course-hero">
 <div class="kicker">L09 · L1 · Using AI well</div>
 <h1>When the context window overflows</h1>
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× A larger window costs the same.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Computation, cache and cost usually grow with length; a bigger window holds more but is not automatically better value.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Distinguish “it never saw it” from “it did not remember”.</li><li>Explain why the answer itself spends the window budget.</li><li>Name three common ways to free window space and their costs.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>The window is a one-look token ceiling shared by instructions, sources and the answer.</li><li>Pushed-out content was never seen, not merely forgotten.</li><li>Trimming, compaction and batching each cost something; check with acceptance criteria.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E8%B6%8A%E5%A4%A7%E8%B6%8A%E5%A5%BD/">Guide: is a bigger context window always better?</a></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/">Term: cost of the context window</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/" rel="noopener">Internal term: context window</a><small>Learn AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/" rel="noopener">Internal term: cost of the context window</a><small>Learn AI · internal</small></li><li><a href="https://learn.specul.com/en/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E8%B6%8A%E5%A4%A7%E8%B6%8A%E5%A5%BD/" rel="noopener">Internal guide: is a bigger window always better</a><small>Learn AI · internal</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/hands-on-checkpoint/"><span>← Previous lesson</span><b>Hands-on checkpoint: don't be fooled by a demo</b></a>
-<a class="next" href="/en/course/agent-vs-chatbot/"><span>Next lesson →</span><b>How an agent differs from a chatbot</b></a>
+<a href="../hands-on-checkpoint/"><span>← Previous</span><b>Hands-on checkpoint: don't be fooled by a demo</b></a>
+<a class="next" href="../agent-vs-chatbot/"><span>Next →</span><b>How an agent differs from a chatbot</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

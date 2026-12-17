@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Information theory: entropy and cross-entropy — the ledger…</title>
-<meta content="L2-17 · L2 · Coding and math foundations" name="description"/>
+<title>Information theory: entropy and cross-entropy | AI Course</title>
+<meta content="How many bits is a coin flip's uncertainty worth? This lesson prices uncertainty with entropy and uses cross-entropy to measure 'what encoding the real world…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/entropy-and-cross-entropy/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Information theory: entropy and cross-entropy — the ledger…" property="og:title"/>
-<meta content="L2-17 · L2 · Coding and math foundations" property="og:description"/>
+<meta content="Information theory: entropy and cross-entropy | AI Course" property="og:title"/>
+<meta content="How many bits is a coin flip's uncertainty worth? This lesson prices uncertainty with entropy and uses cross-entropy to measure 'what encoding the real world…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/entropy-and-cross-entropy/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Information theory: entropy and cross-entropy — the ledger…" name="twitter:title"/><meta content="L2-17 · L2 · Coding and math foundations" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Information theory: entropy and cross-entropy | AI Course" name="twitter:title"/><meta content="How many bits is a coin flip's uncertainty worth? This lesson prices uncertainty with entropy and uses cross-entropy to measure 'what encoding the real world…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Information theory: entropy and cross-entropy | AI Course","description":"How many bits is a coin flip's uncertainty worth? This lesson prices uncertainty with entropy and uses cross-entropy to measure 'what encoding the real world…","url":"https://learn.specul.com/en/course/entropy-and-cross-entropy/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/entropy-and-cross-entropy/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L2 · Coding and math foundations</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L2 · Coding and math foundations</div>
 <section class="course-hero">
 <div class="kicker">L2-17 · L2 · Coding and math foundations</div>
 <h1>Information theory: entropy and cross-entropy — the ledger of uncertainty</h1>
@@ -226,7 +226,13 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✍</span> Hands-on: computing the entropy of a Chinese sentence</h2></header>
 <div class="ch-body"><p>Now for the real calculation: the entropy of a single Chinese sentence. The corpus reuses that toy text from the probability lessons — fourteen characters with eleven distinct ones. The method is the plainest unigram approximation: count each character's occurrences, divide by the total to get frequencies, treat frequencies as probabilities, and plug them into the entropy formula. The code computes: entropy about 3.379 bits per character, with the uniform-distribution ceiling at log2(11) ≈ 3.459 bits — practically touching the roof. Why? Because in this toy corpus the character frequencies are all alike (eight of the eleven characters occur exactly once), so the distribution is near-uniform and the uncertainty is near its maximum — nicely confirming the first section's conclusion: the more uniform the distribution, the higher the entropy. Real Chinese is far from this 'uniform': frequent characters dominate and neighbors are predictable, so real unigram entropy sits well below the uniform ceiling — text carries redundancy, and that redundancy is exactly what a model has to learn. Action: run the code, change the corpus to the extreme case of repeating a single character, and see what the entropy becomes.</p><p>To read this result, hold two points firmly. First, 3.379 bits per character means: if you were to 'encode' each character of this sentence — say, by guessing with yes-or-no questions — you would need on average about 3.4 questions per character to pin it down. That is the price of uncertainty. Second, this number sits almost at the 3.459 ceiling, showing the toy corpus is 'nearly unpredictable': eleven characters take turns appearing, and guessing right is pure luck. Contrast: real Chinese text has far lower entropy — its character-frequency distribution is deeply skewed, with the most frequent function words appearing extremely often, and the context often predicts what comes next — text carries massive redundancy. This also explains why language models are worth existing: what they learn is precisely this 'skew' of real language, pressing down the uncertainty at every position. Action: think — if every character in the corpus occurred exactly once, what would the entropy equal?</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/entropy-and-cross-entropy/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; p is a simulated character frequency, not real statistics; only four candidates are used, purely to make the bill's structure clear.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/entropy-and-cross-entropy/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A character-frequency bar chart: eleven bars of nearly equal height (scale topping near 3.4 bits) with a dashed ceiling line at 3.459; in a desk corner, a smaller comparison chart of real Chinese frequencies — a few tall bars plus a long tail — sits with its entropy gauge visibly lower.</p><code>Entropy of fourteen characters ≈ 3.379 bits/char | Uniform ceiling log2(11) ≈ 3.459 | The more uniform, the closer to the ceiling</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Cross-entropy: how many extra bits does the wrong map cost</h2></header>
+<div class="ch-body"><p>What entropy measures is 'how hard the real world itself is to guess.' Cross-entropy measures a different bill: 'if you used the wrong map to find your way, how many extra bits would you pay.' Set up a minimal scenario: the next character has only four candidates, and the true character frequencies are p = [0.4, 0.3, 0.2, 0.1] (simulated data). Two models exist: the bad one splits 0.25 equally among all four candidates, while the good one assigns [0.5, 0.3, 0.15, 0.05], closer to the truth. The average cost of 'encoding' the character that actually occurred under each model's distribution is the cross-entropy H(p, q) = −Σ p·log₂q. The results: true entropy 1.846 bits; the bad model's cross-entropy 2.000 bits; the good model's 1.901 bits. The bad model spends 0.1 extra bits per character, and cross-entropy is never below entropy — that extra 0.154 bits is exactly the KL divergence, the cost of 'the map diverging from the true terrain.'</p><p>Take the bill apart in three layers. Layer one: the cost of a single character is −log₂q. If the model gives the true character a probability of 0.5, the cost is one bit; if it gives 0.05, the cost is 4.3 bits — the smaller the probability, the more surprising a correct guess, and the pricier the bill. Layer two: the average cost is cross-entropy, obtained by multiplying each character's probability by its true frequency and summing. Layer three: the gap between cross-entropy and entropy is the KL divergence. The closer the map matches the true terrain, the smaller the KL and the closer cross-entropy comes to entropy; a completely wrong map means a huge KL, and the bits paid per character far exceed what is necessary. What model training does is the work of layer three: the true distribution p cannot be changed — only q can be adjusted again and again to drive the KL toward zero. Note one directional detail: KL divergence is asymmetric — p against q and q against p are two different numbers; in practice the direction with 'the true one in front' is the one used. Action: hand-compute the bad model's cross-entropy — with all four candidates at 0.25, what does the formula simplify to?</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/entropy-and-cross-entropy/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>Two maps side by side seen from above: on the left, a distorted map where the delivery truck takes detours and its fuel gauge drops fast (bad model, 2.000 bits); on the right, a map nearly matching the terrain where the truck drives straight (good model, 1.901 bits); at the bottom, a small ruler marks the 0.154-bit fuel difference, labeled 'KL divergence.'</p><code>H(p,q) = −Σ p·log₂q | Cross-entropy = entropy + KL divergence | Bad 2.000 &gt; good 1.901 &gt; true entropy 1.846</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -254,12 +260,12 @@
 <div class="mis-no"><b>× The lower a model's output entropy, the better — low entropy means accurate predictions.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Training aims to minimize cross-entropy, not to push output entropy to zero. Output entropy that is too low means the model almost always produces the same result — diversity is gone, and it forces guesses where hesitation is due; generation tasks need a balance between 'accuracy' and 'diversity,' which is what sampling parameters are for.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Use the entropy formula to say how uncertain a die roll or a Chinese sentence is.</li><li>Compute the unigram entropy of a Chinese sentence by hand and explain its relation to the uniform-distribution ceiling.</li><li>Explain the relation among entropy, cross-entropy, and KL divergence, and why cross-entropy is a language model's loss.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Entropy = −Σ p·log₂p, measuring uncertainty: the more uniform the distribution, the higher the entropy; its unit is bits, equal to the average encoded length per event after compression.</li><li>Cross-entropy = entropy + KL divergence, measuring the average cost of encoding the real world with the model's distribution, and never below entropy; a language model's training loss is the average negative logarithm of the probability assigned to the true character.</li><li>Perplexity is cross-entropy exponentiated to base two — intuitively, 'how many candidates the model hesitates among on average'; comparable only under the same vocabulary, evaluation set, and setup.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/">Term: Logits and probability distributions</a></li><li><a href="https://learn.specul.com/en/guide/%E6%B8%A9%E5%BA%A6%E8%B0%83%E9%AB%98%E4%BC%9A%E6%9B%B4%E8%81%AA%E6%98%8E/">Guide: Does raising temperature make it smarter</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 3: probability and information theory (entropy, cross-entropy, KL divergence)</a><small>Goodfellow, Bengio &amp; Courville (MIT Press, open access) · Textbook consensus</small></li><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 6: probability and distributions</a><small>Deisenroth, Faisal &amp; Ong (Cambridge University Press, open access) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/" rel="noopener">Site term: Cross-entropy</a><small>Specul Learn · Glossary entry</small></li><li><a href="https://learn.specul.com/en/term/%E5%9B%B0%E6%83%91%E5%BA%A6/" rel="noopener">Site term: Perplexity</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/gradient-descent/"><span>← Previous lesson</span><b>Optimization: gradient descent — how a model walks down the loss hill</b></a>
-<a class="next" href="/en/course/low-rank-and-eigenvalues/"><span>Next lesson →</span><b>Low rank and eigenvalues: how much information hides inside a matrix</b></a>
+<a href="../gradient-descent/"><span>← Previous</span><b>Optimization: gradient descent — how a model walks down the loss hill</b></a>
+<a class="next" href="../low-rank-and-eigenvalues/"><span>Next →</span><b>Low rank and eigenvalues: how much information hides inside a matrix</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -271,12 +277,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -341,13 +346,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

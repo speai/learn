@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>The three ledgers of compute: FLOPs, memory, and bandwidth…</title>
-<meta content="L3-18 · L3 · ML and deep learning principles 'How much compute does training this model need?' — the question has three answers: how much work, whether it fi…" name="description"/>
+<title>The three ledgers of compute: FLOPs, memory, and bandwidth | AI Course</title>
+<meta content="'How much compute does training this model need?' — the question has three answers: how much work, whether it fits, and how fast data moves." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/compute-ledgers/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="The three ledgers of compute: FLOPs, memory, and bandwidth…" property="og:title"/>
-<meta content="L3-18 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="The three ledgers of compute: FLOPs, memory, and bandwidth | AI Course" property="og:title"/>
+<meta content="'How much compute does training this model need?' — the question has three answers: how much work, whether it fits, and how fast data moves." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/compute-ledgers/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,15 +138,15 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="The three ledgers of compute: FLOPs, memory, and bandwidth…" name="twitter:title"/><meta content="L3-18 · L3 · ML and deep learning principles" name="twitter:description"/><link href="https://learn.specul.com/course/compute-ledgers/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/compute-ledgers/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/compute-ledgers/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The three ledgers of compute: FLOPs, memory, and bandwidth…","description":"L3-18 · L3 · ML and deep learning principles 'How much compute does training this model need?' — the question has three answers: how much work, whether it fi…","url":"https://learn.specul.com/en/course/compute-ledgers/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
-</head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="The three ledgers of compute: FLOPs, memory, and bandwidth | AI Course" name="twitter:title"/><meta content="'How much compute does training this model need?' — the question has three answers: how much work, whether it fits, and how fast data moves." name="twitter:description"/><link href="https://learn.specul.com/course/compute-ledgers/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/compute-ledgers/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/compute-ledgers/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The three ledgers of compute: FLOPs, memory, and bandwidth | AI Course","description":"'How much compute does training this model need?' — the question has three answers: how much work, whether it fits, and how fast data moves.","url":"https://learn.specul.com/en/course/compute-ledgers/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -168,7 +169,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/compute-ledgers/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -204,9 +205,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-18 · L3 · ML and deep learning principles</div>
 <h1>The three ledgers of compute: FLOPs, memory, and bandwidth</h1>
@@ -227,13 +227,60 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">➗</span> Ledger one: memory — does it fit?</h2></header>
 <div class="ch-body"><p>The first ledger is memory, and its core is one conversion: how many bytes per parameter. In fp16 half precision each parameter takes 2 bytes, so a seven-billion model's weights are about 13 GiB — the minimum inventory for inference; fp32 doubles it. Training is another matter: besides weights you must also hold gradients, optimizer states, and master weights. The standard convention for mixed-precision training with Adam-style optimizers is about 16 bytes per parameter — 2 bytes of fp16 weights, 2 of fp16 gradients, 4 of fp32 master weights, 4 of momentum, 4 of variance, exactly 16 in total. This convention comes from large-scale training practice; the Megatron-LM paper spells out the breakdown. The script below computes the three configurations side by side. Note the script works in base-1024 GiB, which differs slightly from vendors' decimal GB — do not mix the two when reconciling.</p><p>Read the output: a seven-billion model takes 13.0 GiB for fp16 inference, 26.1 GiB for fp32 inference, and 104.3 GiB for mixed-precision training states — training is eight times inference. That eightfold is the most underestimated number in hardware planning: many estimate cards from inference memory and hit a wall when training starts. Two more notes. First, this ledger excludes activations and intermediate buffers — the longer the sequence and the bigger the batch, the larger this part; real configurations add on top of the inventory. Second, the 16-byte convention assumes optimizers carrying two state tensors like Adam; switching to memory-lean optimizers can shrink it, at the cost of re-validating convergence behavior. Action: replace 7e9 in the script with the parameter count of a model you care about, and recompute the three inventories. Jot down one ratio while you are at it — how many times inference the training states are; that number comes back whenever card counts are estimated.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/compute-ledgers/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>N = 7e9  # 7B parameters
+
+configs = [
+    ('fp16 inference weights', 2),
+    ('fp32 inference weights', 4),
+    ('mixed-precision full training states', 16),
+]
+for name, bytes_per_param in configs:
+    total_gb = N * bytes_per_param / 1024 ** 3
+    print(name + ':', round(total_gb, 1), 'GiB')</code></pre><div class="code-expected"><b>Expected output</b><code>fp16 inference weights: 13.0 GiB
+fp32 inference weights: 26.1 GiB
+mixed-precision full training states: 104.3 GiB</code></div></div>
+<div class="ch-visual"><b>Visual cue</b><p>A warehouse animation: three crate sizes (small, medium, large) roll in; the small one fills a shelf corner, the large one bursts the warehouse, and a 'training states' sign stands at the door.</p><code>fp16 inference: 2 bytes/param | mixed-precision training: ~16 bytes/param</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Ledger two: FLOPs — how much work?</h2></header>
+<div class="ch-body"><p>The second ledger is FLOPs, counting total work. Start from the smallest unit: one forward pass of the model needs roughly twice the parameter count in floating-point operations per token. The intuition: each parameter participates in about one multiply-accumulate, and one multiply-accumulate counts as two operations. Backpropagation costs about twice the forward pass, so one full training step costs about six times the parameter count per token. Multiply by the total training tokens and you have the total workload — this sixfold convention is widely used in the literature; Kaplan et al.'s 2020 scaling-law study estimates training compute with it. It is an estimate, not an exact figure: implementations vary, but the order of magnitude holds. The script below settles one bill: a seven-billion-parameter model trained on three hundred billion tokens — how much work, and how many days? Two assumptions sit in the script's comments — the card's nominal peak and the utilization rate; edit the comments and you have a sensitivity analysis.</p><p>Read the output: total work is about 1.26 times 10 to the 22nd power FLOPs. One A100-class card has an fp16 nominal peak of about 312 TFLOPs — but nominal peak is not usable peak: real training is dragged down by data loading, communication, and kernel efficiency, so utilization often sits around half. At fifty percent utilization, one card needs 935 days, nearly three years. This is why large-model training is always about clusters: 64 cards take about 15 days, 256 about four, 1024 about one. Note the speedup ratio trails the card count, because parallelism carries overhead that thins out as cards multiply. The ledger's purpose is estimating time and total price: card-days times rental rate is the bulk of the training budget. Action: recompute at thirty and seventy percent utilization and watch how the duration swings — that is where this ledger is most sensitive to assumptions.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>N = 7e9        # 7B parameters
+D = 300e9      # 300B training tokens
+
+# One forward pass ~ 2N FLOPs per token; forward + backward ~ 6N
+train_flops = 6 * N * D
+print('training FLOPs:', f'{train_flops:.2e}')
+
+gpu_peak = 312e12   # one A100-class GPU, fp16 nominal peak (FLOPs/s)
+mfu = 0.5           # assume half of peak is actually used
+one_gpu_seconds = train_flops / (gpu_peak * mfu)
+print('one GPU, days:', round(one_gpu_seconds / 86400))
+
+for n_gpus in [64, 256, 1024]:
+    days = one_gpu_seconds / n_gpus / 86400
+    print(n_gpus, 'GPUs -&gt;', round(days, 1), 'days')</code></pre><div class="code-expected"><b>Expected output</b><code>training FLOPs: 1.26e+22
+one GPU, days: 935
+64 GPUs -&gt; 14.6 days
+256 GPUs -&gt; 3.7 days
+1024 GPUs -&gt; 0.9 days</code></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A construction-site animation: one excavator (single card) digs a mountain for three years; excavators line up in teams of 64, 256, and 1024, and the schedule shrinks accordingly.</p><code>Training FLOPs ≈ 6 × params × tokens; time = total ÷ (peak × utilization)</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">☀</span> Ledger three: bandwidth — how fast does data move?</h2></header>
 <div class="ch-body"><p>The third ledger is bandwidth, counting speed. During inference, every generated token requires reading the model's weights from memory once in full — a seven-billion fp16 model has about 14 GB of weights, and that data must flow across the memory bus into the compute units. So the ceiling on single-stream generation speed is roughly: memory bandwidth divided by bytes read per token. It is pure division, and the compute units are often not the bottleneck — the bottleneck is whether data arrives fast enough. This also explains a common sight: two cards with identical compute specs can generate at very different speeds, and the gap is often bandwidth. The script below uses a card with roughly 2 TB/s of memory bandwidth: how many tokens per second for a single stream, and how many after batching? What follows is the floor account of weight reads; a real service also pays for the KV cache and activations, but the direction is unchanged.</p><p>Read the output: a single stream produces about 143 tokens per second — more than enough for one person reading a screen. But services face concurrency: the way to raise throughput is batching — read the weights once and serve dozens of requests at the same time, spreading the read cost across each. With a batch of 64 in the script, throughput passes nine thousand tokens per second, about sixty-four times the single stream. That is the origin of 'batching boosts throughput': the compute did not get faster; the same data movement is simply used more fully. Remember the trade-off too: per-request latency does not drop, and under queueing it can rise — throughput and latency are a pair that must be reported together. Action: run your own numbers — if your service must support one hundred concurrent streams, is batching a necessity at this rate?</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/compute-ledgers/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>N = 7e9            # 7B parameters
+bytes_per_param = 2  # fp16 weights
+bandwidth = 2e12   # 2 TB/s memory bandwidth (bytes/s)
+
+# Single-stream decoding must read every weight once per token
+bytes_per_token = N * bytes_per_param
+tok_per_sec = bandwidth / bytes_per_token
+print('single stream, tokens/s:', round(tok_per_sec))
+
+# With batching, weights are read once but many tokens are produced
+batch = 64
+print('batch 64, tokens/s:', round(tok_per_sec * batch))</code></pre><div class="code-expected"><b>Expected output</b><code>single stream, tokens/s: 143
+batch 64, tokens/s: 9143</code></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A conveyor animation: one belt (bandwidth) carries goods (weights) into a workshop; single-piece delivery is slow, but a full cart (batching) delivers together and the throughput counter at the door spins.</p><code>Single stream ≈ bandwidth ÷ bytes per token; batching amortizes the read</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -256,12 +303,12 @@
 <div class="mis-no"><b>× Training time equals total FLOPs divided by the card's peak compute.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Peak is nominal; real utilization (MFU) often sits around half, dragged down by data loading, communication, and kernel efficiency. Estimate with peak times utilization — and remember it is only one of the three ledgers; memory and bandwidth must pass too.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State what question each ledger — FLOPs, memory, bandwidth — answers, and why all three must be computed together.</li><li>Estimate training FLOPs with the 6ND convention and convert them to card-days; estimate inference memory and single-stream speed from bytes per parameter.</li><li>For a model of a given size, compute the minimum card count, training duration, and deployment experience into a defensible hardware plan.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Each ledger governs one thing: FLOPs count the work, memory decides the fit, bandwidth sets the speed; miss any one and the plan fails.</li><li>Training compute is roughly six times the parameter count times the token count; training-state memory is about 16 bytes per parameter, eight times fp16 inference.</li><li>Single-stream decoding speed is roughly memory bandwidth over bytes moved per token; batching amortizes weight reads and multiplies throughput, while per-request latency never drops.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%98%BE%E5%AD%98/">Term: GPU memory</a></li><li><a href="https://learn.specul.com/en/course/scaling-laws/">L3-17 Scaling laws</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li><li><a href="https://learn.specul.com/en/course/autoregressive-generation/">Related lesson</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2001.08361" rel="noopener">Scaling Laws for Neural Language Models (Kaplan et al., 2020; the 6ND training-compute convention)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/1909.08053" rel="noopener">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (Shoeybi et al., 2019; the training-memory breakdown)</a><small>arXiv · Paper</small></li><li><a href="https://www.nvidia.com/en-us/data-center/a100/" rel="noopener">NVIDIA A100 Tensor Core GPU (nominal peak specifications)</a><small>NVIDIA · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E6%98%BE%E5%AD%98/" rel="noopener">Site term: GPU memory</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/scaling-laws/"><span>← Previous lesson</span><b>Scaling laws: the power laws of parameters, data, and compute</b></a>
-<a class="next" href="/en/course/train-char-model/"><span>Next lesson →</span><b>Hands-on: training a character-level model</b></a>
+<a href="../scaling-laws/"><span>← Previous</span><b>Scaling laws: the power laws of parameters, data, and compute</b></a>
+<a class="next" href="../train-char-model/"><span>Next →</span><b>Hands-on: training a character-level model</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -273,12 +320,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -343,13 +389,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';
