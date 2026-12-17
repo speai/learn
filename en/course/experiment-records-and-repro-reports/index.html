@@ -354,15 +354,15 @@ print("  要点：六项检查全过报告才可交付——repro 报告是复�
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%BC%95%E7%94%A8%E4%B8%8E%E5%8F%AF%E8%BF%BD%E6%BA%AF/">Term: Citations and traceability</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/">Term: Training data provenance</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g4-repro" rel="noopener">Reproducible research consensus</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/g4-provenance" rel="noopener">Training data provenance entry</a><small>Specul 词条库 · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/math-notation-speedrun/"><span>← 上一课</span><b>数学 notation 速通：论文公式不再劝退</b></a>
-<a class="next" href="/en/course/oss-reproduction-engineering/"><span>下一课 →</span><b>开源复现工程：读代码→跑通→改动</b></a>
+<a href="/en/course/math-notation-speedrun/"><span>← Previous lesson</span><b>数学 notation 速通：论文公式不再劝退</b></a>
+<a class="next" href="/en/course/oss-reproduction-engineering/"><span>Next lesson →</span><b>开源复现工程：读代码→跑通→改动</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know five record elements: purpose (why), setup (data/model/hyperparams/env), results (numbers plus raw output), conclusions (next steps), environment versions (code/data/deps) — miss one and future-you cannot understand.</li><li>Write the five-section repro report: summary (one sentence), environment (rerun premise), steps (command-level), result comparison (table), conclusion (credibility verdict).</li><li>Classify differences into three types: random (acceptable, report variance), environmental (record versions), substantive (investigate — paper error or reproduction error).</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%BC%95%E7%94%A8%E4%B8%8E%E5%8F%AF%E8%BF%BD%E6%BA%AF/" rel="noopener">Citations and traceability</a><small>Every sentence in an answer can be traced back to its source, version, and original position.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/" rel="noopener">Training data provenance</a><small>Recording where a training sample came from, what cleaning it went through, and which training set it entered.</small></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener">Benchmark</a><small>Standardized test sets and protocols for measuring model capability — the basis of comparable evaluation.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Opening Lesson: Reproducibility Is the Research Bottom Line</a><a href="#s1"><i>02</i>Five Elements of Experiment Records</a><a href="#s2"><i>03</i>Hands-On: Records and Reports</a><a href="#s3"><i>04</i>Five-Section Repro Report</a><a href="#s4"><i>05</i>Difference Classification and Checklist</a><a href="#s5"><i>06</i>Wrap-Up: Three Reproducibility Principles</a></div>
-<button class="mark-btn" data-mark="G4" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="G4" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -466,7 +466,7 @@ print("  要点：六项检查全过报告才可交付——repro 报告是复�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

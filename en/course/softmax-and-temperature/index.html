@@ -306,17 +306,17 @@ T=2.0 seq = ['cat', 'fish', 'fish', 'cat', 'cat', 'cat']</code></div><div class=
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>softmax 把一组任意分数变成总和为 1 的概率分布：先 exp 变正并放大差距，再除以总和归一；先减最大值是数值稳定操作。</li><li>温度在 softmax 前把分数除以 T：小 T 尖锐、大 T 平坦；它只改分布形状，不改总和为 1 的规矩。</li><li>温度采样器就是「算分布、抽一个、接序列」的循环；同分数不同温度出不同风格，温度管风格、不管对错。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%B8%A9%E5%BA%A6%E8%B0%83%E9%AB%98%E4%BC%9A%E6%9B%B4%E8%81%AA%E6%98%8E/">Guide: Does raising temperature make it smarter</a></li><li><a href="https://learn.specul.com/en/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/">Term: Logits and probability distributions</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: deep feed-forward networks (softmax output)</a><small>Goodfellow, Bengio &amp; Courville（MIT Press） · 教科书级共识</small></li><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener">Paper: The Curious Case of Neural Text Degeneration (decoding strategies such as temperature)</a><small>arXiv（Holtzman et al.） · 论文</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Site term: Temperature</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: deep feed-forward networks (softmax output)</a><small>Goodfellow, Bengio &amp; Courville（MIT Press） · 教科书级共识</small></li><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener">Paper: The Curious Case of Neural Text Degeneration (decoding strategies such as temperature)</a><small>arXiv（Holtzman et al.） · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Site term: Temperature</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/probability-distributions/"><span>← 上一课</span><b>概率 I：分布——从一张概率表里采样出文本</b></a>
-<a class="next" href="/en/course/statistics-basics/"><span>下一课 →</span><b>统计基础：均值、方差与评测分数的置信区间</b></a>
+<a href="/en/course/probability-distributions/"><span>← Previous lesson</span><b>概率 I：分布——从一张概率表里采样出文本</b></a>
+<a class="next" href="/en/course/statistics-basics/"><span>Next lesson →</span><b>统计基础：均值、方差与评测分数的置信区间</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>State the definition of softmax in one sentence and explain why the probabilities sum to one.</li><li>Hand-write a numerically stable softmax function and explain the role of 'subtract the max first.'</li><li>Predict and verify how temperature changes the sharpness or flatness of the distribution.</li><li>Implement a temperature sampler and use it to generate sampling sequences.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/" rel="noopener">Logits and probability distributions</a><small>The raw scores a model outputs at each step are called logits; softmax normalizes them into the probability distribution of the next token — the core transformation of this lesson.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Temperature</a><small>The knob that divides scores by T before softmax: smaller T sharpens the distribution, larger T flattens it; products often pair it with sampling parameters like top-p.</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%87%E6%A0%B7%20-%20%E9%87%87%E6%A0%B7%E5%8F%82%E6%95%B0/" rel="noopener">Sampling (sampling parameters)</a><small>The act of drawing one outcome from a distribution by probability; this lesson's temperature sampler is its smallest complete sample.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/" rel="noopener">Hallucination</a><small>When a model produces content that looks plausible but does not match facts; engineering practice uses lower temperature plus verification for fact-oriented scenarios — temperature governs style, not correctness.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>From scores to probabilities: why normalization is required</a><a href="#s1"><i>02</i>Hand-writing softmax: three lines of code and one life-saving detail</a><a href="#s2"><i>03</i>Temperature: the knob that sharpens or flattens the distribution</a><a href="#s3"><i>04</i>Hands-on: writing a temperature sampler</a><a href="#s4"><i>05</i>Temperature and product behavior: why the same question gets different answers every time</a><a href="#s5"><i>06</i>Wrap-up: three self-check questions and a statistics preview</a></div>
-<button class="mark-btn" data-mark="L2-14" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L2-14" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -420,7 +420,7 @@ T=2.0 seq = ['cat', 'fish', 'fish', 'cat', 'cat', 'cat']</code></div><div class=
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

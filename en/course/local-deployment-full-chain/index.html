@@ -342,17 +342,17 @@ print("  要点：数据敏感选本地、弹性需求选云端——D5 课的�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>五步链路：选模型、选格式、下载权重、起服务、验证接入——每步产出是下一步输入。</li><li>按症状排错：OOM、格式错、乱码、太慢、端口冲——九成修法在表里。</li><li>验收与分工：五项验收全过才算完成；数据敏感选本地、弹性需求选云端。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/">Term: Local deployment</a></li><li><a href="https://learn.specul.com/en/term/llama.cpp/">Term: llama.cpp</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp server documentation</a><small>ggml-org · 官方文档</small></li><li><a href="https://docs.vllm.ai/" rel="noopener">vLLM deployment documentation</a><small>vLLM · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp server documentation</a><small>ggml-org · Official docs</small></li><li><a href="https://docs.vllm.ai/" rel="noopener">vLLM deployment documentation</a><small>vLLM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/cloud-rental-accounting/"><span>← 上一课</span><b>云端租用算账：租卡、买卡还是调 API</b></a>
-<a class="next" href="/en/course/inference-tuning/"><span>下一课 →</span><b>推理调优：让模型跑得快又好</b></a>
+<a href="/en/course/cloud-rental-accounting/"><span>← Previous lesson</span><b>云端租用算账：租卡、买卡还是调 API</b></a>
+<a class="next" href="/en/course/inference-tuning/"><span>Next lesson →</span><b>推理调优：让模型跑得快又好</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know the five-step chain: choose model, choose format, download weights, launch service, verify integration — each step with acceptance.</li><li>Troubleshoot by symptom: OOM, format mismatch, garbled Chinese, slow speed, port conflict — each with a standard fix.</li><li>Accept and divide: five-item acceptance (function, performance, concurrency, stability, security) and the local-versus-cloud division of labor.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/" rel="noopener">Local deployment</a><small>Running the model on your own machine or server instead of a cloud service — full control, no per-use fee.</small></li><li><a href="https://learn.specul.com/en/term/llama.cpp/" rel="noopener">llama.cpp</a><small>The mainstream open-source engine for running large models on ordinary computers; CPUs can run it too.</small></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/" rel="noopener">Throughput</a><small>How much work a system completes per unit time; for inference, tokens per second under concurrency.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The Chain Lesson: Five Steps to Service</a><a href="#s1"><i>02</i>Five Steps Explained: Each with Acceptance</a><a href="#s2"><i>03</i>Hands-On: The Chain and the Failure Table</a><a href="#s3"><i>04</i>Failure Points and Fixes</a><a href="#s4"><i>05</i>Acceptance Checklist: All Five Pass</a><a href="#s5"><i>06</i>Wrap-Up: Local Versus Cloud Division</a></div>
-<button class="mark-btn" data-mark="D6" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="D6" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -456,7 +456,7 @@ print("  要点：数据敏感选本地、弹性需求选云端——D5 课的�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

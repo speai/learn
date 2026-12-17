@@ -293,17 +293,17 @@ batch 8 × 32k: 128.00 GB
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>KV 缓存用显存换计算：缓存已算的 K 和 V，只为新 token 算增量，省掉平方级重算。</li><li>长上下文贵在两处：注意力计算随长度平方增长，KV 缓存随长度线性增长，两头都涨。</li><li>塞得进不等于用得好：窗口长不保证读得准，最相关的材料才值得进窗口，检索增强常更省更准。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV Cache</a></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/">Term: Long Context</a></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B9%B6%E8%A1%8C/">Term: Context Parallelism</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2205.14135" rel="noopener">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a><small>arXiv:2205.14135 · 论文</small></li><li><a href="https://arxiv.org/abs/2405.04434" rel="noopener">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a><small>arXiv:2405.04434 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2205.14135" rel="noopener">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a><small>arXiv:2205.14135 · Paper</small></li><li><a href="https://arxiv.org/abs/2405.04434" rel="noopener">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a><small>arXiv:2405.04434 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/ai-governance-and-ethics/"><span>← 上一课</span><b>AI 治理与伦理：从原则到落地</b></a>
-<a class="next" href="/en/course/quantization-i-principles/"><span>下一课 →</span><b>量化 I：原理——INT8 / INT4 / FP8 怎么压</b></a>
+<a href="/en/course/ai-governance-and-ethics/"><span>← Previous lesson</span><b>AI 治理与伦理：从原则到落地</b></a>
+<a class="next" href="/en/course/quantization-i-principles/"><span>Next lesson →</span><b>量化 I：原理——INT8 / INT4 / FP8 怎么压</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the role of the KV cache: when generating token by token, it avoids recomputing the whole sequence and only computes the increment for the new token.</li><li>Compute the KV-cache VRAM ledger: layers × 2 × heads × head dimension × sequence length × bytes per element.</li><li>Explain why long context is expensive, and that 'fitting it in' and 'using it well' are two different things.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">KV Cache</a><small>Cache the already-computed attention intermediate results, computing only the increment for the new token.</small></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/" rel="noopener">Long Context</a><small>The technique that lets a model read hundreds of thousands of words at once, and why it is expensive.</small></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B9%B6%E8%A1%8C/" rel="noopener">Context Parallelism</a><small>Splitting an ultra-long context across multiple GPUs for separate processing.</small></li><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/" rel="noopener">Fine-tuning</a><small>Continued training on top of existing weights, usually with less data and time.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why long conversations get laggy</a><a href="#s1"><i>02</i>KV cache: trading VRAM for computation</a><a href="#s2"><i>03</i>Hands-on: compute a KV-cache ledger</a><a href="#s3"><i>04</i>Why long context is expensive</a><a href="#s4"><i>05</i>Saving VRAM and the limits of 'using it well'</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
-<button class="mark-btn" data-mark="L4-10" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L4-10" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -407,7 +407,7 @@ batch 8 × 32k: 128.00 GB
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

@@ -374,17 +374,17 @@ for c in checks:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>四类风险清单：技术（幻觉/性能）、数据（隐私/污染/偏差）、合规（许可/监管）、运营（成本/投诉/中断）——一个都不能少。</li><li>风险评分：概率 × 影响，评分排序定优先级——最高风险优先处理；资源有限时评分决定投入。</li><li>退出机制：降级/切换/回滚三种方式 + 触发条件明确——上之前先想好怎么下，决策文档是签字依据。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/AI%20%E5%AE%89%E5%85%A8/">Term: AI safety</a></li><li><a href="https://learn.specul.com/en/term/%E6%9C%8D%E5%8A%A1%E4%B8%AD%E6%96%AD%E9%A3%8E%E9%99%A9/">Term: Service interruption risk</a></li><li><a href="https://learn.specul.com/en/term/%E7%94%9F%E6%88%90%E5%BC%8F%20AI%20%E5%90%88%E8%A7%84%E4%B9%89%E5%8A%A1/">Term: Generative AI compliance obligations</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a><small>NIST · 官方文档</small></li><li><a href="https://arxiv.org/abs/2101.11071" rel="noopener">Managing Extreme AI Risks in an Era of Rapid Progress</a><small>arXiv:2101.11071 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a><small>NIST · Official docs</small></li><li><a href="https://arxiv.org/abs/2101.11071" rel="noopener">Managing Extreme AI Risks in an Era of Rapid Progress</a><small>arXiv:2101.11071 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/hallucination-and-bias-defense/"><span>← 上一课</span><b>幻觉与偏见的工程防线</b></a>
-<a class="next" href="/en/course/writing-and-copywriting/"><span>下一课 →</span><b>写作与文案：从草稿到定稿</b></a>
+<a href="/en/course/hallucination-and-bias-defense/"><span>← Previous lesson</span><b>幻觉与偏见的工程防线</b></a>
+<a class="next" href="/en/course/writing-and-copywriting/"><span>Next lesson →</span><b>写作与文案：从草稿到定稿</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>List the risk checklist: four types of risk (technical/data/compliance/operations), each with specific items.</li><li>Do risk scoring: probability × impact, sort by score to set priority — the highest risk is handled first.</li><li>Design exit mechanisms: three ways (degradation/switching/rollback) + trigger conditions — think ahead about how to get down before going up.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/AI%20%E5%AE%89%E5%85%A8/" rel="noopener">AI safety</a><small>The design and operation of AI systems that do not cause harms — the risk checklist is a decision tool for safety.</small></li><li><a href="https://learn.specul.com/en/term/%E6%9C%8D%E5%8A%A1%E4%B8%AD%E6%96%AD%E9%A3%8E%E9%99%A9/" rel="noopener">Service interruption risk</a><small>The risk of service unavailability — exit mechanisms must cover service interruption scenarios.</small></li><li><a href="https://learn.specul.com/en/term/%E7%94%9F%E6%88%90%E5%BC%8F%20AI%20%E5%90%88%E8%A7%84%E4%B9%89%E5%8A%A1/" rel="noopener">Generative AI compliance obligations</a><small>Regulatory obligations of generative AI — compliance risk is a type of risk in the checklist.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener">Observability</a><small>Recording and tracing — exit trigger conditions rely on observability monitoring.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why think ahead about how to get down</a><a href="#s1"><i>02</i>The four types of risk checklist</a><a href="#s2"><i>03</i>Hands-on: risk scoring and exit demo</a><a href="#s3"><i>04</i>Exit mechanisms and trigger conditions</a><a href="#s4"><i>05</i>The decision document structure</a><a href="#s5"><i>06</i>Wrap-up: L6 graduation</a></div>
-<button class="mark-btn" data-mark="L6-07" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L6-07" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -488,7 +488,7 @@ for c in checks:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

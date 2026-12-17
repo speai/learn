@@ -298,17 +298,17 @@ print("y =", y)</code></pre><div class="code-expected"><b>Expected output</b><co
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>矩阵是一张数的表格：shape 先报行再报列，双下标先找行再找列取出任意一格。</li><li>矩阵乘向量是每一行与向量点积，等于一次变换；矩阵乘矩阵是行乘列，等于变换的复合，内维必须匹配。</li><li>模型里最常见的一层是 y = Wx + b，大模型是几百层这样的叠加，参数绝大多数住在权重矩阵 W 里。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/">Term: Backpropagation</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.matmul.html" rel="noopener">NumPy Docs: numpy.matmul</a><small>NumPy 项目 · 官方文档</small></li><li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html" rel="noopener">NumPy Docs: NumPy absolute beginner</a><small>NumPy 项目 · 官方文档</small></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need</a><small>arXiv · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.matmul.html" rel="noopener">NumPy Docs: numpy.matmul</a><small>NumPy 项目 · Official docs</small></li><li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html" rel="noopener">NumPy Docs: NumPy absolute beginner</a><small>NumPy 项目 · Official docs</small></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/vectors/"><span>← 上一课</span><b>线性代数 I：向量——相似度是怎么算出来的</b></a>
-<a class="next" href="/en/course/derivatives-and-gradients/"><span>下一课 →</span><b>微积分 I：导数与梯度——调参数的指南针</b></a>
+<a href="/en/course/vectors/"><span>← Previous lesson</span><b>线性代数 I：向量——相似度是怎么算出来的</b></a>
+<a class="next" href="/en/course/derivatives-and-gradients/"><span>Next lesson →</span><b>微积分 I：导数与梯度——调参数的指南针</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Read a matrix's shape and fetch any cell with double indices.</li><li>Compute a matrix-vector product by hand and explain its 'transformation' meaning.</li><li>Run one forward pass y = Wx + b with numpy and check it against hand computation.</li><li>Explain why 'a model is layers of matrix multiplication' and where the parameters live.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://numpy.org/doc/stable/" rel="noopener">NumPy</a><small>Python's most mainstream numerical computing library; matrix construction, multiplication, and shape management all run through it, and every exercise in this course uses it.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/" rel="noopener">Backpropagation</a><small>The training algorithm that computes, layer by layer from the output backwards, 'which direction and how much to adjust each parameter'; its mathematical essence is exactly the chain rule plus lots of matrix operations.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Gradient descent</a><small>The main training method: walk step by step downhill along the loss; each step is precisely the reverse version of this lesson's matrix multiplication.</small></li><li><a href="https://learn.specul.com/en/term/Transformer/" rel="noopener">Transformer</a><small>The mainstream architecture of today's large language models; its core attention and feed-forward layers are almost entirely matrix multiplications and matrix-vector products.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>A matrix is just a table of numbers</a><a href="#s1"><i>02</i>Matrix times vector: a transformation machine</a><a href="#s2"><i>03</i>Matrix times matrix: rows times columns, composing transformations</a><a href="#s3"><i>04</i>Compute one layer by hand: y = Wx + b</a><a href="#s4"><i>05</i>A model is stacked matrix multiplications; parameters live in W</a><a href="#s5"><i>06</i>Wrap-up: three self-check questions and what comes next</a></div>
-<button class="mark-btn" data-mark="L2-10" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L2-10" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -412,7 +412,7 @@ print("y =", y)</code></pre><div class="code-expected"><b>Expected output</b><co
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

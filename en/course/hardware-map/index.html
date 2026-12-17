@@ -362,17 +362,17 @@ for c in checks:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>硬件分工三件套：GPU 算（矩阵运算主力）、显存装（权重 + KV 缓存的家）、带宽喂（数据搬运通道）——缺一跑不动大模型。</li><li>显存账：权重体积 = 参数量 × 字节数（fp16 2/int8 1/int4 0.5）——7B fp16 要 14GB、int4 只要 3.5GB；实际显存还要加 KV 缓存与激活值。</li><li>带宽账：推理速度上限 = 带宽 ÷ 权重量（900 GB/s 下 7B 约 64 tok/s、70B 约 6）——批处理摊薄、量化减重、HBM 提带宽。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/GPU/">Term: GPU</a></li><li><a href="https://learn.specul.com/en/term/%E6%98%BE%E5%AD%98/">Term: VRAM</a></li><li><a href="https://learn.specul.com/en/term/HBM%EF%BC%88%E9%AB%98%E5%B8%A6%E5%AE%BD%E6%98%BE%E5%AD%98%EF%BC%89/">Term: HBM</a></li><li><a href="https://learn.specul.com/en/term/CPU%20%E6%8E%A8%E7%90%86/">Term: CPU inference</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://developer.nvidia.com/cuda-zone" rel="noopener">NVIDIA CUDA parallel computing platform</a><small>NVIDIA · 官方文档</small></li><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp: running large models on CPUs</a><small>ggml-org · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://developer.nvidia.com/cuda-zone" rel="noopener">NVIDIA CUDA parallel computing platform</a><small>NVIDIA · Official docs</small></li><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp: running large models on CPUs</a><small>ggml-org · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/reproducing-a-result-model-line/"><span>← 上一课</span><b>复现一个结果：看懂变成做到</b></a>
-<a class="next" href="/en/course/selection-how-much-vram/"><span>下一课 →</span><b>选型：多大显存跑多大模型</b></a>
+<a href="/en/course/reproducing-a-result-model-line/"><span>← Previous lesson</span><b>复现一个结果：看懂变成做到</b></a>
+<a class="next" href="/en/course/selection-how-much-vram/"><span>Next lesson →</span><b>选型：多大显存跑多大模型</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know hardware division: GPU computes (matrix operations), memory holds (weights plus KV cache), bandwidth feeds (data transfer) — missing any one, large models cannot run.</li><li>Calculate two accounts: the memory account (7B fp16 14GB/int4 3.5GB) and the bandwidth account (speed ceiling equals bandwidth divided by weight size; a 7B model about 64 tokens per second).</li><li>Choose hardware by scenario: learning uses consumer cards, assistants use 16GB+ cards with quantization, services use datacenter cards, edge uses NPUs with small models.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/GPU/" rel="noopener">GPU</a><small>The chip that really does matrix operations — large models rely on it; CPUs are slow.</small></li><li><a href="https://learn.specul.com/en/term/%E6%98%BE%E5%AD%98/" rel="noopener">VRAM</a><small>Memory on the graphics card: model weights and KV cache live here — if it does not fit, it simply does not fit.</small></li><li><a href="https://learn.specul.com/en/term/HBM%EF%BC%88%E9%AB%98%E5%B8%A6%E5%AE%BD%E6%98%BE%E5%AD%98%EF%BC%89/" rel="noopener">HBM</a><small>High-bandwidth memory stacked next to the GPU — it decides the speed ceiling of large-model inference.</small></li><li><a href="https://learn.specul.com/en/term/CPU%20%E6%8E%A8%E7%90%86/" rel="noopener">CPU inference</a><small>Models can run without a graphics card — the goal of llama.cpp is running LLMs on broad hardware with minimal configuration.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Knowing the hardware that runs models</a><a href="#s1"><i>02</i>Five hardware division items</a><a href="#s2"><i>03</i>Hands-on: memory and bandwidth accounts</a><a href="#s3"><i>04</i>The memory account: parameter count times bytes</a><a href="#s4"><i>05</i>The bandwidth account: speed ceiling</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
-<button class="mark-btn" data-mark="D1" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="D1" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -476,7 +476,7 @@ for c in checks:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

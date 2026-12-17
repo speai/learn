@@ -345,17 +345,17 @@ for r in rules:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>代码补全：快但「能跑」不等于「对」——测试用例要人写，AI 代码要人读一遍再用。</li><li>结对调试：AI 读报错快（解读 + 修复建议），但改完必须人验证 + 重跑——防治标不治本。</li><li>四类坑：幻觉函数（查文档）、过时 API（看版本）、过度工程（问复杂度）、安全盲区（人工审）。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%85%8D%E5%AF%B9%E7%BC%96%E7%A8%8B/">Term: Pair programming</a></li><li><a href="https://learn.specul.com/en/term/%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8/">Term: Code completion</a></li><li><a href="https://learn.specul.com/en/term/%E7%BC%96%E7%A0%81%20Agent/">Term: Coding agent</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2107.03374" rel="noopener">Evaluating Large Language Models Trained on Code</a><small>arXiv:2107.03374 · 论文</small></li><li><a href="https://docs.github.com/en/copilot" rel="noopener">GitHub Copilot documentation</a><small>GitHub · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2107.03374" rel="noopener">Evaluating Large Language Models Trained on Code</a><small>arXiv:2107.03374 · Paper</small></li><li><a href="https://docs.github.com/en/copilot" rel="noopener">GitHub Copilot documentation</a><small>GitHub · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/audio-video/"><span>← 上一课</span><b>音视频：配音、字幕与短视频</b></a>
-<a class="next" href="/en/course/fact-checking-and-copyright/"><span>下一课 →</span><b>创作中的事实核查与版权</b></a>
+<a href="/en/course/audio-video/"><span>← Previous lesson</span><b>音视频：配音、字幕与短视频</b></a>
+<a class="next" href="/en/course/fact-checking-and-copyright/"><span>Next lesson →</span><b>创作中的事实核查与版权</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Use AI code completion: completion is fast but running does not equal correct — test cases must be written by humans; AI code must be read by humans before use.</li><li>Pair debugging: AI reads errors fast (interpretation + fix suggestions), but how to fix needs human verification — after fixing, re-run to confirm.</li><li>Know the pitfalls of AI code: four types (hallucinated functions/obsolete APIs/over-engineering/security blind spots) — do not trust AI directly for security-related code.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E9%85%8D%E5%AF%B9%E7%BC%96%E7%A8%8B/" rel="noopener">Pair programming</a><small>The practice of two people writing code together, extended to human-plus-AI collaboration — the original concept of all AI coding tools.</small></li><li><a href="https://learn.specul.com/en/term/%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8/" rel="noopener">Code completion</a><small>Inferring and inserting follow-up code based on cursor position and existing code — the earliest and most basic ability of AI coding tools.</small></li><li><a href="https://learn.specul.com/en/term/%E7%BC%96%E7%A0%81%20Agent/" rel="noopener">Coding agent</a><small>An AI tool that can read the codebase, edit multiple files, run tests, and keep fixing based on errors — a step further than completion.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/" rel="noopener">Hallucination</a><small>The model fabricates content — the first pitfall of AI coding: calling library functions that do not exist; errors appear only at runtime.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Writing code with AI</a><a href="#s1"><i>02</i>Code completion: fast but tests written by humans</a><a href="#s2"><i>03</i>Hands-on: completion and debugging</a><a href="#s3"><i>04</i>Pair debugging: AI reads errors, humans verify</a><a href="#s4"><i>05</i>Four types of AI code pitfalls</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
-<button class="mark-btn" data-mark="A7" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="A7" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -459,7 +459,7 @@ for r in rules:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

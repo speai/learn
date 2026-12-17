@@ -377,17 +377,17 @@ for s in summary:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>护栏两侧检查：输入拦敏感词、输出拦敏感信息加长度截断——阈值按业务调（金融严、创作松），实现可朴素（关键词表 + 长度检查）。</li><li>权限分级授权：读自动、写确认、花钱限额、删除二次确认——不可逆操作比可逆操作更严，范围越大授权越严。</li><li>失败降级三级链：备用模型 → 缓存回答 → 友好提示——每级能力弱但可用性高，宁可能力降不可服务断；上线前演练五件（护栏/权限/降级/回滚/告警）。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F/">Term: Guardrails</a></li><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F%E4%B8%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4/">Term: Guardrails and content filtering</a></li><li><a href="https://learn.specul.com/en/term/%E6%9D%83%E9%99%90/">Term: Permission</a></li><li><a href="https://learn.specul.com/en/term/%E4%BA%8B%E6%95%85%E5%93%8D%E5%BA%94%E9%A2%84%E6%A1%88/">Term: Incident response plan</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" rel="noopener">OWASP Top 10 for LLM applications</a><small>OWASP · 官方文档</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%8B%E6%95%85%E5%93%8D%E5%BA%94%E9%A2%84%E6%A1%88/" rel="noopener">Term: Incident response plan</a><small>Specul · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" rel="noopener">OWASP Top 10 for LLM applications</a><small>OWASP · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%8B%E6%95%85%E5%93%8D%E5%BA%94%E9%A2%84%E6%A1%88/" rel="noopener">Term: Incident response plan</a><small>Specul · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/evaluation-and-regression/"><span>← 上一课</span><b>评测与回归：让效果可度量</b></a>
-<a class="next" href="/en/course/when-fine-tuning-is-needed/"><span>下一课 →</span><b>微调：什么时候需要</b></a>
+<a href="/en/course/evaluation-and-regression/"><span>← Previous lesson</span><b>评测与回归：让效果可度量</b></a>
+<a class="next" href="/en/course/when-fine-tuning-is-needed/"><span>Next lesson →</span><b>微调：什么时候需要</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Use guardrails: two-sided input-output checks (sensitive-word blocking plus length truncation) — guardrails are the behavioral bottom line, not an option.</li><li>Know permission tiers: read automatic, write confirm, spend limited, delete double-confirm — the bigger the scope, the stricter the authorization.</li><li>Handle failure degradation: three-level degradation chain (backup model → cached answers → friendly prompt) — the service never goes offline, errors have an exit.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F/" rel="noopener">Guardrails</a><small>Restricting what the model can and cannot do to prevent drift or dangerous operations — check rules on both input and output sides.</small></li><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F%E4%B8%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4/" rel="noopener">Guardrails and content filtering</a><small>Adding a check-and-block layer outside the model: what to block, by what threshold, and what cannot be blocked must be written clearly.</small></li><li><a href="https://learn.specul.com/en/term/%E6%9D%83%E9%99%90/" rel="noopener">Permission</a><small>Deciding what a tool can touch: reading files, changing code, sending requests, spending money — tiered authorization.</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%8B%E6%95%85%E5%93%8D%E5%BA%94%E9%A2%84%E6%A1%88/" rel="noopener">Incident response plan</a><small>What to do when incidents happen: degradation, rollback, alerts, human takeover — plans first prevent chaos.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Not exploding when errors happen: the last gate</a><a href="#s1"><i>02</i>Guardrails: two-sided checks</a><a href="#s2"><i>03</i>Hands-on: guardrail and degradation demo</a><a href="#s3"><i>04</i>Permissions: tiered authorization</a><a href="#s4"><i>05</i>Failure degradation: three-level chain</a><a href="#s5"><i>06</i>Wrap-up: the eight development lessons conclude</a></div>
-<button class="mark-btn" data-mark="B8" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="B8" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -491,7 +491,7 @@ for s in summary:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

@@ -330,17 +330,17 @@ print(f'去重后重切: 训练 {len(train2)} / 测试 {len(test2)}；死记硬�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>数据切成三份各答一问：训练集学规律，验证集挑配置，测试集做最终报告。</li><li>测试集只能开封一次；本课的重复记录把死记硬背模型的分数从四十五点八虚高到五十六点零。</li><li>防泄漏靠流程：先去重再切分，按时间切，预处理参数只在训练集上计算。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E6%90%AD%E4%B8%80%E6%9D%A1%E6%9C%80%E5%B0%8F%E8%AF%84%E6%B5%8B%E6%B5%81%E7%A8%8B/">Guide: how to build a minimal evaluation pipeline</a></li><li><a href="https://learn.specul.com/en/term/%E6%B3%9B%E5%8C%96/">Term: generalization</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" rel="noopener">scikit-learn official documentation: train_test_split (data splitting utility)</a><small>scikit-learn 开发者 · 官方文档</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E9%9B%86%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86/" rel="noopener">Site term: training and test sets</a><small>Specul Learn · 站点词条</small></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%B1%A1%E6%9F%93/" rel="noopener">Site term: data contamination</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" rel="noopener">scikit-learn official documentation: train_test_split (data splitting utility)</a><small>scikit-learn 开发者 · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E9%9B%86%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86/" rel="noopener">Site term: training and test sets</a><small>Specul Learn · 站点词条</small></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%B1%A1%E6%9F%93/" rel="noopener">Site term: data contamination</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/what-is-machine-learning/"><span>← 上一课</span><b>机器学习是什么——从手写规则到从数据里学</b></a>
-<a class="next" href="/en/course/overfitting-and-generalization/"><span>下一课 →</span><b>过拟合与泛化：背题的学生考不好</b></a>
+<a href="/en/course/what-is-machine-learning/"><span>← Previous lesson</span><b>机器学习是什么——从手写规则到从数据里学</b></a>
+<a class="next" href="/en/course/overfitting-and-generalization/"><span>Next lesson →</span><b>过拟合与泛化：背题的学生考不好</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>State which question each of the three data sets — train, validation, test — answers.</li><li>Run the splitting script and report the sizes of the three splits and the leakage-check result.</li><li>Explain how duplicate records inflated the memorization model's score.</li><li>List at least two leakage-prevention practices and say which form each one guards against.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E9%9B%86%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86/" rel="noopener">Training and test sets</a><small>Splitting data into a part for learning and a part for final assessment: the training set for learning patterns, the test set for a single final assessment; a validation set is often added in between for choosing configurations.</small></li><li><a href="https://learn.specul.com/en/term/%E6%95%B0%E6%8D%AE%E6%B1%A1%E6%9F%93/" rel="noopener">Data contamination</a><small>An umbrella term for evaluation data leaking into training and inflating scores: duplicate records, time travel, and wrong preprocessing order are common forms.</small></li><li><a href="https://learn.specul.com/en/term/%E8%BF%87%E6%8B%9F%E5%90%88/" rel="noopener">Overfitting</a><small>The phenomenon where a model performs well on training data but poorly on new data, having memorized noise as if it were pattern; the main character of the next lesson.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why one exam paper is not enough</a><a href="#s1"><i>02</i>The division of labor: learn, choose, report</a><a href="#s2"><i>03</i>Hands-on: split a dataset, then check for leakage</a><a href="#s3"><i>04</i>Reading the results: leakage lifted the score by ten points</a><a href="#s4"><i>05</i>Three common forms of leakage and how to prevent them</a><a href="#s5"><i>06</i>Wrap-up: three judgments and the next lesson</a></div>
-<button class="mark-btn" data-mark="L3-02" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L3-02" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -444,7 +444,7 @@ print(f'去重后重切: 训练 {len(train2)} / 测试 {len(test2)}；死记硬�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

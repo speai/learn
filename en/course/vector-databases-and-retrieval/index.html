@@ -365,17 +365,17 @@ print("\n完成！向量库五步：嵌入→入库→查询→近邻搜索→�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>检索五步：嵌入、入库、查询、近邻搜索、重排——向量库管中间三步。</li><li>暴力与 ANN 量级差：百万级暴力秒级、ANN 毫秒级——HNSW 图索引与 IVF 倒排索引两族。</li><li>选型四维：规模、延迟、过滤、成本——按场景选不按名气选。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="B2">Lesson: B2 RAG Full Chain</a></li><li><a href="L2-09">Lesson: L2-09 Vectors</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://faiss.ai" rel="noopener">FAISS docs (Meta AI)</a><small>Meta · 官方文档</small></li><li><a href="https://arxiv.org/abs/1603.09320" rel="noopener">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs (HNSW)</a><small>arXiv · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://faiss.ai" rel="noopener">FAISS docs (Meta AI)</a><small>Meta · Official docs</small></li><li><a href="https://arxiv.org/abs/1603.09320" rel="noopener">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs (HNSW)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/l4-selftest-deployment-chain/"><span>← 上一课</span><b>结段自测：部署方案全链路</b></a>
-<a class="next" href="/en/course/video-generation-internals/"><span>下一课 →</span><b>视频生成原理：扩散与时序建模</b></a>
+<a href="/en/course/l4-selftest-deployment-chain/"><span>← Previous lesson</span><b>结段自测：部署方案全链路</b></a>
+<a class="next" href="/en/course/video-generation-internals/"><span>Next lesson →</span><b>视频生成原理：扩散与时序建模</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know five retrieval steps: embed (text chunks to vectors), store (vectors plus text plus metadata with index), query (question to vector by the same model), nearest-neighbor search (ANN finds nearest K), rerank (optionalfine reranking).</li><li>Know the magnitude gap between brute force and ANN: 2000 entries brute force is milliseconds; millions brute force is seconds — ANN (HNSW graph index / IVF inverted index) compresses millions back to milliseconds.</li><li>Can select by four dimensions: scale (ten-thousands casual / millions need ANN / hundreds of millions need distributed), latency (milliseconds choose HNSW), filtering (metadata-filter needs), cost (memory type expensive / disk type cheap).</li><li>Recognize tool positions: FAISS is a library, Chroma is lightweight prototyping, Milvus is distributed production, pgvector adds an extension to existing Postgres — choose by scenario, not by fame.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93/" rel="noopener">Vector database</a><small>A database specialized in storing and retrieving vectors, supporting approximate nearest-neighbor search.</small></li><li><a href="https://learn.specul.com/en/term/%E8%BF%91%E4%BC%BC%E6%9C%80%E8%BF%91%E9%82%BB%E6%A3%80%E7%B4%A2/" rel="noopener">Approximate nearest neighbor retrieval</a><small>A nearest-neighbor search technique trading a little accuracy for orders-of-magnitude speed (ANN).</small></li><li><a href="https://learn.specul.com/en/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/" rel="noopener">RAG (retrieval-augmented generation)</a><small>An architecture that first retrieves relevant materials and then lets the model answer based on them.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2/" rel="noopener">Hybrid retrieval</a><small>A combination of vector retrieval and keyword retrieval, complementing blind spots.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Opening: What Powers RAG Retrieval</a><a href="#s1"><i>02</i>Five Retrieval Steps and the Brute-Force-versus-ANN Gap</a><a href="#s2"><i>03</i>Hands-On: Brute-Force Search numpy Demo</a><a href="#s3"><i>04</i>HNSW and IVF: Two Index Families</a><a href="#s4"><i>05</i>Four Selection Dimensions and Tool Tour</a><a href="#s5"><i>06</i>Wrap-Up: Three Principles of Vector Databases</a></div>
-<button class="mark-btn" data-mark="L4-21" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L4-21" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -479,7 +479,7 @@ print("\n完成！向量库五步：嵌入→入库→查询→近邻搜索→�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

@@ -313,15 +313,15 @@ x=12.0: 离群点 y=58.0, MSE 预测 28.7, MAE 预测 24.7, 主线真值 25.0</c
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%9B%B0%E6%83%91%E5%BA%A6/">Term: perplexity</a></li><li><a href="https://learn.specul.com/en/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/">Term: batch size and epochs</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 8: Optimization (the division between loss and optimization)</a><small>Goodfellow、Bengio、Courville（开放获取） · 教科书级共识</small></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Site term: loss function</a><small>Specul Learn · 站点词条</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/" rel="noopener">Site term: cross-entropy</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/overfitting-and-generalization/"><span>← 上一课</span><b>过拟合与泛化：背题的学生考不好</b></a>
-<a class="next" href="/en/course/linear-models/"><span>下一课 →</span><b>线性模型：一条直线划出的边界</b></a>
+<a href="/en/course/overfitting-and-generalization/"><span>← Previous lesson</span><b>过拟合与泛化：背题的学生考不好</b></a>
+<a class="next" href="/en/course/linear-models/"><span>Next lesson →</span><b>线性模型：一条直线划出的边界</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>State the role of the loss function in training and why loss and optimizer are two separate things.</li><li>Run the dual-loss experiment and report both sets of fitted parameters and main-line errors.</li><li>Explain why squared error fears outliers while absolute error resists being dragged.</li><li>Explain why language models commonly use cross-entropy as the loss, connecting to the earlier information theory lesson.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Loss function</a><small>The 'altitude table' of the downhill terrain: it defines what counts as an error and how much each error costs; swap the ruler and the same data yields a different answer.</small></li><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/" rel="noopener">Learning rate</a><small>The stride of each descent; in this lesson the two rulers produce gradients of different magnitudes, so steps and learning rate are set separately — change the ruler, the terrain changes, and the stride follows.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Gradient descent</a><small>The engine that repeatedly takes small steps along the negative gradient; this lesson reuses the same loop for two losses, swapping only the gradient formula — optimization and loss are two separate things.</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/" rel="noopener">Cross-entropy</a><small>The standard ruler for word-level prediction: it measures 'how surprised the model is by the truth'; the earlier information theory lesson has already computed its account.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Recap: the loss is the altitude on the downhill terrain</a><a href="#s1"><i>02</i>Two rulers: squared versus absolute</a><a href="#s2"><i>03</i>Hands-on: the same data line, two descents</a><a href="#s3"><i>04</i>Reading the results: who got dragged off course</a><a href="#s4"><i>05</i>Choosing a loss is choosing what you care about</a><a href="#s5"><i>06</i>Wrap-up: the ruler, the terrain, the descent</a></div>
-<button class="mark-btn" data-mark="L3-04" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L3-04" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -425,7 +425,7 @@ x=12.0: 离群点 y=58.0, MSE 预测 28.7, MAE 预测 24.7, 主线真值 25.0</c
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

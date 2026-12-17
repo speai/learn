@@ -260,17 +260,17 @@
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>部署全链路：选型 → 显存 → 引擎 → 优化 → 评测 → 服务 → 监控，七门课串成一条链。</li><li>三个场景：个人本地（量化+引擎+显存账）、团队 API（vLLM+评测+回归）、生产高并发（扩容+负载均衡+队列限流+可观测性）。</li><li>达标线是「讲清」不是「选对」：每个决策说出理由，推理才能迁移到新场景。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV Cache</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval Set Design</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp official repository (local deployment chain reference)</a><small>GitHub · 官方文档</small></li><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener">vLLM official documentation (deployment chain reference)</a><small>vLLM · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp official repository (local deployment chain reference)</a><small>GitHub · Official docs</small></li><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener">vLLM official documentation (deployment chain reference)</a><small>vLLM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/regression-testing-and-observability/"><span>← 上一课</span><b>回归测试与可观测性：改动有没有变好</b></a>
-<a class="next" href="/en/course/vector-databases-and-retrieval/"><span>下一课 →</span><b>向量数据库与检索存储：RAG 的地基</b></a>
+<a href="/en/course/regression-testing-and-observability/"><span>← Previous lesson</span><b>回归测试与可观测性：改动有没有变好</b></a>
+<a class="next" href="/en/course/vector-databases-and-retrieval/"><span>Next lesson →</span><b>向量数据库与检索存储：RAG 的地基</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>String L4 knowledge into a chain: selection → VRAM → engine → optimization → evaluation → serving.</li><li>Make decisions in three scenarios: personal local, team API, production high-concurrency.</li><li>The bar is 'explaining clearly' rather than 'choosing right': being able to state the reason for every decision.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/" rel="noopener">Quantization</a><small>Compressing model weights from high precision to low precision, saving VRAM and speeding up, at the cost of quality.</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">KV Cache</a><small>Cache the already-computed attention intermediate results, computing only the increment for the new token.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/" rel="noopener">Eval Set Design</a><small>Turning 'feels better' into a repeatable question set with clear scoring rules.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener">Observability</a><small>Record the call chain, each step's input and output, token consumption, and latency so problems can be traced.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Self-test rules: explaining clearly matters more than choosing right</a><a href="#s1"><i>02</i>Scenario one: running a model locally</a><a href="#s2"><i>03</i>Scenario two: team internal API service</a><a href="#s3"><i>04</i>Scenario three: production high-concurrency service</a><a href="#s4"><i>05</i>Full-chain walkthrough: a complete deployment chain</a><a href="#s5"><i>06</i>Wrap-up: L4 graduation checklist and the next step</a></div>
-<button class="mark-btn" data-mark="L4-20" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L4-20" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -374,7 +374,7 @@
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

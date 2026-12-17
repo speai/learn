@@ -287,17 +287,17 @@ inertia = 299.8</code></div><div class="code-note">Verified locally with Python 
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>决策树用一连串「某特征是否大于阈值」的是非题切数据，边界是直角方块的拼接，深度是它的容量旋钮。</li><li>随机森林让一片看随机样本、随机特征的树投票，用可解释性换稳定；单棵树的毛病在投票里被平均掉。</li><li>聚类没有标签也没有标准答案，靠「堆内紧、堆间松」分组；堆数是人命令的，结果要靠业务讲得通来把关。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%B3%9B%E5%8C%96/">Term: generalization</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E9%9B%86%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86/">Term: training and test sets</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html" rel="noopener">scikit-learn official documentation: DecisionTreeClassifier (the decision tree classifier)</a><small>scikit-learn · 官方文档</small></li><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html" rel="noopener">scikit-learn official documentation: KMeans (moving-centroid clustering)</a><small>scikit-learn · 官方文档</small></li><li><a href="https://link.springer.com/article/10.1023/A:1010933404324" rel="noopener">Breiman: Random Forests (the original random forest paper, Machine Learning journal, 2001)</a><small>Springer（Machine Learning 期刊） · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html" rel="noopener">scikit-learn official documentation: DecisionTreeClassifier (the decision tree classifier)</a><small>scikit-learn · Official docs</small></li><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html" rel="noopener">scikit-learn official documentation: KMeans (moving-centroid clustering)</a><small>scikit-learn · Official docs</small></li><li><a href="https://link.springer.com/article/10.1023/A:1010933404324" rel="noopener">Breiman: Random Forests (the original random forest paper, Machine Learning journal, 2001)</a><small>Springer（Machine Learning 期刊） · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/linear-models/"><span>← 上一课</span><b>线性模型：一条直线划出的边界</b></a>
-<a class="next" href="/en/course/word-embeddings/"><span>下一课 →</span><b>词向量与嵌入：给词装上坐标</b></a>
+<a href="/en/course/linear-models/"><span>← Previous lesson</span><b>线性模型：一条直线划出的边界</b></a>
+<a class="next" href="/en/course/word-embeddings/"><span>Next lesson →</span><b>词向量与嵌入：给词装上坐标</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain how a decision tree cuts data with a chain of threshold questions, and why depth is its capacity knob.</li><li>Run the decision tree baseline and report depth, leaves, and train/test accuracy.</li><li>State how a random forest differs from a single tree, and what it gives up in exchange for stability.</li><li>Run the clustering baseline and explain the roles of centers, group sizes, and inertia.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/" rel="noopener">Supervised learning</a><small>A learning setup where every sample carries a 'reference answer'; this lesson's tree baseline is trained on labeled data, and the score gap is computed against those reference answers.</small></li><li><a href="https://learn.specul.com/en/term/%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/" rel="noopener">Unsupervised learning</a><small>A learning setup where samples carry no labels and structure must be found on one's own; this lesson's clustering has no reference answers — quality is judged by tightness and plausibility alone.</small></li><li><a href="https://learn.specul.com/en/term/%E8%BF%87%E6%8B%9F%E5%90%88/" rel="noopener">Overfitting</a><small>Memorizing the training data at the cost of performance on new data; the more unchecked a tree's depth, the harder it memorizes — and the train-test gap is the evidence it leaves behind.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Who takes the jobs a straight line cannot cut</a><a href="#s1"><i>02</i>How a single tree grows</a><a href="#s2"><i>03</i>Hands-on: running a baseline with sklearn</a><a href="#s3"><i>04</i>Forest: when one tree is not enough, grow many</a><a href="#s4"><i>05</i>Clustering: grouping without answers</a><a href="#s5"><i>06</i>Wrap-up: three questions and the road to the next lesson</a></div>
-<button class="mark-btn" data-mark="L3-06" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L3-06" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -401,7 +401,7 @@ inertia = 299.8</code></div><div class="code-note">Verified locally with Python 
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

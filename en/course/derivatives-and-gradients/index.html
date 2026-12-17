@@ -318,15 +318,15 @@ print(f"5 步之后：w = {w:.4f}，L(w) = {L(w):.6f}")</code></pre><div class="
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/">Term: Backpropagation</a></li><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: Learning rate</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 5: gradients and the chain rule</a><small>Deisenroth, Faisal &amp; Ong（剑桥大学出版社，开放获取） · 教科书级共识</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6 (backpropagation) and Chapter 8 (optimization)</a><small>Goodfellow, Bengio &amp; Courville（MIT Press） · 教科书级共识</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Site term: Gradient descent</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/matrix-multiplication/"><span>← 上一课</span><b>线性代数 II：矩阵乘法——模型内部就是它</b></a>
-<a class="next" href="/en/course/chain-rule/"><span>下一课 →</span><b>微积分 II：链式法则——手推两层网络的梯度</b></a>
+<a href="/en/course/matrix-multiplication/"><span>← Previous lesson</span><b>线性代数 II：矩阵乘法——模型内部就是它</b></a>
+<a class="next" href="/en/course/chain-rule/"><span>Next lesson →</span><b>微积分 II：链式法则——手推两层网络的梯度</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain that a derivative is a rate of change and estimate one numerically with a difference quotient.</li><li>Compute the gradient of a two-variable function and explain that it bundles the partial derivatives into a vector.</li><li>Run five steps of gradient descent with numpy and watch the parameter approach the minimum step by step.</li><li>Explain the training rhythm: the forward pass computes the loss, the backward pass computes gradients, and descent adjusts parameters.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Gradient descent</a><small>The main training method: walk step by step along the 'downhill' direction of the loss; in the loop of the fourth section, every step walks precisely along the reverse of the gradient.</small></li><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/" rel="noopener">Learning rate</a><small>The step size of each gradient-descent move: too large invites oscillation or overshooting the valley, too small crawls; in the fourth section's code it is that lr.</small></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Loss function</a><small>A function measuring how far the model's output is from the correct answer; the goal of training is to let its gradients with respect to the parameters point out a downhill road.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/" rel="noopener">Backpropagation</a><small>The algorithm that starts from the loss and uses the chain rule to compute each parameter's gradient layer by layer backwards; the fifth section mentions its role, and the next lesson derives it by hand.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The derivative: the ruler of 'rate of change'</a><a href="#s1"><i>02</i>The difference quotient: computing derivatives in code</a><a href="#s2"><i>03</i>The gradient: partial derivatives bundled into one vector</a><a href="#s3"><i>04</i>Run gradient descent by hand: parameters roll toward the valley</a><a href="#s4"><i>05</i>Gradients in a model: a downhill map for billions of parameters</a><a href="#s5"><i>06</i>Wrap-up: three self-check questions and a preview of the chain rule</a></div>
-<button class="mark-btn" data-mark="L2-11" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L2-11" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -430,7 +430,7 @@ print(f"5 步之后：w = {w:.4f}，L(w) = {L(w):.6f}")</code></pre><div class="
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

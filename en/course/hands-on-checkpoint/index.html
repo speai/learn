@@ -263,15 +263,15 @@
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E5%AE%83%E6%8B%92%E7%BB%9D%EF%BC%8C%E6%98%AF%E5%9B%A0%E4%B8%BA%E5%81%9A%E4%B8%8D%E5%88%B0/">Guide: it refuses because it cannot</a></li><li><a href="https://learn.specul.com/en/guide/AI%20%E5%B8%B8%E7%8A%AF%E4%BB%80%E4%B9%88%E9%94%99/">Guide: common AI mistakes</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E5%AE%83%E6%8B%92%E7%BB%9D%EF%BC%8C%E6%98%AF%E5%9B%A0%E4%B8%BA%E5%81%9A%E4%B8%8D%E5%88%B0/" rel="noopener">Internal guide: it refuses because it cannot</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/guide/%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E4%B8%8D%E8%AF%A5%E7%94%A8%20RAG/" rel="noopener">Internal guide: when not to use RAG</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener">Internal term: capability boundary</a><small>学 AI · internal</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/reviewable-task/"><span>← 上一课</span><b>把一次提问写成可验收的任务</b></a>
-<a class="next" href="/en/course/context-overflow/"><span>下一课 →</span><b>上下文窗口装不下时发生什么</b></a>
+<a href="/en/course/reviewable-task/"><span>← Previous lesson</span><b>把一次提问写成可验收的任务</b></a>
+<a class="next" href="/en/course/context-overflow/"><span>Next lesson →</span><b>上下文窗口装不下时发生什么</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Ask three questions before judging a product page.</li><li>Spot the hidden conditions in a typical demo.</li><li>Distinguish “cannot do” from “not allowed to do”.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener">Capability boundary</a><small>What cannot be done under the given conditions.</small></li><li><a href="https://learn.specul.com/en/guide/%E5%AE%83%E6%8B%92%E7%BB%9D%EF%BC%8C%E6%98%AF%E5%9B%A0%E4%B8%BA%E5%81%9A%E4%B8%8D%E5%88%B0/" rel="noopener">It refuses because it cannot</a><small>Unpacking the real reasons behind a refusal.</small></li><li><a href="https://learn.specul.com/en/guide/%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E4%B8%8D%E8%AF%A5%E7%94%A8%20RAG/" rel="noopener">When not to use RAG</a><small>Retrieval is not always helpful.</small></li><li><a href="https://learn.specul.com/en/guide/AI%20%E5%B8%B8%E7%8A%AF%E4%BB%80%E4%B9%88%E9%94%99/" rel="noopener">Common AI mistakes</a><small>Grouping common errors into checkable categories.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why demos always look good</a><a href="#s1"><i>02</i>Question one: does it cover the task and acceptance?</a><a href="#s2"><i>03</i>Question two: where does the data go</a><a href="#s3"><i>04</i>Question three: cost, licence and exit</a><a href="#s4"><i>05</i>A refusal is not the same as impossibility</a><a href="#s5"><i>06</i>Four quick checks and what comes next</a></div>
-<button class="mark-btn" data-mark="L08" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L08" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -375,7 +375,7 @@
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

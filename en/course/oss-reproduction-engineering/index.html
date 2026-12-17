@@ -356,15 +356,15 @@ print("\n完成！开源复现三阶段：读代码（地图）→跑通（最�
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%BC%80%E6%BA%90%E7%94%9F%E6%80%81/">Term: Open-source ecosystem</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/">Term: Open-weight model</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g5-oss" rel="noopener">Code reading and reproduction engineering</a><small>Specul · 教科书级共识</small></li><li><a href="https://example.com/terms/open-source-ecosystem" rel="noopener">Open-source ecosystem</a><small>Specul · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/experiment-records-and-repro-reports/"><span>← 上一课</span><b>实验记录与 repro 报告：可复现文化</b></a>
-<a class="next" href="/en/course/frontier-survey-writing/"><span>下一课 →</span><b>前沿综述写法：把 50 篇读成 1 篇</b></a>
+<a href="/en/course/experiment-records-and-repro-reports/"><span>← Previous lesson</span><b>实验记录与 repro 报告：可复现文化</b></a>
+<a class="next" href="/en/course/frontier-survey-writing/"><span>Next lesson →</span><b>前沿综述写法：把 50 篇读成 1 篇</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know four steps of reading code: README (project positioning), entry (code start), structure (directory skeleton), dependencies (version locks) — map first, read the map before walking.</li><li>Can run the four checks: dependencies installed, config in place, example runs, results match — all four pass counts as running; minimum reproduction first.</li><li>Guard three modify rules: change after understanding, snapshot before change, verify after — change is the result of understanding, not the product of impulse.</li><li>Recognize four failure modes: no README, jumping into code, no version locks, no snapshot — checklist first drops failure rate greatly.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%BC%80%E6%BA%90%E7%94%9F%E6%80%81/" rel="noopener">Open-source ecosystem</a><small>A collaboration system of public code and community contributions; models and quantized versions are especially active.</small></li><li><a href="https://learn.specul.com/en/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/" rel="noopener">Open-weight model</a><small>A model with publicly released weights — code openness and weight openness are two different things.</small></li><li><a href="https://learn.specul.com/en/term/%E5%BC%95%E7%94%A8%E4%B8%8E%E5%8F%AF%E8%BF%BD%E6%BA%AF/" rel="noopener">Citations and traceability</a><small>Every sentence in an answer can be traced back to its source, version, and original position.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Opening: Reproduction is the Input-End Skill</a><a href="#s1"><i>02</i>Four Steps of Reading Code: Map First</a><a href="#s2"><i>03</i>Hands-On: Reading and Running</a><a href="#s3"><i>04</i>Four Run Checks and Three Modify Rules</a><a href="#s4"><i>05</i>Avoiding Pitfalls: Common Failure Modes</a><a href="#s5"><i>06</i>Wrap-Up: Three Principles of Reproduction Engineering</a></div>
-<button class="mark-btn" data-mark="G5" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="G5" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -468,7 +468,7 @@ print("\n完成！开源复现三阶段：读代码（地图）→跑通（最�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

@@ -380,17 +380,17 @@ print('生成 %d 个 token：无缓存共 %d 行，有缓存共 %d 行，无缓�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>自回归生成逐字滚动：算下一字的分数表、挑一个字贴到末尾、喂回输入再算——没有整句草稿，只有滚动。</li><li>贪心每步拿最高分，稳但易复读；温度调分布的陡峭度，低保守高大胆，种子决定抽到哪一串随机数。</li><li>KV 缓存把旧字的 K/V 存下来、每步只算新字：生成 8 个字 36 行变 8 行，差 4.5 倍；但新字跟所有旧字算分那部分省不掉，随长度平方增长。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/course/why-outputs-vary/">Course: Why the same prompt gives different outputs</a></li><li><a href="https://learn.specul.com/en/term/%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81/">Term: speculative decoding</a></li><li><a href="https://learn.specul.com/en/course/train-char-model/">Related lesson</a></li><li><a href="https://learn.specul.com/en/course/scaling-laws/">Related lesson</a></li><li><a href="https://learn.specul.com/en/course/compute-ledgers/">Related lesson</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener">Holtzman et al.: The Curious Case of Neural Text Degeneration (greedy decoding's bland repetition problem and the sampling fix, ICLR 2020)</a><small>arXiv · 论文</small></li><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener">Site term: autoregressive generation</a><small>Specul Learn · 站点词条</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">Site term: KV cache</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener">Holtzman et al.: The Curious Case of Neural Text Degeneration (greedy decoding's bland repetition problem and the sampling fix, ICLR 2020)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener">Site term: autoregressive generation</a><small>Specul Learn · 站点词条</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">Site term: KV cache</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/transformer-block/"><span>← 上一课</span><b>Transformer II：完整块</b></a>
-<a class="next" href="/en/course/scaling-laws/"><span>下一课 →</span><b>缩放定律：参数、数据与算力的幂律</b></a>
+<a href="/en/course/transformer-block/"><span>← Previous lesson</span><b>Transformer II：完整块</b></a>
+<a class="next" href="/en/course/scaling-laws/"><span>Next lesson →</span><b>缩放定律：参数、数据与算力的幂律</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Walk through the autoregressive generation loop: compute the score table, append a picked character, and roll to the next step.</li><li>Train the smallest toy character model and report the loss drop and the distribution after the character for 'machine'.</li><li>Compare greedy and different temperatures' outputs, and explain what the seed and the temperature each do.</li><li>Compute by hand the K/V projection rows the KV cache saves, and state which part it does not save.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener">Autoregressive generation</a><small>Generating one unit at a time and feeding the result back into the input to keep rolling — the basic form of how models write text.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Temperature</a><small>A knob adjusting how sharp the score distribution is before sampling: smaller is more conservative, larger is bolder; it does not change the knowledge in the parameters.</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">KV cache</a><small>Storing the keys and values computed in previous steps so each new step computes only the fresh one — trading memory for the repeated work of recomputing old tokens.</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%87%E6%A0%B7%20-%20%E9%87%87%E6%A0%B7%E5%8F%82%E6%95%B0/" rel="noopener">Sampling and sampling parameters</a><small>The family of strategies for picking characters from the score table: greedy, temperature, truncation and other knobs deciding style and stability.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Writing is rolling</a><a href="#s1"><i>02</i>Training the smallest character model</a><a href="#s2"><i>03</i>Greedy and temperature: same table, different picking</a><a href="#s3"><i>04</i>Which bill the KV cache saves</a><a href="#s4"><i>05</i>Why the more it writes, the more it drifts</a><a href="#s5"><i>06</i>Closing: three questions and the next lesson</a></div>
-<button class="mark-btn" data-mark="L3-16" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L3-16" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -494,7 +494,7 @@ print('生成 %d 个 token：无缓存共 %d 行，有缓存共 %d 行，无缓�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

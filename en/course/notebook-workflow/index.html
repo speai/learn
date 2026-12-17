@@ -282,17 +282,17 @@ Next: Git basics</code></div>
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Notebook 逐格运行，把代码、结果、笔记混排成可探索的实验记录，是 AI 实验的标准工具。</li><li>Colab 让你在浏览器里免费用上 Notebook，常用库预装、还能申请免费 GPU，省去本机搭环境。</li><li>Notebook 的代价是顺序与状态的坑：交付前 Restart &amp; Run All，重要结果及时存盘。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/GPU/">Term: GPU</a></li><li><a href="https://learn.specul.com/en/guide/%E8%AF%BE%E5%A0%82-%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%98%BE%E5%AD%98%E4%BC%B0%E7%AE%97/">Guide: Classroom — local deployment and VRAM estimation</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://docs.jupyter.org/en/latest/" rel="noopener">Jupyter documentation</a><small>Project Jupyter · 官方文档</small></li><li><a href="https://research.google.com/colaboratory/faq.html" rel="noopener">Google Colab FAQ</a><small>Google · 官方文档</small></li><li><a href="https://learn.specul.com/en/term/GPU/" rel="noopener">Site term: GPU</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://docs.jupyter.org/en/latest/" rel="noopener">Jupyter documentation</a><small>Project Jupyter · Official docs</small></li><li><a href="https://research.google.com/colaboratory/faq.html" rel="noopener">Google Colab FAQ</a><small>Google · Official docs</small></li><li><a href="https://learn.specul.com/en/term/GPU/" rel="noopener">Site term: GPU</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/env-and-dependencies/"><span>← 上一课</span><b>环境与依赖：让脚本在任何电脑上都能跑</b></a>
-<a class="next" href="/en/course/git-basics/"><span>下一课 →</span><b>Git 基础：给代码装一台时光机</b></a>
+<a href="/en/course/env-and-dependencies/"><span>← Previous lesson</span><b>环境与依赖：让脚本在任何电脑上都能跑</b></a>
+<a class="next" href="/en/course/git-basics/"><span>Next lesson →</span><b>Git 基础：给代码装一台时光机</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the difference between a notebook and a script, and when each fits.</li><li>Run a small demo cell by cell in Jupyter or Colab and read each cell's output.</li><li>Use Google Colab's free GPU to run a demo that needs a graphics card.</li><li>Recognize the notebook's out-of-order execution pitfall and know what to do before delivery.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://jupyter.org" rel="noopener">Jupyter Notebook</a><small>A web-based 'code plus notes' notebook: content is split into cells, run one at a time, with results shown right below the cell — the standard tool for AI experiments.</small></li><li><a href="https://colab.research.google.com" rel="noopener">Google Colab</a><small>Google's free cloud-hosted notebook: use it in a browser with no local setup, and request a free GPU.</small></li><li><a href="https://learn.specul.com/en/term/GPU/" rel="noopener">GPU</a><small>A processor built for massive parallel math — the workhorse of model training and inference; it decides whether you can run and how fast.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Write a bit, run a bit: why the AI world lives in notebooks</a><a href="#s1"><i>02</i>Cell thinking: the two kinds of cells</a><a href="#s2"><i>03</i>Running a demo for free on Colab</a><a href="#s3"><i>04</i>The notebook pitfall: order and state</a><a href="#s4"><i>05</i>Wrap-up: notebooks get messy; next lesson, version control</a></div>
-<button class="mark-btn" data-mark="L2-06" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L2-06" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -396,7 +396,7 @@ Next: Git basics</code></div>
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

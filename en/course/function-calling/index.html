@@ -368,17 +368,17 @@ print("\n完成！函数调用四步：声明→选择→执行回填→总结�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>函数调用四步：声明工具、模型选择、执行回填、模型总结——模型决定，代码执行。</li><li>错误处理三招：参数校验、超时兜底、失败重试——没有兜底的调用是裸奔。</li><li>安全边界三条：危险函数白名单、参数注入防护、执行权限最小化——给了手也要给锁。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="L1-10">Lesson: L1-10 Structured Output</a></li><li><a href="B3">Lesson: B3 Agent Development</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/function-calling" rel="noopener">OpenAI Function Calling docs</a><small>OpenAI · 官方文档</small></li><li><a href="https://example.com/l113-tooluse" rel="noopener">Tool-use consensus</a><small>Specul · 教科书级共识</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/function-calling" rel="noopener">OpenAI Function Calling docs</a><small>OpenAI · Official docs</small></li><li><a href="https://example.com/l113-tooluse" rel="noopener">Tool-use consensus</a><small>Specul · 教科书级共识</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/l1-judgment-selftest/"><span>← 上一课</span><b>结段自测：判断一个方案靠不靠谱</b></a>
-<a class="next" href="/en/course/chain-of-thought-prompts/"><span>下一课 →</span><b>思维链提示：让模型「想清楚再答」</b></a>
+<a href="/en/course/l1-judgment-selftest/"><span>← Previous lesson</span><b>结段自测：判断一个方案靠不靠谱</b></a>
+<a class="next" href="/en/course/chain-of-thought-prompts/"><span>Next lesson →</span><b>思维链提示：让模型「想清楚再答」</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know four steps: declare tools (schema), model selects (outputs function name plus args), execute and fill back (code runs and returns result), model summarizes — the model decides to call; execution always stays in your code.</li><li>Can write a tool schema: function name, parameter types, and purpose description — a clear description tells the model when to use the tool.</li><li>Guard three error-handling moves: parameter validation (check legality before execution), timeout fallback (set limits and give fallback replies), failure retry (try once with different args) — tool calls are not always right.</li><li>Recognize safety boundaries: whitelist for dangerous functions, parameter-injection protection, least-privilege execution — function calling gives hands and needs locks too.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/" rel="noopener">Tool use</a><small>A mechanism where the model outputs a structured call request, external code executes it, and the result is returned to the model.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%B9%89/" rel="noopener">Tool definition</a><small>A tool description written for the model: function name, parameters, and purpose.</small></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/" rel="noopener">Structured output</a><small>Making the model output in an agreed format (e.g., JSON) that machines can parse directly.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Opening: From Talking to Acting</a><a href="#s1"><i>02</i>Four Steps: Declare, Select, Execute, Summarize</a><a href="#s2"><i>03</i>Hands-On: The Tool-Call Loop</a><a href="#s3"><i>04</i>Three Error Moves and Safety Boundaries</a><a href="#s4"><i>05</i>Relation to Agents: Atomic Skill and Loop Orchestration</a><a href="#s5"><i>06</i>Wrap-Up: Three Principles of Function Calling</a></div>
-<button class="mark-btn" data-mark="L1-13" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L1-13" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -482,7 +482,7 @@ print("\n完成！函数调用四步：声明→选择→执行回填→总结�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

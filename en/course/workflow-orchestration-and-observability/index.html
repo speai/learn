@@ -362,17 +362,17 @@ for c in checks:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>固定流程与人机协作：可靠生产系统大多是人机协作的固定流程——关键决策点留人、重复劳动给 AI。</li><li>三种编排模式：串行（步骤依赖）、并行（子任务独立省时）、评估-优化（质量要求高多轮迭代）——按任务选。</li><li>可观测性四要素：调用链、输入输出、token 消耗、耗时——错误率/平均耗时/成本可统计，问题可追溯。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BC%96%E6%8E%92/">Term: Workflow orchestration</a></li><li><a href="https://learn.specul.com/en/term/%E7%BC%96%E6%8E%92%E6%A8%A1%E5%BC%8F/">Term: Orchestration patterns</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li><li><a href="https://learn.specul.com/en/term/Workflow%20%E8%BF%98%E6%98%AF%20Agent/">Term: Workflow or agent</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Anthropic building effective agents guide</a><small>Anthropic · 官方文档</small></li><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry specification</a><small>OpenTelemetry · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Anthropic building effective agents guide</a><small>Anthropic · Official docs</small></li><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry specification</a><small>OpenTelemetry · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/structured-output-engineering/"><span>← 上一课</span><b>结构化输出工程：schema、校验、修复</b></a>
-<a class="next" href="/en/course/evaluation-and-regression/"><span>下一课 →</span><b>评测与回归：让效果可度量</b></a>
+<a href="/en/course/structured-output-engineering/"><span>← Previous lesson</span><b>结构化输出工程：schema、校验、修复</b></a>
+<a class="next" href="/en/course/evaluation-and-regression/"><span>Next lesson →</span><b>评测与回归：让效果可度量</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Understand orchestration: fixed process plus human-machine collaboration (key decision points confirmed by humans), three patterns (serial dependency/parallel independence/evaluate-optimize quality).</li><li>Do observability: four-element tracing (call chain/input-output/token/duration) — error rates, average durations, and costs must all be statable.</li><li>Know the delivery gaps: five gaps from demo to deliverable (process/concurrency/logs/cost/evaluation) — each gap a delivery item.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BC%96%E6%8E%92/" rel="noopener">Workflow orchestration</a><small>Fixing fixed processes: writing step order and branch conditions in code, not leaving everything to the model.</small></li><li><a href="https://learn.specul.com/en/term/%E7%BC%96%E6%8E%92%E6%A8%A1%E5%BC%8F/" rel="noopener">Orchestration patterns</a><small>Several fixed collaboration structures: serial, parallel, evaluate-optimize — choose the pattern by task characteristics.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener">Observability</a><small>Seeing what the model did in this trip, how much it cost, and which step erred — call-chain tracing.</small></li><li><a href="https://learn.specul.com/en/term/Workflow%20%E8%BF%98%E6%98%AF%20Agent/" rel="noopener">Workflow or agent</a><small>Fixed processes use workflows, open tasks use agents — reliable systems are mostly human-machine collaborative workflows.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The engineering chasm from demo to deliverable</a><a href="#s1"><i>02</i>Fixed process and human-machine collaboration</a><a href="#s2"><i>03</i>Hands-on: four-element statistics</a><a href="#s3"><i>04</i>Three orchestration patterns</a><a href="#s4"><i>05</i>Four observability elements</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
-<button class="mark-btn" data-mark="B6" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="B6" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -476,7 +476,7 @@ for c in checks:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

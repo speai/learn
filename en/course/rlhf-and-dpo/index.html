@@ -295,17 +295,17 @@ print(f"更新后: 优选 {lp_good:.2f} | 劣选 {lp_bad:.2f} | 差距 {lp_good 
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>偏好对齐是「会说话」到「可交付」的关键一跳：RLHF 用奖励模型把人类排序变成可优化的分数，再用强化学习与 KL 惩罚推模型。</li><li>DPO 跳过奖励模型，把成对偏好直接写成分类损失，更简单但更吃数据质量。</li><li>两条路都依赖偏好数据的质量，选型看场景不看潮流。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9E%8B/">Term: Reward model</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">Term: Reinforcement learning</a></li><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/">Term: SFT (supervised fine-tuning)</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/">Term: The three training stages</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">InstructGPT: Training language models to follow instructions with human feedback</a><small>arXiv:2203.02155 · 论文</small></li><li><a href="https://arxiv.org/abs/2305.18290" rel="noopener">DPO: Your Language Model is Secretly a Reward Model</a><small>arXiv:2305.18290 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">InstructGPT: Training language models to follow instructions with human feedback</a><small>arXiv:2203.02155 · Paper</small></li><li><a href="https://arxiv.org/abs/2305.18290" rel="noopener">DPO: Your Language Model is Secretly a Reward Model</a><small>arXiv:2305.18290 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/sft-instruction-tuning/"><span>← 上一课</span><b>SFT：指令微调</b></a>
-<a class="next" href="/en/course/reasoning-model-training/"><span>下一课 →</span><b>推理模型的训练：用强化学习学会「想」</b></a>
+<a href="/en/course/sft-instruction-tuning/"><span>← Previous lesson</span><b>SFT：指令微调</b></a>
+<a class="next" href="/en/course/reasoning-model-training/"><span>Next lesson →</span><b>推理模型的训练：用强化学习学会「想」</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain what each of RLHF's three steps (reward model, reinforcement learning, KL penalty) solves.</li><li>State the core difference between DPO and RLHF: whether a reward model is needed and whether training-time sampling is needed.</li><li>Use a preference-pair toy demo to understand the update direction 'raise the preferred, lower the dispreferred'.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/RLHF%EF%BC%88%E4%BA%BA%E7%B1%BB%E5%8F%8D%E9%A6%88%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%EF%BC%89/" rel="noopener">RLHF</a><small>First train a reward model to learn human preferences, then push the language model toward high scores with reinforcement learning.</small></li><li><a href="https://learn.specul.com/en/term/DPO%EF%BC%88%E7%9B%B4%E6%8E%A5%E5%81%8F%E5%A5%BD%E4%BC%98%E5%8C%96%EF%BC%89/" rel="noopener">DPO (Direct Preference Optimization)</a><small>Fine-tune the model directly with paired 'better / worse' answers, skipping the reward model and reinforcement learning.</small></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E5%A5%BD%E5%AF%B9%E9%BD%90/" rel="noopener">Preference alignment</a><small>Train a model on human rankings of candidate answers so it leans toward helpful, harmless, honest responses.</small></li><li><a href="https://learn.specul.com/en/term/%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9E%8B/" rel="noopener">Reward model</a><small>In RLHF, the model that learns to score answers, turning human rankings into an optimizable signal.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The gap left after SFT</a><a href="#s1"><i>02</i>RLHF: three steps</a><a href="#s2"><i>03</i>DPO: preferences as a loss</a><a href="#s3"><i>04</i>Hands-on: how preference pairs widen the gap</a><a href="#s4"><i>05</i>Choosing between the two paths</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
-<button class="mark-btn" data-mark="L4-05" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L4-05" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -409,7 +409,7 @@ print(f"更新后: 优选 {lp_good:.2f} | 劣选 {lp_bad:.2f} | 差距 {lp_good 
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

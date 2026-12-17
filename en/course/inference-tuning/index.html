@@ -342,17 +342,17 @@ print("  要点：误区都违反同一原则——单变量实验、按需求�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>参数五件：线程数、GPU 层数、批大小、上下文、量化档位——先调前两个收益最大。</li><li>调优流程：量基线、查瓶颈、单变量调、记日志、固化配置——是实验不是玄学。</li><li>避四个误区：盲加线程、上下文拉满、迷信低量化、不改基线——都违反单变量原则。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/GPU%20%E5%B1%82%E5%8D%B8%E8%BD%BD/">Term: GPU layer offloading</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp parameter documentation</a><small>ggml-org · 官方文档</small></li><li><a href="https://docs.vllm.ai/" rel="noopener">vLLM performance tuning documentation</a><small>vLLM · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp parameter documentation</a><small>ggml-org · Official docs</small></li><li><a href="https://docs.vllm.ai/" rel="noopener">vLLM performance tuning documentation</a><small>vLLM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/local-deployment-full-chain/"><span>← 上一课</span><b>本地部署全链路：从模型文件到可用服务</b></a>
-<a class="next" href="/en/course/hardware-line-selftest-and-deployment-chain/"><span>下一课 →</span><b>硬件线自测与部署链：八课收官</b></a>
+<a href="/en/course/local-deployment-full-chain/"><span>← Previous lesson</span><b>本地部署全链路：从模型文件到可用服务</b></a>
+<a class="next" href="/en/course/hardware-line-selftest-and-deployment-chain/"><span>Next lesson →</span><b>硬件线自测与部署链：八课收官</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know the five-key-parameter map: threads, GPU layers, batch size, context length, quantization tier — covering nine tenths of tuning scenarios.</li><li>Run the tuning flow: measure the baseline, find the bottleneck, single-variable tuning, record the log, freeze the configuration.</li><li>Avoid four mistakes: blind thread addition, max context, low-quantization superstition, no baseline — all violate single-variable experiment.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/GPU%20%E5%B1%82%E5%8D%B8%E8%BD%BD/" rel="noopener">GPU layer offloading</a><small>Placing some model layers on CPU and some on GPU when memory is insufficient — a fallback that costs speed.</small></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/" rel="noopener">Throughput</a><small>How much work a system completes per unit time; for inference, tokens per second under concurrency.</small></li><li><a href="https://learn.specul.com/en/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/" rel="noopener">First-token latency</a><small>The wait from sending a request to receiving the first generated token — the latency users feel first.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The Tuning Lesson: Experiment Not Occult</a><a href="#s1"><i>02</i>Key Parameter Map: Five Items</a><a href="#s2"><i>03</i>Hands-On: Parameter Map and Gains</a><a href="#s3"><i>04</i>Tuning Decision Flow: Five Steps</a><a href="#s4"><i>05</i>Four Common Mistakes</a><a href="#s5"><i>06</i>Wrap-Up: Three Tuning Principles</a></div>
-<button class="mark-btn" data-mark="D7" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="D7" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -456,7 +456,7 @@ print("  要点：误区都违反同一原则——单变量实验、按需求�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

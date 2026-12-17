@@ -333,17 +333,17 @@ for c in checks:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>资料敏感分级：公开直接用、个人脱敏、合同要同意、医疗禁止训练——四级递增，处理越严。</li><li>差分隐私：加噪声保护统计，隐私预算越小越隐私、噪声越大——有数学保证的隐私保护。</li><li>服务条款三问：资料会被训练吗、保留多久、能否要求删除——先想好怎么退，再用服务。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/AI%20%E5%AE%89%E5%85%A8/">Term: AI safety</a></li><li><a href="https://learn.specul.com/en/term/%E5%B7%AE%E5%88%86%E9%9A%90%E7%A7%81/">Term: Differential privacy</a></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E8%A7%81/">Term: Bias</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%88%E8%A7%84%E4%B9%89%E5%8A%A1%E6%98%A0%E5%B0%84/">Term: Compliance obligation mapping</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://dl.acm.org/doi/10.1145/1142355.1142377" rel="noopener">Differential Privacy</a><small>ACM · 论文</small></li><li><a href="https://gdpr-info.eu/" rel="noopener">GDPR data protection regulation</a><small>EUR-Lex · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://dl.acm.org/doi/10.1145/1142355.1142377" rel="noopener">Differential Privacy</a><small>ACM · Paper</small></li><li><a href="https://gdpr-info.eu/" rel="noopener">GDPR data protection regulation</a><small>EUR-Lex · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/capstone-sign-off/"><span>← 上一课</span><b>结课项目：对一个新模型签字</b></a>
-<a class="next" href="/en/course/prompt-injection-and-jailbreak-defense/"><span>下一课 →</span><b>提示注入与越狱防护：被人钻空子怎么办</b></a>
+<a href="/en/course/capstone-sign-off/"><span>← Previous lesson</span><b>结课项目：对一个新模型签字</b></a>
+<a class="next" href="/en/course/prompt-injection-and-jailbreak-defense/"><span>Next lesson →</span><b>提示注入与越狱防护：被人钻空子怎么办</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Judge data sensitivity levels: public/personal/contract/medical, four levels with different handling (direct use/de-identify/consent/forbid).</li><li>Explain differential privacy: adding noise to protect statistics — the smaller the privacy budget, the more private and the noisier.</li><li>Check service terms: will data be used for training, how long is it kept, can deletion be requested — clarify three questions.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/AI%20%E5%AE%89%E5%85%A8/" rel="noopener">AI safety</a><small>The design and operation of AI systems that do not cause harms — data privacy is an important dimension of safety.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B7%AE%E5%88%86%E9%9A%90%E7%A7%81/" rel="noopener">Differential privacy</a><small>A statistical method that adds noise to protect individual data — making it hard to detect whether a single datum was included.</small></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E8%A7%81/" rel="noopener">Bias</a><small>Uneven model performance across groups, languages, and cultures — rooted in training data.</small></li><li><a href="https://learn.specul.com/en/term/%E5%90%88%E8%A7%84%E4%B9%89%E5%8A%A1%E6%98%A0%E5%B0%84/" rel="noopener">Compliance obligation mapping</a><small>Mapping regulatory requirements to concrete obligations — data privacy is an important part of compliance.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Where does your data go</a><a href="#s1"><i>02</i>Data sensitivity grading</a><a href="#s2"><i>03</i>Hands-on: sensitivity grading and differential privacy</a><a href="#s3"><i>04</i>How to check service terms</a><a href="#s4"><i>05</i>Exit mechanisms</a><a href="#s5"><i>06</i>Wrap-up: three questions and next step</a></div>
-<button class="mark-btn" data-mark="L6-04" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L6-04" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -447,7 +447,7 @@ for c in checks:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

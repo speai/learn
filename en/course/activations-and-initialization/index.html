@@ -301,17 +301,17 @@ big [(0.303, 0.039), (0.428, 0.421), (0.426, 0.316), (0.391, 0.468)]</code></div
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>ReLU 正半轴直通、负半轴归零：不算指数、正半轴不饱和，梯度一路畅通，代价是负半轴导数恒零。</li><li>偏置过负的神经元会掉进死亡链条：输出恒零、导数恒零、梯度恒零、权重永不更新——学习率过大是最常见的推手。</li><li>初始化规模决定信号与梯度的存活：撒太小萎缩、撒太大饱和，Xavier 按两端宽度配平方差，是「按激活函数配初始化」原则的第一个答案。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%82%E6%95%B0/">Term: parameters</a></li><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: learning rate</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://proceedings.mlr.press/v9/glorot10a.html" rel="noopener">Glorot &amp; Bengio: Understanding the difficulty of training deep feedforward neural networks (the source of Xavier initialization, AISTATS 2010)</a><small>PMLR · 论文</small></li><li><a href="https://proceedings.mlr.press/v9/nair10a.html" rel="noopener">Nair &amp; Hinton: Rectified linear units improve restricted Boltzmann machines (the landmark evidence for ReLU, AISTATS 2010)</a><small>PMLR · 论文</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapters 6 and 8 (the textbook treatment of activations, optimization, and initialization)</a><small>Goodfellow、Bengio、Courville（免费在线稿） · 教科书级共识</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://proceedings.mlr.press/v9/glorot10a.html" rel="noopener">Glorot &amp; Bengio: Understanding the difficulty of training deep feedforward neural networks (the source of Xavier initialization, AISTATS 2010)</a><small>PMLR · Paper</small></li><li><a href="https://proceedings.mlr.press/v9/nair10a.html" rel="noopener">Nair &amp; Hinton: Rectified linear units improve restricted Boltzmann machines (the landmark evidence for ReLU, AISTATS 2010)</a><small>PMLR · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapters 6 and 8 (the textbook treatment of activations, optimization, and initialization)</a><small>Goodfellow、Bengio、Courville（免费在线稿） · 教科书级共识</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/backpropagation/"><span>← 上一课</span><b>神经网络 II：反向传播</b></a>
-<a class="next" href="/en/course/cnn-convolution-and-pooling/"><span>下一课 →</span><b>CNN：卷积与池化</b></a>
+<a href="/en/course/backpropagation/"><span>← Previous lesson</span><b>神经网络 II：反向传播</b></a>
+<a class="next" href="/en/course/cnn-convolution-and-pooling/"><span>Next lesson →</span><b>CNN：卷积与池化</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>State ReLU's definition and say where it is cheaper and unsaturated compared with the S-shaped curve.</li><li>Demonstrate in code why a ReLU neuron with an over-negative bias can never wake up again.</li><li>Report hidden-layer signal standard deviations and saturation fractions under three initialization scales, and name the two failure modes.</li><li>Explain the Xavier initialization idea of balancing incoming and outgoing variance, and where it applies.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%8F%82%E6%95%B0/" rel="noopener">Parameters</a><small>The umbrella term for a network's tunable numbers — weights and biases alike; 'how widely to scatter the initial values' in this lesson means exactly how widely to scatter these parameters.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Gradient descent</a><small>The engine that steps along the negative gradient; scatter the initial scale wrong and you push this engine into a dead end of shriveled signal or saturated gradient — however hard it tries, it cannot step.</small></li><li><a href="https://learn.specul.com/en/term/%E5%89%8D%E9%A6%88%E7%BD%91%E7%BB%9C/" rel="noopener">Feedforward network</a><small>A network whose signal flows in one direction only; every network built in this course line is one, and ReLU and forward propagation both live inside it.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Two choices nobody ever checked</a><a href="#s1"><i>02</i>ReLU: one line of code, one polyline</a><a href="#s2"><i>03</i>Dying ReLU: the neuron that never wakes up</a><a href="#s3"><i>04</i>Three initialization scales, two ways to die</a><a href="#s4"><i>05</i>Xavier: balancing the two extremes</a><a href="#s5"><i>06</i>Closing: three questions and the next lesson</a></div>
-<button class="mark-btn" data-mark="L3-10" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L3-10" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -415,7 +415,7 @@ big [(0.303, 0.039), (0.428, 0.421), (0.426, 0.316), (0.391, 0.468)]</code></div
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

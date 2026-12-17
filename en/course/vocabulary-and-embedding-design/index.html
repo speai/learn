@@ -311,17 +311,17 @@ for v in (8000, 32000, 128000):
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>词表 = 模型的字典；大小决定多语言与代码支持，大了贵小了窄，按目标语言平衡。</li><li>嵌入参数 = vocab × hidden；128K 词表 × 4096 hidden = 524M——词表越大嵌入越贵。</li><li>嵌入共享：输入嵌入与输出头同一张矩阵，参数省一半，小模型几乎无损。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%8D%E8%A1%A8/">Term: Vocabulary</a></li><li><a href="https://learn.specul.com/en/term/%E5%B5%8C%E5%85%A5%E5%B1%82/">Term: Embedding Layer</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/">Term: Embedding / Vector</a></li><li><a href="https://learn.specul.com/en/term/MoE%20-%20%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6/">Term: Mixture of Experts</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2307.09288" rel="noopener">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><small>arXiv:2307.09288 · 论文</small></li><li><a href="https://huggingface.co/learn/nlp-course/chapter6/1" rel="noopener">Hugging Face tokenizers course (vocabulary and embedding)</a><small>Hugging Face · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2307.09288" rel="noopener">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><small>arXiv:2307.09288 · Paper</small></li><li><a href="https://huggingface.co/learn/nlp-course/chapter6/1" rel="noopener">Hugging Face tokenizers course (vocabulary and embedding)</a><small>Hugging Face · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/mixture-of-experts/"><span>← 上一课</span><b>MoE 混合专家：稀疏路由与激活参数</b></a>
-<a class="next" href="/en/course/multimodal-access/"><span>下一课 →</span><b>多模态接入：视觉编码器怎么接进语言模型</b></a>
+<a href="/en/course/mixture-of-experts/"><span>← Previous lesson</span><b>MoE 混合专家：稀疏路由与激活参数</b></a>
+<a class="next" href="/en/course/multimodal-access/"><span>Next lesson →</span><b>多模态接入：视觉编码器怎么接进语言模型</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the trade-off of vocabulary size: a large vocabulary supports multilingual and code but embedding parameters are expensive.</li><li>Compute the embedding parameter ledger: vocab × hidden, and why embedding sharing saves half.</li><li>Explain the role of the embedding layer: mapping tokens to vectors — the model's internal dictionary.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%AF%8D%E8%A1%A8/" rel="noopener">Vocabulary</a><small>The complete set of characters the model knows. Its size determines whether it understands Chinese or code.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B5%8C%E5%85%A5%E5%B1%82/" rel="noopener">Embedding Layer</a><small>The first step of turning words into numeric vectors — the model internally only recognizes numbers.</small></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener">Embedding / Vector</a><small>Turning a piece of text into a string of numbers, so the machine can retrieve by similar meaning.</small></li><li><a href="https://learn.specul.com/en/term/MoE%20-%20%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6/" rel="noopener">Mixture of Experts (MoE)</a><small>A model structure: each layer holds many experts, and each word uses only a few of them.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Vocabulary: the model's dictionary</a><a href="#s1"><i>02</i>Embedding layer: mapping tokens to vectors</a><a href="#s2"><i>03</i>Hands-on: vocabulary strategies and the embedding parameter ledger</a><a href="#s3"><i>04</i>The trade-off of vocabulary size</a><a href="#s4"><i>05</i>Embedding sharing: saving half the parameters</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
-<button class="mark-btn" data-mark="L5-06" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L5-06" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -425,7 +425,7 @@ for v in (8000, 32000, 128000):
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

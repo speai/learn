@@ -362,17 +362,17 @@ print("\n完成！扩散=学会去噪方向；视频=图像×时间；帧间注�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>扩散直觉：前向加噪可逆破坏、反向去噪学习生成——生成等于学会去噪方向。</li><li>视频等于图像乘时间：帧内扩散、帧间注意力保一致、文本条件引导——三维度合成。</li><li>成本账：视频是图像 10-30 倍；帧数与分辨率双杠杆是成本控制抓手。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="L5-07">Lesson: L5-07 Multimodal Access</a></li><li><a href="A5">Lesson: A5 Image and Design</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2006.11239" rel="noopener">Denoising Diffusion Probabilistic Models (Ho et al., 2020)</a><small>arXiv · 论文</small></li><li><a href="https://arxiv.org/abs/2212.09748" rel="noopener">Scalable Diffusion Models with Transformers (DiT, Peebles and Xie, 2022)</a><small>arXiv · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2006.11239" rel="noopener">Denoising Diffusion Probabilistic Models (Ho et al., 2020)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2212.09748" rel="noopener">Scalable Diffusion Models with Transformers (DiT, Peebles and Xie, 2022)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/vector-databases-and-retrieval/"><span>← 上一课</span><b>向量数据库与检索存储：RAG 的地基</b></a>
-<a class="next" href="/en/course/anatomy-of-a-modern-llm/"><span>下一课 →</span><b>现代 LLM 解剖：逐行读一个真实模型的 config.json</b></a>
+<a href="/en/course/vector-databases-and-retrieval/"><span>← Previous lesson</span><b>向量数据库与检索存储：RAG 的地基</b></a>
+<a class="next" href="/en/course/anatomy-of-a-modern-llm/"><span>Next lesson →</span><b>现代 LLM 解剖：逐行读一个真实模型的 config.json</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know diffusion intuition: forward noising is reversible destruction (real image to pure noise); reverse denoising is learning generation (the network learns to predict noise) — generation equals learning the denoising direction.</li><li>Know video equals images times time: spatial dimension is intra-frame diffusion; temporal dimension is inter-frame attention for consistency; condition dimension is text-encoder injection for guidance — three dimensions compose video generation.</li><li>Can walk four pipeline steps: text encoding to condition vectors, noise-initialized tensor, iterative denoising (UNet or DiT plus inter-frame attention plus text condition), decode output frame sequence.</li><li>Can compute the cost account: video costs 10-30 times images (frames times inter-frame attention overhead); frames and resolution are double levers; 16-frame 480p versus 64-frame 1080p differs by an order of magnitude.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/" rel="noopener">Diffusion model</a><small>A family of models learning generation through noising and denoising (mainstream for image and video generation).</small></li><li><a href="https://learn.specul.com/en/term/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/" rel="noopener">Video generation</a><small>The technology of generating video from text or images; the core is temporal consistency.</small></li><li><a href="https://learn.specul.com/en/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B%E6%80%8E%E4%B9%88%E7%94%9F%E6%88%90/" rel="noopener">How diffusion models generate</a><small>The mechanism of diffusion generation: forward destruction is reversible; reverse learns denoising.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Opening: Video is Images Times Time</a><a href="#s1"><i>02</i>Diffusion Models: Learning the Denoising Direction</a><a href="#s2"><i>03</i>Hands-On: 1D Diffusion Denoising Demo</a><a href="#s3"><i>04</i>Four Steps of the Text-to-Video Pipeline</a><a href="#s4"><i>05</i>Cost Account and Relation to Image Generation</a><a href="#s5"><i>06</i>Wrap-Up: Three Principles of Video Generation</a></div>
-<button class="mark-btn" data-mark="L5-21" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L5-21" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -476,7 +476,7 @@ print("\n完成！扩散=学会去噪方向；视频=图像×时间；帧间注�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

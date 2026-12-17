@@ -311,17 +311,17 @@ print(f"无干预步长最大（{sn:.2f}）——spike 直接推飞参数")</cod
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>loss spike 成因：异常 batch、数值问题、大梯度步——参数被推离最优；spike 后往往能自愈。</li><li>排查清单：爆炸查裁剪、不动查 lr 与数据、spike 查异常 batch；梯度裁剪是 spike 首选（治本）。</li><li>预防四件套：裁剪常开、loss 监控、checkpoint 频存、数据检查——稳定性是训练的保险丝。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: Learning Rate</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1811.04046" rel="noopener">Don't Decay the Learning Rate, Increase the Batch Size</a><small>arXiv:1811.04046 · 论文</small></li><li><a href="https://pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html" rel="noopener">PyTorch gradient clipping documentation</a><small>PyTorch · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1811.04046" rel="noopener">Don't Decay the Learning Rate, Increase the Batch Size</a><small>arXiv:1811.04046 · Paper</small></li><li><a href="https://pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html" rel="noopener">PyTorch gradient clipping documentation</a><small>PyTorch · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/hyperparameter-selection/"><span>← 上一课</span><b>超参数怎么选：lr / warmup / batch / weight decay</b></a>
-<a class="next" href="/en/course/knowledge-distillation/"><span>下一课 →</span><b>蒸馏：大模型能力怎么下沉到小模型</b></a>
+<a href="/en/course/hyperparameter-selection/"><span>← Previous lesson</span><b>超参数怎么选：lr / warmup / batch / weight decay</b></a>
+<a class="next" href="/en/course/knowledge-distillation/"><span>Next lesson →</span><b>蒸馏：大模型能力怎么下沉到小模型</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the causes of loss spike: abnormal batch, numerical problems, large gradient steps — parameters pushed away from the optimum.</li><li>Troubleshoot divergence: gradient clipping to compress step size, reducing learning rate to reduce impact, checking data to find abnormal batches.</li><li>Explain preventive means: gradient clipping always on, loss monitoring, frequent checkpoint saving — stability is the fuse of training.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/" rel="noopener">Learning Rate</a><small>Controlling the step size of each parameter update — one of the most sensitive hyperparameters of training.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Gradient descent</a><small>An optimization method that updates parameters along the direction of fastest loss decrease.</small></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Loss function</a><small>A function measuring the gap between model output and expectation — training is minimizing it.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener">Observability</a><small>Record the call chain, each step input and output, token consumption, and latency so problems can be traced.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Three accidents of training</a><a href="#s1"><i>02</i>The causes of loss spike</a><a href="#s2"><i>03</i>Hands-on: spike impact and troubleshooting means</a><a href="#s3"><i>04</i>Troubleshooting divergence and non-convergence</a><a href="#s4"><i>05</i>Prevention: the fuse of stability</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
-<button class="mark-btn" data-mark="L5-12" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L5-12" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -425,7 +425,7 @@ print(f"无干预步长最大（{sn:.2f}）——spike 直接推飞参数")</cod
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

@@ -289,17 +289,17 @@ weight_std 1.5 {1: '5.028e+00', 2: '9.438e+00', 5: '7.344e+01', 10: '2.233e+04',
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>循环细胞每步收进旧状态与当前输入，更新出一个不归零的状态——残留的痕迹就是记忆，句子多长就走多少步。</li><li>训练靠随时间反向传播：同一细胞的导数沿时间连乘 t 次，小于一衰减成零、大于一爆炸，实跑里两种规模差出七个数量级。</li><li>LSTM 与 GRU 用门控把记忆拉到几百步，但串行与距离两个死穴没变；注意力用一步直连与并行训练接了班。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/Transformer/">Term: Transformer</a></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E6%97%B6%E8%AE%B0%E5%BF%86/">Term: long-term memory</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://doi.org/10.1162/neco.1997.9.8.1735" rel="noopener">Hochreiter &amp; Schmidhuber: Long Short-Term Memory (the original LSTM paper, Neural Computation 1997)</a><small>MIT Press · 论文</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 10: Sequence Modeling: Recurrent and Recursive Nets (the textbook treatment of BPTT, vanishing gradients, and gating)</a><small>Goodfellow、Bengio、Courville（免费在线稿） · 教科书级共识</small></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need (the original Transformer paper, 2017)</a><small>arXiv · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://doi.org/10.1162/neco.1997.9.8.1735" rel="noopener">Hochreiter &amp; Schmidhuber: Long Short-Term Memory (the original LSTM paper, Neural Computation 1997)</a><small>MIT Press · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 10: Sequence Modeling: Recurrent and Recursive Nets (the textbook treatment of BPTT, vanishing gradients, and gating)</a><small>Goodfellow、Bengio、Courville（免费在线稿） · 教科书级共识</small></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need (the original Transformer paper, 2017)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/cnn-convolution-and-pooling/"><span>← 上一课</span><b>CNN：卷积与池化</b></a>
-<a class="next" href="/en/course/birth-of-attention/"><span>下一课 →</span><b>注意力的诞生</b></a>
+<a href="/en/course/cnn-convolution-and-pooling/"><span>← Previous lesson</span><b>CNN：卷积与池化</b></a>
+<a class="next" href="/en/course/birth-of-attention/"><span>Next lesson →</span><b>注意力的诞生</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Write a recurrent cell's state-update formula and explain the meaning of 'memory' inside the state.</li><li>Run the input sequence 1, 0, 1, 0, 0 and report how the state rises and falls with the input while leaving traces.</li><li>Report the Jacobian-chain experiment's values under two weight scales, and give the intuition for the vanishing-versus-exploding divide.</li><li>State what LSTM and GRU gating solves, and the structural reason Transformers replaced RNNs.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E6%97%B6%E8%AE%B0%E5%BF%86/" rel="noopener">Long-term memory</a><small>The ability to preserve and use information across long gaps in time; the core exam question for sequence models — this lesson watches recurrent networks shoulder it, and see where they can no longer.</small></li><li><a href="https://learn.specul.com/en/term/Transformer/" rel="noopener">Transformer</a><small>The sequence model that wires any two positions directly via attention — the recurrent network's successor; why it could take over is unpacked in the next lesson group.</small></li><li><a href="https://learn.specul.com/en/term/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/" rel="noopener">Neural network</a><small>A model composing simple neurons layer by layer; recurrent networks are one of its variants — the same cell reused along the time axis, with the layering hidden inside time.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Language is a sequence, not a grid</a><a href="#s1"><i>02</i>Running the cell: the state rises and falls with the input</a><a href="#s2"><i>03</i>Training it: a chain along the time axis</a><a href="#s3"><i>04</i>Vanishing gradient, run for real</a><a href="#s4"><i>05</i>Gating prolongs life — and the real limits</a><a href="#s5"><i>06</i>Closing: three questions and the next lesson</a></div>
-<button class="mark-btn" data-mark="L3-12" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L3-12" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -403,7 +403,7 @@ weight_std 1.5 {1: '5.028e+00', 2: '9.438e+00', 5: '7.344e+01', 10: '2.233e+04',
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

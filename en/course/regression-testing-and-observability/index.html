@@ -305,17 +305,17 @@ print(f"失败示例: id={fails[0]['id']} 耗时 {fails[0]['t']:.2f}s（可追�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>回归测试：每次改动跑固定题集，通过率下降就拦下——对付「改动让好的变坏」。</li><li>可观测性：记录调用链、输入输出、token、耗时，让线上问题可追溯——Demo 变生产的必备条件。</li><li>四个坑：题集过时、判分漂移、随机性误报、只测不改——测出退化要跟进，不是无脑回滚。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline vs Online Evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval Set Design</a></li><li><a href="https://learn.specul.com/en/term/%E6%97%A5%E5%BF%97%E9%87%8C%E7%95%99%E4%B8%8B%E4%BA%86%E4%BB%80%E4%B9%88/">Term: What the logs leave behind</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry observability introduction</a><small>OpenTelemetry · 官方文档</small></li><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry documentation (observability standard)</a><small>OpenTelemetry · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry observability introduction</a><small>OpenTelemetry · Official docs</small></li><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry documentation (observability standard)</a><small>OpenTelemetry · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/build-your-own-eval-set/"><span>← 上一课</span><b>自建评测集：代表性题目与评分口径</b></a>
-<a class="next" href="/en/course/l4-selftest-deployment-chain/"><span>下一课 →</span><b>结段自测：部署方案全链路</b></a>
+<a href="/en/course/build-your-own-eval-set/"><span>← Previous lesson</span><b>自建评测集：代表性题目与评分口径</b></a>
+<a class="next" href="/en/course/l4-selftest-deployment-chain/"><span>Next lesson →</span><b>结段自测：部署方案全链路</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the role of regression testing: run a fixed question set on every change so regressions are found immediately.</li><li>Explain the role of observability: record the call chain, token consumption, and latency so problems can be traced.</li><li>Read regression results and call records: pass-rate changes, failure examples, slow-call distribution.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener">Observability</a><small>Record the call chain, each step's input and output, token consumption, and latency so problems can be traced.</small></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/" rel="noopener">Offline vs Online Evaluation</a><small>Distinguish running a fixed question set before launch and watching real traffic after launch — what each can and cannot prove.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/" rel="noopener">Eval Set Design</a><small>Turning 'feels better' into a repeatable question set with clear scoring rules.</small></li><li><a href="https://learn.specul.com/en/term/%E6%97%A5%E5%BF%97%E9%87%8C%E7%95%99%E4%B8%8B%E4%BA%86%E4%BB%80%E4%B9%88/" rel="noopener">What the logs leave behind</a><small>What traces a single call leaves in the logs, and what can be found when something goes wrong.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The risk of change: not knowing whether it got worse</a><a href="#s1"><i>02</i>Regression testing: run a fixed question set every time</a><a href="#s2"><i>03</i>Hands-on: regression testing and call records</a><a href="#s3"><i>04</i>Observability: making problems traceable</a><a href="#s4"><i>05</i>Pitfalls and limits of regression testing</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
-<button class="mark-btn" data-mark="L4-19" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L4-19" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -419,7 +419,7 @@ print(f"失败示例: id={fails[0]['id']} 耗时 {fails[0]['t']:.2f}s（可追�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

@@ -326,17 +326,17 @@ step 4000  loss 0.0000  acc 1.00</code></div><div class="code-note">Verified loc
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>训练循环只有三拍：前向算损失、反向算梯度、沿负梯度挪一步，循环到损失够低为止。</li><li>两层网络的梯度全是链式法则：输出层是误差乘隐藏值，隐藏层再多过一道激活函数的导数。</li><li>反向传播一趟让全部参数的梯度同时到齐，这是它相对数值差分的根本优势；弯与起点两个选型留给下一课。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: learning rate</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83/">Term: training</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nature.com/articles/323533a0" rel="noopener">Rumelhart, Hinton &amp; Williams: Learning representations by back-propagating errors (the landmark backpropagation paper, Nature 1986)</a><small>Nature · 论文</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: Deep Feed-Forward Networks (the textbook treatment of backpropagation and multilayer networks)</a><small>Goodfellow、Bengio、Courville（免费在线稿） · 教科书级共识</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy 项目 · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nature.com/articles/323533a0" rel="noopener">Rumelhart, Hinton &amp; Williams: Learning representations by back-propagating errors (the landmark backpropagation paper, Nature 1986)</a><small>Nature · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: Deep Feed-Forward Networks (the textbook treatment of backpropagation and multilayer networks)</a><small>Goodfellow、Bengio、Courville（免费在线稿） · 教科书级共识</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy 项目 · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/neural-networks-i/"><span>← 上一课</span><b>神经网络 I：神经元、层与前向传播</b></a>
-<a class="next" href="/en/course/activations-and-initialization/"><span>下一课 →</span><b>激活与初始化：弯的形状与起点的大小</b></a>
+<a href="/en/course/neural-networks-i/"><span>← Previous lesson</span><b>神经网络 I：神经元、层与前向传播</b></a>
+<a class="next" href="/en/course/activations-and-initialization/"><span>Next lesson →</span><b>激活与初始化：弯的形状与起点的大小</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Recite the training loop's three beats: forward for the loss, backward for gradients, step along the negative gradient.</li><li>Derive by hand the output-layer and hidden-layer gradients of a two-layer network with the chain rule.</li><li>Run one backpropagation pass on the previous lesson's random network in numpy and report several gradient values.</li><li>Explain why one backward pass yields every parameter's gradient, and where it saves work compared with numerical differentiation.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/" rel="noopener">Backpropagation</a><small>The algorithm that uses the chain rule to compute, layer by layer, how much responsibility each parameter bears for the current error; this lesson derives it by hand, runs it for real, and wires it into a complete training loop.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Gradient descent</a><small>The engine that repeatedly steps along the negative gradient; the gradients computed by backpropagation are the steering wheel handed to it, and the pair together form the training loop.</small></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Loss function</a><small>A ruler measuring how much the network currently errs; this lesson uses mean squared error — the squared average of outputs against targets, smaller meaning closer to the goal.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83/" rel="noopener">Training</a><small>The process of repeatedly adjusting weights with data to drive the loss down; the three-beat loop of forward, backward, and update is its minimal skeleton.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The baffled network, back on the table</a><a href="#s1"><i>02</i>Deriving the two-layer network's gradients by hand</a><a href="#s2"><i>03</i>Running one backpropagation pass for real</a><a href="#s3"><i>04</i>Writing a training loop from scratch</a><a href="#s4"><i>05</i>Why backpropagation saves: a relay delivery of responsibility</a><a href="#s5"><i>06</i>Closing: three questions and the next lesson</a></div>
-<button class="mark-btn" data-mark="L3-09" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L3-09" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -440,7 +440,7 @@ step 4000  loss 0.0000  acc 1.00</code></div><div class="code-note">Verified loc
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

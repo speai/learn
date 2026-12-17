@@ -343,17 +343,17 @@ for s in steps:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>文生图提示词三段式：主体（画什么）、风格（怎么画）、约束（别画什么）——三段齐全出图才稳。</li><li>图像编辑三类：改风格、改背景、改局部——改完要重抽验证（扩散模型每次去噪都带随机性）。</li><li>合规三条：不冒充真人真牌（深度伪造/商标风险）、不误导发布、署名许可证（CC BY 要署名）。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%96%87%E7%94%9F%E5%9B%BE/">Term: Text-to-image generation</a></li><li><a href="https://learn.specul.com/en/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/">Term: Diffusion model</a></li><li><a href="https://learn.specul.com/en/term/%E6%B7%B1%E5%BA%A6%E4%BC%AA%E9%80%A0/">Term: Deepfake</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/">Term: Multimodal</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2112.10752" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models</a><small>arXiv:2112.10752 · 论文</small></li><li><a href="https://platform.openai.com/docs/guides/images" rel="noopener">OpenAI image generation guide</a><small>OpenAI · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2112.10752" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models</a><small>arXiv:2112.10752 · Paper</small></li><li><a href="https://platform.openai.com/docs/guides/images" rel="noopener">OpenAI image generation guide</a><small>OpenAI · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/education-scenarios/"><span>← 上一课</span><b>教育场景：备课、出题与个性化辅导</b></a>
-<a class="next" href="/en/course/audio-video/"><span>下一课 →</span><b>音视频：配音、字幕与短视频</b></a>
+<a href="/en/course/education-scenarios/"><span>← Previous lesson</span><b>教育场景：备课、出题与个性化辅导</b></a>
+<a class="next" href="/en/course/audio-video/"><span>Next lesson →</span><b>音视频：配音、字幕与短视频</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Use AI to produce images: three-part prompts (subject/style/constraint), draw many pick one — AI image generation has randomness; getting it right in one shot is unrealistic.</li><li>Edit images: changing style/background/local parts is feasible — but re-draw and verify after editing; do not trust one edit to be perfect.</li><li>Understand compliance boundaries: no impersonation of real people or brands, credit and licenses, no misleading publication — the red lines of image generation must be clear.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%96%87%E7%94%9F%E5%9B%BE/" rel="noopener">Text-to-image generation</a><small>Typing turns into images: the diffusion model denoises step by step from noise — prompts decide where the picture lands.</small></li><li><a href="https://learn.specul.com/en/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/" rel="noopener">Diffusion model</a><small>The mainstream method of image generation: multi-step denoising from random noise — understanding it explains why image generation has randomness.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B7%B1%E5%BA%A6%E4%BC%AA%E9%80%A0/" rel="noopener">Deepfake</a><small>Using generative models to create convincing fake real-person content — the red line of image editing: do not impersonate others.</small></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/" rel="noopener">Multimodal</a><small>Can see images, read documents, listen to audio, and generate images — the technical foundation of image editing and generation.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Making images without drawing skills</a><a href="#s1"><i>02</i>Text-to-image: three-part prompts</a><a href="#s2"><i>03</i>Hands-on: prompt and topic matching</a><a href="#s3"><i>04</i>Image editing: three types and re-draw verification</a><a href="#s4"><i>05</i>Compliance boundaries: three red lines</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
-<button class="mark-btn" data-mark="A5" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="A5" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -457,7 +457,7 @@ for s in steps:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

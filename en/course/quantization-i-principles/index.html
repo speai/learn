@@ -296,17 +296,17 @@ int8 省 50% | int4 省 75%</code></div></div>
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>量化的本质是位数换体积：fp16 → int8 省 50%，int8 → int4 再省 50%，代价是精度损失。</li><li>误差随位数下降加速：int8 约百分之一二，int4 跳到百分之十几，int4 以下爆炸——int4 是常见底线。</li><li>量化不是免费：反量化有额外计算、校准数据重要、任务相关；选型要按任务测，不能只看体积。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96%E6%96%B9%E6%B3%95/">Term: Quantization methods</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96%E6%84%9F%E7%9F%A5%E8%AE%AD%E7%BB%83/">Term: Quantization-aware training</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2210.17323" rel="noopener">GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers</a><small>arXiv:2210.17323 · 论文</small></li><li><a href="https://arxiv.org/abs/2306.00978" rel="noopener">AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration</a><small>arXiv:2306.00978 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2210.17323" rel="noopener">GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers</a><small>arXiv:2210.17323 · Paper</small></li><li><a href="https://arxiv.org/abs/2306.00978" rel="noopener">AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration</a><small>arXiv:2306.00978 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/kv-cache-and-long-context/"><span>← 上一课</span><b>KV Cache 与长上下文：长对话为何吃内存</b></a>
-<a class="next" href="/en/course/inference-engines/"><span>下一课 →</span><b>推理引擎：llama.cpp / vLLM / Ollama 怎么选</b></a>
+<a href="/en/course/kv-cache-and-long-context/"><span>← Previous lesson</span><b>KV Cache 与长上下文：长对话为何吃内存</b></a>
+<a class="next" href="/en/course/inference-engines/"><span>Next lesson →</span><b>推理引擎：llama.cpp / vLLM / Ollama 怎么选</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the essence of quantization: represent each weight with fewer bits, saving VRAM and speeding up, at the cost of quality.</li><li>Compute the volume ledger of quantization: fp16 → int8 saves 50%, int8 → int4 saves another 50%.</li><li>Explain the trade-off 'lower bits save more but lose more quality', and why int4 is a common floor.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/" rel="noopener">Quantization</a><small>Compressing model weights from high precision to low precision, saving VRAM and speeding up, at the cost of quality.</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96%E6%96%B9%E6%B3%95/" rel="noopener">Quantization methods</a><small>Different quantization strategies: symmetric/asymmetric, per-layer/per-group, calibration methods, etc.</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96%E6%84%9F%E7%9F%A5%E8%AE%AD%E7%BB%83/" rel="noopener">Quantization-aware training</a><small>Simulating quantization error during training so the model learns to work under low precision.</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">KV Cache</a><small>Cache the already-computed attention intermediate results, computing only the increment for the new token.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>One model, three sizes</a><a href="#s1"><i>02</i>What quantization does: bits for volume</a><a href="#s2"><i>03</i>Hands-on: the volume-and-error trade-off</a><a href="#s3"><i>04</i>Why int4 is a common floor</a><a href="#s4"><i>05</i>Pitfalls and limits of quantization</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
-<button class="mark-btn" data-mark="L4-11" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L4-11" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -410,7 +410,7 @@ int8 省 50% | int4 省 75%</code></div></div>
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

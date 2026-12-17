@@ -313,17 +313,17 @@ SSM：A 对角时 h_t = A^t h_0 + sum(A^i B x_(t-i))，可展开成卷积并行�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>SSM 原理：h_t = A h_(t-1) + B x_t 递归状态；A 对角时可展开成卷积并行——避开注意力平方增长。</li><li>Mamba = 选择性 SSM：参数随输入变化；推理不需 KV 缓存，长上下文显存常数是最大卖点。</li><li>混合架构：注意力层（全局检索）+ SSM 层（局部递归）组合——各取所长，不是谁取代谁。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/">Term: Autoregressive generation</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/">Term: Long Context</a></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV Cache</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2312.00752" rel="noopener">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a><small>arXiv:2312.00752 · 论文</small></li><li><a href="https://arxiv.org/abs/2403.19887" rel="noopener">Jamba: A Hybrid Transformer-Mamba Language Model</a><small>arXiv:2403.19887 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2312.00752" rel="noopener">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a><small>arXiv:2312.00752 · Paper</small></li><li><a href="https://arxiv.org/abs/2403.19887" rel="noopener">Jamba: A Hybrid Transformer-Mamba Language Model</a><small>arXiv:2403.19887 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/multimodal-access/"><span>← 上一课</span><b>多模态接入：视觉编码器怎么接进语言模型</b></a>
-<a class="next" href="/en/course/long-context-architectures/"><span>下一课 →</span><b>长上下文架构：稀疏、分层与检索混合</b></a>
+<a href="/en/course/multimodal-access/"><span>← Previous lesson</span><b>多模态接入：视觉编码器怎么接进语言模型</b></a>
+<a class="next" href="/en/course/long-context-architectures/"><span>Next lesson →</span><b>长上下文架构：稀疏、分层与检索混合</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the principle of SSM: recursive state h_t = A h_{t-1} + B x_t; when A is diagonal it can be parallelized.</li><li>Explain the difference between RNN and SSM: RNN is serial and prone to forgetting; SSM can be parallelized and has stable states.</li><li>Explain the idea of hybrid architectures: Transformer attention + SSM recursion, taking the strengths of both.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90/" rel="noopener">Autoregressive generation</a><small>Generating token by token: each generated token is appended to the input for the next one.</small></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/" rel="noopener">Multi-Head Attention</a><small>Letting the model look at a sentence from several angles at once, instead of only one kind of relation.</small></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/" rel="noopener">Long Context</a><small>The technique that lets a model read hundreds of thousands of words at once, and why it is expensive.</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">KV Cache</a><small>Cache the already-computed attention intermediate results, computing only the increment for the new token.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The burden of Transformer: quadratic attention growth</a><a href="#s1"><i>02</i>SSM: recursive state + parallel training</a><a href="#s2"><i>03</i>Hands-on: RNN serial vs SSM parallel</a><a href="#s3"><i>04</i>Mamba: selective SSM</a><a href="#s4"><i>05</i>Hybrid architectures: attention + SSM taking the strengths of both</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
-<button class="mark-btn" data-mark="L5-08" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L5-08" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -427,7 +427,7 @@ SSM：A 对角时 h_t = A^t h_0 + sum(A^i B x_(t-i))，可展开成卷积并行�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

@@ -260,17 +260,17 @@
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>单次调用成本 = 输入 token × 输入单价 + 输出 token × 输出单价；成本是任务的属性，不是模型的属性。</li><li>省钱两条路：缓存省重复计算，批量拿实时性换折扣；机制不同、场景不同，可以叠加使用。</li><li>延迟两个口径：首字延迟管体验，总完成时间管任务；流式只改前者的感知，压总时间最有效的办法是让它少写。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%88%90%E6%9C%AC/">Term: Cost</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E4%BC%B0%E7%AE%97%E4%B8%80%E6%AC%A1%E4%B8%8A%E7%BA%BF%E7%9A%84%E5%AE%89%E5%85%A8%E6%88%90%E6%9C%AC/">Guide: Estimating the safety cost of a launch</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://openai.com/api/pricing/" rel="noopener">OpenAI API pricing (separate input/output rates, batch and caching notes)</a><small>OpenAI · 官方文档</small></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic Claude pricing</a><small>Anthropic · 官方文档</small></li><li><a href="https://learn.specul.com/en/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener">Site term: Cost per call</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://openai.com/api/pricing/" rel="noopener">OpenAI API pricing (separate input/output rates, batch and caching notes)</a><small>OpenAI · Official docs</small></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic Claude pricing</a><small>Anthropic · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener">Site term: Cost per call</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/structured-output/"><span>← 上一课</span><b>结构化输出：让程序读得懂模型的回答</b></a>
-<a class="next" href="/en/course/l1-judgment-selftest/"><span>下一课 →</span><b>结段自测：判断一个方案靠不靠谱</b></a>
+<a href="/en/course/structured-output/"><span>← Previous lesson</span><b>结构化输出：让程序读得懂模型的回答</b></a>
+<a class="next" href="/en/course/l1-judgment-selftest/"><span>Next lesson →</span><b>结段自测：判断一个方案靠不靠谱</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Compute a call's cost as input tokens × input price + output tokens × output price, and say which side usually dominates.</li><li>Explain what prompt caching and batch calls each save and when each fits; do not mix them up until the difference is clear.</li><li>Tell apart time-to-first-token from total completion time, and state which one streaming changes and which it does not.</li><li>List average input, average output, and daily call volume for an AI feature, and produce a first-pass budget.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/Token/" rel="noopener">Token</a><small>The smallest unit models process text in, and the unit billing counts by; “per million tokens” on a price list refers to this.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8D%95%E6%AC%A1%E8%B0%83%E7%94%A8%E6%88%90%E6%9C%AC/" rel="noopener">Cost per call</a><small>The real spend to finish one task = unit price × actual consumption; choosing a model by unit price alone often misleads.</small></li><li><a href="https://learn.specul.com/en/term/Prompt%20Cache/" rel="noopener">Prompt cache</a><small>Cache a repeatedly sent long prefix so the hit portion is billed at a discount; it saves repeated computation.</small></li><li><a href="https://learn.specul.com/en/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/" rel="noopener">Time to first token</a><small>The wait from sending a request to receiving the first character; it decides whether users feel anything is responding.</small></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E4%BC%B0%E7%AE%97%E4%B8%80%E6%AC%A1%E4%B8%8A%E7%BA%BF%E7%9A%84%E5%AE%89%E5%85%A8%E6%88%90%E6%9C%AC/" rel="noopener">Guide: Estimating the safety cost of a launch</a><small>Count the full launch cost: not just model calls, but human review and retry spend too.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Where the bill comes from: tokens are the currency</a><a href="#s1"><i>02</i>The unit-price trap: the bill is more than the price list</a><a href="#s2"><i>03</i>Two roads to saving: caching and batching</a><a href="#s3"><i>04</i>Latency intuition: when does “fast” actually mean fast</a><a href="#s4"><i>05</i>Do the math once: the per-call bill (hypothetical numbers)</a><a href="#s5"><i>06</i>Wrap-up and preview: take the judgment into the end-of-section test</a></div>
-<button class="mark-btn" data-mark="L1-11" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L1-11" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -374,7 +374,7 @@
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

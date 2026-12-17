@@ -353,17 +353,17 @@ for c in checks:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>读榜三问：测的是什么（任务匹配吗）、怎么测的（判分客观吗）、还新吗（饱和了吗）——任何一问不过，分数打折。</li><li>评测饱和：题目公开 → 针对性优化 → 分数涨 → 区分度消失；头部余量小的基准降级参考，盯新基准、信自建。</li><li>造榜四步：真实题目（30-100 题起步）、判分依据（三裁判）、分层设计（三档）、定期更新（防背题）——榜单入门、自建决策。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Evaluation limits</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%A5%B1%E5%92%8C/">Term: Benchmark saturation</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval set design</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2310.11812" rel="noopener">The Impact of Benchmark Saturation</a><small>arXiv · 论文</small></li><li><a href="https://crfm.stanford.edu/helm/" rel="noopener">HELM: Comprehensive Language Model Evaluation</a><small>Stanford CRFM · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2310.11812" rel="noopener">The Impact of Benchmark Saturation</a><small>arXiv · Paper</small></li><li><a href="https://crfm.stanford.edu/helm/" rel="noopener">HELM: Comprehensive Language Model Evaluation</a><small>Stanford CRFM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/lora-and-parameter-efficient-finetuning/"><span>← 上一课</span><b>LoRA 与参数高效微调：消费级卡也能微调</b></a>
-<a class="next" href="/en/course/tracking-the-frontier/"><span>下一课 →</span><b>追前沿：发布与 benchmark 更新</b></a>
+<a href="/en/course/lora-and-parameter-efficient-finetuning/"><span>← Previous lesson</span><b>LoRA 与参数高效微调：消费级卡也能微调</b></a>
+<a class="next" href="/en/course/tracking-the-frontier/"><span>Next lesson →</span><b>追前沿：发布与 benchmark 更新</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Read leaderboards: three questions (what is measured/how is it measured/is it still new) — leaderboard scores do not equal your actual effectiveness.</li><li>Know benchmark saturation: a benchmark pushed to near full marks loses discrimination — benchmarks with headroom below 7 points are downgraded to reference.</li><li>Build benchmark sets: four steps (real questions/grading criteria/layered design/regular updates) — leaderboards for introduction, self-built for decisions.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener">Benchmark</a><small>Comparing model strength horizontally with a unified question set — standardized evaluation sets like MMLU and HumanEval.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/" rel="noopener">Evaluation limits</a><small>Public evaluations hardly cover your specific tasks — leaderboard scores do not equal actual effectiveness.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%A5%B1%E5%92%8C/" rel="noopener">Benchmark saturation</a><small>Benchmarks pushed to near full marks and lose discrimination — why leaderboards need continuous updates.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/" rel="noopener">Eval set design</a><small>Turning feeling improved into repeatable question sets plus clear grading rules — the methodology of building sets.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Not being misled by leaderboards</a><a href="#s1"><i>02</i>Three questions for reading leaderboards</a><a href="#s2"><i>03</i>Hands-on: saturation curve and comparison</a><a href="#s3"><i>04</i>Benchmark saturation: discrimination vanishes</a><a href="#s4"><i>05</i>Four steps for building sets</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
-<button class="mark-btn" data-mark="C5" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="C5" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -467,7 +467,7 @@ for c in checks:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

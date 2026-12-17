@@ -301,17 +301,17 @@ final loss = 0.0038</code></div><div class="code-note">Verified locally with Pyt
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>线性模型的骨架是一次加权和加一条边界；逻辑回归用 sigmoid 把分数压成概率，再划出一条直线边界。</li><li>分类的尺子是交叉熵，量模型对真实答案有多意外；配上 sigmoid 后梯度化简成预测误差本身，下降循环直接复用。</li><li>线性模型的天花板是一条直线切不开数据；要突破，得叠非线性变换换神经网络上路，或者改用决策树这类会切方块的模型。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/">Term: supervised learning</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E6%90%AD%E4%B8%80%E6%9D%A1%E6%9C%80%E5%B0%8F%E8%AF%84%E6%B5%8B%E6%B5%81%E7%A8%8B/">Guide: how to build a minimal evaluation pipeline</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html" rel="noopener">scikit-learn official documentation: LogisticRegression (the standard logistic regression implementation)</a><small>scikit-learn · 官方文档</small></li><li><a href="https://hastie.su.domains/ElemStatLearn/" rel="noopener">An Introduction to Statistical Learning, Chapter 4: Linear methods for classification (the textbook treatment of logistic regression)</a><small>Hastie、Tibshirani 等（免费在线稿） · 教科书级共识</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy 项目 · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html" rel="noopener">scikit-learn official documentation: LogisticRegression (the standard logistic regression implementation)</a><small>scikit-learn · Official docs</small></li><li><a href="https://hastie.su.domains/ElemStatLearn/" rel="noopener">An Introduction to Statistical Learning, Chapter 4: Linear methods for classification (the textbook treatment of logistic regression)</a><small>Hastie、Tibshirani 等（免费在线稿） · 教科书级共识</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy 项目 · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/loss-and-optimization/"><span>← 上一课</span><b>损失与优化：同一个问题，换把尺子量</b></a>
-<a class="next" href="/en/course/trees-and-clustering/"><span>下一课 →</span><b>树与聚类：切问题的刀，找堆的眼</b></a>
+<a href="/en/course/loss-and-optimization/"><span>← Previous lesson</span><b>损失与优化：同一个问题，换把尺子量</b></a>
+<a class="next" href="/en/course/trees-and-clustering/"><span>Next lesson →</span><b>树与聚类：切问题的刀，找堆的眼</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>State the difference between regression and classification, and the role logistic regression plays within it.</li><li>Run the numpy logistic regression training and report the learned weights, bias, and accuracy.</li><li>Explain why classification uses cross-entropy as the loss and why its gradient formula is unusually simple.</li><li>State the ceiling of linear models: the boundary is always a straight line, and XOR-style problems require a different model family.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/" rel="noopener">Supervised learning</a><small>A learning setup where every training sample carries a 'reference answer'; in this lesson the two point clouds each carry class labels, and the model learns to separate them.</small></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Loss function</a><small>The 'altitude table' of the downhill terrain: it defines what counts as an error and what each error costs; this lesson swaps the previous ruler for cross-entropy, built for classification.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Gradient descent</a><small>The engine that repeatedly steps along the negative gradient; this lesson reuses the descent loop from the previous lesson unchanged — only the gradient formula becomes the 'prediction minus truth' error.</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/" rel="noopener">Cross-entropy</a><small>The ruler that measures 'how surprised the model is by the truth'; the standard loss for classification, whose account was already computed in the earlier information theory lesson.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>From drawing a line to drawing a boundary</a><a href="#s1"><i>02</i>Squeezing a score into a probability: the sigmoid</a><a href="#s2"><i>03</i>The ruler for classification, and an unexpectedly simple gradient</a><a href="#s3"><i>04</i>Hands-on: training logistic regression from scratch in numpy</a><a href="#s4"><i>05</i>The ceiling of linear models: patterns a single straight line cannot cut</a><a href="#s5"><i>06</i>Wrap-up: three questions and the road to the next lesson</a></div>
-<button class="mark-btn" data-mark="L3-05" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L3-05" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -415,7 +415,7 @@ final loss = 0.0038</code></div><div class="code-note">Verified locally with Pyt
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

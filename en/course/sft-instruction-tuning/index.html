@@ -384,17 +384,17 @@ print('数量虚高倍数: %.1f 倍' % (len(raw) / len(final)))</code></pre><div
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>SFT 用「指令 + 示范回答」的数据继续训练：目标函数没变，变的是数据形态与损失掩码。</li><li>损失只算回复部分，本课样本的回复占比 42%；提问长回答短的样本浪费训练。</li><li>质量大于数量：先去重、再门槛、再人工抽检；训练与推理模板必须一字不差。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%A2%84%E8%AE%AD%E7%BB%83/">Term: Pretraining</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">Term: Reinforcement learning</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">Training language models to follow instructions with human feedback (InstructGPT, Ouyang et al.)</a><small>arXiv · 论文</small></li><li><a href="https://arxiv.org/abs/2305.11206" rel="noopener">LIMA: Less Is More for Alignment (Zhou et al.)</a><small>arXiv · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">Training language models to follow instructions with human feedback (InstructGPT, Ouyang et al.)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2305.11206" rel="noopener">LIMA: Less Is More for Alignment (Zhou et al.)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/pretraining-engineering/"><span>← 上一课</span><b>预训练工程：分布式、混合精度与断点续训</b></a>
-<a class="next" href="/en/course/rlhf-and-dpo/"><span>下一课 →</span><b>RLHF 与 DPO：偏好对齐两代方法</b></a>
+<a href="/en/course/pretraining-engineering/"><span>← Previous lesson</span><b>预训练工程：分布式、混合精度与断点续训</b></a>
+<a class="next" href="/en/course/rlhf-and-dpo/"><span>Next lesson →</span><b>RLHF 与 DPO：偏好对齐两代方法</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain what SFT changes relative to pretraining: same objective, different data shape and loss mask.</li><li>Write a standard instruction and multi-turn sample and explain the loss mask.</li><li>Argue quality-over-quantity with dedup and quality-gate numbers.</li><li>Plan a first SFT dataset for your own scenario and avoid template-mismatch pitfalls.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/" rel="noopener">Fine-tuning</a><small>Continued training on top of existing weights, usually with less data and time; in most scenarios, try prompting and retrieval augmentation first.</small></li><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/" rel="noopener">SFT (supervised fine-tuning)</a><small>Supervised learning on 'instruction + expected answer' data over a pretrained model — the first step from base model to usable assistant.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/" rel="noopener">The three training stages</a><small>The route to a chat model: first learn to continue text on massive corpora, then learn to judge good from bad, then optimize by reinforcement learning; newer methods like DPO merge the last two stages.</small></li><li><a href="https://learn.specul.com/en/term/%E5%81%8F%E5%A5%BD%E5%AF%B9%E9%BD%90/" rel="noopener">Preference alignment</a><small>Training a model on human rankings of candidate answers so it leans toward helpful, harmless, honest responses.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>From 'can speak' to 'obeys'</a><a href="#s1"><i>02</i>One standard sample</a><a href="#s2"><i>03</i>The loss mask: gradients count only the response</a><a href="#s3"><i>04</i>Quality over quantity</a><a href="#s4"><i>05</i>Building the first version of a dataset</a><a href="#s5"><i>06</i>Wrap-up: obeying vs answering well</a></div>
-<button class="mark-btn" data-mark="L4-04" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L4-04" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -498,7 +498,7 @@ print('数量虚高倍数: %.1f 倍' % (len(raw) / len(final)))</code></pre><div
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

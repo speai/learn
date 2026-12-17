@@ -246,7 +246,7 @@ lesson_plan = f"""# {topic} 教案
 教学目标：理解二次函数图像开口方向、对称轴、顶点
 重点：a 的正负决定开口方向
 难点：顶点坐标公式推导
-课时：1 课时（45 分钟）
+课时：1 课时（45 min）
 环节：导入（5min）→ 讲解（15min）→ 练习（20min）→ 小结（5min）"""
 print(f"  课题：{topic}")
 print(f"  教案生成：{len(lesson_plan)} 字符")
@@ -338,17 +338,17 @@ for c in checks:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>备课：AI 生成教案框架（目标/重点/难点/环节）、老师按班情调整——框架与班情分工。</li><li>出题：AI 按知识点分层出题（基础/提高/挑战）、老师选题组卷——但题目答案老师必须逐题核对。</li><li>辅导：AI 按学生水平调整讲解深度——但防作弊设计（过程考核/口头答辩/原创题）老师要做。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/">Term: Prompt</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/">Term: Temperature</a></li><li><a href="https://learn.specul.com/en/term/%E6%80%9D%E7%BB%B4%E9%93%BE/">Term: Chain of thought</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.khanacademy.org/khan-labs" rel="noopener">Khanmigo (AI education assistant reference)</a><small>Khan Academy · 官方文档</small></li><li><a href="https://arxiv.org/abs/2306.17147" rel="noopener">Could an Artificial Intelligence Tutor Enhance Learning?</a><small>arXiv:2306.17147 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.khanacademy.org/khan-labs" rel="noopener">Khanmigo (AI education assistant reference)</a><small>Khan Academy · Official docs</small></li><li><a href="https://arxiv.org/abs/2306.17147" rel="noopener">Could an Artificial Intelligence Tutor Enhance Learning?</a><small>arXiv:2306.17147 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/research-and-reading/"><span>← 上一课</span><b>研究与阅读：摘要、综述与资料整理</b></a>
-<a class="next" href="/en/course/image-and-design/"><span>下一课 →</span><b>图像与设计：文生图与编辑</b></a>
+<a href="/en/course/research-and-reading/"><span>← Previous lesson</span><b>研究与阅读：摘要、综述与资料整理</b></a>
+<a class="next" href="/en/course/image-and-design/"><span>Next lesson →</span><b>图像与设计：文生图与编辑</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Use AI for lesson preparation: lesson plan framework AI generates, teachers adjust by class situation — division of framework and class situation.</li><li>Use AI for question generation: layered questions by knowledge point (basic/improvement/challenge), teachers select and compose papers — but teachers must verify question answers.</li><li>Use AI for tutoring: adjust explanation depth by student level — but anti-cheating design (students can use AI to copy answers) must be done by teachers.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/" rel="noopener">Prompt</a><small>The instruction given to AI — lesson preparation/question generation prompts determine output quality.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/" rel="noopener">Hallucination</a><small>The model fabricates content — in question generation, AI may fabricate wrong answers; teachers must verify.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Temperature</a><small>Controlling output randomness: lower for stable question generation (definite answers), higher for flexible tutoring.</small></li><li><a href="https://learn.specul.com/en/term/%E6%80%9D%E7%BB%B4%E9%93%BE/" rel="noopener">Chain of thought</a><small>Letting AI think before answering — before generating questions, let AI list solution steps, then give answers.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Where does the teacher time go</a><a href="#s1"><i>02</i>Lesson preparation: lesson plan framework generation</a><a href="#s2"><i>03</i>Hands-on: three-scenario demo</a><a href="#s3"><i>04</i>Question generation: layering and verification</a><a href="#s4"><i>05</i>Personalized tutoring and anti-cheating</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
-<button class="mark-btn" data-mark="A4" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="A4" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -452,7 +452,7 @@ for c in checks:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

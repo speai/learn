@@ -350,17 +350,17 @@ for c in checks:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>token 化统一语言：图像切块（14×14）变视觉 token、音频切帧变音频 token、视频抽帧变关键帧 token——一切模态进同一嵌入空间。</li><li>token 账：token 数随分辨率平方增长（224 图 256、1024 图 5329，约 21 倍）——按需选分辨率、关键区域放大省成本。</li><li>实战选型：看图问答 VLM、文档解析 VLM+OCR、语音交互管线串联、视频理解抽帧分析——按场景配方案，端到端不是唯一解。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/">Term: Multimodal</a></li><li><a href="https://learn.specul.com/en/term/%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">Term: Vision-language model</a></li><li><a href="https://learn.specul.com/en/term/Token/">Term: Token</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB/">Term: Speech recognition</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2010.11929" rel="noopener">An Image is Worth 16x16 Words</a><small>arXiv:2010.11929 · 论文</small></li><li><a href="https://arxiv.org/abs/2304.08485" rel="noopener">Visual Instruction Tuning</a><small>arXiv:2304.08485 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2010.11929" rel="noopener">An Image is Worth 16x16 Words</a><small>arXiv:2010.11929 · Paper</small></li><li><a href="https://arxiv.org/abs/2304.08485" rel="noopener">Visual Instruction Tuning</a><small>arXiv:2304.08485 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/tracking-the-frontier/"><span>← 上一课</span><b>追前沿：发布与 benchmark 更新</b></a>
-<a class="next" href="/en/course/reproducing-a-result-model-line/"><span>下一课 →</span><b>复现一个结果：看懂变成做到</b></a>
+<a href="/en/course/tracking-the-frontier/"><span>← Previous lesson</span><b>追前沿：发布与 benchmark 更新</b></a>
+<a class="next" href="/en/course/reproducing-a-result-model-line/"><span>Next lesson →</span><b>复现一个结果：看懂变成做到</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know modality access: images are patched into visual tokens, audio is framed into audio tokens — tokenization is the unified language of multimodal.</li><li>Calculate token accounts: token count grows with the square of resolution (a 1024 image is about 21 times a 224 image) — token costs of high-resolution images must be budgeted.</li><li>Choose in practice: image Q&amp;A uses VLM, document parsing VLM plus OCR, voice interaction pipeline chaining, video understanding frame sampling — choose solutions by scenario.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/" rel="noopener">Multimodal</a><small>Can see images, read documents, listen to audio, and generate images — models or systems of multiple modalities.</small></li><li><a href="https://learn.specul.com/en/term/%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" rel="noopener">Vision-language model</a><small>Understanding both images and text, able to answer questions about images — the main model of multimodal practice.</small></li><li><a href="https://learn.specul.com/en/term/Token/" rel="noopener">Token</a><small>The minimum unit models process: text is cut by characters/words, images by patches, audio by frames — tokenization is the unified language of multimodal.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB/" rel="noopener">Speech recognition</a><small>Turning speech into text (ASR) — the entrance of the voice-interaction pipeline.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>How images, text, and audio enter models</a><a href="#s1"><i>02</i>Four steps for images entering models</a><a href="#s2"><i>03</i>Hands-on: patching and token account</a><a href="#s3"><i>04</i>The token account: the cost key</a><a href="#s4"><i>05</i>Practical selection in four scenarios</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
-<button class="mark-btn" data-mark="C7" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="C7" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -464,7 +464,7 @@ for c in checks:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

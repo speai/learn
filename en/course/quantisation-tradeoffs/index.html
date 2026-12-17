@@ -262,15 +262,15 @@
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://models.specul.com/en/benchmark/">Benchmark section</a></li><li><a href="https://learn.specul.com/en/term/GGUF/">Term: GGUF</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/" rel="noopener">Internal term: quantisation</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/term/GGUF/" rel="noopener">Internal term: GGUF</a><small>学 AI · internal</small></li><li><a href="https://models.specul.com/en/benchmark/" rel="noopener">Models site benchmark section</a><small>Specul · internal</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/where-vram-goes/"><span>← 上一课</span><b>显存从哪里来</b></a>
-<a class="next" href="/en/course/minimal-local-chain/"><span>下一课 →</span><b>在自己机器上跑通最小链路</b></a>
+<a href="/en/course/where-vram-goes/"><span>← Previous lesson</span><b>显存从哪里来</b></a>
+<a class="next" href="/en/course/minimal-local-chain/"><span>Next lesson →</span><b>在自己机器上跑通最小链路</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>State what quantisation changes and what it does not.</li><li>Use official score × fidelity for a directional estimate.</li><li>Explain why this estimate is not a measurement.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/" rel="noopener">Quantisation</a><small>Converting parameters from higher to lower precision representations.</small></li><li><a href="https://learn.specul.com/en/term/GGUF/" rel="noopener">GGUF</a><small>A model file format common in local inference, available in different quantisation levels.</small></li><li><a href="https://learn.specul.com/en/term/bpw/" rel="noopener">Bits per weight</a><small>Bits used per weight; a measure of the quantisation level.</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96%E6%96%B9%E6%B3%95/" rel="noopener">Quantisation methods</a><small>Different strategies trade quality against size differently.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>What quantisation changes</a><a href="#s1"><i>02</i>Lower is not always better</a><a href="#s2"><i>03</i>The site's estimation formula</a><a href="#s3"><i>04</i>Why this is only directional</a><a href="#s4"><i>05</i>How to pick a level</a><a href="#s5"><i>06</i>One last look before running locally</a></div>
-<button class="mark-btn" data-mark="L18" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L18" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -374,7 +374,7 @@
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

@@ -350,17 +350,17 @@ for c in checks:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>固定题集：同一批题跑两个版本、分层看成绩（简单/中等/困难）——版本对比可量化，题集覆盖真实分布。</li><li>回归测试：改动后跑基线题集——阈值拦截（降超 2% 拦下）、分层查（某层大跌也查）、失败案例分析（为什么退步）。</li><li>判分三裁判：精确匹配（客观题）、包含匹配（要点题）、模型裁判（主观题 + 人抽检防偏见）——判分规则先定。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval set design</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline vs online evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark</a></li><li><a href="https://learn.specul.com/en/term/LLM-as-a-Judge%EF%BC%88%E6%A8%A1%E5%9E%8B%E8%AF%84%E5%AE%A1%EF%BC%89/">Term: LLM-as-a-Judge</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2306.05685" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><small>arXiv:2306.05685 · 论文</small></li><li><a href="https://platform.openai.com/docs/guides/evals" rel="noopener">OpenAI Evals guide</a><small>OpenAI · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2306.05685" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><small>arXiv:2306.05685 · Paper</small></li><li><a href="https://platform.openai.com/docs/guides/evals" rel="noopener">OpenAI Evals guide</a><small>OpenAI · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/workflow-orchestration-and-observability/"><span>← 上一课</span><b>工作流编排与可观测性：demo 到可交付</b></a>
-<a class="next" href="/en/course/guardrails-permissions-and-degradation/"><span>下一课 →</span><b>护栏、权限与失败降级：出错时不炸</b></a>
+<a href="/en/course/workflow-orchestration-and-observability/"><span>← Previous lesson</span><b>工作流编排与可观测性：demo 到可交付</b></a>
+<a class="next" href="/en/course/guardrails-permissions-and-degradation/"><span>Next lesson →</span><b>护栏、权限与失败降级：出错时不炸</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Use fixed question sets: run the same set on two versions, view layered scores (easy/medium/hard) — version comparison is quantifiable.</li><li>Do regression testing: run the baseline question set after changes, block release when pass rate drops beyond the threshold — run the fixed set every time.</li><li>Know grading and process: three referees (exact/containment/model) chosen by question type, five evaluation steps (source/grading/mapping/fixed/tracing).</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/" rel="noopener">Eval set design</a><small>Turning feeling improved into a repeatable question set plus clear grading rules — four elements written clearly.</small></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/" rel="noopener">Offline vs online evaluation</a><small>Offline runs fixed question sets, online watches real traffic — know what each can prove.</small></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener">Benchmark</a><small>A test set with fixed questions and grading standards — the ruler for version comparison.</small></li><li><a href="https://learn.specul.com/en/term/LLM-as-a-Judge%EF%BC%88%E6%A8%A1%E5%9E%8B%E8%AF%84%E5%AE%A1%EF%BC%89/" rel="noopener">LLM-as-a-Judge</a><small>Using another model as a judge to score — a common grading solution for subjective questions; judge bias must be prevented.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Making effectiveness measurable</a><a href="#s1"><i>02</i>Fixed question sets: layered comparison</a><a href="#s2"><i>03</i>Hands-on: comparison and regressionverdict</a><a href="#s3"><i>04</i>Regression testing: the release gatekeeper</a><a href="#s4"><i>05</i>Grading referees: three chosen by question type</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
-<button class="mark-btn" data-mark="B7" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="B7" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -464,7 +464,7 @@ for c in checks:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

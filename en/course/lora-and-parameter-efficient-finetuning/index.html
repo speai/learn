@@ -360,17 +360,17 @@ for c in checks:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>LoRA 原理：W' = W + B·A——原权重冻结、只训低秩补丁（r=8 时补丁参数 0.39%），训练完合并导出推理零开销。</li><li>参数账与秩选择：全量 100% 参数 vs LoRA 0.39%（省 99.6%）；r=8-16 常见起点、按任务难度加倍，attention 层优先注入。</li><li>QLoRA：4-bit 量化冻住原权重（7B 权重 3.5GB）+ 补丁补偿量化误差——单张 24GB 消费级卡可训 7B 模型。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/LoRA/">Term: LoRA</a></li><li><a href="https://learn.specul.com/en/term/QLoRA/">Term: QLoRA</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%82%E6%95%B0/">Term: Parameters</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2106.09685" rel="noopener">LoRA: Low-Rank Adaptation of Large Language Models</a><small>arXiv:2106.09685 · 论文</small></li><li><a href="https://arxiv.org/abs/2305.14314" rel="noopener">QLoRA: Efficient Finetuning of Quantized LLMs</a><small>arXiv:2305.14314 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2106.09685" rel="noopener">LoRA: Low-Rank Adaptation of Large Language Models</a><small>arXiv:2106.09685 · Paper</small></li><li><a href="https://arxiv.org/abs/2305.14314" rel="noopener">QLoRA: Efficient Finetuning of Quantized LLMs</a><small>arXiv:2305.14314 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/distillation-and-small-models/"><span>← 上一课</span><b>蒸馏与小模型：能力下沉</b></a>
-<a class="next" href="/en/course/reading-and-building-benchmarks/"><span>下一课 →</span><b>评测基准怎么读怎么造：不被榜单带偏</b></a>
+<a href="/en/course/distillation-and-small-models/"><span>← Previous lesson</span><b>蒸馏与小模型：能力下沉</b></a>
+<a class="next" href="/en/course/reading-and-building-benchmarks/"><span>Next lesson →</span><b>评测基准怎么读怎么造：不被榜单带偏</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know the LoRA principle: freeze original weights W, train only low-rank patches B·A (with r=2 patch parameters far fewer than original) — new weight W' = W + B·A.</li><li>Calculate parameter accounts: full fine-tuning trains 100% parameters versus LoRA r=8 at 0.39% — saving 99.6%, consumer cards can train 7B models.</li><li>Know practical points: rank r=8 to start, attention layers prioritized for injection, learning rate larger than full fine-tuning, merge and export after training, multi-patches share the base.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/LoRA/" rel="noopener">LoRA</a><small>The money-saving fine-tuning method: freezing original weights and injecting trainable low-rank factorized patch matrices into each layer.</small></li><li><a href="https://learn.specul.com/en/term/QLoRA/" rel="noopener">QLoRA</a><small>Compressing the model to 4-bit before fine-tuning — one consumer graphics card can train; the quantization plus LoRA combination.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%82%E6%95%B0/" rel="noopener">Parameters</a><small>Learnable weights in the model: LoRA trains only patch parameters (below 1% of original weights), saving memory and compute.</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/" rel="noopener">Quantization</a><small>Compressing weights from high to low precision to save memory: QLoRA uses 4-bit to freeze original weights before training patches.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Fine-tuning on consumer cards</a><a href="#s1"><i>02</i>The LoRA principle: low-rank patches</a><a href="#s2"><i>03</i>Hands-on: patch structure and parameter accounts</a><a href="#s3"><i>04</i>Rank r and injection position</a><a href="#s4"><i>05</i>QLoRA: quantization plus LoRA</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
-<button class="mark-btn" data-mark="C4" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="C4" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -474,7 +474,7 @@ for c in checks:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

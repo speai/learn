@@ -262,15 +262,15 @@
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/AI%20%E4%BA%A7%E5%93%81%20vs%20AI%20%E6%A8%A1%E5%9E%8B/">Guide: AI product vs AI model</a></li><li><a href="https://learn.specul.com/en/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/">Guide: capability boundary</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/AI%20%E4%BA%A7%E5%93%81%20vs%20AI%20%E6%A8%A1%E5%9E%8B/" rel="noopener">Internal term: AI product vs AI model</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener">Internal term: capability boundary</a><small>学 AI · internal</small></li><li><a href="https://docs.anthropic.com/" rel="noopener">Anthropic documentation</a><small>Anthropic · official</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/tokens/"><span>← 上一课</span><b>一句话怎么被切成 Token</b></a>
-<a class="next" href="/en/course/clear-prompts/"><span>下一课 →</span><b>提示词怎么把话说清楚</b></a>
+<a href="/en/course/tokens/"><span>← Previous lesson</span><b>一句话怎么被切成 Token</b></a>
+<a class="next" href="/en/course/clear-prompts/"><span>Next lesson →</span><b>提示词怎么把话说清楚</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Say in one sentence each what a model and a product are.</li><li>Name one ability supplied by the product layer rather than the model itself.</li><li>Name one thing the model plainly cannot do under given conditions.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/AI%20%E4%BA%A7%E5%93%81%20vs%20AI%20%E6%A8%A1%E5%9E%8B/" rel="noopener">AI product vs AI model</a><small>The product is the whole service you use; the model is the part that generates content.</small></li><li><a href="https://learn.specul.com/en/term/%E5%A4%A7%E6%A8%A1%E5%9E%8B%20-%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" rel="noopener">Large language model</a><small>A very large Transformer-based model that generates content as a sequence of tokens.</small></li><li><a href="https://learn.specul.com/en/term/%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C/" rel="noopener">Capability boundary</a><small>What the model truly cannot do or guarantee with the given sources, tools and conditions.</small></li><li><a href="https://learn.specul.com/en/term/%E7%94%9F%E6%88%90%E5%BC%8F%20AI/" rel="noopener">Generative AI</a><small>Output is newly produced content, not a choice from a fixed label set.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>You open a product, not a model</a><a href="#s1"><i>02</i>The model layer: weights plus one inference</a><a href="#s2"><i>03</i>The product layer: wrapping a model into something usable</a><a href="#s3"><i>04</i>Capability boundary: what it cannot do under the conditions</a><a href="#s4"><i>05</i>The same model can behave differently in different products</a><a href="#s5"><i>06</i>Ask which layer you are looking at</a></div>
-<button class="mark-btn" data-mark="L02" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L02" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -374,7 +374,7 @@
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

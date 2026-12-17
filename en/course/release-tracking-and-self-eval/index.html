@@ -326,17 +326,17 @@ print("  4. 决策要留退路——替换前先保留旧模型，能回滚")</c
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>48 小时流程：0-6 小时信息收集、6-24 小时快速试用、24-48 小时自建评测、48 小时后决策。</li><li>自建评测：固定评测集 + 分层对比（对应 L4-18），自己跑分才是裁判——总分掩盖改进分布。</li><li>决策矩阵：替换 / 分流 / 观察 / 不换——决策要留退路，替换是有退路的升级。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Evaluation set design</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline and online evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Limitations of model evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark testing</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/evals" rel="noopener">OpenAI evals guide</a><small>OpenAI · 官方文档</small></li><li><a href="https://arxiv.org/abs/2306.05685" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><small>arXiv:2306.05685 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/evals" rel="noopener">OpenAI evals guide</a><small>OpenAI · Official docs</small></li><li><a href="https://arxiv.org/abs/2306.05685" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><small>arXiv:2306.05685 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/building-information-sources/"><span>← 上一课</span><b>建立信息源：订阅体系与注意力预算</b></a>
-<a class="next" href="/en/course/graduation-project/"><span>下一课 →</span><b>毕业设计：端到端训一个小模型</b></a>
+<a href="/en/course/building-information-sources/"><span>← Previous lesson</span><b>建立信息源：订阅体系与注意力预算</b></a>
+<a class="next" href="/en/course/graduation-project/"><span>Next lesson →</span><b>毕业设计：端到端训一个小模型</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Walk through the 48-hour process: 0-6 hours information gathering, 6-24 hours quick trial, 24-48 hours self-built evaluation, decision after 48 hours.</li><li>Use self-built evaluation: fixed evaluation set + stratified comparison (corresponding to L4-18); running scores yourself is the judge.</li><li>Make decisions: replace if comprehensively better, split by task if strong in one, observe if unstable, do not replace if problematic — leave a way back.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/" rel="noopener">Evaluation set design</a><small>The organization and scoring rules of evaluation questions — the core of self-built evaluation: fixed question set, stratified comparison.</small></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/" rel="noopener">Offline and online evaluation</a><small>Offline compares versions, online watches experience — new model evaluation first does offline self-built evaluation, then small-traffic online trials.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/" rel="noopener">Limitations of model evaluation</a><small>Evaluation scores do not equal actual capability — first-release evaluation scores should be discounted even more.</small></li><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/" rel="noopener">Benchmark testing</a><small>A standardized question set and scoring rules — the reference frame for new model evaluation.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why a 48-hour evaluation</a><a href="#s1"><i>02</i>The four stages of the 48-hour process</a><a href="#s2"><i>03</i>Hands-on: walking through the evaluation process</a><a href="#s3"><i>04</i>The decision matrix</a><a href="#s4"><i>05</i>Pitfall avoidance: the traps of first-release evaluation</a><a href="#s5"><i>06</i>Wrap-up: three questions and next step</a></div>
-<button class="mark-btn" data-mark="L5-19" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L5-19" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -440,7 +440,7 @@ print("  4. 决策要留退路——替换前先保留旧模型，能回滚")</c
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

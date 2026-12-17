@@ -299,17 +299,17 @@ token 3: 专家分数 top-2 = 专家 [5, 0]（分数 7.67, 0.90）
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>MoE 结构：专家子网络 + 门控路由，每 token 激活 top-k 专家——总参数大、激活参数小。</li><li>参数账：总参数 = 专家数 × 大小，激活 = top-k × 大小；激活占比 10-30%，计算省。</li><li>工程难点：路由不均（负载均衡损失）、分布式通信（专家并行）、训练不稳（软路由）。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/MoE%20-%20%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6/">Term: Mixture of Experts</a></li><li><a href="https://learn.specul.com/en/term/%E8%B7%AF%E7%94%B1/">Term: Routing</a></li><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/">Term: Fine-tuning</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2401.04088" rel="noopener">Mixtral of Experts</a><small>arXiv:2401.04088 · 论文</small></li><li><a href="https://arxiv.org/abs/2405.04434" rel="noopener">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a><small>arXiv:2405.04434 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2401.04088" rel="noopener">Mixtral of Experts</a><small>arXiv:2401.04088 · Paper</small></li><li><a href="https://arxiv.org/abs/2405.04434" rel="noopener">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a><small>arXiv:2405.04434 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/normalization-and-residual/"><span>← 上一课</span><b>归一化与残差：Pre-LN / RMSNorm / 深层稳定性</b></a>
-<a class="next" href="/en/course/vocabulary-and-embedding-design/"><span>下一课 →</span><b>词表与嵌入设计：多语言词表与嵌入共享</b></a>
+<a href="/en/course/normalization-and-residual/"><span>← Previous lesson</span><b>归一化与残差：Pre-LN / RMSNorm / 深层稳定性</b></a>
+<a class="next" href="/en/course/vocabulary-and-embedding-design/"><span>Next lesson →</span><b>词表与嵌入设计：多语言词表与嵌入共享</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the structure of MoE: expert sub-networks + gating routing, each token activates top-k experts.</li><li>Compute the MoE parameter ledger: total parameters large, activated parameters small — what is the activation ratio.</li><li>Explain the trade-off of MoE: many parameters but saved computation; unbalanced routing and load balancing are engineering difficulties.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/MoE%20-%20%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6/" rel="noopener">Mixture of Experts (MoE)</a><small>A model structure: each layer holds many experts, and each word uses only a few of them.</small></li><li><a href="https://learn.specul.com/en/term/%E8%B7%AF%E7%94%B1/" rel="noopener">Routing</a><small>Simple questions go to cheap fast models; hard questions go to strong models.</small></li><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/" rel="noopener">Fine-tuning</a><small>Continued training on top of existing weights, usually with less data and time.</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/" rel="noopener">Quantization</a><small>Compressing model weights from high precision to low precision, saving VRAM and speeding up, at the cost of quality.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The motivation of MoE: big and economical</a><a href="#s1"><i>02</i>Structure: experts + gating routing</a><a href="#s2"><i>03</i>Hands-on: routing and the parameter ledger</a><a href="#s3"><i>04</i>Engineering difficulties of MoE</a><a href="#s4"><i>05</i>Trade-off between MoE and dense models</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
-<button class="mark-btn" data-mark="L5-05" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L5-05" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -413,7 +413,7 @@ token 3: 专家分数 top-2 = 专家 [5, 0]（分数 7.67, 0.90）
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

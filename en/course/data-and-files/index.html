@@ -296,17 +296,17 @@ Next: your first API call</code></div>
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>数据文件的处理骨架三步：读进来、循环加工、写出去，换容器只是换读写代码。</li><li>文本最通用，CSV 管平面表格，JSON 管层级结构；三者本质都是文本，差别在格式规则。</li><li>清洗三板斧——剥空白、去空行、去重——是语料进入模型或检索系统前的第一道工序。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E7%94%A8%20AI%20%E6%B8%85%E6%B4%97%E6%95%B0%E6%8D%AE/">Guide: How to clean data with AI</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E5%88%86%E5%9D%97/">Term: Chunking</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://docs.python.org/zh-cn/3/library/csv.html" rel="noopener">Python standard library: the csv module</a><small>Python Software Foundation · 官方文档</small></li><li><a href="https://docs.python.org/zh-cn/3/tutorial/inputoutput.html" rel="noopener">The Python Tutorial: Input and Output</a><small>Python Software Foundation · 官方文档</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/" rel="noopener">Site term: Training corpus</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://docs.python.org/zh-cn/3/library/csv.html" rel="noopener">Python standard library: the csv module</a><small>Python Software Foundation · Official docs</small></li><li><a href="https://docs.python.org/zh-cn/3/tutorial/inputoutput.html" rel="noopener">The Python Tutorial: Input and Output</a><small>Python Software Foundation · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/" rel="noopener">Site term: Training corpus</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/python-crash-course/"><span>← 上一课</span><b>Python 速成：够你用 AI 的最少编程</b></a>
-<a class="next" href="/en/course/call-your-first-api/"><span>下一课 →</span><b>调 API：让你的脚本第一次开口问模型</b></a>
+<a href="/en/course/python-crash-course/"><span>← Previous lesson</span><b>Python 速成：够你用 AI 的最少编程</b></a>
+<a class="next" href="/en/course/call-your-first-api/"><span>Next lesson →</span><b>调 API：让你的脚本第一次开口问模型</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Read and write text files with open and with, and know why encoding must be explicit.</li><li>Use the csv library to read table data in row by row and write it back out.</li><li>Write a loop that cleans a mini corpus: strip whitespace, drop blank lines, remove duplicates.</li><li>Choose the right container — text, CSV, or JSON — for different data.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/" rel="noopener">Training corpus</a><small>The collection of texts used to train or fine-tune a model — what the model “reads.”</small></li><li><a href="https://learn.specul.com/en/term/Token/" rel="noopener">Token</a><small>The smallest unit a model cuts text into; corpus length is often counted in tokens.</small></li><li><a href="https://learn.specul.com/en/term/%E5%88%86%E5%9D%97/" rel="noopener">Chunking</a><small>Cutting long documents into smaller pieces before processing or retrieval — a common corpus-prep move.</small></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/" rel="noopener">Structured output</a><small>Making the model return results in a fixed format (like JSON) so programs can consume them directly.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Data lives in files</a><a href="#s1"><i>02</i>Text files: three moves to read and write</a><a href="#s2"><i>03</i>CSV: the common language of table data</a><a href="#s3"><i>04</i>Cleaning a real corpus: three standard moves</a><a href="#s4"><i>05</i>Wrap-up: choosing containers, and next lesson we call an API</a></div>
-<button class="mark-btn" data-mark="L2-02" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L2-02" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -410,7 +410,7 @@ Next: your first API call</code></div>
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

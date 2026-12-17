@@ -262,15 +262,15 @@
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/AI%20Agent%20%E4%B8%8E%E8%81%8A%E5%A4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E5%8C%BA%E5%88%AB/">Term: agent vs chatbot</a></li><li><a href="https://learn.specul.com/en/term/Workflow%20%E8%BF%98%E6%98%AF%20Agent/">Term: workflow or agent</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%99%BA%E8%83%BD%E4%BD%93%20-%20Agent/" rel="noopener">Internal term: agent</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/term/AI%20Agent%20%E4%B8%8E%E8%81%8A%E5%A4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="noopener">Internal term: agent vs chatbot</a><small>学 AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E6%9D%83%E9%99%90/" rel="noopener">Internal term: permissions</a><small>学 AI · internal</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/context-overflow/"><span>← 上一课</span><b>上下文窗口装不下时发生什么</b></a>
-<a class="next" href="/en/course/mcp-and-tools/"><span>下一课 →</span><b>MCP 与工具接入</b></a>
+<a href="/en/course/context-overflow/"><span>← Previous lesson</span><b>上下文窗口装不下时发生什么</b></a>
+<a class="next" href="/en/course/mcp-and-tools/"><span>Next lesson →</span><b>MCP 与工具接入</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>State the core difference between an agent and a chatbot.</li><li>Decide whether a task calls for chat or an agent.</li><li>Point to two new risks an agent introduces.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%99%BA%E8%83%BD%E4%BD%93%20-%20Agent/" rel="noopener">Agent</a><small>A system that plans steps, calls tools and keeps acting based on results.</small></li><li><a href="https://learn.specul.com/en/term/AI%20Agent%20%E4%B8%8E%E8%81%8A%E5%A4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="noopener">Agent vs chatbot</a><small>Autonomous action and side effects draw the line.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/" rel="noopener">Tool use</a><small>The model requests an external function in an agreed format and receives its result.</small></li><li><a href="https://learn.specul.com/en/term/%E6%9D%83%E9%99%90/" rel="noopener">Permissions</a><small>What an agent may read, change or do on your behalf.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>One answers, the other acts</a><a href="#s1"><i>02</i>One agent loop</a><a href="#s2"><i>03</i>When chat is the right choice</a><a href="#s3"><i>04</i>When an agent is worth it</a><a href="#s4"><i>05</i>Two new risks</a><a href="#s5"><i>06</i>From tools to protocols</a></div>
-<button class="mark-btn" data-mark="L10" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L10" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -374,7 +374,7 @@
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

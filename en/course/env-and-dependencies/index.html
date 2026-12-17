@@ -288,17 +288,17 @@ Next: the notebook workflow</code></div>
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>系统 Python 是公共厨房，混装会依赖打架；虚拟环境给每个项目一间独立隔离的小厨房。</li><li>pip 把包装进当前激活的环境，pip freeze 打印出带版本号的配料表。</li><li>requirements.txt 锁死版本，谁捡到都能用一条 pip install -r 重建环境——这就是可复现。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/">Term: Continuous integration</a></li><li><a href="https://learn.specul.com/en/guide/%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%80%8E%E4%B9%88%E7%89%88%E6%9C%AC%E5%8C%96/">Guide: How to version prompts</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://docs.python.org/zh-cn/3/library/venv.html" rel="noopener">Python docs: venv — Creation of virtual environments</a><small>Python Software Foundation · 官方文档</small></li><li><a href="https://pip.pypa.io/en/stable/" rel="noopener">pip documentation</a><small>the pip project · 官方文档</small></li><li><a href="https://learn.specul.com/en/term/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" rel="noopener">Site term: Version control</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://docs.python.org/zh-cn/3/library/venv.html" rel="noopener">Python docs: venv — Creation of virtual environments</a><small>Python Software Foundation · Official docs</small></li><li><a href="https://pip.pypa.io/en/stable/" rel="noopener">pip documentation</a><small>the pip project · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" rel="noopener">Site term: Version control</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/json-and-config/"><span>← 上一课</span><b>JSON 与配置：把参数从代码里搬出来</b></a>
-<a class="next" href="/en/course/notebook-workflow/"><span>下一课 →</span><b>Notebook 工作流：边写边跑的实验室笔记</b></a>
+<a href="/en/course/json-and-config/"><span>← Previous lesson</span><b>JSON 与配置：把参数从代码里搬出来</b></a>
+<a class="next" href="/en/course/notebook-workflow/"><span>Next lesson →</span><b>Notebook 工作流：边写边跑的实验室笔记</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain why installing every library into the system Python causes trouble, and what exactly a virtual environment isolates.</li><li>Create and activate a virtual environment with venv, and install third-party libraries into it with pip.</li><li>Pin dependency versions in requirements.txt and rebuild an identical environment from scratch.</li><li>Judge whether a 'works on my machine' script is truly reproducible.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://docs.python.org/zh-cn/3/library/venv.html" rel="noopener">Virtual environment</a><small>An independent Python directory owned by one project: packages installed inside belong only to that project and never touch the system or other projects.</small></li><li><a href="https://pip.pypa.io/" rel="noopener">pip</a><small>Python's official package manager: it installs, upgrades, and removes third-party libraries from the PyPI repository.</small></li><li><a href="https://learn.specul.com/en/term/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" rel="noopener">Version control</a><small>A mechanism that records every change so you can roll back at any time; pinning dependency versions into a list is exactly the same idea.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why 'works on my machine' does not count</a><a href="#s1"><i>02</i>Virtual environments: building the project's own kitchen</a><a href="#s2"><i>03</i>pip: installing packages and pinning versions</a><a href="#s3"><i>04</i>Hands-on: rebuilding a reproducible environment from scratch</a><a href="#s4"><i>05</i>Wrap-up: anyone can run your scripts; next stop, notebooks</a></div>
-<button class="mark-btn" data-mark="L2-05" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L2-05" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -402,7 +402,7 @@ Next: the notebook workflow</code></div>
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

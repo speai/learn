@@ -295,17 +295,17 @@ sample2 = 小头木头上小木木子猫睡猫垫在子小在子头上垫垫睡�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>随机变量是取值不确定的量；概率分布记录它所有结果与各自概率，概率总和为 1。</li><li>三个常见分布：均匀平得像骰子、伯努利只有两点像硬币、正态钟形像测量误差；固定随机种子，随机可复现。</li><li>语料数出经验分布，加权采样能生成只有表面统计的「文本」；模型的分布随上下文动态变化，这是本质差别。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/">Term: Logits and probability distributions</a></li><li><a href="https://learn.specul.com/en/guide/%E5%AE%83%E9%80%90%E5%AD%97%E8%AF%BB%E6%87%82%E4%BD%A0%E7%9A%84%E6%96%87%E5%AD%97/">Guide: It reads your text character by character</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 6: probability distributions</a><small>Deisenroth, Faisal &amp; Ong（剑桥大学出版社，开放获取） · 教科书级共识</small></li><li><a href="https://numpy.org/doc/stable/reference/random/generator.html" rel="noopener">NumPy official documentation: random Generator (reproducible random sampling)</a><small>NumPy 项目 · 官方文档</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%87%E6%A0%B7%20-%20%E9%87%87%E6%A0%B7%E5%8F%82%E6%95%B0/" rel="noopener">Site term: Sampling (sampling parameters)</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 6: probability distributions</a><small>Deisenroth, Faisal &amp; Ong（剑桥大学出版社，开放获取） · 教科书级共识</small></li><li><a href="https://numpy.org/doc/stable/reference/random/generator.html" rel="noopener">NumPy official documentation: random Generator (reproducible random sampling)</a><small>NumPy 项目 · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%87%E6%A0%B7%20-%20%E9%87%87%E6%A0%B7%E5%8F%82%E6%95%B0/" rel="noopener">Site term: Sampling (sampling parameters)</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/chain-rule/"><span>← 上一课</span><b>微积分 II：链式法则——手推两层网络的梯度</b></a>
-<a class="next" href="/en/course/softmax-and-temperature/"><span>下一课 →</span><b>概率 II：softmax 与温度——从分数到采样</b></a>
+<a href="/en/course/chain-rule/"><span>← Previous lesson</span><b>微积分 II：链式法则——手推两层网络的梯度</b></a>
+<a class="next" href="/en/course/softmax-and-temperature/"><span>Next lesson →</span><b>概率 II：softmax 与温度——从分数到采样</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>State in one sentence what a random variable and a probability distribution are, each with an example.</li><li>Tell apart the shapes and uses of the uniform, Bernoulli, and normal distributions.</li><li>Count a toy corpus into an empirical distribution and sample text from it.</li><li>Explain why two samples from the same distribution give different results.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/" rel="noopener">Logits and probability distributions</a><small>The raw scores a model outputs are called logits; normalized, they become the probability distribution of the next token — this lesson's handwritten table is a miniature of it.</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%87%E6%A0%B7%20-%20%E9%87%87%E6%A0%B7%E5%8F%82%E6%95%B0/" rel="noopener">Sampling (sampling parameters)</a><small>The act of drawing one outcome from a distribution by probability; products often package it as a set of sampling parameters like temperature and top-p, and this lesson's rng.choice is its smallest sample.</small></li><li><a href="https://learn.specul.com/en/term/Token/" rel="noopener">Token</a><small>The basic unit models use to cut text; generation samples one token at a time, and this lesson's character-level sampling is a simplified drill of it.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Random variables: quantities whose value is uncertain</a><a href="#s1"><i>02</i>Three common distributions: the die, the coin, and the bell curve</a><a href="#s2"><i>03</i>The empirical distribution: counting a corpus into a probability table</a><a href="#s3"><i>04</i>Hands-on: sampling text out of a distribution</a><a href="#s4"><i>05</i>From character sampling to model generation</a><a href="#s5"><i>06</i>Wrap-up: three self-check questions and a softmax preview</a></div>
-<button class="mark-btn" data-mark="L2-13" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L2-13" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -409,7 +409,7 @@ sample2 = 小头木头上小木木子猫睡猫垫在子小在子头上垫垫睡�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

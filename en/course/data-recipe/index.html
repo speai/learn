@@ -342,17 +342,17 @@ print(f"  策略: 合成扩规模 + 真实保质量，跑偏数据要过滤或�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>数据混合：通用保基础、领域提专业，10-30% 起步，评测找平衡——数据是配出来的。</li><li>合成数据：省标注钱、扩规模，但防合成到真实迁移与跑偏——过滤、降权、抽检。</li><li>数据飞轮：上线回流真实数据、扩充训练集、再迭代——可观测性是入口，数据越用越多。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%90%88%E6%88%90%E6%95%B0%E6%8D%AE/">Term: Synthetic data</a></li><li><a href="https://learn.specul.com/en/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/">Term: Batch size and epochs</a></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2306.11644" rel="noopener">Textbooks Are All You Need</a><small>arXiv:2306.11644 · 论文</small></li><li><a href="https://arxiv.org/abs/2305.16264" rel="noopener">Scaling Data-Constrained Language Models</a><small>arXiv:2305.16264 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2306.11644" rel="noopener">Textbooks Are All You Need</a><small>arXiv:2306.11644 · Paper</small></li><li><a href="https://arxiv.org/abs/2305.16264" rel="noopener">Scaling Data-Constrained Language Models</a><small>arXiv:2305.16264 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/knowledge-distillation/"><span>← 上一课</span><b>蒸馏：大模型能力怎么下沉到小模型</b></a>
-<a class="next" href="/en/course/alignment-recipe/"><span>下一课 →</span><b>对齐配方：SFT 与 RL 的配比与遗忘</b></a>
+<a href="/en/course/knowledge-distillation/"><span>← Previous lesson</span><b>蒸馏：大模型能力怎么下沉到小模型</b></a>
+<a class="next" href="/en/course/alignment-recipe/"><span>Next lesson →</span><b>对齐配方：SFT 与 RL 的配比与遗忘</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain data mixing: general corpora keep basic capability, domain corpora boost professional capability, and the proportion is tuned by task.</li><li>Explain synthetic data: using large models to create training data saves annotation money, but guards against the silent shift of synthetic-to-real and drifting data.</li><li>Explain the data flywheel: real data backflow after launch, expanding the training set, and re-iterating the model — the more data is used, the more there is; the more the model is used, the stronger it gets.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%90%88%E6%88%90%E6%95%B0%E6%8D%AE/" rel="noopener">Synthetic data</a><small>Data created by programs or models to feed training: saves annotation money, but has its own flaws.</small></li><li><a href="https://learn.specul.com/en/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/" rel="noopener">Batch size and epochs</a><small>How many samples per step, how many times over the whole dataset — the data recipe must fit the training configuration.</small></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Loss function</a><small>A function measuring the gap between model output and expectation — data quality directly affects the loss curve.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener">Observability</a><small>Record the call chain, input and output, token consumption, and latency so problems can be traced; the flywheel relies on it to backflow data.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Data is allocated, not collected</a><a href="#s1"><i>02</i>Data mixing: the general-domain proportion</a><a href="#s2"><i>03</i>Hands-on: mixing proportions and synthetic scale</a><a href="#s3"><i>04</i>Synthetic data: the cost of saving money</a><a href="#s4"><i>05</i>Data flywheel: launch is not the end</a><a href="#s5"><i>06</i>Wrap-up: three questions and next step</a></div>
-<button class="mark-btn" data-mark="L5-14" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L5-14" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -456,7 +456,7 @@ print(f"  策略: 合成扩规模 + 真实保质量，跑偏数据要过滤或�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

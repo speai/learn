@@ -341,17 +341,17 @@ player nearest: practice(0.47), match(0.33), win(0.29)</code></div><div class="c
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>给词发唯一编号表达不了词义远近；嵌入给每个词发一组稠密坐标，让意思相近变成距离相近。</li><li>分布假说主张观其伴知其义：数共现、把账本用奇异值分解压成坐标，就能算出两维的词分布图。</li><li>嵌入层是大模型门口的查表部件；静态向量一词一码，上下文相关的表示按句子现场算坐标。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E6%8C%91%20embedding%20%E6%A8%A1%E5%9E%8B/">Guide: how to pick an embedding model</a></li><li><a href="https://learn.specul.com/en/term/%E6%BD%9C%E7%A9%BA%E9%97%B4/">Term: latent space</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1301.3781" rel="noopener">Mikolov et al.: Efficient Estimation of Word Representations in Vector Space (the original word-vector paper, arXiv:1301.3781)</a><small>arXiv · 论文</small></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener">Site term: vector embedding</a><small>Specul Learn · 站点词条</small></li><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html" rel="noopener">NumPy official documentation: linalg.svd (singular value decomposition)</a><small>NumPy 项目 · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1301.3781" rel="noopener">Mikolov et al.: Efficient Estimation of Word Representations in Vector Space (the original word-vector paper, arXiv:1301.3781)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener">Site term: vector embedding</a><small>Specul Learn · 站点词条</small></li><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html" rel="noopener">NumPy official documentation: linalg.svd (singular value decomposition)</a><small>NumPy 项目 · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/trees-and-clustering/"><span>← 上一课</span><b>树与聚类：切问题的刀，找堆的眼</b></a>
-<a class="next" href="/en/course/neural-networks-i/"><span>下一课 →</span><b>神经网络 I：神经元、层与前向传播</b></a>
+<a href="/en/course/trees-and-clustering/"><span>← Previous lesson</span><b>树与聚类：切问题的刀，找堆的眼</b></a>
+<a class="next" href="/en/course/neural-networks-i/"><span>Next lesson →</span><b>神经网络 I：神经元、层与前向传播</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain why the 'one unique number per word' representation cannot express closeness of meaning.</li><li>Restate the distributional hypothesis: by whom a word keeps company, you can roughly guess what it means.</li><li>Run the toy-corpus co-occurrence and dimension-reduction code, and report several words' coordinates and nearest neighbors.</li><li>State the difference between static word vectors and context-dependent representations, paving the way for large models.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/" rel="noopener">Vector embedding</a><small>A string of numerical coordinates for a word, object, or image, turning 'similar meaning' into 'short distance'; the two-dimensional coordinates computed in this lesson are a miniature version of it.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B5%8C%E5%85%A5%E5%B1%82/" rel="noopener">Embedding layer</a><small>The component inside a neural network that looks up a token in a table and turns it into a vector; it is the first step a large language model takes on text — a passage comes in and first becomes a string of vectors.</small></li><li><a href="https://learn.specul.com/en/term/Token/" rel="noopener">Token</a><small>The basic unit a model sees when reading text: a character, a word fragment, or a whole word; embeddings hand out coordinates token by token.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Words in a machine's eyes: numbers, not meaning</a><a href="#s1"><i>02</i>The distributional hypothesis: know meaning by company</a><a href="#s2"><i>03</i>Hands-on step one: counting co-occurrence</a><a href="#s3"><i>04</i>Hands-on step two: compressing the ledger into coordinates</a><a href="#s4"><i>05</i>From toy to large model: the embedding layer and its limits</a><a href="#s5"><i>06</i>Wrap-up: three questions and the road to the next lesson</a></div>
-<button class="mark-btn" data-mark="L3-07" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L3-07" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -455,7 +455,7 @@ player nearest: practice(0.47), match(0.33), win(0.29)</code></div><div class="c
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

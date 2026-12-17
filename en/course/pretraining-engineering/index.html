@@ -358,17 +358,17 @@ print('两条轨迹的 w 相差: %.6f' % abs(wr2 - wr))</code></pre><div class="
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>数据并行分数据、平均梯度，样本数相等时与单卡整批严格等价，代价是每步的梯度同步。</li><li>fp16 有两个坑：大数溢出、小步长消失，主权重加损失缩放是标准解法。</li><li>检查点要存完整训练状态——权重、动量、步数、调度位置——断电才能原地接着干。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/">Term: The three training stages</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1909.08053" rel="noopener">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (Shoeybi et al., 2019)</a><small>arXiv · 论文</small></li><li><a href="https://arxiv.org/abs/1710.03740" rel="noopener">Mixed Precision Training (Micikevicius et al., 2017: origin of master weights and loss scaling)</a><small>arXiv · 论文</small></li><li><a href="https://github.com/NVIDIA/Megatron-LM" rel="noopener">NVIDIA Megatron-LM open-source repository</a><small>NVIDIA · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1909.08053" rel="noopener">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (Shoeybi et al., 2019)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/1710.03740" rel="noopener">Mixed Precision Training (Micikevicius et al., 2017: origin of master weights and loss scaling)</a><small>arXiv · Paper</small></li><li><a href="https://github.com/NVIDIA/Megatron-LM" rel="noopener">NVIDIA Megatron-LM open-source repository</a><small>NVIDIA · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/tokenizer-design/"><span>← 上一课</span><b>Tokenizer 设计：BPE 动手实现</b></a>
-<a class="next" href="/en/course/sft-instruction-tuning/"><span>下一课 →</span><b>SFT：指令微调</b></a>
+<a href="/en/course/tokenizer-design/"><span>← Previous lesson</span><b>Tokenizer 设计：BPE 动手实现</b></a>
+<a class="next" href="/en/course/sft-instruction-tuning/"><span>Next lesson →</span><b>SFT：指令微调</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain why data parallelism is equivalent to splitting data and averaging gradients.</li><li>Identify the two big mixed-precision pitfalls — overflow and vanishing small steps — and explain the master-weight idea.</li><li>Verify checkpoint resume by hand and explain why optimizer state must be saved with the weights.</li><li>Draft a minimal checklist for debugging interrupted runs and abnormal losses.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E7%AE%97%E5%8A%9B/" rel="noopener">Compute</a><small>The hardest resource barrier: training needs plenty of GPUs and time; inference is cheaper but burns compute continuously.</small></li><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/" rel="noopener">Learning rate</a><small>The step size of each parameter update: too big and it oscillates or diverges, too small and learning crawls — the most-tuned hyperparameter.</small></li><li><a href="https://learn.specul.com/en/term/%E6%98%BE%E5%AD%98/" rel="noopener">VRAM</a><small>The memory on the GPU: weights, optimizer state, and activations all live there — often the first hard constraint.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>One card cannot fit it; one machine cannot finish it</a><a href="#s1"><i>02</i>Data parallelism: split the data, average the gradients</a><a href="#s2"><i>03</i>Mixed precision: the two pitfalls of fp16</a><a href="#s3"><i>04</i>Checkpoint resume: why weights alone are not enough</a><a href="#s4"><i>05</i>Putting it together: a day in the life of a training job</a><a href="#s5"><i>06</i>Wrap-up: three questions and what's next</a></div>
-<button class="mark-btn" data-mark="L4-03" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L4-03" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -472,7 +472,7 @@ print('两条轨迹的 w 相差: %.6f' % abs(wr2 - wr))</code></pre><div class="
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

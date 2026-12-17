@@ -306,17 +306,17 @@ print(f"差值: {abs(dot_a - dot_b):.6f}（相对距离一致 → 点积一致�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>注意力不知道顺序——位置编码补上先后；「猫追狗」与「狗追猫」靠它区分。</li><li>RoPE 按位置旋转向量，点积只依赖相对距离——兼得简单与自然，还能外推。</li><li>外推难因训练只见过短位置；救法：调大 theta、NTK 缩放、YaRN 修正。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/">Term: Positional Encoding</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/">Term: Attention</a></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/">Term: Long Context</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2104.09864" rel="noopener">RoFormer: Enhanced Transformer with Rotary Position Embedding</a><small>arXiv:2104.09864 · 论文</small></li><li><a href="https://arxiv.org/abs/2309.00071" rel="noopener">YaRN: Efficient Context Window Extension of Large Language Models</a><small>arXiv:2309.00071 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2104.09864" rel="noopener">RoFormer: Enhanced Transformer with Rotary Position Embedding</a><small>arXiv:2104.09864 · Paper</small></li><li><a href="https://arxiv.org/abs/2309.00071" rel="noopener">YaRN: Efficient Context Window Extension of Large Language Models</a><small>arXiv:2309.00071 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/attention-variants/"><span>← 上一课</span><b>注意力变体：GQA / MQA / MLA / 滑动窗口，各自换什么</b></a>
-<a class="next" href="/en/course/normalization-and-residual/"><span>下一课 →</span><b>归一化与残差：Pre-LN / RMSNorm / 深层稳定性</b></a>
+<a href="/en/course/attention-variants/"><span>← Previous lesson</span><b>注意力变体：GQA / MQA / MLA / 滑动窗口，各自换什么</b></a>
+<a class="next" href="/en/course/normalization-and-residual/"><span>Next lesson →</span><b>归一化与残差：Pre-LN / RMSNorm / 深层稳定性</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the principle of RoPE: rotate the vector by position, and the dot product depends only on relative distance.</li><li>Explain the evolution of positional encoding: absolute position → relative position → RoPE rotational encoding.</li><li>Explain why length extrapolation is hard and how rope_theta affects extrapolation.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/" rel="noopener">Positional Encoding</a><small>Letting the model know the order of each word in the sentence.</small></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/" rel="noopener">Multi-Head Attention</a><small>Letting the model look at a sentence from several angles at once, instead of only one kind of relation.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="noopener">Attention</a><small>Letting the model, when processing a word, automatically look at the most relevant other words in the sentence.</small></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/" rel="noopener">Long Context</a><small>The technique that lets a model read hundreds of thousands of words at once, and why it is expensive.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why positional encoding is needed</a><a href="#s1"><i>02</i>Evolution: absolute position → relative position → RoPE</a><a href="#s2"><i>03</i>Hands-on: RoPE rotation and extrapolation</a><a href="#s3"><i>04</i>Why length extrapolation is hard</a><a href="#s4"><i>05</i>rope_theta and extrapolation techniques</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
-<button class="mark-btn" data-mark="L5-03" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L5-03" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -420,7 +420,7 @@ print(f"差值: {abs(dot_a - dot_b):.6f}（相对距离一致 → 点积一致�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

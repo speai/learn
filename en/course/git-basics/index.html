@@ -312,17 +312,17 @@ Next: reading errors and debugging</code></div>
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>仓库是带历史账本的文件夹：init、add、commit 三个动作写下随时可回退的存档点。</li><li>status 告诉你哪些文件动了，diff 告诉你每一行怎么动——提交前先看 diff，也是审查 AI 改动的安全前提。</li><li>分支是做实验的平行宇宙；推上 GitHub 给仓库上云端备份，.venv 要写进 .gitignore。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/">Term: Continuous integration</a></li><li><a href="https://learn.specul.com/en/guide/%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%80%8E%E4%B9%88%E7%89%88%E6%9C%AC%E5%8C%96/">Guide: How to version prompts</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://git-scm.com/book/zh/v2" rel="noopener">Pro Git (Chinese online book)</a><small>Scott Chacon, Ben Straub · 教科书级共识</small></li><li><a href="https://git-scm.com/doc" rel="noopener">Git official documentation</a><small>Git project · 官方文档</small></li><li><a href="https://learn.specul.com/en/term/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" rel="noopener">Site term: Version control</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://git-scm.com/book/zh/v2" rel="noopener">Pro Git (Chinese online book)</a><small>Scott Chacon, Ben Straub · 教科书级共识</small></li><li><a href="https://git-scm.com/doc" rel="noopener">Git official documentation</a><small>Git project · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" rel="noopener">Site term: Version control</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/notebook-workflow/"><span>← 上一课</span><b>Notebook 工作流：边写边跑的实验室笔记</b></a>
-<a class="next" href="/en/course/errors-and-debugging/"><span>下一课 →</span><b>读报错与调试：红字不是怪物，是路标</b></a>
+<a href="/en/course/notebook-workflow/"><span>← Previous lesson</span><b>Notebook 工作流：边写边跑的实验室笔记</b></a>
+<a class="next" href="/en/course/errors-and-debugging/"><span>Next lesson →</span><b>读报错与调试：红字不是怪物，是路标</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the respective roles of Git and GitHub, and what a repository is.</li><li>Complete a save with init, add, and commit, and view history with log.</li><li>Use status and diff to see which files changed and how each line changed.</li><li>Run isolated experiments on a branch and push the repository to GitHub.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/" rel="noopener">Version control</a><small>A mechanism that records every change so you can roll back; AI makes mistakes and can delete the wrong files — version control is what makes it safe to let it act.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B7%AE%E5%BC%82%E5%AF%B9%E6%AF%94/" rel="noopener">Diff</a><small>Comparing changes line by line before and after — the basic way to review AI output: see exactly what it changed.</small></li><li><a href="https://github.com" rel="noopener">GitHub</a><small>A cloud platform for hosting Git repositories: push local commits up for backup, sharing, and collaboration.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why your code needs a time machine</a><a href="#s1"><i>02</i>Repository and commits: the three saving moves</a><a href="#s2"><i>03</i>Reading the diff: seeing exactly what changed</a><a href="#s3"><i>04</i>Branches: experiments in parallel universes</a><a href="#s4"><i>05</i>Hands-on: publishing your practice to GitHub</a><a href="#s5"><i>06</i>Wrap-up: the time machine is installed; next, read your errors</a></div>
-<button class="mark-btn" data-mark="L2-07" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L2-07" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -426,7 +426,7 @@ Next: reading errors and debugging</code></div>
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

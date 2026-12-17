@@ -264,17 +264,17 @@ Next: structured output</code></div>
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>护栏是产品在模型外面加的检查层，可以站在输入侧、输出侧或工具调用之间，位置决定它能拦什么。</li><li>检查手段有关键词、分类器打分、另一个模型判断三种，交付的是类别加严重级别，阈值和动作由人配置。</li><li>评审护栏只问四件事：拦在哪侧、按什么标准、漏报误报怎么记、被误拦的用户走哪条路回来。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E5%8A%A0%E4%BA%86%E6%8A%A4%E6%A0%8F%E5%B0%B1%E5%AE%89%E5%85%A8%E4%BA%86/">Guide: Are guardrails enough to be safe?</a></li><li><a href="https://learn.specul.com/en/term/%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5/">Term: Prompt injection</a></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/">Term: Structured output</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview" rel="noopener">Azure AI Content Safety overview (risk categories, Prompt Shields, blocklists, review workflow)</a><small>Microsoft Learn · 官方文档</small></li><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F%E4%B8%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4/" rel="noopener">Site term: Guardrails and content filtering</a><small>Specul Learn · 站点词条</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview" rel="noopener">Azure AI Content Safety overview (risk categories, Prompt Shields, blocklists, review workflow)</a><small>Microsoft Learn · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F%E4%B8%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4/" rel="noopener">Site term: Guardrails and content filtering</a><small>Specul Learn · 站点词条</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/workflows-and-failures/"><span>← 上一课</span><b>工作流编排与失败处理</b></a>
-<a class="next" href="/en/course/structured-output/"><span>下一课 →</span><b>结构化输出：让程序读得懂模型的回答</b></a>
+<a href="/en/course/workflows-and-failures/"><span>← Previous lesson</span><b>工作流编排与失败处理</b></a>
+<a class="next" href="/en/course/structured-output/"><span>Next lesson →</span><b>结构化输出：让程序读得懂模型的回答</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Name the three places guardrails can sit: input side, output side, and between tool calls.</li><li>Tell apart three checking methods: keywords and blocklists, classifier scores, and judgment by another model.</li><li>Given “we added guardrails,” press for at least three informative answers.</li><li>Know the costs: guardrails miss things, cause false positives, and thresholds and appeal paths must be set before launch.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F/" rel="noopener">Guardrails</a><small>A layer of checking rules on the input and output sides — keywords, permissions, or even another model's judgment.</small></li><li><a href="https://learn.specul.com/en/term/%E6%8A%A4%E6%A0%8F%E4%B8%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4/" rel="noopener">Guardrails and content filtering</a><small>Says what is caught, at what threshold, and what is missed; the output is a category plus a severity level, not a boolean.</small></li><li><a href="https://learn.specul.com/en/term/%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5/" rel="noopener">Prompt injection</a><small>Hiding malicious instructions inside content the model reads, so it carries out the attacker's intent.</small></li><li><a href="https://learn.specul.com/en/term/%E7%B3%BB%E7%BB%9F%E6%8F%90%E7%A4%BA/" rel="noopener">System prompt</a><small>The preset opening instructions a product gives the model — the first product-layer defense, but not a checking mechanism.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>“We added guardrails” says nothing by itself</a><a href="#s1"><i>02</i>Where the check sits: input, output, and between tool calls</a><a href="#s2"><i>03</i>Three checking methods: keywords, scores, and another model</a><a href="#s3"><i>04</i>Anti-injection guardrails are now products too</a><a href="#s4"><i>05</i>The costs of guardrails: misses, false alarms, and an exit path</a><a href="#s5"><i>06</i>Wrap-up: take four questions with you; next up, structured output</a></div>
-<button class="mark-btn" data-mark="L1-09" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L1-09" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -378,7 +378,7 @@ Next: structured output</code></div>
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

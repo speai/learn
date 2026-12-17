@@ -295,17 +295,17 @@ input [1, 1] target 0 output 0.598 hidden [0.68, 0.4, 0.77, 0.28]</code></div><d
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>神经元就是一次加权求和、一个偏置、一道激活函数；激活函数提供弯，没有弯叠多少层都白搭。</li><li>前向传播是信号从输入到输出逐层相乘：每层一次矩阵乘法、一道弯，只有计算没有学习。</li><li>权重是网络的全部知识：随机初始化几乎无能为力，训练就是拿数据找对权重——下一课用反向传播把它拆开。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/">Term: backpropagation</a></li><li><a href="https://learn.specul.com/en/guide/%E5%8F%82%E6%95%B0%E8%B6%8A%E5%A4%9A%E5%B0%B1%E8%B6%8A%E8%81%AA%E6%98%8E/">Guide: more parameters means smarter</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: Deep Feed-Forward Networks (the textbook treatment of multilayer networks and forward propagation)</a><small>Goodfellow、Bengio、Courville（免费在线稿） · 教科书级共识</small></li><li><a href="https://www.nature.com/articles/323533a0" rel="noopener">Rumelhart, Hinton &amp; Williams: Learning representations by back-propagating errors (the landmark backpropagation paper, Nature 1986)</a><small>Nature · 论文</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy 项目 · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: Deep Feed-Forward Networks (the textbook treatment of multilayer networks and forward propagation)</a><small>Goodfellow、Bengio、Courville（免费在线稿） · 教科书级共识</small></li><li><a href="https://www.nature.com/articles/323533a0" rel="noopener">Rumelhart, Hinton &amp; Williams: Learning representations by back-propagating errors (the landmark backpropagation paper, Nature 1986)</a><small>Nature · Paper</small></li><li><a href="https://numpy.org/doc/" rel="noopener">NumPy official documentation: array operations and linear algebra</a><small>NumPy 项目 · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/word-embeddings/"><span>← 上一课</span><b>词向量与嵌入：给词装上坐标</b></a>
-<a class="next" href="/en/course/backpropagation/"><span>下一课 →</span><b>神经网络 II：反向传播</b></a>
+<a href="/en/course/word-embeddings/"><span>← Previous lesson</span><b>词向量与嵌入：给词装上坐标</b></a>
+<a class="next" href="/en/course/backpropagation/"><span>Next lesson →</span><b>神经网络 II：反向传播</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Describe a single neuron's structure: weighted sum, bias, and activation function.</li><li>Explain how a hand-set XOR weight bundle pieces two simple bends into the right answer.</li><li>Build a two-layer network in numpy, run one forward pass, and report hidden values and outputs for four inputs.</li><li>Explain why a randomly initialized network is nearly powerless, and why 'training means finding weights.'</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/" rel="noopener">Neural network</a><small>A model that composes simple 'neurons' layer by layer: each neuron does one weighted sum plus a bend, and together they piece together boundaries that can turn; this lesson's 2-4-1 little network is the minimal sample.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" rel="noopener">Deep learning</a><small>The name for neural networks with many stacked layers: 'deep' refers to the layer count; each layer refashions the previous layer's representation into a more useful shape, understanding one layer at a time.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/" rel="noopener">Backpropagation</a><small>The algorithm that uses the chain rule to compute, layer by layer, 'how much each weight is responsible for the current error'; this lesson only uses its conclusion — the next lesson derives it by hand and writes the full training loop.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Gradient descent</a><small>The engine that repeatedly steps along the negative gradient; network training reuses this same engine — backpropagation only computes each step's gradient and hands it over.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>The XOR trap, laid out once more</a><a href="#s1"><i>02</i>The neuron: a weighted sum plus one bend</a><a href="#s2"><i>03</i>Hands-on: building a two-layer network in numpy and running a forward pass</a><a href="#s3"><i>04</i>Weights are knowledge: training means finding them</a><a href="#s4"><i>05</i>From shallow to deep: what 'deep' means</a><a href="#s5"><i>06</i>Wrap-up: three questions and the road to the next lesson</a></div>
-<button class="mark-btn" data-mark="L3-08" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L3-08" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -409,7 +409,7 @@ input [1, 1] target 0 output 0.598 hidden [0.68, 0.4, 0.77, 0.28]</code></div><d
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

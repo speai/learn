@@ -326,17 +326,17 @@ for q, note in checks:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>五段结构读法：背景/问题/方法/结果/结论，每段一句话，30 秒拆骨架。</li><li>贡献与证据分开看：主张可以新但错、证据可以弱但真——混着看容易踩坑。</li><li>证据质量四项检查：样本量够吗、基线公平吗、可复现吗、数字口径对吗。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Evaluation set design</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Limitations of model evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.microsoft.com/en-us/research/uploads/prod/2017/02/how-to-read-a-tech-paper.pdf" rel="noopener">How to Read a Paper</a><small>Microsoft Research · 教科书级共识</small></li><li><a href="https://info.arxiv.org/help/" rel="noopener">arXiv user guide</a><small>arXiv · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.microsoft.com/en-us/research/uploads/prod/2017/02/how-to-read-a-tech-paper.pdf" rel="noopener">How to Read a Paper</a><small>Microsoft Research · 教科书级共识</small></li><li><a href="https://info.arxiv.org/help/" rel="noopener">arXiv user guide</a><small>arXiv · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/reproducing-a-result/"><span>← 上一课</span><b>复现一个结果：从论文到代码到数字对上</b></a>
-<a class="next" href="/en/course/building-information-sources/"><span>下一课 →</span><b>建立信息源：订阅体系与注意力预算</b></a>
+<a href="/en/course/reproducing-a-result/"><span>← Previous lesson</span><b>复现一个结果：从论文到代码到数字对上</b></a>
+<a class="next" href="/en/course/building-information-sources/"><span>Next lesson →</span><b>建立信息源：订阅体系与注意力预算</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Read paper abstracts by the five-part structure: background/problem/method/result/conclusion, each part managing one thing.</li><li>Separate contributions from evidence: method claims are contributions, experimental numbers are evidence — evaluate them separately.</li><li>Check evidence quality: sample size, fair baseline, reproducibility, number conventions — four checks before drawing conclusions.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Loss function</a><small>A function measuring the gap between model output and expectation — experimental metrics in papers are often presented as loss or accuracy.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/" rel="noopener">Evaluation set design</a><small>The organization and scoring rules of evaluation questions — when reading paper results, check whether the evaluation set design is reasonable.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/" rel="noopener">Limitations of model evaluation</a><small>Evaluation scores do not equal actual capability — keep this reminder in mind when reading paper evidence.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener">Observability</a><small>Record the call chain and intermediate values — use it to locate differences when reproducing paper results.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why read papers closely</a><a href="#s1"><i>02</i>The five-part structural reading</a><a href="#s2"><i>03</i>Hands-on: walking through the close-reading process</a><a href="#s3"><i>04</i>Separating contributions from evidence</a><a href="#s4"><i>05</i>The evidence quality checklist</a><a href="#s5"><i>06</i>Wrap-up: three questions and next step</a></div>
-<button class="mark-btn" data-mark="L5-17" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L5-17" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -440,7 +440,7 @@ for q, note in checks:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

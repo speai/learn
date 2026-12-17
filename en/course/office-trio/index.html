@@ -347,17 +347,17 @@ for c in checks:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>文档自动化：模板化文档 AI 生成框架、人填内容——框架与内容分工。</li><li>表格自动化：AI 做公式、人核口径——口径错比公式错更危险（数字看着对其实错）。</li><li>邮件自动化：AI 生成框架、语气按收件人调；敏感邮件不能进 AI——先过隐私关。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/">Term: Prompt</a></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/">Term: Hallucination</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/">Term: Temperature</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/" rel="noopener">Microsoft 365 Copilot documentation</a><small>Microsoft · 官方文档</small></li><li><a href="https://support.google.com/a/answer/13565833" rel="noopener">Google Workspace Gemini documentation</a><small>Google · 官方文档</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/" rel="noopener">Microsoft 365 Copilot documentation</a><small>Microsoft · Official docs</small></li><li><a href="https://support.google.com/a/answer/13565833" rel="noopener">Google Workspace Gemini documentation</a><small>Google · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/writing-and-copywriting/"><span>← 上一课</span><b>写作与文案：从草稿到定稿</b></a>
-<a class="next" href="/en/course/research-and-reading/"><span>下一课 →</span><b>研究与阅读：摘要、综述与资料整理</b></a>
+<a href="/en/course/writing-and-copywriting/"><span>← Previous lesson</span><b>写作与文案：从草稿到定稿</b></a>
+<a class="next" href="/en/course/research-and-reading/"><span>Next lesson →</span><b>研究与阅读：摘要、综述与资料整理</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Automate documents: templated documents AI generates the framework, humans fill content — division of framework and content.</li><li>Automate spreadsheets: AI does formula summarization (by region/month), humans check conventions — division of formula and convention.</li><li>Automate emails: AI generates framework, tone adjusted by recipient (clients formal/colleagues casual/leaders concise).</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E6%8F%90%E7%A4%BA%E8%AF%8D/" rel="noopener">Prompt</a><small>The instruction given to AI — office prompts determine framework quality.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B9%BB%E8%A7%89/" rel="noopener">Hallucination</a><small>The model fabricates content — in office work, AI fabricates data and formulas; verify them.</small></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/" rel="noopener">Observability</a><small>Recording and tracing — office automation must record what AI did and what humans changed.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Temperature</a><small>Controlling output randomness: lower for stable office documents, higher for natural email tone.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Where is the repetitive labor</a><a href="#s1"><i>02</i>Document automation</a><a href="#s2"><i>03</i>Hands-on: trio demo</a><a href="#s3"><i>04</i>Spreadsheet automation: formulas and conventions</a><a href="#s4"><i>05</i>Email automation: personalized tone</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
-<button class="mark-btn" data-mark="A2" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="A2" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -461,7 +461,7 @@ for c in checks:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

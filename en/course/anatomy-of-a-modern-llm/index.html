@@ -309,17 +309,17 @@ torch_dtype: bfloat16
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>config.json 是模型的身份证：hidden_size 宽度、layers 深度、heads 视角、kv_heads 省缓存、vocab 词表。</li><li>参数账：嵌入 V×H + 每层注意力/FFN + 输出头 H×V；FFN 比注意力贵，嵌入和输出头是大头。</li><li>约束：头维度=hidden/heads、FFN≈2.7×hidden、kv_heads≤heads——设计模型要算账，不是随便填。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/">Term: Attention</a></li><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/">Term: Positional Encoding</a></li><li><a href="https://learn.specul.com/en/term/%E5%B1%82%E5%BD%92%E4%B8%80%E5%8C%96/">Term: Layer Normalization</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://huggingface.co/docs/transformers/model_doc/auto" rel="noopener">Hugging Face model config documentation</a><small>Hugging Face · 官方文档</small></li><li><a href="https://arxiv.org/abs/2307.09288" rel="noopener">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><small>arXiv:2307.09288 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://huggingface.co/docs/transformers/model_doc/auto" rel="noopener">Hugging Face model config documentation</a><small>Hugging Face · Official docs</small></li><li><a href="https://arxiv.org/abs/2307.09288" rel="noopener">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><small>arXiv:2307.09288 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/video-generation-internals/"><span>← 上一课</span><b>视频生成原理：扩散与时序建模</b></a>
-<a class="next" href="/en/course/attention-variants/"><span>下一课 →</span><b>注意力变体：GQA / MQA / MLA / 滑动窗口，各自换什么</b></a>
+<a href="/en/course/video-generation-internals/"><span>← Previous lesson</span><b>视频生成原理：扩散与时序建模</b></a>
+<a class="next" href="/en/course/attention-variants/"><span>Next lesson →</span><b>注意力变体：GQA / MQA / MLA / 滑动窗口，各自换什么</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Read config.json line by line: the meaning of key fields such as hidden_size, num_hidden_layers, and num_attention_heads.</li><li>Compute the parameter ledger: how many parameters the embedding, attention, FFN, and output head each take.</li><li>Explain the constraints between configuration items: head dimension = hidden_size / heads, FFN intermediate dimension about 2.7x hidden, etc.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/" rel="noopener">Multi-Head Attention</a><small>Letting the model look at a sentence from several angles at once, instead of only one kind of relation.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="noopener">Attention</a><small>Letting the model, when processing a word, automatically look at the most relevant other words in the sentence.</small></li><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/" rel="noopener">Positional Encoding</a><small>Letting the model know the order of each word in the sentence.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B1%82%E5%BD%92%E4%B8%80%E5%8C%96/" rel="noopener">Layer Normalization</a><small>Doing one 'leveling' on the output of each layer of the network so deep training does not go out of control.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>config.json is the model's ID card</a><a href="#s1"><i>02</i>Line by line: dissecting key fields</a><a href="#s2"><i>03</i>Hands-on: how to compute the parameter ledger</a><a href="#s3"><i>04</i>Constraints between configuration items</a><a href="#s4"><i>05</i>Reading design trade-offs from config</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
-<button class="mark-btn" data-mark="L5-01" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L5-01" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -423,7 +423,7 @@ torch_dtype: bfloat16
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

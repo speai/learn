@@ -281,17 +281,17 @@ for t, w in zip(tokens, weights):
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>注意力在算的是「每个 token 该从哪些位置拿多少信息」：点积打分、softmax 归一、加权求和，比喻的边界是向量来自学习而非兴趣。</li><li>Transformer 取代 RNN 靠的是并行训练与长程依赖，不是单步更省；省算力的正路是优化注意力模式。</li><li>选型先算账：训练过 FLOPs 与显存两关，推理过显存与吞吐两关，缩放定律帮你在开训前估损失与数据量。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/Transformer/">Term: Transformer</a></li><li><a href="https://learn.specul.com/en/course/self-attention/">L3-14 Self-attention</a></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/">Term: Attention mechanism</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Attention Is All You Need (Vaswani et al., 2017)</a><small>arXiv · 论文</small></li><li><a href="https://learn.specul.com/en/term/Transformer/" rel="noopener">Site term: Transformer</a><small>Specul Learn · 站点词条</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning (Goodfellow et al.; the textbook account of sequence modeling and recurrent networks)</a><small>MIT Press · 教科书级共识</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Attention Is All You Need (Vaswani et al., 2017)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/Transformer/" rel="noopener">Site term: Transformer</a><small>Specul Learn · 站点词条</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning (Goodfellow et al.; the textbook account of sequence modeling and recurrent networks)</a><small>MIT Press · 教科书级共识</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/train-char-model/"><span>← 上一课</span><b>实战：训练一个字符级小模型</b></a>
-<a class="next" href="/en/course/speech-models-internals/"><span>下一课 →</span><b>语音模型原理：ASR 与 TTS 怎么工作</b></a>
+<a href="/en/course/train-char-model/"><span>← Previous lesson</span><b>实战：训练一个字符级小模型</b></a>
+<a class="next" href="/en/course/speech-models-internals/"><span>Next lesson →</span><b>语音模型原理：ASR 与 TTS 怎么工作</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain in your own words what attention computes, and point out where the metaphor breaks.</li><li>Judge the proposal to 'swap attention for RNNs' using the trade-off between parallelism and long-range dependence.</li><li>Use the three compute ledgers and scaling laws to reach a grounded choice between training your own model and calling an API.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/Transformer/" rel="noopener">Term: Transformer</a><small>The architecture that has governed sequence modeling since 2017, built on self-attention; the very subject of this self-test.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="noopener">Term: Attention mechanism</a><small>The mechanism that computes 'how much information to take from which positions' in the context — the core engine of the Transformer.</small></li><li><a href="https://learn.specul.com/en/term/%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B/" rel="noopener">Term: Scaling laws</a><small>The empirical rule that loss falls as a power law in parameters, data, and compute; scenario three needs it to estimate budgets.</small></li><li><a href="https://learn.specul.com/en/term/%E6%98%BE%E5%AD%98/" rel="noopener">Term: GPU memory</a><small>The memory on a GPU card; in scenario three it heads both the training and the inference ledger.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>How this test works: explain it to someone else first</a><a href="#s1"><i>02</i>Scenario one: what is attention actually computing?</a><a href="#s2"><i>03</i>Scenario two: swap attention for RNNs to save money?</a><a href="#s3"><i>04</i>Scenario three: train your own model, or call an API?</a><a href="#s4"><i>05</i>Wrap-up: three questions, P3, and the next stretch</a></div>
-<button class="mark-btn" data-mark="L3-20" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L3-20" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -395,7 +395,7 @@ for t, w in zip(tokens, weights):
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

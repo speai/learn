@@ -302,17 +302,17 @@ lr=0.6: 终点距离 625985960.398 | 发散 | 前 5 步 [3.71, 4.13, 4.47, 4.94,
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>学习率最敏感：太大发散、太小慢；预训练 1e-4~3e-4、微调 1e-5~5e-5。</li><li>warmup 稳启动：学习率线性升温，占比 1-10%；大学习率靠它稳。</li><li>batch 按显存定吞吐、weight decay 0.01-0.1 防过拟合（不作用于 bias 与 LN）。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: Learning Rate</a></li><li><a href="https://learn.specul.com/en/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/">Term: Batch size and epochs</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1711.05101" rel="noopener">Decoupled Weight Decay Regularization</a><small>arXiv:1711.05101 · 论文</small></li><li><a href="https://arxiv.org/abs/1905.11885" rel="noopener">On the Variance of the Adaptive Learning Rate and Beyond</a><small>arXiv:1905.11885 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1711.05101" rel="noopener">Decoupled Weight Decay Regularization</a><small>arXiv:1711.05101 · Paper</small></li><li><a href="https://arxiv.org/abs/1905.11885" rel="noopener">On the Variance of the Adaptive Learning Rate and Beyond</a><small>arXiv:1905.11885 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/design-exercise/"><span>← 上一课</span><b>设计练习：为自己场景画架构并论证每个选择</b></a>
-<a class="next" href="/en/course/training-stability/"><span>下一课 →</span><b>训练稳定性：loss spike 与发散排查</b></a>
+<a href="/en/course/design-exercise/"><span>← Previous lesson</span><b>设计练习：为自己场景画架构并论证每个选择</b></a>
+<a class="next" href="/en/course/training-stability/"><span>Next lesson →</span><b>训练稳定性：loss spike 与发散排查</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain the intuition of learning rate: too large diverges, too small is slow — the most sensitive hyperparameter of training.</li><li>Explain the role of warmup: small steps in the first few steps stabilize startup, avoiding large initial gradients exploding.</li><li>Read hyperparameter ranges: lr commonly 1e-4 to 3e-4, warmup proportion 1-10%, batch by VRAM, weight decay 0.01-0.1.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/" rel="noopener">Learning Rate</a><small>Controlling the step size of each parameter update — one of the most sensitive hyperparameters of training.</small></li><li><a href="https://learn.specul.com/en/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/" rel="noopener">Batch size and epochs</a><small>How many samples per batch, how many passes over all data — determining training throughput and generalization.</small></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/" rel="noopener">Gradient descent</a><small>An optimization method that updates parameters along the direction of fastest loss decrease.</small></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Loss function</a><small>A function measuring the gap between model output and expectation — training is minimizing it.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Hyperparameters: the first gate of training</a><a href="#s1"><i>02</i>Learning rate: the most sensitive knob</a><a href="#s2"><i>03</i>Hands-on: learning-rate divergence and warmup</a><a href="#s3"><i>04</i>Warmup and batch: startup and throughput</a><a href="#s4"><i>05</i>Weight decay and hyperparameter ranges</a><a href="#s5"><i>06</i>Wrap-up: three questions and the next step</a></div>
-<button class="mark-btn" data-mark="L5-11" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L5-11" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -416,7 +416,7 @@ lr=0.6: 终点距离 625985960.398 | 发散 | 前 5 步 [3.71, 4.13, 4.47, 4.94,
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

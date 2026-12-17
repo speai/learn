@@ -347,17 +347,17 @@ print("  要点：小模型不是万能——复杂推理仍需大模型，简�
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>蒸馏三方：教师（大模型）出软目标、学生（小模型）学软目标——软目标带类间关系信息，硬标签只有单个 bit。</li><li>KL 蒸馏损失：最小化 KL(软目标 || 学生)、总损失 = 硬标签损失 + 软目标损失 × 权重——训练前后 KL 下降是生效证据。</li><li>小模型四场景：边缘部署（本地跑）、高并发（省成本）、隐私敏感（不出网）、简单任务（够用）——成本/隐私/简单度优先。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/">Term: Knowledge distillation</a></li><li><a href="https://learn.specul.com/en/term/%E5%B0%8F%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">Term: Small language model</a></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/">Term: Temperature</a></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/">Term: Cross entropy</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1503.02531" rel="noopener">Distilling the Knowledge in a Neural Network</a><small>arXiv:1503.02531 · 论文</small></li><li><a href="https://arxiv.org/abs/2305.07759" rel="noopener">TinyStories: How Small Can Language Models Be</a><small>arXiv:2305.07759 · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1503.02531" rel="noopener">Distilling the Knowledge in a Neural Network</a><small>arXiv:1503.02531 · Paper</small></li><li><a href="https://arxiv.org/abs/2305.07759" rel="noopener">TinyStories: How Small Can Language Models Be</a><small>arXiv:2305.07759 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/alignment-in-practice/"><span>← 上一课</span><b>对齐实战：SFT、RLHF 与 GRPO</b></a>
-<a class="next" href="/en/course/lora-and-parameter-efficient-finetuning/"><span>下一课 →</span><b>LoRA 与参数高效微调：消费级卡也能微调</b></a>
+<a href="/en/course/alignment-in-practice/"><span>← Previous lesson</span><b>对齐实战：SFT、RLHF 与 GRPO</b></a>
+<a class="next" href="/en/course/lora-and-parameter-efficient-finetuning/"><span>Next lesson →</span><b>LoRA 与参数高效微调：消费级卡也能微调</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Know the distillation principle: the teacher outputs soft targets at high temperature, the student learns soft targets not just hard labels — soft targets carry inter-class relation information.</li><li>Read distillation loss: minimizing KL divergence makes the student distribution approach the teacher soft target — KL dropping before and after training is evidence distillation works.</li><li>Know small-model scenarios: edge deployment/high concurrency/privacy-sensitive/simple tasks use small models — complex reasoning still needs large models.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/" rel="noopener">Knowledge distillation</a><small>Training a small model with the soft outputs of a large model: most capability is retained, deployment is much easier.</small></li><li><a href="https://learn.specul.com/en/term/%E5%B0%8F%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" rel="noopener">Small language model</a><small>The 1B-8B parameter fellows: cheap, fast, runnable locally, capability not necessarily weak.</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Temperature</a><small>Controlling output randomness: distillation uses high temperature so soft targets carry more information (T=2-8).</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/" rel="noopener">Cross entropy</a><small>Measuring the difference between two distributions: KL divergence equals cross entropy minus entropy, the mathematical foundation of distillation loss.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Sinking capability</a><a href="#s1"><i>02</i>Soft targets and hard labels</a><a href="#s2"><i>03</i>Hands-on: soft targets and KL distillation</a><a href="#s3"><i>04</i>Distillation loss: minimizing KL</a><a href="#s4"><i>05</i>Four small-model scenarios</a><a href="#s5"><i>06</i>Wrap-up: conclusion and connections</a></div>
-<button class="mark-btn" data-mark="C3" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="C3" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -461,7 +461,7 @@ print("  要点：小模型不是万能——复杂推理仍需大模型，简�
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){

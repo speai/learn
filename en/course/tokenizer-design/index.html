@@ -349,17 +349,17 @@ for m in [0, 3, 6, 100]:
 </div></div>
 <h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>BPE 从最小单元出发，反复合并出现频率最高的相邻对，长出一套纯频率驱动的子词词表。</li><li>本课手搓的 BPE 用三十九个条目把十字测试句压成四个 token；词表越大序列越短，代价是参数变多与稀有碎片训练不足。</li><li>词表大小与多语言覆盖决定用模型的真实成本，读一个模型先看它的「字母表」。</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/">Term: Context window</a></li><li><a href="https://learn.specul.com/en/term/%E9%A2%84%E8%AE%AD%E7%BB%83/">Term: Pretraining</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1508.07909" rel="noopener">Neural Machine Translation of Rare Words with Subword Units (Sennrich et al.)</a><small>arXiv · 论文</small></li><li><a href="https://huggingface.co/learn/nlp-course/chapter2/4" rel="noopener">Hugging Face NLP Course: Tokenizers chapter</a><small>Hugging Face · 官方文档</small></li><li><a href="https://arxiv.org/abs/1910.10683" rel="noopener">Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5 paper)</a><small>arXiv · 论文</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1508.07909" rel="noopener">Neural Machine Translation of Rare Words with Subword Units (Sennrich et al.)</a><small>arXiv · Paper</small></li><li><a href="https://huggingface.co/learn/nlp-course/chapter2/4" rel="noopener">Hugging Face NLP Course: Tokenizers chapter</a><small>Hugging Face · Official docs</small></li><li><a href="https://arxiv.org/abs/1910.10683" rel="noopener">Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5 paper)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/pretraining-data-engineering/"><span>← 上一课</span><b>预训练：数据工程</b></a>
-<a class="next" href="/en/course/pretraining-engineering/"><span>下一课 →</span><b>预训练工程：分布式、混合精度与断点续训</b></a>
+<a href="/en/course/pretraining-data-engineering/"><span>← Previous lesson</span><b>预训练：数据工程</b></a>
+<a class="next" href="/en/course/pretraining-engineering/"><span>Next lesson →</span><b>预训练工程：分布式、混合精度与断点续训</b></a>
 </div>
 </article>
 <aside class="rail">
 <div class="rail-card"><h3>After this lesson, you can</h3><ol><li>Explain why character-level and word-level splitting both fall short, and why subwords are the compromise.</li><li>Implement BPE by hand and narrate its merge order and the reason behind it.</li><li>Explain the trade-off between vocabulary size and sequence length / the embedding layer.</li><li>Read a real tokenizer's vocabulary config and judge its friendliness to Chinese.</li></ol></div>
 <div class="rail-card"><h3>Key terms</h3><ul><li><a href="https://learn.specul.com/en/term/%E5%AD%90%E8%AF%8D%E5%88%86%E8%AF%8D/" rel="noopener">Subword tokenization</a><small>Splitting words into smaller pieces: starting from characters and repeatedly merging adjacent fragments by frequency, so even unseen words can be spelled from pieces.</small></li><li><a href="https://learn.specul.com/en/term/%E8%AF%8D%E8%A1%A8/" rel="noopener">Vocabulary</a><small>The registry of every unit the model recognizes; its size is set by the training data and merge rules, affecting sequence length and the embedding layer.</small></li><li><a href="https://learn.specul.com/en/term/Token/" rel="noopener">Token</a><small>The basic unit in which a model reads and writes text — a character, a subword, or a whole word; billing and context are both counted in tokens.</small></li></ul></div>
 <div class="rail-card toc"><h3>On this page</h3><a href="#s0"><i>01</i>Why not split by character, why not by word</a><a href="#s1"><i>02</i>BPE in one sentence: repeatedly merge the most frequent adjacent pair</a><a href="#s2"><i>03</i>Hands-on: build a BPE by hand</a><a href="#s3"><i>04</i>Reading the merges: why these ones first</a><a href="#s4"><i>05</i>The vocabulary-size trade-off</a><a href="#s5"><i>06</i>Wrap-up: read the model's 'alphabet' first</a></div>
-<button class="mark-btn" data-mark="L4-02" type="button">标记为已学完</button>
+<button class="mark-btn" data-mark="L4-02" type="button">Mark as completed</button>
 <div class="rail-card">
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
@@ -463,7 +463,7 @@ for m in [0, 3, 6, 100]:
     document.querySelectorAll('[data-mark]').forEach(function(btn){
       var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
       btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'标记为已学完');
+      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
     });
   }
   document.querySelectorAll('[data-mark]').forEach(function(btn){
