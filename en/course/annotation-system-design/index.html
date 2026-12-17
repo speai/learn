@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Annotation System Design: Standards, Consistency, and QC |…</title>
-<meta content="Annotation system design: three elements (standards, consistency, QC), the Kappa coefficient, the standard template, and five-step QC. This is the third…" name="description"/>
+<title>Annotation System Design: Standards, Consistency, and QC | AI Course</title>
+<meta content="Annotation system design: three elements (standards, consistency, QC), the Kappa coefficient, the standard template, and five-step QC." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/annotation-system-design/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Annotation System Design: Standards, Consistency, and QC |…" property="og:title"/>
-<meta content="Annotation system design: three elements (standards, consistency, QC), the Kappa coefficient, the standard template, and five-step QC. This is the third…" property="og:description"/>
+<meta content="Annotation System Design: Standards, Consistency, and QC | AI Course" property="og:title"/>
+<meta content="Annotation system design: three elements (standards, consistency, QC), the Kappa coefficient, the standard template, and five-step QC." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/annotation-system-design/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Annotation System Design: Standards, Consistency, and QC |…" name="twitter:title"/><meta content="Annotation system design: three elements (standards, consistency, QC), the Kappa coefficient, the standard template, and five-step QC. This is the third…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Annotation System Design: Standards, Consistency, and QC | AI Course" name="twitter:title"/><meta content="Annotation system design: three elements (standards, consistency, QC), the Kappa coefficient, the standard template, and five-step QC." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Annotation System Design: Standards, Consistency, and QC | AI Course","description":"Annotation system design: three elements (standards, consistency, QC), the Kappa coefficient, the standard template, and five-step QC.","url":"https://learn.specul.com/en/course/annotation-system-design/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/annotation-system-design/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track F · Data engineering</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track F · Data engineering</div>
 <section class="course-hero">
 <div class="kicker">F3 · Track F · Data engineering</div>
 <h1>Annotation System Design: Standards, Consistency, and QC</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Three Elements and Kappa</h2></header>
 <div class="ch-body"><p>Now run the system hands-on. We simulate: the three elements with roles and notes; a Kappa consistency simulation (200 entries, two annotators, binary labels; observed agreement 84.5 percent, chance agreement 52.8 percent, Kappa 0.671 — below 0.8, send back to fix standards); the standard template (task definition, label system, boundary cases, dispute flow); and the five-step QC flow. On the Kappa module of the demo: the simulation deliberately sets agreement at 85 percent (looks fine) but Kappa is only 0.671 — this is living teaching material for agreement-numbers-lie. Do not judge numbers by surface. On the standard-template module of the demo: the four template parts (definition/labels/boundaries/disputes) are the minimal complete set — missing any part, annotators will ask how to label such cases. Many questions mean the template has missing parts.</p><p>Run the code and see the result: the three elements, the Kappa simulation, the template, and the QC flow. The action of this section: note the Kappa lesson — 84.5 percent observed agreement sounds high, but after deducting chance it is only 0.671. Agreement numbers lie without the Kappa correction. On the hands-on part: computing Kappa in real projects is not complex — two annotators independently label the same 200 entries, compute agreement and chance expectation, plug into the formula. You can run it in your project today. On comparison game for the hands-on part: compute Kappa once on your real annotation data — if below 0.8, check against the standard whether boundary cases are ambiguous. Kappa is the health-check sheet of your annotation system. On advanced game for the hands-on part: after Kappa passes, do divergence-case analysis — pick out the entries the two annotators labeled differently and review each; every divergence is a clue for standard improvement. Passing is not the end but the start of improvement.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/annotation-system-design/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/annotation-system-design/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A Kappa simulation diagram: observed 84.5 percent and chance 52.8 percent bars, difference normalized to Kappa 0.671 below the 0.8 red line.</p><code>Kappa simulation: observed 84.5 minus chance 52.8 gives 0.671 — below 0.8 fails; agreement must deduct luck.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× QC is a final inspection — check once at the end.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>QC is a closed loop, not a final inspection: sample every batch, feed every error type back into the standard, rework over-threshold batches. The loop improves the system; a final check only finds faults.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the three elements: annotation standards (the law of annotation), consistency (measured by Kappa), and QC acceptance (the quality gate).</li><li>Compute Kappa: observed agreement minus chance agreement, normalized — 0.85 observed agreement can still fail after deducting luck.</li><li>Run five-step QC: sample, tally error types, feed back into standards, rework over threshold, retrain annotators — a closed loop.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Three elements: standards are the law of annotation, consistency is measured by Kappa (0.8 bar), QC is the quality gate.</li><li>Kappa deducts chance agreement: 84.5 percent observed becomes 0.671 after luck deduction — agreement numbers lie without correction.</li><li>Five-step QC loop: sample, tally, feed back, rework, retrain — every error feeds into the standard.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E8%AF%AD%E6%96%99/">Term: Training corpus</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%88%E6%88%90%E6%95%B0%E6%8D%AE/">Term: Synthetic data</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/f3-kappa" rel="noopener">Kappa coefficient consensus</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/f3-synthetic" rel="noopener">Synthetic data entry</a><small>Specul glossary · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/data-cleaning-pipeline/"><span>← Previous lesson</span><b>Data Cleaning Pipeline: Dedup, Filter, De-identify, Unify, Human Review</b></a>
-<a class="next" href="/en/course/synthetic-data/"><span>Next lesson →</span><b>Synthetic Data: Using Large Models to Create Training Data</b></a>
+<a href="../data-cleaning-pipeline/"><span>← Previous</span><b>Data Cleaning Pipeline: Dedup, Filter, De-identify, Unify, Human Review</b></a>
+<a class="next" href="../synthetic-data/"><span>Next →</span><b>Synthetic Data: Using Large Models to Create Training Data</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

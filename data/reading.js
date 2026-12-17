@@ -16,7 +16,9 @@
   };
   const link = (text, href) => { const a = el('a', text); a.href = href; return a; };
   const button = (text, fn) => { const b = el('button', text, 'reading-button'); b.type = 'button'; b.addEventListener('click', fn); return b; };
-  const prefix = location.pathname.startsWith('/learn.specul/') ? '/learn.specul' : '';
+  const localPrefix = location.pathname.startsWith('/learn.specul/') ? '/learn.specul' : '';
+  const enPrefix = /^\/en(?:\/|$)/.test(location.pathname.slice(localPrefix.length)) ? '/en' : '';
+  const prefix = localPrefix + enPrefix;
   const page = decodeURIComponent(location.pathname.slice(prefix.length)).match(/^\/(term|guide|path)\/([^/]+)\//);
   const current = page && page[1] !== 'path' ? page[2] : null;
   const requested = new URLSearchParams(location.search).get('path');
@@ -55,7 +57,7 @@
       if (memory[p.id]) nav.append(button(tr('清除这条路线的记录', 'Reset this route'), () => { delete memory[p.id]; save(); render(); }));
       article.querySelectorAll('.t-pathsteps a').forEach((a, idx) => {
         a.href = stepHref(p, idx);
-        const label = a.querySelector(en() ? '[data-en]' : '[data-zh]')?.textContent.trim() || a.textContent.trim();
+        const label = (en() ? (a.querySelector('[data-en]') || a.querySelector('[data-zh]')) : (a.querySelector('[data-zh]') || a.querySelector('[data-en]')))?.textContent.trim() || a.textContent.trim();
         a.setAttribute('aria-label', label + (s.done.includes(p.steps[idx]) ? tr('，已标记完成', ', marked complete') : ''));
         a.classList.toggle('reading-done', s.done.includes(p.steps[idx]));
       });

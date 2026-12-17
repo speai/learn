@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Alignment in practice: SFT, RLHF, and GRPO | Learn AI</title>
-<meta content="C2 · Track C · Understanding and adapting models" name="description"/>
+<title>Alignment in practice: SFT, RLHF, and GRPO | AI Course</title>
+<meta content="How the model becomes obedient. This lesson covers the three stages of alignment in practice: SFT supervised fine-tuning (demonstration data teaches format)…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/alignment-in-practice/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Alignment in practice: SFT, RLHF, and GRPO | Learn AI" property="og:title"/>
-<meta content="C2 · Track C · Understanding and adapting models" property="og:description"/>
+<meta content="Alignment in practice: SFT, RLHF, and GRPO | AI Course" property="og:title"/>
+<meta content="How the model becomes obedient. This lesson covers the three stages of alignment in practice: SFT supervised fine-tuning (demonstration data teaches format)…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/alignment-in-practice/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Alignment in practice: SFT, RLHF, and GRPO | Learn AI" name="twitter:title"/><meta content="C2 · Track C · Understanding and adapting models" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Alignment in practice: SFT, RLHF, and GRPO | AI Course" name="twitter:title"/><meta content="How the model becomes obedient. This lesson covers the three stages of alignment in practice: SFT supervised fine-tuning (demonstration data teaches format)…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Alignment in practice: SFT, RLHF, and GRPO | AI Course","description":"How the model becomes obedient. This lesson covers the three stages of alignment in practice: SFT supervised fine-tuning (demonstration data teaches format)…","url":"https://learn.specul.com/en/course/alignment-in-practice/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/alignment-in-practice/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track C · Understanding and adapting models</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track C · Understanding and adapting models</div>
 <section class="course-hero">
 <div class="kicker">C2 · Track C · Understanding and adapting models</div>
 <h1>Alignment in practice: SFT, RLHF, and GRPO</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: three-stage data</h2></header>
 <div class="ch-body"><p>Now let us see three-stage data hands-on. We simulate: ① an overview of the three alignment stages (SFT teaches format/RLHF teaches preferences/GRPO teaches reasoning); ② the SFT data form (instruction plus demonstration-answer pair: translation instruction → English answer); ③ RLHF preference pairs (question plus chosen/rejected: benefits of photosynthesis — a specific scientific answer chosen, empty words rejected); ④ GRPO in-group comparison (rewards of 4 answers to the same question [0.8, 0.2, 0.6, 0.4], group mean 0.50, advantages [0.3, -0.3, 0.1, -0.1]). On the three-stage module of the demo: the three stages are not all mandatory — simple tasks suffice with SFT (customer service scripts), preference tasks add RLHF/DPO, only reasoning tasks need GRPO. Choose stages by task, not deploying the full stack. On the SFT module of the demo: the number of demonstration-answer pairs matches task width — narrow tasks (single-domain Q&amp;A) a few hundred suffice, wide tasks (multi-domain assistants) need tens of thousands. Data volume is set by task width. On the RLHF module of the demo: the number of preference pairs matches task complexity — simple preference tasks (tone good or bad) a few hundred pairs suffice, complex preference tasks (usefulness-safety balance) need a few thousand pairs. Data volume is set by complexity.</p><p>Run the code and look at the results: three-stage overview, SFT instruction-answer pair, RLHF preference pair, GRPO in-group advantages (positive above mean, negative below). The action for this segment: run the code once, then change your reward scores to see how the in-group advantages change. On the GRPO module of the demo: the group size is a hyperparameter — 4 answers per group is a common value; groups too large are compute-expensive, groups too small make the baseline unstable. Group size is balanced between compute and stability. On the group-size balance: math reasoning commonly uses 8-16 (large groups stabilize the baseline), general dialogue commonly uses 4-8 (small groups save compute). Group size is taken by task type.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/alignment-in-practice/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/alignment-in-practice/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: SFT answer pair, RLHF preference pair (chosen/rejected), GRPO advantages [0.3, -0.3, 0.1, -0.1]</p><code>Hands-on demo: three-stage data forms — answer pairs, preference pairs, in-group comparison</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× GRPO value networks are smaller than policy models — not much saved.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>A lot. The value network of traditional PPO is the same scale as the policy model (a 7B policy with a 7B value network); GRPO uses in-group comparison to eliminate the value network entirely — saving much memory and compute, which is why GRPO became popular.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the three-stage progression: SFT teaches format (demonstration data) → RLHF teaches preferences (preference pairs plus reward model) → GRPO teaches reasoning (in-group comparison saving the value network).</li><li>Recognize data forms: SFT data equals instruction plus demonstration-answer pairs, RLHF data equals question plus chosen/rejected pairs, GRPO equals a group of answers to the same question compared.</li><li>Know the practical rhythm: SFT first, preferences follow (RLHF/DPO), reasoning strengthened (GRPO), data quality checked, evaluation loop after each stage.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>SFT teaches format: instruction plus demonstration-answer pairs as supervision signals — solving whether the model can answer by instruction; a few thousand high-quality demonstrations often suffice.</li><li>RLHF teaches preferences: question plus chosen/rejected pairs train the reward model, reinforcement learning pushes high scores — DPO skipping the reward model is the lightweight alternative.</li><li>GRPO teaches reasoning: in-group comparison of a group of answers to the same question, the group mean as baseline (above encouraged, below suppressed) — saving the value network, the main RL for reasoning tasks.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/">Term: SFT</a></li><li><a href="https://learn.specul.com/en/term/RLHF%EF%BC%88%E4%BA%BA%E7%B1%BB%E5%8F%8D%E9%A6%88%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%EF%BC%89/">Term: RLHF</a></li><li><a href="https://learn.specul.com/en/term/GRPO/">Term: GRPO</a></li><li><a href="https://learn.specul.com/en/term/%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9E%8B/">Term: Reward model</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">Training language models to follow instructions with human feedback</a><small>arXiv:2203.02155 · Paper</small></li><li><a href="https://arxiv.org/abs/2402.03300" rel="noopener">DeepSeekMath: Pushing the Limits of Mathematical Reasoning</a><small>arXiv:2402.03300 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/when-fine-tuning-is-needed/"><span>← Previous lesson</span><b>Fine-tuning: when is it needed</b></a>
-<a class="next" href="/en/course/distillation-and-small-models/"><span>Next lesson →</span><b>Distillation and small models: sinking capability</b></a>
+<a href="../when-fine-tuning-is-needed/"><span>← Previous</span><b>Fine-tuning: when is it needed</b></a>
+<a class="next" href="../distillation-and-small-models/"><span>Next →</span><b>Distillation and small models: sinking capability</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

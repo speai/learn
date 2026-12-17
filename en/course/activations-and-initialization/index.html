@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Activations and initialization: the shape of the bend and…</title>
-<meta content="L3-10 · L3 · ML and deep learning principles With the same network, pick the wrong bend or scatter the starting point wrong and training never gets off the g…" name="description"/>
+<title>Activations and initialization | AI Course</title>
+<meta content="With the same network, pick the wrong bend or scatter the starting point wrong and training never gets off the ground." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/activations-and-initialization/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Activations and initialization: the shape of the bend and…" property="og:title"/>
-<meta content="L3-10 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="Activations and initialization | AI Course" property="og:title"/>
+<meta content="With the same network, pick the wrong bend or scatter the starting point wrong and training never gets off the ground." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/activations-and-initialization/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,15 +138,15 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Activations and initialization: the shape of the bend and…" name="twitter:title"/><meta content="L3-10 · L3 · ML and deep learning principles" name="twitter:description"/><link href="https://learn.specul.com/course/activations-and-initialization/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/activations-and-initialization/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/activations-and-initialization/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Activations and initialization: the shape of the bend and…","description":"L3-10 · L3 · ML and deep learning principles With the same network, pick the wrong bend or scatter the starting point wrong and training never gets off the g…","url":"https://learn.specul.com/en/course/activations-and-initialization/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
-</head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Activations and initialization | AI Course" name="twitter:title"/><meta content="With the same network, pick the wrong bend or scatter the starting point wrong and training never gets off the ground." name="twitter:description"/><link href="https://learn.specul.com/course/activations-and-initialization/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/activations-and-initialization/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/activations-and-initialization/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Activations and initialization | AI Course","description":"With the same network, pick the wrong bend or scatter the starting point wrong and training never gets off the ground.","url":"https://learn.specul.com/en/course/activations-and-initialization/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -168,7 +169,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/activations-and-initialization/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -204,9 +205,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-10 · L3 · ML and deep learning principles</div>
 <h1>Activations and initialization: the shape of the bend and the size of the starting point</h1>
@@ -232,7 +232,52 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⛔</span> Dying ReLU: the neuron that never wakes up</h2></header>
 <div class="ch-body"><p>Death is not an overnight event; it is a chain of interlocking links. Link one: a neuron's bias gets pressed too negative — for instance, early in training the learning rate is too large and one big step kicks the bias into the negative region. Link two: under that bias, the everyday data's inputs never add up past the positive half, so the neuron's output is constantly zero. Link three: a constantly-zero output means it sits on the negative half, where the derivative is constantly zero. Link four: backpropagation's gradient multiplies by this derivative — multiplied by a constant zero gives a constant zero — so this neuron's weights receive no update signal ever again. Link five: with weights frozen, the bias stays in the negative region forever, returning to link two: a death loop. Not one step in the chain is 'broken'; every step follows the rules — and the rules themselves are the death. Hence the name 'dying ReLU': a neuron lives and lives until it zeros out its own vital signs. Action: rewrite the five-link chain in order from memory.</p><p>Walk the chain once in code. A two-input neuron with weights one and one, and a bias of minus ten — far larger in magnitude than the everyday data. Sweep four input groups from small to large: the weighted sums are minus ten, minus eight point seven, minus eight point zero, and minus five point zero — none reaches the positive half; the output column is all zeros, and the gate column — the derivative — is all zeros. Even the fourth group, with inputs as large as five and six, is still held underwater by the minus-ten bias. Note: this is not a coding mistake; this is exactly the standard form of death — as long as the data distribution stays the same, this neuron gives zero output and zero gradient on every sample, and its weights never move. Two common clinical remedies: first, do not be greedy with the learning rate, since large steps are the easiest way to kick a bias into the negative region; second, use a 'leaky' variant — leave a small slope on the negative half, so even a tiny gradient keeps a thread of life. Action: run the code once, stare at that column of zeros in the gate column, then try changing the bias to minus zero point five and watch when the gate column starts turning into ones.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/activations-and-initialization/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; seed fixed at seven, all three schemes share the same random stream, output reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
+
+def relu(z):
+    return np.maximum(0, z)
+
+def relu_grad(z):
+    return float(z &gt; 0)
+
+W = np.array([1.0, 1.0])
+b = -10.0
+for x in [(0.0, 0.0), (0.5, 0.8), (1.0, 1.0), (2.0, 3.0)]:
+    z = float(W @ np.array(x) + b)
+    print('x', x, ' z {:.1f}  out {:.1f}  gate {}'.format(z, relu(z), relu_grad(z)))</code></pre><div class="code-expected"><b>Expected output</b><code>x (0.0, 0.0)  z -10.0  out 0.0  gate 0.0
+x (0.5, 0.8)  z -8.7  out 0.0  gate 0.0
+x (1.0, 1.0)  z -8.0  out 0.0  gate 0.0
+x (2.0, 3.0)  z -5.0  out 0.0  gate 0.0</code></div><div class="code-note">Verified locally with Python 3.14; no randomness, output fully deterministic.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>A five-link iron chain stretches across the frame, each link labeled with one stage: bias too negative, output constantly zero, derivative constantly zero, gradient constantly zero, weights never updating; at the chain's end hangs a sign reading 'zeroed out.'</p><code>Death chain: bias too negative → output zero → derivative zero → gradient zero → never updated</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚠</span> Three initialization scales, two ways to die</h2></header>
+<div class="ch-body"><p>How wide must the starting point be scattered to be right? Empty talk is useless — run the experiment directly. Design a four-layer feedforward network: two inputs, three middle layers of thirty-two neurons each, eight outputs at the end, all activations the S-shaped curve — the previous lesson's structure, scaled up. Feed fifty groups of standard-normal random inputs with the seed fixed at seven, and run three initialization scales: the first scatters uniformly between minus zero point one and one, deliberately small; the second between minus three and three, deliberately large; the third scatters by the Xavier formula, its boundary computed automatically from the two end widths — the formula comes in the next act. At each layer, record two numbers: the standard deviation of that layer's activations — measuring how much signal remains; and the fraction of weighted sums whose absolute value exceeds five — past five the S-curve is essentially flat, and those neurons' gradients are already saturated. Action: guess before running — for the largest scatter, what saturation fraction do you predict?</p><p>The results lay the two ways to die out clearly. The small scatter: the first layer's signal standard deviation is only zero point zero one eight — inputs of order one shrink to dust after one layer, the remaining layers circle around zero point zero three, and the signal is gone before reaching the output; gradient descent holds a pile of near-zero gradients and cannot step. The large scatter: the last three layers' saturation fractions are zero point four two one, zero point three one six, and zero point four six eight — over forty percent of weighted sums blast past five, the curve goes flat, the derivative trends toward zero, and more than forty percent of neurons simply cannot participate in learning; the signal still looks strong, but it is 'dead-strong.' The Xavier set avoids both extremes: standard deviations sit steadily between zero point zero seven four and zero point one three nine, saturation fraction zero throughout. Same network, same data, only the starting scale differs — one side signal shrivels, the other side gradients saturate, and a narrow path in the middle stays alive. That is the proof that initialization is no formality. Action: run the code and check the three output lines, then compare your guess against zero point four two one.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
+
+def run_layer_stats(scheme, seed=7):
+    rng = np.random.default_rng(seed)
+    h = rng.standard_normal((50, 2))
+    stats = []
+    shapes = [(2, 32), (32, 32), (32, 32), (32, 8)]
+    for fan_in, fan_out in shapes:
+        if scheme == 'small':
+            limit = 0.1
+        elif scheme == 'big':
+            limit = 3.0
+        else:
+            limit = np.sqrt(6.0 / (fan_in + fan_out))
+        W = rng.uniform(-limit, limit, size=(fan_in, fan_out))
+        z = h @ W
+        h = 1 / (1 + np.exp(-z))
+        sat = float(np.mean(np.abs(z) &gt; 5))
+        stats.append((round(float(np.std(h)), 3), round(sat, 3)))
+    return stats
+
+for scheme in ('small', 'xavier', 'big'):
+    print(scheme, run_layer_stats(scheme))</code></pre><div class="code-expected"><b>Expected output</b><code>small [(0.018, 0.0), (0.049, 0.0), (0.031, 0.0), (0.031, 0.0)]
+xavier [(0.074, 0.0), (0.139, 0.0), (0.088, 0.0), (0.12, 0.0)]
+big [(0.303, 0.039), (0.428, 0.421), (0.426, 0.316), (0.391, 0.468)]</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; seed fixed at seven, all three schemes share the same random stream, output reproducible.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Three signal curves side by side: the first shrivels to a thin line after one layer (labeled 'shrivel'), the second starts stout then turns into a row of blocks (labeled 'saturate'), the third walks the whole way at even thickness (labeled 'balanced').</p><code>Too small: std 0.018 signal shrivels | too large: saturation 0.42 / 0.32 / 0.47 | Xavier: unsaturated throughout</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -255,12 +300,12 @@
 <div class="mis-no"><b>× ReLU has no saturation problem, so it can be used freely and carelessly.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>It trades 'saturating at both ends' for 'deafness on one side': the negative-half derivative is constantly zero, so neurons with over-negative biases or long-negative inputs die completely and their weights never update.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State ReLU's definition and say where it is cheaper and unsaturated compared with the S-shaped curve.</li><li>Demonstrate in code why a ReLU neuron with an over-negative bias can never wake up again.</li><li>Report hidden-layer signal standard deviations and saturation fractions under three initialization scales, and name the two failure modes.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>ReLU passes the positive half straight through and zeroes the negative: no exponentiation, no positive-half saturation, gradients flow freely — at the price of a constantly-zero negative-half derivative.</li><li>A neuron with an over-negative bias falls into the death chain: output zero, derivative zero, gradient zero, weights never updating — an oversized learning rate is the commonest pusher.</li><li>The initialization scale decides whether signal and gradient survive: too small shrivels, too large saturates; Xavier balances variance by the end widths — the first answer to the principle of matching initialization to the activation function.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%82%E6%95%B0/">Term: parameters</a></li><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: learning rate</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://proceedings.mlr.press/v9/glorot10a.html" rel="noopener">Glorot &amp; Bengio: Understanding the difficulty of training deep feedforward neural networks (the source of Xavier initialization, AISTATS 2010)</a><small>PMLR · Paper</small></li><li><a href="https://proceedings.mlr.press/v9/nair10a.html" rel="noopener">Nair &amp; Hinton: Rectified linear units improve restricted Boltzmann machines (the landmark evidence for ReLU, AISTATS 2010)</a><small>PMLR · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapters 6 and 8 (the textbook treatment of activations, optimization, and initialization)</a><small>Goodfellow, Bengio & Courville (free online draft) · Textbook consensus</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://proceedings.mlr.press/v9/glorot10a.html" rel="noopener">Glorot &amp; Bengio: Understanding the difficulty of training deep feedforward neural networks (the source of Xavier initialization, AISTATS 2010)</a><small>PMLR · Paper</small></li><li><a href="https://proceedings.mlr.press/v9/nair10a.html" rel="noopener">Nair &amp; Hinton: Rectified linear units improve restricted Boltzmann machines (the landmark evidence for ReLU, AISTATS 2010)</a><small>PMLR · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapters 6 and 8 (the textbook treatment of activations, optimization, and initialization)</a><small>Goodfellow, Bengio &amp; Courville (free online draft) · Textbook consensus</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/backpropagation/"><span>← Previous lesson</span><b>Neural networks II: backpropagation</b></a>
-<a class="next" href="/en/course/cnn-convolution-and-pooling/"><span>Next lesson →</span><b>CNN: convolution and pooling</b></a>
+<a href="../backpropagation/"><span>← Previous</span><b>Neural networks II: backpropagation</b></a>
+<a class="next" href="../cnn-convolution-and-pooling/"><span>Next →</span><b>CNN: convolution and pooling</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -272,12 +317,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -342,13 +386,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

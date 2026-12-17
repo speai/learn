@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Anatomy of a modern LLM: reading a real model's…</title>
-<meta content="L5 is graduation-level content: from 'using models' to 'designing models'. This lesson opens by dissecting a real model's config.json — what each field…" name="description"/>
+<title>Anatomy of a modern LLM | AI Course</title>
+<meta content="L5 is graduation-level content: from 'using models' to 'designing models'. This lesson opens by dissecting a real model's config.json — what each field is…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/anatomy-of-a-modern-llm/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Anatomy of a modern LLM: reading a real model's…" property="og:title"/>
-<meta content="L5 is graduation-level content: from 'using models' to 'designing models'. This lesson opens by dissecting a real model's config.json — what each field…" property="og:description"/>
+<meta content="Anatomy of a modern LLM | AI Course" property="og:title"/>
+<meta content="L5 is graduation-level content: from 'using models' to 'designing models'. This lesson opens by dissecting a real model's config.json — what each field is…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/anatomy-of-a-modern-llm/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Anatomy of a modern LLM: reading a real model's…" name="twitter:title"/><meta content="L5 is graduation-level content: from 'using models' to 'designing models'. This lesson opens by dissecting a real model's config.json — what each field…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Anatomy of a modern LLM | AI Course" name="twitter:title"/><meta content="L5 is graduation-level content: from 'using models' to 'designing models'. This lesson opens by dissecting a real model's config.json — what each field is…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anatomy of a modern LLM | AI Course","description":"L5 is graduation-level content: from 'using models' to 'designing models'. This lesson opens by dissecting a real model's config.json — what each field is…","url":"https://learn.specul.com/en/course/anatomy-of-a-modern-llm/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/anatomy-of-a-modern-llm/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L5 · Model design and research</div>
 <section class="course-hero">
 <div class="kicker">L5-01 · L5 · Model design and research</div>
 <h1>Anatomy of a modern LLM: reading a real model's config.json line by line</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: how to compute the parameter ledger</h2></header>
 <div class="ch-body"><p>Now let's compute the parameter ledger hands-on. Model parameters are distributed in three blocks: the embedding layer (vocabulary × hidden dimension), per-layer attention and FFN, and the output head (hidden dimension × vocabulary). We compute once with a toy config to see how much each block takes and what the total is. In the parameter ledger algorithm: the QKV projections in attention are hidden × hidden × 3 (one matrix each for Q, K, V), plus KV projections (hidden × kv_dim × 2 for GQA). FFN is hidden × intermediate × 2 (two matrices for gate and up, one for down). Multiplying these matrices gives the parameters per layer. The field names of this toy config match the real HuggingFace config (hidden_size, num_hidden_layers, etc.), so after learning you can directly read real model config files. In the parameter ledger: MoE (mixture-of-experts) models have a different ledger — total parameters are large but activated parameters are small. This lesson first learns the dense model ledger; MoE is covered specially in lesson 5.5.</p><p>Run the code and look at the results: embedding 0.52B, per-layer attention 58.7M, per-layer FFN 90.2M, total 5.81B (toy scale, comparable to a real 8B-class model). Note two rules: FFN is more expensive than attention (larger intermediate dimension), and embedding and output head are the big blocks (vocabulary × hidden dimension). The action for this segment: run the code once, then change hidden_size or layers and watch how the parameters change. The practical value of the parameter ledger: estimating VRAM. Parameter count × bytes per parameter ≈ weight size — 8B parameters × 2 bytes (fp16) ≈ 16GB. Plus KV cache and activations, that is the total inference VRAM. The VRAM ledger of L4 closes the loop here. The third practical value of the parameter ledger: judging whether a model is worth it. An 8B model needs 16GB VRAM; if the task can be done well by a 4B model, why spend double the VRAM? The parameter ledger helps you compute clearly whether capability gain and cost gain match.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/anatomy-of-a-modern-llm/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/anatomy-of-a-modern-llm/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A parameter distribution chart: embedding, attention, FFN, and output head shares</p><code>Parameter ledger: embedding V×H + per-layer attention/FFN + output head H×V</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× num_key_value_heads can be the same as num_attention_heads — no need to distinguish.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not the same. kv_heads fewer than heads is GQA: multiple Q heads share one set of KV, saving KV cache. kv_heads equal to heads is the original MHA with a large cache; only fewer than heads saves.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Read config.json line by line: the meaning of key fields such as hidden_size, num_hidden_layers, and num_attention_heads.</li><li>Compute the parameter ledger: how many parameters the embedding, attention, FFN, and output head each take.</li><li>Explain the constraints between configuration items: head dimension = hidden_size / heads, FFN intermediate dimension about 2.7x hidden, etc.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>config.json is the model's ID card: hidden_size width, layers depth, heads perspectives, kv_heads saves cache, vocab vocabulary.</li><li>Parameter ledger: embedding V×H + per-layer attention/FFN + output head H×V; FFN is more expensive than attention, and embedding and output head are the big blocks.</li><li>Constraints: head dimension=hidden/heads, FFN≈2.7×hidden, kv_heads≤heads — designing a model requires computing the ledger, not filling in randomly.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/">Term: Attention</a></li><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/">Term: Positional Encoding</a></li><li><a href="https://learn.specul.com/en/term/%E5%B1%82%E5%BD%92%E4%B8%80%E5%8C%96/">Term: Layer Normalization</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://huggingface.co/docs/transformers/model_doc/auto" rel="noopener">Hugging Face model config documentation</a><small>Hugging Face · Official docs</small></li><li><a href="https://arxiv.org/abs/2307.09288" rel="noopener">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><small>arXiv:2307.09288 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/video-generation-internals/"><span>← Previous lesson</span><b>Video Generation Internals: Diffusion and Temporal Modeling</b></a>
-<a class="next" href="/en/course/attention-variants/"><span>Next lesson →</span><b>Attention variants: GQA / MQA / MLA / sliding window — what each swaps</b></a>
+<a href="../video-generation-internals/"><span>← Previous</span><b>Video Generation Internals: Diffusion and Temporal Modeling</b></a>
+<a class="next" href="../attention-variants/"><span>Next →</span><b>Attention variants: GQA / MQA / MLA / sliding window — what each swaps</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';
