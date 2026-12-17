@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Serving: from one user to a thousand | Learn AI</title>
+<title>Serving: from one user to a thousand | AI Course</title>
 <meta content="No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/serving-from-one-to-a-thousand/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Serving: from one user to a thousand | Learn AI" property="og:title"/>
+<meta content="Serving: from one user to a thousand | AI Course" property="og:title"/>
 <meta content="No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/serving-from-one-to-a-thousand/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Serving: from one user to a thousand | Learn AI" name="twitter:title"/><meta content="No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Serving: from one user to a thousand | AI Course" name="twitter:title"/><meta content="No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Serving: from one user to a thousand | AI Course","description":"No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API…","url":"https://learn.specul.com/en/course/serving-from-one-to-a-thousand/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/serving-from-one-to-a-thousand/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-15 · L4 · The LLM stack</div>
 <h1>Serving: from one user to a thousand</h1>
@@ -236,7 +236,7 @@
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Hands-on: the trade-off between server count and queuing</h2></header>
 <div class="ch-body"><p>Now let's compute the trade-off between server count and queuing hands-on. We simulate 100 requests, each serving for 1 unit of time, with 1/2/4/8 servers, and see how the maximum queue length changes. More servers mean shorter queues — but higher cost. This demo is a simplified simulation (random arrival times, fixed service time); real systems also consider request length differences, network overhead, etc. The simplifying assumptions of this demo must be acknowledged: arrival times are uniformly random, service time is fixed at 1 unit. In real scenarios request lengths vary enormously (a sentence and a paper differ by a hundred times), and service time distribution is long-tailed — so real queuing is more complex than the demo. This demo can also be extended: if service time is not fixed at 1 but randomly distributed (say 0.5 to 2 units), queuing will be longer — long-tail requests block the way. This is why real services set "timeouts": requests waiting too long are disconnected directly — do not let one long request block the queue.</p><p>Run the code and look at the results: with 1 server the maximum queue is 11.36 units, with 2 it is 1.28, with 4 it is 0.05, with 8 it is 0. The rule is obvious: from 1 to 2 servers, the queue drops from 11 to 1 — a huge gain; from 4 to 8, the queue drops from 0.05 to 0 — a tiny gain but double the cost. So 'how many to add' depends on marginal returns — when the queue is already short enough, do not add more. The results also have an insight: queuing does not decrease linearly. From 1 to 2 servers the gain is huge, from 2 to 4 it shrinks, from 4 to 8 there is almost no gain. This is "diminishing marginal returns" — when service scaling reaches a certain point, adding machines is worse than optimizing single-machine efficiency.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/serving-from-one-to-a-thousand/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/serving-from-one-to-a-thousand/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: maximum queue length decreases as servers go from 1/2/4/8</p><code>More servers mean shorter queues but higher cost — find the balance point</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Rate limiting is a sign of a bad service — a good service should accept everyone.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Exactly the opposite. Rate limiting is a mark of a mature service: politely rejecting beyond capacity is ten thousand times better than forcing it until it crashes. A service that accepts everyone affects everyone when it crashes.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the three steps of serving: what single-process API, load balancing, and queues with rate limiting each solve.</li><li>Compute the trade-off between server count and queuing: more servers mean shorter queues but higher cost.</li><li>Explain the essence of 'from one user to a thousand': the architectural shift from single-point service to distributed system.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Three steps of serving: single-process API to start, load balancing for scaling and fault tolerance, queues and rate limiting to hold the line.</li><li>Server count and queuing are a trade-off: 1 server queues 11, 2 queues 1, 4 queues 0.05 — add machines by marginal returns.</li><li>The essence of serving is an architectural shift: from a single-point tool to a distributed system; trade-off matters more than mindless scaling.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/API%20-%20%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8/">Term: API</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li><li><a href="https://learn.specul.com/en/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/">Term: First-token latency</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener">vLLM official documentation (serving deployment)</a><small>vLLM · Official docs</small></li><li><a href="https://en.wikipedia.org/wiki/Load_balancing_(computing)" rel="noopener">Fundamental consensus on queueing theory and load balancing</a><small>Wikipedia · Textbook consensus</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/speculative-decoding-and-batching/"><span>← Previous lesson</span><b>Speculative decoding and batching: intuition for throughput optimization</b></a>
-<a class="next" href="/en/course/build-your-own-eval-set/"><span>Next lesson →</span><b>Build your own eval set: representative questions and scoring rules</b></a>
+<a href="../speculative-decoding-and-batching/"><span>← Previous</span><b>Speculative decoding and batching: intuition for throughput optimization</b></a>
+<a class="next" href="../build-your-own-eval-set/"><span>Next →</span><b>Build your own eval set: representative questions and scoring rules</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

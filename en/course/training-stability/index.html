@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Training stability: loss spike and divergence…</title>
-<meta content="All hyperparameters are tuned — why does training still go wrong? This lesson covers training stability: the causes and troubleshooting checklists of…" name="description"/>
+<title>Training stability | AI Course</title>
+<meta content="All hyperparameters are tuned — why does training still go wrong? This lesson covers training stability: the causes and troubleshooting checklists of loss…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/training-stability/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Training stability: loss spike and divergence…" property="og:title"/>
-<meta content="All hyperparameters are tuned — why does training still go wrong? This lesson covers training stability: the causes and troubleshooting checklists of…" property="og:description"/>
+<meta content="Training stability | AI Course" property="og:title"/>
+<meta content="All hyperparameters are tuned — why does training still go wrong? This lesson covers training stability: the causes and troubleshooting checklists of loss…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/training-stability/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Training stability: loss spike and divergence…" name="twitter:title"/><meta content="All hyperparameters are tuned — why does training still go wrong? This lesson covers training stability: the causes and troubleshooting checklists of…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Training stability | AI Course" name="twitter:title"/><meta content="All hyperparameters are tuned — why does training still go wrong? This lesson covers training stability: the causes and troubleshooting checklists of loss…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Training stability | AI Course","description":"All hyperparameters are tuned — why does training still go wrong? This lesson covers training stability: the causes and troubleshooting checklists of loss…","url":"https://learn.specul.com/en/course/training-stability/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/training-stability/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L5 · Model design and research</div>
 <section class="course-hero">
 <div class="kicker">L5-12 · L5 · Model design and research</div>
 <h1>Training stability: loss spike and divergence troubleshooting</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: spike impact and troubleshooting means</h2></header>
 <div class="ch-body"><p>Now let's see the step impact of a spike and troubleshooting means hands-on. We simulate a 10-dimensional objective function, inject a large gradient at step 50 (simulating an abnormal batch), and compare three means: no intervention, gradient clipping (norm ≤ 1), reduced learning rate (0.01). See how much the parameter step size of the spike step differs. The spike injection method in this demo is multiplying the gradient by 50 at step 50 — simulating the extreme case of an abnormal batch. The gradient amplification factor of real spike is not necessarily 50; it may be 5x or 500x; but the mechanism of large gradient → large step is independent of the amplification factor — the demo is enough to understand the troubleshooting logic.</p><p>Run the code and look at the results: with no intervention the spike gradient norm is 8.8 and parameter step 0.44 (large step pushes parameters away); after gradient clipping the gradient norm is compressed to 1.0 and step to 0.05 (root cure — step is compressed); after reducing lr to 0.01 the step is 1.00 (symptom cure — step is smaller but gradient norm is still high, and small lr affects normal training). Conclusion: gradient clipping is the first-choice troubleshooting means for spike. The action for this segment: run the code once, then change the spike multiplier or clipping threshold and watch how the step changes. When running the code, note: the spike in the demo is injecting a fixed large gradient (50x); real spike sources are more complex (the gradient size of abnormal batches varies with data). But the mechanism of large gradient → large step → parameters pushed away is consistent — the demo is enough to understand the troubleshooting logic. The comparison of the three means in the demo also reveals an engineering principle: troubleshooting means should choose the root cure. Clipping directly compresses step (root cure), reducing lr only compresses step not gradient (symptom cure), no intervention leaves it to fate. When choosing a means, first ask: does it compress the cause or the effect?</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/training-stability/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/training-stability/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison table: parameter step size of the spike step under no intervention / gradient clipping / reduced learning rate</p><code>No intervention step 0.44, clipping compresses to 0.05 (root cure), reduced lr 1.00 (symptom cure)</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Training stability is the trainer business — architecture design does not need to care.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Architecture affects stability: Pre-LN is more robust than Post-LN, RMSNorm is more stable than LayerNorm, MoE routing needs stable lr. Choose architecture components with good stability during design — stability is designed, not just tuned.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the causes of loss spike: abnormal batch, numerical problems, large gradient steps — parameters pushed away from the optimum.</li><li>Troubleshoot divergence: gradient clipping to compress step size, reducing learning rate to reduce impact, checking data to find abnormal batches.</li><li>Explain preventive means: gradient clipping always on, loss monitoring, frequent checkpoint saving — stability is the fuse of training.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Loss spike causes: abnormal batch, numerical problems, large gradient steps — parameters pushed away from the optimum; loss often self-heals after a spike.</li><li>Troubleshooting checklist: explosion check clipping, not moving check lr and data, spike check abnormal batch; gradient clipping is the first choice for spike (root cure).</li><li>Prevention four-piece set: clipping always on, loss monitoring, frequent checkpoint saving, data checking — stability is the fuse of training.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: Learning Rate</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1811.04046" rel="noopener">Don't Decay the Learning Rate, Increase the Batch Size</a><small>arXiv:1811.04046 · Paper</small></li><li><a href="https://pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html" rel="noopener">PyTorch gradient clipping documentation</a><small>PyTorch · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/hyperparameter-selection/"><span>← Previous lesson</span><b>Hyperparameter selection: lr / warmup / batch / weight decay</b></a>
-<a class="next" href="/en/course/knowledge-distillation/"><span>Next lesson →</span><b>Distillation: how large-model capability sinks into a small model</b></a>
+<a href="../hyperparameter-selection/"><span>← Previous</span><b>Hyperparameter selection: lr / warmup / batch / weight decay</b></a>
+<a class="next" href="../knowledge-distillation/"><span>Next →</span><b>Distillation: how large-model capability sinks into a small model</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

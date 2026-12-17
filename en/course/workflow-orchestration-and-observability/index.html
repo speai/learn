@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Workflow orchestration and observability: from demo to…</title>
-<meta content="B6 · Track B · Integrating AI into systems" name="description"/>
+<title>Workflow orchestration and observability | AI Course</title>
+<meta content="From demo to deliverable. This lesson covers workflow orchestration and observability: fixed processes with human-machine collaboration (key steps confirmed by…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/workflow-orchestration-and-observability/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Workflow orchestration and observability: from demo to…" property="og:title"/>
-<meta content="B6 · Track B · Integrating AI into systems" property="og:description"/>
+<meta content="Workflow orchestration and observability | AI Course" property="og:title"/>
+<meta content="From demo to deliverable. This lesson covers workflow orchestration and observability: fixed processes with human-machine collaboration (key steps confirmed by…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/workflow-orchestration-and-observability/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Workflow orchestration and observability: from demo to…" name="twitter:title"/><meta content="B6 · Track B · Integrating AI into systems" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Workflow orchestration and observability | AI Course" name="twitter:title"/><meta content="From demo to deliverable. This lesson covers workflow orchestration and observability: fixed processes with human-machine collaboration (key steps confirmed by…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Workflow orchestration and observability | AI Course","description":"From demo to deliverable. This lesson covers workflow orchestration and observability: fixed processes with human-machine collaboration (key steps confirmed by…","url":"https://learn.specul.com/en/course/workflow-orchestration-and-observability/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/workflow-orchestration-and-observability/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track B · Integrating AI into systems</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track B · Integrating AI into systems</div>
 <section class="course-hero">
 <div class="kicker">B6 · Track B · Integrating AI into systems</div>
 <h1>Workflow orchestration and observability: from demo to deliverable</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: four-element statistics</h2></header>
 <div class="ch-body"><p>Now let us see four-element statistics hands-on. We simulate: ① a fixed four-step process (extract/confirm/generate/spot-check); ② three orchestration patterns (serial/parallel/evaluate-optimize); ③ four observability elements (5 calls: call chain c1-c5, input-output 600+300 tokens, average duration 1000ms, error rate 20%); ④ a five-gap checklist from demo to deliverable. On the statistics module of the demo: statistics must have time windows — the 20% error rate is the window value of these 5 calls; a longer window (a day/a week) is the true level. Small-sample statistics deceive; windows must be long enough. On the process module of the demo: processes must be visualized — draw the four-step process as a flowchart (steps plus arrows plus confirmation-point marks); team alignment relies on diagrams not documents. Flowcharts are the universal language of orchestration. On the pattern module of the demo: patterns can be nested — each subtask in parallel can be a small serial process. Nested orchestration organizes complex systems in layers: big processes wrapping small ones, each layer simple.</p><p>Run the code and look at the results: a fixed four-step process, three patterns, four-element statistics (5 calls/900 tokens/average 1000ms/error rate 20%), a five-gap checklist. The action for this segment: run the code once, then add a few calls to see how the statistics change. See also the L2-15 statistics: the statistics lesson covers the law of large numbers — the more samples, the closer to truth. The error rate of 5 calls fluctuates greatly; 500 calls are stable. Statistical thinking runs through observability. Another point: error rates must be viewed by dimension — statistics by model version, by feature, by time period locate the problem source.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/workflow-orchestration-and-observability/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/workflow-orchestration-and-observability/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: fixed process, three patterns, four-element statistics (5 calls/900 tokens/1000ms/20%)</p><code>Hands-on demo: four-element statistics — error rates, durations, and costs can all be calculated</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× If the demo runs, delivery is not far.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Far from it. From demo to deliverable lie five mountains: fixed process plus exception handling, concurrency and rate limiting, log alerts, cost monitoring, evaluation and regression. Every mountain is engineering effort; the demo is only the start.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Understand orchestration: fixed process plus human-machine collaboration (key decision points confirmed by humans), three patterns (serial dependency/parallel independence/evaluate-optimize quality).</li><li>Do observability: four-element tracing (call chain/input-output/token/duration) — error rates, average durations, and costs must all be statable.</li><li>Know the delivery gaps: five gaps from demo to deliverable (process/concurrency/logs/cost/evaluation) — each gap a delivery item.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Fixed process and human-machine collaboration: reliable production systems are mostly human-machine collaborative fixed processes — key decision points to humans, repetitive labor to AI.</li><li>Three orchestration patterns: serial (step dependencies), parallel (independent subtasks save time), evaluate-optimize (high quality requirements with multi-round iteration) — choose by task.</li><li>Four observability elements: call chain, input-output, token consumption, duration — error rates/average durations/costs are statable, problems are traceable.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%BC%96%E6%8E%92/">Term: Workflow orchestration</a></li><li><a href="https://learn.specul.com/en/term/%E7%BC%96%E6%8E%92%E6%A8%A1%E5%BC%8F/">Term: Orchestration patterns</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li><li><a href="https://learn.specul.com/en/term/Workflow%20%E8%BF%98%E6%98%AF%20Agent/">Term: Workflow or agent</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Anthropic building effective agents guide</a><small>Anthropic · Official docs</small></li><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry specification</a><small>OpenTelemetry · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/structured-output-engineering/"><span>← Previous lesson</span><b>Structured output engineering: schema, validation, repair</b></a>
-<a class="next" href="/en/course/evaluation-and-regression/"><span>Next lesson →</span><b>Evaluation and regression: making effectiveness measurable</b></a>
+<a href="../structured-output-engineering/"><span>← Previous</span><b>Structured output engineering: schema, validation, repair</b></a>
+<a class="next" href="../evaluation-and-regression/"><span>Next →</span><b>Evaluation and regression: making effectiveness measurable</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

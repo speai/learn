@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Speculative decoding and batching: intuition for…</title>
-<meta content="Why is the same model fast in one service and slow in another? The difference often lies in two optimizations: speculative decoding (a small model…" name="description"/>
+<title>Speculative decoding and batching | AI Course</title>
+<meta content="Why is the same model fast in one service and slow in another? The difference often lies in two optimizations: speculative decoding (a small model guesses…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/speculative-decoding-and-batching/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Speculative decoding and batching: intuition for…" property="og:title"/>
-<meta content="Why is the same model fast in one service and slow in another? The difference often lies in two optimizations: speculative decoding (a small model…" property="og:description"/>
+<meta content="Speculative decoding and batching | AI Course" property="og:title"/>
+<meta content="Why is the same model fast in one service and slow in another? The difference often lies in two optimizations: speculative decoding (a small model guesses…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/speculative-decoding-and-batching/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Speculative decoding and batching: intuition for…" name="twitter:title"/><meta content="Why is the same model fast in one service and slow in another? The difference often lies in two optimizations: speculative decoding (a small model…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Speculative decoding and batching | AI Course" name="twitter:title"/><meta content="Why is the same model fast in one service and slow in another? The difference often lies in two optimizations: speculative decoding (a small model guesses…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Speculative decoding and batching | AI Course","description":"Why is the same model fast in one service and slow in another? The difference often lies in two optimizations: speculative decoding (a small model guesses…","url":"https://learn.specul.com/en/course/speculative-decoding-and-batching/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/speculative-decoding-and-batching/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-14 · L4 · The LLM stack</div>
 <h1>Speculative decoding and batching: intuition for throughput optimization</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: compute the speculative-decoding speedup</h2></header>
 <div class="ch-body"><p>Now let's compute the speculative-decoding speedup hands-on. We set the small model's guessing hit rate to 0.6 (each position independent), and compute how many tokens the large model can produce on average per forward pass when the small model guesses 1/2/3/4/6 words. The more guessed, the higher the average output — but with diminishing marginal returns; guessing 6 words only slightly more than guessing 4. The hit rate of 0.6 in this demo is a teaching assumption. In real scenarios the hit rate varies greatly: code generation may be very high (fixed patterns), open dialogue may be very low (high randomness). So the benefit of speculative decoding must be evaluated per task — do not copy others' speedup ratios. This demo can also be extended: if the hit rate is raised from 0.6 to 0.8, the output of guessing 4 words will rise from 2.31 to about 2.9 — every bit of hit-rate improvement brings obvious returns. So "improving the quality of the small model" is the most effective optimization direction for speculative decoding.</p><p>Run the code and look at the results: guessing 1 word averages 1.60 tokens/forward, guessing 2 words 1.96, guessing 3 words 2.18, guessing 4 words 2.31, guessing 6 words 2.43. Note two rules: first, at a hit rate of 0.6, guessing 4 words is close to the ceiling; second, the more guessed, the more work the small model does, with diminishing returns. So in practice guessing 3-5 words is a common configuration. One more detail to add: the "average output" formula in the demo is 1 + p + p² + … + pᵏ, where p is the hit rate. The intuition of this formula is: the i-th position is accepted if and only if the previous i-1 are all accepted, with probability p to the i-th power. Understand this formula and you understand the math of speculative decoding.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/speculative-decoding-and-batching/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/speculative-decoding-and-batching/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: when the small model guesses 1/2/3/4/6 words, the average tokens produced per large-model forward pass</p><code>The more guessed and the higher the hit rate, the more average output — but with a ceiling</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Throughput optimization can also reduce first-token latency.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Speculative decoding and continuous batching improve throughput (generation speed); first-token latency may not change or even rise. Reducing first-token latency requires other means, such as prefill optimization.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the principle of speculative decoding: a small model guesses a few words first, the large model verifies at once, and if the guess is right it saves one large-model forward pass.</li><li>Explain the principle of continuous batching: requests arriving at different times are computed together instead of queuing.</li><li>Compute the speedup ratios of the two optimizations: speculative decoding depends on hit rate, batching on batching rate.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Speculative decoding: a small model guesses words, a large model verifies — a correct guess saves large-model forward passes, with the output distribution unchanged — pure speedup.</li><li>Continuous batching: requests join as they arrive; under high concurrency the speedup approaches the number of requests; a personal single request gets no help.</li><li>Both optimizations have costs: speculative decoding must keep a small model, batching may add waiting; throughput optimization does not equal latency optimization.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81/">Term: Speculative Decoding</a></li><li><a href="https://learn.specul.com/en/term/%E8%BF%9E%E7%BB%AD%E6%89%B9%E5%A4%84%E7%90%86/">Term: Continuous Batching</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%9E%E5%90%90/">Term: Throughput</a></li><li><a href="https://learn.specul.com/en/term/%E9%A6%96%E5%AD%97%E5%BB%B6%E8%BF%9F/">Term: First-token latency</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2211.17192" rel="noopener">Fast Inference from Transformers via Speculative Decoding (Leviathan et al.)</a><small>arXiv:2211.17192 · Paper</small></li><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener">vLLM official documentation (continuous batching)</a><small>vLLM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/inference-engines/"><span>← Previous lesson</span><b>Inference engines: how to choose llama.cpp / vLLM / Ollama</b></a>
-<a class="next" href="/en/course/serving-from-one-to-a-thousand/"><span>Next lesson →</span><b>Serving: from one user to a thousand</b></a>
+<a href="../inference-engines/"><span>← Previous</span><b>Inference engines: how to choose llama.cpp / vLLM / Ollama</b></a>
+<a class="next" href="../serving-from-one-to-a-thousand/"><span>Next →</span><b>Serving: from one user to a thousand</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

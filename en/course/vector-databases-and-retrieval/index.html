@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Vector Databases and Retrieval Storage: The Foundation of…</title>
-<meta content="What powers the retrieval in RAG — vector indexing and database selection. Five steps from embedding to retrieval (embed, store, query, nearest-neighbor…" name="description"/>
+<title>Vector Databases and Retrieval Storage | AI Course</title>
+<meta content="What powers the retrieval in RAG — vector indexing and database selection. Five steps from embedding to retrieval (embed, store, query…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/vector-databases-and-retrieval/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Vector Databases and Retrieval Storage: The Foundation of…" property="og:title"/>
-<meta content="What powers the retrieval in RAG — vector indexing and database selection. Five steps from embedding to retrieval (embed, store, query, nearest-neighbor…" property="og:description"/>
+<meta content="Vector Databases and Retrieval Storage | AI Course" property="og:title"/>
+<meta content="What powers the retrieval in RAG — vector indexing and database selection. Five steps from embedding to retrieval (embed, store, query…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/vector-databases-and-retrieval/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Vector Databases and Retrieval Storage: The Foundation of…" name="twitter:title"/><meta content="What powers the retrieval in RAG — vector indexing and database selection. Five steps from embedding to retrieval (embed, store, query, nearest-neighbor…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Vector Databases and Retrieval Storage | AI Course" name="twitter:title"/><meta content="What powers the retrieval in RAG — vector indexing and database selection. Five steps from embedding to retrieval (embed, store, query…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Vector Databases and Retrieval Storage | AI Course","description":"What powers the retrieval in RAG — vector indexing and database selection. Five steps from embedding to retrieval (embed, store, query…","url":"https://learn.specul.com/en/course/vector-databases-and-retrieval/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/vector-databases-and-retrieval/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-21 · L4 · The LLM stack</div>
 <h1>Vector Databases and Retrieval Storage: The Foundation of RAG</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Brute-Force Search numpy Demo</h2></header>
 <div class="ch-body"><p>Now run the brute-force search demo: numpy generates 2000 random 64-dimensional normalized vectors (fixed seed 11), a random query vector, dot product computes cosine similarity (after normalization dot product equals cosine), argsort takes top-5 — measured 0.20 milliseconds. This demo shows two things: first, the brute-force formula is dot product plus sorting, no magic; second, 2000 entries are milliseconds, but linear extrapolation to about a million entries is over 100 milliseconds, tens of millions is seconds — when scale rises brute force cannot hold, which is the reason ANN exists. Another point: why normalization makes dot product equal cosine — after normalization vector lengths are one, the length terms in the dot-product formula vanish leaving only the angle cosine. This trick is standard preprocessing for vector retrieval: normalize first then use dot-product (inner-product) indexes, saving one division. Mathematical beauty in engineering details.</p><p>Run the code and see the results: five-step flow, brute-force demo, two index families, four selection dimensions, tool tour. The action for this part: change n to 20000 in the demo and run again; record the time change — seeing with your own eyes that time grows linearly with scale makes the necessity of ANN grow out of the numbers. Change one parameter, watch one rule: this is the basic skill of experiment lessons. On scale experiment suggestion for the hands-on part: change n from 2000 to 20000 to 200000, record times — three points form a linear curve; extrapolating to million-scale time is clear at a glance. Experimental data beats intuition: those who have seen the curve do not underestimate ANN necessity. Changing parameters to watch rules is the basic skill of experiment lessons: change one variable at a time so time changes can be attributed to scale.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/vector-databases-and-retrieval/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/vector-databases-and-retrieval/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A brute-force demo diagram: 2000 vectors dot-product sorted top-5, 0.20ms labeled, linear-extrapolation arrow to million scale.</p><code>Brute-force demo: 2000 entries 0.20ms; linear extrapolation million scale cannot hold — the reason for ANN.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Selection follows fame — the most famous one must be the best.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Selection follows four dimensions by scenario: Chroma lightweight for prototyping, pgvector cheapest if you already run Postgres, Milvus distributed for million-scale production, FAISS full toolbox for algorithm research. Fame and fit are different things — the one fitting your data scale and ops capability is the best.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know five retrieval steps: embed (text chunks to vectors), store (vectors plus text plus metadata with index), query (question to vector by the same model), nearest-neighbor search (ANN finds nearest K), rerank (optionalfine reranking).</li><li>Know the magnitude gap between brute force and ANN: 2000 entries brute force is milliseconds; millions brute force is seconds — ANN (HNSW graph index / IVF inverted index) compresses millions back to milliseconds.</li><li>select by four dimensions: scale (ten-thousands casual / millions need ANN / hundreds of millions need distributed), latency (milliseconds choose HNSW), filtering (metadata-filter needs), cost (memory type expensive / disk type cheap).</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Five retrieval steps: embed, store, query, nearest-neighbor search, rerank — the vector database manages the middle three.</li><li>Brute force versus ANN gap: millions brute force seconds, ANN milliseconds — HNSW graph and IVF inverted families.</li><li>Four selection dimensions: scale, latency, filtering, cost — choose by scenario, not fame.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="B2">Lesson: B2 RAG Full Chain</a></li><li><a href="L2-09">Lesson: L2-09 Vectors</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://faiss.ai" rel="noopener">FAISS docs (Meta AI)</a><small>Meta · Official docs</small></li><li><a href="https://arxiv.org/abs/1603.09320" rel="noopener">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs (HNSW)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/l4-selftest-deployment-chain/"><span>← Previous lesson</span><b>End-of-section self-test: the full deployment chain</b></a>
-<a class="next" href="/en/course/video-generation-internals/"><span>Next lesson →</span><b>Video Generation Internals: Diffusion and Temporal Modeling</b></a>
+<a href="../l4-selftest-deployment-chain/"><span>← Previous</span><b>End-of-section self-test: the full deployment chain</b></a>
+<a class="next" href="../video-generation-internals/"><span>Next →</span><b>Video Generation Internals: Diffusion and Temporal Modeling</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

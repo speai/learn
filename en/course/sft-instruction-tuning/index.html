@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>SFT: instruction fine-tuning | Learn AI</title>
-<meta content="Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning. This lesson assembles a conversation into a…" name="description"/>
+<title>SFT: instruction fine-tuning | AI Course</title>
+<meta content="Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/sft-instruction-tuning/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="SFT: instruction fine-tuning | Learn AI" property="og:title"/>
-<meta content="Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning. This lesson assembles a conversation into a…" property="og:description"/>
+<meta content="SFT: instruction fine-tuning | AI Course" property="og:title"/>
+<meta content="Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/sft-instruction-tuning/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="SFT: instruction fine-tuning | Learn AI" name="twitter:title"/><meta content="Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning. This lesson assembles a conversation into a…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="SFT: instruction fine-tuning | AI Course" name="twitter:title"/><meta content="Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SFT: instruction fine-tuning | AI Course","description":"Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning.","url":"https://learn.specul.com/en/course/sft-instruction-tuning/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/sft-instruction-tuning/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-04 · L4 · The LLM stack</div>
 <h1>SFT: instruction fine-tuning</h1>
@@ -226,7 +226,18 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> One standard sample</h2></header>
 <div class="ch-body"><p>SFT data is usually stored as JSON, its core being a conversation record: who said what, in order. The script below assembles a record into a training sample: the user's turn is wrapped in user and assistant markers, the model's turn follows the assistant marker, and an end symbol closes the sample. Run it and look at the output: the single-turn sample has 65 characters in total, of which 27 are response characters — 42 percent, less than half. Remember this ratio; the next act explains what it means. Vendors write the markers differently — some use special symbols, some role names — the forms vary but the idea is the same: make explicit where the model is supposed to speak. One easily overlooked role in samples: the system prompt. It sets the model's identity and boundaries, usually sits at the very front of the conversation, and must be carried along unchanged at inference time.</p><p>A multi-turn sample is just a longer conversation record: history accumulates into the same sample in order, and every turn the model should answer is marked. The multi-turn example in the script has 108 characters in total and 42 response characters. Note one detail: markers are only a convention; what really matters is that the template used in training matches the template used at inference character for character — train with one set of markers and infer with another, and the model meets unfamiliar symbols at inference time and the format collapses. This is the most common self-inflicted wound in SFT engineering, and it raises no error; the output just stops looking right. The longer the history the bigger the sample: multi-turn conversations keep growing, and both training and inference costs rise with them, so real systems truncate or summarize early history — another lesson of long-conversation engineering. Your action here: run the script, add one turn of your own to the conversation record, and watch how the totals and the response share change.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/sft-instruction-tuning/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/sft-instruction-tuning/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A conversation is taken apart into blocks: user blocks and assistant blocks stacked alternately, assistant blocks highlighted</p><code>Single turn: 65 chars / 27 response / 42%; multi-turn: 108 / 42; train and inference templates must match exactly</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚖</span> The loss mask: gradients count only the response</h2></header>
+<div class="ch-body"><p>Why does the response share matter? Because during SFT training the loss is computed only on the 'response' part: questions, markers, and history are masked out and contribute no gradient. Intuitively this is right: what we want the model to learn is 'how to answer', not 'how to ask' — the question is input, not a learning target. In the single-turn sample, 27 response characters make up 42 percent; the remaining 58 percent only serves as context. In multi-turn samples, every turn's response counts toward the loss while all question parts are masked. The word 'mask' sounds mysterious, but the implementation is just a string of zeros and ones: ones count toward the loss, zeros do not. So the data-engineering emphasis on 'keep every sample clean' gains new meaning here: a dirty question pollutes response learning as context.</p><p>The mask has two practical consequences. First, data utilization: in samples with long questions and short answers, most characters are masked, so training is inefficient — when collecting data, keep the question part lean and let background not drown the signal. Second, format learning: the markers themselves are masked, so the model does not learn 'how to write markers' from the loss; it learns from context that 'after the assistant marker, response content should follow'. This also explains why template mismatch is so insidious: the model raises no error; it simply stops outputting in the format you expect. Common misconception: some think masking the question means storing less data, but the question is still stored in full in the sample — it simply does not count toward the loss. Your action here: estimate the response share of one of your own samples — if it is below 20 percent, ask whether the question part is too long.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A sample is colored: the question part is gray (masked), the response part is lit (counted), with a row of zeros and ones beside it</p><code>Mask = a string of zeros and ones: ones count, zeros don't; long questions + short answers = wasted training</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">♻</span> Quality over quantity</h2></header>
+<div class="ch-body"><p>SFT data carries a counterintuitive conclusion: quality matters far more than quantity. The LIMA paper ran a classic experiment: aligning with just one thousand carefully curated samples brought performance close to what much larger datasets achieved. The script below simulates an 'illusion of quantity': two hundred instructions look like plenty, but after normalization and deduplication only twenty-eight remain — eight out of every ten are variants that differ only in punctuation or extra spaces; the quality gate then drops four more, leaving twenty-four truly effective items. The count is inflated 8.3-fold. In other words, if you plan training and evaluation around 'two hundred samples', you are really only studying twenty-four lessons. This also explains a phenomenon: some teams label instruction datasets with hundreds of thousands of entries, yet on inspection the content is highly homogeneous — the count is inflated; only the effective information is real.</p><p>Note one detail in the script output: the quality gate also dropped a legitimate instruction containing an English proper noun. This is no accident — coarse filters inevitably produce false positives, so real pipelines pair them with manual spot-checks: pull a few items from the dropped pile, confirm they deserve dropping, then apply the filter at scale. The lesson from duplicates runs deeper: repeated samples over-reinforce a few patterns, so at inference the model keeps circling the same sentences. The workflow order for SFT data is therefore: deduplicate first, then set the quality gate, then manual spot-checks, and only then talk about scale. The reverse also works: trial-train in small batches, confirm the data recipe with evaluation, then scale up — data engineering is always evaluation-driven. Your action here: run the script, change the quality gate's Chinese-share threshold from 0.5 to 0.3, and see whether the wrongly dropped instruction comes back to life.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/sft-instruction-tuning/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A funnel with a sieve: two hundred instructions are poured in, only twenty-four fall out the bottom, and variant duplicates drop into a recycling bin</p><code>200 → 28 after dedup → 24 effective; inflated 8.3×; coarse filters misfire, pair with spot-checks</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -249,12 +260,12 @@
 <div class="mis-no"><b>× Small mismatches between training and inference templates are harmless.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>When templates mismatch, the model meets unfamiliar symbols at inference and the format collapses without any error. Training and inference templates must match character for character.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain what SFT changes relative to pretraining: same objective, different data shape and loss mask.</li><li>Write a standard instruction and multi-turn sample and explain the loss mask.</li><li>Argue quality-over-quantity with dedup and quality-gate numbers.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>SFT continues training on 'instruction + demonstration answer' data: the objective function is unchanged; the data shape and the loss mask change.</li><li>The loss counts only the response — the samples in this lesson run at a 42% response share, and long questions with short answers waste training.</li><li>Quality beats quantity: deduplicate first, then the quality gate, then manual spot-checks; and training and inference templates must match character for character.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%A2%84%E8%AE%AD%E7%BB%83/">Term: Pretraining</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">Term: Reinforcement learning</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">Training language models to follow instructions with human feedback (InstructGPT, Ouyang et al.)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2305.11206" rel="noopener">LIMA: Less Is More for Alignment (Zhou et al.)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/pretraining-engineering/"><span>← Previous lesson</span><b>Pretraining engineering: distributed training, mixed precision, and checkpoint resume</b></a>
-<a class="next" href="/en/course/rlhf-and-dpo/"><span>Next lesson →</span><b>RLHF and DPO: two generations of preference alignment</b></a>
+<a href="../pretraining-engineering/"><span>← Previous</span><b>Pretraining engineering: distributed training, mixed precision, and checkpoint resume</b></a>
+<a class="next" href="../rlhf-and-dpo/"><span>Next →</span><b>RLHF and DPO: two generations of preference alignment</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -266,12 +277,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -336,13 +346,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

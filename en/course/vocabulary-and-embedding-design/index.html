@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Vocabulary and embedding design: multilingual vocabularies…</title>
-<meta content="The vocabulary determines how many words the model knows, and the embedding layer turns tokens into vectors. This lesson covers how to set vocabulary…" name="description"/>
+<title>Vocabulary and embedding design | AI Course</title>
+<meta content="The vocabulary determines how many words the model knows, and the embedding layer turns tokens into vectors." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/vocabulary-and-embedding-design/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Vocabulary and embedding design: multilingual vocabularies…" property="og:title"/>
-<meta content="The vocabulary determines how many words the model knows, and the embedding layer turns tokens into vectors. This lesson covers how to set vocabulary…" property="og:description"/>
+<meta content="Vocabulary and embedding design | AI Course" property="og:title"/>
+<meta content="The vocabulary determines how many words the model knows, and the embedding layer turns tokens into vectors." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/vocabulary-and-embedding-design/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Vocabulary and embedding design: multilingual vocabularies…" name="twitter:title"/><meta content="The vocabulary determines how many words the model knows, and the embedding layer turns tokens into vectors. This lesson covers how to set vocabulary…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Vocabulary and embedding design | AI Course" name="twitter:title"/><meta content="The vocabulary determines how many words the model knows, and the embedding layer turns tokens into vectors." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Vocabulary and embedding design | AI Course","description":"The vocabulary determines how many words the model knows, and the embedding layer turns tokens into vectors.","url":"https://learn.specul.com/en/course/vocabulary-and-embedding-design/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/vocabulary-and-embedding-design/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L5 · Model design and research</div>
 <section class="course-hero">
 <div class="kicker">L5-06 · L5 · Model design and research</div>
 <h1>Vocabulary and embedding design: multilingual vocabularies and embedding sharing</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: vocabulary strategies and the embedding parameter ledger</h2></header>
 <div class="ch-body"><p>Now let's see the vocabulary strategies and embedding parameter ledger hands-on. We construct three vocabularies: Chinese only, Chinese-English mixed, and Chinese-English-code mixed, to see the word count differences; then compute the embedding parameter ledger — embedding matrix = vocab × hidden — to see how vocabulary size affects the parameter count. The vocabulary in this demo is toy scale (8-21 words); real vocabularies are tens of thousands to over a hundred thousand. But the logic of vocabulary strategy determining coverage and embedding parameters = vocab × hidden is consistent — the toy version is enough to understand the parameter ledger. The demo also shows an important property: different vocabulary strategies have different coverage — a Chinese-only vocabulary collapses when handling English (words not in the table), and a Chinese-English-code vocabulary can handle anything but is expensive. The balance of coverage and cost lies in the vocabulary strategy.</p><p>Run the code and look at the results: Chinese only 8 words, Chinese-English mixed 15 words, Chinese-English-code 21 words — the vocabulary strategy determines the coverage. Embedding parameter ledger: vocabulary 8000 × hidden 4096 = 32.8M, 32000 × 4096 = 131.1M, 128000 × 4096 = 524.3M — the larger the vocabulary, the more expensive the embedding. The action for this segment: run the code once, then change hidden or vocabulary size and watch how the parameters change. When running the code, note: the embedding matrix is randomly initialized, so the vector distance between the Chinese word for number and data is meaningless. After real embedding training, synonyms with similar meanings are close — this is trained semantics, not randomly assigned. The third insight of the parameter ledger: the choice of vocabulary size depends on the task proportion. If the task is Chinese-English mixed, the vocabulary must be enough for both; if pure Chinese, the vocabulary prioritizes Chinese. The vocabulary is not the more complete the better — extra words occupy parameters and slow training.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/vocabulary-and-embedding-design/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/vocabulary-and-embedding-design/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison table: word counts of three vocabulary strategies + embedding parameter ledger (vocab × hidden)</p><code>Embedding parameters = vocab × hidden; the larger the vocabulary, the more expensive the embedding</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Embedding sharing clearly reduces model quality; large models should not use it.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. Small model sharing is almost lossless; large model sharing may slightly reduce quality but saves many parameters (vocab × hidden doubled). Whether to share must be measured — not an absolute conclusion.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the trade-off of vocabulary size: a large vocabulary supports multilingual and code but embedding parameters are expensive.</li><li>Compute the embedding parameter ledger: vocab × hidden, and why embedding sharing saves half.</li><li>Explain the role of the embedding layer: mapping tokens to vectors — the model's internal dictionary.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Vocabulary = the model's dictionary; size determines multilingual and code support — large is expensive, small is narrow; balance by target language.</li><li>Embedding parameters = vocab × hidden; 128K vocabulary × 4096 hidden = 524M — the larger the vocabulary, the more expensive.</li><li>Embedding sharing: input embedding and output head use the same matrix, parameters saved by half, almost lossless for small models.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%8D%E8%A1%A8/">Term: Vocabulary</a></li><li><a href="https://learn.specul.com/en/term/%E5%B5%8C%E5%85%A5%E5%B1%82/">Term: Embedding Layer</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/">Term: Embedding / Vector</a></li><li><a href="https://learn.specul.com/en/term/MoE%20-%20%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6/">Term: Mixture of Experts</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2307.09288" rel="noopener">Llama 2: Open Foundation and Fine-Tuned Chat Models</a><small>arXiv:2307.09288 · Paper</small></li><li><a href="https://huggingface.co/learn/nlp-course/chapter6/1" rel="noopener">Hugging Face tokenizers course (vocabulary and embedding)</a><small>Hugging Face · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/mixture-of-experts/"><span>← Previous lesson</span><b>Mixture of Experts: sparse routing and activated parameters</b></a>
-<a class="next" href="/en/course/multimodal-access/"><span>Next lesson →</span><b>Multimodal access: how the visual encoder connects to the language model</b></a>
+<a href="../mixture-of-experts/"><span>← Previous</span><b>Mixture of Experts: sparse routing and activated parameters</b></a>
+<a class="next" href="../multimodal-access/"><span>Next →</span><b>Multimodal access: how the visual encoder connects to the language model</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

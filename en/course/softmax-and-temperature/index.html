@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Probability II: softmax and temperature — from scores to…</title>
-<meta content="L2-14 · L2 · Coding and math foundations" name="description"/>
+<title>Probability II: softmax and temperature | AI Course</title>
+<meta content="What a model computes at each step is a set of arbitrary scores, not probabilities. Softmax normalizes scores into a distribution summing to one…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/softmax-and-temperature/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Probability II: softmax and temperature — from scores to…" property="og:title"/>
-<meta content="L2-14 · L2 · Coding and math foundations" property="og:description"/>
+<meta content="Probability II: softmax and temperature | AI Course" property="og:title"/>
+<meta content="What a model computes at each step is a set of arbitrary scores, not probabilities. Softmax normalizes scores into a distribution summing to one…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/softmax-and-temperature/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Probability II: softmax and temperature — from scores to…" name="twitter:title"/><meta content="L2-14 · L2 · Coding and math foundations" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Probability II: softmax and temperature | AI Course" name="twitter:title"/><meta content="What a model computes at each step is a set of arbitrary scores, not probabilities. Softmax normalizes scores into a distribution summing to one…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Probability II: softmax and temperature | AI Course","description":"What a model computes at each step is a set of arbitrary scores, not probabilities. Softmax normalizes scores into a distribution summing to one…","url":"https://learn.specul.com/en/course/softmax-and-temperature/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/softmax-and-temperature/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L2 · Coding and math foundations</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L2 · Coding and math foundations</div>
 <section class="course-hero">
 <div class="kicker">L2-14 · L2 · Coding and math foundations</div>
 <h1>Probability II: softmax and temperature — from scores to sampling</h1>
@@ -226,7 +226,18 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Hand-writing softmax: three lines of code and one life-saving detail</h2></header>
 <div class="ch-body"><p>Softmax can be written in three lines: subtract the max, take the exponential, divide by the sum. Of these three steps, the first looks most unnecessary — subtracting the max does not change the result at all, because softmax is invariant to 'adding the same number to every score': the exponential turns the common added term into a common multiplicative factor, which cancels exactly in the division. But in floating-point arithmetic this step is life-saving: the range of exp is astonishingly large, and when scores reach around a thousand, exp overflows straight to infinity and the whole probability table becomes NaN. Subtracting the max first presses the highest score down to zero, exp(0) equals one, and the other scores become relative gaps — the numbers immediately behave. This technique is called 'numerical stability,' a standard move in almost every deep learning framework's softmax implementation. Action: read the code first, predict what the two output lines for the large scores will be, then run.</p><p>Read the output: the small scores [2.0, 1.0, 0.5] give probabilities [0.629, 0.231, 0.14], summing to exactly one; the large scores [1000, 1001, 1002] exponentiated directly give three infs — the scene of the overflow accident; subtracting the max first gives the healthy [0.09, 0.245, 0.665]. Note one detail: the two groups actually produce the same probability gaps — the score differences are one and 0.5 in both cases, and after exponential amplification the probability ratios are identical. In other words, softmax cares only about the 'gaps' between scores, not their absolute sizes. This property returns in the next section on temperature: dividing every score by the same number scales the gaps proportionally. Action: change the large scores to [10000, 10001, 10002], run again, and see whether overflow still happens.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/softmax-and-temperature/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the seed is 7, and rng is passed in as a parameter — the function never sets a seed, guaranteeing reproducibility.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/softmax-and-temperature/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A three-stage little machine: the 'subtract the max' floodgate first levels the water, the 'exp' roadroller amplifies gaps, the 'divide by sum' balance trims the total to one; a sign beside reads 'large scores overflow on the spot without subtracting the max.'</p><code>softmax in three lines: z - z.max() → exp → divide by sum; large scores [1000, 1001, 1002] exponentiated directly give inf</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> Temperature: the knob that sharpens or flattens the distribution</h2></header>
+<div class="ch-body"><p>Now add the first knob. The rule is simple: before softmax, divide every score by a number T. This T is called temperature, borrowing the physics concept that describes 'how vigorous molecular motion is.' When T is below one, dividing by it amplifies the score gaps, the exponential amplifies even fiercer, and the distribution sharpens — probability concentrates more on the highest-scoring candidate; when T is above one, it shrinks the gaps, the distribution flattens, and the candidates' probabilities draw closer to each other. As T approaches zero, the distribution approaches 'all-in on the top score,' equivalent to giving up randomness and always picking the most likely one; as T approaches infinity, the distribution approaches uniform, and every candidate gets an equal chance. One knob, continuously adjustable from 'fully deterministic' to 'fully random.' In physics, temperature indeed marks how vigorous molecular motion is — the hotter, the wilder the motion; the analogy partly holds here too: the higher T, the wilder the 'candidate molecules' move. Where the analogy breaks must also be stated: the scores here are not energies, and T is not a real temperature — it is merely a scaling factor. Action: guess first — when T equals 0.1, how close does the top score's probability get — then verify in code.</p><p>The code computes the probability table at three temperatures. The scores are still [2.0, 1.0, 0.5], and the candidates are the three words cat, dog, and fish. Read the output: at T=0.5, cat's probability climbs to 0.844 while fish is pressed down to 0.042 — a very sharp distribution; T=1.0 is the standard softmax, 0.629, 0.231, 0.14; at T=2.0, cat drops to 0.481 and fish rises to 0.227 — the three are clearly drawing closer. The sums of all three rows are one: temperature changes the shape, not the rules. Remember these felt numbers: on the same set of scores, temperature can push the top score's probability from 0.48 to 0.84 — that is the knob's order of effect. Action: change the temperature to 0.1 and run it once, to see whether cat's probability really approaches one.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A knob labeled T is turning: toward small, the probability fan sharpens and the top candidate monopolizes the fan face; toward large, the fan flattens and the three candidates' probabilities draw closer; a small line at the bottom reads 'the sum is always one.'</p><code>T&lt;1 sharp | T=1 standard | T&gt;1 flat; T→0 always picks the top score, T→infinity approaches uniform</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✍</span> Hands-on: writing a temperature sampler</h2></header>
+<div class="ch-body"><p>With the probability table in hand, the sampler is just one more loop: compute the distribution at the current temperature, draw one by weighted lottery, append it to the sequence, and repeat n times. The code defines a temperature_sample function: the parameter list is scores, temperature, number of samples, and the random generator; inside is a single loop that repeatedly calls softmax and rng.choice. Note that the random generator is passed in as a parameter — this is a good habit: the caller controls the seed, the function never sets one secretly, so results stay reproducible and comparable. Run it and compare the two sampling sequences: at T=0.5, cat appears five times out of six, with only one dog sneaking in; at T=2.0, fish appears twice, and the sequence is visibly more 'varied.' Same scores, same number of draws, only the temperature differs — yet the style of the output is completely different. Action: run the code, compare the two sequences position by position, and count how often each word appears.</p><p>Take the two sequences apart. At T=0.5 the distribution is [0.844, 0.114, 0.042], so the draws are essentially 'cat's turn,' occasionally interrupted by dog — this is low-temperature behavior: stable, repetitive, rarely surprising you, suitable for tasks needing certainty like extraction and code. At T=2.0 the distribution is [0.481, 0.292, 0.227], and the three words take turns on stage — fish, which had almost no chance at low temperature, gets its share at high temperature. This is high-temperature behavior: diverse and divergent, suitable for creative scenarios like naming and brainstorming. But the boundary must be stated: high temperature does not create quality, only variation — if the distribution itself is poor, more draws only expose it; nor does low temperature guarantee correctness, it merely repeats the same answer more often. Action: change n to 20, run each temperature once, count each word's frequency, and compare against the probability table.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/softmax-and-temperature/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A sampler pipeline: compute the distribution, draw a ball, record, repeat six times; on the left screen the low-temperature sequence is nearly all cat, on the right the high-temperature sequence rotates through all three words, with the temperature knob in the middle pointing at the current setting.</p><code>temperature_sample: loop { softmax → rng.choice → append }; same scores, same draws, different temperature, different style</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -249,12 +260,12 @@
 <div class="mis-no"><b>× Setting the temperature to zero guarantees the answer is correct.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Zero temperature (greedy decoding) guarantees only that 'the same input gives the same output,' not that the output is correct. If the model's most confident answer is itself wrong, lowering the temperature only makes it repeat the same mistake more steadily.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State the definition of softmax in one sentence and explain why the probabilities sum to one.</li><li>Hand-write a numerically stable softmax function and explain the role of 'subtract the max first.'</li><li>Predict and verify how temperature changes the sharpness or flatness of the distribution.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Softmax turns a set of arbitrary scores into a probability distribution summing to one: exponential first to make positive and amplify gaps, then divide by the total to normalize; subtracting the max first is the numerical-stability operation.</li><li>Temperature divides the scores by T before softmax: smaller T sharpens, larger flattens; it changes the shape of the distribution, not the sum-to-one rule.</li><li>A temperature sampler is a loop of 'compute the distribution, draw one, append'; the same scores yield different styles at different temperatures — temperature governs style, not correctness.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%B8%A9%E5%BA%A6%E8%B0%83%E9%AB%98%E4%BC%9A%E6%9B%B4%E8%81%AA%E6%98%8E/">Guide: Does raising temperature make it smarter</a></li><li><a href="https://learn.specul.com/en/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/">Term: Logits and probability distributions</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 6: deep feed-forward networks (softmax output)</a><small>Goodfellow, Bengio &amp; Courville (MIT Press) · Textbook consensus</small></li><li><a href="https://arxiv.org/abs/1904.09751" rel="noopener">Paper: The Curious Case of Neural Text Degeneration (decoding strategies such as temperature)</a><small>arXiv（Holtzman et al.） · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/" rel="noopener">Site term: Temperature</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/probability-distributions/"><span>← Previous lesson</span><b>Probability I: distributions — sampling text out of a probability table</b></a>
-<a class="next" href="/en/course/statistics-basics/"><span>Next lesson →</span><b>Statistical foundations: means, variances, and a confidence interval for evaluation scores</b></a>
+<a href="../probability-distributions/"><span>← Previous</span><b>Probability I: distributions — sampling text out of a probability table</b></a>
+<a class="next" href="../statistics-basics/"><span>Next →</span><b>Statistical foundations: means, variances, and a confidence interval for evaluation scores</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -266,12 +277,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -336,13 +346,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

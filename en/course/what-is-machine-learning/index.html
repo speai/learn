@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>What is machine learning — from hand-written rules to…</title>
-<meta content="L3-01 · L3 · ML and deep learning principles" name="description"/>
+<title>What is machine learning | AI Course</title>
+<meta content="The same spelling-correction task, two contestants: a hand-written correction dictionary versus a corrector that counts word frequencies out of data." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/what-is-machine-learning/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="What is machine learning — from hand-written rules to…" property="og:title"/>
-<meta content="L3-01 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="What is machine learning | AI Course" property="og:title"/>
+<meta content="The same spelling-correction task, two contestants: a hand-written correction dictionary versus a corrector that counts word frequencies out of data." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/what-is-machine-learning/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="What is machine learning — from hand-written rules to…" name="twitter:title"/><meta content="L3-01 · L3 · ML and deep learning principles" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="What is machine learning | AI Course" name="twitter:title"/><meta content="The same spelling-correction task, two contestants: a hand-written correction dictionary versus a corrector that counts word frequencies out of data." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"What is machine learning | AI Course","description":"The same spelling-correction task, two contestants: a hand-written correction dictionary versus a corrector that counts word frequencies out of data.","url":"https://learn.specul.com/en/course/what-is-machine-learning/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/what-is-machine-learning/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-01 · L3 · ML and deep learning principles</div>
 <h1>What is machine learning — from hand-written rules to learning from data</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> The learned version: letting the computer count from the data itself</h2></header>
 <div class="ch-body"><p>The learned version's quiet revolution is this: no 'which typo becomes which word' rule is hand-written at all. Instead, two pieces of data are handed to the computer — a vocabulary and word frequencies. The vocabulary lists which words the system knows; the frequencies record how many times each word appeared in the corpus. Together they are the entire 'knowledge,' counted straight out of data. The correction procedure shrinks to one simple decision: when an unknown word arrives, compute its edit distance to every word in the vocabulary — how many single-character changes it takes to turn the typo into that word — pick the closest one, and break ties by preferring the more frequent word. Notice that not a single typo-mapping line appears anywhere: what a word should become is decided entirely by the statistics of the data. This is the smallest complete form of 'learning from data': the data supplies the pattern, the decision function uses it. It is far from real intelligence, but the direction is right — rules driven by data, starting here.</p><p>Before walking through the code, note the structure: the script has three parts. First, the vocabulary and frequencies — fifteen words with their counts, simulating statistics counted out of a corpus. Second, the hand-written dictionary: those same five rules from the previous section, kept as the control group. Third, two correction functions — the table-lookup rule-based version, and the learned version using 'edit distance plus frequency.' The program then manufactures typos for ten target words in three ways: swapping two adjacent letters, dropping a letter, or doubling a letter, mimicking the three classic typing slips. Finally both versions take the test, printing each correction and both hit rates. Two details deserve attention: the edit-distance function is the standard dynamic-programming implementation counting character changes; and the learned version only considers candidates within distance two, giving up on corrections beyond that. Action: run the code, note the two hit rates, and find the one question the learned version got wrong.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/what-is-machine-learning/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Environment: Python 3.14, standard library only; typo generation depends on random seed 2026, so the output is reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/what-is-machine-learning/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A computer spreads out a fifteen-word vocabulary and counts each entry; a typo walks up, compares 'how many steps away' with every word in the list, and finally circles the closest one.</p><code>Learned version = vocabulary + frequencies (data) | Correction = closest edit distance + frequency tie-break</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Only complex algorithms count as machine learning; counting word frequencies does not.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The boundary of machine learning lies in 'rules coming from data,' not in algorithmic complexity; counting frequencies is already the smallest form of learning from data, and large models are its scaled-up version.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State the dividing line between the rule-based and learned versions in terms of where the rules come from, in your own words.</li><li>Run the spelling-correction comparison and report both versions' hit rates.</li><li>Explain why the learned version turns 'cta' into 'data' instead of 'cat'.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Traditional programming has people write rules and machines execute them; machine learning has people supply data and answers while machines induce the rules.</li><li>In the spelling-correction experiment, the handwritten dictionary scored two out of ten while the frequency-learned corrector scored nine — the coverage gap comes from how the rules are produced.</li><li>The learned version's ability and its errors share one source, the data: no context, frequency bias, and nothing beyond the data — the starting point for understanding every model.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/">Term: unsupervised learning</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E6%90%AD%E4%B8%80%E6%9D%A1%E6%9C%80%E5%B0%8F%E8%AF%84%E6%B5%8B%E6%B5%81%E7%A8%8B/">Guide: how to build a minimal evaluation pipeline</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 1: Introduction (machine learning and learning from data)</a><small>Goodfellow, Bengio & Courville (open access) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" rel="noopener">Site term: machine learning</a><small>Specul Learn · Glossary entry</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 1: Introduction (machine learning and learning from data)</a><small>Goodfellow, Bengio &amp; Courville (open access) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" rel="noopener">Site term: machine learning</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/why-outputs-vary/"><span>← Previous lesson</span><b>Why the same prompt gives different outputs</b></a>
-<a class="next" href="/en/course/train-val-test/"><span>Next lesson →</span><b>Three sets of data: train, validation, and test — don't let the model peek at the answers</b></a>
+<a href="../why-outputs-vary/"><span>← Previous</span><b>Why the same prompt gives different outputs</b></a>
+<a class="next" href="../train-val-test/"><span>Next →</span><b>Three sets of data: train, validation, and test — don't let the model peek at the answers</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

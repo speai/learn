@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Structured output engineering: schema, validation, repair…</title>
-<meta content="B5 · Track B · Integrating AI into systems" name="description"/>
+<title>Structured output engineering: schema, validation, repair | AI Course</title>
+<meta content="Making model output machine-parseable structures. This lesson covers structured output engineering: the difference between prose and JSON (programs take fields…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/structured-output-engineering/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Structured output engineering: schema, validation, repair…" property="og:title"/>
-<meta content="B5 · Track B · Integrating AI into systems" property="og:description"/>
+<meta content="Structured output engineering: schema, validation, repair | AI Course" property="og:title"/>
+<meta content="Making model output machine-parseable structures. This lesson covers structured output engineering: the difference between prose and JSON (programs take fields…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/structured-output-engineering/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Structured output engineering: schema, validation, repair…" name="twitter:title"/><meta content="B5 · Track B · Integrating AI into systems" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Structured output engineering: schema, validation, repair | AI Course" name="twitter:title"/><meta content="Making model output machine-parseable structures. This lesson covers structured output engineering: the difference between prose and JSON (programs take fields…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Structured output engineering: schema, validation, repair | AI Course","description":"Making model output machine-parseable structures. This lesson covers structured output engineering: the difference between prose and JSON (programs take fields…","url":"https://learn.specul.com/en/course/structured-output-engineering/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/structured-output-engineering/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track B · Integrating AI into systems</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track B · Integrating AI into systems</div>
 <section class="course-hero">
 <div class="kicker">B5 · Track B · Integrating AI into systems</div>
 <h1>Structured output engineering: schema, validation, repair</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: validation and repair</h2></header>
 <div class="ch-body"><p>Now let us see validation and repair hands-on. We simulate: ① prose versus JSON (the same information in two forms); ② schema validation (three samples: complete and legal passes, age string type error, missing age field); ③ repair flow (age '42' auto-converted to int, hobbies 'mountaineering' wrapped into a list). Validation catches errors, repair fixes them; a two-step closed loop. On the validation module of the demo: validation errors must be readable — age type error (want int) is much more useful than validation failed. Error messages with field name, expected type, and actual value make repair targeted. On the repair module of the demo: repair is not omnipotent — semantic errors (fixing age 42 into name 42) cannot be repaired; only re-asking or manual work works. Repair covers format and type errors; semantic errors need other approaches. On the schema module of the demo: the validator implementation can be simple — a function checking field existence plus type matching is enough; no need for heavyweight frameworks. A simple reliable validator matters more than a complex powerful one.</p><p>Run the code and look at the results: prose versus JSON comparison, three validation samples (1 pass 2 errors), repair flow (age to integer, hobbies wrapped in list). The action for this segment: run the code once, then add one of your error samples to see how validation reports. See also the L2-13 probability: the probability lesson covers distribution sampling — model output has randomness; the same prompt may output differently multiple times. Validation always on prevents randomness from slipping through: every output must pass once. Cost perspective on validation always on: validation is pure computation (microsecond level), re-asking is a full call (second level plus money) — validation is so cheap there is no reason not to enable it.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/structured-output-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/structured-output-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: prose versus JSON, three validation samples (1 pass 2 errors), repair flow</p><code>Hands-on demo: validation catches three error types, repair tiered by cost</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Structured output is a one-time project — once the schema is defined, never mind it.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. The model drifts (the same prompt may output differently) and the business changes (fields must be added or modified) — validation always on plus failure-rate monitoring plus schema version management; structured output is a continuous project.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Understand structured output: prose for humans, JSON for programs — schema first defines the structure (fields/types/required), the premise of tool calling.</li><li>Validate and repair: schema validation catches three types (missing fields/wrong types/wrong formats), repair tiers (default values → auto conversion → re-ask) ordered by cost.</li><li>Know the engineering checklist: schema first, validation always on, repair tiers, retry limit (2 times), log tracing — validation failure rate is a quality metric.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Schema first: three elements — fields (which keys exist), types (value types), required (which must exist) — the contract between model and program.</li><li>Validation and repair: schema validation catches three error types (missing fields/wrong types/wrong formats); repair tiers defaults → auto conversion → re-ask, re-ask limit 2 times.</li><li>Five engineering checklist items: schema first, validation always on, repair tiers, retry limit, log tracing — validation failure rate is a quality metric to monitor.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/">Term: Structured output</a></li><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/">Term: Tool calling</a></li><li><a href="https://learn.specul.com/en/term/%E8%BE%93%E5%87%BA%E8%B6%8A%E7%95%8C%E4%B8%8E%E6%8B%92%E7%AD%94/">Term: Output overreach and refusal</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">OpenAI structured outputs guide</a><small>OpenAI · Official docs</small></li><li><a href="https://json-schema.org/specification" rel="noopener">JSON Schema specification</a><small>JSON Schema · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/mcp-and-tool-ecosystem/"><span>← Previous lesson</span><b>MCP and tool ecosystem: safe tool integration</b></a>
-<a class="next" href="/en/course/workflow-orchestration-and-observability/"><span>Next lesson →</span><b>Workflow orchestration and observability: from demo to deliverable</b></a>
+<a href="../mcp-and-tool-ecosystem/"><span>← Previous</span><b>MCP and tool ecosystem: safe tool integration</b></a>
+<a class="next" href="../workflow-orchestration-and-observability/"><span>Next →</span><b>Workflow orchestration and observability: from demo to deliverable</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

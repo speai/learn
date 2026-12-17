@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Where VRAM actually goes | Learn AI</title>
-<meta content="Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom. Longer context…" name="description"/>
+<title>Where VRAM actually goes | AI Course</title>
+<meta content="Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/where-vram-goes/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Where VRAM actually goes | Learn AI" property="og:title"/>
-<meta content="Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom. Longer context…" property="og:description"/>
+<meta content="Where VRAM actually goes | AI Course" property="og:title"/>
+<meta content="Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/where-vram-goes/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,15 +138,15 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Where VRAM actually goes | Learn AI" name="twitter:title"/><meta content="Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom. Longer context…" name="twitter:description"/><link href="https://learn.specul.com/course/where-vram-goes/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/where-vram-goes/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/where-vram-goes/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Where VRAM actually goes | Learn AI","description":"Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom. Longer context…","url":"https://learn.specul.com/en/course/where-vram-goes/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
-</head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Where VRAM actually goes | AI Course" name="twitter:title"/><meta content="Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom." name="twitter:description"/><link href="https://learn.specul.com/course/where-vram-goes/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/where-vram-goes/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/where-vram-goes/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Where VRAM actually goes | AI Course","description":"Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom.","url":"https://learn.specul.com/en/course/where-vram-goes/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -168,7 +169,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/where-vram-goes/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -204,9 +205,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L17 · L4 · The LLM stack</div>
 <h1>Where VRAM actually goes</h1>
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× More VRAM means faster generation.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Capacity decides whether it fits; speed depends mainly on bandwidth and compute.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Name the three main consumers of VRAM.</li><li>Explain why longer context eats more VRAM.</li><li>Estimate the headroom to leave for one request.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>VRAM goes to weights, the KV cache and runtime headroom.</li><li>Weights follow parameter count × precision; cache follows length × concurrency.</li><li>Capacity decides whether it runs; bandwidth decides how fast.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%98%BE%E5%AD%98/">Term: VRAM</a></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV cache</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%98%BE%E5%AD%98/" rel="noopener">Internal term: VRAM</a><small>Learn AI · internal</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">Internal term: KV cache</a><small>Learn AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E4%BB%A3%E4%BB%B7/" rel="noopener">Internal term: cost of context window</a><small>Learn AI · internal</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/reading-benchmarks/"><span>← Previous lesson</span><b>Reading benchmarks: what a leaderboard cannot tell you</b></a>
-<a class="next" href="/en/course/quantisation-tradeoffs/"><span>Next lesson →</span><b>Quantisation: size, speed and quality</b></a>
+<a href="../reading-benchmarks/"><span>← Previous</span><b>Reading benchmarks: what a leaderboard cannot tell you</b></a>
+<a class="next" href="../quantisation-tradeoffs/"><span>Next →</span><b>Quantisation: size, speed and quality</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

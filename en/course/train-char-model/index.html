@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Hands-on: training a character-level model | Learn AI</title>
-<meta content="L3-19 · L3 · ML and deep learning principles Assemble the parts from earlier lessons — vocabulary, embeddings, the training loop, sampling — into a character…" name="description"/>
+<title>Hands-on: training a character-level model | AI Course</title>
+<meta content="Assemble the parts from earlier lessons — vocabulary, embeddings, the training loop, sampling — into a character-level model you can train on an ordinary…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/train-char-model/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Hands-on: training a character-level model | Learn AI" property="og:title"/>
-<meta content="L3-19 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="Hands-on: training a character-level model | AI Course" property="og:title"/>
+<meta content="Assemble the parts from earlier lessons — vocabulary, embeddings, the training loop, sampling — into a character-level model you can train on an ordinary…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/train-char-model/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,15 +138,15 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Hands-on: training a character-level model | Learn AI" name="twitter:title"/><meta content="L3-19 · L3 · ML and deep learning principles" name="twitter:description"/><link href="https://learn.specul.com/course/train-char-model/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/train-char-model/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/train-char-model/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Hands-on: training a character-level model | Learn AI","description":"L3-19 · L3 · ML and deep learning principles Assemble the parts from earlier lessons — vocabulary, embeddings, the training loop, sampling — into a character…","url":"https://learn.specul.com/en/course/train-char-model/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
-</head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Hands-on: training a character-level model | AI Course" name="twitter:title"/><meta content="Assemble the parts from earlier lessons — vocabulary, embeddings, the training loop, sampling — into a character-level model you can train on an ordinary…" name="twitter:description"/><link href="https://learn.specul.com/course/train-char-model/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/train-char-model/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/train-char-model/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Hands-on: training a character-level model | AI Course","description":"Assemble the parts from earlier lessons — vocabulary, embeddings, the training loop, sampling — into a character-level model you can train on an ordinary…","url":"https://learn.specul.com/en/course/train-char-model/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -168,7 +169,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/train-char-model/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -204,9 +205,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-19 · L3 · ML and deep learning principles</div>
 <h1>Hands-on: training a character-level model</h1>
@@ -227,13 +227,241 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> Step one: data and tokenizer</h2></header>
 <div class="ch-body"><p>Step one: data and tokenizer. The corpus is thirty invented names joined by newlines, each name ending with a newline — that newline is the model's 'name finished' signal, used again in act five's generation. The tokenizer is the simplest kind: character level. Every character that appears counts as one token, plus one padding symbol for the beginning, for a vocabulary of 27. The context window takes 3 characters; sliding along the corpus cuts out 126 training sequences: given the previous 3 characters, predict the fourth. Note the input window excludes the target character itself — the first draft of this script stepped right into that pit: wrap the target into the input and the model merely 'copies' the last character, the loss drops to nearly zero instantly, and generation falls into a character loop. Data leakage is the classic first lesson of hands-on work. The tell is a one-line question: can the model see the answer while solving this? If yes, it leaks.</p><p>Read the output: vocabulary 27, 126 training sequences, and three examples — three padding symbols predict the first letter a, two paddings plus a predict m, padding plus am predict y. Those three examples are the model's birth certificate: at the start of a name it has only paddings and the first letter to lean on, and how every later character grows is learned entirely from the corpus. Action: edit the names list in the script, add a few names of your own, rerun, and watch how the sequence count moves; then guess — if the corpus grew tenfold, how many times would the sequence count grow? Guess first, verify after. If your added names contain rare letters, the vocabulary grows — vocab size sets the number of output candidates, which is exactly why it shifts the loss baseline.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/train-char-model/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>names = ['amy', 'ben', 'cal', 'dee', 'eve', 'fin', 'gus', 'hal',
+         'iva', 'jo', 'kim', 'lou', 'mia', 'ned', 'ora', 'pip',
+         'ron', 'sam', 'ted', 'uma', 'wen', 'zoe', 'marco', 'elena',
+         'nina', 'liam', 'noa', 'ava', 'kai', 'lexi']
+corpus = '\n'.join(names) + '\n'   # every name ends with a newline
+
+chars = sorted(set(corpus))
+vocab = ['&lt;pad&gt;'] + chars
+stoi = {c: i for i, c in enumerate(vocab)}
+itos = {i: c for i, c in enumerate(vocab)}
+print('vocab size:', len(vocab))
+
+ctx = 3
+xs, ys = [], []
+seq = ['&lt;pad&gt;'] * ctx + list(corpus)
+for i in range(ctx, len(seq)):
+    xs.append([stoi[c] for c in seq[i - ctx:i]])   # last ctx chars, target excluded
+    ys.append(stoi[seq[i]])
+print('training sequences:', len(xs))
+
+def show(ids):
+    return ''.join(itos[i] for i in ids).replace('&lt;pad&gt;', '.')
+
+for k in range(3):
+    print('example:', show(xs[k]), '-&gt;', itos[ys[k]])</code></pre><div class="code-expected"><b>Expected output</b><code>vocab size: 27
+training sequences: 126
+example: ... -&gt; a
+example: ..a -&gt; m
+example: .am -&gt; y</code></div></div>
+<div class="ch-visual"><b>Visual cue</b><p>A slicing animation: a line of names is cut character by character by a slider labeled 'window 3'; each cut produces a 'context → target' card, and the cards pile up into 126.</p><code>Vocab 27 | sequences 126 | input window excludes the target</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Step two: the model — embeddings, hidden layer, softmax head</h2></header>
+<div class="ch-body"><p>Step two: the model. The structure is simple: an embedding layer, one hidden layer, and a softmax head. The embedding layer turns each character into a 24-dimensional vector; the 3 characters in the context window concatenate into a 72-dimensional input; the hidden layer has 96 neurons with ReLU activation; the output layer maps back to 27 logits, one score per character, and softmax turns scores into probabilities. Do the parameter arithmetic: the embedding table is 27 times 24, plus two weight matrices and biases, a few thousand in total — small enough to see clearly, yet complete in every organ a language model needs: representation, transformation, nonlinearity, scoring, normalization. 3.8 said neural networks are 'layers of matrix multiplication'; this model is exactly three matrix multiplications plus one activation function, nothing more. Keep this structure in mind: every later lesson adds tricks on top of these three steps rather than replacing them.</p><p>Why an embedding layer instead of feeding one-hot vectors directly? Because embeddings let characters with 'similar roles' acquire similar vectors during training: the model discovers on its own that e and a often appear in similar positions — the character-level version of 3.7's word-vector intuition. Now another detail: initialization scale. The embedding uses a standard deviation of 0.3 and the weight matrices 0.1 — too large and the initial logits blow up with unstable gradients; too small and the signal vanishes layer by layer. 3.10 compared initialization effects in detail; here we simply take conservative values that work and move on. Action: find the four initialization lines in the script and circle the four numbers 24, 96, 0.3, and 0.1 — later experiments will turn exactly these knobs. One-hot vectors would run too, but 27-dim one-hot carries no notion of similarity; the small embedding dimension is where the character of each letter gets learned.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A cutaway: characters enter the embedding layer as small vector blocks, three concatenate into a bar, pass through the hidden layer's neuron web, and emerge from the softmax head as 27 tubes at different probability heights.</p><code>27 chars → 24-dim embedding → 72-dim input → 96 hidden → 27 logits</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">☀</span> Step three: the training loop</h2></header>
+<div class="ch-body"><p>Step three: the training loop. The script below is the complete training code: data, model, and training loop in one run. The core is four things, cycled in order: forward to compute the loss; backward to compute each parameter's gradient via the chain rule; update parameters at the learning rate; return to the first. Backpropagation is exactly the layer-by-layer application of 3.9's chain rule: the output layer's gradient is 'predicted probability minus the true answer', passed inward layer by layer, every step a matrix multiplication or an outer product — no magic. The learning rate is 0.05 with full batches: every step averages gradients over all 126 sequences before one update — stable but slow; with a larger corpus you would switch to mini-batches, an old topic from 3.16. The seed is fixed at 7, so every run produces the identical curve. The order of the four is fixed: without the forward loss, backward has no starting point; without backward gradients, updates have no direction.</p><p>Read the loss curve: it starts at 3.3 and falls through 1.2, 0.35, 0.16, ending at 0.12. What is 3.3? The natural log of 27 — guessing blindly among 27 characters costs exactly that, so the curve's starting point is the 'zero knowledge' baseline. Reaching 0.12 means the model's average confidence about the next character is already high. But note: this is a thirty-name toy corpus, so the loss can be pushed extremely low, essentially amounting to memorization; on real language the loss settles at a higher level — and that is precisely where generalization lives, as 3.3 warned: the harder it memorizes, the riskier generalization becomes. Action: change the learning rate to 0.3, rerun, and watch where the curve collapses; then set it back to 0.05 and feel what 'step size' means. For a deeper cut, rerun with only 200 steps: the curve stops halfway down — undertrained and overtrained are the two ends of the same curve.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
+
+# --- Step 1: data and tokenizer ---
+names = ['amy', 'ben', 'cal', 'dee', 'eve', 'fin', 'gus', 'hal',
+         'iva', 'jo', 'kim', 'lou', 'mia', 'ned', 'ora', 'pip',
+         'ron', 'sam', 'ted', 'uma', 'wen', 'zoe', 'marco', 'elena',
+         'nina', 'liam', 'noa', 'ava', 'kai', 'lexi']
+corpus = '\n'.join(names) + '\n'   # every name ends with a newline
+
+chars = sorted(set(corpus))
+vocab = ['&lt;pad&gt;'] + chars
+stoi = {c: i for i, c in enumerate(vocab)}
+itos = {i: c for i, c in enumerate(vocab)}
+V = len(vocab)
+
+ctx = 3
+xs, ys = [], []
+seq = ['&lt;pad&gt;'] * ctx + list(corpus)
+for i in range(ctx, len(seq)):
+    xs.append([stoi[c] for c in seq[i - ctx:i]])   # last ctx chars, target excluded
+    ys.append(stoi[seq[i]])
+X = np.array(xs)
+Y = np.array(ys)
+print('vocab size:', V, '| training sequences:', len(X))
+
+# --- Step 2: model (embed -&gt; hidden -&gt; logits) ---
+rng = np.random.default_rng(7)
+D = 24   # embedding size
+H = 96   # hidden size
+E = rng.normal(0, 0.3, (V, D))
+W1 = rng.normal(0, 0.1, (ctx * D, H))
+b1 = np.zeros(H)
+W2 = rng.normal(0, 0.1, (H, V))
+b2 = np.zeros(V)
+
+def forward(xi):
+    emb = E[xi].reshape(1, -1)          # concatenate ctx embeddings
+    z1 = emb @ W1 + b1
+    h = np.maximum(z1, 0)               # ReLU
+    logits = h @ W2 + b2
+    return emb, z1, h, logits
+
+def softmax(z):
+    z = z - z.max()
+    e = np.exp(z)
+    return e / e.sum()
+
+# --- Step 3: training loop ---
+lr = 0.05
+steps = 2000
+for step in range(steps):
+    loss_sum = 0.0
+    dE = np.zeros_like(E)
+    dW1 = np.zeros_like(W1)
+    db1 = np.zeros_like(b1)
+    dW2 = np.zeros_like(W2)
+    db2 = np.zeros_like(b2)
+    for xi, yi in zip(X, Y):
+        emb, z1, h, logits = forward(xi)
+        p = softmax(logits)[0]
+        loss_sum += -np.log(p[yi] + 1e-12)
+        dlogits = p.copy()
+        dlogits[yi] -= 1
+        dW2 += np.outer(h[0], dlogits)
+        db2 += dlogits
+        dh = W2 @ dlogits
+        dz1 = dh * (z1[0] &gt; 0)
+        dW1 += np.outer(emb[0], dz1)
+        db1 += dz1
+        demb = (dz1 @ W1.T).reshape(ctx, D)
+        for k in range(ctx):
+            dE[xi[k]] += demb[k]
+    n = len(X)
+    if step % 500 == 0 or step == steps - 1:
+        print('step', step, '| loss', round(loss_sum / n, 3))
+    E -= lr * dE / n
+    W1 -= lr * dW1 / n
+    b1 -= lr * db1 / n
+    W2 -= lr * dW2 / n
+    b2 -= lr * db2 / n</code></pre><div class="code-expected"><b>Expected output</b><code>vocab size: 27 | training sequences: 126
+step 0 | loss 3.315
+step 500 | loss 1.225
+step 1000 | loss 0.352
+step 1500 | loss 0.161
+step 1999 | loss 0.118</code></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A loop animation: three gears (forward, backward, update) mesh and turn; beside them the loss curve slides from 3.3 down to 0.12, with the ln27 baseline marked beneath.</p><code>Forward → backward → update | lr = 0.05 | start = ln27 ≈ 3.3</code></div>
 </section>
 <section class="chapter" id="s4">
 <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">✍</span> Steps four and five: sampling and reading the output</h2></header>
 <div class="ch-body"><p>Step four: sampling generation. The script below appends the generation part to the same training script: given a seed beginning, predict one character, attach it to the end of the context, predict the next — this is autoregressive generation, the same mechanism as 3.16, only with a larger context. Two details deserve a pause. First, the decoding constraint: only when the last two characters happen to form the ending of a real name is the model allowed to emit a newline and stop; otherwise the newline's score is masked out. Without this constraint the model stops too early and often returns just the seed. Second, temperature: 0 is greedy, taking the highest-scoring character each time; 1.0 samples from the probability distribution, so identical inputs may differ run to run. The sampling seed is fixed at 11, keeping results reproducible. Why is the constraint needed? Because the model has seen 'newline after name' too many times and wants to stop at any moment; the constraint does not decide for the model — it holds the line for the reader.</p><p>Read the generation output: greedy from 'mar' produces marco — the longest name in the corpus; greedy always walks the most certain path, so it recovers the most common route seen in training. Temperature 1.0 from 'le' produces ledeva — a name absent from the corpus, a new combination the model mixed out of the character patterns of le, de, and va. That is temperature's value: greedy reproduces, sampling creates. But remember the boundary too: what it mixes is character-level statistical pattern, not meaning — 'ledeva looks like a name' only because the corpus is made of names. Action: change the seed, the temperature, and the sampling seed; run a few more times and collect new names; then ask yourself: why would greedy never produce ledeva? The answer hides in the probabilities: no single step of ledeva is the top score, and greedy only walks top scores; temperature admits the runners-up into the candidate pool, and only then can combinations happen.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/train-char-model/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
+
+# --- Step 1: data and tokenizer ---
+names = ['amy', 'ben', 'cal', 'dee', 'eve', 'fin', 'gus', 'hal',
+         'iva', 'jo', 'kim', 'lou', 'mia', 'ned', 'ora', 'pip',
+         'ron', 'sam', 'ted', 'uma', 'wen', 'zoe', 'marco', 'elena',
+         'nina', 'liam', 'noa', 'ava', 'kai', 'lexi']
+corpus = '\n'.join(names) + '\n'   # every name ends with a newline
+
+chars = sorted(set(corpus))
+vocab = ['&lt;pad&gt;'] + chars
+stoi = {c: i for i, c in enumerate(vocab)}
+itos = {i: c for i, c in enumerate(vocab)}
+V = len(vocab)
+
+ctx = 3
+xs, ys = [], []
+seq = ['&lt;pad&gt;'] * ctx + list(corpus)
+for i in range(ctx, len(seq)):
+    xs.append([stoi[c] for c in seq[i - ctx:i]])   # last ctx chars, target excluded
+    ys.append(stoi[seq[i]])
+X = np.array(xs)
+Y = np.array(ys)
+
+# --- Step 2: model (embed -&gt; hidden -&gt; logits) ---
+rng = np.random.default_rng(7)
+D = 24   # embedding size
+H = 96   # hidden size
+E = rng.normal(0, 0.3, (V, D))
+W1 = rng.normal(0, 0.1, (ctx * D, H))
+b1 = np.zeros(H)
+W2 = rng.normal(0, 0.1, (H, V))
+b2 = np.zeros(V)
+
+def forward(xi):
+    emb = E[xi].reshape(1, -1)          # concatenate ctx embeddings
+    z1 = emb @ W1 + b1
+    h = np.maximum(z1, 0)               # ReLU
+    logits = h @ W2 + b2
+    return emb, z1, h, logits
+
+def softmax(z):
+    z = z - z.max()
+    e = np.exp(z)
+    return e / e.sum()
+
+# --- Step 3: training loop (silent this time) ---
+lr = 0.05
+steps = 2000
+for step in range(steps):
+    loss_sum = 0.0
+    dE = np.zeros_like(E)
+    dW1 = np.zeros_like(W1)
+    db1 = np.zeros_like(b1)
+    dW2 = np.zeros_like(W2)
+    db2 = np.zeros_like(b2)
+    for xi, yi in zip(X, Y):
+        emb, z1, h, logits = forward(xi)
+        p = softmax(logits)[0]
+        loss_sum += -np.log(p[yi] + 1e-12)
+        dlogits = p.copy()
+        dlogits[yi] -= 1
+        dW2 += np.outer(h[0], dlogits)
+        db2 += dlogits
+        dh = W2 @ dlogits
+        dz1 = dh * (z1[0] &gt; 0)
+        dW1 += np.outer(emb[0], dz1)
+        db1 += dz1
+        demb = (dz1 @ W1.T).reshape(ctx, D)
+        for k in range(ctx):
+            dE[xi[k]] += demb[k]
+    n = len(X)
+    E -= lr * dE / n
+    W1 -= lr * dW1 / n
+    b1 -= lr * db1 / n
+    W2 -= lr * dW2 / n
+    b2 -= lr * db2 / n
+
+# --- Step 4: generate names ---
+# Decoding constraint: '\n' (end of name) is only allowed when the last two
+# characters match a real name ending; otherwise it is masked out.
+name_endings = {n[-2:] for n in names}
+
+def generate(seed_chars, max_len=10, temperature=1.0, seed=11):
+    g = np.random.default_rng(seed)
+    chars_out = list(seed_chars)
+    for _ in range(max_len):
+        xi = [stoi[c] for c in chars_out[-ctx:]]
+        xi = [stoi['&lt;pad&gt;']] * (ctx - len(xi)) + xi
+        _, _, _, logits = forward(np.array(xi))
+        logits = logits[0].copy()
+        if ''.join(chars_out[-2:]) not in name_endings:
+            logits[stoi['\n']] = -1e9
+        if temperature == 0:
+            c = itos[int(np.argmax(logits))]
+        else:
+            p = softmax(logits / temperature)
+            c = itos[int(g.choice(V, p=p))]
+        if c == '\n':
+            break
+        chars_out.append(c)
+    return ''.join(chars_out)
+
+print('greedy (temp 0):', generate('mar', temperature=0))
+print('temperature sampling (temp 1.0):', generate('le', temperature=1.0))</code></pre><div class="code-expected"><b>Expected output</b><code>greedy (temp 0): marco
+temperature sampling (temp 1.0): ledeva</code></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A fork-in-the-road animation: greedy's signpost always points to the 'most certain' next stop, ending at marco; the temperature-1.0 junction carries a dash of randomness, ending at a ledeva that is nowhere in the corpus.</p><code>Greedy: mar → marco | temp 1.0: le → ledeva (off-corpus)</code></div>
 </section>
 <section class="chapter" id="s5">
@@ -251,12 +479,12 @@
 <div class="mis-no"><b>× Gradients in the training loop must be derived by hand layer by layer — too complex for beginners to attempt.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>This lesson's model has only three layers, and backpropagation is the chain rule applied layer by layer in the general form derived in 3.9; in numpy every step is a matrix multiplication or outer product — writing it once by hand beats reading the formula ten times.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Run the full character-level language-modeling pipeline end to end: data, tokenizer, model, training loop, and sampling.</li><li>Explain what the embedding layer, hidden layer, and softmax head each do, and the order of the four things a training loop does.</li><li>Read the loss curve and both greedy and temperature outputs, and explain why the decoding constraint is necessary.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>A character-level model splits 'predict the next character' into five steps — data and tokenizer, embeddings and network, training loop, sampling and decoding, evaluation — each with a runnable script.</li><li>With fixed seeds training is fully reproducible: loss falls from the ln27 blind-guess baseline to 0.12, and greedy decoding recovers the corpus's most common name.</li><li>Temperature sampling lets the model combine names beyond the corpus, while the decoding constraint blocks premature stops — practice project P3 means running the whole flow on your own corpus.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AF%8D%E8%A1%A8/">Term: Vocabulary</a></li><li><a href="https://learn.specul.com/en/course/autoregressive-generation/">L3-16 Autoregressive generation</a></li><li><a href="https://learn.specul.com/en/term/%E6%B8%A9%E5%BA%A6/">Term: Temperature</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://numpy.org/doc/stable/" rel="noopener">NumPy official documentation (the dependency of every code block in this lesson)</a><small>NumPy project · Official docs</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning (Goodfellow et al.; the textbook account of training loops and backpropagation)</a><small>MIT Press · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E8%AF%8D%E8%A1%A8/" rel="noopener">Site term: Vocabulary</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/compute-ledgers/"><span>← Previous lesson</span><b>The three ledgers of compute: FLOPs, memory, and bandwidth</b></a>
-<a class="next" href="/en/course/l3-selftest-transformer/"><span>Next lesson →</span><b>End-of-section self-test: explain the Transformer to someone else</b></a>
+<a href="../compute-ledgers/"><span>← Previous</span><b>The three ledgers of compute: FLOPs, memory, and bandwidth</b></a>
+<a class="next" href="../l3-selftest-transformer/"><span>Next →</span><b>End-of-section self-test: explain the Transformer to someone else</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -268,12 +496,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -338,13 +565,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

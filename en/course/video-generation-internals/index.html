@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Video Generation Internals: Diffusion and Temporal…</title>
-<meta content="Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction, denoising…" name="description"/>
+<title>Video Generation Internals | AI Course</title>
+<meta content="Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/video-generation-internals/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Video Generation Internals: Diffusion and Temporal…" property="og:title"/>
-<meta content="Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction, denoising…" property="og:description"/>
+<meta content="Video Generation Internals | AI Course" property="og:title"/>
+<meta content="Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/video-generation-internals/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Video Generation Internals: Diffusion and Temporal…" name="twitter:title"/><meta content="Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction, denoising…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Video Generation Internals | AI Course" name="twitter:title"/><meta content="Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Video Generation Internals | AI Course","description":"Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction…","url":"https://learn.specul.com/en/course/video-generation-internals/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/video-generation-internals/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L5-21 · L4 · The LLM stack</div>
 <h1>Video Generation Internals: Diffusion and Temporal Modeling</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: 1D Diffusion Denoising Demo</h2></header>
 <div class="ch-body"><p>Now run the 1D diffusion denoising demo: numpy generates a 64-point sine signal (fixed seed 3) as the real image; forward adds noise in 20 steps (decreasing noise simulating the annealing schedule) to get a noised signal; then one denoising step (teaching simplification: subtract 90 percent of predicted noise); MSE drops from the noised level to 0.0079 — see with your own eyes the denoising direction twisting the signal back. Real diffusion is multi-step iteration (each step removes part of the noise); here one step demonstrates the mechanism essence: the network learns the noise direction, not the image itself. On dimension-extension thought for the demo: 1D signal denoising is intuitive; real images are three-dimensional (height, width, channel) plus time — dimensions rise but the mechanism is unchanged; only learning the noise direction is harder (more parameters, more data). Dimension extension is engineering extension, not mechanism change.</p><p>Run the code and see the results: diffusion intuition, three dimensions, four pipeline steps, cost account, special-case relation. The action for this part: change the denoising ratio in the demo from 0.9 to 0.5 and rerun — less denoising means the signal is farther from real (larger MSE); see with your own eyes the relation between denoising strength and restoration quality. In real diffusion the per-step denoising ratio is decided by the schedule; this parameter is the core of the scheduler. On seed experiment suggestion for the hands-on part: run three times with a fixed seed and see consistent results (reproducible); run with different seeds and see diversity (same prompt, different videos) — the seed decides the noise starting point; the starting point decides the generation result. Reproducibility and diversity are unified by seed control; this is the basic parameter governance of generative systems. Change one parameter, watch one rule: the relation between denoising ratio and restoration quality is the intuition source of scheduler design.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/video-generation-internals/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/video-generation-internals/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A toy-demo diagram: sine signal, noised, one-step denoised as three columns, MSE 0.0079 labeled.</p><code>Toy demo: sine, noised, denoised; MSE drops to 0.0079 — the denoising direction twists the signal back.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Video generation costs about the same as image generation.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Costs differ by an order of magnitude: image 50 denoising steps on one frame is baseline 1; video 50 steps times T frames (16 and up) times inter-frame attention overhead costs 10-30. Frames and resolution are double levers — lowering frames and resolution is the first handle of cost control. Budgeting video by image cost severely underestimates.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know diffusion intuition: forward noising is reversible destruction (real image to pure noise); reverse denoising is learning generation (the network learns to predict noise) — generation equals learning the denoising direction.</li><li>Know video equals images times time: spatial dimension is intra-frame diffusion; temporal dimension is inter-frame attention for consistency; condition dimension is text-encoder injection for guidance — three dimensions compose video generation.</li><li>walk four pipeline steps: text encoding to condition vectors, noise-initialized tensor, iterative denoising (UNet or DiT plus inter-frame attention plus text condition), decode output frame sequence.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Diffusion intuition: forward noising is reversible destruction; reverse denoising learns generation — generation equals learning the denoising direction.</li><li>Video equals images times time: intra-frame diffusion, inter-frame attention for consistency, text-condition guidance — three dimensions compose.</li><li>Cost account: video is 10-30 times images; frames and resolution as double levers are the cost-control handles.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="L5-07">Lesson: L5-07 Multimodal Access</a></li><li><a href="A5">Lesson: A5 Image and Design</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2006.11239" rel="noopener">Denoising Diffusion Probabilistic Models (Ho et al., 2020)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2212.09748" rel="noopener">Scalable Diffusion Models with Transformers (DiT, Peebles and Xie, 2022)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/vector-databases-and-retrieval/"><span>← Previous lesson</span><b>Vector Databases and Retrieval Storage: The Foundation of RAG</b></a>
-<a class="next" href="/en/course/anatomy-of-a-modern-llm/"><span>Next lesson →</span><b>Anatomy of a modern LLM: reading a real model's config.json line by line</b></a>
+<a href="../vector-databases-and-retrieval/"><span>← Previous</span><b>Vector Databases and Retrieval Storage: The Foundation of RAG</b></a>
+<a class="next" href="../anatomy-of-a-modern-llm/"><span>Next →</span><b>Anatomy of a modern LLM: reading a real model's config.json line by line</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';
