@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
+<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>AI Course | Learn AI</title>
@@ -12,7 +13,7 @@
 <meta content="AI Course | Learn AI" property="og:title"/>
 <meta content="Seven main stages plus six optional tracks, from talking about AI clearly to understanding model design. The main track and all professional lines are…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -20,7 +21,7 @@
 .crumb{font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:18px}
 .crumb a{color:var(--ink-mid)}
 .course-hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:26px}
-.kicker{font-size:13px;color:var(--cyan);letter-spacing:.08em;margin-bottom:8px}
+.kicker{font-size:13px;letter-spacing: .06em;margin-bottom:8px}
 .course-hero h1{font-size:clamp(28px,4vw,40px);line-height:1.22;margin:0 0 12px;font-weight:600;color:var(--ink)}
 .deck{color:var(--ink-mid);font-size:var(--fs-sm);max-width:74ch;margin:0 0 16px}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px}
@@ -141,14 +142,14 @@
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a href="https://specul.com/en/">Home</a>
 <a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
 <a href="https://tools.specul.com/en/">Tools</a>
@@ -166,24 +167,24 @@
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="courseThemeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
 <a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -219,1162 +220,1162 @@
 <div class="progress" style="max-width:420px"><i data-progress=""></i></div>
 </section>
 <section class="stage-block">
-<div class="stage-head"><h2>L0 · Getting in</h2><p>Talk clearly about what AI is doing</p><span class="sec-count">4 课</span></div>
+<div class="stage-head"><h2>L0 · Getting in</h2><p>Talk clearly about what AI is doing</p><span class="sec-count">4 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="L01" href="/en/course/tokens/">
 <span class="tick">✓</span>
 <span class="ln">L01</span>
 <h3>How a sentence becomes tokens</h3>
 <p>A model does not read your words one by one. It splits text into pieces, then turns those pieces into integer IDs from a vocabulary. This lesson follows that path and explains why it sets the length limit and the bill.</p>
-<div class="tags">6 分钟阅读</div>
+<div class="tags">6 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L02" href="/en/course/models-products/">
 <span class="tick">✓</span>
 <span class="ln">L02</span>
 <h3>Models, products and the edge of what they can do</h3>
 <p>The chat site you open and the model that generates the text behind it are not the same thing. The interface, history, web access and guardrails are added by the product. Mix the two up and you will mistake a product's limit for the model's ceiling.</p>
-<div class="tags">6 分钟阅读</div>
+<div class="tags">6 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L03" href="/en/course/clear-prompts/">
 <span class="tick">✓</span>
 <span class="ln">L03</span>
 <h3>How to phrase a prompt clearly</h3>
 <p>Instructions, sources and the answer share one window. A good prompt is not about being polite; it is about laying out the task, the sources and the boundaries so limited tokens go to the right place.</p>
-<div class="tags">7 分钟阅读</div>
+<div class="tags">7 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L04" href="/en/course/entry-checkpoint/">
 <span class="tick">✓</span>
 <span class="ln">L04</span>
 <h3>Entry checkpoint: ten questions to sort out the basics</h3>
 <p>The first four lessons covered layers, tokens and prompts. Here are the ten questions from the site's Half-Hour Primer: answer them first, then read the reference answers and the linked terms.</p>
-<div class="tags">10 分钟阅读</div>
+<div class="tags">10 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>L1 · Using AI well</h2><p>Know when it fails and avoid being fooled by demos</p><span class="sec-count">14 课</span></div>
+<div class="stage-head"><h2>L1 · Using AI well</h2><p>Know when it fails and avoid being fooled by demos</p><span class="sec-count">14 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="L05" href="/en/course/confident-errors/">
 <span class="tick">✓</span>
 <span class="ln">L05</span>
 <h3>Why it can sound right while being wrong</h3>
 <p>The model outputs the tokens most likely to come next, not verified facts. Fluency and correctness are different things. This lesson covers the common ways it goes wrong and the check that fits each one.</p>
-<div class="tags">7 分钟阅读</div>
+<div class="tags">7 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L06" href="/en/course/retrieval-and-rag/">
 <span class="tick">✓</span>
 <span class="ln">L06</span>
 <h3>How the web and retrieval bring sources in</h3>
 <p>RAG does not change the model. It finds relevant material before the question is asked and puts it into the context. This lesson follows the chain from document to answer and marks the places that still need human checking.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L07" href="/en/course/reviewable-task/">
 <span class="tick">✓</span>
 <span class="ln">L07</span>
 <h3>Turning a question into a reviewable task</h3>
 <p>“Tidy this up” cannot be reviewed; “sort these 12 pieces of feedback into three groups and mark the source location for each” can. This lesson turns a question into a task with inputs, a deliverable and failure conditions.</p>
-<div class="tags">7 分钟阅读</div>
+<div class="tags">7 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L08" href="/en/course/hands-on-checkpoint/">
 <span class="tick">✓</span>
 <span class="ln">L08</span>
 <h3>Hands-on checkpoint: don't be fooled by a demo</h3>
 <p>Demos are always smooth. What matters is not what they show but the conditions hidden behind the showing. This lesson uses three questions to take apart a product page, then four quick checks.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L09" href="/en/course/context-overflow/">
 <span class="tick">✓</span>
 <span class="ln">L09</span>
 <h3>When the context window overflows</h3>
 <p>Fill the window with documents and the model does not remember more; it simply cannot see what was pushed out. This lesson separates three cases — not seen, truncated, not remembered — and shows how to reserve room for the answer.</p>
-<div class="tags">7 分钟阅读</div>
+<div class="tags">7 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L10" href="/en/course/agent-vs-chatbot/">
 <span class="tick">✓</span>
 <span class="ln">L10</span>
 <h3>How an agent differs from a chatbot</h3>
 <p>Answering and acting are different jobs. An agent breaks work into steps, calls tools, reads results and keeps going, sometimes with side effects. The dividing line is not intelligence but action and permission.</p>
-<div class="tags">7 分钟阅读</div>
+<div class="tags">7 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L11" href="/en/course/mcp-and-tools/">
 <span class="tick">✓</span>
 <span class="ln">L11</span>
 <h3>MCP and tool connections</h3>
 <p>MCP answers “how is a tool connected”; tool use answers “how is it called”. The two are often blurred. Separate them and the permission and trust boundaries become visible.</p>
-<div class="tags">7 分钟阅读</div>
+<div class="tags">7 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L12" href="/en/course/workflows-and-failures/">
 <span class="tick">✓</span>
 <span class="ln">L12</span>
 <h3>Workflow orchestration and failure handling</h3>
 <p>Between a working demo and a deliverable system sits failure handling. A workflow must stop visibly and be retryable when a step fails; one lucky run proves nothing.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L1-09" href="/en/course/guardrails/">
 <span class="tick">✓</span>
 <span class="ln">L1-09</span>
 <h3>Guardrails: what the safety line outside a model actually catches</h3>
 <p>“We added guardrails” is the most common line at product launches and the least informative one. Where the check sits, by what standard it fires, what it misses, and what happens to wrongly blocked users — without answers to these, guardrails are just packaging. This lesson teaches you to take the word apart.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L1-10" href="/en/course/structured-output/">
 <span class="tick">✓</span>
 <span class="ln">L1-10</span>
 <h3>Structured output: making model answers readable by programs</h3>
 <p>The model answered correctly, but the program cannot read it — the most common snag when wiring AI into a system. Structured output means making the model hand in a form instead of an essay. This lesson covers the three routes to get a form, the line between format compliance and factual correctness, and when not to use it.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L1-11" href="/en/course/cost-and-latency-intuition/">
 <span class="tick">✓</span>
 <span class="ln">L1-11</span>
 <h3>Cost and latency: doing the per-call math until it feels obvious</h3>
 <p>AI bills by the token, yet the bill never matches intuition: why is output pricier than input? Where do caching and batching actually save? Does streaming really make things faster? This lesson does the per-call math by hand and builds your cost and latency intuition.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L1-12" href="/en/course/l1-judgment-selftest/">
 <span class="tick">✓</span>
 <span class="ln">L1-12</span>
 <h3>End-of-section self-test: is this plan actually sound?</h3>
 <p>No new knowledge here — just three realistic scenarios: a support bot that looks up orders, a batch job that processes hundreds of thousands of reviews overnight, and a weekly report read by both humans and machines. Commit to your own answer first, then compare with the analysis, and see whether this stretch's judgment tools actually work in your hands.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L1-13" href="/en/course/function-calling/">
 <span class="tick">✓</span>
 <span class="ln">L1-13</span>
 <h3>Function Calling: Teaching the Model to Take Action</h3>
 <p>The model only talks but cannot act? Function calling gives it hands: declare tools with schema, the model decides to call, code executes and fills back, the model summarizes — a four-step mechanism turns chatting into doing. This lesson covers the mechanism, the loop, error handling, and safety boundaries — the atomic capability of agents.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L1-14" href="/en/course/chain-of-thought-prompts/">
 <span class="tick">✓</span>
 <span class="ln">L1-14</span>
 <h3>Chain-of-Thought Prompts: Making the Model Think Before Answering</h3>
 <p>Models often answer wrong because they did not think: outputting answers in one step makes multi-step reasoning problems skip steps and err. Chain-of-thought prompts make the model think before answering — few-shot demonstrations, zero-shot triggers, and self-consistency voting: three usages plus boundaries and the cost account, the highest leverage on the prompting side.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>L2 · Coding and math foundations</h2><p>The minimum coding and math needed to read AI</p><span class="sec-count">18 课</span></div>
+<div class="stage-head"><h2>L2 · Coding and math foundations</h2><p>The minimum coding and math needed to read AI</p><span class="sec-count">18 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="L2-01" href="/en/course/python-crash-course/">
 <span class="tick">✓</span>
 <span class="ln">L2-01</span>
 <h3>Python crash course: the least coding you need to work with AI</h3>
 <p>No course to sign up for, no thick book to grind through. The Python you need to work with AI is astonishingly small: variables, conditionals, loops, functions, plus “knowing how to call a library” — enough to write your first automation script. This lesson walks you through five snippets, each actually run on a real machine.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-02" href="/en/course/data-and-files/">
 <span class="tick">✓</span>
 <span class="ln">L2-02</span>
 <h3>Data and files: moving data in and out of your scripts</h3>
 <p>Last lesson made your code move; this lesson covers where data comes from: how to read and write the three most common containers — plain text, CSV, and JSON — and how to clean a messy mini corpus into something usable. Every snippet was really run on a real machine; expected output is the machine's own words.</p>
-<div class="tags">14 分钟阅读</div>
+<div class="tags">14 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-03" href="/en/course/call-your-first-api/">
 <span class="tick">✓</span>
 <span class="ln">L2-03</span>
 <h3>Calling an API: your script asks the model for the first time</h3>
 <p>Your script can read and write files; this lesson makes it ask the model: your first large-model API call, sending a translation request and taking the answer back. Timeouts, retries, streaming, keys, and bills — every classic beginner pitfall, covered in one pass. The retry and streaming snippets were really run on a local machine.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-04" href="/en/course/json-and-config/">
 <span class="tick">✓</span>
 <span class="ln">L2-04</span>
 <h3>JSON and config: moving parameters out of your code</h3>
 <p>Last lesson you unpacked the model's response; this lesson takes JSON apart completely: parsing, nesting, and safe value extraction, then moving parameters into a config file to drive your script. After it, your script becomes an instrument with knobs — tune the config without editing code. Every snippet here was really run on a local machine.</p>
-<div class="tags">14 分钟阅读</div>
+<div class="tags">14 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-05" href="/en/course/env-and-dependencies/">
 <span class="tick">✓</span>
 <span class="ln">L2-05</span>
 <h3>Environments and dependencies: making your scripts run on any computer</h3>
 <p>'Works on my machine' is engineering's most common lie. This lesson builds each project an isolated virtual environment, installs packages with pip, and pins versions in requirements.txt so your scripts run identically on any computer. Every snippet was really executed on a local machine.</p>
-<div class="tags">14 分钟阅读</div>
+<div class="tags">14 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-06" href="/en/course/notebook-workflow/">
 <span class="tick">✓</span>
 <span class="ln">L2-06</span>
 <h3>Notebook workflow: lab notes you can run as you write</h3>
 <p>Run a script and you wait for everything to finish; a notebook lets you write a bit, run a bit, and see a bit, with code, results, and notes on one page. This lesson covers cell thinking, runs a demo for free on Google Colab, and warns about a notebook's state pitfalls. All runnable code was really executed locally.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-07" href="/en/course/git-basics/">
 <span class="tick">✓</span>
 <span class="ln">L2-07</span>
 <h3>Git basics: putting a time machine on your code</h3>
 <p>Roll back bad edits, dare to let AI edit your files, and publish your practice — this lesson meets repository, commit, diff, and branch through commands really run on a local machine, and ends by pushing your practice to GitHub. Every local command was executed for real; outputs are shown as captured.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-08" href="/en/course/errors-and-debugging/">
 <span class="tick">✓</span>
 <span class="ln">L2-08</span>
 <h3>Reading errors and debugging: red text is a signpost, not a monster</h3>
 <p>When the screen turns red, many people's first reaction is to close it and pretend they saw nothing. In fact Python's errors are signposts: they tell you where the trouble is and what kind it is. This lesson teaches reading the traceback from the bottom up, fixing three real errors by hand, and learning the minimal-reproduction method. Every error and fix here was really run on a local machine.</p>
-<div class="tags">14 分钟阅读</div>
+<div class="tags">14 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-09" href="/en/course/vectors/">
 <span class="tick">✓</span>
 <span class="ln">L2-09</span>
 <h3>Linear algebra I: vectors — how similarity gets computed</h3>
 <p>In AI systems, text, images, and sound must all become sequences of numbers before they can be processed, and the most basic form of 'a sequence of numbers' is a vector. Starting from a three-dimensional toy vector, this lesson has you compute additions and dot products by hand, then use cosine similarity to measure how close 'cat' and 'kitten' really are — and see how this math turns into semantic search inside real models.</p>
-<div class="tags">14 分钟阅读</div>
+<div class="tags">14 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-10" href="/en/course/matrix-multiplication/">
 <span class="tick">✓</span>
 <span class="ln">L2-10</span>
 <h3>Linear algebra II: matrix multiplication — what's inside a model</h3>
 <p>Model computation, in the end, is just matrix multiplication. This lesson starts from a grade sheet to understand matrices, computes the 'matrix-times-vector' transformation machine by hand, then uses numpy to run one layer's forward pass y = Wx + b — turning the 'black box' inside a large model into something you can compute by hand.</p>
-<div class="tags">14 分钟阅读</div>
+<div class="tags">14 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-11" href="/en/course/derivatives-and-gradients/">
 <span class="tick">✓</span>
 <span class="ln">L2-11</span>
 <h3>Calculus I: derivatives and gradients — the compass for tuning parameters</h3>
 <p>Which direction and how much should parameters be adjusted? The answer hides in derivatives: they measure 'move the input a small step and see how much the output follows.' This lesson estimates derivatives numerically with numpy, computes gradients of a multivariable function, then runs five steps of gradient descent by hand and watches parameters roll toward the valley floor.</p>
-<div class="tags">14 分钟阅读</div>
+<div class="tags">14 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-12" href="/en/course/chain-rule/">
 <span class="tick">✓</span>
 <span class="ln">L2-12</span>
 <h3>Calculus II: the chain rule — deriving a two-layer network's gradients by hand</h3>
 <p>What lets backpropagation compute gradients layer by layer backwards? The chain rule: the rate of change of a composite function equals the segment rates multiplied together. This lesson builds a tiny two-layer network, derives every parameter's gradient by hand, spot-checks with difference quotients, and strings forward pass, gradients, and descent into one complete pipeline.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-13" href="/en/course/probability-distributions/">
 <span class="tick">✓</span>
 <span class="ln">L2-13</span>
 <h3>Probability I: distributions — sampling text out of a probability table</h3>
 <p>Where does a model's ability to produce text one token at a time come from? It hides in a probability table: how likely each candidate token is. This lesson meets random variables and common distributions, counts a toy corpus into an empirical distribution, then samples a string of 'text' from it by hand to see what randomness looks like.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-14" href="/en/course/softmax-and-temperature/">
 <span class="tick">✓</span>
 <span class="ln">L2-14</span>
 <h3>Probability II: softmax and temperature — from scores to sampling</h3>
 <p>What a model computes at each step is a set of arbitrary scores, not probabilities. Softmax normalizes scores into a distribution summing to one, and temperature is the knob that sharpens or flattens it. This lesson hand-writes an overflow-proof softmax, implements a temperature sampler, and explains why the same question can get different answers every time.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-15" href="/en/course/statistics-basics/">
 <span class="tick">✓</span>
 <span class="ln">L2-15</span>
 <h3>Statistical foundations: means, variances, and a confidence interval for evaluation scores</h3>
 <p>Is eight heads and two tails in ten coin flips normal? A single evaluation score, a single sampling result — both 'swing.' This lesson describes a set of numbers with means and variances, uses the law of large numbers to explain why more samples are more stable, then computes a confidence interval for evaluation scores by hand and learns to read it correctly.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-16" href="/en/course/gradient-descent/">
 <span class="tick">✓</span>
 <span class="ln">L2-16</span>
 <h3>Optimization: gradient descent — how a model walks down the loss hill</h3>
 <p>The gradient tells us which way is uphill, but knowing is not arriving. Training walks down the hill step by step along the gradient, toward the valley floor. This lesson takes apart the three decisions of the descent — how big the step, what the terrain looks like, and how inertia helps — and fits a curve by hand.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-17" href="/en/course/entropy-and-cross-entropy/">
 <span class="tick">✓</span>
 <span class="ln">L2-17</span>
 <h3>Information theory: entropy and cross-entropy — the ledger of uncertainty</h3>
 <p>How many bits is a coin flip's uncertainty worth? This lesson prices uncertainty with entropy and uses cross-entropy to measure 'what encoding the real world with the wrong probability distribution costs extra,' sees why a language model's training loss is exactly that, and finally computes the entropy of a Chinese sentence by hand.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L2-18" href="/en/course/low-rank-and-eigenvalues/">
 <span class="tick">✓</span>
 <span class="ln">L2-18</span>
 <h3>Low rank and eigenvalues: how much information hides inside a matrix</h3>
 <p>Model weights are huge matrices holding tens of billions of numbers — but do they really carry that much information? This lesson uses rank to see how many independent directions a matrix truly has, eigenvalues and singular values to weigh each direction, then compresses a 300×200 matrix with the SVD by hand, and sees the foundations of quantization and LoRA.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>L3 · ML and deep learning principles</h2><p>Understand why it behaves this way</p><span class="sec-count">23 课</span></div>
+<div class="stage-head"><h2>L3 · ML and deep learning principles</h2><p>Understand why it behaves this way</p><span class="sec-count">23 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="L13" href="/en/course/transformer-attention/">
 <span class="tick">✓</span>
 <span class="ln">L13</span>
 <h3>What Transformers and attention actually do</h3>
 <p>Attention is not “concentration”; it is a weighted lookup: how much information each position takes from the others. Understand that move and you see why the middle of long text is easy to miss and why context has a cost.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L15" href="/en/course/why-outputs-vary/">
 <span class="tick">✓</span>
 <span class="ln">L15</span>
 <h3>Why the same prompt gives different outputs</h3>
 <p>Parameters stay fixed, yet outputs vary. Generation samples from probabilities, and temperature, seeds, server batching, model version and context all play a part. This lesson lists what can be controlled.</p>
-<div class="tags">7 分钟阅读</div>
+<div class="tags">7 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-01" href="/en/course/what-is-machine-learning/">
 <span class="tick">✓</span>
 <span class="ln">L3-01</span>
 <h3>What is machine learning — from hand-written rules to learning from data</h3>
 <p>The same spelling-correction task, two contestants: a hand-written correction dictionary versus a corrector that counts word frequencies out of data. Put the same batch of typos in front of both and the scores could not be more different. This lesson runs the comparison by hand, so you can see for the first time what 'learning from data' actually learns.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-02" href="/en/course/train-val-test/">
 <span class="tick">✓</span>
 <span class="ln">L3-02</span>
 <h3>Three sets of data: train, validation, and test — don't let the model peek at the answers</h3>
 <p>A model's exam needs three papers: the training set is the practice book, the validation set the mock exam, and the test set the final exam that may be taken only once. This lesson splits a dataset by hand, then stages a leakage accident on the spot, so you can watch with your own eyes how peeking inflates a score.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-03" href="/en/course/overfitting-and-generalization/">
 <span class="tick">✓</span>
 <span class="ln">L3-03</span>
 <h3>Overfitting and generalization: the student who memorizes fails the exam</h3>
 <p>A student who aced the practice book may fail when the paper changes — that is overfitting. This lesson uses a noisy curve to deliberately over-train a model on purpose, then rescues it by hand with regularization, so the relationship between capacity and generalization comes into clear view.</p>
-<div class="tags">18 分钟阅读</div>
+<div class="tags">18 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-04" href="/en/course/loss-and-optimization/">
 <span class="tick">✓</span>
 <span class="ln">L3-04</span>
 <h3>Loss and optimization: the same problem, measured with a different ruler</h3>
 <p>The loss function is the 'altitude table' of the downhill terrain — but the table itself is also chosen by people. This lesson continues from gradient descent with a controlled experiment: on the same outlier-riddled data line, squared error and absolute error each fit once, and we watch which gets dragged off course and which holds the main line.</p>
-<div class="tags">18 分钟阅读</div>
+<div class="tags">18 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-05" href="/en/course/linear-models/">
 <span class="tick">✓</span>
 <span class="ln">L3-05</span>
 <h3>Linear models: a boundary drawn by a single straight line</h3>
 <p>Logistic regression carries the word 'regression' in its name but does classification work: it computes a score with a weighted sum, squeezes that score into a probability, and finally draws a boundary with a single straight line. This lesson writes it from scratch in numpy, trains it on two point clouds, and takes a clear look at where its ceiling lies.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-06" href="/en/course/trees-and-clustering/">
 <span class="tick">✓</span>
 <span class="ln">L3-06</span>
 <h3>Trees and clustering: the knife that cuts, the eye that groups</h3>
 <p>Data a straight line cannot cut, a decision tree slices with a chain of yes-or-no questions; data that carries no labels at all, clustering groups on its own. This lesson runs two baselines with an off-the-shelf library: one depth-limited tree and one three-group clustering — and takes a clear look at the gap between training and test along the way.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-07" href="/en/course/word-embeddings/">
 <span class="tick">✓</span>
 <span class="ln">L3-07</span>
 <h3>Word vectors and embeddings: giving words coordinates</h3>
 <p>To a machine, a word is just a string of numbers, and those numbers carry no sense of near or far. This lesson turns words into coordinates using a toy corpus: whoever keeps company with whom sits close to whom. By the end you will watch sports words and finance words settle into separate corners of the page — then consider how the embedding layer inside large models amplifies this intuition.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-08" href="/en/course/neural-networks-i/">
 <span class="tick">✓</span>
 <span class="ln">L3-08</span>
 <h3>Neural networks I: neurons, layers, and forward propagation</h3>
 <p>For the XOR that a straight line cannot cut, neural networks stack simple bends to find a way through. This lesson takes apart a minimal network: how one neuron kneads several numbers into one, how a signal rides from the front row to the back; then we build a small two-layer network in numpy and see just how powerless it is under random weights.</p>
-<div class="tags">18 分钟阅读</div>
+<div class="tags">18 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-09" href="/en/course/backpropagation/">
 <span class="tick">✓</span>
 <span class="ln">L3-09</span>
 <h3>Neural networks II: backpropagation</h3>
 <p>The baffled random network from the previous lesson gets trained to perfection in this one. Derive the two-layer network's gradients by hand, see the 'error times hidden value' bookkeeping logic, then write a complete training loop from scratch — seventeen knobs, every one's responsibility computed in a single backward pass, and after a thousand steps all four corners are right.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-10" href="/en/course/activations-and-initialization/">
 <span class="tick">✓</span>
 <span class="ln">L3-10</span>
 <h3>Activations and initialization: the shape of the bend and the size of the starting point</h3>
 <p>With the same network, pick the wrong bend or scatter the starting point wrong and training never gets off the ground. This lesson examines two choices nobody has questioned: why ReLU became the mainstream activation and how it can 'die'; how widely initial weights must be scattered to be salvageable, and how the Xavier recipe balances signal shrinkage against gradient saturation.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-11" href="/en/course/cnn-convolution-and-pooling/">
 <span class="tick">✓</span>
 <span class="ln">L3-11</span>
 <h3>CNN: convolution and pooling</h3>
 <p>A 28-by-28 grayscale picture is 784 numbers, and a fully connected layer blows up the parameter count at the very first step. This lesson hand-runs a 3-by-3 convolution and a 2-by-2 pooling: a small window looks only locally, one bundle of numbers slides across the whole image, and the parameter account comes out a twenty-four-fold apart; then we watch this skeleton grow into the classic shape of handwritten-digit recognition.</p>
-<div class="tags">18 分钟阅读</div>
+<div class="tags">18 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-12" href="/en/course/rnns-and-their-limits/">
 <span class="tick">✓</span>
 <span class="ln">L3-12</span>
 <h3>RNNs and their limits</h3>
 <p>Language is a sequence: change the word order and the meaning flips entirely. Recurrent networks shoulder sequences with a state that updates step by step, but training them means backpropagation chained along the time axis for many steps — gradients either decay to zero or explode into astronomical numbers. This lesson runs the state transitions by hand, watches vanishing gradients firsthand, then sees how gating prolongs their life — and who takes over.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-13" href="/en/course/birth-of-attention/">
 <span class="tick">✓</span>
 <span class="ln">L3-13</span>
 <h3>The birth of attention</h3>
 <p>RNNs can walk but not far. The first fix for sequences did not strengthen memory — it changed how looking works: instead of compressing a whole sentence into one vector, let every word look back at all words directly. This lesson computes attention by hand and watches the weights get handed out.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-14" href="/en/course/self-attention/">
 <span class="tick">✓</span>
 <span class="ln">L3-14</span>
 <h3>Transformer I: self-attention</h3>
 <p>Last lesson, attention looked back at another sentence; this one has words within the same sentence look at each other. Q is the question, K the label, V the content — one dot product plus one softmax completes a lookup. We implement single-head attention line by line in numpy, then settle the bill on dividing by the square root of the dimension.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-15" href="/en/course/transformer-block/">
 <span class="tick">✓</span>
 <span class="ln">L3-15</span>
 <h3>Transformer II: the complete block</h3>
 <p>Single-head attention is only one eye; the complete block is a full set of organs: multi-head splits into several pairs to look simultaneously, positional encoding supplies order sense, the feed-forward network digests independently at each position, and residual with normalization hold the signal down. This lesson assembles a complete, runnable Transformer block in numpy.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-16" href="/en/course/autoregressive-generation/">
 <span class="tick">✓</span>
 <span class="ln">L3-16</span>
 <h3>Autoregressive generation</h3>
 <p>How does a model 'write' a sentence? One character at a time: compute the next character's score table, pick one and append it, then compute again. This lesson trains the smallest toy character model, runs greedy and temperature sampling to see the difference, and computes by hand which bill the KV cache saves.</p>
-<div class="tags">18 分钟阅读</div>
+<div class="tags">18 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-17" href="/en/course/scaling-laws/">
 <span class="tick">✓</span>
 <span class="ln">L3-17</span>
 <h3>Scaling laws: the power laws of parameters, data, and compute</h3>
 <p>Why do some teams report results before training even starts? Because loss falls along a power-law curve in parameters, data, and compute — a curve you can extrapolate. This lesson teaches you to read slopes and make predictions on log-log plots, then examines the two generations of research on how to split the budget.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-18" href="/en/course/compute-ledgers/">
 <span class="tick">✓</span>
 <span class="ln">L3-18</span>
 <h3>The three ledgers of compute: FLOPs, memory, and bandwidth</h3>
 <p>'How much compute does training this model need?' — the question has three answers: how much work, whether it fits, and how fast data moves. This lesson converts among three ledgers, from bytes and multiply-adds down to how many cards a seven-billion-parameter model needs, how many days it trains, and how many tokens per second it serves.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-19" href="/en/course/train-char-model/">
 <span class="tick">✓</span>
 <span class="ln">L3-19</span>
 <h3>Hands-on: training a character-level model</h3>
 <p>Assemble the parts from earlier lessons — vocabulary, embeddings, the training loop, sampling — into a character-level model you can train on an ordinary laptop CPU. With a corpus of thirty names, watch the loss fall, greedy decoding recover a name, and temperature invent a new one. Practice project P3 starts here.</p>
-<div class="tags">18 分钟阅读</div>
+<div class="tags">18 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-20" href="/en/course/l3-selftest-transformer/">
 <span class="tick">✓</span>
 <span class="ln">L3-20</span>
 <h3>End-of-section self-test: explain the Transformer to someone else</h3>
 <p>No new knowledge here — just three scenarios: a friend asks what attention computes, a colleague wants to swap attention for RNNs to save money, and a team debates training a small model versus calling an API. Commit to your own answer first, then compare — see whether you can truly explain what this stretch taught.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L3-21" href="/en/course/speech-models-internals/">
 <span class="tick">✓</span>
 <span class="ln">L3-21</span>
 <h3>Speech Model Internals: How ASR and TTS Work</h3>
 <p>Speech is not a translation of text — it is another representation and pipeline. ASR turns sound into text (spectrum, encode, decode); TTS turns text into sound (text, phonemes, spectrum, vocoder). This lesson covers speech three-layer representations (waveform, spectrum, mel), two pipelines, three differences from text models, with a numpy toy demo. This is the speech pole of multimodal.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>L4 · The LLM stack</h2><p>How models are trained, run, evaluated and chosen</p><span class="sec-count">24 课</span></div>
+<div class="stage-head"><h2>L4 · The LLM stack</h2><p>How models are trained, run, evaluated and chosen</p><span class="sec-count">24 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="L14" href="/en/course/training-stages/">
 <span class="tick">✓</span>
 <span class="ln">L14</span>
 <h3>Three training stages: pretraining, fine-tuning, alignment</h3>
 <p>A model is not trained in one shot. Pretraining gives it language and knowledge, fine-tuning shapes it to task formats, and alignment tunes it to human preferences. Each stage changes something different.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L16" href="/en/course/reading-benchmarks/">
 <span class="tick">✓</span>
 <span class="ln">L16</span>
 <h3>Reading benchmarks: what a leaderboard cannot tell you</h3>
 <p>A score depends on model version, task set, scoring method and prompt recipe. Change any one and scores are not directly comparable. This lesson gives you the checks to run first.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L17" href="/en/course/where-vram-goes/">
 <span class="tick">✓</span>
 <span class="ln">L17</span>
 <h3>Where VRAM actually goes</h3>
 <p>Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom. Longer context makes the second share grow fast. This lesson shows how to estimate it.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L18" href="/en/course/quantisation-tradeoffs/">
 <span class="tick">✓</span>
 <span class="ln">L18</span>
 <h3>Quantisation: size, speed and quality</h3>
 <p>Quantisation stores parameters at lower precision, buying a smaller footprint and faster loading. The cost is possible quality loss, and the size of that loss cannot be guessed. This lesson gives an estimation method and its limits.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L19" href="/en/course/minimal-local-chain/">
 <span class="tick">✓</span>
 <span class="ln">L19</span>
 <h3>Running a minimal chain on your own machine</h3>
 <p>The first local run is not about speed. The goal is to walk the chain — choose a model, choose a format, load it, send input, get output — and record the environment.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L20" href="/en/course/cost-and-latency/">
 <span class="tick">✓</span>
 <span class="ln">L20</span>
 <h3>Cost and latency once it runs</h3>
 <p>Local inference pays no API bill, but hardware, power, maintenance and opportunity cost are real. This lesson puts both sides in one table and separates experience from expense using latency and throughput.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-01" href="/en/course/pretraining-data-engineering/">
 <span class="tick">✓</span>
 <span class="ln">L4-01</span>
 <h3>Pretraining: data engineering</h3>
 <p>A model's ceiling is often set by the data it has read. Where does the corpus come from, how is dirt removed, how are duplicates caught, where does the quality gate cut? We run a mini pipeline on twelve documents, watch it shrink to six, and map each stage onto a real pretraining data factory.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-02" href="/en/course/tokenizer-design/">
 <span class="tick">✓</span>
 <span class="ln">L4-02</span>
 <h3>Tokenizer design: implementing BPE by hand</h3>
 <p>The same sentence, split differently, gives very different sequence lengths and bills. Character-level is too long; word-level explodes the vocabulary; BPE finds the middle ground using pure frequency. We hand-build a BPE on eight toy sentences and watch a vocabulary of two dozen single characters grow into thirty-nine entries.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-03" href="/en/course/pretraining-engineering/">
 <span class="tick">✓</span>
 <span class="ln">L4-03</span>
 <h3>Pretraining engineering: distributed training, mixed precision, and checkpoint resume</h3>
 <p>Training a real model is nothing like running a script on one machine: it takes a whole rack of cards, half-precision compute that saves memory and time, and the ability to pick up where it left off after a crash. Three small scripts verify three ledgers — data-parallel equivalence, the two mixed-precision pitfalls, and checkpoint resume.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-04" href="/en/course/sft-instruction-tuning/">
 <span class="tick">✓</span>
 <span class="ln">L4-04</span>
 <h3>SFT: instruction fine-tuning</h3>
 <p>Pretraining teaches a model to keep writing; making it obey takes one more step: supervised fine-tuning. This lesson assembles a conversation into a training sample, sees why the loss counts only the response, and uses a two-hundred-item toy dataset to compute how much of that 'quantity' is actually effective.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-05" href="/en/course/rlhf-and-dpo/">
 <span class="tick">✓</span>
 <span class="ln">L4-05</span>
 <h3>RLHF and DPO: two generations of preference alignment</h3>
 <p>SFT teaches a model to answer, but the answer may be inappropriate or unsafe. This lesson covers two generations of preference alignment: RLHF, which trains a reward model and then pushes with reinforcement learning, and DPO, which writes preferences directly as a classification loss; then a toy example shows how preference pairs widen the gap between a good and a bad answer.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-06" href="/en/course/reasoning-model-training/">
 <span class="tick">✓</span>
 <span class="ln">L4-06</span>
 <h3>Reasoning-model training: learning to 'think' with reinforcement learning</h3>
 <p>Ordinary models answer in one shot; reasoning models first 'think' through a chain of steps internally before concluding, and accuracy on complex problems rises noticeably. This lesson explains the mechanism of this route: where the long chain of thought comes from, how reinforcement learning turns 'thinking well' into a reward, what GRPO saves by dropping the value network, and a toy demo of how within-group comparison computes advantages.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-07" href="/en/course/continued-pretraining-and-domain-adaptation/">
 <span class="tick">✓</span>
 <span class="ln">L4-07</span>
 <h3>Continued pretraining and domain adaptation: how medical, legal, and code models are made</h3>
 <p>You have seen medical, legal, and code models — they did not appear out of thin air; they are made by continued training on domain corpora over a base model. This lesson explains what continued pretraining is, how domain corpora are mixed, and how to weigh general capability against domain capability, plus a toy demo showing domain-word share and the crowding-out of general words at different mixing ratios.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L6-08" href="/en/course/ai-governance-and-ethics/">
 <span class="tick">✓</span>
 <span class="ln">L6-08</span>
 <h3>AI Governance and Ethics: From Principles to Landing</h3>
 <p>Ethics is not a slogan — governance is a landing checklist. Four ethics principles (fairness, transparency, accountability, privacy), three governance frameworks (EU AI Act risk tiers, China generative AI measures, enterprise internal control), four enterprise landing items (risk assessment, human oversight, documentation, contingency plan), three individual-user boundaries. This lesson organizes the L6-line skills into institutions: individual skills become team institutions.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-10" href="/en/course/kv-cache-and-long-context/">
 <span class="tick">✓</span>
 <span class="ln">L4-10</span>
 <h3>KV cache and long context: why long conversations eat memory</h3>
 <p>Long conversations get laggy the more you chat, and contexts of hundreds of thousands of tokens blow up VRAM — one culprit is the KV cache. This lesson explains how the KV cache saves computation yet eats VRAM, where the cost of long context comes from, the intuition behind VRAM-saving ideas like MLA, and a toy demo computing a KV-cache ledger.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-11" href="/en/course/quantization-i-principles/">
 <span class="tick">✓</span>
 <span class="ln">L4-11</span>
 <h3>Quantization I: principles — how INT8 / INT4 / FP8 compress</h3>
 <p>Why does the same model need 14GB of VRAM in one case and only 4GB in another? The difference is quantization. This lesson explains the principle of quantization: compressing weights from high precision to low precision saves VRAM and speeds up, at the cost of quality; plus a toy demo of the volume-and-error trade-off of int8 and int4.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-13" href="/en/course/inference-engines/">
 <span class="tick">✓</span>
 <span class="ln">L4-13</span>
 <h3>Inference engines: how to choose llama.cpp / vLLM / Ollama</h3>
 <p>Once the model is compressed, an engine is needed to run it. llama.cpp, vLLM, Ollama — three names, three positions: local lightweight, server high-concurrency, one-click start. This lesson explains the differences and selection logic of the three, plus a toy demo matching engines by requirement.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-14" href="/en/course/speculative-decoding-and-batching/">
 <span class="tick">✓</span>
 <span class="ln">L4-14</span>
 <h3>Speculative decoding and batching: intuition for throughput optimization</h3>
 <p>Why is the same model fast in one service and slow in another? The difference often lies in two optimizations: speculative decoding (a small model guesses words, a large model verifies) and continuous batching (requests are computed together). This lesson explains the intuition and cost of both, plus a toy demo computing the speedup ratio.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-15" href="/en/course/serving-from-one-to-a-thousand/">
 <span class="tick">✓</span>
 <span class="ln">L4-15</span>
 <h3>Serving: from one user to a thousand</h3>
 <p>No matter how fast a single service is, it cannot withstand a thousand concurrent users. This lesson covers three steps of serving: single-process API, load balancing, queues and rate limiting — how to turn a model from 'for yourself' into 'for everyone', plus a toy demo of the trade-off between server count and queuing.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-18" href="/en/course/build-your-own-eval-set/">
 <span class="tick">✓</span>
 <span class="ln">L4-18</span>
 <h3>Build your own eval set: representative questions and scoring rules</h3>
 <p>Benchmark scores do not represent your actual effect — public evaluations are hard to cover your specific tasks and may be outdated or contaminated. This lesson explains how to build your own eval set: where questions come from, what the scoring basis is, how inputs map, whether to use rules or a model as judge, plus a toy demo of how to read version comparisons.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-19" href="/en/course/regression-testing-and-observability/">
 <span class="tick">✓</span>
 <span class="ln">L4-19</span>
 <h3>Regression testing and observability: did the change make it better</h3>
 <p>The eval set is built — how do you use it? This lesson covers two things: regression testing — run a fixed question set on every change to see if there are regressions; observability — record the call chain so online problems can be traced. Plus a toy demo of how to read regression tests and call records.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-20" href="/en/course/l4-selftest-deployment-chain/">
 <span class="tick">✓</span>
 <span class="ln">L4-20</span>
 <h3>End-of-section self-test: the full deployment chain</h3>
 <p>L4 capstone self-test: computing the total ledger from selection to launch. Three scenarios string together all the knowledge of the training line, inference-deployment line, and evaluation-iteration line — choose a model, compute VRAM, pick an engine, do evaluation, go live. This lesson gives no new answers; it tests whether you can string together what you have learned.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L4-21" href="/en/course/vector-databases-and-retrieval/">
 <span class="tick">✓</span>
 <span class="ln">L4-21</span>
 <h3>Vector Databases and Retrieval Storage: The Foundation of RAG</h3>
 <p>What powers the retrieval in RAG — vector indexing and database selection. Five steps from embedding to retrieval (embed, store, query, nearest-neighbor search, rerank), the magnitude gap between brute force and ANN (numpy live demo), the two index families HNSW and IVF, four selection dimensions (scale, latency, filtering, cost), and a mainstream tool tour (FAISS, Chroma, Milvus, pgvector). The vector database is RAG foundation: wrong foundation and everything above tilts.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-21" href="/en/course/video-generation-internals/">
 <span class="tick">✓</span>
 <span class="ln">L5-21</span>
 <h3>Video Generation Internals: Diffusion and Temporal Modeling</h3>
 <p>Why text-to-video is hard — one image frame times temporal consistency. Diffusion intuition (forward noising as reversible destruction, denoising learning as generation), a 1D toy demo live run, the four-step text-to-video pipeline (text encoding, noise initialization, iterative denoising, decode output), the cost account (frames and resolution as double levers), and the special-case relation to image generation. This is the video pole of multimodal.</p>
-<div class="tags">20 分钟阅读</div>
+<div class="tags">20 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>L5 · Model design and research</h2><p>Read papers and design your own small experiment</p><span class="sec-count">20 课</span></div>
+<div class="stage-head"><h2>L5 · Model design and research</h2><p>Read papers and design your own small experiment</p><span class="sec-count">20 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="L5-01" href="/en/course/anatomy-of-a-modern-llm/">
 <span class="tick">✓</span>
 <span class="ln">L5-01</span>
 <h3>Anatomy of a modern LLM: reading a real model's config.json line by line</h3>
 <p>L5 is graduation-level content: from 'using models' to 'designing models'. This lesson opens by dissecting a real model's config.json — what each field is, how to compute the parameter ledger, how hidden dimension/layers/heads are set. Understanding config means understanding the model.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-02" href="/en/course/attention-variants/">
 <span class="tick">✓</span>
 <span class="ln">L5-02</span>
 <h3>Attention variants: GQA / MQA / MLA / sliding window — what each swaps</h3>
 <p>The original multi-head attention (MHA) works well but has a large KV cache. This lesson covers four variants: GQA grouped-query, MQA multi-query, MLA latent attention, and sliding window — what each swaps, saves, and costs, plus a toy demo computing the KV cache ledger.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-03" href="/en/course/positional-encoding-evolution/">
 <span class="tick">✓</span>
 <span class="ln">L5-03</span>
 <h3>Positional encoding evolution: RoPE principle and length extrapolation</h3>
 <p>Attention variants solve 'how many relations to look at'; positional encoding solves 'in what order to look'. This lesson explains the principle of RoPE: why rotation can encode order, why relative position matters, why length extrapolation is hard, plus a toy demo of RoPE rotation and extrapolation behavior.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-04" href="/en/course/normalization-and-residual/">
 <span class="tick">✓</span>
 <span class="ln">L5-04</span>
 <h3>Normalization and residual: Pre-LN / RMSNorm / deep-layer stability</h3>
 <p>With attention and position settled, why can deep networks still not be trained? The answer is numerical instability. This lesson covers residual connection and normalization: residual leaves a direct channel for the signal, normalization levels the values; the difference between Pre-LN and Post-LN, why RMSNorm is faster, plus a toy demo of deep-layer stability.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-05" href="/en/course/mixture-of-experts/">
 <span class="tick">✓</span>
 <span class="ln">L5-05</span>
 <h3>Mixture of Experts: sparse routing and activated parameters</h3>
 <p>Total parameters large but computation saved — how does MoE achieve this? This lesson covers the mixture-of-experts structure: each layer holds many experts, a gating network routes, and each token activates only a few; plus a toy demo of routing and the parameter ledger. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-06" href="/en/course/vocabulary-and-embedding-design/">
 <span class="tick">✓</span>
 <span class="ln">L5-06</span>
 <h3>Vocabulary and embedding design: multilingual vocabularies and embedding sharing</h3>
 <p>The vocabulary determines how many words the model knows, and the embedding layer turns tokens into vectors. This lesson covers how to set vocabulary size (multilingual/code support), how to compute embedding matrix parameters, why embedding sharing saves parameters, plus a toy demo of vocabulary strategies and the embedding parameter ledger.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-07" href="/en/course/multimodal-access/">
 <span class="tick">✓</span>
 <span class="ln">L5-07</span>
 <h3>Multimodal access: how the visual encoder connects to the language model</h3>
 <p>The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved? This lesson covers how the visual encoder turns images into tokens and projects them into the language model embedding space, plus a toy demo of image patching and access.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-08" href="/en/course/beyond-transformer/">
 <span class="tick">✓</span>
 <span class="ln">L5-08</span>
 <h3>Beyond Transformer: state space models and hybrid architectures</h3>
 <p>Transformer is not the only choice for sequence modeling. This lesson covers non-Transformer routes: state space models (Mamba) challenge the attention paradigm with recursive state + parallel training, and hybrid architectures combine the two — plus a toy demo of the difference between RNN serial and SSM parallel.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-09" href="/en/course/long-context-architectures/">
 <span class="tick">✓</span>
 <span class="ln">L5-09</span>
 <h3>Long-context architectures: sparse, hierarchical, and retrieval hybrid</h3>
 <p>How to extend context from thousands to millions architecturally? This lesson covers three long-context architecture ideas: sparse attention (only look at some positions), hierarchical attention (coarse read then fine read), and retrieval hybrid (external memory bank on demand), plus a toy demo of token budget allocation for the three ideas.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-10" href="/en/course/design-exercise/">
 <span class="tick">✓</span>
 <span class="ln">L5-10</span>
 <h3>Design exercise: drawing an architecture for your scenario and justifying every choice</h3>
 <p>The comprehensive exercise of the L5 architecture design group: given scenario constraints (parameter budget, VRAM, context, task type), make architecture decisions item by item — width, depth, attention, position, MoE, normalization, long context — compute the parameter ledger and VRAM ledger, and justify every choice. This lesson gives no new answers; it tests whether you can string together and apply the previous nine lessons.</p>
-<div class="tags">18 分钟阅读</div>
+<div class="tags">18 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-11" href="/en/course/hyperparameter-selection/">
 <span class="tick">✓</span>
 <span class="ln">L5-11</span>
 <h3>Hyperparameter selection: lr / warmup / batch / weight decay</h3>
 <p>The architecture is designed — how to train it? Hyperparameters are the first gate of training: learning rate determines step size, warmup stabilizes startup, batch determines throughput, weight decay prevents overfitting. This lesson covers the intuition and range of four hyperparameters, plus a toy demo of learning-rate divergence and the role of warmup.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-12" href="/en/course/training-stability/">
 <span class="tick">✓</span>
 <span class="ln">L5-12</span>
 <h3>Training stability: loss spike and divergence troubleshooting</h3>
 <p>All hyperparameters are tuned — why does training still go wrong? This lesson covers training stability: the causes and troubleshooting checklists of loss spike (loss suddenly jumps up), divergence (loss explodes), and non-convergence (loss does not move) — gradient clipping, reducing learning rate, checking data — plus a toy demo of the step impact of a spike and troubleshooting means.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-13" href="/en/course/knowledge-distillation/">
 <span class="tick">✓</span>
 <span class="ln">L5-13</span>
 <h3>Distillation: how large-model capability sinks into a small model</h3>
 <p>Large models are strong but cannot run, small models run fast but are not strong enough — distillation 'presses' the capability of a large model into a small one. This lesson covers knowledge distillation: teacher model, student model, soft targets and temperature — plus a toy demo of how soft targets preserve dark knowledge and how distillation brings down KL.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-14" href="/en/course/data-recipe/">
 <span class="tick">✓</span>
 <span class="ln">L5-14</span>
 <h3>Data recipe: mixing, synthesis, and the data flywheel</h3>
 <p>The architecture is set and hyperparameters tuned — how to allocate the data? This lesson covers three data-recipe things: data mixing (general + domain proportions), synthetic data (using large models to create training data), and the data flywheel (data backflow after launch) — plus a toy demo of mixing proportions, synthetic scale, and flywheel effects.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-15" href="/en/course/alignment-recipe/">
 <span class="tick">✓</span>
 <span class="ln">L5-15</span>
 <h3>Alignment recipe: the proportion of SFT and RL, and forgetting</h3>
 <p>After the data is allocated, you must also teach correctly. This lesson covers the alignment recipe: the proportion of SFT and RL (learn the format first, then align preferences), the causes and mitigation of catastrophic forgetting (mixing in general data, KL penalties) — plus a toy demo of how forgetting happens and how to save it.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-16" href="/en/course/reproducing-a-result/">
 <span class="tick">✓</span>
 <span class="ln">L5-16</span>
 <h3>Reproducing a result: from paper to code to matching numbers</h3>
 <p>Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. From reading the paper (copying formulas) to writing code (creating data and fitting) to matching numbers (extrapolation verification), plus the common pitfalls of reproduction — alpha is a fitted value, Nc couples with alpha, seeds must be fixed. This is the capstone lesson of the L5 training recipe group.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-17" href="/en/course/paper-reading-method/">
 <span class="tick">✓</span>
 <span class="ln">L5-17</span>
 <h3>Paper reading method: structural reading and evidence checking</h3>
 <p>In the information explosion era, reading papers is the fundamental skill of researchers. This lesson covers the paper reading method: the five-part structural reading (background/problem/method/result/conclusion), separating contributions from evidence, the three close-reading questions, and the evidence quality checklist — plus a toy demo walking through the close-reading process. This is the first lesson of the frontier tracking group.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-18" href="/en/course/building-information-sources/">
 <span class="tick">✓</span>
 <span class="ln">L5-18</span>
 <h3>Building information sources: the subscription system and attention budget</h3>
 <p>Close reading solves how to read; this lesson solves what to read and where to read it. It covers the four-layer information source system (first-hand announcements/arXiv/HF leaderboards/second-hand interpretations), attention budget allocation, how the same event is presented differently across sources, and the information source pitfall checklist — plus a toy demo building a subscription system. This is the second lesson of the frontier tracking group.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-19" href="/en/course/release-tracking-and-self-eval/">
 <span class="tick">✓</span>
 <span class="ln">L5-19</span>
 <h3>Release tracking and self-eval: the 48-hour evaluation of new models</h3>
 <p>New model releases come every day — how to quickly judge whether it is worth using? This lesson covers the 48-hour evaluation process: 0-6 hours information gathering, 6-24 hours quick trial, 24-48 hours self-built evaluation, decision after 48 hours, plus the decision matrix and pitfall avoidance — and a toy demo walking through the evaluation process. This is the third lesson of the frontier tracking group.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L5-20" href="/en/course/graduation-project/">
 <span class="tick">✓</span>
 <span class="ln">L5-20</span>
 <h3>Graduation project: end-to-end training of a small model</h3>
 <p>The capstone lesson of L5: the graduation project. A task-brief style course — end-to-end train a GPT-2 level small model (or reproduce a published result), write a technical report and defend. This lesson gives the complete task brief of the graduation project: goal, scope, technical report structure, evaluation criteria, and defense points, stringing all L5 knowledge into one line.</p>
-<div class="tags">18 分钟阅读</div>
+<div class="tags">18 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>L6 · Responsibility and decisions</h2><p>Turn what you learned into a decision you can sign</p><span class="sec-count">8 课</span></div>
+<div class="stage-head"><h2>L6 · Responsibility and decisions</h2><p>Turn what you learned into a decision you can sign</p><span class="sec-count">8 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="L21" href="/en/course/licence-data-exit/">
 <span class="tick">✓</span>
 <span class="ln">L21</span>
 <h3>Licence, data and exit</h3>
 <p>“Works” and “works long term” are different. Whether the licence allows your use, whether data is retained and whether you can leave decide if today's choice becomes tomorrow's lock-in.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L22" href="/en/course/api-or-local/">
 <span class="tick">✓</span>
 <span class="ln">L22</span>
 <h3>API or local: one decision sheet</h3>
 <p>There is no universal winner. Put task, data, volume, quality, operations and exit into one sheet, score each, and the answer usually appears on its own.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L23" href="/en/course/own-acceptance-set/">
 <span class="tick">✓</span>
 <span class="ln">L23</span>
 <h3>Turning benchmarks into your own acceptance set</h3>
 <p>Public scores cannot answer “is it right for me”. This lesson turns your tasks into representative samples, fixes prompts and scoring, and builds an acceptance set you can rerun.</p>
-<div class="tags">8 分钟阅读</div>
+<div class="tags">8 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L24" href="/en/course/capstone-sign-off/">
 <span class="tick">✓</span>
 <span class="ln">L24</span>
 <h3>Capstone: sign off on a new model</h3>
 <p>The last task is not another concept but a decision you can sign: capability, boundaries, cost, licence and lock-in, all filled in, with review conditions left behind.</p>
-<div class="tags">12 分钟阅读</div>
+<div class="tags">12 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L6-04" href="/en/course/data-privacy-and-security/">
 <span class="tick">✓</span>
 <span class="ln">L6-04</span>
 <h3>Data privacy and security: will your data be used for training</h3>
 <p>When using AI services, will your data (conversations, documents, images) be used to train models? This lesson covers data privacy and security: the data lifecycle and sensitivity grading, differential privacy, how to check service terms, and exit mechanisms — plus a toy demo of sensitivity grading and differential privacy. This is a newly written lesson of the L6 responsibility and decision group.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L6-05" href="/en/course/prompt-injection-and-jailbreak-defense/">
 <span class="tick">✓</span>
 <span class="ln">L6-05</span>
 <h3>Prompt injection and jailbreak defense: what to do when exploited</h3>
 <p>What to do when an AI application is exploited? This lesson covers prompt injection and jailbreak defense: injection attacks (instructions hidden in external content), jailbreak techniques (bypassing safety guardrails), and four layers of defense (input filtering/role separation/output checking/manual review) — plus a toy demo of attacks and defense effects. This is a newly written lesson of the L6 responsibility and decision group.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L6-06" href="/en/course/hallucination-and-bias-defense/">
 <span class="tick">✓</span>
 <span class="ln">L6-06</span>
 <h3>Engineering defenses against hallucination and bias</h3>
 <p>What to do when the model says wrong things (hallucination) or outputs biased results? This lesson covers engineering defenses against hallucination and bias: the causes and detection signals of hallucination, retrieval augmentation and citation checking, the causes and stratified evaluation of bias, data auditing and balancing — plus a toy demo of hallucination probability and bias distribution. This is a newly written lesson of the L6 responsibility and decision group.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="L6-07" href="/en/course/risk-checklist-and-exit-mechanisms/">
 <span class="tick">✓</span>
 <span class="ln">L6-07</span>
 <h3>Risk checklist and exit mechanisms: think ahead about how to get down</h3>
 <p>Before launching an AI solution, think ahead about how to get down. This lesson covers the risk checklist and exit mechanisms: four types of risk (technical/data/compliance/operations), risk scoring (probability × impact), exit mechanisms (degradation/switching/rollback), and trigger conditions — plus a toy demo of risk scoring and exit paths. This is the capstone lesson of the L6 responsibility and decision group.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>Track A · Applying AI to real work</h2><p>Optional track: AI in role-specific workflows</p><span class="sec-count">8 课</span></div>
+<div class="stage-head"><h2>Track A · Applying AI to real work</h2><p>Optional track: AI in role-specific workflows</p><span class="sec-count">8 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="A1" href="/en/course/writing-and-copywriting/">
 <span class="tick">✓</span>
 <span class="ln">A1</span>
 <h3>Writing and copywriting: from draft to final</h3>
 <p>Make AI help you write without looking like AI wrote it. This lesson covers the full AI writing process: AI produces the draft (saving starting time), humans improve content (adding specific information), humans adjust tone (targeting users), humans check facts (AI fabricates data) — plus a toy demo of three iterations: template draft, adding data, adjusting tone to finalize. This is the first lesson of the professional line A application line.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="A2" href="/en/course/office-trio/">
 <span class="tick">✓</span>
 <span class="ln">A2</span>
 <h3>Office trio: document, spreadsheet, and email automation</h3>
 <p>Automation of repetitive labor. This lesson covers the AI usage of the office trio: documents (templated framework generation, humans fill content), spreadsheets (AI does formula summarization, humans check conventions), emails (AI generates framework, tone adjusted by recipient) — plus a toy demo of the automation and human oversight of the trio. This is the second lesson of the professional line A application line.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="A3" href="/en/course/research-and-reading/">
 <span class="tick">✓</span>
 <span class="ln">A3</span>
 <h3>Research and reading: summarization, review, and material organization</h3>
 <p>What to do when there is too much material to read. This lesson covers the AI usage of research and reading: summarization (long text to short, compression ratio), review (integrating multiple materials into viewpoints), material organization (classification and index) — plus a toy demo of summary compression, review integration, and classification index. This is the third lesson of the professional line A application line.</p>
-<div class="tags">15 分钟阅读</div>
+<div class="tags">15 min read</div>
 </a>
 <a class="lesson-card" data-done-id="A4" href="/en/course/education-scenarios/">
 <span class="tick">✓</span>
 <span class="ln">A4</span>
 <h3>Education scenarios: lesson preparation, question generation, and personalized tutoring</h3>
 <p>How teachers use AI. This lesson covers the AI usage of education scenarios: lesson preparation (AI generates lesson plan framework, teachers adjust by class situation), question generation (AI generates layered questions by knowledge point, teachers select and compose papers), personalized tutoring (AI adjusts explanation by student level, teachers oversee) — plus a toy demo of the three scenarios. This is the fourth lesson of the professional line A application line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="A5" href="/en/course/image-and-design/">
 <span class="tick">✓</span>
 <span class="ln">A5</span>
 <h3>Images and design: text-to-image generation and editing</h3>
 <p>Making images without drawing skills. This lesson covers the AI usage of image generation: text-to-image (three-part prompts, draw many pick one), image editing (change style/background/local parts), compliance boundaries (no impersonation of real people or brands, credit and licenses) — plus a toy demo of prompt writing and editing boundaries. This is the fifth lesson of the professional line A application line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="A6" href="/en/course/audio-video/">
 <span class="tick">✓</span>
 <span class="ln">A6</span>
 <h3>Audio and video: dubbing, subtitles, and short videos</h3>
 <p>Making multimedia alone. This lesson covers the AI usage of audio and video: speech recognition transcription (transcribe first, then proofread), speech synthesis dubbing (TTS saves time, emotions need human tuning), subtitle timelines (split by sentence, leave breathing gaps), short video process (script/dubbing/subtitles/editing/compliance) — plus a toy demo of transcription and timelines. This is the sixth lesson of the professional line A application line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="A7" href="/en/course/coding-assistant/">
 <span class="tick">✓</span>
 <span class="ln">A7</span>
 <h3>Coding assistant: writing code with AI</h3>
 <p>Improving efficiency without introducing pitfalls. This lesson covers the AI usage of coding: code completion (running does not equal correct; tests must be written by humans), pair debugging (AI reads errors fast; fixes need human verification), code review (AI finds issues broadly but shallowly; security needs human review), pitfalls of AI code (hallucinated functions/obsolete APIs/over-engineering/security blind spots) — plus a toy demo of completion and debugging. This is the seventh lesson of the professional line A application line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="A8" href="/en/course/fact-checking-and-copyright/">
 <span class="tick">✓</span>
 <span class="ln">A8</span>
 <h3>Fact-checking and copyright in creation</h3>
 <p>Using AI with peace of mind and compliance. This lesson covers the compliance usage of creation: fact-checking (three levels: core facts/precise numbers/product capabilities — numbers are the most suspicious), AI content detection (two routes: SynthID watermarks and C2PA metadata), copyright boundaries (drafts usable/licenses must be checked/do not publish as original work), credit habits (recording the creation chain) — plus a toy demo of three-level checking. This is the eighth lesson of the professional line A application line, the finale of line A.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>Track B · Integrating AI into systems</h2><p>Optional track: APIs, tools and integrations</p><span class="sec-count">8 课</span></div>
+<div class="stage-head"><h2>Track B · Integrating AI into systems</h2><p>Optional track: APIs, tools and integrations</p><span class="sec-count">8 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="B1" href="/en/course/first-api-call-to-product/">
 <span class="tick">✓</span>
 <span class="ln">B1</span>
 <h3>From the first API call to product</h3>
 <p>Integrating AI into systems. This lesson covers the first lesson of the development line: the first API call (request-response structure, usage billing), rate limiting and backoff retry (429 and exponential backoff), productization checklist (key management/error handling/cost control/streaming output/log tracing) — plus a toy demo of call structure and backoff retry. This is the first lesson of the professional line B development line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="B2" href="/en/course/rag-full-chain/">
 <span class="tick">✓</span>
 <span class="ln">B2</span>
 <h3>RAG full chain: chunking, retrieval, reranking, evaluation</h3>
 <p>Making the model answer with materials. This lesson covers the five steps of the RAG full chain: chunking (semantic split + overlap), retrieval (vector recall top-k), reranking (cross-encoder fine ranking), generation (chunks into context for answers), evaluation (recall@k to check retrieval quality) — plus a toy demo walking through the full chain. This is the second lesson of the professional line B development line.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="B3" href="/en/course/agent-development/">
 <span class="tick">✓</span>
 <span class="ln">B3</span>
 <h3>Agent development: planning, tools, memory, termination</h3>
 <p>Making the model act by itself. This lesson covers the four major parts of Agent development: planning (decomposing tasks into steps), tools (the model decides to call, the program executes and feeds back), memory (cross-round state retention), termination (maximum rounds plus failure circuit breaking plus user stop) — plus a toy demo walking through the call loop. This is the third lesson of the professional line B development line.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="B4" href="/en/course/mcp-and-tool-ecosystem/">
 <span class="tick">✓</span>
 <span class="ln">B4</span>
 <h3>MCP and tool ecosystem: safe tool integration</h3>
 <p>Safe tool integration. This lesson covers MCP and tool ecosystem: what MCP is (unified interface describing tools), trust boundaries (tool descriptions and returns both come from third parties), five steps of safe integration (source review/description review/return validation/least privilege/log tracing), description injection detection — plus a toy demo of injection detection. This is the fourth lesson of the professional line B development line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="B5" href="/en/course/structured-output-engineering/">
 <span class="tick">✓</span>
 <span class="ln">B5</span>
 <h3>Structured output engineering: schema, validation, repair</h3>
 <p>Making model output machine-parseable structures. This lesson covers structured output engineering: the difference between prose and JSON (programs take fields directly), schema validation (three types: missing fields/wrong types/wrong formats), repair tiers (default values → auto conversion → re-ask), engineering checklist (schema first/validation always on/repair tiers/retry limit/log tracing) — plus a toy demo of validation and repair flows. This is the fifth lesson of the professional line B development line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="B6" href="/en/course/workflow-orchestration-and-observability/">
 <span class="tick">✓</span>
 <span class="ln">B6</span>
 <h3>Workflow orchestration and observability: from demo to deliverable</h3>
 <p>From demo to deliverable. This lesson covers workflow orchestration and observability: fixed processes with human-machine collaboration (key steps confirmed by humans), three orchestration patterns (serial/parallel/evaluate-optimize), four observability elements (call chain/input-output/token/duration), five gaps from demo to deliverable — plus a toy demo of four-element statistics. This is the sixth lesson of the professional line B development line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="B7" href="/en/course/evaluation-and-regression/">
 <span class="tick">✓</span>
 <span class="ln">B7</span>
 <h3>Evaluation and regression: making effectiveness measurable</h3>
 <p>Making effectiveness measurable. This lesson covers evaluation and regression: fixed question sets (quantifiable version comparison), regression testing (run the baseline after changes, block when pass rate drops), three judging referees (exact match/containment match/model judge), five evaluation process steps (question source/grading criteria/input mapping/fixed runs/result tracing) — plus a toy demo of version comparison and regressionverdict. This is the seventh lesson of the professional line B development line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="B8" href="/en/course/guardrails-permissions-and-degradation/">
 <span class="tick">✓</span>
 <span class="ln">B8</span>
 <h3>Guardrails, permissions, and failure degradation: not exploding when errors happen</h3>
 <p>Not exploding when errors happen. This lesson covers the three finale items of the development line: guardrails (two-sided input-output checks: sensitive-word blocking plus length truncation), permissions (tiered authorization: read automatic/write confirm/spend limited/delete double-confirm), failure degradation (three-level degradation chain: backup model → cached answers → friendly prompt) — plus a toy demo of guardrails and the degradation chain, and a summary of the eight development lessons. This is the eighth lesson of the professional line B development line.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>Track C · Understanding and adapting models</h2><p>Optional track: fine-tuning, evals and adaptation</p><span class="sec-count">8 课</span></div>
+<div class="stage-head"><h2>Track C · Understanding and adapting models</h2><p>Optional track: fine-tuning, evals and adaptation</p><span class="sec-count">8 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="C1" href="/en/course/when-fine-tuning-is-needed/">
 <span class="tick">✓</span>
 <span class="ln">C1</span>
 <h3>Fine-tuning: when is it needed</h3>
 <p>Not every problem needs fine-tuning. This lesson covers the decision of fine-tuning: a decision tree (knowledge gaps try RAG first/wrong formats try prompts first/unlike styles try few-shot first/only domain terms fine-tune), cost comparison of four paths (prompts → few-shot → RAG → fine-tuning, costs and cycles increasing), diminishing returns of data volume (the first hundred are most valuable), a five-item pre-fine-tuning checklist — plus a toy demo of the decision tree and diminishing returns. This is the first lesson of the professional line C model line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="C2" href="/en/course/alignment-in-practice/">
 <span class="tick">✓</span>
 <span class="ln">C2</span>
 <h3>Alignment in practice: SFT, RLHF, and GRPO</h3>
 <p>How the model becomes obedient. This lesson covers the three stages of alignment in practice: SFT supervised fine-tuning (demonstration data teaches format), RLHF reinforcement learning from human feedback (preference pairs teach preferences plus reward model), GRPO group relative policy optimization (in-group comparison teaches reasoning, saving the value network) — what each stage of data looks like and what problem it solves, plus a toy demo of three-stage data and in-group comparison. This is the second lesson of the professional line C model line.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="C3" href="/en/course/distillation-and-small-models/">
 <span class="tick">✓</span>
 <span class="ln">C3</span>
 <h3>Distillation and small models: sinking capability</h3>
 <p>Sinking capability. This lesson covers knowledge distillation and small models: the three parties of distillation (teacher/student/soft targets), the difference between soft targets and hard labels (second-highest classes also carry information), distillation loss (minimizing KL divergence), distillation effect (KL drops before and after training), four applicable scenarios of small models (edge deployment/high concurrency/privacy-sensitive/simple tasks) — plus a toy demo of soft targets and KL distillation. This is the third lesson of the professional line C model line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="C4" href="/en/course/lora-and-parameter-efficient-finetuning/">
 <span class="tick">✓</span>
 <span class="ln">C4</span>
 <h3>LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards</h3>
 <p>Fine-tuning on consumer cards. This lesson covers LoRA and parameter-efficient fine-tuning: the LoRA principle (freezing original weights, training low-rank patches B·A), parameter-count comparison (full 100% versus LoRA below 1%), choosing rank r (r=8-16 as the common start), QLoRA (4-bit quantization plus LoRA), a five-item practical checklist (rank choice/injection position/learning rate/merged export/multi-patch management) — plus a toy demo of patch structure and parameter-count accounts. This is the fourth lesson of the professional line C model line.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a>
 <a class="lesson-card" data-done-id="C5" href="/en/course/reading-and-building-benchmarks/">
 <span class="tick">✓</span>
 <span class="ln">C5</span>
 <h3>Reading and building benchmarks: not being misled by leaderboards</h3>
 <p>Not being misled by leaderboards. This lesson covers reading and building benchmarks: three questions for reading leaderboards (what is measured/how is it measured/is it still new), benchmark saturation (headroom below 7 points weakens discrimination), four steps for building sets (question source/grading criteria/layered design/regular updates), leaderboard versus self-built comparison (coverage/authenticity/timeliness/cost) — plus a toy demo of the saturation curve and comparison table. This is the fifth lesson of the professional line C model line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="C6" href="/en/course/tracking-the-frontier/">
 <span class="tick">✓</span>
 <span class="ln">C6</span>
 <h3>Tracking the frontier: releases and benchmark updates</h3>
 <p>Building information sources. This lesson covers methods of tracking the frontier: the four-layer information source system (primary announcements/academic sources/leaderboard sources/secondary interpretations, attention budget 20/30/30/20), cross-validation (at least two sources agreeing before believing), what to track and what not (track paradigms and domain breakthroughs, not score noise or marketing narratives), a five-item source-building checklist, and the 48-hour response flow for major releases in four stages — plus a toy demo of the four-layer system and response flow. This is the sixth lesson of the professional line C model line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="C7" href="/en/course/multimodal-models-in-practice/">
 <span class="tick">✓</span>
 <span class="ln">C7</span>
 <h3>Multimodal models in practice: how images, text, and audio enter models</h3>
 <p>How images, text, and audio enter models. This lesson covers multimodal practice: images entering models (patching → visual tokens → projecting into embedding space), the token account (token count grows with the square of resolution; a 1024 image is about 21 times a 224 image), audio entering models (framing → features → tokens), practical selection (VLM/pipeline chaining/frame sampling), a four-item practical checklist — plus a toy demo of patching and the token account. This is the seventh lesson of the professional line C model line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="C8" href="/en/course/reproducing-a-result-model-line/">
 <span class="tick">✓</span>
 <span class="ln">C8</span>
 <h3>Reproducing a result: from understanding to doing</h3>
 <p>From understanding to doing. This lesson covers reproducing a result: the three-step reproduction method (read the paper and copy formulas → fit with data → extrapolation verification), a fitting demo (power-law parameter fitting error 0.0022), four pitfalls of reproduction (parameters are fitted values/strong coupling/fix seeds/check ranges before extrapolation), a four-part reproduction report structure, and a four-item reproduction decision checklist — the finale of the eight lessons of the C model line. This is the eighth lesson of the professional line C model line.</p>
-<div class="tags">17 分钟阅读</div>
+<div class="tags">17 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>Track D · Running models on hardware</h2><p>Optional track: memory, deployment and local inference</p><span class="sec-count">8 课</span></div>
+<div class="stage-head"><h2>Track D · Running models on hardware</h2><p>Optional track: memory, deployment and local inference</p><span class="sec-count">8 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="D1" href="/en/course/hardware-map/">
 <span class="tick">✓</span>
 <span class="ln">D1</span>
 <h3>Hardware map: GPU, CPU, NPU, memory, and bandwidth</h3>
 <p>Knowing the hardware that runs models. This lesson covers the hardware map: hardware division of labor (GPU computes, memory holds, bandwidth feeds), the memory account (a 7B fp16 model needs 14GB; int4 only 3.5GB), the bandwidth account (inference speed ceiling equals bandwidth divided by weight size; a 7B model about 64 tokens per second), a hardware-map decision tree (four scenarios: learning/assistant/service/edge, four solutions) — plus a toy demo of the memory and bandwidth accounts. This is the first lesson of the professional line D hardware line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="D2" href="/en/course/selection-how-much-vram/">
 <span class="tick">✓</span>
 <span class="ln">D2</span>
 <h3>Selection: how much memory runs how large a model</h3>
 <p>Calculating before buying. This lesson covers selection: the memory formula (total memory equals weights plus KV cache plus 15% framework overhead; long-context KV can exceed weights), a selection quick-reference table (six tiers from 8GB running 7B int4 to 80GB running 70B int8), three scenario questions (model/context/concurrency), a pre-purchase accounting case (choose larger memory within budget) — plus a toy demo of the memory formula and quick-reference table. This is the second lesson of the professional line D hardware line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="D3" href="/en/course/quantization-formats-in-depth/">
 <span class="tick">✓</span>
 <span class="ln">D3</span>
 <h3>Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8</h3>
 <p>The craft of compressing size. This lesson covers quantization formats in depth: a format map (GGUF bound to llama.cpp/Ollama, AWQ/GPTQ bound to vLLM serving, FP8 bound to new cards), bpw tiers and size (16 to 8 to 4 halves size twice), a format-selection decision tree (local GGUF, serving AWQ/GPTQ, new cards FP8), quality expectations (4 bpw is the common baseline) — plus a toy demo of the format map and tier accounts. This is the third lesson of the professional line D hardware line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="D4" href="/en/course/inference-engines-in-practice/">
 <span class="tick">✓</span>
 <span class="ln">D4</span>
 <h3>Inference engines in practice: llama.cpp, vLLM, and Ollama</h3>
 <p>Getting it running. This lesson covers inference engine practice: the positioning of three engines (llama.cpp lightweight local/Ollama one command/vLLM server high-throughput), an engine-selection decision tree (four scenarios: personal/CPU-only/team serving/production), a four-dimension key-feature comparison (quantization/batching/interface/hardware), a three-stage onboarding path (run/tune/serve) — plus a toy demo of engine positioning and the decision tree. This is the fourth lesson of the professional line D hardware line.</p>
-<div class="tags">16 分钟阅读</div>
+<div class="tags">16 min read</div>
 </a>
 <a class="lesson-card" data-done-id="D5" href="/en/course/cloud-rental-accounting/">
 <span class="tick">✓</span>
 <span class="ln">D5</span>
 <h3>Cloud Rental Accounting: Rent, Buy, or Call API</h3>
 <p>Accounting of compute: three routes (rent / buy / API), price tiers, five decision questions, scenario quick table, and the ledger rules. This is the fifth lesson of the hardware line D. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="D6" href="/en/course/local-deployment-full-chain/">
 <span class="tick">✓</span>
 <span class="ln">D6</span>
 <h3>Local Deployment Full Chain: From Model File to Usable Service</h3>
 <p>The full local-deployment chain: five steps from model file to usable service, failure points with fixes, the five-item acceptance checklist, and the local-versus-cloud division. This is the sixth lesson of the hardware line D. After this lesson you should be able to compute similar problems independently — the accounting skill is the foundation of engineering decisions.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="D7" href="/en/course/inference-tuning/">
 <span class="tick">✓</span>
 <span class="ln">D7</span>
 <h3>Inference Tuning: Making Models Fast and Good</h3>
 <p>Inference tuning: the five-key-parameter map, simulated tuning gains, the five-step decision flow, four common mistakes, and three tuning principles. This is the seventh lesson of the hardware line D. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="D8" href="/en/course/hardware-line-selftest-and-deployment-chain/">
 <span class="tick">✓</span>
 <span class="ln">D8</span>
 <h3>Hardware-Line Self-Test and Deployment Chain: Eight-Lesson Capstone</h3>
 <p>The hardware-line capstone: eight-lesson knowledge self-test (one question per lesson as a mirror), full deployment-chain walkthrough for a personal developer (six links stringing eight lessons), seven-item self-check list, six-capability graduation standard. This is the eighth and last lesson of the hardware line D — knowledge is proved by chaining; graduate and move to line F.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>Track F · Data engineering</h2><p>Optional track: collection, cleaning and governance</p><span class="sec-count">8 课</span></div>
+<div class="stage-head"><h2>Track F · Data engineering</h2><p>Optional track: collection, cleaning and governance</p><span class="sec-count">8 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="F1" href="/en/course/public-dataset-map/">
 <span class="tick">✓</span>
 <span class="ln">F1</span>
 <h3>Where Data Comes From: The Public Dataset Map</h3>
 <p>Where data comes from: the four-source data map (platforms, academic, industry, own data), the source-selection decision tree, five quality checks, and four principles of finding data. This is the first lesson of the data line F. After this lesson you should be able to compute similar problems independently — the accounting skill is the foundation of engineering decisions.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="F2" href="/en/course/data-cleaning-pipeline/">
 <span class="tick">✓</span>
 <span class="ln">F2</span>
 <h3>Data Cleaning Pipeline: Dedup, Filter, De-identify, Unify, Human Review</h3>
 <p>The data cleaning pipeline: five steps (dedup, filter, de-identify, unify, human review), filtering rule sets, before-and-after comparison, and three cleaning principles. This is the second lesson of the data line F. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="F3" href="/en/course/annotation-system-design/">
 <span class="tick">✓</span>
 <span class="ln">F3</span>
 <h3>Annotation System Design: Standards, Consistency, and QC</h3>
 <p>Annotation system design: three elements (standards, consistency, QC), the Kappa coefficient, the standard template, and five-step QC. This is the third lesson of the data line F. After this lesson you should be able to compute similar problems independently — the accounting skill is the foundation of engineering decisions.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="F4" href="/en/course/synthetic-data/">
 <span class="tick">✓</span>
 <span class="ln">F4</span>
 <h3>Synthetic Data: Using Large Models to Create Training Data</h3>
 <p>Synthetic data: three scenarios (augmentation for volume, instruction generation for SFT, preference generation for alignment), four quality risks (bias transfer, diversity collapse, factual errors, model collapse) with countermeasures, the five-step synthetic pipeline, the synthetic-versus-real decision table, three synthetic principles. This is the fourth lesson of the data line F — synthetic is not a free lunch; mixing real data is the universal solution.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="F5" href="/en/course/data-quality-assessment/">
 <span class="tick">✓</span>
 <span class="ln">F5</span>
 <h3>Data Quality Assessment: The Pre-Training Checkup</h3>
 <p>Data quality assessment: six dimensions (completeness, consistency, accuracy, diversity, timeliness, compliance), weighted scoring with weak-point detection, the four-layer toolchain, and the pre-training decision tree. This is the fifth lesson of the data line F.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="F6" href="/en/course/privacy-and-compliance-deidentification/">
 <span class="tick">✓</span>
 <span class="ln">F6</span>
 <h3>Privacy and Compliance De-identification: The Complete PII Guide</h3>
 <p>Privacy and compliance de-identification: the PII type map (direct identifiers, quasi-identifiers, sensitive content, behavioral data), five de-identification techniques, the six-item compliance checklist, and effect verification. This is the sixth lesson of the data line F.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="F7" href="/en/course/data-flywheel/">
 <span class="tick">✓</span>
 <span class="ln">F7</span>
 <h3>Data Flywheel: How Post-Launch Data Flows Back</h3>
 <p>Data flywheel: four links (launch use, collection flow-back, assessment screening, iterative training), the flywheel value simulation, three traps of flow-back data, and the launch checklist. This is the seventh lesson of the data line F.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="F8" href="/en/course/dataset-cards-and-reproducibility/">
 <span class="tick">✓</span>
 <span class="ln">F8</span>
 <h3>Dataset Cards and Reproducibility: Making Your Data Usable by Others</h3>
 <p>Dataset cards and reproducibility: seven card elements (identity of a dataset), three reproducibility elements (obtainable, re-runnable, verifiable), the YAML card template, and the six-item delivery checklist. This is the eighth and last lesson of the data line F.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a></div>
 </section><section class="stage-block">
-<div class="stage-head"><h2>Track G · Papers and frontiers</h2><p>Optional track: reading papers, tracking frontiers</p><span class="sec-count">8 课</span></div>
+<div class="stage-head"><h2>Track G · Papers and frontiers</h2><p>Optional track: reading papers, tracking frontiers</p><span class="sec-count">8 lessons</span></div>
 <div class="lesson-grid">
 <a class="lesson-card" data-done-id="G1" href="/en/course/paper-structure-close-reading/">
 <span class="tick">✓</span>
 <span class="ln">G1</span>
 <h3>Paper Structure Close Reading: Review Contribution, Method, and Experiments Separately</h3>
 <p>Paper structure close reading: six parts (title/abstract, introduction, method, experiments, conclusion, appendix), the three-pass reading method, contribution review, and common mistakes. This is the first lesson of the research line G.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="G2" href="/en/course/experiment-design-and-ablation/">
 <span class="tick">✓</span>
 <span class="ln">G2</span>
 <h3>Experiment Design and Ablation: Are Conclusions Trustworthy</h3>
 <p>Experiment design and ablation: four design elements (hypothesis, baseline, metrics, replication), how to read ablation experiments, five credibility checks, and common traps. This is the second lesson of the research line G. This lesson settles the account: every step cost and benefit laid out; after computing you know how to choose.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="G3" href="/en/course/math-notation-speedrun/">
 <span class="tick">✓</span>
 <span class="ln">G3</span>
 <h3>Math Notation Speed-Run: Paper Formulas No Longer Discourage</h3>
 <p>Math notation speed-run: ten high-frequency symbols, the three-layer formula dissection method, common discouragement points with readings, and a four-week learning path. This is the third lesson of the research line G. After this lesson you should be able to compute similar problems independently — the accounting skill is the foundation of engineering decisions.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="G4" href="/en/course/experiment-records-and-repro-reports/">
 <span class="tick">✓</span>
 <span class="ln">G4</span>
 <h3>Experiment Records and Repro Reports: The Culture of Reproducibility</h3>
 <p>Experiment records and repro reports: five record elements (purpose, setup, results, conclusions, environment versions), the five-section repro report, three difference types, and the six-item checklist. This is the fourth lesson of the research line G.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="G5" href="/en/course/oss-reproduction-engineering/">
 <span class="tick">✓</span>
 <span class="ln">G5</span>
 <h3>Open-Source Reproduction Engineering: Read Code, Run It, Modify It</h3>
 <p>Open-source reproduction engineering: four steps of reading code (README/entry/structure/dependencies), four checks of running (dependencies/config/example/results), three rules of modifying (understand first/snapshot before/verify after). This is the fifth lesson of the research line G — reproduction is the input end; input quality decides research quality.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="G6" href="/en/course/frontier-survey-writing/">
 <span class="tick">✓</span>
 <span class="ln">G6</span>
 <h3>Frontier Survey Writing: Reading 50 Papers into 1</h3>
 <p>Frontier survey writing: the five-step survey method (scope, collect, classify, trace, assess), three classification dimensions (topic/method/time), four survey quality checks. This is the sixth lesson of the research line G — the survey is the researcher map-drawing art.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="G7" href="/en/course/academia-industry-information-gap/">
 <span class="tick">✓</span>
 <span class="ln">G7</span>
 <h3>The Academia-Industry Information Gap: What to Follow and What Not</h3>
 <p>The academia-industry information gap: three types (time gap, evaluation gap, caliber gap), three worth-following (paradigm breakthrough, industry-verified, self-relevant), three not-following (leaderboard gaming, marketing, irrelevant). This is the seventh lesson of the research line G — the information gap is the researcher navigator.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a>
 <a class="lesson-card" data-done-id="G8" href="/en/course/research-taste-what-problems-are-worth-doing/">
 <span class="tick">✓</span>
 <span class="ln">G8</span>
 <h3>Research Taste: What Problems Are Worth Doing</h3>
 <p>Research taste: four features of worth-doing problems (real pain, solvability, ripe timing, deep impact), three taste drills (read good problems, watch good results, review topic choices), five-item topic checklist. This is the eighth lesson of the research line G — taste is the researcher highest skill.</p>
-<div class="tags">22 分钟阅读</div>
+<div class="tags">22 min read</div>
 </a></div>
 </section>
 <div class="note-bar">Progress is saved in this browser; come back anytime to continue.</div>
 </div>
 </main>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
@@ -1455,32 +1456,32 @@
 })();
 </script>
 <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
-        </span>
-        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and corrections">
-        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
-      </nav>
-    </div>
-  </footer>
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
 </body>
 </html>

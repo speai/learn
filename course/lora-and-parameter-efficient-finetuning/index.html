@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
-<script src="https://learn.specul.com/brand.js?v=2348e91866d3"></script>
+<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>LoRA 与参数高效微调：消费级卡也能微调 | AI 课程</title>
-<meta content="消费级卡也能微调。这一课讲 LoRA 与参数高效微调：LoRA 原理（冻住原权重、训低秩补丁 B·A）、参数量对比（全量 100% vs LoRA 1% 以下）、秩 r 选择（r=8-16 常见起点）、QLoRA（4-bit 量化 + LoRA）、实战清单五件（秩选择/注入位置/学习率/合并导出/多补丁管理）——再用玩具演示看补丁结构与参数量账。这是专业线 C 模型线的第四课。" name="description"/>
+<meta content="消费级卡也能微调。这一课讲 LoRA 与参数高效微调：LoRA 原理（冻住原权重、训低秩补丁 B·A）、参数量对比（全量 100% vs LoRA 1% 以下）、秩 r 选择（r=8-16 常见起点）、QLoRA（4-bit 量化 +…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/course/lora-and-parameter-efficient-finetuning/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="LoRA 与参数高效微调：消费级卡也能微调 | AI 课程" property="og:title"/>
 <meta content="消费级卡也能微调。这一课讲 LoRA 与参数高效微调：LoRA 原理（冻住原权重、训低秩补丁 B·A）、参数量对比（全量 100% vs LoRA 1% 以下）、秩 r 选择（r=8-16 常见起点）、QLoRA（4-bit 量化 + LoRA）、实战清单五件（秩选择/注入位置/学习率/合并导出/多补丁管理）——再用玩具演示看补丁结构与参数量账。这是专业线 C 模型线的第四课。" property="og:description"/>
 <meta content="https://learn.specul.com/course/lora-and-parameter-efficient-finetuning/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -20,7 +20,7 @@
 .crumb{font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:18px}
 .crumb a{color:var(--ink-mid)}
 .course-hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:26px}
-.kicker{font-size:13px;color:var(--cyan);letter-spacing:.08em;margin-bottom:8px}
+.kicker{font-size:13px;letter-spacing: .06em;margin-bottom:8px}
 .course-hero h1{font-size:clamp(28px,4vw,40px);line-height:1.22;margin:0 0 12px;font-weight:600;color:var(--ink)}
 .deck{color:var(--ink-mid);font-size:var(--fs-sm);max-width:74ch;margin:0 0 16px}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px}
@@ -137,6 +137,7 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LoRA 与参数高效微调：消费级卡也能微调 | AI 课程","description":"消费级卡也能微调。这一课讲 LoRA 与参数高效微调：LoRA 原理（冻住原权重、训低秩补丁 B·A）、参数量对比（全量 100% vs LoRA 1% 以下）、秩 r 选择（r=8-16 常见起点）、QLoRA（4-bit 量化 +…","url":"https://learn.specul.com/course/lora-and-parameter-efficient-finetuning/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">

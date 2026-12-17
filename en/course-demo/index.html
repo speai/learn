@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="/brand.js?v=2348e91866d3"></script>
+<script src="/brand.js?v=56ca1930681b"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>AI primer on screen: from one sentence to one decision |…</title>
@@ -9,7 +10,7 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <style>
 :root{
   --warn:#fbbf24;--warn-soft:rgba(251,191,36,.15);--stop:#f87171;--stop-soft:rgba(248,113,113,.14);
@@ -17,23 +18,23 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:var(--fs-sm)}
-a{color:var(--cyan);text-decoration:none}
+body{background:var(--bg);color:var(--ink);font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;line-height: var(--lh-body);font-size:var(--fs-sm)}
+a{color: inherit;text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:920px;margin:0 auto;padding:0 22px}
-.site-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:500}
-.brand-dot{width:12px;height:12px;border-radius:50%;background:var(--brand);display:inline-block}
-.brand-sub{font-size:12px;color:var(--ink-dim);font-weight:400}
-.nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:var(--fs-xs);margin-left:auto}
+.site-bar{display:flex;align-items:center;gap: var(--sp-4);flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.brand{display: inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:500}
+
+.brand-sub{font-size: 10px;color: var(--ink-faint);font-weight:400}
+.nav-links{display:flex;gap: var(--sp-5);flex-wrap:wrap;font-size:var(--fs-xs);margin-left:auto}
 .nav-links a{color:var(--ink-mid)}
 .nav-links a[aria-current]{color:var(--ink);border-bottom:2px solid var(--brand)}
-.icon-btn{background:var(--bg-panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 11px;cursor:pointer;font-size:13px}
-.icon-btn:hover{border-color:var(--brand-line)}
-.hero{padding:38px 0 22px}
-.kicker{font-size:13px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}
-h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight:500}
-.lede{color:var(--ink-mid);max-width:68ch;margin:0}
+.icon-btn{background: transparent;border:1px solid var(--line);color: var(--ink-mid);border-radius: 999px;padding:5px 11px;cursor:pointer;font-size: var(--fs-xs)}
+.icon-btn:hover{border-color: var(--line-strong)}
+.hero{padding:var(--section-pad) 0 var(--sp-3)}
+.kicker{font-size:13px;letter-spacing: .06em;text-transform: none}
+h1{font-size: var(--display-sub);line-height: var(--lh-tight);font-weight: 800}
+.lede{color:var(--ink-mid);max-width: var(--measure-wide);margin:0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}
 .tab{background:var(--bg-panel);border:1px solid var(--line);color:var(--ink-mid);border-radius:10px;padding:9px 15px;cursor:pointer;font-size:var(--fs-xs)}
 .tab[aria-selected="true"]{border-color:var(--brand-line);background:var(--brand-soft);color:var(--ink)}
@@ -88,7 +89,7 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
 .emoji-row{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:4px 0;font-size:26px}
 /* chips 彩色积木 */
 .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:14px 0}
-.chip{border:2px solid #fff;border-radius:14px;padding:9px 14px;font-size:15px;font-weight:800;color:#16335e;opacity:0;transform:translateY(10px) rotate(-3deg);box-shadow:0 4px 0 rgba(0,0,0,.12);background:#ffd166}
+.chip{border: 1px solid var(--line-mid);border-radius: 999px;padding: 6px 12px;font-size: 14px;font-weight: 500;opacity:0;transform: none;box-shadow: none}
 .chip:nth-child(3n){background:#8ce99a}.chip:nth-child(3n+1){background:#ffd166}.chip:nth-child(3n+2){background:#a5d8ff}
 .is-active .chip{animation:popin .5s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:var(--d,0s)}
 @keyframes popin{to{opacity:1;transform:none}}
@@ -111,7 +112,7 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
 /* window 魔法盒 */
 .window{position:relative;border:3px dashed #4a86e8;border-radius:18px;background:rgba(255,255,255,.85);padding:14px;margin:12px auto 0;width:min(100%,520px);display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 rgba(74,134,232,.18)}
 .window-head{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#2b6cb0}
-.seg{border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;color:#16335e;background:#ffd166;width:var(--w);transition:width .9s ease;min-width:96px;border:2px solid #fff}
+.seg{border-radius: 999px;padding: 6px 12px;font-size:14px;font-weight: 500;width:var(--w);transition: border-color .16s var(--ease), background-color .16s var(--ease), color .16s var(--ease);min-width:96px;border: 1px solid var(--line-mid)}
 .seg.doc{background:#8ce99a}.seg.out{background:#e9ecef;color:#5c6f8a}
 .overflow{background:#ff8787 !important;color:#7a0c0c !important;animation:shake .5s ease-in-out infinite alternate}
 .flash{animation:glow 1s ease-in-out infinite alternate}
@@ -122,18 +123,18 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight
 .split2 .box{min-height:88px}
 .split2 b{font-weight:900;color:#16335e;font-size:16px}
 .ctrl{max-width:800px;margin:12px auto 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.btn{background:var(--bg-panel);border:1px solid var(--line-mid);color:var(--ink);border-radius:9px;padding:8px 13px;cursor:pointer;font-size:14px}
+.btn{border:1px solid var(--line-mid);color:var(--ink);border-radius: var(--r-sm);padding: 10px 18px;cursor:pointer;font-size:14px}
 .btn:hover{border-color:var(--brand-line)}
 .btn.main{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-on);min-width:82px}
 .dots{display:flex;gap:6px;margin-left:auto}
 .dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--line-mid);background:transparent;cursor:pointer;padding:0}
 .dot.on{background:var(--brand);border-color:var(--brand)}
 .time{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink-dim)}
-.note{margin:26px auto 0;max-width:800px;border:1px solid var(--line);background:var(--bg-panel);border-radius:12px;padding:18px 20px}
+.note{margin:26px auto 0;max-width:800px;border:1px solid var(--ln);background:var(--bg-raise);border-radius:var(--r-sm);padding:15px 19px}
 .note h3{font-size:var(--fs-lg);font-weight:500;margin:0 0 8px}
 .note p{margin:6px 0;color:var(--ink-mid);font-size:var(--fs-xs)}
 .note ul{margin:8px 0;padding-left:20px;color:var(--ink-mid);font-size:var(--fs-xs)}
-.quiz{max-width:800px;margin:14px auto 0;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:12px;padding:16px 20px}
+.quiz{max-width:800px;margin:14px auto 0;border:1px solid var(--line);background:var(--bg-panel);border-radius:12px;padding:13px 16px}
 .quiz h3{font-size:var(--fs-sm);font-weight:500;margin:0 0 8px}
 .quiz .opt{display:block;width:100%;text-align:left;background:var(--bg-panel);border:1px solid var(--line);color:var(--ink-mid);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:var(--fs-xs)}
 .quiz .fb{display:none;margin-top:8px;font-size:var(--fs-xs);color:var(--ink-mid);border-left:2px solid var(--cyan);padding-left:10px}
@@ -321,14 +322,14 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
 <!-- SPECUL:HEADER:START -->
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a href="https://specul.com/en/">Home</a>
 <a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
 <a href="https://tools.specul.com/en/">Tools</a>
@@ -346,24 +347,24 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="demoThemeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="demoThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
 <button aria-label="Switch to Chinese" class="icon-btn" id="demoLangBtn" title="Switch to English" type="button">EN</button>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -395,7 +396,7 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
 <button aria-selected="false" class="tab" data-lesson="2" role="tab" type="button">Lesson 2 · Getting in · When the context window overflows</button>
 </div>
 <section aria-label="Lesson 1" class="lesson is-on" data-panel="1">
-<div class="player"><div class="stage" title="点击画面切换倍速">
+<div class="player"><div class="stage" title="Click the picture to change playback speed">
 <div aria-hidden="true" class="fx intro" data-fx="intro">
 <div class="fx-sky" data-fx-sky=""></div>
 <div class="floret" data-floret=""><div data-petals=""></div><div class="stem"></div><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i></div></div>
@@ -483,15 +484,15 @@ words
 </div>
 </div>
 <div class="player-bar">
-<button class="pbtn main" data-act="play" title="播放 / 暂停" type="button">▶</button>
-<button class="pbtn" data-act="back" title="回退 5 秒" type="button">↶5</button>
-<button class="pbtn" data-act="fwd" title="快进 5 秒" type="button">5↷</button>
+<button class="pbtn main" data-act="play" title="Play / Pause" type="button">▶</button>
+<button class="pbtn" data-act="back" title="Rewind 5 seconds" type="button">↶5</button>
+<button class="pbtn" data-act="fwd" title="Fast forward 5 seconds" type="button">5↷</button>
 <span class="ptime" data-cur="">00:00</span>
-<div aria-label="播放进度" class="seek" data-seek="" role="slider" tabindex="0"><div class="seek-track"><div class="seek-fill" data-fill=""></div><div class="seek-knob" data-knob=""></div></div></div>
+<div aria-label="Playback progress" class="seek" data-seek="" role="slider" tabindex="0"><div class="seek-track"><div class="seek-fill" data-fill=""></div><div class="seek-knob" data-knob=""></div></div></div>
 <span class="ptime" data-total="">01:06</span>
-<button class="pbtn" data-act="rate" title="倍速" type="button">1×</button>
-<button class="pbtn" data-act="voice" title="语音开关" type="button">🔊</button>
-<button class="pbtn" data-act="full" title="全屏" type="button">⛶</button>
+<button class="pbtn" data-act="rate" title="Speed Up" type="button">1×</button>
+<button class="pbtn" data-act="voice" title="Voice toggle" type="button">🔊</button>
+<button class="pbtn" data-act="full" title="Full Screen" type="button">⛶</button>
 <div class="dots" data-dots=""></div>
 </div>
 <div class="toast" data-toast=""></div>
@@ -506,10 +507,10 @@ words
 <button class="opt" data-ok="1" type="button">B. Vocabularies differ, so splitting and counting can differ — and so can price</button>
 <div class="fb">B. Splitting follows the vocabulary, so the input token count changes; add different prices and the bill changes.</div>
 </div>
-<div class="src">Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Anthropic · Token counting</a> · <a href="https://learn.specul.com/en/term/Token/">词条：Token</a></div>
+<div class="src">Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Anthropic · Token counting</a> · <a href="https://learn.specul.com/en/term/Token/">Entry: Token</a></div>
 </section>
 <section aria-label="Lesson 2" class="lesson" data-panel="2">
-<div class="player"><div class="stage" title="点击画面切换倍速">
+<div class="player"><div class="stage" title="Click the picture to change playback speed">
 <div aria-hidden="true" class="fx intro" data-fx="intro">
 <div class="fx-sky" data-fx-sky=""></div>
 <div class="floret" data-floret=""><div data-petals=""></div><div class="stem"></div><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i></div></div>
@@ -602,15 +603,15 @@ words
 </div>
 </div>
 <div class="player-bar">
-<button class="pbtn main" data-act="play" title="播放 / 暂停" type="button">▶</button>
-<button class="pbtn" data-act="back" title="回退 5 秒" type="button">↶5</button>
-<button class="pbtn" data-act="fwd" title="快进 5 秒" type="button">5↷</button>
+<button class="pbtn main" data-act="play" title="Play / Pause" type="button">▶</button>
+<button class="pbtn" data-act="back" title="Rewind 5 seconds" type="button">↶5</button>
+<button class="pbtn" data-act="fwd" title="Fast forward 5 seconds" type="button">5↷</button>
 <span class="ptime" data-cur="">00:00</span>
-<div aria-label="播放进度" class="seek" data-seek="" role="slider" tabindex="0"><div class="seek-track"><div class="seek-fill" data-fill=""></div><div class="seek-knob" data-knob=""></div></div></div>
+<div aria-label="Playback progress" class="seek" data-seek="" role="slider" tabindex="0"><div class="seek-track"><div class="seek-fill" data-fill=""></div><div class="seek-knob" data-knob=""></div></div></div>
 <span class="ptime" data-total="">01:07</span>
-<button class="pbtn" data-act="rate" title="倍速" type="button">1×</button>
-<button class="pbtn" data-act="voice" title="语音开关" type="button">🔊</button>
-<button class="pbtn" data-act="full" title="全屏" type="button">⛶</button>
+<button class="pbtn" data-act="rate" title="Speed Up" type="button">1×</button>
+<button class="pbtn" data-act="voice" title="Voice toggle" type="button">🔊</button>
+<button class="pbtn" data-act="full" title="Full Screen" type="button">⛶</button>
 <div class="dots" data-dots=""></div>
 </div>
 <div class="toast" data-toast=""></div>
@@ -629,7 +630,7 @@ words
 <button class="opt" data-ok="1" type="button">B. No — inspect the next request and any separate persistence mechanism</button>
 <div class="fb">B. Capacity, this request's content, and cross-request persistence are three different questions.</div>
 </div>
-<div class="src">Sources: <a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic · Contextual Retrieval</a> · <a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/">词条：上下文窗口</a></div>
+<div class="src">Sources: <a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic · Contextual Retrieval</a> · <a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/">Entry: Context Window</a></div>
 </section>
 <div class="next"><button class="btn" onclick="alert('样章只有两节；正式版会接第 3 节：用深。')" type="button">Next: going deeper →</button></div>
 </main>
@@ -665,7 +666,7 @@ words
 </footer>
 <!-- SPECUL:FOOTER:END -->
 <!-- SPECUL:TABBAR:START -->
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>

@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../../brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>怎么评测 RAG 的效果 · 学 AI 微型指南 | 投机取巧</title>
@@ -14,9 +13,10 @@
 <meta content="RAG 出问题可能出在检索，也可能出在生成。评测要分开量，不然修错地方。 先备评测集：真实问题加标准答案，几十条就够起步。 学 AI 第2段微型指南" property="og:description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<script src="../../brand.js?v=56ca1930681b"></script>
 <script defer="" src="../../data/paths.js"></script>
 <script defer="" src="../../data/reading.js"></script>
-<link href="../../brand.css?v=2348e91866d3" rel="stylesheet"/>
+<link href="../../brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="../../learn.css" rel="stylesheet"/>
 <style>:root { --accent: var(--gold); }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"怎么评测 RAG 的效果","description":"RAG 出问题可能出在检索，也可能出在生成。评测要分开量，不然修错地方。","url":"https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E8%AF%84%E6%B5%8B%20RAG%20%E7%9A%84%E6%95%88%E6%9E%9C/","inLanguage":"zh-Hans","step":[{"@type":"HowToStep","position":1,"name":"先备评测集：真实问题加标准答案，几十条就够起步。"},{"@type":"HowToStep","position":2,"name":"检索侧量召回：该找到的块有没有进候选，这是第一道关。"},{"@type":"HowToStep","position":3,"name":"生成侧量忠实度：回答里的每句话能不能被检索到的块支撑。"},{"@type":"HowToStep","position":4,"name":"答案相关性单独量：答得对题但依据错，也是问题。"},{"@type":"HowToStep","position":5,"name":"用 RAGAS 这类框架自动评，人工抽查校准它的判分。"},{"@type":"HowToStep","position":6,"name":"分场景看分数：不同问题类型分开统计，平均分掩盖短板。"}]}</script>
