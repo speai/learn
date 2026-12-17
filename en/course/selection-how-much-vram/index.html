@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Selection: how much memory runs how large a model | Learn AI</title>
-<meta content="D2 · Track D · Running models on hardware" name="description"/>
+<title>Selection: how much memory runs how large a model | AI Course</title>
+<meta content="Calculating before buying. This lesson covers selection: the memory formula (total memory equals weights plus KV cache plus 15% framework overhead…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/selection-how-much-vram/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Selection: how much memory runs how large a model | Learn AI" property="og:title"/>
-<meta content="D2 · Track D · Running models on hardware" property="og:description"/>
+<meta content="Selection: how much memory runs how large a model | AI Course" property="og:title"/>
+<meta content="Calculating before buying. This lesson covers selection: the memory formula (total memory equals weights plus KV cache plus 15% framework overhead…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/selection-how-much-vram/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Selection: how much memory runs how large a model | Learn AI" name="twitter:title"/><meta content="D2 · Track D · Running models on hardware" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Selection: how much memory runs how large a model | AI Course" name="twitter:title"/><meta content="Calculating before buying. This lesson covers selection: the memory formula (total memory equals weights plus KV cache plus 15% framework overhead…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Selection: how much memory runs how large a model | AI Course","description":"Calculating before buying. This lesson covers selection: the memory formula (total memory equals weights plus KV cache plus 15% framework overhead…","url":"https://learn.specul.com/en/course/selection-how-much-vram/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/selection-how-much-vram/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track D · Running models on hardware</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track D · Running models on hardware</div>
 <section class="course-hero">
 <div class="kicker">D2 · Track D · Running models on hardware</div>
 <h1>Selection: how much memory runs how large a model</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: formula and quick table</h2></header>
 <div class="ch-body"><p>Now let us see the memory formula and quick-reference table hands-on. We simulate: ① three cases of the memory formula (7B fp16 short context 18.2GB, 7B int4 short context 5.1GB, 7B int4 long context 32k 12.6GB — KV rising from 1.07 to 8.59); ② six tiers of the selection quick-reference table (8GB running 7B int4 to 80GB running 70B int8); ③ three scenario questions (model/context/concurrency); ④ a pre-purchase accounting case (budget 4000 yuan, comparing three cards). On the formula module of the demo: parameter sensitivity of the formula — KV is linearly sensitive to context length (double length, double KV), linearly sensitive to head count, and linearly sensitive to layer count. Recalculate memory before changing any of these three parameters. On the quick-table module of the demo: the can-run in the quick table is the ideal value for single concurrency and short context — actual use (long context plus concurrency) must be discounted. The table numbers are ceilings; usage must leave headroom. On the three-question module of the demo: three-question answers must be quantified — what model means a specific model and precision (not just a large model), how long context means a specific number (not just longer). Quantified answers enable calculation.</p><p>Run the code and look at the results: three formula cases (KV exploding with context), six table tiers, three questions, pre-purchase case (4060 Ti 16GB within budget). The action for this segment: run the code once, then calculate the total memory for your card and target model. On the pre-purchase case module of the demo: price fluctuation is the norm — card prices fluctuate with supply and demand (new releases drop old-card prices); prices in the pre-purchase case are examples only. The accounting method does not change; price data must be checked current. On checking current price data: price-comparison platforms show historical price curves — buying before big promotions is a common strategy; calculate the account well and wait for a good price.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/selection-how-much-vram/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/selection-how-much-vram/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: three formula cases, KV 1.07→8.59, six table tiers, pre-purchase case</p><code>Hands-on demo: memory formula plus quick table plus three questions plus pre-purchase accounting</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Calculating memory by short context suffices — long contexts can come later.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not enough. KV cache of long contexts grows linearly with length (8k to 32k grows fourfold) — a card bought by short context explodes memory when long-context needs arrive. Selection calculates by the target maximum context, leaving enough KV headroom.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Calculate the memory formula: total memory equals weights (parameter count times bytes) plus KV cache (grows with context length) plus framework overhead (about 15%) — calculate long contexts by worst case.</li><li>Use the quick-reference table: 8GB runs 7B int4, 16GB runs 13B int4 long context, 24GB runs 13B int8, 80GB runs 70B int8 — six tiers; rough screening by table, precise calculation by formula.</li><li>Ask three scenario questions: what model, how long context, single or multi-user — three questions set requirements; choose larger memory within budget (memory is the hard threshold).</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>The memory formula: total memory equals weights (parameter count times bytes) plus KV cache (growing linearly with context; long contexts can exceed weights) plus framework overhead (about 15%) — calculate by maximum context.</li><li>Six tiers of the quick table: 8GB runs 7B int4, 12GB runs 7B int8/13B int4, 16GB runs 13B int4 long context, 24GB runs 13B int8, 40GB runs 30B int4, 80GB runs 70B int8 — rough screening by table, precision by formula.</li><li>Three questions set requirements: what model, how long context, single or multi-user; the buying iron rule: maximize memory within budget — memory is the hard threshold.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%98%BE%E5%AD%98/">Term: VRAM</a></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV cache</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3/">Term: Context window</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/" rel="noopener">NVIDIA graphics card specification pages</a><small>NVIDIA · Official docs</small></li><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/" rel="noopener">Term: KV cache</a><small>Specul · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/hardware-map/"><span>← Previous lesson</span><b>Hardware map: GPU, CPU, NPU, memory, and bandwidth</b></a>
-<a class="next" href="/en/course/quantization-formats-in-depth/"><span>Next lesson →</span><b>Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8</b></a>
+<a href="../hardware-map/"><span>← Previous</span><b>Hardware map: GPU, CPU, NPU, memory, and bandwidth</b></a>
+<a class="next" href="../quantization-formats-in-depth/"><span>Next →</span><b>Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

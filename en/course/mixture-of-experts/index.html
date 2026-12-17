@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Mixture of Experts: sparse routing and activated…</title>
-<meta content="Total parameters large but computation saved — how does MoE achieve this? This lesson covers the mixture-of-experts structure: each layer holds many…" name="description"/>
+<title>Mixture of Experts | AI Course</title>
+<meta content="Total parameters large but computation saved — how does MoE achieve this? This lesson covers the mixture-of-experts structure: each layer holds many experts, a…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/mixture-of-experts/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Mixture of Experts: sparse routing and activated…" property="og:title"/>
-<meta content="Total parameters large but computation saved — how does MoE achieve this? This lesson covers the mixture-of-experts structure: each layer holds many…" property="og:description"/>
+<meta content="Mixture of Experts | AI Course" property="og:title"/>
+<meta content="Total parameters large but computation saved — how does MoE achieve this? This lesson covers the mixture-of-experts structure: each layer holds many experts, a…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/mixture-of-experts/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Mixture of Experts: sparse routing and activated…" name="twitter:title"/><meta content="Total parameters large but computation saved — how does MoE achieve this? This lesson covers the mixture-of-experts structure: each layer holds many…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Mixture of Experts | AI Course" name="twitter:title"/><meta content="Total parameters large but computation saved — how does MoE achieve this? This lesson covers the mixture-of-experts structure: each layer holds many experts, a…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mixture of Experts | AI Course","description":"Total parameters large but computation saved — how does MoE achieve this? This lesson covers the mixture-of-experts structure: each layer holds many experts, a…","url":"https://learn.specul.com/en/course/mixture-of-experts/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/mixture-of-experts/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L5 · Model design and research</div>
 <section class="course-hero">
 <div class="kicker">L5-05 · L5 · Model design and research</div>
 <h1>Mixture of Experts: sparse routing and activated parameters</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: routing and the parameter ledger</h2></header>
 <div class="ch-body"><p>Now let's see the routing and parameter ledger of MoE hands-on. We simulate 8 experts, hidden 64, top-2 routing: which two experts each of the 4 tokens is assigned by the gating; then compute the parameter ledger — total parameters (8 experts) vs activated parameters (2 experts per token) — seeing what the activation ratio is. The approach of this demo must be understood clearly: 8 experts and hidden 64 are teaching scale; real MoE has hundreds of experts and hidden in thousands of dimensions. But the core logic of gating division of labor + parameter ledger is consistent — the toy version is enough to understand the principle. The demo also shows a key property of MoE: different tokens choose different experts — this is the prototype of division of labor. In real MoE, code tokens and math tokens stably choose different expert combinations; the gating learns the fingerprint of tasks.</p><p>Run the code and look at the results: the top-2 experts of the 4 tokens are all different (token 0 chooses experts 7 and 4, token 1 chooses 4 and 2...) — the gating is indeed dividing labor. Parameter ledger: total parameters 0.03M, activated parameters 0.01M, activation ratio 26.2% (toy scale; real MoE activation ratio is about 10-20%). The action for this segment: run the code once, then change the number of experts or top-k and watch how the activation ratio changes. When running the code, note: gating scores are random (untrained), so routing is random. After real MoE training, the gating will learn to divide labor — different task types stably route to different experts. The demo shows the structure, not the post-training division of labor. The third insight of the parameter ledger: MoE VRAM looks at total parameters (all experts must be loaded), computation looks at activated parameters (only top-k is computed). So MoE saves computation but not VRAM — the VRAM of an 8-expert model is still that of 8 experts.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/mixture-of-experts/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/mixture-of-experts/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A routing table: which two experts each of the 4 tokens chose + parameter ledger comparison</p><code>Total parameters = experts × expert size; activated parameters = top-k × expert size</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× The lower the MoE activation ratio the better — the more computation saved.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not the lower the better. If the activation ratio is too low (k=1), each token enters only one expert and quality may drop; k=2 is the mainstream compromise. The activation ratio must be balanced between saving computation and preserving quality.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the structure of MoE: expert sub-networks + gating routing, each token activates top-k experts.</li><li>Compute the MoE parameter ledger: total parameters large, activated parameters small — what is the activation ratio.</li><li>Explain the trade-off of MoE: many parameters but saved computation; unbalanced routing and load balancing are engineering difficulties.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>MoE structure: expert sub-networks + gating routing, each token activates top-k experts — total parameters large, activated parameters small.</li><li>Parameter ledger: total = experts × size, activated = top-k × size; activation ratio 10-30%, computation saved.</li><li>Engineering difficulties: unbalanced routing (load-balancing loss), distributed communication (expert parallelism), unstable training (soft routing).</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/MoE%20-%20%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6/">Term: Mixture of Experts</a></li><li><a href="https://learn.specul.com/en/term/%E8%B7%AF%E7%94%B1/">Term: Routing</a></li><li><a href="https://learn.specul.com/en/term/%E5%BE%AE%E8%B0%83/">Term: Fine-tuning</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2401.04088" rel="noopener">Mixtral of Experts</a><small>arXiv:2401.04088 · Paper</small></li><li><a href="https://arxiv.org/abs/2405.04434" rel="noopener">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a><small>arXiv:2405.04434 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/normalization-and-residual/"><span>← Previous lesson</span><b>Normalization and residual: Pre-LN / RMSNorm / deep-layer stability</b></a>
-<a class="next" href="/en/course/vocabulary-and-embedding-design/"><span>Next lesson →</span><b>Vocabulary and embedding design: multilingual vocabularies and embedding sharing</b></a>
+<a href="../normalization-and-residual/"><span>← Previous</span><b>Normalization and residual: Pre-LN / RMSNorm / deep-layer stability</b></a>
+<a class="next" href="../vocabulary-and-embedding-design/"><span>Next →</span><b>Vocabulary and embedding design: multilingual vocabularies and embedding sharing</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

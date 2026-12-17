@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Normalization and residual: Pre-LN / RMSNorm / deep-layer…</title>
-<meta content="With attention and position settled, why can deep networks still not be trained? The answer is numerical instability. This lesson covers residual…" name="description"/>
+<title>Normalization and residual | AI Course</title>
+<meta content="With attention and position settled, why can deep networks still not be trained? The answer is numerical instability." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/normalization-and-residual/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Normalization and residual: Pre-LN / RMSNorm / deep-layer…" property="og:title"/>
-<meta content="With attention and position settled, why can deep networks still not be trained? The answer is numerical instability. This lesson covers residual…" property="og:description"/>
+<meta content="Normalization and residual | AI Course" property="og:title"/>
+<meta content="With attention and position settled, why can deep networks still not be trained? The answer is numerical instability." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/normalization-and-residual/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Normalization and residual: Pre-LN / RMSNorm / deep-layer…" name="twitter:title"/><meta content="With attention and position settled, why can deep networks still not be trained? The answer is numerical instability. This lesson covers residual…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Normalization and residual | AI Course" name="twitter:title"/><meta content="With attention and position settled, why can deep networks still not be trained? The answer is numerical instability." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Normalization and residual | AI Course","description":"With attention and position settled, why can deep networks still not be trained? The answer is numerical instability.","url":"https://learn.specul.com/en/course/normalization-and-residual/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/normalization-and-residual/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L5 · Model design and research</div>
 <section class="course-hero">
 <div class="kicker">L5-04 · L5 · Model design and research</div>
 <h1>Normalization and residual: Pre-LN / RMSNorm / deep-layer stability</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: Pre-LN vs Post-LN and RMSNorm</h2></header>
 <div class="ch-body"><p>Now let's see hands-on how residual and normalization work together. We simulate a small 4-layer and 32-layer network, comparing the output norms of Post-LN (transform then normalize) and Pre-LN (normalize then transform) — seeing which is more stable; then comparing the results of LayerNorm and RMSNorm — seeing which is faster. The approach of this demo must be understood clearly: 4 layers and 32 layers are teaching scale; real models have 32-128 layers; W and b are random, real models are trained. But the rule "Pre-LN has smaller norm and is more stable" is consistent with reality — this is why Pre-LN became mainstream. The two functions in the demo code (post_ln_block and pre_ln_block) are the minimal implementations of the two orders: the difference is only whether normalization is placed before or after transformation — a one-line difference, deep-layer stability differs by double. This is an example of order equals correctness in engineering.</p><p>Run the code and look at the results: at 4 layers Post-LN norm 7.02, Pre-LN 7.75 (about the same); at 32 layers Post-LN 72.8, Pre-LN 42.3 — Pre-LN is clearly more stable (norm half smaller). LayerNorm vs RMSNorm comparison: LayerNorm subtracts mean and divides by standard deviation, RMSNorm only divides by root mean square — RMSNorm has one less computation step, with similar results. The action for this segment: run the code once, then change the number of layers and watch how the norm changes. When running the code, note: Post-LN 32-layer norm 72.8 is not "explosion", just "large" — in real training, a large norm combined with learning rate would explode. The demo uses norm as a proxy metric to intuitively show "which is more stable".</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/normalization-and-residual/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/normalization-and-residual/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>Comparison chart: 32-layer output norms of Post-LN vs Pre-LN, and results of RMSNorm vs LayerNorm</p><code>Pre-LN is more stable in deep layers (smaller norm); RMSNorm is faster (no centering)</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× RMSNorm removes mean centering, so the effect must be worse.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Experiments show RMSNorm is close to LayerNorm in effect — mean centering contributes little to the effect. RMSNorm is also faster and more stable, so modern models all use it.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the role of residual connection: leaving a direct channel for the signal so deep layers do not lose it.</li><li>Explain the difference between Pre-LN and Post-LN: normalize then transform vs transform then normalize.</li><li>Explain why RMSNorm is faster than LayerNorm: removing mean centering, only dividing by root mean square.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Residual connection: output = processed result + original input — a direct channel for the signal, deep networks become shallow ensembles.</li><li>Pre-LN normalize then transform (robust, modern mainstream); Post-LN transform then normalize (original paper, needs warmup).</li><li>RMSNorm only divides by root mean square without subtracting mean — one less computation step, similar effect, more stable values; the standard for modern models.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%B1%82%E5%BD%92%E4%B8%80%E5%8C%96/">Term: Layer Normalization</a></li><li><a href="https://learn.specul.com/en/term/%E6%AE%8B%E5%B7%AE%E8%BF%9E%E6%8E%A5/">Term: Residual Connection</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/">Term: Positional Encoding</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1607.06450" rel="noopener">Layer Normalization (Ba et al.)</a><small>arXiv:1607.06450 · Paper</small></li><li><a href="https://arxiv.org/abs/1910.07467" rel="noopener">Root Mean Square Layer Normalization (Zhang &amp; Sennrich)</a><small>arXiv:1910.07467 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/positional-encoding-evolution/"><span>← Previous lesson</span><b>Positional encoding evolution: RoPE principle and length extrapolation</b></a>
-<a class="next" href="/en/course/mixture-of-experts/"><span>Next lesson →</span><b>Mixture of Experts: sparse routing and activated parameters</b></a>
+<a href="../positional-encoding-evolution/"><span>← Previous</span><b>Positional encoding evolution: RoPE principle and length extrapolation</b></a>
+<a class="next" href="../mixture-of-experts/"><span>Next →</span><b>Mixture of Experts: sparse routing and activated parameters</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

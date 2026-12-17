@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Reading and building benchmarks: not being misled by…</title>
-<meta content="C5 · Track C · Understanding and adapting models" name="description"/>
+<title>Reading and building benchmarks | AI Course</title>
+<meta content="Not being misled by leaderboards. This lesson covers reading and building benchmarks: three questions for reading leaderboards (what is measured/how is it…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/reading-and-building-benchmarks/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Reading and building benchmarks: not being misled by…" property="og:title"/>
-<meta content="C5 · Track C · Understanding and adapting models" property="og:description"/>
+<meta content="Reading and building benchmarks | AI Course" property="og:title"/>
+<meta content="Not being misled by leaderboards. This lesson covers reading and building benchmarks: three questions for reading leaderboards (what is measured/how is it…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/reading-and-building-benchmarks/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Reading and building benchmarks: not being misled by…" name="twitter:title"/><meta content="C5 · Track C · Understanding and adapting models" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Reading and building benchmarks | AI Course" name="twitter:title"/><meta content="Not being misled by leaderboards. This lesson covers reading and building benchmarks: three questions for reading leaderboards (what is measured/how is it…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Reading and building benchmarks | AI Course","description":"Not being misled by leaderboards. This lesson covers reading and building benchmarks: three questions for reading leaderboards (what is measured/how is it…","url":"https://learn.specul.com/en/course/reading-and-building-benchmarks/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/reading-and-building-benchmarks/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track C · Understanding and adapting models</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track C · Understanding and adapting models</div>
 <section class="course-hero">
 <div class="kicker">C5 · Track C · Understanding and adapting models</div>
 <h1>Reading and building benchmarks: not being misled by leaderboards</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: saturation curve and comparison</h2></header>
 <div class="ch-body"><p>Now let us see the saturation curve and comparison table hands-on. We simulate: ① three reading questions (what/how/still new); ② benchmark saturation (a benchmark scoring 68.0→93.8 from 2020 to 2024, headroom 6.2 points weakening); ③ four building steps (real questions/grading criteria/layered design/regular updates); ④ a four-dimension leaderboard versus self-built comparison (coverage/authenticity/timeliness/cost). On the saturation module of the demo: the saturation curve must watch the slope change — 2020-2021 rose 10.5 points (the benchmark still discriminates), 2023-2024 only 3.7 points (discrimination decaying). Slope decay warns of saturation earlier than absolute scores. On the three-question module of the demo: three-question answers must be verifiable — general Q&amp;A measured must point to the specific benchmark name and question type. Verifiable three questions are effective three questions; off-the-cuff three questions are formality. On the building module of the demo: the outputs of the four building steps must be documented — the set documentation (questions/answers/grading/sources) is the evaluation asset; when people leave, documentation stays. Documentation is the insurance of evaluation assets.</p><p>Run the code and look at the results: three-question checklist, saturation curve (headroom 6.2 points), four building steps, four-dimension comparison table. The action for this segment: run the code once, then check the headroom of the benchmark you follow. On the comparison module of the demo: the conclusion of the four-dimension comparison is each manages a segment — leaderboards manage broad-coverage screening, self-built manages real decisions. Not either-or but division of labor. Another point: screening uses leaderboards (MMLU above 80 then domain leaderboards), final selection uses self-built (your 100-question scores) — a two-stage selection process.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/reading-and-building-benchmarks/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/reading-and-building-benchmarks/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: three-question checklist, saturation curve 68→93.8, four building steps, four-dimension comparison table</p><code>Hands-on demo: saturation curve, four-dimension comparison — data shows saturation</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Building self-built evaluation sets is too troublesome — leaderboards suffice.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not enough. Leaderboards cannot cover your specific tasks (domain/language/length) nor prevent saturation misleading. A self-built set starting with 30-100 questions has controllable cost but is the only reliable basis for decisions — core tasks must be self-built.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Read leaderboards: three questions (what is measured/how is it measured/is it still new) — leaderboard scores do not equal your actual effectiveness.</li><li>Know benchmark saturation: a benchmark pushed to near full marks loses discrimination — benchmarks with headroom below 7 points are downgraded to reference.</li><li>Build benchmark sets: four steps (real questions/grading criteria/layered design/regular updates) — leaderboards for introduction, self-built for decisions.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Three reading questions: what is measured (task matching), how is it measured (objective grading), is it still new (saturated) — any failing question discounts the score.</li><li>Benchmark saturation: public questions → targeted optimization → rising scores → vanishing discrimination; benchmarks with small headroom are downgraded to reference; watch new benchmarks and trust self-built sets.</li><li>Four building steps: real questions (start with 30-100), grading criteria (three referees), layered design (three tiers), regular updates (prevent memorization) — leaderboards for introduction, self-built for decisions.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/">Term: Benchmark</a></li><li><a href="https://learn.specul.com/en/term/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B%E7%9A%84%E5%B1%80%E9%99%90/">Term: Evaluation limits</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%A5%B1%E5%92%8C/">Term: Benchmark saturation</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval set design</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2310.11812" rel="noopener">The Impact of Benchmark Saturation</a><small>arXiv · Paper</small></li><li><a href="https://crfm.stanford.edu/helm/" rel="noopener">HELM: Comprehensive Language Model Evaluation</a><small>Stanford CRFM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/lora-and-parameter-efficient-finetuning/"><span>← Previous lesson</span><b>LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards</b></a>
-<a class="next" href="/en/course/tracking-the-frontier/"><span>Next lesson →</span><b>Tracking the frontier: releases and benchmark updates</b></a>
+<a href="../lora-and-parameter-efficient-finetuning/"><span>← Previous</span><b>LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards</b></a>
+<a class="next" href="../tracking-the-frontier/"><span>Next →</span><b>Tracking the frontier: releases and benchmark updates</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

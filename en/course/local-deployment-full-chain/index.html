@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Local Deployment Full Chain: From Model File to Usable…</title>
-<meta content="D6 · Track D · Running models on hardware" name="description"/>
+<title>Local Deployment Full Chain | AI Course</title>
+<meta content="The full local-deployment chain: five steps from model file to usable service, failure points with fixes, the five-item acceptance checklist…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/local-deployment-full-chain/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Local Deployment Full Chain: From Model File to Usable…" property="og:title"/>
-<meta content="D6 · Track D · Running models on hardware" property="og:description"/>
+<meta content="Local Deployment Full Chain | AI Course" property="og:title"/>
+<meta content="The full local-deployment chain: five steps from model file to usable service, failure points with fixes, the five-item acceptance checklist…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/local-deployment-full-chain/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Local Deployment Full Chain: From Model File to Usable…" name="twitter:title"/><meta content="D6 · Track D · Running models on hardware" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Local Deployment Full Chain | AI Course" name="twitter:title"/><meta content="The full local-deployment chain: five steps from model file to usable service, failure points with fixes, the five-item acceptance checklist…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Local Deployment Full Chain | AI Course","description":"The full local-deployment chain: five steps from model file to usable service, failure points with fixes, the five-item acceptance checklist…","url":"https://learn.specul.com/en/course/local-deployment-full-chain/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/local-deployment-full-chain/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track D · Running models on hardware</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track D · Running models on hardware</div>
 <section class="course-hero">
 <div class="kicker">D6 · Track D · Running models on hardware</div>
 <h1>Local Deployment Full Chain: From Model File to Usable Service</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: The Chain and the Failure Table</h2></header>
 <div class="ch-body"><p>Now run the chain hands-on. We simulate: the five-step chain with actions per step; the five common failure points with symptoms and fixes (OOM, format mismatch, garbled Chinese, slow speed, port conflict); the five-item acceptance checklist; and the local-versus-cloud comparison across four dimensions (data control, cost structure, operations burden, scalability). On the chain module of the demo: the most easily skipped step is the weight-download verification in step three — starting the service right after download, a corrupted file only errors at runtime, doubling the troubleshooting cost. Verification takes one command; never skip it. On the failure-table module of the demo: the five failure points are grouped into preventable-before-deployment and only-encountered-during — the first two (memory, format) are preventable before deployment, the last three (garbled, slow, port) appear only during deployment. Guard and respond with both hands.</p><p>Run the code and see the result: the chain, the failure table, the acceptance checklist, and the comparison. The action of this section: walk the five steps on paper for your target model, writing the concrete choice at each step — this written plan is your deployment script. On deliverable for the hands-on part: after walking the five steps, save the paper plan as a file (one page is enough) — when you change machines or models later, editing a few lines of the plan reuses it. Scripting deployment is the first step of engineering. On closing action for the hands-on part: after writing the paper plan, check it against the failure table — do the five failure points have prevention actions in your plan? If yes the plan is mature; if not, add them before acting.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/local-deployment-full-chain/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/local-deployment-full-chain/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A chain-walkthrough diagram: each of the five steps left blank, the demo fills example answers — fill your model into the same cells.</p><code>Paper walkthrough: write the concrete choice at each of the five steps — the paper plan is your deployment script.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× The failure table covers every possible problem.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>It covers the classic nine times out of ten; the rest are new problems. The skill is to keep adding symptoms and fixes to your personal table — every new failure you solve becomes a new row.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the five-step chain: choose model, choose format, download weights, launch service, verify integration — each step with acceptance.</li><li>Troubleshoot by symptom: OOM, format mismatch, garbled Chinese, slow speed, port conflict — each with a standard fix.</li><li>Accept and divide: five-item acceptance (function, performance, concurrency, stability, security) and the local-versus-cloud division of labor.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>The five-step chain: choose model, choose format, download weights, launch service, verify integration — each step feeds the next.</li><li>Troubleshoot by symptom: OOM, format mismatch, garbled text, slow speed, port conflict — nine times out of ten the fix is in the table.</li><li>Accept and divide: five acceptance items all pass; data-sensitive chooses local, elastic chooses cloud.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/">Term: Local deployment</a></li><li><a href="https://learn.specul.com/en/term/llama.cpp/">Term: llama.cpp</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp server documentation</a><small>ggml-org · Official docs</small></li><li><a href="https://docs.vllm.ai/" rel="noopener">vLLM deployment documentation</a><small>vLLM · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/cloud-rental-accounting/"><span>← Previous lesson</span><b>Cloud Rental Accounting: Rent, Buy, or Call API</b></a>
-<a class="next" href="/en/course/inference-tuning/"><span>Next lesson →</span><b>Inference Tuning: Making Models Fast and Good</b></a>
+<a href="../cloud-rental-accounting/"><span>← Previous</span><b>Cloud Rental Accounting: Rent, Buy, or Call API</b></a>
+<a class="next" href="../inference-tuning/"><span>Next →</span><b>Inference Tuning: Making Models Fast and Good</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Positional encoding evolution: RoPE principle and length…</title>
-<meta content="Attention variants solve 'how many relations to look at'; positional encoding solves 'in what order to look'. This lesson explains the principle of RoPE:…" name="description"/>
+<title>Positional encoding evolution | AI Course</title>
+<meta content="Attention variants solve 'how many relations to look at'; positional encoding solves 'in what order to look'." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/positional-encoding-evolution/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Positional encoding evolution: RoPE principle and length…" property="og:title"/>
-<meta content="Attention variants solve 'how many relations to look at'; positional encoding solves 'in what order to look'. This lesson explains the principle of RoPE:…" property="og:description"/>
+<meta content="Positional encoding evolution | AI Course" property="og:title"/>
+<meta content="Attention variants solve 'how many relations to look at'; positional encoding solves 'in what order to look'." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/positional-encoding-evolution/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Positional encoding evolution: RoPE principle and length…" name="twitter:title"/><meta content="Attention variants solve 'how many relations to look at'; positional encoding solves 'in what order to look'. This lesson explains the principle of RoPE:…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Positional encoding evolution | AI Course" name="twitter:title"/><meta content="Attention variants solve 'how many relations to look at'; positional encoding solves 'in what order to look'." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Positional encoding evolution | AI Course","description":"Attention variants solve 'how many relations to look at'; positional encoding solves 'in what order to look'.","url":"https://learn.specul.com/en/course/positional-encoding-evolution/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/positional-encoding-evolution/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L5 · Model design and research</div>
 <section class="course-hero">
 <div class="kicker">L5-03 · L5 · Model design and research</div>
 <h1>Positional encoding evolution: RoPE principle and length extrapolation</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: RoPE rotation and extrapolation</h2></header>
 <div class="ch-body"><p>Now let's see the rotation and extrapolation of RoPE hands-on. The core of RoPE: group the vector in pairs, rotate each group by an angle according to position — the later the position and the higher the dimension, the faster the rotation. Then look at two properties: ① the same vector rotated at different positions gives different results (order is encoded into the vector); ② two pairs of positions with the same relative distance have the same dot product (the basis of extrapolation). The RoPE in this demo is a toy version: 8-dimensional vector, pairwise grouping, base=10000. Real RoPE is head_dim dimensions (such as 128), finer grouping, and base tuned by model (5000 to 500000). But the core of "rotate by position + dot product only recognizes relative distance" is exactly the same — the toy version is enough to understand the principle. The demo code also has a teaching point: rotation is done in "pairs" — every two dimensions form a group (x0,x1), (x2,x3)... each group rotates independently. This is why head_dim is usually even (128, 64) — pairwise rotation requires even dimensions.</p><p>Run the code and look at the results: the vector at position 0 is not rotated (original values), positions 1/4/16 are progressively rotated — low dimensions rotate fast, high dimensions rotate slow (decreasing frequency). Extrapolation demo: the dot product of positions 10 vs 13 (difference 3) = the dot product of positions 100 vs 103 (difference 3) = 1.9649 — the same relative distance gives the same dot product. This is the mathematical basis of RoPE extrapolation: the dot product only recognizes relative distance, not absolute position. When running the code, note a detail: the vector at position 0 is not rotated — because the rotation angle at position 0 is 0. This hints at a property of RoPE: position information is "relative" — the absolute position itself does not matter; what matters is "how much difference". This is exactly where RoPE beats absolute positional encoding.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/positional-encoding-evolution/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/positional-encoding-evolution/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>Rotation demo: the same vector rotated at different positions + dot products consistent for the same relative distance</p><code>RoPE: rotate the vector by position; the dot product depends only on relative distance — the basis of extrapolation</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× The larger rope_theta the better — extrapolation is more stable.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not the bigger the better. Large theta means stable extrapolation but weak short-position resolution; small theta means strong resolution but poor extrapolation. Compromise according to context-length needs — Llama 3's 500000 is tuned for long text.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the principle of RoPE: rotate the vector by position, and the dot product depends only on relative distance.</li><li>Explain the evolution of positional encoding: absolute position → relative position → RoPE rotational encoding.</li><li>Explain why length extrapolation is hard and how rope_theta affects extrapolation.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Attention does not know order — positional encoding adds order; 'the cat chases the dog' vs 'the dog chases the cat' is distinguished by it.</li><li>RoPE rotates the vector by position; the dot product depends only on relative distance — combining simplicity and naturalness, and it can extrapolate.</li><li>Extrapolation is hard because training only saw short positions; remedies: increase theta, NTK scaling, YaRN correction.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/">Term: Positional Encoding</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/">Term: Attention</a></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/">Term: Long Context</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2104.09864" rel="noopener">RoFormer: Enhanced Transformer with Rotary Position Embedding</a><small>arXiv:2104.09864 · Paper</small></li><li><a href="https://arxiv.org/abs/2309.00071" rel="noopener">YaRN: Efficient Context Window Extension of Large Language Models</a><small>arXiv:2309.00071 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/attention-variants/"><span>← Previous lesson</span><b>Attention variants: GQA / MQA / MLA / sliding window — what each swaps</b></a>
-<a class="next" href="/en/course/normalization-and-residual/"><span>Next lesson →</span><b>Normalization and residual: Pre-LN / RMSNorm / deep-layer stability</b></a>
+<a href="../attention-variants/"><span>← Previous</span><b>Attention variants: GQA / MQA / MLA / sliding window — what each swaps</b></a>
+<a class="next" href="../normalization-and-residual/"><span>Next →</span><b>Normalization and residual: Pre-LN / RMSNorm / deep-layer stability</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

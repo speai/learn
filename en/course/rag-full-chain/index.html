@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>RAG full chain: chunking, retrieval, reranking, evaluation…</title>
-<meta content="B2 · Track B · Integrating AI into systems" name="description"/>
+<title>RAG full chain: chunking, retrieval, reranking, evaluation | AI Course</title>
+<meta content="Making the model answer with materials. This lesson covers the five steps of the RAG full chain: chunking (semantic split + overlap)…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/rag-full-chain/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="RAG full chain: chunking, retrieval, reranking, evaluation…" property="og:title"/>
-<meta content="B2 · Track B · Integrating AI into systems" property="og:description"/>
+<meta content="RAG full chain: chunking, retrieval, reranking, evaluation | AI Course" property="og:title"/>
+<meta content="Making the model answer with materials. This lesson covers the five steps of the RAG full chain: chunking (semantic split + overlap)…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/rag-full-chain/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="RAG full chain: chunking, retrieval, reranking, evaluation…" name="twitter:title"/><meta content="B2 · Track B · Integrating AI into systems" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="RAG full chain: chunking, retrieval, reranking, evaluation | AI Course" name="twitter:title"/><meta content="Making the model answer with materials. This lesson covers the five steps of the RAG full chain: chunking (semantic split + overlap)…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RAG full chain: chunking, retrieval, reranking, evaluation | AI Course","description":"Making the model answer with materials. This lesson covers the five steps of the RAG full chain: chunking (semantic split + overlap)…","url":"https://learn.specul.com/en/course/rag-full-chain/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/rag-full-chain/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track B · Integrating AI into systems</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track B · Integrating AI into systems</div>
 <section class="course-hero">
 <div class="kicker">B2 · Track B · Integrating AI into systems</div>
 <h1>RAG full chain: chunking, retrieval, reranking, evaluation</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: full chain demo</h2></header>
 <div class="ch-body"><p>Now let us walk the full chain hands-on. We simulate: ① chunking (a 5-sentence document → 5 chunks, 2 sentences each with 1 overlap); ② retrieval (cosine similarity between the question How RAG works and 4 chunks, recall top-2: retrieval augmentation 0.984, context putting 0.970); ③ reranking (cross-encoder fine ranking, training details pushed to last); ④ evaluation (recall@1/2/3 all hit). On the chunking module of the demo: the overlap boundary — when the last chunk is shorter than the overlap count, it ends directly without forcing. Boundary handling of chunking must be natural; do not create incomplete chunks for the sake of rules. On the retrieval module of the demo: interpreting similarity scores — 0.98 and 0.97 differ very little (same topic), and 0.34 and 0.30 are also close (both irrelevant). The absolute value of scores is not important; the ranking and the gap are what matter. The connection with the L2-10 matrix multiplication: cosine similarity is the vector dot product divided by the norm — the retrieval computation of B2 is a direct application of L2 mathematics. The mathematical foundation appears everywhere in engineering.</p><p>Run the code and look at the results: chunking 5 chunks with overlap, retrieval recall top-2 correct, top-1 after reranking is retrieval augmentation, recall@1 hit. The action for this segment: run the code once, then change your question and chunks to see how recall changes. This echoes the L5-16 reproduction: the similarity in the demo is reproducible (fixed vectors and seed) — RAG tuning also needs reproducibility: fix the chunking strategy and retrieval parameters, change one variable to see the effect. Controlling variables is a basic skill of tuning. On the evaluation module of the demo: the larger k in recall@k, the easier to hit — but hitting does not equal usefulness. Evaluation must check whether the hit chunks are enough to answer, not just whether they are ranked in the top k.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/rag-full-chain/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/rag-full-chain/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: chunking 5 chunks, retrieval top-2 (0.984/0.970), reranking, recall@1 hit</p><code>Hands-on demo: chunking, retrieval, reranking, evaluation — four-step full chain simulation</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× If RAG answers poorly, tune the generation prompt.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Check retrieval first. If the retrieval layer recall@k does not meet the standard, no matter how well the generation prompt is tuned it is useless — garbage in, garbage out. Evaluate in layers: first confirm retrieval caught the right chunks, then optimize generation.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Chunk and retrieve: semantic chunking with overlap (cross-chunk semantics unbroken), vector recall top-k (k is 5-20, more is better than missing).</li><li>Understand reranking and evaluation: coarse ranking is fast but coarse, fine ranking is slow but accurate; recall@k first confirms retrieval caught the right chunks, then discusses generation quality.</li><li>Walk the full chain: chunking → retrieval → reranking → generation → evaluation, five steps, each with its quality gate.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Chunking and retrieval: semantic chunking with overlap (cross-chunk semantics unbroken), vector recall top-k (k is 5-20, more is better than missing).</li><li>Reranking and generation: coarse ranking is fast but coarse, fine ranking is slow but accurate (cross-encoder); generation puts chunks into context with the instruction answer based on materials and carries citations.</li><li>Two evaluation layers: the retrieval layer recall@k (whether the passage with the standard answer is recalled), the generation layer end-to-end (whether the answer is right and evidenced) — fix retrieval first if it fails.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/">Term: RAG</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93/">Term: Vector database</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8D%E6%8E%92%EF%BC%88Reranking%EF%BC%89/">Term: Reranking</a></li><li><a href="https://learn.specul.com/en/term/%E6%A3%80%E7%B4%A2%E8%B4%A8%E9%87%8F%E5%BA%A6%E9%87%8F/">Term: Retrieval quality metrics</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2005.11401" rel="noopener">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a><small>arXiv:2005.11401 · Paper</small></li><li><a href="https://www.anthropic.com/news/contextual-retrieval" rel="noopener">Anthropic retrieval best practices</a><small>Anthropic · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/first-api-call-to-product/"><span>← Previous lesson</span><b>From the first API call to product</b></a>
-<a class="next" href="/en/course/agent-development/"><span>Next lesson →</span><b>Agent development: planning, tools, memory, termination</b></a>
+<a href="../first-api-call-to-product/"><span>← Previous</span><b>From the first API call to product</b></a>
+<a class="next" href="../agent-development/"><span>Next →</span><b>Agent development: planning, tools, memory, termination</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

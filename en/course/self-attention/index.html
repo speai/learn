@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Transformer I: self-attention | Learn AI</title>
-<meta content="L3-14 · L3 · ML and deep learning principles" name="description"/>
+<title>Transformer I: self-attention | AI Course</title>
+<meta content="Last lesson, attention looked back at another sentence; this one has words within the same sentence look at each other." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/self-attention/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Transformer I: self-attention | Learn AI" property="og:title"/>
-<meta content="L3-14 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="Transformer I: self-attention | AI Course" property="og:title"/>
+<meta content="Last lesson, attention looked back at another sentence; this one has words within the same sentence look at each other." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/self-attention/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Transformer I: self-attention | Learn AI" name="twitter:title"/><meta content="L3-14 · L3 · ML and deep learning principles" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Transformer I: self-attention | AI Course" name="twitter:title"/><meta content="Last lesson, attention looked back at another sentence; this one has words within the same sentence look at each other." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Transformer I: self-attention | AI Course","description":"Last lesson, attention looked back at another sentence; this one has words within the same sentence look at each other.","url":"https://learn.specul.com/en/course/self-attention/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/self-attention/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-14 · L3 · ML and deep learning principles</div>
 <h1>Transformer I: self-attention</h1>
@@ -231,7 +231,13 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Implementing single-head attention in numpy</h2></header>
 <div class="ch-body"><p>Turn the previous act's three roles into code, using only numpy, in about twenty lines. The input is a toy sentence: four tokens, each six-dimensional; the first few lines create the three lenses W_Q, W_K, and W_V — note the seed is fixed at 7, and the projection matrices are random and untrained, so this lesson's attention matrix will not yet show meaningful alignments like 'the cat looking at the butterfly'; the weights all hover near uniform. Do not be disappointed: this lesson verifies the mechanism, not the effect — whether the shapes are right, whether each row's weights sum to one, whether the output fuses information into every word. The code has four steps: first, multiply X by the three lenses to get Q, K, and V; second, multiply Q by the transpose of K to get the score matrix, then divide by the square root of the dimension — why divide is settled in act four; third, run softmax independently on each row, using the subtract-the-maximum trick for numerical stability; fourth, multiply the weight matrix by V to get each word's new representation. Action: before running, guess — what will the output shape be?</p><p>Look at the output. The four rows are the attention distributions of the four tokens: for instance, the row for the last token reads 0.258, 0.040, 0.370, 0.332 — the highest weight, 0.370, goes to the third token, its weight on itself is 0.332, while only 0.040 goes to the second token. Under random lenses these are accidental leanings, not learned alignments, but every row's sum is exactly 1.000 — softmax's guarantee. The output shape is (4, 6): four words, each still six-dimensional — attention does not change the representation dimension of the words; it only folds in 'information borrowed from other words,' which is the skeleton residual connections will later guard, detailed after act five. Note also a detail in the code: multiplying Q by the transpose of K computes all word pairs in one step, with no loop anywhere — the parallelism advantage from the previous lesson is literally one line of matrix multiplication here. Action: change the seed to 13 and run again; see which row's leanings change and whether the row sums stay at one.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/self-attention/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Python 3 + numpy; the seed 7 matches the previous code block, so Q and K are identical and only the scaling differs.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/self-attention/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A four-step flow diagram: X passes through three lenses to yield Q/K/V; Q times the transpose of K gives the score matrix; each row passes through a softmax compressed into weights; weights times V fold back into each word, and the output is still four rows of six dimensions.</p><code>Four steps: project → score ÷ √d → per-row softmax → weighted fold-back | output (4, 6)</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">➗</span> Why divide by the square root of the dimension</h2></header>
+<div class="ch-body"><p>Settle a bill: why must the scores be divided by the square root of the dimension? Suppose every component of Q and K is an independent random number with mean zero and variance one; the dot product then sums d such terms, each with variance one, so the whole has variance d and standard deviation the square root of d. The larger the dimension, the wider the spread of the scores. And softmax's temperament is 'the strong get stronger, the weak get weaker': once score gaps grow large, the output approaches a shape keeping only the single largest value with the rest hugging zero. At that point the softmax curve sits in its saturation region, its derivative approaches zero, gradients cannot travel back, and training cannot move. This illness is called saturation. At dimension six the symptoms are still mild; at dimensions in the hundreds they amplify many times over — so this step is not optional decoration but a prerequisite for training to run at all.</p><p>Dividing by the square root of d tames the variance right back: the dot product's variance is pulled from d back to roughly one, and the scores land in a range where softmax can discriminate without saturating. Run the contrast code and look at the live numbers: with the same random Q and K, without division the score range is -4.0 to 1.5 and the largest per-row weight spikes to 0.715; after dividing by the square root of six, the range shrinks to -1.6 to 0.6 and the largest weight drops to 0.438. The contrast at dimension six is still mild, because the dimension is too small for the spread to open up; in real models each head's dimension runs to dozens or hundreds, and the gap amplifies by orders of magnitude. This is also why the paper gives the method its full name, scaled dot-product attention — the scaling is a step named and emphasized in the text. Action: memorize this sentence — dividing by the square root of the dimension keeps scores from growing too large and pushing softmax into the saturation region.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/self-attention/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A comparison of two softmax curves: on the left, large score gaps push the curve into the flat saturation region at the top, its gradient arrow nearly invisible; on the right, after scaling the scores sit in the curve's middle stretch with moderate slope and a sturdy gradient arrow.</p><code>Dot-product variance = d | dividing by √d pulls it back to ≈ 1 | inside saturation, gradients approach zero</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -254,12 +260,12 @@
 <div class="mis-no"><b>× In self-attention each word mainly looks at its few neighbors, much like a CNN's local window.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>It looks at every word in the sentence — exactly where it differs from a CNN's local window; neighborhood is not the default rule, and who to look at, and how much, is decided entirely by learned scores.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the division of labor among Q, K, and V, and point out that all three come from linear projections of the same input.</li><li>Implement single-head scaled dot-product attention in numpy and report the attention matrix and output shape.</li><li>Explain via variance why scores are divided by the square root of the dimension, and show the saturation contrast in a live run.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Self-attention lets words within one sentence look at each other: Q is the question, K the label, and V the content — all three come from linear projections of the same input.</li><li>Scaled dot-product attention is four steps of matrix operations: project, score divided by the square root of the dimension, per-row softmax, and weighted fold-back; in the live run each row's weights sum to one and the output shape matches the input.</li><li>Dividing by the square root of the dimension pulls the dot product's variance from d back to about one and prevents softmax saturation; the n-squared pairwise comparison is the cost, parallelism the benefit, and the KV cache reclaims the repeated computation during generation.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/course/transformer-attention/">Course: What Transformers and attention actually do</a></li><li><a href="https://learn.specul.com/en/term/%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/">Term: positional encoding</a></li><li><a href="https://learn.specul.com/en/course/l3-selftest-transformer/">Related lesson</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need (the original Transformer paper, 2017)</a><small>arXiv · Paper</small></li><li><a href="https://numpy.org/" rel="noopener">NumPy official documentation: array operations and random number generation</a><small>NumPy project · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="noopener">Site term: attention mechanism</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/birth-of-attention/"><span>← Previous lesson</span><b>The birth of attention</b></a>
-<a class="next" href="/en/course/transformer-block/"><span>Next lesson →</span><b>Transformer II: the complete block</b></a>
+<a href="../birth-of-attention/"><span>← Previous</span><b>The birth of attention</b></a>
+<a class="next" href="../transformer-block/"><span>Next →</span><b>Transformer II: the complete block</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -271,12 +277,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -341,13 +346,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

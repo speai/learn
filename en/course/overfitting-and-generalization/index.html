@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Overfitting and generalization: the student who memorizes…</title>
-<meta content="L3-03 · L3 · ML and deep learning principles" name="description"/>
+<title>Overfitting and generalization | AI Course</title>
+<meta content="A student who aced the practice book may fail when the paper changes — that is overfitting." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/overfitting-and-generalization/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Overfitting and generalization: the student who memorizes…" property="og:title"/>
-<meta content="L3-03 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="Overfitting and generalization | AI Course" property="og:title"/>
+<meta content="A student who aced the practice book may fail when the paper changes — that is overfitting." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/overfitting-and-generalization/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Overfitting and generalization: the student who memorizes…" name="twitter:title"/><meta content="L3-03 · L3 · ML and deep learning principles" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Overfitting and generalization | AI Course" name="twitter:title"/><meta content="A student who aced the practice book may fail when the paper changes — that is overfitting." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Overfitting and generalization | AI Course","description":"A student who aced the practice book may fail when the paper changes — that is overfitting.","url":"https://learn.specul.com/en/course/overfitting-and-generalization/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/overfitting-and-generalization/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-03 · L3 · ML and deep learning principles</div>
 <h1>Overfitting and generalization: the student who memorizes fails the exam</h1>
@@ -231,7 +231,18 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☕</span> Hands-on: deliberately engineer an overfit</h2></header>
 <div class="ch-body"><p>First, how the data is built. The true curve is a cubic function, with noise of standard deviation zero point four added on top — simulating the real world, where observations always carry measurement error and chance. Fourteen points on the curve form the training set; forty-one other points form the test set. Note that the test set also carries noise: new data is never clean, and that is exactly the fairness of the assessment — it will not be gentle with you just because your training points were tidy. Then fit with three degrees: degree one is a straight line, degree three is close to the true curve's shape, and degree twelve has enough freedom to thread through every training point. The error measure is mean squared error, reported separately for training and test — six numbers, the complete medical report of this ailment.</p><p>About the code: polyfit performs least-squares fitting and returns the coefficients of the polynomial of the chosen degree; polyval evaluates the fitted curve at given positions; mse computes the mean squared error. The random seed is fixed at forty-two, so the data is fully reproducible — the numbers you get will match the expected output below word for word. Note one design detail: the training and test sets come from the same true curve, differing only in 'questions seen in the practice book' versus 'questions unseen in the exam,' so any difference in error is attributed to the model's degree, with no other factor interfering. This is the old trick of controlling variables: change one thing at a time. Action: run the code, write down the six numbers, and just record them for now — no judgment yet.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/overfitting-and-generalization/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Same data as the previous code block (seed 42); lambda is the penalty strength, compared at four settings.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/overfitting-and-generalization/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Fourteen data points scatter across graph paper, with three fitted curves passing through them: a straight line, a gentle arc, and a wildly swinging curve that 'threads' every single point.</p><code>14 train points + 41 test points | Degrees 1 / 3 / 12 | Error = mean squared error</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">➗</span> Reading the results: three curves, three conditions</h2></header>
+<div class="ch-body"><p>Read the six numbers one by one. Degree one: training zero point six two eight, test zero point five one three — both high, underfitting: a straight line cannot bend, cannot even hold the training data, and of course cannot hold new data either. Its error is not 'memorizing too much' but 'learning too little': not enough capacity, the pattern never got in. Degree three: training zero point one zero zero, test zero point one two seven — both low and close, the ideal state: capacity happens to match the true curve's shape (it is a cubic function after all), so what is learned is pattern, and the noise is averaged away. The two errors being close means the model has not 'memorized' — what it learned can move house, staying accurate on a different test set. This is what good generalization looks like: not the highest training score, but the smallest gap between the two.</p><p>Degree twelve: training zero point zero zero three — near zero, the curve threads through all fourteen training points, catching the noise along with them; test two point one two nine — more than sixteen times the degree-three error. Where does the extra error come from? When degrees of freedom outnumber data points, the curve swings wildly between points to 'catch' every noise point, and on new data every swing is exposed. This is the standard face of overfitting: the training score is an illusion, the test score is the truth; the prettier the practice book, the more dangerous. Compare with the previous lesson: leakage inflates the test score, overfitting beats the test score back to its true shape — opposite directions, same root: when the relationship between paper and model is not clean, the score cannot be trusted. Action: resist the conclusion that 'high degree is simply bad' — the next section rescues degree twelve.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three groups of bar charts stand side by side: degree one has both bars tall, degree three has both bars short and level, and degree twelve has the left bar nearly flat on the ground while the right bar towers into the clouds.</p><code>Underfit: both high | Sweet spot: both low and close | Overfit: train near zero, test explodes</code></div>
+</section>
+<section class="chapter" id="s4">
+<header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">⚡</span> The rescue: regularization and its two partners</h2></header>
+<div class="ch-body"><p>The idea behind regularization: add a 'penalty on large coefficients' to the loss — the curve may still hug the training points, but not by swinging wildly to do so; the strength of the penalty is controlled by lambda, the larger the harsher. About the code: vander builds the polynomial design matrix, each column being x to the zeroth, first, second, up to twelfth power; when solving the linear system, lambda times the identity matrix is added to the diagonal — this is the closed-form solution of ridge regression; the constant term is exempt from penalty, because shifting the curve does not change its shape, so penalizing it would be meaningless. Note that regularization does not change the model: it is still the same degree-twelve polynomial — only one extra rule has been added to the 'scoring standard': among curves that fit the data equally well, prefer the one that swings less. This is the original meaning of the word regularization: making the rules regular.</p><p>Reading the results: without regularization, degree twelve's test error is two point one two nine; with the penalty, at lambda equal to zero point zero one, zero point one, one, and one hundred, the test errors are zero point two seven one, zero point one eight one, zero point two two one, and zero point two zero seven — the best, zero point one eight one, is already close to degree three's zero point one two seven, meaning the model has been pulled back from the cliff edge. Note two things. First, lambda is not better when larger: at one hundred the error creeps back up, because the penalty strangles pattern and noise alike and underfitting peeks out again. Second, regularization is not 'making the model dumber'; it trades a prior — that a good curve should be smooth — for generalization. It has two partners as well: early stopping, where you stop when the validation error no longer falls — the training loop has not finished but the memory is already enough; and more data, where plentiful data takes away the stage on which surplus degrees of freedom perform. Action: run the second code block and verify these five numbers.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/overfitting-and-generalization/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A hand presses a spring against the wildly swinging curve, pulling the swings flat bit by bit; beside it a dial labeled lambda, its needle resting at the sweet spot left of center.</p><code>Regularization = penalty on large coefficients | lambda = penalty strength | Early stopping and more data are the other two weapons</code></div>
 </section>
 <section class="chapter" id="s5">
@@ -249,12 +260,12 @@
 <div class="mis-no"><b>× The harsher the regularization penalty, the safer the model.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>A penalty that is too harsh strangles the pattern along with the noise; in this lesson lambda at one hundred lets the test error creep back from zero point one eight one to zero point two zero seven — it is a knob to tune, not a switch.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Judge underfitting, the sweet spot, and overfitting from the combination of training and test errors.</li><li>Run the polynomial-fitting experiment and report the errors on both sides for the degree-12 polynomial.</li><li>Explain what regularization penalizes and why lambda is not better when larger.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Generalization means staying accurate on unseen data; low training error with high test error is the standard diagnosis of overfitting.</li><li>Capacity should match the amount of data: fourteen points with a degree-twelve polynomial leave surplus degrees of freedom that only memorize noise.</li><li>Regularization penalizes large coefficients, pulling the test error back from two point one two nine to around zero point one eight; early stopping and more data are the other two weapons.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E9%9B%86%E4%B8%8E%E6%B5%8B%E8%AF%95%E9%9B%86/">Term: training and test sets</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E6%90%AD%E4%B8%80%E6%9D%A1%E6%9C%80%E5%B0%8F%E8%AF%84%E6%B5%8B%E6%B5%81%E7%A8%8B/">Guide: how to build a minimal evaluation pipeline</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1611.03530" rel="noopener">Zhang et al.: Understanding deep learning requires rethinking generalization (deep networks can memorize random labels, arXiv:1611.03530)</a><small>arXiv · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 5: Machine Learning Basics (capacity and generalization)</a><small>Goodfellow, Bengio & Courville (open access) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E8%BF%87%E6%8B%9F%E5%90%88/" rel="noopener">Site term: overfitting</a><small>Specul Learn · Glossary entry</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1611.03530" rel="noopener">Zhang et al.: Understanding deep learning requires rethinking generalization (deep networks can memorize random labels, arXiv:1611.03530)</a><small>arXiv · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 5: Machine Learning Basics (capacity and generalization)</a><small>Goodfellow, Bengio &amp; Courville (open access) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E8%BF%87%E6%8B%9F%E5%90%88/" rel="noopener">Site term: overfitting</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/train-val-test/"><span>← Previous lesson</span><b>Three sets of data: train, validation, and test — don't let the model peek at the answers</b></a>
-<a class="next" href="/en/course/loss-and-optimization/"><span>Next lesson →</span><b>Loss and optimization: the same problem, measured with a different ruler</b></a>
+<a href="../train-val-test/"><span>← Previous</span><b>Three sets of data: train, validation, and test — don't let the model peek at the answers</b></a>
+<a class="next" href="../loss-and-optimization/"><span>Next →</span><b>Loss and optimization: the same problem, measured with a different ruler</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -266,12 +277,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -336,13 +346,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

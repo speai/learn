@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Reasoning-model training: learning to 'think' with…</title>
-<meta content="Ordinary models answer in one shot; reasoning models first 'think' through a chain of steps internally before concluding, and accuracy on complex…" name="description"/>
+<title>Reasoning-model training | AI Course</title>
+<meta content="Ordinary models answer in one shot; reasoning models first 'think' through a chain of steps internally before concluding…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/reasoning-model-training/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Reasoning-model training: learning to 'think' with…" property="og:title"/>
-<meta content="Ordinary models answer in one shot; reasoning models first 'think' through a chain of steps internally before concluding, and accuracy on complex…" property="og:description"/>
+<meta content="Reasoning-model training | AI Course" property="og:title"/>
+<meta content="Ordinary models answer in one shot; reasoning models first 'think' through a chain of steps internally before concluding…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/reasoning-model-training/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Reasoning-model training: learning to 'think' with…" name="twitter:title"/><meta content="Ordinary models answer in one shot; reasoning models first 'think' through a chain of steps internally before concluding, and accuracy on complex…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Reasoning-model training | AI Course" name="twitter:title"/><meta content="Ordinary models answer in one shot; reasoning models first 'think' through a chain of steps internally before concluding…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Reasoning-model training | AI Course","description":"Ordinary models answer in one shot; reasoning models first 'think' through a chain of steps internally before concluding…","url":"https://learn.specul.com/en/course/reasoning-model-training/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/reasoning-model-training/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-06 · L4 · The LLM stack</div>
 <h1>Reasoning-model training: learning to 'think' with reinforcement learning</h1>
@@ -236,7 +236,7 @@
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Hands-on: GRPO within-group comparison computes advantages</h2></header>
 <div class="ch-body"><p>In reinforcement-learning training, to judge 'how much better one answer is than average', the classic approach (PPO) needs to separately train a value network to estimate advantages — this network is as large as the policy model and is the bulk of training cost. GRPO's idea is direct: instead of training a value network, let a group of answers to the same question compare against each other. Sample a group of answers for a question, use the group mean as the baseline, and each answer's relative advantage is 'its own score minus the mean' — a score above the mean is a positive advantage, below the mean is negative. This toy demo omits details like sampling temperature, advantage normalization, and clipping in real training, but the core idea of "within-group comparison" is fully preserved. In real training a group is usually eight or more, making the within-group baseline more stable, but four in the toy is enough to see the direction.</p><p>Run the code to see a toy example: sample four answers for a question, two correct and two wrong. The group mean is zero point five, so the two correct ones each get a positive advantage of zero point five and the two wrong ones each get a negative advantage of zero point five. Then update the policy with the advantages: sampling probability rises for positive advantages and falls for negative ones. The second group switches to three correct and one wrong; the baseline automatically rises to zero point seven five, and the advantages become three positive and one negative — within-group comparison lets the baseline follow the problem's difficulty without an extra value network. The action for this segment: run the code once, then change the correct/wrong distribution and watch how the advantages change.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/reasoning-model-training/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/reasoning-model-training/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: four answers' scores minus the group mean give positive and negative relative advantages</p><code>GRPO: sample a group of answers to the same question, use the group mean as the baseline, compute each answer's relative advantage</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× GRPO's 'within-group comparison' is just comparing a few answers casually.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Within-group comparison is a formal algorithm in reinforcement learning: sample a group of answers for the same question, use the group mean as the baseline to compute relative advantages, then update the policy by the advantages — it has a clear mathematical form, not casual comparison.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the core difference between a reasoning model and an ordinary one: it first generates an intermediate reasoning process, then gives the conclusion.</li><li>Explain the mechanism of RL-driven chain of thought: the reward switches from 'human preference' to 'whether the answer is correct'.</li><li>Use a toy demo to understand GRPO's within-group comparison: use the group mean as the baseline to compute relative advantages.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>A reasoning model first generates an intermediate reasoning process before concluding; accuracy on complex problems is noticeably higher, at the cost of being slower and using more tokens.</li><li>Reinforcement learning turns 'thinking well' into a reward: the reward switches from human preference to answer correctness, auto-gradable, so the model learns to self-correct.</li><li>GRPO uses the group mean as the baseline to compute relative advantages, saving the value network as large as the policy and cutting training cost significantly.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%80%9D%E7%BB%B4%E9%93%BE/">Term: Chain of Thought</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">Term: Reinforcement learning</a></li><li><a href="https://learn.specul.com/en/term/GRPO/">Term: GRPO</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2201.11903" rel="noopener">Chain-of-thought prompting elicits reasoning in large language models (Wei et al.)</a><small>arXiv:2201.11903 · Paper</small></li><li><a href="https://arxiv.org/abs/2501.12948" rel="noopener">DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning</a><small>arXiv:2501.12948 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/rlhf-and-dpo/"><span>← Previous lesson</span><b>RLHF and DPO: two generations of preference alignment</b></a>
-<a class="next" href="/en/course/continued-pretraining-and-domain-adaptation/"><span>Next lesson →</span><b>Continued pretraining and domain adaptation: how medical, legal, and code models are made</b></a>
+<a href="../rlhf-and-dpo/"><span>← Previous</span><b>RLHF and DPO: two generations of preference alignment</b></a>
+<a class="next" href="../continued-pretraining-and-domain-adaptation/"><span>Next →</span><b>Continued pretraining and domain adaptation: how medical, legal, and code models are made</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

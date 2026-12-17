@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>RLHF and DPO: two generations of preference alignment |…</title>
-<meta content="SFT teaches a model to answer, but the answer may be inappropriate or unsafe. This lesson covers two generations of preference alignment: RLHF, which…" name="description"/>
+<title>RLHF and DPO: two generations of preference alignment | AI Course</title>
+<meta content="SFT teaches a model to answer, but the answer may be inappropriate or unsafe. This lesson covers two generations of preference alignment: RLHF…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/rlhf-and-dpo/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="RLHF and DPO: two generations of preference alignment |…" property="og:title"/>
-<meta content="SFT teaches a model to answer, but the answer may be inappropriate or unsafe. This lesson covers two generations of preference alignment: RLHF, which…" property="og:description"/>
+<meta content="RLHF and DPO: two generations of preference alignment | AI Course" property="og:title"/>
+<meta content="SFT teaches a model to answer, but the answer may be inappropriate or unsafe. This lesson covers two generations of preference alignment: RLHF…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/rlhf-and-dpo/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="RLHF and DPO: two generations of preference alignment |…" name="twitter:title"/><meta content="SFT teaches a model to answer, but the answer may be inappropriate or unsafe. This lesson covers two generations of preference alignment: RLHF, which…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="RLHF and DPO: two generations of preference alignment | AI Course" name="twitter:title"/><meta content="SFT teaches a model to answer, but the answer may be inappropriate or unsafe. This lesson covers two generations of preference alignment: RLHF…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RLHF and DPO: two generations of preference alignment | AI Course","description":"SFT teaches a model to answer, but the answer may be inappropriate or unsafe. This lesson covers two generations of preference alignment: RLHF…","url":"https://learn.specul.com/en/course/rlhf-and-dpo/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/rlhf-and-dpo/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-05 · L4 · The LLM stack</div>
 <h1>RLHF and DPO: two generations of preference alignment</h1>
@@ -236,7 +236,7 @@
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Hands-on: how preference pairs widen the gap</h2></header>
 <div class="ch-body"><p>Now let's see what preference pairs actually do. We use word-level scores as a toy 'scorer': each word has a score, and an answer's score is the sum of its words' scores. The good answer contains words like 'steps, safety, concise, backup, summary'; the bad answer contains 'staying up late, code'. First compute the log-probability gap before the update, then update in DPO's direction — add points to the preferred words, subtract from the dispreferred — and watch how the gap changes. This toy formulation is of course not a real model, but the update direction is consistent: preference pairs tell the model "which way to move", and the loss only decides how much to move. The toy is a toy, but it turns the abstract step of "preference pairs to update direction" into a numerical change you can see.</p><p>Run the code and you will see: before the update the log-probability gap between preferred and dispreferred is about six point four, and after the update it widens to seven point eight. The direction is exactly what DPO's classification loss intends: push the model toward 'more likely to say the preferred, less likely to say the dispreferred'. In a real model this logic applies to the generation probability of the whole answer with a vocabulary of tens of thousands of words, but the update direction is identical. The action for this segment: run the code once, then change the lr to see how fast the gap moves. In real training, this update acts on a vocabulary of tens of thousands of words and the generation probability of the whole answer — one step can change millions of parameters.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/rlhf-and-dpo/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/rlhf-and-dpo/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: before the update the gap between good and bad answers is small, after the update it widens clearly</p><code>Preference-pair update: raise the preferred log-probability, lower the dispreferred</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Alignment can make the model know the latest knowledge, like 'yesterday's news'.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Preference alignment only changes 'how to talk', not 'what is known'. Latest facts must come from retrieval augmentation or continued pretraining; stuffing knowledge into alignment will corrupt the model.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain what each of RLHF's three steps (reward model, reinforcement learning, KL penalty) solves.</li><li>State the core difference between DPO and RLHF: whether a reward model is needed and whether training-time sampling is needed.</li><li>Use a preference-pair toy demo to understand the update direction 'raise the preferred, lower the dispreferred'.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Preference alignment is the critical hop from "can talk" to "deliverable": RLHF uses a reward model to turn human rankings into an optimizable score, then pushes the model with reinforcement learning and a KL penalty.</li><li>DPO skips the reward model and writes paired preferences directly as a classification loss — simpler but hungrier on data quality.</li><li>Both depend on preference-data quality; choose by scenario, not by trend.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9E%8B/">Term: Reward model</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">Term: Reinforcement learning</a></li><li><a href="https://learn.specul.com/en/term/SFT%EF%BC%88%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%EF%BC%89/">Term: SFT (supervised fine-tuning)</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/">Term: The three training stages</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2203.02155" rel="noopener">InstructGPT: Training language models to follow instructions with human feedback</a><small>arXiv:2203.02155 · Paper</small></li><li><a href="https://arxiv.org/abs/2305.18290" rel="noopener">DPO: Your Language Model is Secretly a Reward Model</a><small>arXiv:2305.18290 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/sft-instruction-tuning/"><span>← Previous lesson</span><b>SFT: instruction fine-tuning</b></a>
-<a class="next" href="/en/course/reasoning-model-training/"><span>Next lesson →</span><b>Reasoning-model training: learning to 'think' with reinforcement learning</b></a>
+<a href="../sft-instruction-tuning/"><span>← Previous</span><b>SFT: instruction fine-tuning</b></a>
+<a class="next" href="../reasoning-model-training/"><span>Next →</span><b>Reasoning-model training: learning to 'think' with reinforcement learning</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

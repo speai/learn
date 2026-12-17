@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>JSON and config: moving parameters out of your code |…</title>
-<meta content="L2-04 · L2 · Coding and math foundations" name="description"/>
+<title>JSON and config: moving parameters out of your code | AI Course</title>
+<meta content="Last lesson you unpacked the model's response; this lesson takes JSON apart completely: parsing, nesting, and safe value extraction…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/json-and-config/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="JSON and config: moving parameters out of your code |…" property="og:title"/>
-<meta content="L2-04 · L2 · Coding and math foundations" property="og:description"/>
+<meta content="JSON and config: moving parameters out of your code | AI Course" property="og:title"/>
+<meta content="Last lesson you unpacked the model's response; this lesson takes JSON apart completely: parsing, nesting, and safe value extraction…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/json-and-config/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="JSON and config: moving parameters out of your code |…" name="twitter:title"/><meta content="L2-04 · L2 · Coding and math foundations" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="JSON and config: moving parameters out of your code | AI Course" name="twitter:title"/><meta content="Last lesson you unpacked the model's response; this lesson takes JSON apart completely: parsing, nesting, and safe value extraction…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"JSON and config: moving parameters out of your code | AI Course","description":"Last lesson you unpacked the model's response; this lesson takes JSON apart completely: parsing, nesting, and safe value extraction…","url":"https://learn.specul.com/en/course/json-and-config/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/json-and-config/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L2 · Coding and math foundations</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L2 · Coding and math foundations</div>
 <section class="course-hero">
 <div class="kicker">L2-04 · L2 · Coding and math foundations</div>
 <h1>JSON and config: moving parameters out of your code</h1>
@@ -226,13 +226,19 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> Parsing and nesting: reading one layer deeper</h2></header>
 <div class="ch-body"><p>Parsing means turning a JSON string back into data your program can use. Python's json library works in two directions: loads turns a string into a dict or a list, and dump does the reverse. Once parsed, JSON's nesting becomes Python's nesting: objects become dicts, arrays become lists, and you reach in layer by layer following the address. The code below parses a combined “request plus response” sample and practices three actions: getting a top-level field, getting a field inside a list, and computing a sum. Note that .get is the safe way to extract: if the key exists it returns the value, otherwise it uses a default instead of raising an error — this is how optional config parameters are read, because a missing key in someone else's config is perfectly normal.</p><p>Reading nesting has a rhythm: first see what the outermost braces hold, then decide which drawer to open. When reading someone else's sample, do not expect to understand everything at once — find the one field you care about, write its address chain, run it, and if it works, that is enough. Read the remaining fields only when you need them; that is far faster than grinding from start to finish. Action: add a new field language to the text in the code, set its value to a Chinese word of your choice, write the matching retrieval line, and run to verify. Do that independently and you have mastered JSON's most common daily operation.</p><p>Let us fill in the type mapping while we are here; it is very useful for reading errors: JSON strings become Python strings, numbers become integers or floats, true and false become True and False, null becomes None, objects become dicts, and arrays become lists. When you meet an error about concatenating a number as a string, nine times out of ten the type did not match; conversely, when writing a parsed number back into text, remember to convert the type first. One mantra: after parsing, check the type before doing operations. Action: run type() on the tokens field inside data and take a look — after that single glance, types will never fool you again.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/json-and-config/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; in a real project ask would be replaced by a real API call — this snippet only demonstrates the config-driven shape.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/json-and-config/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>The mascot opens nested filing cabinets and pulls a small label reading “first message” from the second drawer; a note on the cabinet door reads “.get with a default.”</p><code>loads: string → dict/list; extract layer by layer along the address chain</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☕</span> Config-driven: moving parameters out of code</h2></header>
+<div class="ch-body"><p>Now a very practical skill: moving “parameters that might change” out of code and into a config file. What belongs in config? Model name, system prompt, maximum length, temperature — the things that change every time you tune. There are three benefits: changing behavior means editing config instead of code, so the code stays stable; every change leaves a trace, so a bad edit can be reverted; and colleagues who do not program can still edit the config. This is the first step of “config-driven” design, and many AI tools' config files work exactly this way. In the code below, a small script reads three parameters from a config string, and a function assembles a reply using them — in a real project you would replace the assembly with an API call; the skeleton stays the same. If you like, save this snippet to a file, genuinely change the config once, and rerun — the surest test of config-driven code is changing it and watching.</p><p>Note the boundary between config and code: things that “describe intent” go in config; things that “decide logic” stay in code. For example, “what role the model plays” is config; “what to do when a request fails” is code. Mix them and the config grows bloated while the code grows untrustworthy. The site has a guide on versioning prompts — prompt text is exactly the most typical config content, and it deserves version control together with the config. Action: change the system_prompt in the config to “You are a translator,” run it, and watch the output follow — feel the change-once, apply-everywhere property. That feeling is the whole point of config-driven design.</p><p>You might ask: writing config in JSON feels verbose — can't a simpler format be used? Yes. Real projects often write configs in YAML or TOML, which are more pleasant for humans, but everything ultimately converts to the same “dict”; only the parsing library differs. This lesson chose JSON because it is the format with the highest screen time in the AI world — once learned, switching formats means swapping one parsing function. The judgment mantra: a config must be both comfortable for humans and stable for machines; when the two conflict, prefer the format your toolchain already knows, and do not invent your own format just to look cool.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/json-and-config/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A control panel with three knobs — model name, system prompt, length limit; the mascot turns a knob and the machine on the other side changes its reply; a small book beside it reads “version log.”</p><code>Config file = parameter panel; tune without editing code</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚠</span> JSON is not a Python dict: common pitfalls</h2></header>
 <div class="ch-body"><p>JSON and Python dicts look like twins, but their rules differ, and stepping on a difference causes errors. The three most common pitfalls: first, JSON allows no comments — anything after a hash or double slash breaks parsing; second, JSON allows no trailing comma — a comma after the last element is an error; third, strings must use double quotes — single-quoted strings are rejected. The code below deliberately writes a JSON with a trailing comma and catches the error to print it: the message tells you the line and column of the problem. Learning to read this message is far more useful than memorizing rules — rules get forgotten, but the ability to read errors stays with you. One common misconception to clear up as well: JSON's null becomes Python's None, but it is written null rather than None — spelling and case are fixed by the rules.</p><p>One more pitfall lives on the Python side: numbers parsed by loads become Python numbers, not strings — concatenating a number as if it were a string raises an error, so convert the type first. When writing config files by hand, the most reliable check is to run a parse right after writing: if it parses, the format is fine; if not, fix what the error's line and column point to. Action: deliberately delete one quote from the config, run it, read the error message, then restore it — this break-it-and-fix-it drill is the fastest way to get fluent with error messages, and it is your daily routine for debugging other people's configs later.</p><p>One more pitfall worth adding: encoding. If the config file itself is saved with the wrong encoding, all the Chinese inside turns into mojibake, and the parse error points to a place you cannot understand. The fix is the same as for text files: save as UTF-8 when writing, and state utf-8 when reading. Those two rules plus the “three bans” cover ninety percent of config accidents in daily life. The remaining ten percent are rare cases like byte-order marks and mixed encodings; when you meet them, use the same old method — read the error's line and column to locate the problem, then decide how to fix it. Read the error first, fix second; that order never changes.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/json-and-config/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3; error wording varies slightly across Python versions — defer to the current mainstream version, though the line and column information is always useful.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/json-and-config/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A “counterfeit inspection desk”: three fake JSONs — one with a comment, one with a trailing comma, one with single quotes — are each stamped down by the machine, which spits out an error slip with line and column numbers.</p><code>Three bans: no comments | no trailing commas | strings need double quotes</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -251,12 +257,12 @@ Next: environments and dependencies</code></div>
 <div class="mis-no"><b>× When JSON fails to parse, the model or the interface must be at fault.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Most parse failures are format issues: a stray comma in a hand-written config, a missing quote, or a response that is not JSON at all but an error page. Run the parse locally first, read the line and column, and rule out formatting before suspecting the other end.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the role JSON plays in API requests, responses, and config files.</li><li>Parse nested JSON with loads and extract values layer by layer along the address chain.</li><li>Write a config-driven script: parameters in config, logic stays in code.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>JSON is the lingua franca of machines: minimal rules, nesting, self-describing; requests, responses, and config files all use it.</li><li>loads parses a string into dicts and lists; you extract values layer by layer along the address chain, and .get reads optional parameters safely.</li><li>Moving parameters into a config file turns a script into an instrument with knobs: tune without editing code, and changes leave a trace.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E7%B3%BB%E7%BB%9F%E6%8F%90%E7%A4%BA%E6%80%8E%E4%B9%88%E8%AE%BE%E8%AE%A1/">Guide: How to design a system prompt</a></li><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E8%AE%A9AI%E6%8C%89%E6%A0%BC%E5%BC%8F%E8%BE%93%E5%87%BA/">Guide: How to make AI output in a fixed format</a></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/">Term: Structured output</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://datatracker.ietf.org/doc/html/rfc8259" rel="noopener">RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format</a><small>IETF · Official docs</small></li><li><a href="https://docs.python.org/zh-cn/3/library/json.html" rel="noopener">Python standard library: the json module</a><small>Python Software Foundation · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA/" rel="noopener">Site term: Structured output</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/call-your-first-api/"><span>← Previous lesson</span><b>Calling an API: your script asks the model for the first time</b></a>
-<a class="next" href="/en/course/env-and-dependencies/"><span>Next lesson →</span><b>Environments and dependencies: making your scripts run on any computer</b></a>
+<a href="../call-your-first-api/"><span>← Previous</span><b>Calling an API: your script asks the model for the first time</b></a>
+<a class="next" href="../env-and-dependencies/"><span>Next →</span><b>Environments and dependencies: making your scripts run on any computer</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -268,12 +274,11 @@ Next: environments and dependencies</code></div>
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -338,13 +343,6 @@ Next: environments and dependencies</code></div>
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

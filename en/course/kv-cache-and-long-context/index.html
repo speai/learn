@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>KV cache and long context: why long conversations eat…</title>
-<meta content="Long conversations get laggy the more you chat, and contexts of hundreds of thousands of tokens blow up VRAM — one culprit is the KV cache. This lesson…" name="description"/>
+<title>KV cache and long context | AI Course</title>
+<meta content="Long conversations get laggy the more you chat, and contexts of hundreds of thousands of tokens blow up VRAM — one culprit is the KV cache." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/kv-cache-and-long-context/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="KV cache and long context: why long conversations eat…" property="og:title"/>
-<meta content="Long conversations get laggy the more you chat, and contexts of hundreds of thousands of tokens blow up VRAM — one culprit is the KV cache. This lesson…" property="og:description"/>
+<meta content="KV cache and long context | AI Course" property="og:title"/>
+<meta content="Long conversations get laggy the more you chat, and contexts of hundreds of thousands of tokens blow up VRAM — one culprit is the KV cache." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/kv-cache-and-long-context/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="KV cache and long context: why long conversations eat…" name="twitter:title"/><meta content="Long conversations get laggy the more you chat, and contexts of hundreds of thousands of tokens blow up VRAM — one culprit is the KV cache. This lesson…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="KV cache and long context | AI Course" name="twitter:title"/><meta content="Long conversations get laggy the more you chat, and contexts of hundreds of thousands of tokens blow up VRAM — one culprit is the KV cache." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"KV cache and long context | AI Course","description":"Long conversations get laggy the more you chat, and contexts of hundreds of thousands of tokens blow up VRAM — one culprit is the KV cache.","url":"https://learn.specul.com/en/course/kv-cache-and-long-context/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/kv-cache-and-long-context/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-10 · L4 · The LLM stack</div>
 <h1>KV cache and long context: why long conversations eat memory</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: compute a KV-cache ledger</h2></header>
 <div class="ch-body"><p>Now let's compute a KV-cache VRAM ledger hands-on. The formula is: layers × 2 (K and V, one each) × heads × head dimension × sequence length × bytes per element. We use a typical 7B-class model configuration: 32 layers, 32 heads, head dimension 128, fp16 with 2 bytes per element. The assumption is clearly labeled: this is a teaching assumption — different models have different configurations, but the formula and order of magnitude are universal. Remember the formula first, then look at the numbers: each factor in the formula corresponds to a model configuration or runtime parameter — change any one and the ledger changes, which is why the KV ledger must be computed for your own model. Before computing, clarify the assumptions: model configuration (layers, heads, head dimension) and runtime parameters (sequence length, batch size, precision) all enter the formula — none can be missing. Do not miss the "2" in the formula: K and V are each stored once, so layers times two — many ledgers go wrong by missing this coefficient.</p><p>Run the code and look at the results: at a sequence of 1024 tokens the cache is 0.5GB, at 4096 it is 2GB, at 32768 it is 16GB, at 131072 it is 64GB. The most eye-catching line is: a single 32k-context KV cache of 16GB already exceeds the 7B model's own weights of 14GB — long context eats more VRAM than the weights. Batch scenarios are worse: batch 8 × 32k needs 128GB, which cannot fit on a single card. The action for this segment: run the code once, then plug in your own model configuration (layers, heads) and compute your own ledger. The ledger for batch scenarios is even harsher: the larger the batch, the more caches stored simultaneously, the more exaggerated the VRAM pressure — this is why high-concurrency services often limit single-context length.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/kv-cache-and-long-context/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/kv-cache-and-long-context/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A table: from 1k to 128k sequence length, the KV cache grows from 0.5GB to 64GB</p><code>KV-cache ledger = layers × 2 × heads × head dimension × sequence length × bytes per element</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× If VRAM is not enough, just get a bigger card — it has nothing to do with the KV cache.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The KV cache is one of the main causes of VRAM blow-up in long contexts: a single 32k context can already exceed the model's own weights. Before getting a bigger card, compute the KV ledger — often reducing context or batch size solves it.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the role of the KV cache: when generating token by token, it avoids recomputing the whole sequence and only computes the increment for the new token.</li><li>Compute the KV-cache VRAM ledger: layers × 2 × heads × head dimension × sequence length × bytes per element.</li><li>Explain why long context is expensive, and that 'fitting it in' and 'using it well' are two different things.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>The KV cache trades VRAM for computation: it caches the already-computed K and V, computing only the increment for the new token, saving quadratic recomputation.</li><li>Long context is expensive in two places: attention computation grows with the square of length, the KV cache grows linearly — both rise.</li><li>Fitting in does not mean using well: a long window does not guarantee accurate reading; only the most relevant materials are worth putting in the window, and retrieval augmentation is often cheaper and more accurate.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/KV%20%E7%BC%93%E5%AD%98/">Term: KV Cache</a></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/">Term: Long Context</a></li><li><a href="https://learn.specul.com/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B9%B6%E8%A1%8C/">Term: Context Parallelism</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2205.14135" rel="noopener">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a><small>arXiv:2205.14135 · Paper</small></li><li><a href="https://arxiv.org/abs/2405.04434" rel="noopener">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a><small>arXiv:2405.04434 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/ai-governance-and-ethics/"><span>← Previous lesson</span><b>AI Governance and Ethics: From Principles to Landing</b></a>
-<a class="next" href="/en/course/quantization-i-principles/"><span>Next lesson →</span><b>Quantization I: principles — how INT8 / INT4 / FP8 compress</b></a>
+<a href="../ai-governance-and-ethics/"><span>← Previous</span><b>AI Governance and Ethics: From Principles to Landing</b></a>
+<a class="next" href="../quantization-i-principles/"><span>Next →</span><b>Quantization I: principles — how INT8 / INT4 / FP8 compress</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

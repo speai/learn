@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Low rank and eigenvalues: how much information hides…</title>
-<meta content="L2-18 · L2 · Coding and math foundations" name="description"/>
+<title>Low rank and eigenvalues | AI Course</title>
+<meta content="Model weights are huge matrices holding tens of billions of numbers — but do they really carry that much information?" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/low-rank-and-eigenvalues/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Low rank and eigenvalues: how much information hides…" property="og:title"/>
-<meta content="L2-18 · L2 · Coding and math foundations" property="og:description"/>
+<meta content="Low rank and eigenvalues | AI Course" property="og:title"/>
+<meta content="Model weights are huge matrices holding tens of billions of numbers — but do they really carry that much information?" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/low-rank-and-eigenvalues/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Low rank and eigenvalues: how much information hides…" name="twitter:title"/><meta content="L2-18 · L2 · Coding and math foundations" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Low rank and eigenvalues | AI Course" name="twitter:title"/><meta content="Model weights are huge matrices holding tens of billions of numbers — but do they really carry that much information?" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Low rank and eigenvalues | AI Course","description":"Model weights are huge matrices holding tens of billions of numbers — but do they really carry that much information?","url":"https://learn.specul.com/en/course/low-rank-and-eigenvalues/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/low-rank-and-eigenvalues/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L2 · Coding and math foundations</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L2 · Coding and math foundations</div>
 <section class="course-hero">
 <div class="kicker">L2-18 · L2 · Coding and math foundations</div>
 <h1>Low rank and eigenvalues: how much information hides inside a matrix</h1>
@@ -226,7 +226,18 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> Eigenvectors and eigenvalues: directions merely stretched, never rotated</h2></header>
 <div class="ch-body"><p>To weigh 'which direction matters,' you first need a tool: eigenvalues and eigenvectors. A matrix can be seen as a transformation that stretches and twists space; after the transformation most directions are rotated away, but a few special directions are 'merely stretched, never rotated' — feed such a direction into the matrix and the output still lies along the original direction, only scaled in length. That direction is called an eigenvector, and the scaling factor is called the eigenvalue. Look at the code: matrix A = [[2,1],[1,2]] is symmetric; the eigendecomposition finds two eigenvalues, 1.0 and 3.0, with their two eigenvectors: along the (−1,1) direction, length times one — unchanged in place; along the (1,1) direction, length times three — stretched threefold. The last two lines of code verify A·v = λ·v, and the numbers match exactly. The larger the eigenvalue, the 'louder' that direction is in the transformation — the first version of the answer to 'which direction matters.'</p><p>Two boundaries must be stated. First, not every matrix has real eigenvalues: a pure rotation matrix turns every direction through an angle, leaving none in place, and its eigenvalues are complex — this is exactly why the next section needs the SVD, which applies to any matrix. Second, eigenvalues can be negative or zero: negative means the direction is stretched in reverse, zero means the direction is 'crushed away' — a matrix with a zero eigenvalue is precisely a 'rank-deficient' one, tying directly back to the rank of the first section. In deep learning, eigenvalues and singular values are often used for a health check on weight matrices: the spectrum tells you how many directions in a matrix are 'alive' and how strong each is. This bears on two practical questions — whether it can be compressed, and whether compressing hurts. Action: verify by hand — multiply A by the vector (1,1) and check that the result really points the same way with triple the length.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/low-rank-and-eigenvalues/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the random seed is 7; M is a simulated 'low-rank plus small noise' matrix, not the weights of a real model.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/low-rank-and-eigenvalues/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A rubber sheet being pulled by matrix A: arrows in most directions both rotate and change course, while only two special-direction arrows grow longer without turning (one unchanged, one tripled); a magnifier beside them reads A·v = λ·v.</p><code>A·v = λ·v | (−1,1) direction ×1.0 | (1,1) direction ×3.0 | The larger the eigenvalue, the louder the direction</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> SVD: every matrix is rotation, scaling, and rotation</h2></header>
+<div class="ch-body"><p>The SVD (singular value decomposition) generalizes eigenvalues to every matrix: any matrix can be taken apart on a three-station assembly line — first rotate, then scale each axis independently (the scale factors are the singular values), then rotate again. The singular values are sorted in descending order, and this is the soul of the decomposition: the first singular value corresponds to the 'most important direction,' the second to the next most important, and so on, with importance decaying in order. Their relation to eigenvalues: for a symmetric matrix, singular values are the absolute values of the eigenvalues; for a general matrix, singular values are the square roots of the eigenvalues of 'A transpose times A.' This is textbook-level consensus; no derivation is needed here. Even more useful is the Eckart–Young theorem: keep only the first k singular values and their two rotation sets, and rebuild a rank-k matrix — this is the best rank-k approximation of the original in the overall-error sense. In plain words: low-rank truncation is not a rough cut but the optimal solution — among all rank-k matrices, this one sits closest to the original.</p><p>How should this theorem be read? Think of singular values as 'volume knobs' for each direction: the k-th singular value measures how much 'energy' that direction carries. If singular values decay fast — the first few are huge, the later ones nearly zero — truncation is nearly free: you discard only the tiny energies of the tail directions, and the overall error stays small. Conversely, if the singular values are flat — every direction carries substantial energy — truncation hurts for real, and the matrix genuinely is 'full of information.' So whether a matrix can be compressed depends not on its size but on the shape of its singular-value spectrum. This explains many real-world phenomena: weight matrices of large models often show rapidly decaying spectra after training — the mathematical reason low-rank methods work; and embedding matrices, nominally enormous as 'vocabulary size × dimension,' often have an effective dimension far below the nominal one. Action: memorize three phrases — singular values are sorted in descending order, they weigh each direction's energy, and fast decay means compressibility.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>An assembly line with three stations: the first rotates the matrix, the second scales each axis with a row of volume knobs from large to small (the singular values), the third rotates again; at the line's end a pair of scissors snips off the small tail knobs while the error gauge beside them barely moves.</p><code>A = U·Σ·Vᵀ | Singular values sorted descending = direction energies | Keep top k = best rank-k approximation (Eckart–Young)</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✍</span> Hands-on: compressing a matrix with the SVD</h2></header>
+<div class="ch-body"><p>Now let us get hands-on. Scenario setup: build a 'weight-like' matrix — 300 rows, 200 columns, sixty thousand numbers in total — whose content is 'low-rank dominant plus small noise': first generate ten fast-decaying directions, then layer small-amplitude random noise on top, simulating the real situation of 'main structure low-rank, noise attached.' Then run the SVD on it, inspect the top five singular values, and truncate to rank 1, 2, 5, and 10 respectively, computing two numbers at each level: relative error (what fraction of the original matrix's energy was lost) and storage count (how many numbers are needed to store the truncated U, singular values, and V). The results: rank 1 carries 38.54% error but saves storage 120-fold; rank 2 carries 16.52% and saves sixty-fold; rank 5 brings error down to 1.15% while still saving twenty-four-fold; rank 10 has 0.50% error and saves twelve-fold. The trade-off curve lies right in front of you: how much error are you willing to accept, and how much compression do you get in return.</p><p>Read three things from this table. First, why is rank one's error as high as 38.54% — if the first direction matters most, shouldn't keeping just one be enough? Because 'most important' does not mean 'everything': this matrix was built with ten effective directions, and although the first direction carries the largest share of energy, truncating to rank one discards the energy of the remaining nine. Second, the inflection at rank five: by the fifth direction the singular value has decayed to around eleven and the remaining tail is basically noise, so the error drops from 16.52% to 1.15% — the return is huge. This is the typical shape of 'fast decay.' Third, the storage arithmetic: a rank-k approximation needs n×k + k + k×m numbers; for 300×200 with k=5 that is 2,505 numbers against the original sixty thousand — twenty-four times fewer. Real large matrices are bigger still, and the compression benefit at the same rank is greater. Action: change the noise amplitude from 0.01 to 0.5 and run again to see how much the rank-five error inflates — that is the cost of 'noise interfering with compression.'</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/low-rank-and-eigenvalues/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A balance scale: the left pan holds the original matrix (sixty thousand number cards), while the right pan's weights grow lighter as rank steps from one to ten (more storage saved) and the error needle rises slightly; at the rank-five position a green light turns on, reading '1.15% / 24×.'</p><code>Rank 5: error 1.15%, storage 2505/60000, 24× saved | Trade-off curve: how much error buys how much compression</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -249,12 +260,12 @@
 <div class="mis-no"><b>× Quantization and low-rank compression are the same trick — both just make matrices smaller.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The mechanisms differ: quantization lowers the bit-width of each number (thinner numbers), low rank reduces the number of directions (fewer parameters), and pruning deletes unimportant weights. The three can be stacked, but they cut different dimensions, with different costs and use cases.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain what a matrix's rank means: how many independent directions it truly has.</li><li>Verify eigenvectors and eigenvalues with a numeric experiment: which directions are merely stretched, and by how much.</li><li>Complete one round of SVD low-rank compression and read the error-versus-storage trade-off.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Rank measures how many linearly independent directions a matrix truly has; many nominal rows and columns do not mean much effective information, and the shape of the singular-value spectrum decides compressibility.</li><li>Eigenvectors are directions 'merely stretched, never rotated,' and eigenvalues are the stretching factor; the SVD generalizes this to any matrix, with singular values sorted in descending order weighing each direction's energy.</li><li>The Eckart–Young theorem: keeping the top k singular values gives the best rank-k approximation; quantization thins bit-width, low rank reduces direction count, and pruning removes weights — three compression roads cutting different dimensions.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E9%87%8F%E5%8C%96%E3%80%81%E8%92%B8%E9%A6%8F%E3%80%81%E5%89%AA%E6%9E%9D%E7%9A%84%E5%8C%BA%E5%88%AB/">Guide: The difference between quantization, distillation, and pruning</a></li><li><a href="https://learn.specul.com/en/term/GGUF/">Term: GGUF</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 4: matrix decompositions (eigendecomposition and SVD)</a><small>Deisenroth, Faisal &amp; Ong (Cambridge University Press, open access) · Textbook consensus</small></li><li><a href="https://arxiv.org/abs/2106.09685" rel="noopener">Hu et al.: LoRA — low-rank adaptation of large language models (arXiv:2106.09685)</a><small>arXiv · Paper</small></li><li><a href="https://numpy.org/doc/stable/reference/routines.linalg.html" rel="noopener">NumPy official documentation: linear algebra routines (eigh and svd)</a><small>NumPy developers · Official docs</small></li><li><a href="https://learn.specul.com/en/term/LoRA/" rel="noopener">Site term: LoRA</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/entropy-and-cross-entropy/"><span>← Previous lesson</span><b>Information theory: entropy and cross-entropy — the ledger of uncertainty</b></a>
-<a class="next" href="/en/course/transformer-attention/"><span>Next lesson →</span><b>What Transformers and attention actually do</b></a>
+<a href="../entropy-and-cross-entropy/"><span>← Previous</span><b>Information theory: entropy and cross-entropy — the ledger of uncertainty</b></a>
+<a class="next" href="../transformer-attention/"><span>Next →</span><b>What Transformers and attention actually do</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -266,12 +277,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -336,13 +346,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

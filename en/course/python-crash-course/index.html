@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Python crash course: the least coding you need to work…</title>
-<meta content="L2-01 · L2 · Coding and math foundations" name="description"/>
+<title>Python crash course | AI Course</title>
+<meta content="No course to sign up for, no thick book to grind through. The Python you need to work with AI is astonishingly small: variables, conditionals, loops…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/python-crash-course/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Python crash course: the least coding you need to work…" property="og:title"/>
-<meta content="L2-01 · L2 · Coding and math foundations" property="og:description"/>
+<meta content="Python crash course | AI Course" property="og:title"/>
+<meta content="No course to sign up for, no thick book to grind through. The Python you need to work with AI is astonishingly small: variables, conditionals, loops…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/python-crash-course/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Python crash course: the least coding you need to work…" name="twitter:title"/><meta content="L2-01 · L2 · Coding and math foundations" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Python crash course | AI Course" name="twitter:title"/><meta content="No course to sign up for, no thick book to grind through. The Python you need to work with AI is astonishingly small: variables, conditionals, loops…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Python crash course | AI Course","description":"No course to sign up for, no thick book to grind through. The Python you need to work with AI is astonishingly small: variables, conditionals, loops…","url":"https://learn.specul.com/en/course/python-crash-course/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/python-crash-course/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L2 · Coding and math foundations</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L2 · Coding and math foundations</div>
 <section class="course-hero">
 <div class="kicker">L2-01 · L2 · Coding and math foundations</div>
 <h1>Python crash course: the least coding you need to work with AI</h1>
@@ -226,19 +226,25 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> Variables: giving data names</h2></header>
 <div class="ch-body"><p>A variable gives a piece of data a name, so you can call it later instead of rewriting the data. Python variables need no type declaration — you use them as soon as you assign: the name goes on the left of the equals sign, the data on the right. The four most common data shapes look like this: numbers written directly, text wrapped in quotes (called strings), a row of data in square brackets (called a list), and name-to-value pairs in curly braces (called a dict). These four are the basic building blocks of the Python world; every example that follows is assembled from them. Note that string quotes can be either ASCII or Chinese full-width, but they must be paired; do not skip commas inside lists and dicts — skip one and it becomes something else entirely.</p><p>Map the four shapes onto AI scenarios and their uses become obvious: a user's question is a string, how many tokens this call cost is a number, a conversation history is a list, and the config of “model name, temperature, max length” is a dict. Whenever you read any AI example, the first move is to find where these four shapes hide — find them and you have half the skeleton. One practical naming habit: use meaningful English or full pinyin names, never a, b, c — three months later even you will not remember what a was.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/python-crash-course/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Using “parameter count (in hundred millions)” as the example; append adds to the end of a list.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/python-crash-course/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Four labeled storage boxes — numbers, quotes, square brackets, curly braces — as the mascot files data into them.</p><code>Numbers | Strings | Lists | Dicts = four basic blocks</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">♻</span> Conditionals and loops: decisions and repetition</h2></header>
+<div class="ch-body"><p>Conditionals let a script “act based on the situation”: if a condition holds, do A; otherwise do B. The syntax starts with if followed by a colon, with the action indented one level; when the condition fails, else takes over. Indentation in Python is not decoration — it is grammar itself; indent wrong and the program cannot read your groupings. Loops let a script “do things repeatedly”: a for statement takes a sequence of data and processes it one item at a time. Combined, these two express most automation logic: check files one by one, ask questions one by one, filter a list one by one. AI scenarios are full of them — for instance, sorting user questions into length buckets and handling each bucket separately.</p><p>Here is a work-flavored example: you have five hundred customer feedback entries and want to sort them by sentiment before processing each one. The conditional decides “praise or complaint”; the loop makes sure you go one by one, missing and duplicating nothing. Combined, these two are the prototype of most office automation — no database, no interface, a text file in, a classification result out. When learning, do not memorize a syntax table; remember the order: first decide “what repeats,” then “what decision each step makes,” and only then type code. Reverse the order and the code turns into a mess.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/python-crash-course/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A signpost reads “params ≥ 5B?”; beside it, a conveyor belt sorts items one by one into a bin labeled “big.”</p><code>if decides, for repeats; indentation is grammar</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚙</span> Functions: packaging a set of actions</h2></header>
 <div class="ch-body"><p>A function packages “a set of things to do” under a name, so you can replay it later just by calling the name. It starts with def, takes its inputs in parentheses (called parameters), and returns its result. The problem functions solve is plain: when the same set of actions must run many times, package it once and call it many times instead of copy-pasting everywhere. This is also the key to reading other people's code — when you see a lowercase word followed by parentheses, you know it is a callable action, and whatever goes inside the parentheses is the data you hand it. Nearly all AI tutorials follow the shape “define a function, wrap the request in it, call it in a loop”; recognize this shape and most of the tutorial becomes readable.</p><p>There is a subtle echo between functions and prompts, worth one sentence with clear boundaries: a good prompt spells out role, task, format, and examples; a good function spells out name, parameters, and return value — both turn vague intent into an explicit contract. But do not treat the echo as equivalence: a function call executes exactly per its parameters, while a prompt is understood by the model probabilistically, and two runs can differ. So never rely on prompts alone for critical flows — wherever a judgment can be fixed in code, fix it in code. The structured output later in this lesson is exactly that idea in practice.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/python-crash-course/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">The 100 (hundred millions) threshold is a teaching example only; real model size tiers are not this coarse.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/python-crash-course/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A labeled packing machine: a model name and a parameter number go in the left, a named small parcel pops out the right.</p><code>def defines; parameters in, return out</code></div>
 </section>
 <section class="chapter" id="s4">
 <header class="ch-head"><span class="ch-no">05</span><h2><span class="ch-emoji">✨</span> Libraries and structured output: standing on others' shoulders</h2></header>
 <div class="ch-body"><p>When doing real work, most wheels are already built; your job is “calling libraries”: use import to bring in someone else's toolbox and call the functions inside. Python ships with a json library dedicated to packing and unpacking name-to-value data — the format foundation of structured output. Whether you make AI return results as JSON or package your script's results as JSON for the next program, this library does the work. The snippet below packages a Q&amp;A result into a JSON string and prints it — no internet needed, runnable on your own computer.</p><p>Why does the library step deserve its own emphasis? Because it shapes your learning route: rather than implementing from scratch, find a library that already did the job. Python has a built-in library for json, popular libraries for spreadsheets, and official libraries from each model vendor — when you wonder “can this be automated,” the first reaction should be “has someone already built the wheel,” and only the second is “I will write it myself.” This habit keeps your energy on judgment and composition instead of reinventing wheels. Libraries differ across versions; when docs and code disagree, first check which version you installed, then consult the matching docs.</p><p>One step further is actually calling an AI model. This step needs an API key and internet access, so this lesson skips the code and keeps only the structure: import the library, create a connection, hand a message list to the model, extract the answer. These four steps are the minimal skeleton of almost every AI application; the fancy features in tutorials are mostly additions on top of this skeleton. Once you have your own key, swap the json snippet above for a real request and you have your first running AI script — and remember that its output differs every time: that is normal sampling, not a bug.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/python-crash-course/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">ensure_ascii=False keeps Chinese readable instead of escaped codes.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/python-crash-course/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>The mascot hauls a json toolbox to the desk to package an answer; beside it, a four-step conveyor diagram whose last cell reads “live run pending.”</p><code>import brings in a toolbox | JSON = the format of structured output
 Calling a model in four steps: import → connect → send → extract</code></div>
 </section>
@@ -258,12 +264,12 @@ Next: where data comes from, how to clean it</code></div>
 <div class="mis-no"><b>× Without coding skills you cannot use AI to boost productivity.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Reading scripts under ten lines and stating needs clearly covers most of it; let AI write the rest and you judge correctness. That is pair programming: you handle judgment, it handles speed.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Recognize the four basic data shapes in Python: numbers, strings, lists, and dicts.</li><li>Read a script under ten lines that uses a condition and a loop.</li><li>Write and call a function yourself.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>The Python needed for AI work has five blocks: variables, conditionals, loops, functions, and libraries — one afternoon to get started.</li><li>Four basic data shapes — numbers, strings, lists, dicts — are the building blocks of every example snippet.</li><li>Calling a model takes four minimal steps — import, connect, send, extract; structured output lands via libraries like json.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E6%8A%8A%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%86%99%E7%BB%93%E6%9E%84/">Guide: How to structure a prompt</a></li><li><a href="https://learn.specul.com/en/term/Token/">Term: Token</a></li><li><a href="https://learn.specul.com/en/term/%E9%85%8D%E5%AF%B9%E7%BC%96%E7%A8%8B/">Term: Pair programming</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://docs.python.org/zh-cn/3/tutorial/" rel="noopener">The Python Tutorial (Chinese)</a><small>Python Software Foundation · Official docs</small></li><li><a href="https://learn.specul.com/en/term/Token/" rel="noopener">Site term: Token</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/chain-of-thought-prompts/"><span>← Previous lesson</span><b>Chain-of-Thought Prompts: Making the Model Think Before Answering</b></a>
-<a class="next" href="/en/course/data-and-files/"><span>Next lesson →</span><b>Data and files: moving data in and out of your scripts</b></a>
+<a href="../chain-of-thought-prompts/"><span>← Previous</span><b>Chain-of-Thought Prompts: Making the Model Think Before Answering</b></a>
+<a class="next" href="../data-and-files/"><span>Next →</span><b>Data and files: moving data in and out of your scripts</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -275,12 +281,11 @@ Next: where data comes from, how to clean it</code></div>
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -345,13 +350,6 @@ Next: where data comes from, how to clean it</code></div>
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

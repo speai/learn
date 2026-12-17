@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>RNNs and their limits | Learn AI</title>
-<meta content="L3-12 · L3 · ML and deep learning principles Language is a sequence: change the word order and the meaning flips entirely. Recurrent networks shoulder sequen…" name="description"/>
+<title>RNNs and their limits | AI Course</title>
+<meta content="Language is a sequence: change the word order and the meaning flips entirely. Recurrent networks shoulder sequences with a state that updates step by step…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/rnns-and-their-limits/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="RNNs and their limits | Learn AI" property="og:title"/>
-<meta content="L3-12 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="RNNs and their limits | AI Course" property="og:title"/>
+<meta content="Language is a sequence: change the word order and the meaning flips entirely. Recurrent networks shoulder sequences with a state that updates step by step…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/rnns-and-their-limits/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,15 +138,15 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="RNNs and their limits | Learn AI" name="twitter:title"/><meta content="L3-12 · L3 · ML and deep learning principles" name="twitter:description"/><link href="https://learn.specul.com/course/rnns-and-their-limits/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/rnns-and-their-limits/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/rnns-and-their-limits/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RNNs and their limits | Learn AI","description":"L3-12 · L3 · ML and deep learning principles Language is a sequence: change the word order and the meaning flips entirely. Recurrent networks shoulder sequen…","url":"https://learn.specul.com/en/course/rnns-and-their-limits/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
-</head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="RNNs and their limits | AI Course" name="twitter:title"/><meta content="Language is a sequence: change the word order and the meaning flips entirely. Recurrent networks shoulder sequences with a state that updates step by step…" name="twitter:description"/><link href="https://learn.specul.com/course/rnns-and-their-limits/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/rnns-and-their-limits/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/rnns-and-their-limits/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RNNs and their limits | AI Course","description":"Language is a sequence: change the word order and the meaning flips entirely. Recurrent networks shoulder sequences with a state that updates step by step…","url":"https://learn.specul.com/en/course/rnns-and-their-limits/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -168,7 +169,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/rnns-and-their-limits/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -204,9 +205,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-12 · L3 · ML and deep learning principles</div>
 <h1>RNNs and their limits</h1>
@@ -227,7 +227,45 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚡</span> Running the cell: the state rises and falls with the input</h2></header>
 <div class="ch-body"><p>Put the formula into code. The minimal kind of state update looks like this: the new state equals an S-shaped squeezing function applied to 'recurrent weight times old state, plus input weight times current input.' The three parts each have a job: the recurrent weight handles the dialogue between state and state — which old memories to keep and which to release; the input weight handles how the current message is mixed in; and the squeezing function presses every dimension of the state between minus one and one, preventing numbers from rolling ever larger. The code sets up the smallest arena: state of three dimensions, input of two — the first dimension is the character currently read, taking one or zero, the second is a constant-one bias channel; the input sequence is one, zero, one, zero, zero, the seed fixed at five, weights scattered randomly once and used from start to finish. Walk five steps, printing the state's three numbers at each. Action: guess first — during the steps where the input stops, does the state return to zero?</p><p>What comes out is more interesting than the guess. On the two steps where the input is one, the state's three numbers clearly lift: the first step reads zero point eight six three, minus zero point five seven nine, near zero point nine four one — exact values in the output; on the two steps where the input becomes zero, the numbers fall, but they stop halfway and do not return to zero. The most interesting part is the last two steps: the input is zero two times in a row, yet the states differ — the numbers at steps four and five differ from the zero-input of step one, because the state still carries traces of even earlier inputs. That is the true face of 'memory': not neat files in an archive cabinet, but a clump of traces that fades over time — new messages mix in, old traces get washed a little fainter, but never zero out. This property is both recurrent networks' capital (this is how context is carried forward) and their root illness (traces wash over each other, and distant memories fade fast). Action: run the code, glance at the states of steps four and five against the zero-input state of step one, and hunt for the traces.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/rnns-and-their-limits/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; seed fixed at three, output reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
+
+rng = np.random.default_rng(5)
+W = rng.uniform(-1, 1, size=(3, 3))
+U = rng.uniform(-1, 1, size=(3, 2))
+h = np.zeros(3)
+for t, x in enumerate([1.0, 0.0, 1.0, 0.0, 0.0]):
+    h = np.tanh(W @ h + U @ np.array([x, 1.0]))
+    print('t={} x={}  h={}'.format(t, int(x), [round(float(v), 3) for v in h]))</code></pre><div class="code-expected"><b>Expected output</b><code>t=0 x=1  h=[0.863, -0.579, 0.941]
+t=1 x=0  h=[0.465, -0.2, 0.305]
+t=2 x=1  h=[0.9, -0.637, 0.916]
+t=3 x=0  h=[0.454, -0.16, 0.365]
+t=4 x=0  h=[0.458, -0.261, 0.484]</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; seed fixed at five, output reproducible.</div></div>
+<div class="ch-visual"><b>Visual cue</b><p>A state curve rising and falling over time: peaks on input-one steps, dips on input-zero steps, the dips stopping mid-air without touching bottom; beneath the curve a row of small blocks marks the input sequence one, zero, one, zero, zero.</p><code>h = tanh(W·h_old + U·x) | input stops, state does not zero out — traces are memory</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Training it: a chain along the time axis</h2></header>
+<div class="ch-body"><p>The state can walk, but it must also learn. Training a recurrent network uses the time-axis version of backpropagation, jargon-called backpropagation through time: 'unfold' the cell that walks along time — however many steps it walks, that many identical cells are copied and wired head to tail. Once unfolded, it is just a very deep feedforward network, and every gradient rule from the earlier lessons applies as usual. The only difference is where the depth comes from: an ordinary network's depth is stacked from layers; a recurrent network's depth is walked out from time — the same cell, copied t times. The gradient also sets off from the output layer and travels back along the unfolded chain link by link: passing one link, it multiplies by that step's cell local derivative; to walk t steps, it must chain-multiply t derivatives together. The chain's power and its deadliness both live entirely inside this 'chain multiplication.' Action: state in one sentence why a sequence model's gradient is inherently a chain product.</p><p>The chain product's mathematical temperament is blunt: if each step's local derivative has magnitude below one, multiplying over t steps decays all the way, trending to zero as t grows; if above one, it amplifies all the way, becoming an astronomical number as t grows. Both ends of the sequence are jammed. When it decays, a distant word's responsibility for the current output cannot be transmitted back — the model behaves as if it 'forgot content from several words ago'; it does not refuse to learn, it simply cannot reach that signal. When it amplifies, a single update can hurl parameters to the sky and training blows up on the spot. Only one narrow slit remains: each step's magnitude hovering right around one. How narrow the slit is — the next act measures it for you with an experiment. One more thing must be made clear: this is two brothers of ordinary deep networks' vanishing gradient but not of the same family — that side comes from layer count; this side comes from the same weight matrix being chain-multiplied t times, the root of the illness sitting in time's chain. Action: predict first — if each step's magnitude were exactly one, how large would the gradient be after twenty steps?</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>An unfolded chain of time: the same cell copied five times and wired head to tail, gradient arrows setting off from the far right and walking back, each link passing marked with a small multiplication bead; mid-chain the beads visibly shrink and the last link's nearly vanishes.</p><code>Backpropagation through time: unfolding = copying the same cell t times | gradient = chain product of t local derivatives</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚠</span> Vanishing gradient, run for real</h2></header>
+<div class="ch-body"><p>Prediction beats speculation — well, measurement beats prediction. The experiment is designed cheaply: no real network training, just simulating 'gradient chain multiplication' itself. Take a three-dimensional small vector as the starting point and let it collide with twenty randomly generated 3-by-3 matrices in a row — each matrix standing for one step's local derivative, colliding once meaning multiplying once, rolling with mixed signs. After twenty collisions, the vector's length measures 'how much gradient remains.' The weight scale is set in two contrasting tiers: the first, standard deviation zero point five, simulating a 'gentler each step' cell; the second, standard deviation one point five, simulating a 'more intense each step' cell. The seed is fixed at three, both tiers using the same seed, both starting vectors one, one, one. Only one number matters: after step twenty, does the norm grow or shrink, and by what factor? Action: before running, place your bet — for the zero-point-five tier, how much likely remains after twenty steps?</p><p>The results measure the narrow slit's two walls with perfect clarity. The zero-point-five tier: step one's norm is one point six eight, step two one point zero five, step five only zero point three zero two, step ten zero point three eight, step twenty zero point zero two one — twenty steps shrink it about eighty-fold, and the gradient has already starved by the sequence's first half; that is precisely the mathematical portrait of 'forgetting content from several words ago.' The one-point-five tier: step one five point zero three, step two nine point four four, step five seventy-three, step ten twenty-two thousand, step twenty seventy-three million — the same chain, amplified beyond trainability, one update hurling parameters away. Note the proportion: exact numbers shift with the seed, but the order-of-magnitude trend is decided by the mathematics of chain multiplication, not by the accident of any particular matrix set. Remedies also split in two: explosion has a ready brake — gradient clipping, scaling the norm back down proportionally once it exceeds a cap; vanishing is hard to save — when the signal has become zero, clipping has nothing to clip, and the real solution is the next act's gating. Action: run the code and check the two output lines, then change the weight standard deviation to one point zero and run again to see which side it lands on.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
+
+def chain_norms(weight_std, seed=3):
+    rng = np.random.default_rng(seed)
+    v = np.ones(3)
+    marks = {}
+    for t in range(1, 21):
+        W = rng.normal(0, weight_std, size=(3, 3))
+        v = v @ W
+        if t in (1, 2, 5, 10, 20):
+            marks[t] = float(np.linalg.norm(v))
+    return {k: '{:.3e}'.format(v) for k, v in marks.items()}
+
+for std in (0.5, 1.5):
+    print('weight_std', std, chain_norms(std))</code></pre><div class="code-expected"><b>Expected output</b><code>weight_std 0.5 {1: '1.676e+00', 2: '1.049e+00', 5: '3.022e-01', 10: '3.782e-01', 20: '2.099e-02'}
+weight_std 1.5 {1: '5.028e+00', 2: '9.438e+00', 5: '7.344e+01', 10: '2.233e+04', 20: '7.318e+07'}</code></div><div class="code-note">Verified locally with Python 3.14 and numpy 2.5; seed fixed at three, output reproducible.</div></div>
 <div class="ch-visual"><b>Visual cue</b><p>Two norm curves side by side: the left one shrivels from one point seven down to zero point zero two, a starved little figure drawn at its end; the right one rockets from five to seventy-three million, shooting off the top of the frame; between the two curves a dashed line marks the 'narrow slit.'</p><code>std 0.5: 1.68 → 0.021 (~80× shrink in 20 steps) | std 1.5: 5.03 → 7.3×10⁷ (explosion)</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -250,12 +288,12 @@
 <div class="mis-no"><b>× Transformers replaced RNNs because attention is smarter than recurrence.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>The grounds for replacement are structural: any two points connect in one step, training parallelizes whole sentences, and gradients no longer chain-multiply — not one mechanism being smarter, but one structure better handling distance and batch training.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Write a recurrent cell's state-update formula and explain the meaning of 'memory' inside the state.</li><li>Run the input sequence 1, 0, 1, 0, 0 and report how the state rises and falls with the input while leaving traces.</li><li>Report the Jacobian-chain experiment's values under two weight scales, and give the intuition for the vanishing-versus-exploding divide.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>A recurrent cell takes in the old state and the current input at every step, updating a state that never zeros out — residual traces are memory, and however long the sentence, the cell walks that many steps.</li><li>Training relies on backpropagation through time: the same cell's derivative chain-multiplied t times along time — decaying to zero below one, exploding above it; in the live run, the two scales differ by seven orders of magnitude.</li><li>LSTM and GRU gating stretches memory to several hundred steps, but seriality and distance remain; attention took over with one-step direct connections and parallel training.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/Transformer/">Term: Transformer</a></li><li><a href="https://learn.specul.com/en/term/%E9%95%BF%E6%97%B6%E8%AE%B0%E5%BF%86/">Term: long-term memory</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://doi.org/10.1162/neco.1997.9.8.1735" rel="noopener">Hochreiter &amp; Schmidhuber: Long Short-Term Memory (the original LSTM paper, Neural Computation 1997)</a><small>MIT Press · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 10: Sequence Modeling: Recurrent and Recursive Nets (the textbook treatment of BPTT, vanishing gradients, and gating)</a><small>Goodfellow, Bengio & Courville (free online draft) · Textbook consensus</small></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need (the original Transformer paper, 2017)</a><small>arXiv · Paper</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://doi.org/10.1162/neco.1997.9.8.1735" rel="noopener">Hochreiter &amp; Schmidhuber: Long Short-Term Memory (the original LSTM paper, Neural Computation 1997)</a><small>MIT Press · Paper</small></li><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 10: Sequence Modeling: Recurrent and Recursive Nets (the textbook treatment of BPTT, vanishing gradients, and gating)</a><small>Goodfellow, Bengio &amp; Courville (free online draft) · Textbook consensus</small></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need (the original Transformer paper, 2017)</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/cnn-convolution-and-pooling/"><span>← Previous lesson</span><b>CNN: convolution and pooling</b></a>
-<a class="next" href="/en/course/birth-of-attention/"><span>Next lesson →</span><b>The birth of attention</b></a>
+<a href="../cnn-convolution-and-pooling/"><span>← Previous</span><b>CNN: convolution and pooling</b></a>
+<a class="next" href="../birth-of-attention/"><span>Next →</span><b>The birth of attention</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -267,12 +305,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -337,13 +374,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

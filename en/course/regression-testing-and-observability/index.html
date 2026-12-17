@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Regression testing and observability: did the change make…</title>
-<meta content="The eval set is built — how do you use it? This lesson covers two things: regression testing — run a fixed question set on every change to see if there…" name="description"/>
+<title>Regression testing and observability | AI Course</title>
+<meta content="The eval set is built — how do you use it? This lesson covers two things: regression testing — run a fixed question set on every change to see if there are…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/regression-testing-and-observability/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Regression testing and observability: did the change make…" property="og:title"/>
-<meta content="The eval set is built — how do you use it? This lesson covers two things: regression testing — run a fixed question set on every change to see if there…" property="og:description"/>
+<meta content="Regression testing and observability | AI Course" property="og:title"/>
+<meta content="The eval set is built — how do you use it? This lesson covers two things: regression testing — run a fixed question set on every change to see if there are…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/regression-testing-and-observability/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Regression testing and observability: did the change make…" name="twitter:title"/><meta content="The eval set is built — how do you use it? This lesson covers two things: regression testing — run a fixed question set on every change to see if there…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Regression testing and observability | AI Course" name="twitter:title"/><meta content="The eval set is built — how do you use it? This lesson covers two things: regression testing — run a fixed question set on every change to see if there are…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Regression testing and observability | AI Course","description":"The eval set is built — how do you use it? This lesson covers two things: regression testing — run a fixed question set on every change to see if there are…","url":"https://learn.specul.com/en/course/regression-testing-and-observability/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/regression-testing-and-observability/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-19 · L4 · The LLM stack</div>
 <h1>Regression testing and observability: did the change make it better</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: regression testing and call records</h2></header>
 <div class="ch-body"><p>Now let's see hands-on how to read regression testing and call records. Two parts: the first simulates regression testing of three versions (baseline, rerun, change) to watch pass-rate changes; the second simulates observability records of 50 calls to watch success rate, latency, and failure examples. The simulation approach of this demo must be understood clearly: 20 questions is a teaching scale; real regression question sets usually have hundreds; the pass rate is simulated — real scenarios require actually running the model. But the process of "fixed question set, comparison with last time, watch the change" is exactly the same as real regression testing. In the demo, versions 1 and 2 are run with the same seed so that a same-config rerun gives consistent results — this is exactly the reproducibility requirement of regression testing: the same input gives the same output, only then can comparison be discussed.</p><p>Run the code and look at the results: regression part — version 1 baseline 85%, rerun consistent 85% (reproducible), version 2 after change 75% (regression -2 questions, should be blocked). Observability part — 50 calls success rate 94%, average latency 1.01 seconds, slow calls 10, failure examples traceable to specific id and latency. The action for this segment: run the code once, then change the accuracy and latency and watch how the numbers change. When running the code, note: the 50 calls in the observability part are simulated; in real systems the call volume may be thousands or tens of thousands — but the reading method is the same: success rate, latency distribution, and failure examples — only after reading all three can you draw a conclusion.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/regression-testing-and-observability/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/regression-testing-and-observability/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>Two sets of data: regression pass-rate changes + success rate and latency distribution of 50 calls</p><code>Regression watches pass-rate changes; observability watches success rate, latency, and failure examples</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× If regression testing detects a regression, the change must have a problem and must be rolled back.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. A regression may be random fluctuation (confirm with multiple runs), scoring rule drift (re-baseline), or a reasonable trade-off of 'local regression for global improvement'. Detecting a regression requires analysis, not mindless rollback.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the role of regression testing: run a fixed question set on every change so regressions are found immediately.</li><li>Explain the role of observability: record the call chain, token consumption, and latency so problems can be traced.</li><li>Read regression results and call records: pass-rate changes, failure examples, slow-call distribution.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Regression testing: run a fixed question set on every change; block if the pass rate drops —countering changes that make good things bad.</li><li>Observability: record the call chain, input/output, tokens, and latency so online problems can be traced — a must-have for turning a Demo into production.</li><li>Four pitfalls: outdated question set, scoring drift, randomness false alarms, test-only-no-fix — detect regressions and follow up, not mindless rollback.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li><li><a href="https://learn.specul.com/en/term/%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%9C%A8%E7%BA%BF%E8%AF%84%E6%B5%8B/">Term: Offline vs Online Evaluation</a></li><li><a href="https://learn.specul.com/en/term/%E8%AF%84%E6%B5%8B%E9%9B%86%E8%AE%BE%E8%AE%A1/">Term: Eval Set Design</a></li><li><a href="https://learn.specul.com/en/term/%E6%97%A5%E5%BF%97%E9%87%8C%E7%95%99%E4%B8%8B%E4%BA%86%E4%BB%80%E4%B9%88/">Term: What the logs leave behind</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry observability introduction</a><small>OpenTelemetry · Official docs</small></li><li><a href="https://opentelemetry.io/docs/" rel="noopener">OpenTelemetry documentation (observability standard)</a><small>OpenTelemetry · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/build-your-own-eval-set/"><span>← Previous lesson</span><b>Build your own eval set: representative questions and scoring rules</b></a>
-<a class="next" href="/en/course/l4-selftest-deployment-chain/"><span>Next lesson →</span><b>End-of-section self-test: the full deployment chain</b></a>
+<a href="../build-your-own-eval-set/"><span>← Previous</span><b>Build your own eval set: representative questions and scoring rules</b></a>
+<a class="next" href="../l4-selftest-deployment-chain/"><span>Next →</span><b>End-of-section self-test: the full deployment chain</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

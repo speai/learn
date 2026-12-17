@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Reproducing a result: from paper to code to matching…</title>
-<meta content="Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. From reading the paper (copying formulas)…" name="description"/>
+<title>Reproducing a result | AI Course</title>
+<meta content="Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/reproducing-a-result/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Reproducing a result: from paper to code to matching…" property="og:title"/>
-<meta content="Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. From reading the paper (copying formulas)…" property="og:description"/>
+<meta content="Reproducing a result | AI Course" property="og:title"/>
+<meta content="Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/reproducing-a-result/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Reproducing a result: from paper to code to matching…" name="twitter:title"/><meta content="Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result. From reading the paper (copying formulas)…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Reproducing a result | AI Course" name="twitter:title"/><meta content="Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Reproducing a result | AI Course","description":"Having learned 15 lessons of architecture and recipes, this lesson strings them together: reproducing a result.","url":"https://learn.specul.com/en/course/reproducing-a-result/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/reproducing-a-result/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L5 · Model design and research</div>
 <section class="course-hero">
 <div class="kicker">L5-16 · L5 · Model design and research</div>
 <h1>Reproducing a result: from paper to code to matching numbers</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: fitting the scaling law</h2></header>
 <div class="ch-body"><p>Now let us reproduce the scaling law hands-on. We follow the paper convention: loss = (Nc/N)^alpha, Nc=1e9, alpha=0.1. Step one, create data (20 parameter points + noise); step two, log-log fit (linear fit to back out alpha and Nc); step three, extrapolate to verify (test with the N=5e9 point the paper did not give). See how far the fitted parameters are from the paper values and how large the extrapolation error is. On the demo: the linearization idea of log-log fitting — taking the logarithm of the power law loss = (Nc/N)^alpha gives log(loss) = constant - alpha·log(N), turning nonlinear fitting into linear fitting (polyfit in one step). This is one of the most commonly used techniques in reproduction. This echoes the L2-10 matrix multiplication: the linear fitting of polyfit is essentially least squares — minimizing the sum of squared distances between the fit line and the scatter points. Many fits in reproduction are least squares; the L2 math is the foundation of reproduction.</p><p>Run the code and look at the results: fitted alpha = 0.1012 (paper value 0.1, off by 0.0012), fitted Nc = 9.82e8 (paper value 1e9, off by 1.8%) — the numbers match. Extrapolation verification: N=5e9 true value 0.8513, prediction 0.8481, error 0.38% — the fit is credible. The action for this segment: run the code once, then add noise to see how the fitted parameters drift. Cross-reference with the L2-17 information theory: whether loss uses nat or bit depends on the logarithm base — the paper loss convention must be copied clearly (nat or bit), otherwise the fitted alpha will differ by a coefficient. Unit convention is a hidden pitfall of reproduction. This pairs with the L3-17 scaling laws: the L3 power-law fit uses the log-log slope, and this lesson reproduction is also a log-log fit — the same method; L3 is the principle lesson, this is the reproduction lesson. The principle lesson gives intuition, the reproduction lesson gives operations.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/reproducing-a-result/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/reproducing-a-result/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A log-log fit chart: horizontal axis N, vertical axis loss, scatter plus fit line; extrapolation point verification error 0.38%</p><code>Fitted alpha 0.1012 vs paper 0.1, extrapolation error 0.38% — the numbers match</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Reproducing successfully once is enough — no need to write notes.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>No. Three months later you will forget how you reproduced it yourself — reproduction notes (steps, numbers, pitfalls) must be written down. Engineered reproduction relies on fixed seeds, recorded environment, and saved intermediate values.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Walk through the three steps of reproduction: read the paper and copy formulas → create data and fit → extrapolate to verify matching numbers.</li><li>Explain the pitfalls of reproduction: paper parameters are fitted values, parameters strongly couple, random seeds must be fixed, and extrapolation must first check the fitting range.</li><li>String L5 knowledge into a line: architecture (config) + data (recipe) + training (hyperparameters) + evaluation (logs) all used together for reproduction.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Three reproduction steps: read the paper and copy formulas, create data and fit, extrapolate to verify — only matching counts as truly understanding.</li><li>Four pitfalls: parameters are fitted values, parameters strongly couple, seeds must be fixed, check the fitting range before extrapolating.</li><li>Engineering: fix seeds, record the environment, save intermediate values, write reproduction notes — make numbers traceable.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">Term: Loss function</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li><li><a href="https://learn.specul.com/en/term/%E5%AD%A6%E4%B9%A0%E7%8E%87/">Term: Learning Rate</a></li><li><a href="https://learn.specul.com/en/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/">Term: Observability</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2001.08361" rel="noopener">Scaling Laws for Neural Language Models</a><small>arXiv:2001.08361 · Paper</small></li><li><a href="https://numpy.org/doc/stable/reference/random/generator.html" rel="noopener">NumPy random seed documentation</a><small>NumPy · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/alignment-recipe/"><span>← Previous lesson</span><b>Alignment recipe: the proportion of SFT and RL, and forgetting</b></a>
-<a class="next" href="/en/course/paper-reading-method/"><span>Next lesson →</span><b>Paper reading method: structural reading and evidence checking</b></a>
+<a href="../alignment-recipe/"><span>← Previous</span><b>Alignment recipe: the proportion of SFT and RL, and forgetting</b></a>
+<a class="next" href="../paper-reading-method/"><span>Next →</span><b>Paper reading method: structural reading and evidence checking</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

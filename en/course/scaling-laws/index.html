@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Scaling laws: the power laws of parameters, data, and…</title>
-<meta content="L3-17 · L3 · ML and deep learning principles Why do some teams report results before training even starts? Because loss falls along a power-law curve in para…" name="description"/>
+<title>Scaling laws | AI Course</title>
+<meta content="Why do some teams report results before training even starts? Because loss falls along a power-law curve in parameters, data…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/scaling-laws/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Scaling laws: the power laws of parameters, data, and…" property="og:title"/>
-<meta content="L3-17 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="Scaling laws | AI Course" property="og:title"/>
+<meta content="Why do some teams report results before training even starts? Because loss falls along a power-law curve in parameters, data…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/scaling-laws/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,15 +138,15 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Scaling laws: the power laws of parameters, data, and…" name="twitter:title"/><meta content="L3-17 · L3 · ML and deep learning principles" name="twitter:description"/><link href="https://learn.specul.com/course/scaling-laws/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/scaling-laws/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/scaling-laws/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Scaling laws: the power laws of parameters, data, and…","description":"L3-17 · L3 · ML and deep learning principles Why do some teams report results before training even starts? Because loss falls along a power-law curve in para…","url":"https://learn.specul.com/en/course/scaling-laws/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
-</head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Scaling laws | AI Course" name="twitter:title"/><meta content="Why do some teams report results before training even starts? Because loss falls along a power-law curve in parameters, data…" name="twitter:description"/><link href="https://learn.specul.com/course/scaling-laws/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/scaling-laws/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/scaling-laws/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Scaling laws | AI Course","description":"Why do some teams report results before training even starts? Because loss falls along a power-law curve in parameters, data…","url":"https://learn.specul.com/en/course/scaling-laws/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -168,7 +169,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/scaling-laws/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -204,9 +205,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-17 · L3 · ML and deep learning principles</div>
 <h1>Scaling laws: the power laws of parameters, data, and compute</h1>
@@ -232,7 +232,35 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">✏</span> Hands-on: fitting a scaling curve</h2></header>
 <div class="ch-body"><p>Now do a 'read the chart, make a prediction' exercise yourself. The code below uses a synthetic curve: suppose a scaling law with exponent 0.1 exists — the exponent is a demo assumption, not a measured value — and take five points between one hundred thousand and one billion parameters. The script does three things: fit a straight line in log space; read off from the slope how much loss drops per tenfold scale-up; then extrapolate one more step to ten billion parameters and check whether the prediction holds. Note the fit uses base-ten logs, so the slope equals the minus exponent directly. Run it once, then read the output. The script depends only on numpy and finishes in seconds on an ordinary laptop CPU; the output is four lines, each matching one conclusion in the text, so reading along after the run is the easiest path.</p><p>Read the output line by line. First line: the fitted slope is minus 0.1, matching the assumed exponent — power-law data is a straight line on log paper, and the slope is the exponent. Second line: tenfold parameters drop the loss by 0.23 nats, matching the previous act's conversion. The last two lines are the extrapolation: the predicted loss at ten billion parameters is 0.794, exactly equal to the true value — naturally, since the data came from that very curve. In reality data is noisy and architectures change generations, so extrapolation drifts; but extrapolating one or two steps linearly within the measured range remains a standard budget-planning move. Action: change the sampling grid — say, one million to one hundred million only — and see whether the slope stays stable. If you like tinkering, add a little random noise to the five points and refit, then watch where the slope drifts — noisy data is what reality looks like, and this is the most direct way to understand why extrapolation drifts.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/scaling-laws/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><span class="code-verified">Verified locally</span></div><pre><code>import numpy as np
+
+# A toy "scaling law": loss = (Nc / N) ** alpha
+# N is the number of parameters, alpha is the power-law exponent (made-up values for demo)
+alpha = 0.1
+Nc = 1e9
+
+def toy_loss(n_params):
+    return (Nc / n_params) ** alpha
+
+# Sample points on a grid of parameter counts (1e5 .. 1e9)
+Ns = 10.0 ** np.arange(5, 10)
+losses = np.array([toy_loss(n) for n in Ns])
+
+# In log10-log10 space, a power law becomes a straight line: fit it
+slope, intercept = np.polyfit(np.log10(Ns), np.log10(losses), 1)
+print('fitted slope:', round(slope, 3))
+
+# Prediction: if parameters grow 10x, how much does loss drop (in nats)?
+drop_10x = -slope * np.log(10.0)
+print('loss drop per 10x params (nats):', round(drop_10x, 3))
+
+# Extrapolate one step beyond the fitted range: N = 1e10
+pred_log10 = slope * np.log10(1e10) + intercept
+print('predicted loss at 1e10 params (nats):', round(10 ** pred_log10, 3))
+print('true toy loss at 1e10 params (nats):', round(toy_loss(1e10), 3))</code></pre><div class="code-expected"><b>Expected output</b><code>fitted slope: -0.1
+loss drop per 10x params (nats): 0.23
+predicted loss at 1e10 params (nats): 0.794
+true toy loss at 1e10 params (nats): 0.794</code></div></div>
 <div class="ch-visual"><b>Visual cue</b><p>A script-running view: five scattered points land one by one on a straight line; at the line's end an extrapolated point lights up, annotated with predicted equal to true.</p><code>Slope = exponent; extrapolate one step: prediction matches truth</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -260,12 +288,12 @@
 <div class="mis-no"><b>× Kaplan and Chinchilla contradict each other, so scaling research is unreliable.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Both generations agree that loss is a power law; they disagree only on the parameter-versus-data split under a fixed budget, and Chinchilla corrected the allocation with larger-scale measurements. Empirical regularities being revised by later data is exactly how they earn reliability.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain why a power law appears as a straight line on log-log axes, and read off from the slope how much loss drops per tenfold scale-up.</li><li>Use a fitting script to extrapolate the loss at an untrained scale from a set of scale-loss points, and state the limits of extrapolation.</li><li>Compare the two generations of conclusions on splitting the budget between parameters and data: Kaplan 2020 versus Chinchilla 2022.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>A power law is a straight line on log-log axes; the absolute value of the slope is the exponent, which sets how much loss drops per tenfold scale-up.</li><li>Fitting a scaling curve lets you extrapolate loss at untrained scales, but extrapolation is reliable only near the measured range — architecture and data changes bend the curve.</li><li>Kaplan 2020 and Chinchilla 2022 both confirm the power law and disagree on the parameter-versus-data split; the latter argues for scaling both equally, and became the default reference for training recipes.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B/">Term: Scaling laws</a></li><li><a href="https://learn.specul.com/en/course/autoregressive-generation/">L3-16 Autoregressive generation</a></li><li><a href="https://learn.specul.com/en/term/%E5%9B%B0%E6%83%91%E5%BA%A6/">Term: Perplexity</a></li><li><a href="https://learn.specul.com/en/course/compute-ledgers/">Related lesson</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2001.08361" rel="noopener">Scaling Laws for Neural Language Models (Kaplan et al., 2020)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/2203.15556" rel="noopener">Training Compute-Optimal Large Language Models (Hoffmann et al., 2022, Chinchilla)</a><small>arXiv · Paper</small></li><li><a href="https://learn.specul.com/en/term/%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B/" rel="noopener">Site term: Scaling laws</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/autoregressive-generation/"><span>← Previous lesson</span><b>Autoregressive generation</b></a>
-<a class="next" href="/en/course/compute-ledgers/"><span>Next lesson →</span><b>The three ledgers of compute: FLOPs, memory, and bandwidth</b></a>
+<a href="../autoregressive-generation/"><span>← Previous</span><b>Autoregressive generation</b></a>
+<a class="next" href="../compute-ledgers/"><span>Next →</span><b>The three ledgers of compute: FLOPs, memory, and bandwidth</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -277,12 +305,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -347,13 +374,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

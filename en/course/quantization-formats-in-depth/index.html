@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8 |…</title>
-<meta content="D3 · Track D · Running models on hardware" name="description"/>
+<title>Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8 | AI Course</title>
+<meta content="The craft of compressing size. This lesson covers quantization formats in depth: a format map (GGUF bound to llama.cpp/Ollama…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/quantization-formats-in-depth/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8 |…" property="og:title"/>
-<meta content="D3 · Track D · Running models on hardware" property="og:description"/>
+<meta content="Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8 | AI Course" property="og:title"/>
+<meta content="The craft of compressing size. This lesson covers quantization formats in depth: a format map (GGUF bound to llama.cpp/Ollama…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/quantization-formats-in-depth/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8 |…" name="twitter:title"/><meta content="D3 · Track D · Running models on hardware" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8 | AI Course" name="twitter:title"/><meta content="The craft of compressing size. This lesson covers quantization formats in depth: a format map (GGUF bound to llama.cpp/Ollama…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8 | AI Course","description":"The craft of compressing size. This lesson covers quantization formats in depth: a format map (GGUF bound to llama.cpp/Ollama…","url":"https://learn.specul.com/en/course/quantization-formats-in-depth/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/quantization-formats-in-depth/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track D · Running models on hardware</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track D · Running models on hardware</div>
 <section class="course-hero">
 <div class="kicker">D3 · Track D · Running models on hardware</div>
 <h1>Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: format map and tier accounts</h2></header>
 <div class="ch-body"><p>Now let us see the format map and tier accounts hands-on. We simulate: ① four families of the format map (ecosystems and characteristics of GGUF/AWQ/GPTQ/FP8); ② bpw tier accounts (a 7B model at 16 bpw 14GB, 8 bpw 7GB, 4 bpw 3.5GB — halving twice); ③ a format-selection decision tree (local GGUF, serving AWQ/GPTQ, new cards FP8, uncertain start with GGUF); ④ three tiers of quality expectations (16 baseline/8 very small loss/4 visible loss). On the format-map module of the demo: ecosystem activity determines tool availability — the GGUF ecosystem has the most tools (conversion/merging/fine-tuning complete), FP8 tools are maturing. Choosing an ecosystem also means choosing a toolchain. On the decision-tree module of the demo: decision-tree branches must be mutually exclusive and exhaustive — the four scenarios (local/serving/new cards/uncertain) cover all cases with a unique branch each. Decision-tree exhaustiveness prevents unconsidered cases. On the format-map module of the demo: format-engine version compatibility — GGUF format has versions (v1/v2); old engines may not recognize new-version files. Check the format versions supported by the engine before downloading.</p><p>Run the code and look at the results: four format-map families, three tiers of accounts (14/7/3.5 GB), four decision-tree scenarios, three tiers of quality expectations. The action for this segment: run the code once, then see which format corresponds to your engine. On the tier-account module of the demo: tier accounts are weight accounts — actual files also add metadata and vocabularies (GGUF includes tokenizer); actual size is slightly larger than pure weight accounts. Leave 5-10% headroom in estimates. In estimates: a 7B Q4_K weight account is 3.5GB, the actual file about 3.8-4.0GB (plus metadata and vocabularies) — check the file list before downloading, do not only look at the theoretical account.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/quantization-formats-in-depth/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/quantization-formats-in-depth/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A demo diagram: four format families, tier accounts 14/7/3.5 GB, decision tree, three quality tiers</p><code>Hands-on demo: format map plus bpw tier accounts — size halving twice</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Quality after quantization is surely similar — no need to test.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. 4 bpw drops points on complex tasks (math/code), unaffected on simple ones (chat) — before and after quantization, run a comparison with your self-built set (the C5 evaluation lesson method); only release when drops are acceptable.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know the format map: GGUF bound to llama.cpp/Ollama (local standard), AWQ/GPTQ bound to vLLM (serving classic), FP8 bound to new cards (native low-loss) — formats bind ecosystems.</li><li>Calculate tier accounts: bpw is the average bits per weight — 16 to 8 to 4 halves size twice (a 7B model 14 to 7 to 3.5 GB).</li><li>Choose formats: by scenario — local GGUF, serving AWQ/GPTQ, new cards FP8; quality expectation 4 bpw is the baseline, test complex tasks first.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Format map: GGUF bound to llama.cpp/Ollama (local standard, complete tiers), AWQ/GPTQ bound to vLLM (serving classic, excellent quality), FP8 bound to new cards (native low-loss) — formats bind ecosystems.</li><li>bpw tier accounts: average bits per weight; 16 to 8 to 4 halves size twice (a 7B model 14 to 7 to 3.5 GB); GGUF tiers are finer (Q2_K to Q8_0).</li><li>Decisions and expectations: engine first, then format (local GGUF/serving AWQ-GPTQ/new cards FP8); 4 bpw is the quality baseline; verify with self-built sets after quantization.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/GGUF/">Term: GGUF</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96%E6%96%B9%E6%B3%95/">Term: Quantization methods</a></li><li><a href="https://learn.specul.com/en/term/bpw/">Term: bpw</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96%E6%84%9F%E7%9F%A5%E8%AE%AD%E7%BB%83/">Term: Quantization-aware training</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://github.com/ggml-org/ggml/blob/master/docs/gguf.md" rel="noopener">GGUF format specification</a><small>ggml-org · Official docs</small></li><li><a href="https://arxiv.org/abs/2306.00978" rel="noopener">AWQ: Activation-aware Weight Quantization</a><small>arXiv:2306.00978 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/selection-how-much-vram/"><span>← Previous lesson</span><b>Selection: how much memory runs how large a model</b></a>
-<a class="next" href="/en/course/inference-engines-in-practice/"><span>Next lesson →</span><b>Inference engines in practice: llama.cpp, vLLM, and Ollama</b></a>
+<a href="../selection-how-much-vram/"><span>← Previous</span><b>Selection: how much memory runs how large a model</b></a>
+<a class="next" href="../inference-engines-in-practice/"><span>Next →</span><b>Inference engines in practice: llama.cpp, vLLM, and Ollama</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

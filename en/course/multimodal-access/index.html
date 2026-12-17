@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Multimodal access: how the visual encoder connects to the…</title>
-<meta content="The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved? This lesson covers how the visual…" name="description"/>
+<title>Multimodal access | AI Course</title>
+<meta content="The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved?" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/multimodal-access/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Multimodal access: how the visual encoder connects to the…" property="og:title"/>
-<meta content="The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved? This lesson covers how the visual…" property="og:description"/>
+<meta content="Multimodal access | AI Course" property="og:title"/>
+<meta content="The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved?" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/multimodal-access/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Multimodal access: how the visual encoder connects to the…" name="twitter:title"/><meta content="The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved? This lesson covers how the visual…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Multimodal access | AI Course" name="twitter:title"/><meta content="The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved?" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Multimodal access | AI Course","description":"The model can not only read words but also see images, hear sound, and generate images — how is multimodal achieved?","url":"https://learn.specul.com/en/course/multimodal-access/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/multimodal-access/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L5 · Model design and research</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L5 · Model design and research</div>
 <section class="course-hero">
 <div class="kicker">L5-07 · L5 · Model design and research</div>
 <h1>Multimodal access: how the visual encoder connects to the language model</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: image patching and access</h2></header>
 <div class="ch-body"><p>Now let's see image patching and access hands-on. We simulate an 8×8 image: cut into 4 large 4×4 blocks, average each block to get 4 visual tokens; then project the visual tokens to 16 dimensions (aligned with the language model hidden); finally concatenate with 3 text tokens into a sequence of 7 tokens. The approach of this demo must be understood clearly: 8×8 image, 4 large blocks, and 16-dimensional hidden are teaching scale; real models have images of hundreds or thousands of pixels, thousands of blocks, and hidden in thousands of dimensions. But the process of patching → token → projection → concatenation is consistent — the toy version is enough to understand the principle. The demo also has a teaching point: after visual tokens and text tokens are concatenated into a sequence, the language model processes them with the same attention — blocks can see each other, and blocks and text can see each other. This is the mechanism of describing images: attention connects across modalities.</p><p>Run the code and look at the results: 8×8 image → 4 visual tokens (each token from the average of a 4×4 block) → projected to 16 dimensions → concatenated with 3 text tokens into a 7-token sequence. Real multimodal: the higher the image resolution (such as 1024×1024), the more patches (16×16 blocks → 4096 visual tokens), the more context occupied. The action for this segment: run the code once, then change the image size or block size and watch how the token count changes. When running the code, note: the projection in the demo is a toy (scalar × vector); the real projection is matrix multiplication (a projection matrix of visual dimension × hidden). But the purpose of aligning dimensions is the same — letting visual tokens and text tokens be in the same space. In the sequence assembly of the demo: the positional encoding of visual tokens and text tokens must be distinguished (visual blocks have their own positions, text has its own positions), otherwise the model cannot tell which token is where in the image and which is where in the text.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/multimodal-access/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/multimodal-access/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A flowchart: 8×8 image → 4 large blocks → 4 visual tokens → projected to 16 dimensions → concatenated with text tokens</p><code>Multimodal sequence = text tokens + visual tokens, entering the language model together</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× The higher the image resolution, the more accurate the multimodal model must be.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Not necessarily. High resolution means good details but many tokens and expensive context; low resolution saves tokens but loses details. Balance must be struck between tokens and quality — dynamic resolution is the mainstream approach.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the core of multimodal access: the visual encoder turns images into tokens and connects them to the language model embedding space.</li><li>Compute the multimodal token ledger: more image patches mean more visual tokens, occupying more context.</li><li>Explain the trade-off of multimodal: resolution vs token count vs quality.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Multimodal access: the visual encoder turns images into tokens, projects them into the embedding space, and enters the language model together with text tokens.</li><li>Token ledger: number of visual tokens = number of image blocks; high-resolution images eat thousands of tokens, and the context budget must be computed together with images.</li><li>Trade-off: resolution vs token count vs quality, dynamic resolution balances; multimodal does not guarantee seeing accurately — key information requires manual verification.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E6%A8%A1%E6%80%81/">Term: Multimodal</a></li><li><a href="https://learn.specul.com/en/term/%E5%B5%8C%E5%85%A5%E5%B1%82/">Term: Embedding Layer</a></li><li><a href="https://learn.specul.com/en/term/%E5%90%91%E9%87%8F%20-%20%E5%B5%8C%E5%85%A5/">Term: Embedding / Vector</a></li><li><a href="https://learn.specul.com/en/term/%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B/">Term: Multi-Head Attention</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2010.11929" rel="noopener">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a><small>arXiv:2010.11929 · Paper</small></li><li><a href="https://arxiv.org/abs/2304.08485" rel="noopener">Visual Instruction Tuning</a><small>arXiv:2304.08485 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/vocabulary-and-embedding-design/"><span>← Previous lesson</span><b>Vocabulary and embedding design: multilingual vocabularies and embedding sharing</b></a>
-<a class="next" href="/en/course/beyond-transformer/"><span>Next lesson →</span><b>Beyond Transformer: state space models and hybrid architectures</b></a>
+<a href="../vocabulary-and-embedding-design/"><span>← Previous</span><b>Vocabulary and embedding design: multilingual vocabularies and embedding sharing</b></a>
+<a class="next" href="../beyond-transformer/"><span>Next →</span><b>Beyond Transformer: state space models and hybrid architectures</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

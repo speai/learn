@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Pretraining engineering: distributed training, mixed…</title>
+<title>Pretraining engineering | AI Course</title>
 <meta content="Training a real model is nothing like running a script on one machine: it takes a whole rack of cards, half-precision compute that saves memory and time…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/pretraining-engineering/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Pretraining engineering: distributed training, mixed…" property="og:title"/>
+<meta content="Pretraining engineering | AI Course" property="og:title"/>
 <meta content="Training a real model is nothing like running a script on one machine: it takes a whole rack of cards, half-precision compute that saves memory and time…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/pretraining-engineering/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Pretraining engineering: distributed training, mixed…" name="twitter:title"/><meta content="Training a real model is nothing like running a script on one machine: it takes a whole rack of cards, half-precision compute that saves memory and time…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Pretraining engineering | AI Course" name="twitter:title"/><meta content="Training a real model is nothing like running a script on one machine: it takes a whole rack of cards, half-precision compute that saves memory and time…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pretraining engineering | AI Course","description":"Training a real model is nothing like running a script on one machine: it takes a whole rack of cards, half-precision compute that saves memory and time…","url":"https://learn.specul.com/en/course/pretraining-engineering/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/pretraining-engineering/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-03 · L4 · The LLM stack</div>
 <h1>Pretraining engineering: distributed training, mixed precision, and checkpoint resume</h1>
@@ -226,13 +226,19 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">♻</span> Data parallelism: split the data, average the gradients</h2></header>
 <div class="ch-body"><p>The principle of data parallelism fits in one sentence: split the data, let each card compute gradients on its slice, average the gradients, and all cards update in the same direction. Why does averaging equal the full-batch gradient? Because a gradient is a mean, and when the two halves hold equal numbers of samples, the mean of the means is the mean of the whole. The script verifies this with eight samples: the full-batch gradient and the average of the two cards' gradients differ only around the fifteenth decimal place — essentially identical. Note the precondition: the two cards must hold equal amounts of data. If the slices are unequal, a simple average is biased and you must weight by sample count — an easily overlooked detail in real engineering, This equivalence is worth verifying by hand: only by producing the numbers yourself and seeing them match can you claim to understand it; reading the formula alone leaves you with 'feels like I get it'. And this is the experiment this script leaves for you.</p><p>But data parallelism is not free. After every step, all cards must synchronize their gradients once — that is communication. For a seven-billion-parameter model, gradients in half precision take about 14 GB, and those 14 GB must move between cards at every step. The more cards, the heavier the synchronization and the larger the share of time spent waiting, so adding cards does not mean linear speedup. Engineering answers include gradient accumulation — compute several steps first, synchronize once at the end, amortizing the communication cost — plus various compression tricks. The script ends by working out this ledger for you: 7 billion parameters, about 14 GB per synchronized step. Your action here: run the script, change the eight samples to seven, and see what happens to the equivalence when the two slices are unequal.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/pretraining-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/pretraining-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Two cards each compute gradients from half the samples; a pipe in the middle merges the two gradients and averages them</p><code>Mean of means = overall mean (equal slice sizes); per-step sync ≈ params × 2 bytes</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚠</span> Mixed precision: the two pitfalls of fp16</h2></header>
+<div class="ch-body"><p>The reason to use half precision is direct: fp16 takes half the space of fp32 and reads and writes faster. But fp16 has both a small range and coarse precision, and two real pitfalls appear immediately. The first is overflow: fp16's maximum is about 65504, and 300 squared is 90000 — instantly infinite in fp16. The script squares 300 in both precisions: one result is 90000, the other is inf. The second is vanishing small steps: near 1.0, fp16's precision gap is about 0.001; add 0.0003 a thousand times and fp16 stays glued at 1.0, while fp32 reaches 1.3. Parameter updates are exactly these small steps — when they vanish, training spins in place. Both pitfalls are easy to miss in a real run: inf quietly turns the loss into NaN, and vanishing steps just flatten the loss curve — you only see them when you compute them by hand as the script does.</p><p>The remedy is a two-part trick. First, master weights: keep a full-precision copy dedicated to accumulation, and use half precision only for forward and backward computation, so small steps are recorded in the high-precision copy and never vanish. Second, loss scaling: multiply the loss by a large factor before backpropagation so tiny gradients are 'lifted' into the range fp16 can represent, then divide by the same factor after synchronization. These two tricks are the core of the 2017 mixed-precision training paper and are now standard in mainstream frameworks — you will not write them by hand, but when things break you need to know where. Your action here: run the script, change 0.0003 to 0.002, and see whether fp16 can keep up this time.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/pretraining-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>On the left a measuring cup overflows (inf); on the right small tick marks on a ruler are rounded flat, beside a high-precision 'master weight' copy</p><code>Pit 1: overflow (300² = 90000 &gt; 65504); pit 2: small steps rounded away; cure: master weights + loss scaling</code></div>
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⏳</span> Checkpoint resume: why weights alone are not enough</h2></header>
 <div class="ch-body"><p>Pretraining runs for weeks or months, and power cuts, bad cards, and misoperations happen every day, so picking up where you left off is a necessity, not a luxury. The practice is to write the training state to disk periodically — a checkpoint. But what should a checkpoint store? The script answers: not just the weights, but also momentum, the step count, and the loss. It trains to step 40 and saves, then simulates a crash. Resuming with the full state and running to step 100 reproduces the uninterrupted result exactly, matching to twelve decimal places. But restore only the weights and drop the momentum, and the two trajectories' w values differ by 0.007 — the model 'changes its temperament'. The gap looks small, but the direction has already shifted; over weeks it becomes two different models. So the checkpoint contents are essentially the complete list of 'everything that affects the next step'; miss one item and the resumed run is no longer the original one.</p><p>Why does momentum matter? Momentum accumulates the gradient direction of recent steps, like a flywheel keeping the parameters' inertia. Drop the flywheel state and you are pushing the car from a standstill again: the first steps after resuming are noticeably weaker, and the trajectory changes. Beyond momentum, a complete checkpoint usually also stores the current position in the learning-rate schedule, the data-consumption progress, and sometimes the random-seed state — resuming is not just continuing to compute, it is continuing from the correct moment. This also explains an engineering detail: checkpoint intervals are not 'denser is better' — dense intervals write often and cost storage; sparse intervals risk losing more progress in the worst case; weigh them against the price of compute. Your action here: run the script, change the save interval from 20 to 10, and watch whether the resume result changes.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/pretraining-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/pretraining-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A training curve is cut at step 40 by a lightning bolt, then resumes from the archive point; a dashed trajectory veers off because momentum was lost</p><code>Full restore: identical to uninterrupted; weights only: w differs by 0.007; checkpoint = weights + momentum + step + schedule position</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -255,12 +261,12 @@
 <div class="mis-no"><b>× A checkpoint is simply saving the model weights.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Momentum, step count, and schedule position must be saved too, or the resumed trajectory changes — in this lesson's script the weights-only run's w already differs by 0.007.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain why data parallelism is equivalent to splitting data and averaging gradients.</li><li>Identify the two big mixed-precision pitfalls — overflow and vanishing small steps — and explain the master-weight idea.</li><li>Verify checkpoint resume by hand and explain why optimizer state must be saved with the weights.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Data parallelism splits data and averages gradients: with equal slice sizes it is exactly equivalent to one card on the full batch, at the price of per-step gradient synchronization.</li><li>fp16 has two pitfalls — big numbers overflow and small steps vanish — cured by the standard pair of master weights and loss scaling.</li><li>A checkpoint must store the full training state: weights, momentum, step count, and schedule position — so an interrupted run resumes exactly where it stopped.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li><li><a href="https://learn.specul.com/en/term/%E8%AE%AD%E7%BB%83%E4%B8%89%E9%98%B6%E6%AE%B5/">Term: The three training stages</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/1909.08053" rel="noopener">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (Shoeybi et al., 2019)</a><small>arXiv · Paper</small></li><li><a href="https://arxiv.org/abs/1710.03740" rel="noopener">Mixed Precision Training (Micikevicius et al., 2017: origin of master weights and loss scaling)</a><small>arXiv · Paper</small></li><li><a href="https://github.com/NVIDIA/Megatron-LM" rel="noopener">NVIDIA Megatron-LM open-source repository</a><small>NVIDIA · Official docs</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/tokenizer-design/"><span>← Previous lesson</span><b>Tokenizer design: implementing BPE by hand</b></a>
-<a class="next" href="/en/course/sft-instruction-tuning/"><span>Next lesson →</span><b>SFT: instruction fine-tuning</b></a>
+<a href="../tokenizer-design/"><span>← Previous</span><b>Tokenizer design: implementing BPE by hand</b></a>
+<a class="next" href="../sft-instruction-tuning/"><span>Next →</span><b>SFT: instruction fine-tuning</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -272,12 +278,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -342,13 +347,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

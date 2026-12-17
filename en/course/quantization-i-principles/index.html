@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Quantization I: principles — how INT8 / INT4 / FP8…</title>
-<meta content="Why does the same model need 14GB of VRAM in one case and only 4GB in another? The difference is quantization. This lesson explains the principle of…" name="description"/>
+<title>Quantization I: principles | AI Course</title>
+<meta content="Why does the same model need 14GB of VRAM in one case and only 4GB in another? The difference is quantization." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/quantization-i-principles/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Quantization I: principles — how INT8 / INT4 / FP8…" property="og:title"/>
-<meta content="Why does the same model need 14GB of VRAM in one case and only 4GB in another? The difference is quantization. This lesson explains the principle of…" property="og:description"/>
+<meta content="Quantization I: principles | AI Course" property="og:title"/>
+<meta content="Why does the same model need 14GB of VRAM in one case and only 4GB in another? The difference is quantization." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/quantization-i-principles/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,15 +138,15 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Quantization I: principles — how INT8 / INT4 / FP8…" name="twitter:title"/><meta content="Why does the same model need 14GB of VRAM in one case and only 4GB in another? The difference is quantization. This lesson explains the principle of…" name="twitter:description"/><link href="https://learn.specul.com/course/quantization-i-principles/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/quantization-i-principles/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/quantization-i-principles/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Quantization I: principles — how INT8 / INT4 / FP8…","description":"Why does the same model need 14GB of VRAM in one case and only 4GB in another? The difference is quantization. This lesson explains the principle of…","url":"https://learn.specul.com/en/course/quantization-i-principles/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
-</head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Quantization I: principles | AI Course" name="twitter:title"/><meta content="Why does the same model need 14GB of VRAM in one case and only 4GB in another? The difference is quantization." name="twitter:description"/><link href="https://learn.specul.com/course/quantization-i-principles/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/quantization-i-principles/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/quantization-i-principles/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Quantization I: principles | AI Course","description":"Why does the same model need 14GB of VRAM in one case and only 4GB in another? The difference is quantization.","url":"https://learn.specul.com/en/course/quantization-i-principles/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -168,7 +169,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/quantization-i-principles/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -204,9 +205,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L4 · The LLM stack</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L4 · The LLM stack</div>
 <section class="course-hero">
 <div class="kicker">L4-11 · L4 · The LLM stack</div>
 <h1>Quantization I: principles — how INT8 / INT4 / FP8 compress</h1>
@@ -232,7 +232,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚙</span> Hands-on: the volume-and-error trade-off</h2></header>
 <div class="ch-body"><p>Now let's look at the volume-and-error trade-off hands-on. We simulate a weight matrix, do int8 and int4 quantization respectively, and see how much volume is saved and how much error rises. int8 uses 256 integers, error is usually small; int4 has only 16 integers, error jumps noticeably. This demo uses symmetric quantization (scaling by max value), a teaching simplification — real methods are more refined, but the direction 'fewer bits, more error' is consistent. The matrix in this demo is a toy size of 512×512, while real models have hundreds of millions to billions of parameters — but the proportional relationship of quantization is unchanged: volume is proportional to bits, error is inversely proportional to bits. The code uses a fixed seed 7 to ensure consistent results every run — this is a basic requirement for quantization demos, otherwise the error numbers will not match.</p><p>Run the code and look at the results: fp16 volume 0.5MB, int8 saves 50% to 0.25MB with relative error about 1.1%; int4 saves another half to 0.12MB with relative error about 20%. int8's error is almost negligible; int4's error is already noticeable. The action for this segment: run the code once, then change the matrix size and watch how the error changes. The most critical line in the results is "int4 relative error 0.2024" — a 20% relative error means the model output will have noticeable deviation; this is the cost of int4. This error number is not meant to scare: a 20% weight offset is enough to make the model err on complex tasks, but often invisible on simple tasks.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/quantization-i-principles/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/quantization-i-principles/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A bar chart: volume of fp16/int8/int4 decreases, relative error increases</p><code>int8 error about 1%, int4 error about 20% — the cost of saving volume is quality</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -260,12 +260,12 @@
 <div class="mis-no"><b>× All int4 quantized versions have the same quality — download any.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>With the same int4, different quantization methods (calibration data, grouping) can differ in error by several times. Look at what method is used and on what task the error was measured — do not just look at the '4-bit' label.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Explain the essence of quantization: represent each weight with fewer bits, saving VRAM and speeding up, at the cost of quality.</li><li>Compute the volume ledger of quantization: fp16 → int8 saves 50%, int8 → int4 saves another 50%.</li><li>Explain the trade-off 'lower bits save more but lose more quality', and why int4 is a common floor.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>The essence of quantization is bits for volume: fp16 → int8 saves 50%, int8 → int4 saves another 50%, at the cost of precision loss.</li><li>Error accelerates as bits drop: int8 about one or two percent, int4 jumps to ten or twenty, below int4 it explodes — int4 is a common floor.</li><li>Quantization is not free: dequantization has extra computation, calibration data matters, task-dependent; choose by testing on tasks, not just looking at volume.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96/">Term: Quantization</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96%E6%96%B9%E6%B3%95/">Term: Quantization methods</a></li><li><a href="https://learn.specul.com/en/term/%E9%87%8F%E5%8C%96%E6%84%9F%E7%9F%A5%E8%AE%AD%E7%BB%83/">Term: Quantization-aware training</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2210.17323" rel="noopener">GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers</a><small>arXiv:2210.17323 · Paper</small></li><li><a href="https://arxiv.org/abs/2306.00978" rel="noopener">AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration</a><small>arXiv:2306.00978 · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/kv-cache-and-long-context/"><span>← Previous lesson</span><b>KV cache and long context: why long conversations eat memory</b></a>
-<a class="next" href="/en/course/inference-engines/"><span>Next lesson →</span><b>Inference engines: how to choose llama.cpp / vLLM / Ollama</b></a>
+<a href="../kv-cache-and-long-context/"><span>← Previous</span><b>KV cache and long context: why long conversations eat memory</b></a>
+<a class="next" href="../inference-engines/"><span>Next →</span><b>Inference engines: how to choose llama.cpp / vLLM / Ollama</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -277,12 +277,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -347,13 +346,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

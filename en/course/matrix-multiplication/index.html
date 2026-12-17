@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Linear algebra II: matrix multiplication — what's inside a…</title>
-<meta content="L2-10 · L2 · Coding and math foundations" name="description"/>
+<title>Linear algebra II: matrix multiplication | AI Course</title>
+<meta content="Model computation, in the end, is just matrix multiplication. This lesson starts from a grade sheet to understand matrices…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/matrix-multiplication/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Linear algebra II: matrix multiplication — what's inside a…" property="og:title"/>
-<meta content="L2-10 · L2 · Coding and math foundations" property="og:description"/>
+<meta content="Linear algebra II: matrix multiplication | AI Course" property="og:title"/>
+<meta content="Model computation, in the end, is just matrix multiplication. This lesson starts from a grade sheet to understand matrices…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/matrix-multiplication/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Linear algebra II: matrix multiplication — what's inside a…" name="twitter:title"/><meta content="L2-10 · L2 · Coding and math foundations" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Linear algebra II: matrix multiplication | AI Course" name="twitter:title"/><meta content="Model computation, in the end, is just matrix multiplication. This lesson starts from a grade sheet to understand matrices…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Linear algebra II: matrix multiplication | AI Course","description":"Model computation, in the end, is just matrix multiplication. This lesson starts from a grade sheet to understand matrices…","url":"https://learn.specul.com/en/course/matrix-multiplication/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/matrix-multiplication/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L2 · Coding and math foundations</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L2 · Coding and math foundations</div>
 <section class="course-hero">
 <div class="kicker">L2-10 · L2 · Coding and math foundations</div>
 <h1>Linear algebra II: matrix multiplication — what's inside a model</h1>
@@ -221,7 +221,13 @@
 <section class="chapter" id="s0">
 <header class="ch-head"><span class="ch-no">01</span><h2><span class="ch-emoji">➗</span> A matrix is just a table of numbers</h2></header>
 <div class="ch-body"><p>The relationship between a matrix and a vector is direct: line up several vectors side by side (or stack them vertically) and you get a matrix — essentially a table of numbers. The grade sheet in the code below has 3 rows and 2 columns: each row is one student, each column one subject; numpy calls it a 3×2 array, and scores.shape reads (3, 2). Fetching a value uses double indices, scores[1, 1] — row 2, column 2, because indexing starts at 0. Never swap rows and columns: shape reports 'rows × columns' first, and indexing likewise goes 'row first, then column.' The link to the last lesson is equally simple: a vector is just a special matrix with a single column (or row), and a room full of vectors stacked together is a matrix.</p><p>Remembering 'a matrix is a table' is enough for now; what matters is the next step: a matrix can not only store numbers but also process them. Matrix-vector multiplication is the most fundamental kind of processing inside a model — feed one vector in, and a transformed vector comes out; the 'transformation machine' image in the next section is built on this grade-sheet foundation. Action: run the code below, read the shape, and find student B's math score; then change any score casually and run again, confirming the double-index fetch has not slipped — swapping rows and columns is the most common beginner trap in matrices.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/matrix-multiplication/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the spaces between numbers in [1. 3.] are NumPy's default alignment formatting, not lost precision.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/matrix-multiplication/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A 3×2 grade sheet floats in the air, student faces on row headers and subject nameplates on column headers; a finger lights up cell (1,1).</p><code>Matrix = table of numbers: shape reads (rows × cols); scores[1, 1] = row 2, column 2 (indexing starts at 0)</code></div>
+</section>
+<section class="chapter" id="s1">
+<header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">✏</span> Matrix times vector: a transformation machine</h2></header>
+<div class="ch-body"><p>The rule for a matrix-times-vector product is plain: each row of the matrix takes a dot product with the vector and yields one number; however many rows the matrix has, that is how many components the result vector has. In the example below, W is 2 rows by 2 columns and x has 2 components; row one [2, 0] dots with x to give 2×1+0×3=2, row two [0, 0.5] dots to give 0×1+0.5×3=1.5, and together they form the result vector [2, 1.5]. The dot product from the last lesson goes straight to work here: matrix multiplication is essentially 'a queue of dot products computed one after another.' Remember the feel: the matrix lays out its rows, the vector gets dotted; finish one component, move to the next row, until every row is used. The shape follows too: the result's length equals the number of rows, while the number of columns must equal the vector's length — this 'inner-dimension match' is the first iron rule of matrix multiplication.</p><p>Why call it a 'transformation machine'? The numbers tell the story: the original vector [1, 3] is stretched horizontally to 2 and squeezed vertically to 1.5 — the whole vector has been stretched or squashed into a new shape by the machine W. The numbers inside W decide how: the diagonal holds 2 and 0.5, so horizontal and vertical each get their own factor; swap in a matrix with nonzero off-diagonal entries and the vector also gets 'twisted,' which is shear. However it twists or stretches, a few iron rules never change: the result's length depends only on W's row count, independent of the column count; the column count only has to line up with the vector's length. Every layer inside a model does exactly this: feed in the vector that represents the text, get out a freshly processed vector, and hand it to the next layer; one layer is not enough, so layers relay until the whole model is assembled. Action: run the code first, then change W to [[1, 1], [0, 1]] keeping x unchanged, predict the result vector out loud, then run it and check — a wrong guess is fine; finding which row you got wrong is the real gain.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/matrix-multiplication/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A machine labeled W: vector [1, 3] is fed in from the left and [2, 1.5] rolls out; on the panel two rows of gears stretch the horizontal and vertical directions by different factors.</p><code>W @ x: each row dots with x to produce one component; (2×2) @ (2,) = (2,) — a column-count mismatch raises an error</code></div>
 </section>
 <section class="chapter" id="s2">
@@ -232,7 +238,7 @@
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✍</span> Compute one layer by hand: y = Wx + b</h2></header>
 <div class="ch-body"><p>The most common 'layer' inside a model is just a matrix-vector product plus adding a bias vector: y = Wx + b. W is called the weight matrix; it decides 'how much each input contributes to each output'; b is called the bias; it decides 'where the whole result shifts up or down.' In real models an activation function usually follows this step, giving the network a bit of ability to 'turn corners,' but we leave that for a later lesson and focus here on the matrix part of the layer. Hand-compute the example below: W is [[0.5, -0.2], [0.3, 0.8]], x is [1, 2], b is [0.1, -0.4]. First component: 0.5×1 + (-0.2)×2 + 0.1 = 0.2; second component: 0.3×1 + 0.8×2 - 0.4 = 1.5. So the result is y = [0.2, 1.5]. Cover the program's output with your hand, write these two steps on paper, then run it and compare.</p><p>numpy does all of this in a single line: y = W @ x + b — first the matrix-vector product, then b is added dimension by dimension, and the shapes never budge. When the program's output matches your hand computation to the last digit, that moment is worth savoring: what lives inside a 'neural network layer' is not mysticism but multiplication, addition, and a careful check of shapes. This is also the core rhythm for reading code later: first look at the input's shape, then ask how W transforms it, and finally check whether the output shape matches your expectation. Action: change x to [0, 1], hand-compute the two components first, then run the code to verify; if they disagree, retrace the dot product step by step to find the slip — this habit will save you a lot of time when reading other people's code later.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/matrix-multiplication/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; matches hand computation: component one 0.5×1+(-0.2)×2+0.1=0.2, component two 0.3×1+0.8×2-0.4=1.5.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/matrix-multiplication/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A workstation on a production line: vector x enters, is processed by the W cutter, fine-tuned by the +b dial, and finished product y leaves; beside it a scratch sheet of hand computation matches the numbers line by line.</p><code>y = W @ x + b: W weights control 'how much each contributes,' b bias controls 'where everything shifts'; hand computation 0.2 / 1.5 = program output</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -255,12 +261,12 @@
 <div class="mis-no"><b>× The bias b is just a small number added on the side; it does not matter much.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>b sets the baseline position of the output: without it, every layer's transformation is nailed to 'passing through the origin,' and many simple shift relationships cannot be expressed at all. Within a layer it is only a few numbers, yet it is the foundation of that layer's expressive power.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Read a matrix's shape and fetch any cell with double indices.</li><li>Compute a matrix-vector product by hand and explain its 'transformation' meaning.</li><li>Run one forward pass y = Wx + b with numpy and check it against hand computation.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>A matrix is a table of numbers: shape reports rows before columns, and double indices find the row first, then the column, to fetch any cell.</li><li>Matrix times vector dots each row with the vector — one transformation; matrix times matrix multiplies rows by columns — composed transformations, with inner dimensions required to match.</li><li>The most common layer in a model is y = Wx + b; a large model stacks hundreds of such layers, and the vast majority of parameters live in the weight matrix W.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/">Term: Backpropagation</a></li><li><a href="https://learn.specul.com/en/term/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D/">Term: Gradient descent</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.matmul.html" rel="noopener">NumPy Docs: numpy.matmul</a><small>NumPy project · Official docs</small></li><li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html" rel="noopener">NumPy Docs: NumPy absolute beginner</a><small>NumPy project · Official docs</small></li><li><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al.: Attention Is All You Need</a><small>arXiv · Paper</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/vectors/"><span>← Previous lesson</span><b>Linear algebra I: vectors — how similarity gets computed</b></a>
-<a class="next" href="/en/course/derivatives-and-gradients/"><span>Next lesson →</span><b>Calculus I: derivatives and gradients — the compass for tuning parameters</b></a>
+<a href="../vectors/"><span>← Previous</span><b>Linear algebra I: vectors — how similarity gets computed</b></a>
+<a class="next" href="../derivatives-and-gradients/"><span>Next →</span><b>Calculus I: derivatives and gradients — the compass for tuning parameters</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -272,12 +278,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -342,13 +347,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Open-Source Reproduction Engineering: Read Code, Run It…</title>
-<meta content="Open-source reproduction engineering: four steps of reading code (README/entry/structure/dependencies), four checks of running…" name="description"/>
+<title>Open-Source Reproduction Engineering | AI Course</title>
+<meta content="Open-source reproduction engineering: four steps of reading code (README/entry/structure/dependencies)…" name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/oss-reproduction-engineering/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Open-Source Reproduction Engineering: Read Code, Run It…" property="og:title"/>
-<meta content="Open-source reproduction engineering: four steps of reading code (README/entry/structure/dependencies), four checks of running…" property="og:description"/>
+<meta content="Open-Source Reproduction Engineering | AI Course" property="og:title"/>
+<meta content="Open-source reproduction engineering: four steps of reading code (README/entry/structure/dependencies)…" property="og:description"/>
 <meta content="https://learn.specul.com/en/course/oss-reproduction-engineering/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Open-Source Reproduction Engineering: Read Code, Run It…" name="twitter:title"/><meta content="Open-source reproduction engineering: four steps of reading code (README/entry/structure/dependencies), four checks of running…" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Open-Source Reproduction Engineering | AI Course" name="twitter:title"/><meta content="Open-source reproduction engineering: four steps of reading code (README/entry/structure/dependencies)…" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Open-Source Reproduction Engineering | AI Course","description":"Open-source reproduction engineering: four steps of reading code (README/entry/structure/dependencies)…","url":"https://learn.specul.com/en/course/oss-reproduction-engineering/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/oss-reproduction-engineering/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / Track G · Papers and frontiers</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / Track G · Papers and frontiers</div>
 <section class="course-hero">
 <div class="kicker">G5 · Track G · Papers and frontiers</div>
 <h1>Open-Source Reproduction Engineering: Read Code, Run It, Modify It</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚒</span> Hands-On: Reading and Running</h2></header>
 <div class="ch-body"><p>Now run the reading-and-running hands-on. We simulate four things: four steps of reading (README/entry/structure/dependencies), four checks of running (dependencies/config/example/results), three rules of modifying (understand first/snapshot before/verify after), and a full reproduction-engineering simulation. The simulated data in the hands-on part is a teaching sample — real open-source projects are more complex than samples (multiple modules, configs, entries), but the structure is the same: README value, entry start, structure skeleton, dependencies environment. The four steps stay; only the project volume changes. On the hands-on part: when runs fail, read error messages — dependency errors show import failures, config errors show path failures, example errors show output anomalies. Error messages are the first clue of running; reading errors well means re-reading code.</p><p>Run the code and see the results: three stages, four reading steps, four run checks, three modify rules. The action for this part: open the open-source project you recently reproduced or want to reproduce; walk the four reading steps — README, entry, structure, dependencies; see if you can draw its skeleton. On skeleton exercise for the hands-on part: draw a data-flow diagram for the project you want to reproduce — where data enters, which processing modules it passes, where the model trains, where results exit. Verify against the directory tree after drawing — the correctly drawn skeleton is the proof of correct understanding. On the hands-on part: thirty minutes reading code, one hour running, ten minutes recording — complete the reproduction startup of a small-to-medium project within three hours. Time-boxing keeps reproduction from infinite delay.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/oss-reproduction-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/oss-reproduction-engineering/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A four-check run diagram: dependencies, config, example, results as four check boxes in a run channel, each a tick.</p><code>Four run checks: dependencies installed, config in place, example runs, results match — all pass counts as running.</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Modify open-source projects freely — it is open-source anyway.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Free modification buries mines: no snapshot means broken changes have no rollback; no verification means original functions break. Three modify rules (understand first, snapshot before, verify after) are the prerequisite of safe change. Open-source does not mean modify freely.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Know four steps of reading code: README (project positioning), entry (code start), structure (directory skeleton), dependencies (version locks) — map first, read the map before walking.</li><li>run the four checks: dependencies installed, config in place, example runs, results match — all four pass counts as running; minimum reproduction first.</li><li>Guard three modify rules: change after understanding, snapshot before change, verify after — change is the result of understanding, not the product of impulse.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Four steps of reading code: README, entry, structure, dependencies — map first, read the map before walking.</li><li>Four checks of running: dependencies installed, config in place, example runs, results match — all pass counts as running.</li><li>Three rules of modifying: change after understanding, snapshot before, verify after — change is the result of understanding.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%BC%80%E6%BA%90%E7%94%9F%E6%80%81/">Term: Open-source ecosystem</a></li><li><a href="https://learn.specul.com/en/term/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/">Term: Open-weight model</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://example.com/g5-oss" rel="noopener">Code reading and reproduction engineering</a><small>Specul · Textbook consensus</small></li><li><a href="https://example.com/terms/open-source-ecosystem" rel="noopener">Open-source ecosystem</a><small>Specul · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/experiment-records-and-repro-reports/"><span>← Previous lesson</span><b>Experiment Records and Repro Reports: The Culture of Reproducibility</b></a>
-<a class="next" href="/en/course/frontier-survey-writing/"><span>Next lesson →</span><b>Frontier Survey Writing: Reading 50 Papers into 1</b></a>
+<a href="../experiment-records-and-repro-reports/"><span>← Previous</span><b>Experiment Records and Repro Reports: The Culture of Reproducibility</b></a>
+<a class="next" href="../frontier-survey-writing/"><span>Next →</span><b>Frontier Survey Writing: Reading 50 Papers into 1</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Loss and optimization: the same problem, measured with a…</title>
-<meta content="L3-04 · L3 · ML and deep learning principles" name="description"/>
+<title>Loss and optimization | AI Course</title>
+<meta content="The loss function is the 'altitude table' of the downhill terrain — but the table itself is also chosen by people." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/loss-and-optimization/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Loss and optimization: the same problem, measured with a…" property="og:title"/>
-<meta content="L3-04 · L3 · ML and deep learning principles" property="og:description"/>
+<meta content="Loss and optimization | AI Course" property="og:title"/>
+<meta content="The loss function is the 'altitude table' of the downhill terrain — but the table itself is also chosen by people." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/loss-and-optimization/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Loss and optimization: the same problem, measured with a…" name="twitter:title"/><meta content="L3-04 · L3 · ML and deep learning principles" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Loss and optimization | AI Course" name="twitter:title"/><meta content="The loss function is the 'altitude table' of the downhill terrain — but the table itself is also chosen by people." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Loss and optimization | AI Course","description":"The loss function is the 'altitude table' of the downhill terrain — but the table itself is also chosen by people.","url":"https://learn.specul.com/en/course/loss-and-optimization/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/loss-and-optimization/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L3 · ML and deep learning principles</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L3 · ML and deep learning principles</div>
 <section class="course-hero">
 <div class="kicker">L3-04 · L3 · ML and deep learning principles</div>
 <h1>Loss and optimization: the same problem, measured with a different ruler</h1>
@@ -231,7 +231,7 @@
 <section class="chapter" id="s2">
 <header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">☕</span> Hands-on: the same data line, two descents</h2></header>
 <div class="ch-body"><p>First, how the data is built. Thirty main-line points: generated by y = 2x + 1 plus Gaussian noise with standard deviation zero point four — this is the 'truth' we want the model to learn. Then three outliers are mixed in: at x-coordinates five, eight, and twelve, with y-values forty, forty-eight, and fifty-eight respectively, all floating far above the main line, simulating entry errors or extreme samples. The two fits share the same gradient-descent loop: at every step the gradient is computed over all thirty-three points, updating the two parameters w and b; the only difference is how the gradient is computed — the gradient of squared error is proportional to the error, so the farther off, the stronger the pull; the gradient of absolute error only takes the sign of the error, so every point pulls with the same strength. Identical data; only the ruler differs.</p><p>About the code: the fit function takes three arguments — loss name, step count, and learning rate. The two rulers produce gradients of different magnitudes, so the settings are split — squared error runs three thousand steps at learning rate zero point zero one; absolute error runs twenty thousand steps at zero point zero two. This is itself a review of 'the learning rate must match the terrain' from the level above: change the ruler, the steepness of the terrain changes, and the stride must follow. The output has three parts: the two sets of fitted parameters w and b, the mean absolute error over the thirty main-line points, and the predictions of both lines at the three outlier positions. The random seed is fixed at eleven, so the output is reproducible. Action: run the code, note the numbers, and focus on the difference between the two parameter sets.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/loss-and-optimization/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Environment: Python 3.14, standard library only; random seed 11, output reproducible.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/loss-and-optimization/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>On graph paper, thirty main-line points form a diagonal while three outliers float far above; two curves are descending: one being yanked upward, the other hugging the main line.</p><code>30 main-line points + 3 outliers | Same descent loop | Only the gradient formula changes</code></div>
 </section>
 <section class="chapter" id="s3">
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× Changing the loss function means changing the whole training method.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>In this lesson's experiment the optimization loop was not changed by a single line — only two lines of the gradient formula were swapped; loss and optimization are two independent wheels.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State the role of the loss function in training and why loss and optimizer are two separate things.</li><li>Run the dual-loss experiment and report both sets of fitted parameters and main-line errors.</li><li>Explain why squared error fears outliers while absolute error resists being dragged.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>The loss function is a human-chosen ruler defining which errors are expensive; this lesson fits an outlier-riddled line with squared and absolute rulers.</li><li>Squared error amplifies large errors: three outliers lift the intercept by one and a half, and the main-line error is more than seven times the absolute line's.</li><li>The optimizer need not change — only the gradient formula is swapped; the standard ruler for language models is cross-entropy, connecting to the earlier information theory lesson.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/%E5%9B%B0%E6%83%91%E5%BA%A6/">Term: perplexity</a></li><li><a href="https://learn.specul.com/en/term/%E6%89%B9%E5%A4%A7%E5%B0%8F%E4%B8%8E%E8%BD%AE%E6%AC%A1/">Term: batch size and epochs</a></li></ul>
-<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 8: Optimization (the division between loss and optimization)</a><small>Goodfellow, Bengio & Courville (open access) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Site term: loss function</a><small>Specul Learn · Glossary entry</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/" rel="noopener">Site term: cross-entropy</a><small>Specul Learn · Glossary entry</small></li></ul>
+<h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://www.deeplearningbook.org/" rel="noopener">Deep Learning, Chapter 8: Optimization (the division between loss and optimization)</a><small>Goodfellow, Bengio &amp; Courville (open access) · Textbook consensus</small></li><li><a href="https://learn.specul.com/en/term/%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/" rel="noopener">Site term: loss function</a><small>Specul Learn · Glossary entry</small></li><li><a href="https://learn.specul.com/en/term/%E4%BA%A4%E5%8F%89%E7%86%B5/" rel="noopener">Site term: cross-entropy</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/overfitting-and-generalization/"><span>← Previous lesson</span><b>Overfitting and generalization: the student who memorizes fails the exam</b></a>
-<a class="next" href="/en/course/linear-models/"><span>Next lesson →</span><b>Linear models: a boundary drawn by a single straight line</b></a>
+<a href="../overfitting-and-generalization/"><span>← Previous</span><b>Overfitting and generalization: the student who memorizes fails the exam</b></a>
+<a class="next" href="../linear-models/"><span>Next →</span><b>Linear models: a boundary drawn by a single straight line</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

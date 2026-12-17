@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Probability I: distributions — sampling text out of a…</title>
-<meta content="L2-13 · L2 · Coding and math foundations" name="description"/>
+<title>Probability I: distributions | AI Course</title>
+<meta content="Where does a model's ability to produce text one token at a time come from? It hides in a probability table: how likely each candidate token is." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/probability-distributions/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Probability I: distributions — sampling text out of a…" property="og:title"/>
-<meta content="L2-13 · L2 · Coding and math foundations" property="og:description"/>
+<meta content="Probability I: distributions | AI Course" property="og:title"/>
+<meta content="Where does a model's ability to produce text one token at a time come from? It hides in a probability table: how likely each candidate token is." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/probability-distributions/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,14 +138,14 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Probability I: distributions — sampling text out of a…" name="twitter:title"/><meta content="L2-13 · L2 · Coding and math foundations" name="twitter:description"/><meta name="robots" content="noindex,follow"/></head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Probability I: distributions | AI Course" name="twitter:title"/><meta content="Where does a model's ability to produce text one token at a time come from? It hides in a probability table: how likely each candidate token is." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Probability I: distributions | AI Course","description":"Where does a model's ability to produce text one token at a time come from? It hides in a probability table: how likely each candidate token is.","url":"https://learn.specul.com/en/course/probability-distributions/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -167,7 +168,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/probability-distributions/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -203,9 +204,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L2 · Coding and math foundations</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L2 · Coding and math foundations</div>
 <section class="course-hero">
 <div class="kicker">L2-13 · L2 · Coding and math foundations</div>
 <h1>Probability I: distributions — sampling text out of a probability table</h1>
@@ -226,7 +226,18 @@
 <section class="chapter" id="s1">
 <header class="ch-head"><span class="ch-no">02</span><h2><span class="ch-emoji">⚙</span> Three common distributions: the die, the coin, and the bell curve</h2></header>
 <div class="ch-body"><p>The first common distribution is the uniform one: every outcome equally likely, like a fair die whose each face carries a one-sixth chance. The second is the Bernoulli distribution, the simplest discrete distribution with only two outcomes — heads or tails, pass or fail, emit or not — named after the mathematician Bernoulli, with 'the probability of success p' as its single parameter. The third is the normal distribution, the famous bell curve: values crowd near the mean, thin out as you move away, symmetric on both sides. Height, measurement error, and many natural quantities follow it approximately. Three distributions, three shapes: flat, two-point, bell. In code, NumPy supplies ready-made samplers: integers draws the uniform, normal draws the normal; fix the random seed and the same 'random' sequence can be reproduced every time — a standard engineering technique that all code in this lesson uses. Action: first predict — of the three outputs, which do you think will be flattest and which most crowded — then run and verify.</p><p>The code below rolls the die ten times, flips the coin ten times (let us agree 1 means heads, 0 means tails), and draws eight numbers from a standard normal. Read the output: the die values jump between 1 and 6 with no pattern — that is uniformity; the coin shows eight heads and two tails this time, somewhat lopsided, which is exactly what randomness looks like in a small sample — rerun with another seed and the composition changes; the eight normal numbers crowd around 0, with -0.96 and 1.13 at the edges being relatively rare. One detail: default_rng(42) fixes the random seed, so whoever runs it gets the same sequence. 'Random' and 'reproducible' seem contradictory, yet engineering often requires both at once — when writing a report, others must be able to reproduce your sampling results. Action: change 42 to another number and rerun, roll the die ten times again, and see whether the composition shifts much; then change it back to 42.</p></div>
-<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/probability-distributions/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div><div class="code-note">Verified locally on Python 3.14 + NumPy 2.5.4; the seed is 13; the toy corpus is a fictional teaching example, not real corpus data.</div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/probability-distributions/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>Three distribution curves in a row: a flat rectangle (die), two spikes (coin), one bell curve (normal); below, a number-dispensing machine keeps emitting numbers, with a small sign beside it reading 'seed 42, reproducible.'</p><code>Uniform: 1/6 per face | Bernoulli: two outcomes | Normal: bell curve; default_rng(42) fixes the seed</code></div>
+</section>
+<section class="chapter" id="s2">
+<header class="ch-head"><span class="ch-no">03</span><h2><span class="ch-emoji">⚡</span> The empirical distribution: counting a corpus into a probability table</h2></header>
+<div class="ch-body"><p>How is a 'distribution' actually made? Build one by hand and it becomes clear. Take a fourteen-character toy corpus — 'a kitten sits on a cushion, a puppy sleeps on a log' — and count each character: the characters for 'small,' 'at,' and 'up' each appear twice, while the other eight appear once. Divide each count by the total of fourteen to get probabilities: those three characters give two fourteenths, about 0.143; the others give one fourteenth, about 0.071. This 'character to probability' table is a probability distribution, and the method of estimating it straight from data is called the empirical distribution — no theoretical assumption, just counting. The empirical distribution is crude: with only fourteen characters the estimate is noisy, and one character added or removed shifts the whole table. But the idea is exactly right: a model's vocabulary probability table is estimated from a massive corpus the same way — only the corpus is a billion times larger, and the vocabulary lives at the token level rather than the character level. Action: without looking at code, write on paper the probability of each of the eleven characters, then check against the next section's code output.</p><p>Two details of the empirical distribution are worth savoring. First, it is 'data first': however elegant a theoretical distribution looks, if it does not match the data it is useless; counting is the most honest estimator. Second, it is very 'noisy': estimating probabilities from fourteen characters, one added or removed shifts the whole table — which is exactly why the next section's sampling results swing so much. This noise is not a flaw but the nature of small samples, and the statistics lesson two lessons ahead will describe it precisely: the larger the sample, the closer frequencies come to true probabilities. For now, remember one thing: the empirical distribution is the starting point for understanding every 'model probability table' — tens of thousands of vocabulary tokens and billions of corpus characters work on the same principle as counting these fourteen characters, only a billion times larger. Action: guess first — if you sample forty characters from this table, will the result resemble the original? Write the guess down before running the code.</p></div>
+<div class="ch-visual"><b>Visual cue</b><p>A counting desk: fourteen character cards lie on it, a robotic hand drops each into one of eleven boxes, and each box's label shifts from 'count' to 'probability,' with a scale in the corner reading 'sum = 1.'</p><code>Empirical distribution = count → frequency ÷ total → probability; no theory assumed, just counting</code></div>
+</section>
+<section class="chapter" id="s3">
+<header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">✍</span> Hands-on: sampling text out of a distribution</h2></header>
+<div class="ch-body"><p>Now let us actually sample. The code has three parts: the first counts the corpus into vocab and probs, matching exactly what was derived on paper in the last section; the second uses rng.choice to draw forty characters from vocab according to the probability table and joins them into a piece of 'text'; the third samples forty more for comparison. rng.choice is NumPy's weighted sampler: hand it a candidate list and a probability table, and it draws according to the weights — high-probability characters get drawn more often, low-probability ones less. Note that the two samplings use the same distribution yet produce completely different results. This is not a bug but the essence of randomness: the distribution governs long-run frequencies, while individual outcomes are left to luck. Action: run the code, compare sample1 with sample2, then compare both with the original corpus, and list two similarities and two differences.</p><p>Read the output: sample1 is a forty-character string in which the frequent characters — those for 'small,' 'at,' and 'up' — clearly dominate, yet the word order is completely shattered; no meaningful phrase can be assembled and the meaning is zero. This is exactly the boundary of character-level sampling: it reproduces the surface statistics of the corpus (which characters are frequent) but not the structure (how characters combine). The original sentence is readable because word order carries the grammar; the sampled string preserves only character frequencies. Do not be disappointed by this — model generation likewise samples one token at a time according to a distribution, except its distribution is computed on the spot conditioned on the entire context, and sampling happens at the token level, so the generated text has grammar and meaning. The gap between the two is precisely the distance from counting to understanding. Action: change size=40 to 400, sample again, and see whether the frequency composition moves closer to the original.</p></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">note</span></div><p class="code-note">The hands-on walkthrough for this lesson is maintained in the <a href="/course/probability-distributions/">Chinese reference edition</a>; the English chapter text above walks through the same steps and conclusions.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A lottery machine draws forty character balls from the probability table by weight and strings them into a long strip; the strip's character frequencies resemble the original, but its word order is shattered, with a boundary line beside it reading 'frequencies kept, structure lost.'</p><code>rng.choice(vocab, size=40, p=probs): weighted sampling; same distribution, two samples, two results</code></div>
 </section>
 <section class="chapter" id="s4">
@@ -249,12 +260,12 @@
 <div class="mis-no"><b>× A character with probability 0.143 appears in about 14% of any text.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>Probability is a long-run frequency, and short samples swing wildly: in forty characters it might appear three times or eight. Only as the sample grows does frequency approach probability — the law of large numbers, computed precisely in the statistics lesson.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>State in one sentence what a random variable and a probability distribution are, each with an example.</li><li>Tell apart the shapes and uses of the uniform, Bernoulli, and normal distributions.</li><li>Count a toy corpus into an empirical distribution and sample text from it.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>A random variable is a quantity whose value is uncertain; a probability distribution records all its outcomes and their probabilities, summing to one.</li><li>Three common distributions: uniform is flat like a die, Bernoulli has two points like a coin, normal is bell-shaped like measurement error; a fixed seed makes randomness reproducible.</li><li>Counting a corpus yields an empirical distribution, and weighted sampling generates text with surface statistics only; the model's distribution is dynamic and context-conditioned — the essential difference.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/logits%20%E4%B8%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83/">Term: Logits and probability distributions</a></li><li><a href="https://learn.specul.com/en/guide/%E5%AE%83%E9%80%90%E5%AD%97%E8%AF%BB%E6%87%82%E4%BD%A0%E7%9A%84%E6%96%87%E5%AD%97/">Guide: It reads your text character by character</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://mml-book.github.io/" rel="noopener">Mathematics for Machine Learning, Chapter 6: probability distributions</a><small>Deisenroth, Faisal &amp; Ong (Cambridge University Press, open access) · Textbook consensus</small></li><li><a href="https://numpy.org/doc/stable/reference/random/generator.html" rel="noopener">NumPy official documentation: random Generator (reproducible random sampling)</a><small>NumPy project · Official docs</small></li><li><a href="https://learn.specul.com/en/term/%E9%87%87%E6%A0%B7%20-%20%E9%87%87%E6%A0%B7%E5%8F%82%E6%95%B0/" rel="noopener">Site term: Sampling (sampling parameters)</a><small>Specul Learn · Glossary entry</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/chain-rule/"><span>← Previous lesson</span><b>Calculus II: the chain rule — deriving a two-layer network's gradients by hand</b></a>
-<a class="next" href="/en/course/softmax-and-temperature/"><span>Next lesson →</span><b>Probability II: softmax and temperature — from scores to sampling</b></a>
+<a href="../chain-rule/"><span>← Previous</span><b>Calculus II: the chain rule — deriving a two-layer network's gradients by hand</b></a>
+<a class="next" href="../softmax-and-temperature/"><span>Next →</span><b>Probability II: softmax and temperature — from scores to sampling</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -266,12 +277,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -336,13 +346,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';

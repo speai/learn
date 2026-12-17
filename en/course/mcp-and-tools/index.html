@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=56ca1930681b"></script>
+<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>MCP and tool connections | Learn AI</title>
-<meta content="The protocol layer defines how an application lists tools, passes parameters and returns results. The calling layer is the model deciding at some step to…" name="description"/>
+<title>MCP and tool connections | AI Course</title>
+<meta content="MCP answers “how is a tool connected”; tool use answers “how is it called”. The two are often blurred." name="description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="https://learn.specul.com/en/course/mcp-and-tools/" rel="canonical"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="MCP and tool connections | Learn AI" property="og:title"/>
-<meta content="The protocol layer defines how an application lists tools, passes parameters and returns results. The calling layer is the model deciding at some step to…" property="og:description"/>
+<meta content="MCP and tool connections | AI Course" property="og:title"/>
+<meta content="MCP answers “how is a tool connected”; tool use answers “how is it called”. The two are often blurred." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/mcp-and-tools/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
 <style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
 *{box-sizing:border-box}
@@ -137,15 +138,15 @@
   .lesson-nav{grid-template-columns:1fr}
   .lesson-nav .next{text-align:left}
 }</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="MCP and tool connections | Learn AI" name="twitter:title"/><meta content="The protocol layer defines how an application lists tools, passes parameters and returns results. The calling layer is the model deciding at some step to…" name="twitter:description"/><link href="https://learn.specul.com/course/mcp-and-tools/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/mcp-and-tools/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/mcp-and-tools/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MCP and tool connections | Learn AI","description":"The protocol layer defines how an application lists tools, passes parameters and returns results. The calling layer is the model deciding at some step to…","url":"https://learn.specul.com/en/course/mcp-and-tools/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
-</head>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="MCP and tool connections | AI Course" name="twitter:title"/><meta content="MCP answers “how is a tool connected”; tool use answers “how is it called”. The two are often blurred." name="twitter:description"/><link href="https://learn.specul.com/course/mcp-and-tools/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/mcp-and-tools/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/mcp-and-tools/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MCP and tool connections | AI Course","description":"MCP answers “how is a tool connected”; tool use answers “how is it called”. The two are often blurred.","url":"https://learn.specul.com/en/course/mcp-and-tools/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
@@ -168,7 +169,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="courseThemeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="#" hreflang="en" id="courseLangBtn" lang="en" title="Switch to English">EN</a>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/course/mcp-and-tools/" hreflang="zh-CN" id="courseLangBtn" lang="zh-CN" title="Switch to Chinese">中</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -204,9 +205,8 @@
 </div>
 </aside>
 <!-- SPECUL:HEADER:END -->
-<main id="main">
-<div class="course-wrap">
-<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="/en/course/">AI Course</a> / L1 · Using AI well</div>
+<main id="main"><div class="course-wrap">
+<div class="crumb"><a href="https://learn.specul.com/en/">Learn AI</a> / <a href="../">AI Course</a> / L1 · Using AI well</div>
 <section class="course-hero">
 <div class="kicker">L11 · L1 · Using AI well</div>
 <h1>MCP and tool connections</h1>
@@ -259,12 +259,12 @@
 <div class="mis-no"><b>× A tool name is enough in a definition.</b></div>
 <div class="mis-yes"><b>✓ More accurate</b><p>You also need when-to-call, parameter types and return format, or the model will call it wrongly.</p></div>
 </div></div>
-<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>Separate the connection protocol from the calling action.</li><li>State what a tool definition must specify.</li><li>Point to the permission and trust boundaries after connection.</li></ul></div>
+<h2 class="block-title">Three lines to keep</h2><div class="summary-box"><ul><li>MCP governs connection; tool use governs invocation.</li><li>A tool definition states name, when to call, parameters and return format.</li><li>Grant least privilege and treat tool output as material, not instruction.</li></ul></div>
 <h2 class="block-title">Read next</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/MCP/">Term: MCP</a></li><li><a href="https://learn.specul.com/en/term/%E6%8F%92%E4%BB%B6%E4%B8%8E%20MCP%20%E7%9A%84%E4%BF%A1%E4%BB%BB%E8%BE%B9%E7%95%8C/">Term: plugin and MCP trust boundary</a></li></ul>
 <h2 class="block-title">Sources</h2><ul class="src-list"><li><a href="https://learn.specul.com/en/term/MCP/" rel="noopener">Internal term: MCP</a><small>Learn AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/" rel="noopener">Internal term: tool use</a><small>Learn AI · internal</small></li><li><a href="https://learn.specul.com/en/term/%E6%8F%92%E4%BB%B6%E4%B8%8E%20MCP%20%E7%9A%84%E4%BF%A1%E4%BB%BB%E8%BE%B9%E7%95%8C/" rel="noopener">Internal term: trust boundary</a><small>Learn AI · internal</small></li></ul>
 <div class="lesson-nav">
-<a href="/en/course/agent-vs-chatbot/"><span>← Previous lesson</span><b>How an agent differs from a chatbot</b></a>
-<a class="next" href="/en/course/workflows-and-failures/"><span>Next lesson →</span><b>Workflow orchestration and failure handling</b></a>
+<a href="../agent-vs-chatbot/"><span>← Previous</span><b>How an agent differs from a chatbot</b></a>
+<a class="next" href="../workflows-and-failures/"><span>Next →</span><b>Workflow orchestration and failure handling</b></a>
 </div>
 </article>
 <aside class="rail">
@@ -276,12 +276,11 @@
 <h3>Course progress</h3>
 <div class="progress"><i data-progress=""></i></div>
 <div class="progress-label" data-progress-label="">0 / 159</div>
-<a class="rail-cta" href="/en/course/" style="margin-top:12px">Course home →</a>
+<a class="rail-cta" href="../" style="margin-top:12px">Course home →</a>
 </div>
 </aside>
 </div>
-</div>
-</main>
+</div></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
@@ -346,13 +345,6 @@
     setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
     setAttr('[data-ui-title-zh]','title','data-ui-title');
   }
-  if(lb) lb.addEventListener('click',function(e){
-    e.preventDefault();
-    var next=root.dataset.lang==='en'?'zh':'en';
-    root.dataset.lang=next;root.lang=next==='en'?'en':'zh-CN';
-    try{localStorage.setItem('specul-lang',next)}catch(_){}
-    applyUi();
-  });
   if(tb) tb.addEventListener('click',function(){
     var light=root.dataset.theme==='light';
     if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';
