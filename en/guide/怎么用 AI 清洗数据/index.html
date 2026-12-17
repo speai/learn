@@ -13,10 +13,10 @@
 <meta content="Guide · about 7 min · refs checked 2026-11-19 (reference links and dates only)" property="og:description"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
-<script src="/brand.js?v=56ca1930681b"></script>
+<script src="/brand.js?v=ddc9b84ca3c0"></script>
 <script defer="" src="/data/paths.js"></script>
 <script defer="" src="/data/reading.js"></script>
-<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
+<link href="/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="/learn.css" rel="stylesheet"/>
 <style>:root { --accent: var(--gold); }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to clean data with AI | Learn AI","description":"Guide · about 7 min · refs checked 2026-11-19 (reference links and dates only)","url":"https://learn.specul.com/en/guide/怎么用 AI 清洗数据/","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"name":"先做数据剖面：行数、列类型、空值率、重复率、异常值分布；不要直接让模型「清洗一下」。"},{"@type":"HowToStep","position":2,"name":"把清洗规则写成清单：去重键、缺失值策略、日期格式、单位统一、异常值处理。"},{"@type":"HowToStep","position":3,"name":"让 AI 生成可执行的 pandas/SQL 脚本，而不是手改结果表；脚本进版本控制。"},{"@type":"HowToStep","position":4,"name":"每一步保留 before/after 行数与样例，清洗后能回答「删了哪些、为什么删」。"},{"@type":"HowToStep","position":5,"name":"敏感字段先脱敏再给模型看；不要把完整客户表贴进聊天框。"},{"@type":"HowToStep","position":6,"name":"清洗完重跑一遍原始统计，确认没有把信号当噪声删掉。"}]}</script>
@@ -28,7 +28,7 @@
 <a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
