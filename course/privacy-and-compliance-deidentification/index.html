@@ -160,7 +160,7 @@
 <a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
 <a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
 </nav>
-<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+<!-- 2026-10-10：.nav-tools 从 nav 元素（内部）移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
@@ -250,7 +250,7 @@ print("  要点：四类 PII 风险递减但处理难度递增——直接标识
 # 2) 脱敏技术对比（模拟）
 print("\n=== 脱敏技术对比 ===")
 techs = [
-    ("掩码/替换", "手机号 → 138****5678", "简单快速、保留格式", "可逆性低但信息损失小"),
+    ("掩码/替换", "手机号 → 138····5678", "简单快速、保留格式", "可逆性低但信息损失小"),
     ("泛化", "年龄 28 → 25-30 岁区间", "降低精度保可用性", "精度损失换隐私"),
     ("假名化", "张三 → 用户_A123", "可映射回原始（密钥管理）", "可逆但需密钥管控"),
     ("删除", "直接删掉该字段", "最彻底", "信息全丢"),
@@ -297,7 +297,7 @@ print("  要点：脱敏不是做完就完——四种验证手段证明脱敏�
   要点：四类 PII 风险递减但处理难度递增——直接标识符好脱、行为数据难脱
 
 === 脱敏技术对比 ===
-  [掩码/替换] 例：手机号 → 138****5678
+  [掩码/替换] 例：手机号 → 138····5678
        优点：简单快速、保留格式｜缺点：可逆性低但信息损失小
   [泛化] 例：年龄 28 → 25-30 岁区间
        优点：降低精度保可用性｜缺点：精度损失换隐私
@@ -328,7 +328,7 @@ print("  要点：脱敏不是做完就完——四种验证手段证明脱敏�
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚑</span> <span data-zh="">脱敏技术五选</span><span data-en="">Five De-identification Techniques</span></h2></header>
-<div class="ch-body"><p><span data-zh="">脱敏技术五选各有取舍：① 掩码/替换——手机号 138****5678，简单快速保格式，可逆性低但信息损失小；② 泛化——年龄 28 变 25-30 区间，降精度保可用性，精度损失换隐私；③ 假名化——张三变用户_A123，可映射回原始（需密钥管理），可逆但密钥管控。技术五选的组合用法：真实项目常多技术组合——直接标识符掩码、准标识符泛化、行为数据聚合，三层组合脱敏。单一技术防不住组合攻击。技术五选的演进视角：脱敏技术在进化——从简单掩码到 k-匿名到差异隐私，隐私保护强度递增实现复杂度也递增。技术选型是强度与复杂度的平衡。 Technique choice balances strength and complexity.</span><span data-en="">Five techniques have clear trade-offs. One, masking or replacement: phone 138****5678 — simple and fast, preserves format, low reversibility but small information loss. Two, generalization: age 28 becomes the 25-30 range — lowers precision to keep usability; precision loss trades for privacy. Three, pseudonymization: Zhang San becomes user_A123 — mappable back to the original (key management needed); reversible but key-controlled. On the five techniques: real projects often combine techniques — mask direct identifiers, generalize quasi-identifiers, aggregate behavioral data; three-layer combined de-identification. A single technique cannot defend against combined attacks.</span></p><p><span data-zh="">④ 删除——直接删字段，最彻底但信息全丢；⑤ 合成替换——用合成数据替换真实值，保分布不保个体，实现复杂。技术规则：按场景选——格式保留用掩码、统计分析用泛化、可追溯用假名化。技术选择的风险视角：技术不是越高级越好——简单数据用掩码就够（成本低），高风险数据才上差异隐私（成本高）。技术等级匹配风险等级，杀鸡不用牛刀。技术选择的成本视角：掩码几乎零成本、泛化低成本、假名化中成本（密钥管理）、删除零成本但损失大、合成替换高成本。技术成本也要进决策——不是最安全的就是最好的，是够安全且成本可接受的。 Technique cost also enters the decision — not the safest is best, but safe-enough and cost-acceptable.</span><span data-en="">Four, deletion: remove the field entirely — most thorough but all information lost. Five, synthetic replacement: replace real values with synthetic data — preserves distribution but not individuals; complex to implement. The technique rule: choose by scenario — format-preserving needs masking, statistical analysis needs generalization, traceability needs pseudonymization. Another point: techniques are not the higher-end the better — simple data suffices with masking (low cost); only high-risk data needs differential privacy (high cost). Technique level matches risk level; do not use a cleaver to kill a chicken.</span></p></div>
+<div class="ch-body"><p><span data-zh="">脱敏技术五选各有取舍：① 掩码/替换——手机号 138····5678，简单快速保格式，可逆性低但信息损失小；② 泛化——年龄 28 变 25-30 区间，降精度保可用性，精度损失换隐私；③ 假名化——张三变用户_A123，可映射回原始（需密钥管理），可逆但密钥管控。技术五选的组合用法：真实项目常多技术组合——直接标识符掩码、准标识符泛化、行为数据聚合，三层组合脱敏。单一技术防不住组合攻击。技术五选的演进视角：脱敏技术在进化——从简单掩码到 k-匿名到差异隐私，隐私保护强度递增实现复杂度也递增。技术选型是强度与复杂度的平衡。 Technique choice balances strength and complexity.</span><span data-en="">Five techniques have clear trade-offs. One, masking or replacement: phone 138····5678 — simple and fast, preserves format, low reversibility but small information loss. Two, generalization: age 28 becomes the 25-30 range — lowers precision to keep usability; precision loss trades for privacy. Three, pseudonymization: Zhang San becomes user_A123 — mappable back to the original (key management needed); reversible but key-controlled. On the five techniques: real projects often combine techniques — mask direct identifiers, generalize quasi-identifiers, aggregate behavioral data; three-layer combined de-identification. A single technique cannot defend against combined attacks.</span></p><p><span data-zh="">④ 删除——直接删字段，最彻底但信息全丢；⑤ 合成替换——用合成数据替换真实值，保分布不保个体，实现复杂。技术规则：按场景选——格式保留用掩码、统计分析用泛化、可追溯用假名化。技术选择的风险视角：技术不是越高级越好——简单数据用掩码就够（成本低），高风险数据才上差异隐私（成本高）。技术等级匹配风险等级，杀鸡不用牛刀。技术选择的成本视角：掩码几乎零成本、泛化低成本、假名化中成本（密钥管理）、删除零成本但损失大、合成替换高成本。技术成本也要进决策——不是最安全的就是最好的，是够安全且成本可接受的。 Technique cost also enters the decision — not the safest is best, but safe-enough and cost-acceptable.</span><span data-en="">Four, deletion: remove the field entirely — most thorough but all information lost. Five, synthetic replacement: replace real values with synthetic data — preserves distribution but not individuals; complex to implement. The technique rule: choose by scenario — format-preserving needs masking, statistical analysis needs generalization, traceability needs pseudonymization. Another point: techniques are not the higher-end the better — simple data suffices with masking (low cost); only high-risk data needs differential privacy (high cost). Technique level matches risk level; do not use a cleaver to kill a chicken.</span></p></div>
 <div class="ch-visual"><b><span data-zh="">画面提示</span><span data-en="">Visual cue</span></b><p><span data-zh="">技术五选图：五种技术卡片各标例子与优缺点，场景适配线连到对应 PII 类型。</span><span data-en="">A five-technique diagram: five technique cards each with examples and pros/cons; scenario-fit lines connect to corresponding PII types.</span></p><code><span data-zh="">技术五选：掩码保格式、泛化保统计、假名可追溯、删除最彻底、合成保分布——按场景选。</span><span data-en="">Five techniques: masking format, generalization statistics, pseudonymization traceable, deletion thorough, synthetic distribution — choose by scenario.</span></code></div>
 </section>
 <section class="chapter" id="s4">

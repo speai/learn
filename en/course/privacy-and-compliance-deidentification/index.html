@@ -160,7 +160,7 @@
 <a href="https://chain.specul.com/en/">Chain</a>
 <a href="https://nav.specul.com/en/">AI Directory</a>
 </nav>
-<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+<!-- 2026-10-10：.nav-tools 从 nav 元素（内部）移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
@@ -250,7 +250,7 @@ print("  要点：四类 PII 风险递减但处理难度递增——直接标识
 # 2) 脱敏技术对比（模拟）
 print("\n=== 脱敏技术对比 ===")
 techs = [
-    ("掩码/替换", "手机号 → 138****5678", "简单快速、保留格式", "可逆性低但信息损失小"),
+    ("掩码/替换", "手机号 → 138····5678", "简单快速、保留格式", "可逆性低但信息损失小"),
     ("泛化", "年龄 28 → 25-30 岁区间", "降低精度保可用性", "精度损失换隐私"),
     ("假名化", "张三 → 用户_A123", "可映射回原始（密钥管理）", "可逆但需密钥管控"),
     ("删除", "直接删掉该字段", "最彻底", "信息全丢"),
@@ -297,7 +297,7 @@ print("  要点：脱敏不是做完就完——四种验证手段证明脱敏�
   要点：四类 PII 风险递减但处理难度递增——直接标识符好脱、行为数据难脱
 
 === 脱敏技术对比 ===
-  [掩码/替换] 例：手机号 → 138****5678
+  [掩码/替换] 例：手机号 → 138····5678
        优点：简单快速、保留格式｜缺点：可逆性低但信息损失小
   [泛化] 例：年龄 28 → 25-30 岁区间
        优点：降低精度保可用性｜缺点：精度损失换隐私
@@ -328,7 +328,7 @@ print("  要点：脱敏不是做完就完——四种验证手段证明脱敏�
 </section>
 <section class="chapter" id="s3">
 <header class="ch-head"><span class="ch-no">04</span><h2><span class="ch-emoji">⚑</span> Five De-identification Techniques</h2></header>
-<div class="ch-body"><p>Five techniques have clear trade-offs. One, masking or replacement: phone 138****5678 — simple and fast, preserves format, low reversibility but small information loss. Two, generalization: age 28 becomes the 25-30 range — lowers precision to keep usability; precision loss trades for privacy. Three, pseudonymization: Zhang San becomes user_A123 — mappable back to the original (key management needed); reversible but key-controlled. On the five techniques: real projects often combine techniques — mask direct identifiers, generalize quasi-identifiers, aggregate behavioral data; three-layer combined de-identification. A single technique cannot defend against combined attacks.</p><p>Four, deletion: remove the field entirely — most thorough but all information lost. Five, synthetic replacement: replace real values with synthetic data — preserves distribution but not individuals; complex to implement. The technique rule: choose by scenario — format-preserving needs masking, statistical analysis needs generalization, traceability needs pseudonymization. Another point: techniques are not the higher-end the better — simple data suffices with masking (low cost); only high-risk data needs differential privacy (high cost). Technique level matches risk level; do not use a cleaver to kill a chicken.</p></div>
+<div class="ch-body"><p>Five techniques have clear trade-offs. One, masking or replacement: phone 138····5678 — simple and fast, preserves format, low reversibility but small information loss. Two, generalization: age 28 becomes the 25-30 range — lowers precision to keep usability; precision loss trades for privacy. Three, pseudonymization: Zhang San becomes user_A123 — mappable back to the original (key management needed); reversible but key-controlled. On the five techniques: real projects often combine techniques — mask direct identifiers, generalize quasi-identifiers, aggregate behavioral data; three-layer combined de-identification. A single technique cannot defend against combined attacks.</p><p>Four, deletion: remove the field entirely — most thorough but all information lost. Five, synthetic replacement: replace real values with synthetic data — preserves distribution but not individuals; complex to implement. The technique rule: choose by scenario — format-preserving needs masking, statistical analysis needs generalization, traceability needs pseudonymization. Another point: techniques are not the higher-end the better — simple data suffices with masking (low cost); only high-risk data needs differential privacy (high cost). Technique level matches risk level; do not use a cleaver to kill a chicken.</p></div>
 <div class="ch-visual"><b>Visual cue</b><p>A five-technique diagram: five technique cards each with examples and pros/cons; scenario-fit lines connect to corresponding PII types.</p><code>Five techniques: masking format, generalization statistics, pseudonymization traceable, deletion thorough, synthetic distribution — choose by scenario.</code></div>
 </section>
 <section class="chapter" id="s4">
