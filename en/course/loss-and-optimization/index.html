@@ -2,7 +2,8 @@
 
 <html data-lang="en" data-theme="dark" lang="en">
 <head>
-<script src="https://learn.specul.com/brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="https://learn.specul.com/brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Loss and optimization | AI Course</title>
@@ -13,133 +14,13 @@
 <meta content="Loss and optimization | AI Course" property="og:title"/>
 <meta content="The loss function is the 'altitude table' of the downhill terrain — but the table itself is also chosen by people." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/loss-and-optimization/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<style>:root{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--stop:#f87171;--stop-soft:rgba(248,113,113,.13)}
-*{box-sizing:border-box}
-.course-wrap{max-width:1140px;margin:0 auto;padding:24px 22px 86px}
-.crumb{font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:18px}
-.crumb a{color:var(--ink-mid)}
-.course-hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:26px}
-.kicker{font-size:13px;letter-spacing: .06em;margin-bottom:8px}
-.course-hero h1{font-size:clamp(28px,4vw,40px);line-height:1.22;margin:0 0 12px;font-weight:600;color:var(--ink)}
-.deck{color:var(--ink-mid);font-size:var(--fs-sm);max-width:74ch;margin:0 0 16px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px}
-.meta-pill{border:1px solid var(--line);background:var(--bg-panel);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--ink-mid)}
-.meta-pill b{color:var(--ink);font-weight:600}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:30px;align-items:start}
-.article{min-width:0}
-.chapter{border:1px solid var(--line);background:var(--bg-panel);border-radius:14px;padding:20px 22px;margin-bottom:16px;scroll-margin-top:80px}
-.ch-head{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
-.ch-no{font-family:ui-monospace,monospace;font-size:13px;color:var(--cyan);font-weight:700;flex:none}
-.ch-emoji{font-size:1.1em}
-.chapter h2{font-size:var(--fs-lg);line-height:1.35;margin:0;font-weight:600;color:var(--ink)}
-.ch-body p{margin:0 0 11px;color:var(--ink-mid);font-size:var(--fs-sm);line-height:1.78}
-.ch-body p:last-child{margin-bottom:0}
-.ch-visual{margin-top:16px;border-left:3px solid var(--brand-line);background:var(--brand-soft);padding:11px 14px;border-radius:0 10px 10px 0}
-.ch-visual b{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}
-.ch-visual p{font-size:var(--fs-xs);color:var(--ink-mid);margin:0 0 7px}
-.ch-visual code,.narr code{font-size:12px;color:var(--cyan);background:var(--bg-inset);padding:2px 6px;border-radius:5px}
-.code-block{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
-.code-head{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg-panel)}
-.code-lang{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
-.code-pending{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 10px}
-.code-verified{font-size:12px;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px}
-.code-block pre{margin:0;padding:14px 16px;overflow-x:auto}
-.code-block pre code{font-family:ui-monospace,monospace;font-size:13px;line-height:1.7;color:var(--ink)}
-.code-expected{display:flex;gap:10px;align-items:baseline;padding:10px 16px;border-top:1px dashed var(--line);font-size:var(--fs-xs);color:var(--ink-mid)}
-.code-expected b{color:var(--ink);flex:none;font-weight:600}
-.code-expected code{font-family:ui-monospace,monospace;color:var(--cyan)}
-.code-note{padding:8px 16px 12px;font-size:12px;color:var(--ink-dim);line-height:1.7}
-.lesson-fig{margin:0 0 18px}
-.lesson-fig img{max-width:100%;border-radius:14px;border:1px solid var(--line);display:block}
-.lesson-fig figcaption{font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.7}
-.lesson-fig figcaption a{color:var(--cyan)}
-.block-title{font-size:var(--fs-lg);font-weight:600;margin:30px 0 12px;color:var(--ink)}
-.mis-grid{display:grid;gap:12px}
-.mis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mis>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:var(--fs-xs);line-height:1.7}
-.mis>div b{display:block;margin-bottom:5px;color:var(--ink)}
-.mis-no{background:var(--stop-soft)}
-.mis-yes{background:var(--brand-soft)}
-.mis p{margin:0;color:var(--ink-mid)}
-.summary-box{border:1px solid var(--cyan);background:var(--bg-panel);border-radius:14px;padding:18px 20px}
-.summary-box ul{margin:0;padding-left:20px;color:var(--ink-mid);font-size:var(--fs-sm);line-height:1.8}
-.src-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.src-list li{border-bottom:1px solid var(--line);padding-bottom:9px}
-.src-list a{font-size:var(--fs-xs);color:var(--cyan)}
-.src-list small{display:block;color:var(--ink-dim);font-size:12px;margin-top:2px}
-.quiz{border:1px solid var(--line);background:var(--bg-panel);border-radius:12px;padding:13px 16px;margin-bottom:9px}
-.quiz summary{cursor:pointer;font-size:var(--fs-xs);color:var(--ink);line-height:1.6}
-.quiz p{font-size:var(--fs-xs);color:var(--ink-mid);line-height:1.75;margin:10px 0 4px}
-.quiz small{font-size:12px;color:var(--cyan)}
-.lesson-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.lesson-nav a{border:1px solid var(--line);background:var(--bg-panel);border-radius:12px;padding:14px 16px;text-decoration:none}
-.lesson-nav a:hover{border-color:var(--brand-line)}
-.lesson-nav span{display:block;font-size:12px;color:var(--ink-dim);margin-bottom:5px}
-.lesson-nav b{font-size:var(--fs-xs);color:var(--ink);font-weight:600}
-.lesson-nav .next{text-align:right}
-.rail{position:sticky;top:18px;display:grid;gap:14px}
-.rail-card{border:1px solid var(--line);background:var(--bg-panel);border-radius:12px;padding:16px}
-.rail-card h3{font-size:13px;letter-spacing:.04em;color:var(--ink-dim);margin:0 0 10px;font-weight:600}
-.rail-card ol,.rail-card ul{list-style:none;padding:0;margin:0}
-.rail-card ol li,.rail-card ul li{font-size:var(--fs-xs);color:var(--ink-mid);line-height:1.65;margin-bottom:9px;padding-left:16px;position:relative}
-.rail-card ol li:before{content:counter(list-item,decimal-leading-zero);position:absolute;left:0;top:0;color:var(--cyan);font-family:ui-monospace,monospace;font-size:11px}
-.rail-card ul li:before{content:"·";position:absolute;left:3px;top:0;color:var(--brand)}
-.rail-card ul li small{display:block;color:var(--ink-dim);font-size:12px;margin-top:2px}
-.rail-card.toc a{display:flex;gap:9px;align-items:baseline;color:var(--ink-mid);font-size:var(--fs-xs);margin-bottom:9px;text-decoration:none}
-.rail-card.toc a:hover{color:var(--cyan)}
-.rail-card.toc i{font-style:normal;color:var(--ink-dim);font-family:ui-monospace,monospace;font-size:11px}
-.rail-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--cyan);border-radius:10px;background:var(--brand-soft);color:var(--ink);font-size:var(--fs-xs);padding:11px 14px;text-decoration:none}
-.mark-btn{display:block;width:100%;border:1px solid var(--brand-line);border-radius:10px;background:var(--bg-panel);color:var(--ink);font-size:var(--fs-xs);padding:11px 14px;cursor:pointer}
-.mark-btn.done{border-color:var(--cyan);background:var(--brand-soft)}
-.progress{height:6px;border-radius:999px;background:var(--bg-inset);overflow:hidden;margin:8px 0 4px}
-.progress i{display:block;height:100%;background:var(--brand);width:0}
-.progress-label{font-size:12px;color:var(--ink-dim)}
-.note-bar{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:var(--fs-xs);color:var(--ink-dim);margin-bottom:20px}
-.home-hero{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26px}
-.home-hero h1{font-size:clamp(30px,5vw,46px);line-height:1.18;margin:0 0 12px;color:var(--ink)}
-.home-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.stat{border:1px solid var(--line);background:var(--bg-panel);border-radius:12px;padding:11px 16px;min-width:110px}
-.stat b{display:block;font-size:20px;color:var(--ink);font-weight:600}
-.stat span{font-size:12px;color:var(--ink-dim)}
-.stage-block{margin-bottom:34px}
-.stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border-left:4px solid var(--brand);padding-left:14px;margin-bottom:14px}
-.stage-head h2{font-size:var(--fs-lg);margin:0;color:var(--ink)}
-.stage-head p{font-size:var(--fs-xs);color:var(--ink-dim);margin:0}
-.sec-count{font-size:12px;color:var(--cyan);font-family:ui-monospace,monospace}
-.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.lesson-card{border:1px solid var(--line);background:var(--bg-panel);border-radius:13px;padding:16px 18px;text-decoration:none;display:block;position:relative;transition:border-color .15s}
-.lesson-card:hover{border-color:var(--brand-line)}
-.lesson-card .ln{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
-.lesson-card h3{font-size:var(--fs-sm);margin:6px 0 7px;color:var(--ink);font-weight:600}
-.lesson-card p{font-size:var(--fs-xs);color:var(--ink-mid);line-height:1.65;margin:0}
-.lesson-card .tags{font-size:12px;color:var(--ink-dim);margin-top:9px}
-.lesson-card .tick{position:absolute;right:14px;top:14px;color:var(--cyan);font-size:14px;display:none}
-.lesson-card.done .tick{display:block}
-.route-line{font-size:var(--fs-xs);color:var(--ink-dim);margin-top:12px;line-height:1.9}
-.route-line a{color:var(--cyan);margin-right:12px}
-@media(max-width:980px){
-  .layout{grid-template-columns:1fr}
-  .rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rail .toc{grid-column:1/-1}
-}
-@media(max-width:620px){
-  .course-wrap{padding:18px 14px 76px}
-  .course-hero h1{font-size:26px}
-  .home-hero h1{font-size:30px}
-  .deck{font-size:14px}
-  .chapter{padding:16px 15px}
-  .chapter h2{font-size:17px}
-  .ch-body p{font-size:14px;line-height:1.75}
-  .mis{grid-template-columns:1fr;gap:8px}
-  .rail{grid-template-columns:1fr}
-  .lesson-grid{grid-template-columns:1fr}
-  .lesson-nav{grid-template-columns:1fr}
-  .lesson-nav .next{text-align:left}
-}</style>
-<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Loss and optimization | AI Course" name="twitter:title"/><meta content="The loss function is the 'altitude table' of the downhill terrain — but the table itself is also chosen by people." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Loss and optimization | AI Course","description":"The loss function is the 'altitude table' of the downhill terrain — but the table itself is also chosen by people.","url":"https://learn.specul.com/en/course/loss-and-optimization/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script></head>
+<link rel="stylesheet" href="/course/course.css?v=20261218a"/>
+<meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Loss and optimization | AI Course" name="twitter:title"/><meta content="The loss function is the 'altitude table' of the downhill terrain — but the table itself is also chosen by people." name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Loss and optimization | AI Course","description":"The loss function is the 'altitude table' of the downhill terrain — but the table itself is also chosen by people.","url":"https://learn.specul.com/en/course/loss-and-optimization/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script><link rel="icon" href="/assets/brand/dandelion-favicon-site.png" type="image/png"/>
+</head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <header class="site-header">
 <div class="container site-bar">
 <a class="brand" href="https://specul.com/en/" title="Specul">
@@ -322,65 +203,6 @@
 <a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
 <!-- SPECUL:TABBAR:END -->
-<script>
-(function(){
-  var root=document.documentElement;
-  var lb=document.getElementById('courseLangBtn'), tb=document.getElementById('courseThemeBtn');
-  var TOTAL=159;
-  function setAttr(sel,attr,prefix){
-    document.querySelectorAll(sel).forEach(function(el){
-      var v=el.getAttribute(prefix+(root.dataset.lang==='en'?'-en':'-zh'));
-      if(v!==null) el.setAttribute(attr,v);
-    });
-  }
-  function applyUi(){
-    var en=root.dataset.lang==='en';
-    if(lb){lb.textContent=en?'中':'EN';lb.title=en?'Switch to Chinese':'切换到英文';lb.setAttribute('aria-label',lb.title);}
-    if(tb){
-      var light=root.dataset.theme==='light';
-      tb.textContent=light?'☀':'☾';
-      tb.title=en?(light?'Switch to dark theme':'Switch to light theme'):(light?'切换到深色':'切换到浅色');
-      tb.setAttribute('aria-label',tb.title);
-    }
-    setAttr('[data-ui-aria-label-zh]','aria-label','data-ui-aria-label');
-    setAttr('[data-ui-title-zh]','title','data-ui-title');
-  }
-  if(tb) tb.addEventListener('click',function(){
-    var light=root.dataset.theme==='light';
-    if(light) root.removeAttribute('data-theme'); else root.dataset.theme='light';
-    try{localStorage.setItem('specul-theme',light?'dark':'light')}catch(_){}
-    applyUi();
-  });
-  var KEY='specul-course-done';
-  function done(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return []}}
-  function paint(){
-    var d=done();
-    document.querySelectorAll('[data-done-id]').forEach(function(el){
-      el.classList.toggle('done',d.indexOf(el.getAttribute('data-done-id'))>=0);
-    });
-    document.querySelectorAll('[data-progress]').forEach(function(el){
-      el.style.width=Math.min(100,d.length/TOTAL*100)+'%';
-    });
-    document.querySelectorAll('[data-progress-label]').forEach(function(el){
-      el.textContent=d.length+' / '+TOTAL;
-    });
-    document.querySelectorAll('[data-mark]').forEach(function(btn){
-      var on=d.indexOf(btn.getAttribute('data-mark'))>=0;
-      btn.classList.toggle('done',on);
-      btn.textContent=root.dataset.lang==='en'?(on?'✓ Completed':'Mark as completed'):(on?'✓ 已学完':'Mark as completed');
-    });
-  }
-  document.querySelectorAll('[data-mark]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var id=btn.getAttribute('data-mark'), d=done(), i=d.indexOf(id);
-      if(i>=0) d.splice(i,1); else d.push(id);
-      try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}
-      paint();
-    });
-  });
-  window.addEventListener('storage',paint);
-  applyUi();paint();
-})();
-</script>
+<script src="/course/course-en.js?v=20261218a"></script>
 </body>
 </html>
