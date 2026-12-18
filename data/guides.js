@@ -649,7 +649,7 @@ var GUIDES = [
   "span": 7,
   "lead": {
    "zh": "「怎么向 AI 提问」讲问前交代什么；这篇讲把这些交代放进什么形状：角色、任务、约束、格式，四块分开写。",
-   "en": "\"How to Ask AI\" covers what to state before asking; this guide covers what shape to put it in: role, task, constraints, and format, written as separate blocks."
+   "en": "“How to Ask AI” covers what to state before asking; this guide covers what shape to put it in: role, task, constraints, and format, written as separate blocks."
   },
   "points": [
    "分块写，别写成一整段散文：角色与背景一块、任务一块、约束一块、输出格式一块，模型对分块指令的遵循更稳。",
@@ -4134,7 +4134,7 @@ var GUIDES = [
   "span": 9,
   "lead": {
    "zh": "把「安全成本」拆成人时、算力、复核、返工四块，每块都用你自己查得到的数字或标明假设来估。",
-   "en": "Split \"safety cost\" into labour, compute, review and rework, and estimate each with numbers you can look up - or with assumptions labelled as assumptions."
+   "en": "Split “safety cost” into labour, compute, review and rework, and estimate each with numbers you can look up - or with assumptions labelled as assumptions."
   },
   "points": [
    "列支出项，不列形容词：评测样本准备、人工复核轮次、灰度期双跑、返工窗口、回滚演练，每项写清由谁做、多久做一次。",

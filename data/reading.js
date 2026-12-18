@@ -74,6 +74,20 @@
   }
   function renderStart() {
     const anchor = document.querySelector('#reading-start'); if (!anchor) return;
+    /* 首页的 8 张路线卡现在由构建时静态写入（避免首屏 CLS 与 JS 依赖）；
+       reading.js 只负责在已有静态网格上补一条「上次读到」的快捷入口。 */
+    const existing = anchor.querySelector('.goal-grid');
+    if (existing) {
+      anchor.querySelectorAll('.reading-resume').forEach(n => n.remove());
+      const latest = routes.filter(p => memory[p.id]?.last).sort((a,b) => (memory[b.id].updated || 0) - (memory[a.id].updated || 0))[0];
+      if (latest) {
+        const s = state(latest);
+        const p = el('p', '', 't-sm reading-resume');
+        p.append(tr('上次读到：', 'Last visited: '), link((en() ? latest.en : latest.zh) + tr(' · 继续阅读', ' · Resume'), stepHref(latest, latest.steps.indexOf(s.last))));
+        anchor.append(p);
+      }
+      return;
+    }
     const fallback = anchor.querySelector(':scope > p'); if (fallback) fallback.hidden = true;
     host = el('div', '', 'reading-panel start-panel');
     const choices = [
