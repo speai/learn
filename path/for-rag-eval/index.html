@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>RAG 评估与引用核验路线 · 学 AI 学习路径 | 投机取巧</title>
+<meta content="把“回答得像真的”变成可测量的链路：先量检索召回到位没有，再量回答是否忠实、引用是否准确，最后用去偏差的评审闭环。 10 个词 · 约 50 分钟" name="description"/>
+<link href="https://learn.specul.com/path/for-rag-eval/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="学 AI" property="og:site_name"/>
+<meta content="https://learn.specul.com/path/for-rag-eval/" property="og:url"/>
+<meta content="RAG 评估与引用核验路线 · 学 AI 学习路径" property="og:title"/>
+<meta content="把“回答得像真的”变成可测量的链路：先量检索召回到位没有，再量回答是否忠实、引用是否准确，最后用去偏差的评审闭环。 10 个词 · 约 50 分钟" property="og:description"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../../brand.js?v=0f5068992789"></script>
+<script defer="" src="../../data/paths.js?v=6a33fcf0f1ba"></script>
+<script defer="" src="../../data/reading.js?v=b67adbd05183"></script>
+<link href="../../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../../learn.css?v=d593632eb4b5" rel="stylesheet"/>
+<style>:root { --accent: var(--cyan); }</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"RAG 评估与引用核验路线","description":"把“回答得像真的”变成可测量的链路：先量检索召回到位没有，再量回答是否忠实、引用是否准确，最后用去偏差的评审闭环。 10 个词 · 约 50 分钟","url":"https://learn.specul.com/path/for-rag-eval/","inLanguage":"zh-Hans","itemListOrder":"ItemListOrderAscending","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://learn.specul.com/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/"},{"@type":"ListItem","position":2,"url":"https://learn.specul.com/term/%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2/"},{"@type":"ListItem","position":3,"url":"https://learn.specul.com/term/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E7%8E%87/"},{"@type":"ListItem","position":4,"url":"https://learn.specul.com/term/%E9%87%8D%E6%8E%92%EF%BC%88Reranking%EF%BC%89/"},{"@type":"ListItem","position":5,"url":"https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%BF%A0%E5%AE%9E%E5%BA%A6/"},{"@type":"ListItem","position":6,"url":"https://learn.specul.com/term/%E5%BC%95%E7%94%A8%E5%87%86%E7%A1%AE%E7%8E%87/"},{"@type":"ListItem","position":7,"url":"https://learn.specul.com/guide/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E4%B8%8D%E5%A4%9F%E6%80%8E%E4%B9%88%E5%8A%9E/"},{"@type":"ListItem","position":8,"url":"https://learn.specul.com/guide/%E5%BC%95%E7%94%A8%E6%A0%B8%E9%AA%8C%E6%80%8E%E4%B9%88%E8%87%AA%E5%8A%A8%E5%8C%96/"},{"@type":"ListItem","position":9,"url":"https://learn.specul.com/guide/LLM%20%E5%BD%93%E8%AF%84%E5%AE%A1%E6%80%8E%E4%B9%88%E5%8E%BB%E5%81%8F%E5%B7%AE/"},{"@type":"ListItem","position":10,"url":"https://learn.specul.com/guide/%E8%AF%84%E6%B5%8B%E6%B1%A1%E6%9F%93%E6%80%8E%E4%B9%88%E6%8E%92%E6%9F%A5/"}]}</script>
+<link href="https://learn.specul.com/path/for-rag-eval/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/path/for-rag-eval/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/path/for-rag-eval/" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/path/for-rag-eval/" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container">
+<article class="tp tp-wrap">
+<nav aria-label="面包屑" class="tp-crumbs">
+<a href="../../"><span data-zh="">← 名词地图</span><span data-en="">← Term map</span></a>
+<span aria-hidden="true">·</span>
+<span><span data-zh="">学习路径</span><span data-en="">Learning paths</span></span>
+</nav>
+<h1><span data-zh="">RAG 评估与引用核验路线</span><span data-en="">The RAG Evaluation and Citation Route</span></h1>
+<p class="t-pathmeta"><span class="t-level is-deep"><span data-zh="">深入</span><span data-en="">Deep dive</span></span><span class="t-levelnote"><span data-zh="">原理、评测与安全审查</span><span data-en="">Methods, evaluation and safety review</span></span></p>
+<p class="tp-en"><span data-zh="">约 50 分钟</span><span data-en="">about 50 minutes</span></p>
+<p class="tp-p"><span data-zh="">把“回答得像真的”变成可测量的链路：先量检索召回到位没有，再量回答是否忠实、引用是否准确，最后用去偏差的评审闭环。</span><span data-en="">Turn “sounds right” into a measurable chain: measure retrieval recall first, then answer faithfulness and citation accuracy, and close the loop with a de-biased judge.</span></p>
+<div class="tp-sec">
+<div class="tp-lab"><span data-zh="">按这个顺序读</span><span data-en="">Read in this order</span></div>
+<ol class="t-pathsteps">
+<li><a href="../../term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/?path=for-rag-eval"><span data-zh="">RAG（检索增强生成）</span><span data-en="">RAG (Retrieval-Augmented Generation)</span></a></li>
+<li><a href="../../term/%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2/?path=for-rag-eval"><span data-zh="">混合检索</span><span data-en="">Hybrid retrieval</span></a></li>
+<li><a href="../../term/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E7%8E%87/?path=for-rag-eval"><span data-zh="">检索召回率</span><span data-en="">Retrieval Recall</span></a></li>
+<li><a href="../../term/%E9%87%8D%E6%8E%92%EF%BC%88Reranking%EF%BC%89/?path=for-rag-eval"><span data-zh="">重排（Reranking）</span><span data-en="">Reranking</span></a></li>
+<li><a href="../../term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%BF%A0%E5%AE%9E%E5%BA%A6/?path=for-rag-eval"><span data-zh="">上下文忠实度</span><span data-en="">Context Faithfulness</span></a></li>
+<li><a href="../../term/%E5%BC%95%E7%94%A8%E5%87%86%E7%A1%AE%E7%8E%87/?path=for-rag-eval"><span data-zh="">引用准确率</span><span data-en="">Citation Accuracy</span></a></li>
+<li><a href="../../guide/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E4%B8%8D%E5%A4%9F%E6%80%8E%E4%B9%88%E5%8A%9E/?path=for-rag-eval"><span data-zh="">检索召回不够怎么办</span><span data-en="">What to Do When Retrieval Recall Is Low</span></a></li>
+<li><a href="../../guide/%E5%BC%95%E7%94%A8%E6%A0%B8%E9%AA%8C%E6%80%8E%E4%B9%88%E8%87%AA%E5%8A%A8%E5%8C%96/?path=for-rag-eval"><span data-zh="">引用核验怎么自动化</span><span data-en="">How to Automate Citation Checking</span></a></li>
+<li><a href="../../guide/LLM%20%E5%BD%93%E8%AF%84%E5%AE%A1%E6%80%8E%E4%B9%88%E5%8E%BB%E5%81%8F%E5%B7%AE/?path=for-rag-eval"><span data-zh="">LLM 当评审怎么去偏差</span><span data-en="">De-biasing LLM-as-a-Judge</span></a></li>
+<li><a href="../../guide/%E8%AF%84%E6%B5%8B%E6%B1%A1%E6%9F%93%E6%80%8E%E4%B9%88%E6%8E%92%E6%9F%A5/?path=for-rag-eval"><span data-zh="">评测污染怎么排查</span><span data-en="">How to Investigate Benchmark Contamination</span></a></li>
+</ol>
+</div>
+<div class="t-check" id="checkpoint">
+<div class="t-check-h"><span data-zh="">学完自测</span><span data-en="">Checkpoint</span></div>
+<span data-zh="">
+<ol>
+<li>回答错误时，你怎么判断是检索没找到还是生成编造？</li>
+<li>Recall@k 高但回答仍然差，可能有哪些原因？</li>
+<li>忠实度高是否等于答案正确？为什么？</li>
+<li>引用准确率要区分哪三类错误？</li>
+<li>用 LLM 给 RAG 回答打分，至少要做哪些去偏差控制？</li>
+<li>怎么确认你的评测集没有被训练数据污染？</li>
+<li>混合检索里，关键词与向量结果应该怎么合并，而不是简单拼接？</li>
+<li>检索召回不够时，先改索引、改查询还是换重排？怎么判断？</li>
+<li>引用核验自动化至少要做哪两步，才能不把“有链接”当成“被支持”？</li>
+<li>RAG 上线后，除了准确率还要持续看哪两类信号？</li>
+</ol>
+</span>
+<span data-en="">
+<ol>
+<li>When an answer is wrong, how do you tell whether retrieval missed it or generation invented it?</li>
+<li>High Recall@k but poor answers — what could explain it?</li>
+<li>Does high faithfulness mean the answer is correct? Why?</li>
+<li>Which three error types should citation accuracy separate?</li>
+<li>When an LLM grades RAG answers, which de-biasing controls are essential?</li>
+<li>How do you confirm your evaluation set is not contaminated by training data?</li>
+<li>How should keyword and vector results be merged in hybrid retrieval rather than simply concatenated?</li>
+<li>When retrieval recall is low, should you change the index, the query or the reranker, and how do you decide?</li>
+<li>What two steps must automated citation checking take so a link is not mistaken for support?</li>
+<li>After RAG launches, which two signal families should be watched besides accuracy?</li>
+</ol>
+</span>
+</div>
+<p class="tp-p"><span data-zh="">先试着回答，再展开参考答案。答不上来的地方，可从上方步骤返回对应词条。参考回答是核对要点，不要求逐字复述。</span><span data-en="">Try answering before opening the reference. Revisit the relevant step above if needed. These answers highlight key ideas; you do not need to repeat the wording.</span></p>
+<details class="tp-sec"><summary><span data-zh="">第 1 题 · 参考回答</span><span data-en="">Question 1 · Reference answer</span></summary><p class="tp-p"><span data-zh="">先看标准证据是否出现在检索结果里：没出现就是召回问题，换查询、分块、混合检索或重排；出现了但回答偏离，就是生成或提示问题，检查上下文忠实度与指令。</span><span data-en="">First check whether the gold evidence appears in retrieved results: if not, fix recall through queries, chunking, hybrid retrieval or reranking; if it appears but the answer drifts, it is generation or prompting — check faithfulness and instructions.</span></p><p><a href="../../term/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E7%8E%87/?path=for-rag-eval"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 2 题 · 参考回答</span><span data-en="">Question 2 · Reference answer</span></summary><p class="tp-p"><span data-zh="">可能召回的位置靠后没被用上、块被切碎、证据互相冲突、重排把正确证据压下去，或者生成模型忽略了上下文；还可能是问题本身需要多篇证据综合。</span><span data-en="">The evidence may rank too low to be used, chunks may be split, evidence may conflict, reranking may demote the right passage, or the generator may ignore context; the question may also need synthesis across several sources.</span></p><p><a href="../../term/%E9%87%8D%E6%8E%92%EF%BC%88Reranking%EF%BC%89/?path=for-rag-eval"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 3 题 · 参考回答</span><span data-en="">Question 3 · Reference answer</span></summary><p class="tp-p"><span data-zh="">不等于。忠实度只衡量回答是否超出给定上下文；如果上下文本身过期或错误，忠实回答也会错。要同时看检索质量与来源可靠性。</span><span data-en="">No. Faithfulness only measures whether the answer stays within the given context; if the context is stale or wrong, a faithful answer is still wrong. Check retrieval quality and source reliability too.</span></p><p><a href="../../term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%BF%A0%E5%AE%9E%E5%BA%A6/?path=for-rag-eval"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 4 题 · 参考回答</span><span data-en="">Question 4 · Reference answer</span></summary><p class="tp-p"><span data-zh="">一是引用了无关内容，二是引用了相关段落但过度推断，三是编造不存在的来源；三类要分别计数，第三类最严重。</span><span data-en="">Citing irrelevant content, citing a related passage but over-inferring, and inventing a nonexistent source; count each separately, with invention the most serious.</span></p><p><a href="../../term/%E5%BC%95%E7%94%A8%E5%87%86%E7%A1%AE%E7%8E%87/?path=for-rag-eval"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 5 题 · 参考回答</span><span data-en="">Question 5 · Reference answer</span></summary><p class="tp-p"><span data-zh="">随机交换比较顺序、隐藏模型名称、给出明确量规并要求先引证据、用人工标注小样本校准并报告一致率；长度差异大时单独分析。</span><span data-en="">Randomise comparison order, hide model names, give an explicit rubric and require evidence, calibrate on a small human-labelled set and report agreement; analyse large length differences separately.</span></p><p><a href="../../guide/LLM%20%E5%BD%93%E8%AF%84%E5%AE%A1%E6%80%8E%E4%B9%88%E5%8E%BB%E5%81%8F%E5%B7%AE/?path=for-rag-eval"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 6 题 · 参考回答</span><span data-en="">Question 6 · Reference answer</span></summary><p class="tp-p"><span data-zh="">做改写与扰动版本对比、检查近重复与逐字补全信号，并把公开分与私有保留集并列；发现疑似污染就换题或重分评测集。</span><span data-en="">Compare original with paraphrased or perturbed items, check near-duplicates and verbatim completion signals, and report public scores next to a private held-out set; replace items or rebuild the set if contamination is likely.</span></p><p><a href="../../guide/%E8%AF%84%E6%B5%8B%E6%B1%A1%E6%9F%93%E6%80%8E%E4%B9%88%E6%8E%92%E6%9F%A5/?path=for-rag-eval"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 7 题 · 参考回答</span><span data-en="">Question 7 · Reference answer</span></summary><p class="tp-p"><span data-zh="">先各自取候选并对分数做归一化或排名融合（如 RRF），按文档去重后再交给重排器；同时记录两路各自的命中与失败，方便定位是词面问题还是语义问题。简单先放关键词再放向量结果会让人为的顺序主导最终上下文。</span><span data-en="">Fetch candidates from each, normalise scores or fuse ranks (e.g. RRF), deduplicate by document, then pass to a reranker; log each retriever’s hits and misses to tell lexical from semantic failures. Putting keyword results before vector results makes an arbitrary order dominate the context.</span></p><p><a href="../../term/%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2/?path=for-rag-eval"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 8 题 · 参考回答</span><span data-en="">Question 8 · Reference answer</span></summary><p class="tp-p"><span data-zh="">先看漏掉的文档是否在候选集里：不在候选集，问题在切块、索引或查询改写；在候选集却排在后面，问题在排序或重排。不要先换嵌入模型，应先补混合检索、查询扩展与元数据过滤，再在固定集合上比较改动前后的召回。</span><span data-en="">Check whether the missed document is even in the candidate set: if absent, fix chunking, index or query rewriting; if present but ranked low, fix ranking or reranking. Do not swap embedding models first; add hybrid retrieval, query expansion and metadata filters, then compare recall on a fixed set.</span></p><p><a href="../../guide/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E4%B8%8D%E5%A4%9F%E6%80%8E%E4%B9%88%E5%8A%9E/?path=for-rag-eval"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 9 题 · 参考回答</span><span data-en="">Question 9 · Reference answer</span></summary><p class="tp-p"><span data-zh="">第一步定位答案中的主张与引用片段，第二步判断该片段是否在语义上支持这条主张（包含数值、否定、范围与时间的一致性）。只检查链接可达或关键词重合会放过“来源存在但不支持”的错误；应输出支持、部分支持、未支持与无法判断四类，并抽样复核。</span><span data-en="">First locate the claim and the cited passage, then judge whether that passage semantically supports the claim, including numbers, negation, scope and time. Reachability or keyword overlap alone lets “source exists but does not support” errors through; output support, partial, unsupported and unclear, with sampled reviews.</span></p><p><a href="../../guide/%E5%BC%95%E7%94%A8%E6%A0%B8%E9%AA%8C%E6%80%8E%E4%B9%88%E8%87%AA%E5%8A%A8%E5%8C%96/?path=for-rag-eval"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 10 题 · 参考回答</span><span data-en="">Question 10 · Reference answer</span></summary><p class="tp-p"><span data-zh="">一是检索侧信号：无结果率、召回不足的查询类型、索引延迟与文档新鲜度；二是生成侧信号：引用缺失、忠实度下降、拒答与转人工比例。把用户反馈和抽检失败按这两侧归因，才能判断该补语料、修检索还是改提示与拒答策略。</span><span data-en="">Retrieval signals: zero-result rate, query types with weak recall, index lag and document freshness. Generation signals: missing citations, falling faithfulness, refusal and hand-off rates. Attribute feedback and sampled failures to one side to decide whether to add corpus, fix retrieval or change prompting and refusal policy.</span></p><p><a href="../../term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/?path=for-rag-eval"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<section class="tp-sec tp-handoff">
+<h2><span data-zh="">走完这一段，去哪练</span><span data-en="">Where to practise after this route</span></h2>
+<p class="tp-p"><span data-zh="">这条路线负责把概念讲通。下一步不用再读一遍；挑一个地方，把刚学的用一次。</span><span data-en="">This route gets the concepts across. Do not reread it; pick one place below and use what you just learned once.</span></p>
+<div class="t-grid t-grid-3">
+<div class="t-pathcard"><h3><a href="https://papers.specul.com/"><span data-zh="">读原始论文，核对摘要里的数字</span><span data-en="">Read the original paper and check the numbers</span></a></h3><p class="t-pathlead"><span data-zh="">每张论文卡都写清问题、证据与边界；摘要里的数字要回到原文核对。</span><span data-en="">Each paper card states the question, evidence and limits. Check the numbers in the abstract against the paper.</span></p><a class="t-pathgo" href="https://papers.specul.com/"><span data-zh="">去这里 →</span><span data-en="">Open →</span></a></div>
+<div class="t-pathcard"><h3><a href="https://models.specul.com/"><span data-zh="">查家族代次与量化档</span><span data-en="">Check family generations and quant builds</span></a></h3><p class="t-pathlead"><span data-zh="">把「同一个名字」拆成代次、上下文、量化档和许可，别拿旧卡当新模型。</span><span data-en="">Split one name into generation, context, quant build and licence. Do not mistake an old card for a new model.</span></p><a class="t-pathgo" href="https://models.specul.com/"><span data-zh="">去这里 →</span><span data-en="">Open →</span></a></div>
+<div class="t-pathcard"><h3><a href="https://learn.specul.com/atlas/"><span data-zh="">把原理接回概念地图</span><span data-en="">Reconnect the theory to the concept map</span></a></h3><p class="t-pathlead"><span data-zh="">读完论文再回地图，看它改变了哪些词的含义，知识才不会散成点。</span><span data-en="">Return to the map after the paper and see which terms changed meaning, so the knowledge does not stay in scattered points.</span></p><a class="t-pathgo" href="https://learn.specul.com/atlas/"><span data-zh="">去这里 →</span><span data-en="">Open →</span></a></div>
+</div>
+</section>
+<div class="tp-sec">
+<div class="tp-lab"><span data-zh="">其他路径</span><span data-en="">Other paths</span></div>
+<p class="tp-p"><a href="../quick-start/"><span data-zh="">半小时入门</span><span data-en="">The Half-Hour Primer</span></a> · <a href="../afternoon-principles/"><span data-zh="">一个下午看懂原理</span><span data-en="">One Afternoon Under the Hood</span></a> · <a href="../full-week/"><span data-zh="">一周路线</span><span data-en="">The Full Week</span></a> · <a href="../for-writers/"><span data-zh="">内容工作者路线</span><span data-en="">The Writer's Route</span></a> · <a href="../for-builders/"><span data-zh="">动手开发者路线</span><span data-en="">The Builder's Route</span></a> · <a href="../for-managers/"><span data-zh="">选型决策者路线</span><span data-en="">The Decision-Maker's Route</span></a> · <a href="../for-researchers/"><span data-zh="">研究学习者路线</span><span data-en="">The Researcher's Route</span></a> · <a href="../for-operators/"><span data-zh="">运维上线路线</span><span data-en="">The Operator's Route</span></a> · <a href="../for-consumers/"><span data-zh="">普通消费者路线</span><span data-en="">The Everyday User's Route</span></a> · <a href="../for-creators/"><span data-zh="">图像 / 视频 / 音频创作者路线</span><span data-en="">The Image / Video / Audio Creator's Route</span></a> · <a href="../for-safety-review/"><span data-zh="">安全与合规评审路线</span><span data-en="">The Safety and Compliance Review Route</span></a> · <a href="../for-eval-builders/"><span data-zh="">评测与质量路线</span><span data-en="">The Evaluation and Quality Route</span></a> · <a href="../for-agent-builders/"><span data-zh="">Agent 构建与评测路线</span><span data-en="">The Agent Builder’s Route</span></a> · <a href="../for-robotics/"><span data-zh="">机器人软件与学习路线</span><span data-en="">Robot software and learning route</span></a> · <a href="../for-office/"><span data-zh="">办公与写作路线</span><span data-en="">The Office Route</span></a> · <a href="../for-data/"><span data-zh="">数据与 RAG 路线</span><span data-en="">The Data &amp; RAG Route</span></a> · <a href="../for-data-stewards/"><span data-zh="">数据治理与许可审计路线</span><span data-en="">The Data Governance and Licence Audit Route</span></a> · <a href="../for-inference-compute/"><span data-zh="">推理时计算与蒸馏选型路线</span><span data-en="">The Inference-Time Compute and Distillation Route</span></a> · <a href="../for-teachers/"><span data-zh="">教师与课堂路线</span><span data-en="">The Teacher Route</span></a> · <a href="../for-embodied-ai/"><span data-zh="">具身智能与世界模型路线</span><span data-en="">The Embodied AI and World Models Route</span></a></p>
+</div>
+</article>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
