@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>The RAG Evaluation and Citation Route | Learn AI</title>
+<meta content="Turn “sounds right” into a measurable chain: measure retrieval recall first, then answer faithfulness and citation accuracy, and close the loop with a…" name="description"/>
+<link href="https://learn.specul.com/en/path/for-rag-eval/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Learn AI" property="og:site_name"/>
+<meta content="https://learn.specul.com/en/path/for-rag-eval/" property="og:url"/>
+<meta content="The RAG Evaluation and Citation Route | Learn AI" property="og:title"/>
+<meta content="Turn “sounds right” into a measurable chain: measure retrieval recall first, then answer faithfulness and citation accuracy, and close the loop with a…" property="og:description"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=0f5068992789"></script>
+<script defer="" src="/data/paths.js?v=6a33fcf0f1ba"></script>
+<script defer="" src="/data/reading.js?v=b67adbd05183"></script>
+<link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="/learn.css?v=d593632eb4b5" rel="stylesheet"/>
+<style>:root { --accent: var(--cyan); }</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"The RAG Evaluation and Citation Route | Learn AI","description":"Turn “sounds right” into a measurable chain: measure retrieval recall first, then answer faithfulness and citation accuracy, and close the loop with a…","url":"https://learn.specul.com/en/path/for-rag-eval/","inLanguage":"en","itemListOrder":"ItemListOrderAscending","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://learn.specul.com/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/"},{"@type":"ListItem","position":2,"url":"https://learn.specul.com/term/%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2/"},{"@type":"ListItem","position":3,"url":"https://learn.specul.com/term/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E7%8E%87/"},{"@type":"ListItem","position":4,"url":"https://learn.specul.com/term/%E9%87%8D%E6%8E%92%EF%BC%88Reranking%EF%BC%89/"},{"@type":"ListItem","position":5,"url":"https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%BF%A0%E5%AE%9E%E5%BA%A6/"},{"@type":"ListItem","position":6,"url":"https://learn.specul.com/term/%E5%BC%95%E7%94%A8%E5%87%86%E7%A1%AE%E7%8E%87/"},{"@type":"ListItem","position":7,"url":"https://learn.specul.com/guide/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E4%B8%8D%E5%A4%9F%E6%80%8E%E4%B9%88%E5%8A%9E/"},{"@type":"ListItem","position":8,"url":"https://learn.specul.com/guide/%E5%BC%95%E7%94%A8%E6%A0%B8%E9%AA%8C%E6%80%8E%E4%B9%88%E8%87%AA%E5%8A%A8%E5%8C%96/"},{"@type":"ListItem","position":9,"url":"https://learn.specul.com/guide/LLM%20%E5%BD%93%E8%AF%84%E5%AE%A1%E6%80%8E%E4%B9%88%E5%8E%BB%E5%81%8F%E5%B7%AE/"},{"@type":"ListItem","position":10,"url":"https://learn.specul.com/guide/%E8%AF%84%E6%B5%8B%E6%B1%A1%E6%9F%93%E6%80%8E%E4%B9%88%E6%8E%92%E6%9F%A5/"}]}</script>
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="The RAG Evaluation and Citation Route | Learn AI" name="twitter:title"/><meta content="Turn “sounds right” into a measurable chain: measure retrieval recall first, then answer faithfulness and citation accuracy, and close the loop with a…" name="twitter:description"/><link href="https://learn.specul.com/path/for-rag-eval/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/path/for-rag-eval/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/path/for-rag-eval/" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/path/for-rag-eval/" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container">
+<article class="tp tp-wrap">
+<nav aria-label="Breadcrumb" class="tp-crumbs">
+<a href="/en/">← Term map</a>
+<span aria-hidden="true">·</span>
+<span>Learning paths</span>
+</nav>
+<h1>The RAG Evaluation and Citation Route</h1>
+<p class="t-pathmeta"><span class="t-level is-deep">Deep dive</span><span class="t-levelnote">Methods, evaluation and safety review</span></p>
+<p class="tp-en">about 50 minutes</p>
+<p class="tp-p">Turn “sounds right” into a measurable chain: measure retrieval recall first, then answer faithfulness and citation accuracy, and close the loop with a de-biased judge.</p>
+<div class="tp-sec">
+<div class="tp-lab">Read in this order</div>
+<ol class="t-pathsteps">
+<li><a href="/en/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/?path=for-rag-eval">RAG (Retrieval-Augmented Generation)</a></li>
+<li><a href="/en/term/%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2/?path=for-rag-eval">Hybrid retrieval</a></li>
+<li><a href="/en/term/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E7%8E%87/?path=for-rag-eval">Retrieval Recall</a></li>
+<li><a href="/en/term/%E9%87%8D%E6%8E%92%EF%BC%88Reranking%EF%BC%89/?path=for-rag-eval">Reranking</a></li>
+<li><a href="/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%BF%A0%E5%AE%9E%E5%BA%A6/?path=for-rag-eval">Context Faithfulness</a></li>
+<li><a href="/en/term/%E5%BC%95%E7%94%A8%E5%87%86%E7%A1%AE%E7%8E%87/?path=for-rag-eval">Citation Accuracy</a></li>
+<li><a href="/en/guide/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E4%B8%8D%E5%A4%9F%E6%80%8E%E4%B9%88%E5%8A%9E/?path=for-rag-eval">What to Do When Retrieval Recall Is Low</a></li>
+<li><a href="/en/guide/%E5%BC%95%E7%94%A8%E6%A0%B8%E9%AA%8C%E6%80%8E%E4%B9%88%E8%87%AA%E5%8A%A8%E5%8C%96/?path=for-rag-eval">How to Automate Citation Checking</a></li>
+<li><a href="/en/guide/LLM%20%E5%BD%93%E8%AF%84%E5%AE%A1%E6%80%8E%E4%B9%88%E5%8E%BB%E5%81%8F%E5%B7%AE/?path=for-rag-eval">De-biasing LLM-as-a-Judge</a></li>
+<li><a href="/en/guide/%E8%AF%84%E6%B5%8B%E6%B1%A1%E6%9F%93%E6%80%8E%E4%B9%88%E6%8E%92%E6%9F%A5/?path=for-rag-eval">How to Investigate Benchmark Contamination</a></li>
+</ol>
+</div>
+<div class="t-check" id="checkpoint">
+<div class="t-check-h">Checkpoint</div>
+<ol>
+<li>When an answer is wrong, how do you tell whether retrieval missed it or generation invented it?</li>
+<li>High Recall@k but poor answers — what could explain it?</li>
+<li>Does high faithfulness mean the answer is correct? Why?</li>
+<li>Which three error types should citation accuracy separate?</li>
+<li>When an LLM grades RAG answers, which de-biasing controls are essential?</li>
+<li>How do you confirm your evaluation set is not contaminated by training data?</li>
+<li>How should keyword and vector results be merged in hybrid retrieval rather than simply concatenated?</li>
+<li>When retrieval recall is low, should you change the index, the query or the reranker, and how do you decide?</li>
+<li>What two steps must automated citation checking take so a link is not mistaken for support?</li>
+<li>After RAG launches, which two signal families should be watched besides accuracy?</li>
+</ol>
+</div>
+<p class="tp-p">Try answering before opening the reference. Revisit the relevant step above if needed. These answers highlight key ideas; you do not need to repeat the wording.</p>
+<details class="tp-sec"><summary>Question 1 · Reference answer</summary><p class="tp-p">First check whether the gold evidence appears in retrieved results: if not, fix recall through queries, chunking, hybrid retrieval or reranking; if it appears but the answer drifts, it is generation or prompting — check faithfulness and instructions.</p><p><a href="/en/term/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E7%8E%87/?path=for-rag-eval">Revisit this concept</a></p></details>
+<details class="tp-sec"><summary>Question 2 · Reference answer</summary><p class="tp-p">The evidence may rank too low to be used, chunks may be split, evidence may conflict, reranking may demote the right passage, or the generator may ignore context; the question may also need synthesis across several sources.</p><p><a href="/en/term/%E9%87%8D%E6%8E%92%EF%BC%88Reranking%EF%BC%89/?path=for-rag-eval">Revisit this concept</a></p></details>
+<details class="tp-sec"><summary>Question 3 · Reference answer</summary><p class="tp-p">No. Faithfulness only measures whether the answer stays within the given context; if the context is stale or wrong, a faithful answer is still wrong. Check retrieval quality and source reliability too.</p><p><a href="/en/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%BF%A0%E5%AE%9E%E5%BA%A6/?path=for-rag-eval">Revisit this concept</a></p></details>
+<details class="tp-sec"><summary>Question 4 · Reference answer</summary><p class="tp-p">Citing irrelevant content, citing a related passage but over-inferring, and inventing a nonexistent source; count each separately, with invention the most serious.</p><p><a href="/en/term/%E5%BC%95%E7%94%A8%E5%87%86%E7%A1%AE%E7%8E%87/?path=for-rag-eval">Revisit this concept</a></p></details>
+<details class="tp-sec"><summary>Question 5 · Reference answer</summary><p class="tp-p">Randomise comparison order, hide model names, give an explicit rubric and require evidence, calibrate on a small human-labelled set and report agreement; analyse large length differences separately.</p><p><a href="/en/guide/LLM%20%E5%BD%93%E8%AF%84%E5%AE%A1%E6%80%8E%E4%B9%88%E5%8E%BB%E5%81%8F%E5%B7%AE/?path=for-rag-eval">Revisit this concept</a></p></details>
+<details class="tp-sec"><summary>Question 6 · Reference answer</summary><p class="tp-p">Compare original with paraphrased or perturbed items, check near-duplicates and verbatim completion signals, and report public scores next to a private held-out set; replace items or rebuild the set if contamination is likely.</p><p><a href="/en/guide/%E8%AF%84%E6%B5%8B%E6%B1%A1%E6%9F%93%E6%80%8E%E4%B9%88%E6%8E%92%E6%9F%A5/?path=for-rag-eval">Revisit this concept</a></p></details>
+<details class="tp-sec"><summary>Question 7 · Reference answer</summary><p class="tp-p">Fetch candidates from each, normalise scores or fuse ranks (e.g. RRF), deduplicate by document, then pass to a reranker; log each retriever’s hits and misses to tell lexical from semantic failures. Putting keyword results before vector results makes an arbitrary order dominate the context.</p><p><a href="/en/term/%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2/?path=for-rag-eval">Revisit this concept</a></p></details>
+<details class="tp-sec"><summary>Question 8 · Reference answer</summary><p class="tp-p">Check whether the missed document is even in the candidate set: if absent, fix chunking, index or query rewriting; if present but ranked low, fix ranking or reranking. Do not swap embedding models first; add hybrid retrieval, query expansion and metadata filters, then compare recall on a fixed set.</p><p><a href="/en/guide/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E4%B8%8D%E5%A4%9F%E6%80%8E%E4%B9%88%E5%8A%9E/?path=for-rag-eval">Revisit this concept</a></p></details>
+<details class="tp-sec"><summary>Question 9 · Reference answer</summary><p class="tp-p">First locate the claim and the cited passage, then judge whether that passage semantically supports the claim, including numbers, negation, scope and time. Reachability or keyword overlap alone lets “source exists but does not support” errors through; output support, partial, unsupported and unclear, with sampled reviews.</p><p><a href="/en/guide/%E5%BC%95%E7%94%A8%E6%A0%B8%E9%AA%8C%E6%80%8E%E4%B9%88%E8%87%AA%E5%8A%A8%E5%8C%96/?path=for-rag-eval">Revisit this concept</a></p></details>
+<details class="tp-sec"><summary>Question 10 · Reference answer</summary><p class="tp-p">Retrieval signals: zero-result rate, query types with weak recall, index lag and document freshness. Generation signals: missing citations, falling faithfulness, refusal and hand-off rates. Attribute feedback and sampled failures to one side to decide whether to add corpus, fix retrieval or change prompting and refusal policy.</p><p><a href="/en/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/?path=for-rag-eval">Revisit this concept</a></p></details>
+<section class="tp-sec tp-handoff">
+<h2>Where to practise after this route</h2>
+<p class="tp-p">This route gets the concepts across. Do not reread it; pick one place below and use what you just learned once.</p>
+<div class="t-grid t-grid-3">
+<div class="t-pathcard"><h3><a href="https://papers.specul.com/en/">Read the original paper and check the numbers</a></h3><p class="t-pathlead">Each paper card states the question, evidence and limits. Check the numbers in the abstract against the paper.</p><a class="t-pathgo" href="https://papers.specul.com/en/">Open →</a></div>
+<div class="t-pathcard"><h3><a href="https://models.specul.com/en/">Check family generations and quant builds</a></h3><p class="t-pathlead">Split one name into generation, context, quant build and licence. Do not mistake an old card for a new model.</p><a class="t-pathgo" href="https://models.specul.com/en/">Open →</a></div>
+<div class="t-pathcard"><h3><a href="https://learn.specul.com/en/atlas/">Reconnect the theory to the concept map</a></h3><p class="t-pathlead">Return to the map after the paper and see which terms changed meaning, so the knowledge does not stay in scattered points.</p><a class="t-pathgo" href="https://learn.specul.com/en/atlas/">Open →</a></div>
+</div>
+</section>
+<div class="tp-sec">
+<div class="tp-lab">Other paths</div>
+<p class="tp-p"><a href="/en/path/quick-start/">The Half-Hour Primer</a> · <a href="/en/path/afternoon-principles/">One Afternoon Under the Hood</a> · <a href="/en/path/full-week/">The Full Week</a> · <a href="/en/path/for-writers/">The Writer's Route</a> · <a href="/en/path/for-builders/">The Builder's Route</a> · <a href="/en/path/for-managers/">The Decision-Maker's Route</a> · <a href="/en/path/for-researchers/">The Researcher's Route</a> · <a href="/en/path/for-operators/">The Operator's Route</a> · <a href="/en/path/for-consumers/">The Everyday User's Route</a> · <a href="/en/path/for-creators/">The Image / Video / Audio Creator's Route</a> · <a href="/en/path/for-safety-review/">The Safety and Compliance Review Route</a> · <a href="/en/path/for-eval-builders/">The Evaluation and Quality Route</a> · <a href="/en/path/for-agent-builders/">The Agent Builder’s Route</a> · <a href="/en/path/for-robotics/">Robot software and learning route</a> · <a href="/en/path/for-office/">The Office Route</a> · <a href="/en/path/for-data/">The Data &amp; RAG Route</a> · <a href="/en/path/for-data-stewards/">The Data Governance and Licence Audit Route</a> · <a href="/en/path/for-inference-compute/">The Inference-Time Compute and Distillation Route</a> · <a href="/en/path/for-teachers/">The Teacher Route</a> · <a href="/en/path/for-embodied-ai/">The Embodied AI and World Models Route</a></p>
+</div>
+</article>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/en/">Papers</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/en/">Chain</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/correct.html">Corrections</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
+</nav>
+</body>
+</html>
