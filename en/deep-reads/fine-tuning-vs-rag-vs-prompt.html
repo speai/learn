@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Prompting, RAG and fine-tuning: three ways to adapt a model … — Specul</title>
+  <meta name="description" content="Match the missing piece—knowledge, format, style or capability—to the cheapest maintainable option." />
+  <link rel="canonical" href="https://learn.specul.com/en/deep-reads/fine-tuning-vs-rag-vs-prompt.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Prompting, RAG and fine-tuning: three ways to adapt a model …" />
+  <meta property="og:url" content="https://learn.specul.com/en/deep-reads/fine-tuning-vs-rag-vs-prompt.html" />
+  <meta property="og:title" content="Prompting, RAG and fine-tuning: three ways to adapt a model … — Specul" />
+  <meta property="og:description" content="Match the missing piece—knowledge, format, style or capability—to the cheapest maintainable option." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../../site.css?v=06f0eefdbe8a" />
+  <link rel="alternate" hreflang="zh-CN" href="https://learn.specul.com/deep-reads/fine-tuning-vs-rag-vs-prompt.html" /><link rel="alternate" hreflang="en" href="https://learn.specul.com/en/deep-reads/fine-tuning-vs-rag-vs-prompt.html" /><link rel="alternate" hreflang="x-default" href="https://learn.specul.com/deep-reads/fine-tuning-vs-rag-vs-prompt.html" /><link rel="stylesheet" href="../../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Prompting, RAG and fine-tuning: three ways to adap… — Specul","description":"Match the missing piece—knowledge, format, style or capability—to the cheapest maintainable option.","url":"https://learn.specul.com/en/deep-reads/fine-tuning-vs-rag-vs-prompt.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/" aria-current="page"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/" aria-current="page"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>出版级深读 · 学 AI · 适配方案</span><span data-en>Deep read · Learn · adaptation options</span></p>
+  <h1 class="hub-title"><span data-zh>提示、RAG 与微调怎么选：三种让模型适配业务的方式</span><span data-en>Prompting, RAG and fine-tuning: three ways to adapt a model to your business</span></h1>
+  <p class="hub-lede"><span data-zh>按“缺知识、缺格式、缺风格、缺能力”四类问题，选择成本最低且可维护的方案。</span><span data-en>Match the missing piece—knowledge, format, style or capability—to the cheapest maintainable option.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：产品经理与业务负责人、评估 AI 项目技术路线的工程团队；读完能做：拿到需求能判断用提示、RAG、微调还是直接换模型/流程。；预计 14 分钟。最后核验：2026-12-19。</span><span data-en>Best for: Product managers and business owners, Engineering teams choosing an AI approach; after reading you can: Decide among prompting, RAG, fine-tuning or changing model/process.; about 14 minutes. Last checked: 2026-12-19.</span></p>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></a><a href="#s1"><span data-zh>先分清问题类型</span><span data-en>Classify the gap first</span></a><a href="#s2"><span data-zh>提示工程：零成本的第一站</span><span data-en>Prompting: the zero-cost first stop</span></a><a href="#s3"><span data-zh>RAG：把知识放在模型外面</span><span data-en>RAG: keep knowledge outside the model</span></a><a href="#s4"><span data-zh>微调：教模型稳定的行为与格式</span><span data-en>Fine-tuning: teaching steady behaviour and format</span></a><a href="#s5"><span data-zh>一个决策顺序，帮你少走弯路</span><span data-en>A decision order that avoids detours</span></a><a href="#s6"><span data-zh>混合方案也很常见</span><span data-en>Hybrids are common</span></a><a href="#fail"><span data-zh>失败边界</span><span data-en>Failure boundaries</span></a><a href="#next"><span data-zh>下一步</span><span data-en>Next steps</span></a><a href="#sources"><span data-zh>来源</span><span data-en>Sources</span></a></nav>
+<section class="hub-answer" id="answer"><h2><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></h2><ul><li><span data-zh>缺知识用 RAG；缺格式和风格先试提示；缺稳定行为才考虑微调；缺基础能力就换模型。</span><span data-en>Missing knowledge: RAG. Missing format or style: prompt first. Missing consistent behaviour: fine-tune. Missing capability: change model.</span></li><li><span data-zh>微调不是知识注入的可靠方式，事实仍会过时和编造。</span><span data-en>Fine-tuning is not a reliable knowledge store; facts still go stale and get invented.</span></li><li><span data-zh>每上一项复杂度，都要能回答“维护与回滚谁负责”。</span><span data-en>For every added complexity, name who maintains and rolls it back.</span></li></ul></section>
+<section class="hub-section" id="s1"><h2 class="hub-h2"><span data-zh>先分清问题类型</span><span data-en>Classify the gap first</span></h2><p class="lede"><span data-zh>“模型答错了”至少有四种原因：它不知道这条信息（缺知识）、它知道但格式不对（缺约束）、它风格不符合品牌（缺示例）、它根本做不到这个推理或模态（缺能力）。四种原因对应四种不同解法，选错就会白费功夫。</span><span data-en>A wrong answer can mean missing knowledge, wrong format, wrong style or missing capability. Each has a different fix; choosing wrong wastes effort.</span></p><p class="lede"><span data-zh>最常见的错误是拿微调去补知识：微调教的是“怎么回答”，不是一本可随时更新的数据库。制度、产品、价格一变，微调模型里的旧知识就成了新的幻觉来源。</span><span data-en>The most common mistake is fine-tuning for knowledge: it teaches how to answer, not a live database. When policies or products change, embedded facts become new hallucinations.</span></p></section><section class="hub-section" id="s2"><h2 class="hub-h2"><span data-zh>提示工程：零成本的第一站</span><span data-en>Prompting: the zero-cost first stop</span></h2><p class="lede"><span data-zh>清晰的系统提示、任务分解、输出格式约束、少量示例（few-shot）就能解决大量格式、语气与流程问题。它可读、可版本化、可回滚，也是排查问题最快的入口。</span><span data-en>A clear system prompt, task decomposition, output-format constraints and a few examples solve many format, tone and workflow issues. Prompts are readable, versionable, reversible and fastest to debug.</span></p><p class="lede"><span data-zh>提示的边界在于：它不能稳定地教会模型没见过的私有事实，也不能把长输出的一致性拉满到 100%。当提示越堆越长、冲突规则越来越多时，就该考虑换别的层次了。</span><span data-en>Prompt limits: it cannot reliably teach private facts or guarantee 100% long-output consistency. When prompts grow long and conflicting, move to another layer.</span></p></section><section class="hub-section" id="s3"><h2 class="hub-h2"><span data-zh>RAG：把知识放在模型外面</span><span data-en>RAG: keep knowledge outside the model</span></h2><p class="lede"><span data-zh>RAG 适合知识密集、更新频繁、需要出处与权限控制的场景：企业制度、产品文档、工单、研究资料。它把“知道什么”交给可检索的资料库，把“怎么答”交给模型。</span><span data-en>RAG fits knowledge-heavy, frequently updated, citation- and permission-sensitive work: policies, product docs, tickets, research. It gives “what is known” to a retriever and “how to answer” to the model.</span></p><p class="lede"><span data-zh>代价是它引入了解析、切分、检索与引用四个可出错环节，需要持续维护。资料质量差、权限不清的场景，先整理资料比上 RAG 更重要。</span><span data-en>The cost is four failure points—parsing, chunking, retrieval, citation—that need upkeep. With poor sources or unclear permissions, organising content matters more than adding RAG.</span></p></section><section class="hub-section" id="s4"><h2 class="hub-h2"><span data-zh>微调：教模型稳定的行为与格式</span><span data-en>Fine-tuning: teaching steady behaviour and format</span></h2><p class="lede"><span data-zh>监督微调（SFT）用成对输入输出示例调整模型行为，适合：稳定特定的回复风格、固定复杂输出结构、把长提示里的规则内化、提升某个窄任务的准确率。参数高效方法如 LoRA 只训练少量附加权重，成本低于全参微调。</span><span data-en>Supervised fine-tuning uses input–output pairs to shape behaviour: consistent tone, complex output schemas, internalising long prompt rules, lifting accuracy on a narrow task. Parameter-efficient methods such as LoRA train small adapters at lower effort than full tuning.</span></p><p class="lede"><span data-zh>微调需要高质量、数量足够且覆盖边界情况的示例数据，还要处理“灾难性遗忘”（新微调让原有能力变差）与许可问题（数据是否有权训练、模型许可是否允许衍生）。上线后模型升级也要重新微调。</span><span data-en>Fine-tuning needs quality data covering edge cases, handles catastrophic forgetting and licensing (training-data rights and derivative permissions), and must be redone after base-model upgrades.</span></p></section><section class="hub-section" id="s5"><h2 class="hub-h2"><span data-zh>一个决策顺序，帮你少走弯路</span><span data-en>A decision order that avoids detours</span></h2><p class="lede"><span data-zh>按复杂度从低到高依次尝试，每一步都有明确的通过标准：提示能否把格式通过率拉到可接受？RAG 能否把知识类问题的命中拉到可接受？只有当两者都到位但行为仍不稳定时，才投入微调。</span><span data-en>Try in order of growing complexity with explicit pass marks: can prompting reach acceptable format adherence? Can RAG reach acceptable knowledge hit rate? Only when both pass but behaviour is still unstable should you fine-tune.</span></p></section><section class="hub-section" id="s6"><h2 class="hub-h2"><span data-zh>混合方案也很常见</span><span data-en>Hybrids are common</span></h2><p class="lede"><span data-zh>成熟产品往往是组合：系统提示定约束、RAG 供知识、小模型微调做分类或改写、规则和小工具处理确定性计算，最后用一层审核检查输出。组合的关键是每一层职责单一、可单独替换，并且有统一的日志能看清答案经过了哪些环节。</span><span data-en>Mature products combine layers: prompts for constraints, RAG for knowledge, a small tuned model for classification or rewriting, rules and tools for deterministic work, and a review layer. Each layer should have one job, be replaceable and be visible in logs.</span></p></section>
+
+<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh>失败边界与常见误读</span><span data-en>Failure boundaries and misreadings</span></h2><section class="hub-checklist"><h2><span data-zh>这些情况会失效</span><span data-en>Where this breaks</span></h2><ul><li><span data-zh>用微调塞入会变化的制度，更新一次重训一次。</span><span data-en>Embedding changing policies in a tuned model and retraining each update.</span></li><li><span data-zh>数据没授权就拿去微调，上线后面临下架。</span><span data-en>Fine-tuning on unlicensed data and facing takedown after launch.</span></li><li><span data-zh>提示、RAG、微调同时上，出了问题分不清是哪层。</span><span data-en>Launching prompt, RAG and fine-tuning together so failures cannot be attributed.</span></li><li><span data-zh>微调后不做回归，原有通用能力退化没被发现。</span><span data-en>No regression after fine-tuning, missing degraded general ability.</span></li></ul></section></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>本页不比较各方案的价格与效果数字；是否微调与能否微调还需核对模型许可与数据授权。</span><span data-en>No price or performance comparisons; fine-tuning eligibility also depends on model licences and data rights.</span></p></aside>
+<section class="hub-section" id="next"><h2 class="hub-h2"><span data-zh>下一步</span><span data-en>Next steps</span></h2><div class="hub-cards"><a class="hub-card" href="https://learn.specul.com/deep-reads/fine-tuning-vs-rag-vs-prompt.html"><b><span data-zh>提示、RAG 与微调怎么选：三种让模型适配业务的方式</span><span data-en>Prompting, RAG and fine-tuning: three ways to adapt a model to your business</span></b><span><span data-zh>学 AI · “模型答错了”至少有四种原因：它不知道这条信息（缺知识）、它知道但格式不对（缺约束）、它风格不符合品牌（缺示例…</span><span data-en>Learn · A wrong answer can mean missing knowledge, wrong format, wrong style …</span></span></a><a class="hub-card" href="https://learn.specul.com/en/deep-reads/fine-tuning-vs-rag-vs-prompt.html"><b><span data-zh>提示、RAG 与微调怎么选：三种让模型适配业务的方式</span><span data-en>Prompting, RAG and fine-tuning: three ways to adapt a model to your business</span></b><span><span data-zh>学 AI · “模型答错了”至少有四种原因：它不知道这条信息（缺知识）、它知道但格式不对（缺约束）、它风格不符合品牌（缺示例…</span><span data-en>Learn · A wrong answer can mean missing knowledge, wrong format, wrong style …</span></span></a><a class="hub-card" href="https://learn.specul.com/course/lora-and-parameter-efficient-finetuning/"><b><span data-zh>LoRA 与参数高效微调：消费级卡也能微调</span><span data-en>LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards</span></b><span><span data-zh>学 AI · 消费级卡也能微调。这一课讲 LoRA 与参数高效微调：LoRA 原理（冻住原权重、训低秩补丁 B·A）、参数量…</span><span data-en>Learn · Fine-tuning on consumer cards. This lesson covers LoRA and parameter-…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/toolkit-prompt-context.html"><b><span data-zh>工具箱：提示词、上下文预算、RAG 清单、选型表</span><span data-en>Toolkit: prompt and context</span></b><span><span data-zh>工具 · 四个可直接复制的文本块：提示词结构、上下文预算表、RAG 分块与重排清单、模型选型工作表。</span><span data-en>Tools · Four copyable text blocks: a prompt structure, a context budget table…</span></span></a><a class="hub-card" href="https://oss.specul.com/scenes/training-finetune.html"><b><span data-zh>训练与微调</span><span data-en>Training &amp; Fine-tuning</span></b><span><span data-zh>开源库 · 把现成模型改成你自己的：从单卡 QLoRA 到多机 RLHF，先看显存、并行方式与可复现性。</span><span data-en>OSS · Turn a base model into your own: from single-GPU QLoRA to multi-node …</span></span></a><a class="hub-card" href="https://specul.com/en/hubs/distillation-finetuning.html"><b><span data-zh>模型蒸馏与微调</span><span data-en>Distillation and fine-tuning</span></b><span><span data-zh>主站 · 微调是用自有数据继续训练模型；蒸馏是让小模型学习大模型的输出分布或推理过程。它们适合稳定、可重复、格式或领域术…</span><span data-en>Home · Fine-tuning continues training on your data; distillation teaches a s…</span></span></a></div></section>
+<section class="hub-section hub-related"><h2 class="hub-h2"><span data-zh>同主题延伸</span><span data-en>Related reading</span></h2><div class="hub-cards"><a class="hub-card" href="https://learn.specul.com/deep-reads/fine-tuning-vs-rag-vs-prompt.html"><b><span data-zh>提示、RAG 与微调怎么选：三种让模型适配业务的方式</span><span data-en>Prompting, RAG and fine-tuning: three ways to adapt a model to your business</span></b><span><span data-zh>学 AI · “模型答错了”至少有四种原因：它不知道这条信息（缺知识）、它知道但格式不对（缺约束）、它风格不符合品牌（缺示例…</span><span data-en>Learn · A wrong answer can mean missing knowledge, wrong format, wrong style …</span></span></a><a class="hub-card" href="https://learn.specul.com/en/deep-reads/fine-tuning-vs-rag-vs-prompt.html"><b><span data-zh>提示、RAG 与微调怎么选：三种让模型适配业务的方式</span><span data-en>Prompting, RAG and fine-tuning: three ways to adapt a model to your business</span></b><span><span data-zh>学 AI · “模型答错了”至少有四种原因：它不知道这条信息（缺知识）、它知道但格式不对（缺约束）、它风格不符合品牌（缺示例…</span><span data-en>Learn · A wrong answer can mean missing knowledge, wrong format, wrong style …</span></span></a><a class="hub-card" href="https://learn.specul.com/course/lora-and-parameter-efficient-finetuning/"><b><span data-zh>LoRA 与参数高效微调：消费级卡也能微调</span><span data-en>LoRA and parameter-efficient fine-tuning: fine-tuning on consumer cards</span></b><span><span data-zh>学 AI · 消费级卡也能微调。这一课讲 LoRA 与参数高效微调：LoRA 原理（冻住原权重、训低秩补丁 B·A）、参数量…</span><span data-en>Learn · Fine-tuning on consumer cards. This lesson covers LoRA and parameter-…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/toolkit-prompt-context.html"><b><span data-zh>工具箱：提示词、上下文预算、RAG 清单、选型表</span><span data-en>Toolkit: prompt and context</span></b><span><span data-zh>工具 · 四个可直接复制的文本块：提示词结构、上下文预算表、RAG 分块与重排清单、模型选型工作表。</span><span data-en>Tools · Four copyable text blocks: a prompt structure, a context budget table…</span></span></a><a class="hub-card" href="https://oss.specul.com/scenes/training-finetune.html"><b><span data-zh>训练与微调</span><span data-en>Training &amp; Fine-tuning</span></b><span><span data-zh>开源库 · 把现成模型改成你自己的：从单卡 QLoRA 到多机 RLHF，先看显存、并行方式与可复现性。</span><span data-en>OSS · Turn a base model into your own: from single-GPU QLoRA to multi-node …</span></span></a><a class="hub-card" href="https://specul.com/en/hubs/distillation-finetuning.html"><b><span data-zh>模型蒸馏与微调</span><span data-en>Distillation and fine-tuning</span></b><span><span data-zh>主站 · 微调是用自有数据继续训练模型；蒸馏是让小模型学习大模型的输出分布或推理过程。它们适合稳定、可重复、格式或领域术…</span><span data-en>Home · Fine-tuning continues training on your data; distillation teaches a s…</span></span></a></div></section>
+<section class="hub-section" id="more"><h2 class="hub-h2"><span data-zh>本站更多深读</span><span data-en>More deep reads on this site</span></h2><div class="hub-cards"><a class="hub-card" href="index.html"><b><span data-zh>本站全部出版级深读</span><span data-en>All deep reads on this site</span></b><span><span data-zh>按主题查看本站所有深读长文</span><span data-en>Browse every deep read on this site by topic</span></span></a><a class="hub-card" href="agent-loop-and-tools.html"><b><span data-zh>Agent 循环与工具调用：模型如何从“会说”变成“会做”</span><span data-en>The agent loop and tool calling: how models go from talking to doing</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="ai-cost-structure.html"><b><span data-zh>AI 成本结构怎么读：token、算力与运维的口径</span><span data-en>Reading AI cost structure: tokens, compute and operations</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="context-window-and-memory.html"><b><span data-zh>上下文窗口、KV 缓存与“记忆”：长任务为什么容易丢信息</span><span data-en>Context windows, KV cache and “memory”: why long tasks lose information</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="evaluation-without-first-party-tests.html"><b><span data-zh>没有自测评测时，怎样读懂别人的评测与模型声明</span><span data-en>Without first-party benchmarks: how to read others’ evaluations and model claims</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="how-llm-works.html"><b><span data-zh>大模型是怎么“想”的：从分词、注意力到逐字生成</span><span data-en>How a language model “thinks”: from tokens and attention to next-token generation</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="inference-serving-metrics.html"><b><span data-zh>读懂推理服务指标：首 token 延迟、生成速度、吞吐与显存</span><span data-en>Understanding serving metrics: TTFT, token rate, throughput and memory</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://arxiv.org/abs/2106.09685" rel="noopener" target="_blank">LoRA 论文</a></li><li><a href="https://huggingface.co/docs/transformers/training" rel="noopener" target="_blank">Fine-tuning 语言模型综述（Hugging Face）</a></li><li><a href="https://arxiv.org/abs/2005.11401" rel="noopener" target="_blank">RAG 原始论文</a></li><li><a href="https://platform.openai.com/docs/guides/fine-tuning" rel="noopener" target="_blank">OpenAI 微调指南</a></li></ul></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>

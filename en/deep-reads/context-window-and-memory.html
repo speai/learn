@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Context windows, KV cache and “memory”: why long tasks lose … — Specul</title>
+  <meta name="description" content="Break “the model forgets” into four concrete issues: window limit, cache memory, information position and cross-session storage." />
+  <link rel="canonical" href="https://learn.specul.com/en/deep-reads/context-window-and-memory.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Context windows, KV cache and “memory”: why long tasks lose …" />
+  <meta property="og:url" content="https://learn.specul.com/en/deep-reads/context-window-and-memory.html" />
+  <meta property="og:title" content="Context windows, KV cache and “memory”: why long tasks lose … — Specul" />
+  <meta property="og:description" content="Break “the model forgets” into four concrete issues: window limit, cache memory, information position and cross-session storage." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../../site.css?v=06f0eefdbe8a" />
+  <link rel="alternate" hreflang="zh-CN" href="https://learn.specul.com/deep-reads/context-window-and-memory.html" /><link rel="alternate" hreflang="en" href="https://learn.specul.com/en/deep-reads/context-window-and-memory.html" /><link rel="alternate" hreflang="x-default" href="https://learn.specul.com/deep-reads/context-window-and-memory.html" /><link rel="stylesheet" href="../../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Context windows, KV cache and “memory”: why long t… — Specul","description":"Break “the model forgets” into four concrete issues: window limit, cache memory, information position and cross-session storage.","url":"https://learn.specul.com/en/deep-reads/context-window-and-memory.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/" aria-current="page"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/" aria-current="page"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>出版级深读 · 学 AI · 上下文与记忆</span><span data-en>Deep read · Learn · context and memory</span></p>
+  <h1 class="hub-title"><span data-zh>上下文窗口、KV 缓存与“记忆”：长任务为什么容易丢信息</span><span data-en>Context windows, KV cache and “memory”: why long tasks lose information</span></h1>
+  <p class="hub-lede"><span data-zh>把“模型记不住”拆成四个具体问题：窗口上限、缓存显存、信息位置与跨会话存储。</span><span data-en>Break “the model forgets” into four concrete issues: window limit, cache memory, information position and cross-session storage.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：开发 RAG 与长文档应用的工程师、设计客服与个人助手的产品的同学；读完能做：能为长任务设计分段、检索、摘要与外部状态存储方案。；预计 14 分钟。最后核验：2026-12-19。</span><span data-en>Best for: Engineers building RAG and long-document apps, Product teams designing assistants; after reading you can: Design chunking, retrieval, summarisation and external state for long tasks.; about 14 minutes. Last checked: 2026-12-19.</span></p>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></a><a href="#s1"><span data-zh>窗口上限：一次能看多少 token</span><span data-en>Window limit: how many tokens at once</span></a><a href="#s2"><span data-zh>KV 缓存：长上下文的显存账单</span><span data-en>KV cache: the memory bill of long context</span></a><a href="#s3"><span data-zh>“丢失在中间”：位置决定利用率</span><span data-en>Lost in the middle: position affects use</span></a><a href="#s4"><span data-zh>跨会话记忆：不是模型记住，是应用记住</span><span data-en>Cross-session memory: the app remembers, not the model</span></a><a href="#s5"><span data-zh>实用策略：怎样在有限窗口里装下更多有效信息</span><span data-en>Practical tactics: fitting more useful information into a limited window</span></a><a href="#fail"><span data-zh>失败边界</span><span data-en>Failure boundaries</span></a><a href="#next"><span data-zh>下一步</span><span data-en>Next steps</span></a><a href="#sources"><span data-zh>来源</span><span data-en>Sources</span></a></nav>
+<section class="hub-answer" id="answer"><h2><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></h2><ul><li><span data-zh>上下文窗口是单次请求的硬上限，和模型长期记忆无关。</span><span data-en>The window is a per-request hard limit, unrelated to long-term memory.</span></li><li><span data-zh>KV 缓存让生成更快，但显存随上下文长度和并发线性增长。</span><span data-en>KV cache speeds generation but memory grows with context and concurrency.</span></li><li><span data-zh>长任务要配外部状态：摘要、待办、检索库与用户档案。</span><span data-en>Long tasks need external state: summaries, to-dos, retrieval stores and profiles.</span></li><li><span data-zh>有效长度通常短于声明长度，必须用你自己的任务测。</span><span data-en>Effective length is usually shorter than stated; test on your own tasks.</span></li></ul></section>
+<section class="hub-section" id="s1"><h2 class="hub-h2"><span data-zh>窗口上限：一次能看多少 token</span><span data-en>Window limit: how many tokens at once</span></h2><p class="lede"><span data-zh>每次调用模型时，系统提示、对话历史、检索片段、工具结果和用户输入都会被拼成一个请求。总长度超过模型上限，最前面或最中间的内容就会被截断、摘要或直接拒绝。</span><span data-en>Each call packs system prompt, history, retrieved chunks, tool results and user input into one request. Beyond the limit, earliest or middle content is truncated, summarised or rejected.</span></p><p class="lede"><span data-zh>因此“支持 1M 上下文”只说明模型能接收这个长度，并不说明它在这个长度下还能准确找到并利用每一条信息。</span><span data-en>So “supports 1M context” means it accepts that length, not that it accurately uses every item within it.</span></p></section><section class="hub-section" id="s2"><h2 class="hub-h2"><span data-zh>KV 缓存：长上下文的显存账单</span><span data-en>KV cache: the memory bill of long context</span></h2><p class="lede"><span data-zh>生成每个 token 时，模型会缓存前文各层的键值向量，避免重复计算。上下文越长、并发越高，这份缓存越大，往往比模型权重本身还占显存。</span><span data-en>When generating each token the model caches key/value vectors from earlier layers to avoid recomputation. Longer context and higher concurrency make this cache large—often bigger than the weights.</span></p><p class="lede"><span data-zh>这也是为什么长上下文推理更慢、更贵、更容易显存不足。常见工程手段包括分组查询注意力、KV 量化、前缀缓存与分页管理（如 PagedAttention）。</span><span data-en>That is why long-context inference is slower, costlier and prone to OOM. Common techniques include grouped-query attention, KV quantisation, prefix caching and paged memory (PagedAttention).</span></p></section><section class="hub-section" id="s3"><h2 class="hub-h2"><span data-zh>“丢失在中间”：位置决定利用率</span><span data-en>Lost in the middle: position affects use</span></h2><p class="lede"><span data-zh>研究发现，模型对输入开头和结尾的信息利用较好，对中间大段内容的召回明显下降。把关键约束埋在长文档中间，是提示设计里常见的隐性失误。</span><span data-en>Models use information at the start and end of input better than the middle. Burying key constraints mid-document is a common hidden mistake.</span></p><p class="lede"><span data-zh>工程上可以缓解：把关键指令放在开头和结尾各说一次，长文档先做检索只放入相关片段，引用时标注原文位置以便核对。</span><span data-en>Mitigate by repeating key instructions at start and end, retrieving only relevant chunks from long docs, and citing positions for verification.</span></p></section><section class="hub-section" id="s4"><h2 class="hub-h2"><span data-zh>跨会话记忆：不是模型记住，是应用记住</span><span data-en>Cross-session memory: the app remembers, not the model</span></h2><p class="lede"><span data-zh>模型本身不保存会话。所谓“记忆功能”都是应用层在做：把用户偏好、历史摘要、事实条目存进数据库或向量库，在下一次请求时挑选相关内容拼进上下文。</span><span data-en>Models do not store sessions. “Memory” is application logic: storing preferences, summaries and facts in databases or vector stores and selecting relevant items for the next prompt.</span></p><p class="lede"><span data-zh>这也是记忆出错的原因：存了过期信息、没有区分事实与推断、检索到不相关条目、或用户无法查看和删除。好的记忆设计必须可查看、可纠正、可删除。</span><span data-en>That is also why memory fails: stale facts, mixing facts with inference, irrelevant retrieval, no user view or delete. Good memory must be inspectable, correctable and deletable.</span></p><ol class="hub-steps"><li><span data-zh>短对话：直接保留最近几轮原文</span><span data-en>Short chats: keep recent turns verbatim</span></li><li><span data-zh>长对话：滚动摘要 + 最近原文 + 关键事实表</span><span data-en>Long chats: rolling summary, recent turns and key-fact table</span></li><li><span data-zh>任务型 Agent：外部状态机记录进度与待办</span><span data-en>Task agents: external state machine for progress and to-dos</span></li><li><span data-zh>个性化：用户档案单独存储并可编辑删除</span><span data-en>Personalisation: separate editable and deletable user profile</span></li></ol></section><section class="hub-section" id="s5"><h2 class="hub-h2"><span data-zh>实用策略：怎样在有限窗口里装下更多有效信息</span><span data-en>Practical tactics: fitting more useful information into a limited window</span></h2><p class="lede"><span data-zh>与其追求最大窗口，不如提高每段放入上下文的“信息密度”：先检索再放入、去掉导航与样板文字、把表格压成结构化摘要、只放最近且相关的历史。</span><span data-en>Instead of maximising the window, raise information density: retrieve first, strip boilerplate, compress tables into structured summaries and keep only recent relevant history.</span></p><p class="lede"><span data-zh>对必须全量阅读的长文档（合同、年报），用两阶段：先分块抽取关键字段与证据位置，再汇总核对；不要赌模型一次读完。</span><span data-en>For documents that must be fully read (contracts, annual reports), use two stages: extract fields and evidence per chunk, then aggregate and verify—do not rely on one pass.</span></p></section>
+
+<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh>失败边界与常见误读</span><span data-en>Failure boundaries and misreadings</span></h2><section class="hub-checklist"><h2><span data-zh>这些情况会失效</span><span data-en>Where this breaks</span></h2><ul><li><span data-zh>把整个知识库塞进系统提示，导致又慢又容易漏。</span><span data-en>Stuffing the whole KB into the system prompt: slow and lossy.</span></li><li><span data-zh>长对话不做摘要，历史挤爆窗口后关键约束丢失。</span><span data-en>No summaries in long chats; key constraints vanish when history fills the window.</span></li><li><span data-zh>把声明长度当有效长度，不做长文档问答抽测。</span><span data-en>Mistaking stated for effective length without needle tests.</span></li><li><span data-zh>记忆只增不减，过期信息持续污染回答。</span><span data-en>Append-only memory polluting answers with stale facts.</span></li></ul></section></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>本页不推荐具体模型或推理引擎，也不提供显存价格估算；上下文与缓存机制以各模型技术报告、推理引擎文档为准。</span><span data-en>No model or engine recommendations and no memory pricing; see model reports and serving docs.</span></p></aside>
+<section class="hub-section" id="next"><h2 class="hub-h2"><span data-zh>下一步</span><span data-en>Next steps</span></h2><div class="hub-cards"><a class="hub-card" href="https://learn.specul.com/deep-reads/context-window-and-memory.html"><b><span data-zh>上下文窗口、KV 缓存与“记忆”：长任务为什么容易丢信息</span><span data-en>Context windows, KV cache and “memory”: why long tasks lose information</span></b><span><span data-zh>学 AI · 每次调用模型时，系统提示、对话历史、检索片段、工具结果和用户输入都会被拼成一个请求。总长度超过模型上限，最前面…</span><span data-en>Learn · Each call packs system prompt, history, retrieved chunks, tool result…</span></span></a><a class="hub-card" href="https://learn.specul.com/en/deep-reads/context-window-and-memory.html"><b><span data-zh>上下文窗口、KV 缓存与“记忆”：长任务为什么容易丢信息</span><span data-en>Context windows, KV cache and “memory”: why long tasks lose information</span></b><span><span data-zh>学 AI · 每次调用模型时，系统提示、对话历史、检索片段、工具结果和用户输入都会被拼成一个请求。总长度超过模型上限，最前面…</span><span data-en>Learn · Each call packs system prompt, history, retrieved chunks, tool result…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/agent-development/"><b><span data-zh>Agent 开发：规划、工具、记忆、终止</span><span data-en>Agent development: planning, tools, memory, termination</span></b><span><span data-zh>学 AI · 让模型自己动手。这一课讲 Agent 开发四大件：规划（任务分解成步骤）、工具（模型决定调用、程序执行喂回）、…</span><span data-en>Learn · Making the model act by itself. This lesson covers the four major par…</span></span></a><a class="hub-card" href="https://specul.com/en/hubs/long-context-memory.html"><b><span data-zh>长上下文与记忆</span><span data-en>Long context and memory</span></b><span><span data-zh>主站 · 长上下文指模型单次可接收的 token 数量；记忆则是跨轮次保留信息的设计。两者常被混为一谈：把整本手册塞进窗…</span><span data-en>Home · Long context is the token budget a model accepts in one call; memory …</span></span></a><a class="hub-card" href="https://specul.com/hubs/long-context-memory.html"><b><span data-zh>长上下文与记忆</span><span data-en>Long context and memory</span></b><span><span data-zh>主站 · 长上下文指模型单次可接收的 token 数量；记忆则是跨轮次保留信息的设计。两者常被混为一谈：把整本手册塞进窗…</span><span data-en>Home · Long context is the token budget a model accepts in one call; memory …</span></span></a><a class="hub-card" href="https://specul.com/comparisons/long-context-models.html"><b><span data-zh>长上下文模型：声明长度与工程代价对照</span><span data-en>Long-context models: stated length versus engineering cost</span></b><span><span data-zh>主站 · 选型对照 · 不含价格</span><span data-en>Home · Selection matrix · no pricing</span></span></a></div></section>
+<section class="hub-section hub-related"><h2 class="hub-h2"><span data-zh>同主题延伸</span><span data-en>Related reading</span></h2><div class="hub-cards"><a class="hub-card" href="https://learn.specul.com/deep-reads/context-window-and-memory.html"><b><span data-zh>上下文窗口、KV 缓存与“记忆”：长任务为什么容易丢信息</span><span data-en>Context windows, KV cache and “memory”: why long tasks lose information</span></b><span><span data-zh>学 AI · 每次调用模型时，系统提示、对话历史、检索片段、工具结果和用户输入都会被拼成一个请求。总长度超过模型上限，最前面…</span><span data-en>Learn · Each call packs system prompt, history, retrieved chunks, tool result…</span></span></a><a class="hub-card" href="https://learn.specul.com/en/deep-reads/context-window-and-memory.html"><b><span data-zh>上下文窗口、KV 缓存与“记忆”：长任务为什么容易丢信息</span><span data-en>Context windows, KV cache and “memory”: why long tasks lose information</span></b><span><span data-zh>学 AI · 每次调用模型时，系统提示、对话历史、检索片段、工具结果和用户输入都会被拼成一个请求。总长度超过模型上限，最前面…</span><span data-en>Learn · Each call packs system prompt, history, retrieved chunks, tool result…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/agent-development/"><b><span data-zh>Agent 开发：规划、工具、记忆、终止</span><span data-en>Agent development: planning, tools, memory, termination</span></b><span><span data-zh>学 AI · 让模型自己动手。这一课讲 Agent 开发四大件：规划（任务分解成步骤）、工具（模型决定调用、程序执行喂回）、…</span><span data-en>Learn · Making the model act by itself. This lesson covers the four major par…</span></span></a><a class="hub-card" href="https://specul.com/en/hubs/long-context-memory.html"><b><span data-zh>长上下文与记忆</span><span data-en>Long context and memory</span></b><span><span data-zh>主站 · 长上下文指模型单次可接收的 token 数量；记忆则是跨轮次保留信息的设计。两者常被混为一谈：把整本手册塞进窗…</span><span data-en>Home · Long context is the token budget a model accepts in one call; memory …</span></span></a><a class="hub-card" href="https://specul.com/hubs/long-context-memory.html"><b><span data-zh>长上下文与记忆</span><span data-en>Long context and memory</span></b><span><span data-zh>主站 · 长上下文指模型单次可接收的 token 数量；记忆则是跨轮次保留信息的设计。两者常被混为一谈：把整本手册塞进窗…</span><span data-en>Home · Long context is the token budget a model accepts in one call; memory …</span></span></a><a class="hub-card" href="https://specul.com/comparisons/long-context-models.html"><b><span data-zh>长上下文模型：声明长度与工程代价对照</span><span data-en>Long-context models: stated length versus engineering cost</span></b><span><span data-zh>主站 · 选型对照 · 不含价格</span><span data-en>Home · Selection matrix · no pricing</span></span></a></div></section>
+<section class="hub-section" id="more"><h2 class="hub-h2"><span data-zh>本站更多深读</span><span data-en>More deep reads on this site</span></h2><div class="hub-cards"><a class="hub-card" href="index.html"><b><span data-zh>本站全部出版级深读</span><span data-en>All deep reads on this site</span></b><span><span data-zh>按主题查看本站所有深读长文</span><span data-en>Browse every deep read on this site by topic</span></span></a><a class="hub-card" href="agent-loop-and-tools.html"><b><span data-zh>Agent 循环与工具调用：模型如何从“会说”变成“会做”</span><span data-en>The agent loop and tool calling: how models go from talking to doing</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="ai-cost-structure.html"><b><span data-zh>AI 成本结构怎么读：token、算力与运维的口径</span><span data-en>Reading AI cost structure: tokens, compute and operations</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="evaluation-without-first-party-tests.html"><b><span data-zh>没有自测评测时，怎样读懂别人的评测与模型声明</span><span data-en>Without first-party benchmarks: how to read others’ evaluations and model claims</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="fine-tuning-vs-rag-vs-prompt.html"><b><span data-zh>提示、RAG 与微调怎么选：三种让模型适配业务的方式</span><span data-en>Prompting, RAG and fine-tuning: three ways to adapt a model to your business</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="how-llm-works.html"><b><span data-zh>大模型是怎么“想”的：从分词、注意力到逐字生成</span><span data-en>How a language model “thinks”: from tokens and attention to next-token generation</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="inference-serving-metrics.html"><b><span data-zh>读懂推理服务指标：首 token 延迟、生成速度、吞吐与显存</span><span data-en>Understanding serving metrics: TTFT, token rate, throughput and memory</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://arxiv.org/abs/2307.03172" rel="noopener" target="_blank">Lost in the Middle</a></li><li><a href="https://arxiv.org/abs/2309.06180" rel="noopener" target="_blank">Efficient Memory Management for LLM Serving（PagedAttention）</a></li><li><a href="https://docs.vllm.ai/" rel="noopener" target="_blank">vLLM 文档</a></li></ul></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>

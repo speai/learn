@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Without first-party benchmarks: how to read others’ evaluati… — Specul</title>
+  <meta name="description" content="Without testing models yourself, judge evaluations and model cards by source, conditions and definitions." />
+  <link rel="canonical" href="https://learn.specul.com/en/deep-reads/evaluation-without-first-party-tests.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Without first-party benchmarks: how to read others’ evaluati…" />
+  <meta property="og:url" content="https://learn.specul.com/en/deep-reads/evaluation-without-first-party-tests.html" />
+  <meta property="og:title" content="Without first-party benchmarks: how to read others’ evaluati… — Specul" />
+  <meta property="og:description" content="Without testing models yourself, judge evaluations and model cards by source, conditions and definitions." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../../site.css?v=06f0eefdbe8a" />
+  <link rel="alternate" hreflang="zh-CN" href="https://learn.specul.com/deep-reads/evaluation-without-first-party-tests.html" /><link rel="alternate" hreflang="en" href="https://learn.specul.com/en/deep-reads/evaluation-without-first-party-tests.html" /><link rel="alternate" hreflang="x-default" href="https://learn.specul.com/deep-reads/evaluation-without-first-party-tests.html" /><link rel="stylesheet" href="../../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Without first-party benchmarks: how to read others… — Specul","description":"Without testing models yourself, judge evaluations and model cards by source, conditions and definitions.","url":"https://learn.specul.com/en/deep-reads/evaluation-without-first-party-tests.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/" aria-current="page"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/" aria-current="page"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>出版级深读 · 学 AI · 读懂评测</span><span data-en>Deep read · Learn · reading evaluations</span></p>
+  <h1 class="hub-title"><span data-zh>没有自测评测时，怎样读懂别人的评测与模型声明</span><span data-en>Without first-party benchmarks: how to read others’ evaluations and model claims</span></h1>
+  <p class="hub-lede"><span data-zh>不测模型，也能靠来源、条件与口径判断一份评测或模型卡是否值得相信。</span><span data-en>Without testing models yourself, judge evaluations and model cards by source, conditions and definitions.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：需要向团队解读跑分的产品与管理者、写选型文档的工程人员；读完能做：拿到一份评测或榜单，能问出六个关键问题并判断它的适用范围。；预计 14 分钟。最后核验：2026-12-19。</span><span data-en>Best for: PMs and managers interpreting scores, Engineers writing selection docs; after reading you can: Ask six critical questions of any evaluation or leaderboard and judge its scope.; about 14 minutes. Last checked: 2026-12-19.</span></p>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></a><a href="#s1"><span data-zh>为什么评测数字那么难比</span><span data-en>Why benchmark numbers are hard to compare</span></a><a href="#s2"><span data-zh>六个必问的问题</span><span data-en>Six questions to always ask</span></a><a href="#s3"><span data-zh>读懂模型卡：声明、基准与局限</span><span data-en>Reading model cards: claims, benchmarks and limits</span></a><a href="#s4"><span data-zh>污染与过拟合：为什么高分不一定能在你这里复现</span><span data-en>Contamination and overfitting: why high scores may not reproduce</span></a><a href="#s5"><span data-zh>本站的做法：只整理来源，不做自测</span><span data-en>Our approach: sources, not first-party tests</span></a><a href="#fail"><span data-zh>失败边界</span><span data-en>Failure boundaries</span></a><a href="#next"><span data-zh>下一步</span><span data-en>Next steps</span></a><a href="#sources"><span data-zh>来源</span><span data-en>Sources</span></a></nav>
+<section class="hub-answer" id="answer"><h2><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></h2><ul><li><span data-zh>任何分数都只在“某版本、某提示、某条件”下成立。</span><span data-en>Every score holds only for a version, prompt and condition.</span></li><li><span data-zh>先看数据污染与测试集泄漏，再看分数差异。</span><span data-en>Check contamination and leakage before score gaps.</span></li><li><span data-zh>区分厂商自报、第三方评测与用户口碑，证据强度不同。</span><span data-en>Vendor-reported, third-party and anecdotal evidence differ in strength.</span></li><li><span data-zh>本站不提供自测排名，只整理可追溯的来源与口径。</span><span data-en>We publish no first-party rankings, only traceable sources and definitions.</span></li></ul></section>
+<section class="hub-section" id="s1"><h2 class="hub-h2"><span data-zh>为什么评测数字那么难比</span><span data-en>Why benchmark numbers are hard to compare</span></h2><p class="lede"><span data-zh>同一个模型名，在不同榜单上分数可能差好几分：提示模板不同、是否用思维链、是否允许工具、采样参数、测试集版本与去重方式都会影响结果。很多“榜单对比”其实是在比谁的评测配置更有利。</span><span data-en>One model name can score quite differently across leaderboards: prompt templates, chain-of-thought, tool use, sampling, dataset versions and deduplication all matter. Many comparisons measure favourable configurations.</span></p><p class="lede"><span data-zh>所以读评测的第一步不是看谁第一，而是看条件是否写明：模型精确版本、评测日期、提示、解码参数、是否少样本、是否用工具。写不清条件的分数，可信度有限。</span><span data-en>So first check whether conditions are stated: exact model version, date, prompts, decoding, few-shot settings, tools. Scores without them are weak evidence.</span></p></section><section class="hub-section" id="s2"><h2 class="hub-h2"><span data-zh>六个必问的问题</span><span data-en>Six questions to always ask</span></h2><p class="lede"><span data-zh>把这六个问题当成阅读任何评测的检查表。大多数夸张结论在第二个或第三个问题处就会露馅。</span><span data-en>Use these six questions as a checklist. Most exaggerated claims fail at question two or three.</span></p><ol class="hub-steps"><li><span data-zh>谁做的评测？是否独立于被评测厂商？资金与利益关系是什么？</span><span data-en>Who ran it? Independent of the vendor? Funding and conflicts?</span></li><li><span data-zh>用的是哪个模型版本、什么日期？现在的模型还是同一个吗？</span><span data-en>Which model version and date? Is the current model the same?</span></li><li><span data-zh>测试集有没有可能被训练数据包含（污染）？</span><span data-en>Could the test set be in the training data (contamination)?</span></li><li><span data-zh>任务是真实场景还是选择题？和你的任务差多远？</span><span data-en>Realistic tasks or multiple choice? How far from your work?</span></li><li><span data-zh>有没有测失败、拒答、幻觉与安全？只报平均分吗？</span><span data-en>Are failures, refusals, hallucination and safety measured? Only averages?</span></li><li><span data-zh>误差范围和样本量多大？几分的差距有意义吗？</span><span data-en>What are the error bars and sample size? Is the gap meaningful?</span></li></ol></section><section class="hub-section" id="s3"><h2 class="hub-h2"><span data-zh>读懂模型卡：声明、基准与局限</span><span data-en>Reading model cards: claims, benchmarks and limits</span></h2><p class="lede"><span data-zh>模型卡通常包含：模型用途、架构与参数量、训练数据说明、评测结果、已知局限与安全措施。厂商自报的评测值得参考，但要注意它只展示对自己有利的基准，且“未提及”的项目往往比写出来的更能说明边界。</span><span data-en>Model cards cover intended use, architecture and parameters, training data, evaluation, known limits and safety. Vendor scores are useful but selective; omissions often say more than claims.</span></p><p class="lede"><span data-zh>“在 X 基准上达到 Y%”这类表述，需要回到原表看：是零样本还是少样本、用的是哪个子集、有没有用额外工具或搜索、是单次还是多采样取最优。</span><span data-en>For “Y% on benchmark X” go to the table: zero-shot or few-shot, which subset, tools or search, single sample or best-of-N.</span></p></section><section class="hub-section" id="s4"><h2 class="hub-h2"><span data-zh>污染与过拟合：为什么高分不一定能在你这里复现</span><span data-en>Contamination and overfitting: why high scores may not reproduce</span></h2><p class="lede"><span data-zh>公开测试集的题目和答案在互联网上广泛流传，训练数据难免包含其中一部分。污染严重的基准上，模型可能靠“记住答案”而非推理得分。研究者会做重写、替换数字或新造测试集来缓解，但无法完全消除。</span><span data-en>Public test items and answers circulate online, so training data inevitably includes some. On heavily contaminated benchmarks models may score by memorising. Rewriting, renumbering or new test sets mitigate but do not eliminate it.</span></p><p class="lede"><span data-zh>对使用者的含义：榜单高分只说明模型“在公开题上表现好”，你自己的任务是否受益必须用自有样例看；很多组织用小规模盲测（同一批 30 条任务让不同模型作答、人工盲评）就足以淘汰明显不合适的选项。</span><span data-en>Implication: a high score means good performance on public items. Whether your task benefits needs your own examples; 30 blinded tasks can eliminate clearly unsuitable options.</span></p></section><section class="hub-section" id="s5"><h2 class="hub-h2"><span data-zh>本站的做法：只整理来源，不做自测</span><span data-en>Our approach: sources, not first-party tests</span></h2><p class="lede"><span data-zh>Specul 没有评测设备与人工评测团队，因此我们不发布“谁更强”的排名，也不做自己的跑分。我们做的是：收集可核验的官方模型卡、技术报告、基准论文与第三方评测，标注日期与口径，并解释每个数字成立的条件。</span><span data-en>Specul has no evaluation lab, so we publish no “which is stronger” rankings. We collect verifiable official model cards, technical reports, benchmark papers and third-party evaluations, date them and explain what each figure assumes.</span></p><p class="lede"><span data-zh>因此你在本站看到的任何阈值、规格或数字，都应视作“有出处的声明”而不是“我们的结论”。需要决策时，请用自有样例做小规模验证。</span><span data-en>Treat any figure here as a sourced claim, not our conclusion. For decisions, validate with your own samples.</span></p></section>
+
+<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh>失败边界与常见误读</span><span data-en>Failure boundaries and misreadings</span></h2><section class="hub-checklist"><h2><span data-zh>这些情况会失效</span><span data-en>Where this breaks</span></h2><ul><li><span data-zh>把榜单第一当成选型依据，不测自己的任务。</span><span data-en>Choosing the leaderboard top without testing your own tasks.</span></li><li><span data-zh>拿一年前的分数比较本月发布的模型。</span><span data-en>Comparing last year’s score with this month’s model.</span></li><li><span data-zh>把厂商自报评测与独立第三方评测混为一谈。</span><span data-en>Equating vendor-reported and independent evaluations.</span></li><li><span data-zh>只关注平均分，忽略拒答率与成本结构。</span><span data-en>Watching averages while ignoring refusal rates and cost structure.</span></li></ul></section></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>本站不做任何模型自测与人工评测，不发布排名或“最佳模型”结论；本页仅提供阅读评测的方法。</span><span data-en>No first-party or human evaluation and no rankings; this page only teaches how to read evaluations.</span></p></aside>
+<section class="hub-section" id="next"><h2 class="hub-h2"><span data-zh>下一步</span><span data-en>Next steps</span></h2><div class="hub-cards"><a class="hub-card" href="https://learn.specul.com/course/reading-and-building-benchmarks/"><b><span data-zh>评测基准怎么读怎么造：不被榜单带偏</span><span data-en>Reading and building benchmarks: not being misled by leaderboards</span></b><span><span data-zh>学 AI · 不被榜单带偏。这一课讲评测基准的读与造：读榜三问（测的是什么/怎么测的/还新吗）、评测饱和（头部余量小于 7 …</span><span data-en>Learn · Not being misled by leaderboards. This lesson covers reading and buil…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/reading-benchmarks/"><b><span data-zh>看懂评测：榜单代表不了什么</span><span data-en>Reading benchmarks: what a leaderboard cannot tell you</span></b><span><span data-zh>学 AI · 一个分数由模型版本、任务集合、评分方式和提示口径共同决定。这四样有一样不同，分数就不能直接比。这一课教你拿到榜…</span><span data-en>Learn · A score depends on model version, task set, scoring method and prompt…</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/evaluation-without-first-party-tests.html"><b><span data-zh>没有自测评测时，怎样读懂别人的评测与模型声明</span><span data-en>Without first-party benchmarks: how to read others’ evaluations and model claims</span></b><span><span data-zh>学 AI · 同一个模型名，在不同榜单上分数可能差好几分：提示模板不同、是否用思维链、是否允许工具、采样参数、测试集版本与去…</span><span data-en>Learn · One model name can score quite differently across leaderboards: promp…</span></span></a><a class="hub-card" href="https://models.specul.com/evals/"><b><span data-zh>评测与榜单</span><span data-en>Benchmarks and evaluations</span></b><span><span data-zh>模型 · 榜单不是模型排行榜。先看它测什么、题集什么时候发布、评委是谁、分数怎么算，再决定这个分数对你的选型有没有意义。…</span><span data-en>Models · 榜单不是模型排行榜。先看它测什么、题集什么时候发布、评委是谁、分数怎么算，再决定这个分数对你的选型有没有意义。这里收 40 个常用基准，只…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/selftest-20.html"><b><span data-zh>20 题自测：AI 基础、评测与选型</span><span data-en>20-question self-test: fundamentals and evaluation</span></b><span><span data-zh>工具 · 20 道基础概念、评测与选型简答题，附参考要点与复习入口；分数仅用于本练习，不证明部署或带教能力。</span><span data-en>Tools · Twenty questions on fundamentals, evaluation and selection, with answ…</span></span></a><a class="hub-card" href="https://models.specul.com/evals/guides/eval-contamination.html"><b><span data-zh>评测污染怎么查：先看题集时间，再做检索</span><span data-en>Checking benchmark contamination: dataset dates, then retrieval</span></b><span><span data-zh>模型 · Models · Evals · 指南</span><span data-en>Models · Models · Evals · Guide</span></span></a></div></section>
+<section class="hub-section hub-related"><h2 class="hub-h2"><span data-zh>同主题延伸</span><span data-en>Related reading</span></h2><div class="hub-cards"><a class="hub-card" href="https://learn.specul.com/course/reading-and-building-benchmarks/"><b><span data-zh>评测基准怎么读怎么造：不被榜单带偏</span><span data-en>Reading and building benchmarks: not being misled by leaderboards</span></b><span><span data-zh>学 AI · 不被榜单带偏。这一课讲评测基准的读与造：读榜三问（测的是什么/怎么测的/还新吗）、评测饱和（头部余量小于 7 …</span><span data-en>Learn · Not being misled by leaderboards. This lesson covers reading and buil…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/reading-benchmarks/"><b><span data-zh>看懂评测：榜单代表不了什么</span><span data-en>Reading benchmarks: what a leaderboard cannot tell you</span></b><span><span data-zh>学 AI · 一个分数由模型版本、任务集合、评分方式和提示口径共同决定。这四样有一样不同，分数就不能直接比。这一课教你拿到榜…</span><span data-en>Learn · A score depends on model version, task set, scoring method and prompt…</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/evaluation-without-first-party-tests.html"><b><span data-zh>没有自测评测时，怎样读懂别人的评测与模型声明</span><span data-en>Without first-party benchmarks: how to read others’ evaluations and model claims</span></b><span><span data-zh>学 AI · 同一个模型名，在不同榜单上分数可能差好几分：提示模板不同、是否用思维链、是否允许工具、采样参数、测试集版本与去…</span><span data-en>Learn · One model name can score quite differently across leaderboards: promp…</span></span></a><a class="hub-card" href="https://models.specul.com/evals/"><b><span data-zh>评测与榜单</span><span data-en>Benchmarks and evaluations</span></b><span><span data-zh>模型 · 榜单不是模型排行榜。先看它测什么、题集什么时候发布、评委是谁、分数怎么算，再决定这个分数对你的选型有没有意义。…</span><span data-en>Models · 榜单不是模型排行榜。先看它测什么、题集什么时候发布、评委是谁、分数怎么算，再决定这个分数对你的选型有没有意义。这里收 40 个常用基准，只…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/selftest-20.html"><b><span data-zh>20 题自测：AI 基础、评测与选型</span><span data-en>20-question self-test: fundamentals and evaluation</span></b><span><span data-zh>工具 · 20 道基础概念、评测与选型简答题，附参考要点与复习入口；分数仅用于本练习，不证明部署或带教能力。</span><span data-en>Tools · Twenty questions on fundamentals, evaluation and selection, with answ…</span></span></a><a class="hub-card" href="https://models.specul.com/evals/guides/eval-contamination.html"><b><span data-zh>评测污染怎么查：先看题集时间，再做检索</span><span data-en>Checking benchmark contamination: dataset dates, then retrieval</span></b><span><span data-zh>模型 · Models · Evals · 指南</span><span data-en>Models · Models · Evals · Guide</span></span></a></div></section>
+<section class="hub-section" id="more"><h2 class="hub-h2"><span data-zh>本站更多深读</span><span data-en>More deep reads on this site</span></h2><div class="hub-cards"><a class="hub-card" href="index.html"><b><span data-zh>本站全部出版级深读</span><span data-en>All deep reads on this site</span></b><span><span data-zh>按主题查看本站所有深读长文</span><span data-en>Browse every deep read on this site by topic</span></span></a><a class="hub-card" href="agent-loop-and-tools.html"><b><span data-zh>Agent 循环与工具调用：模型如何从“会说”变成“会做”</span><span data-en>The agent loop and tool calling: how models go from talking to doing</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="ai-cost-structure.html"><b><span data-zh>AI 成本结构怎么读：token、算力与运维的口径</span><span data-en>Reading AI cost structure: tokens, compute and operations</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="context-window-and-memory.html"><b><span data-zh>上下文窗口、KV 缓存与“记忆”：长任务为什么容易丢信息</span><span data-en>Context windows, KV cache and “memory”: why long tasks lose information</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="fine-tuning-vs-rag-vs-prompt.html"><b><span data-zh>提示、RAG 与微调怎么选：三种让模型适配业务的方式</span><span data-en>Prompting, RAG and fine-tuning: three ways to adapt a model to your business</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="how-llm-works.html"><b><span data-zh>大模型是怎么“想”的：从分词、注意力到逐字生成</span><span data-en>How a language model “thinks”: from tokens and attention to next-token generation</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="inference-serving-metrics.html"><b><span data-zh>读懂推理服务指标：首 token 延迟、生成速度、吞吐与显存</span><span data-en>Understanding serving metrics: TTFT, token rate, throughput and memory</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://arxiv.org/abs/2211.09110" rel="noopener" target="_blank">HELM 整体评估框架</a></li><li><a href="https://arxiv.org/abs/2005.14165" rel="noopener" target="_blank">Language Models are Few-Shot Learners（GPT-3）</a></li><li><a href="https://huggingface.co/docs/hub/model-cards" rel="noopener" target="_blank">Hugging Face 模型卡规范</a></li><li><a href="https://mlcommons.org/benchmarks/" rel="noopener" target="_blank">MLCommons MLPerf</a></li></ul></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>
