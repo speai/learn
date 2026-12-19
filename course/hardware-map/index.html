@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
+<meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
 <script defer src="https://learn.specul.com/brand.js?v=0f5068992789"></script>
-<meta charset="utf-8"/>
+
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>硬件地图：GPU、CPU、NPU、显存与带宽 | AI 课程</title>
 <meta content="认识跑模型的硬件。这一课讲硬件地图：硬件分工（GPU 算/显存装/带宽喂）、显存账（7B fp16 要 14GB、int4 只要 3.5GB）、带宽账（推理速度上限 = 带宽 ÷ 权重量，7B 约 64…" name="description"/>
@@ -15,7 +16,7 @@
 <meta content="https://learn.specul.com/course/hardware-map/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<link rel="stylesheet" href="/course/course.css?v=20261218a"/>
+<link rel="stylesheet" href="/course/course.css?v=287fac9d6cb6"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"硬件地图：GPU、CPU、NPU、显存与带宽 | AI 课程","description":"认识跑模型的硬件。这一课讲硬件地图：硬件分工（GPU 算/显存装/带宽喂）、显存账（7B fp16 要 14GB、int4 只要 3.5GB）、带宽账（推理速度上限 = 带宽 ÷ 权重量，7B 约 64…","url":"https://learn.specul.com/course/hardware-map/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
 <link rel="icon" href="/assets/brand/dandelion-favicon-site.png" type="image/png"/>
 </head>
@@ -306,6 +307,6 @@ for c in checks:
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
 <!-- SPECUL:TABBAR:END -->
-<script src="/course/course.js?v=20261218a"></script>
+<script src="/course/course.js?v=bae305b44cdd"></script>
 </body>
 </html>

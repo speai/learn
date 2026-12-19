@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
+<meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
 <script defer src="https://learn.specul.com/brand.js?v=0f5068992789"></script>
-<meta charset="utf-8"/>
+
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>量化 I：原理——INT8 / INT4 / FP8 怎么压 | AI 课程</title>
 <meta content="同一个模型，为什么有的要 14GB 显存、有的只要 4GB？差别就在量化。这一课讲清量化的原理：把权重从高精度压成低精度，省显存提速，代价是质量下降；再用玩具演示看 int8 和 int4 的体积与误差权衡。" name="description"/>
@@ -15,7 +16,7 @@
 <meta content="https://learn.specul.com/course/quantization-i-principles/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<link rel="stylesheet" href="/course/course.css?v=20261218a"/>
+<link rel="stylesheet" href="/course/course.css?v=287fac9d6cb6"/>
 <link href="https://learn.specul.com/course/quantization-i-principles/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/quantization-i-principles/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/quantization-i-principles/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"量化 I：原理——INT8 / INT4 / FP8 怎么压 | AI 课程","description":"同一个模型，为什么有的要 14GB 显存、有的只要 4GB？差别就在量化。这一课讲清量化的原理：把权重从高精度压成低精度，省显存提速，代价是质量下降；再用玩具演示看 int8 和 int4 的体积与误差权衡。","url":"https://learn.specul.com/course/quantization-i-principles/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
 <link rel="icon" href="/assets/brand/dandelion-favicon-site.png" type="image/png"/>
 </head>
@@ -240,6 +241,6 @@ int8 省 50% | int4 省 75%</code></div></div>
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
 <!-- SPECUL:TABBAR:END -->
-<script src="/course/course.js?v=20261218a"></script>
+<script src="/course/course.js?v=bae305b44cdd"></script>
 </body>
 </html>
