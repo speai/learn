@@ -2,9 +2,10 @@
 
 <html data-lang="en" lang="en">
 <head>
+<meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
 <script defer src="/brand.js?v=0f5068992789"></script>
-<meta charset="utf-8"/>
+
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Learn AI</title>
 <meta content="No need to memorise terms first. See which part you are missing, then read down from there; the six stages and sixteen routes are all on this map." name="description"/>
@@ -18,7 +19,7 @@
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="/learn.css" rel="stylesheet"/>
+<link href="/learn.css?v=d593632eb4b5" rel="stylesheet"/>
 <style>:root { --accent: var(--cyan); }
 /* 2026-12-14 — 首页最推荐：课程卡 */
 .course-hero-card{display:grid;gap:8px;margin:18px 0 14px;padding:18px 20px;border:1px solid var(--brand-line,rgba(139,124,248,.36));border-radius:16px;background:linear-gradient(135deg,var(--brand-soft,rgba(139,124,248,.10)),transparent 60%);color:var(--ink);text-decoration:none;transition:border-color .18s,transform .18s,box-shadow .18s;max-width:640px}
@@ -320,8 +321,8 @@
 <a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
 <!-- SPECUL:TABBAR:END -->
-<script defer src="/data/meta.js"></script>
-<script defer src="/data/dims.js"></script>
-<script defer src="/data/learn-home.js?v=20261218c"></script>
+<script defer src="/data/meta.js?v=bf28d03a7730"></script>
+<script defer src="/data/dims.js?v=b2001597e57b"></script>
+<script defer src="/data/learn-home.js?v=feffbca4e0e6"></script>
 </body>
 </html>
