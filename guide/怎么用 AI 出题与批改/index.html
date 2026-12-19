@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>怎么用 AI 出题与批改 · 学 AI 微型指南 | 投机取巧</title>
 <meta content="让 AI 出「能诊断理解」的题，而不是背答案的题；批改给反馈，不只给分数。 先给知识点、认知层级（记忆/理解/应用/分析）和题型比例，再让 AI 出题。" name="description"/>
@@ -14,13 +14,13 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="../../brand.js?v=0f5068992789"></script>
-<script defer="" src="../../data/paths.js"></script>
-<script defer="" src="../../data/reading.js"></script>
+<script defer="" src="../../brand.js?v=0f5068992789"></script>
+<script defer="" src="../../data/paths.js?v=43d0ecd547b8"></script>
+<script defer="" src="../../data/reading.js?v=b67adbd05183"></script>
 <link href="../../brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="../../learn.css" rel="stylesheet"/>
+<link href="../../learn.css?v=d593632eb4b5" rel="stylesheet"/>
 <style>:root { --accent: var(--gold); }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"怎么用 AI 出题与批改","description":"让 AI 出「能诊断理解」的题，而不是背答案的题；批改给反馈，不只给分数。","url":"https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E7%94%A8%20AI%20%E5%87%BA%E9%A2%98%E4%B8%8E%E6%89%B9%E6%94%B9/","inLanguage":"zh-Hans","step":[{"@type":"HowToStep","position":1,"name":"先给知识点、认知层级（记忆/理解/应用/分析）和题型比例，再让 AI 出题。"},{"@type":"HowToStep","position":2,"name":"每题必须带答案、评分点、常见错误和对应知识点；没有评分点的题不要用。"},{"@type":"HowToStep","position":3,"name":"让 AI 生成「干扰项解释」：每个错误选项对应哪种误解，方便讲评。"},{"@type":"HowToStep","position":4,"name":"批改主观题时先给评分 rubric，再让模型按点给分并引用学生原句；人复核边界分。"},{"@type":"HowToStep","position":5,"name":"把 AI 批改结果当作「初评」而不是终评，尤其是作文、开放题和涉及价值的题目。"},{"@type":"HowToStep","position":6,"name":"定期抽查 AI 出题的正确性；模型会编出看似合理但条件矛盾的题。"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"怎么用 AI 出题与批改","description":"让 AI 出「能诊断理解」的题，而不是背答案的题；批改给反馈，不只给分数。 先给知识点、认知层级（记忆/理解/应用/分析）和题型比例，再让 AI 出题。","url":"https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E7%94%A8%20AI%20%E5%87%BA%E9%A2%98%E4%B8%8E%E6%89%B9%E6%94%B9/","inLanguage":"zh-Hans","step":[{"@type":"HowToStep","position":1,"name":"先给知识点、认知层级（记忆/理解/应用/分析）和题型比例，再让 AI 出题。"},{"@type":"HowToStep","position":2,"name":"每题必须带答案、评分点、常见错误和对应知识点；没有评分点的题不要用。"},{"@type":"HowToStep","position":3,"name":"让 AI 生成「干扰项解释」：每个错误选项对应哪种误解，方便讲评。"},{"@type":"HowToStep","position":4,"name":"批改主观题时先给评分 rubric，再让模型按点给分并引用学生原句；人复核边界分。"},{"@type":"HowToStep","position":5,"name":"把 AI 批改结果当作「初评」而不是终评，尤其是作文、开放题和涉及价值的题目。"},{"@type":"HowToStep","position":6,"name":"定期抽查 AI 出题的正确性；模型会编出看似合理但条件矛盾的题。"}]}</script>
 <link href="https://learn.specul.com/guide/怎么用 AI 出题与批改/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/guide/怎么用 AI 出题与批改/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/guide/怎么用 AI 出题与批改/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--gold)">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
