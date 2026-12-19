@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
+<meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
 <script defer src="https://learn.specul.com/brand.js?v=0f5068992789"></script>
-<meta charset="utf-8"/>
+
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>训练稳定性：loss spike 与发散排查 | AI 课程</title>
 <meta content="超参数都调好了，为什么训练还是出意外？这一课讲训练稳定性：loss spike（loss 突然跳升）、发散（loss 爆炸）、不收敛（loss 不动）的成因与排查清单——梯度裁剪、降学习率、查数据，再用玩具演示看 spike 当步的冲击与排查手段。" name="description"/>
@@ -15,7 +16,7 @@
 <meta content="https://learn.specul.com/course/training-stability/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<link rel="stylesheet" href="/course/course.css?v=20261218a"/>
+<link rel="stylesheet" href="/course/course.css?v=287fac9d6cb6"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"训练稳定性：loss spike 与发散排查 | AI 课程","description":"超参数都调好了，为什么训练还是出意外？这一课讲训练稳定性：loss spike（loss 突然跳升）、发散（loss 爆炸）、不收敛（loss 不动）的成因与排查清单——梯度裁剪、降学习率、查数据，再用玩具演示看 spike 当步的冲击与排查手段。","url":"https://learn.specul.com/course/training-stability/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
 <link rel="icon" href="/assets/brand/dandelion-favicon-site.png" type="image/png"/>
 </head>
@@ -255,6 +256,6 @@ print(f"无干预步长最大（{sn:.2f}）——spike 直接推飞参数")</cod
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
 <!-- SPECUL:TABBAR:END -->
-<script src="/course/course.js?v=20261218a"></script>
+<script src="/course/course.js?v=bae305b44cdd"></script>
 </body>
 </html>

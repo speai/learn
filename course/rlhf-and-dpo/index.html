@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
+<meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
 <script defer src="https://learn.specul.com/brand.js?v=0f5068992789"></script>
-<meta charset="utf-8"/>
+
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>RLHF 与 DPO：偏好对齐两代方法 | AI 课程</title>
 <meta content="SFT 教会模型「回答」，但它可能答得不得体、不安全。这一课讲清两代偏好对齐方法：先训奖励模型再用强化学习推的 RLHF，和把偏好直接写成分类损失的 DPO；再用一个玩具例子，看偏好对怎么把「好回答」和「坏回答」的差距拉大。" name="description"/>
@@ -15,7 +16,7 @@
 <meta content="https://learn.specul.com/course/rlhf-and-dpo/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<link rel="stylesheet" href="/course/course.css?v=20261218a"/>
+<link rel="stylesheet" href="/course/course.css?v=287fac9d6cb6"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RLHF 与 DPO：偏好对齐两代方法 | AI 课程","description":"SFT 教会模型「回答」，但它可能答得不得体、不安全。这一课讲清两代偏好对齐方法：先训奖励模型再用强化学习推的 RLHF，和把偏好直接写成分类损失的 DPO；再用一个玩具例子，看偏好对怎么把「好回答」和「坏回答」的差距拉大。","url":"https://learn.specul.com/course/rlhf-and-dpo/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
 <link rel="icon" href="/assets/brand/dandelion-favicon-site.png" type="image/png"/>
 </head>
@@ -239,6 +240,6 @@ print(f"更新后: 优选 {lp_good:.2f} | 劣选 {lp_bad:.2f} | 差距 {lp_good 
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
 <!-- SPECUL:TABBAR:END -->
-<script src="/course/course.js?v=20261218a"></script>
+<script src="/course/course.js?v=bae305b44cdd"></script>
 </body>
 </html>
