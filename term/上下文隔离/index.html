@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>上下文隔离 · 学 AI | 投机取巧</title>
+<meta content="把不同来源、不同信任级别或不同子任务的内容分开处理。 给检索内容、工具输出与用户输入划出独立区块并明确标注来源，不把外部文本当作系统指令。 隔离能同时降低污染、减少串扰，并限制一次提示注入影响的范围。" name="description"/>
+<link href="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E9%9A%94%E7%A6%BB/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="学 AI" property="og:site_name"/>
+<meta content="https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E9%9A%94%E7%A6%BB/" property="og:url"/>
+<meta content="上下文隔离 · 学 AI" property="og:title"/>
+<meta content="把不同来源、不同信任级别或不同子任务的内容分开处理。 给检索内容、工具输出与用户输入划出独立区块并明确标注来源，不把外部文本当作系统指令。 隔离能同时降低污染、减少串扰，并限制一次提示注入影响的范围。" property="og:description"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../../brand.js?v=0f5068992789"></script>
+<script defer="" src="../../data/paths.js?v=6a33fcf0f1ba"></script>
+<script defer="" src="../../data/reading.js?v=b67adbd05183"></script>
+<link href="../../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../../learn.css?v=d593632eb4b5" rel="stylesheet"/>
+<style>:root { --accent: var(--cyan); }</style>
+<!-- B5：词条页的结构性数据（DefinedTerm） -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"上下文隔离","alternateName":"Context Isolation","description":"把不同来源、不同信任级别或不同子任务的内容分开处理。 给检索内容、工具输出与用户输入划出独立区块并明确标注来源，不把外部文本当作系统指令。 隔离能同时降低污染、减少串扰，并限制一次提示注入影响的范围。","url":"https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E9%9A%94%E7%A6%BB/","inLanguage":"zh-Hans","inDefinedTermSet":{"@type":"DefinedTermSet","name":"学 AI · 第三段（用深）","url":"https://learn.specul.com/#layer-3"},"isPartOf":{"@type":"WebSite","name":"学 AI","url":"https://learn.specul.com/"}}</script>
+<link href="https://learn.specul.com/term/上下文隔离/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/term/上下文隔离/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/term/上下文隔离/" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/term/上下文隔离/" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container">
+<article class="tp tp-wrap">
+<nav aria-label="面包屑" class="tp-crumbs">
+<a href="../../"><span data-zh="">← 名词地图</span><span data-en="">← Term map</span></a>
+<span aria-hidden="true">·</span>
+<a href="../../#layer-3"><span data-zh="">用深</span><span data-en="">Going Deeper</span></a>
+</nav>
+<h1><span data-zh="">上下文隔离</span><span data-en="">Context Isolation</span></h1>
+<p class="tp-en">Context Isolation</p>
+<ul class="tp-tags">
+<li class="tp-tag"><span data-zh="">智能体</span><span data-en="">Agents</span></li>
+<li class="tp-tag"><span data-zh="">第三段 · 用深</span><span data-en="">Stage 3 · Going Deeper</span></li>
+<li class="tp-tag"><span data-zh="">引用核验 2026-12-19</span><span data-en="">refs checked 2026-12-19</span></li>
+</ul>
+<div class="tp-sec">
+<div class="tp-lab"><span data-zh="">解决什么问题</span><span data-en="">What problem it solves</span></div>
+<p class="tp-p"><span data-zh="">把不同来源、不同信任级别或不同子任务的内容分开处理。</span><span data-en="">Separate content by source, trust level or subtask before it enters a prompt.</span></p>
+</div>
+<div class="tp-sec">
+<div class="tp-lab"><span data-zh="">这是什么</span><span data-en="">What it is</span></div>
+<span data-zh="">
+<p class="tp-li">给检索内容、工具输出与用户输入划出独立区块并明确标注来源，不把外部文本当作系统指令。</p>
+<p class="tp-li">多任务时把子任务放进独立上下文的子代理，只回传摘要或结构化结果给主流程。</p>
+</span>
+<span data-en="">
+<p class="tp-li" data-en="">Separate retrieved content, tool output and user input into labelled blocks, never treating external text as system instructions.</p>
+<p class="tp-li" data-en="">For multi-part work, give each subtask a subagent with its own context and return only a summary or structured result to the main loop.</p>
+</span>
+</div>
+<div class="tp-sec">
+<div class="tp-lab"><span data-zh="">为什么需要知道</span><span data-en="">Why it matters</span></div>
+<p class="tp-p"><span data-zh="">隔离能同时降低污染、减少串扰，并限制一次提示注入影响的范围。</span><span data-en="">Isolation reduces pollution and cross-talk while limiting the blast radius of any single prompt injection.</span></p>
+</div>
+<div class="tp-sec tp-related"><div class="tp-lab"><span data-zh="">接着读什么，为什么</span><span data-en="">What to read next, and why</span></div><ul><li><a href="../%E5%AD%90%E4%BB%A3%E7%90%86/"><span data-zh="">子代理</span><span data-en="">Subagent</span></a><p class="t-sm"><span data-zh="">一起用于《上下文隔离与子代理怎么分工》</span><span data-en="">Used together in “Context Isolation and When to Use Subagents”</span></p></li><li><a href="../%E4%B8%8A%E4%B8%8B%E6%96%87%E6%B1%A1%E6%9F%93/"><span data-zh="">上下文污染</span><span data-en="">Context Pollution</span></a><p class="t-sm"><span data-zh="">一起用于《上下文隔离与子代理怎么分工》</span><span data-en="">Used together in “Context Isolation and When to Use Subagents”</span></p></li><li><a href="../%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5/"><span data-zh="">提示注入</span><span data-en="">Prompt Injection</span></a><p class="t-sm"><span data-zh="">一起用于《上下文隔离与子代理怎么分工》</span><span data-en="">Used together in “Context Isolation and When to Use Subagents”</span></p></li></ul></div>
+<div class="tp-sec"><div class="tp-lab"><span data-zh="">相关指南</span><span data-en="">Related guides</span></div><ul class="tp-refs"><li><a href="../../guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E9%9A%94%E7%A6%BB%E4%B8%8E%E5%AD%90%E4%BB%A3%E7%90%86%E6%80%8E%E4%B9%88%E5%88%86%E5%B7%A5/"><span data-zh="">上下文隔离与子代理怎么分工</span><span data-en="">Context Isolation and When to Use Subagents</span></a></li></ul></div>
+<div class="tp-sec tp-task-entry">
+<div class="tp-lab"><span data-zh="">用这个术语做任务</span><span data-en="">Use this term in a task</span></div>
+<p class="tp-p"><span data-zh="">读完概念，去任务手册里挑一件真实要做的事：会议、文档、表格、研究、代码或本地部署。</span><span data-en="">Now pick a real job in the task playbooks: meetings, documents, tables, research, code or local deployment.</span></p>
+<p class="tp-p"><a href="https://tools.specul.com/guides/"><span data-zh="">打开任务手册中心</span><span data-en="">Open task playbooks</span> ↗</a> · <a href="https://tools.specul.com/finder/"><span data-zh="">按任务筛 3 个工具</span><span data-en="">Narrow to three tools</span> ↗</a></p>
+</div>
+<div class="tp-sec">
+<div class="tp-lab"><span data-zh="">现在能做什么</span><span data-en="">What you can do now</span></div>
+<p class="tp-p"><a href="https://tools.specul.com/"><span data-zh="">去 Agent 图谱：看有哪些装得上的客户端、运行时与工具</span><span data-en="">Agent atlas: which clients, runtimes and tools you can install</span> ↗</a></p>
+<p class="tp-p"><a href="../../#layer-3"><span data-zh="">回到名词地图看第3段的其他 107 个词 →</span><span data-en="">Back to the map: the other 107 terms in stage 3 →</span></a></p>
+</div>
+<div class="tp-sec">
+<div class="tp-lab"><span data-zh="">出处</span><span data-en="">Sources</span></div>
+<ul class="tp-refs">
+<li><span data-zh="">Anthropic《How we built our multi-agent research system》</span><span data-en="">Anthropic, Multi-agent research system</span> <a href="https://www.anthropic.com/engineering/multi-agent-research-system" rel="noopener" target="_blank">↗</a></li>
+<li><span data-zh="">Anthropic《Effective context engineering for AI agents》</span><span data-en="">Anthropic, Effective context engineering</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener" target="_blank">↗</a></li>
+</ul>
+</div>
+<nav aria-label="上下篇" class="tp-pn" data-ui-aria-label-en="Previous and next" data-ui-aria-label-zh="上下篇">
+<a href="../%E4%B8%8A%E4%B8%8B%E6%96%87%E6%B1%A1%E6%9F%93/"><span class="tp-ph"><span data-zh="">上一篇</span><span data-en="">Previous</span></span><span data-zh="">上下文污染</span><span data-en="">Context Pollution</span></a>
+<a href="../%E5%AD%90%E4%BB%A3%E7%90%86/" style="text-align:right"><span class="tp-ph"><span data-zh="">下一篇</span><span data-en="">Next</span></span><span data-zh="">子代理</span><span data-en="">Subagent</span></a>
+</nav>
+</article>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
