@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
+<meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
 <script defer src="https://learn.specul.com/brand.js?v=0f5068992789"></script>
-<meta charset="utf-8"/>
+
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>激活与初始化：弯的形状与起点的大小 | AI 课程</title>
 <meta content="同一张网络，弯选错了、起点撒错了，训练根本起步不了。这一课检查两个一直没人过问的选型：激活函数为什么主流选 ReLU，它又会怎么「死亡」；初始权重撒多大才有救，Xavier 配方怎么在信号萎缩与梯度饱和两头之间取平。" name="description"/>
@@ -15,7 +16,7 @@
 <meta content="https://learn.specul.com/course/activations-and-initialization/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<link rel="stylesheet" href="/course/course.css?v=20261218a"/>
+<link rel="stylesheet" href="/course/course.css?v=287fac9d6cb6"/>
 <link href="https://learn.specul.com/course/activations-and-initialization/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/activations-and-initialization/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/activations-and-initialization/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"激活与初始化：弯的形状与起点的大小 | AI 课程","description":"同一张网络，弯选错了、起点撒错了，训练根本起步不了。这一课检查两个一直没人过问的选型：激活函数为什么主流选 ReLU，它又会怎么「死亡」；初始权重撒多大才有救，Xavier 配方怎么在信号萎缩与梯度饱和两头之间取平。","url":"https://learn.specul.com/course/activations-and-initialization/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
 <link rel="icon" href="/assets/brand/dandelion-favicon-site.png" type="image/png"/>
 </head>
@@ -245,6 +246,6 @@ big [(0.303, 0.039), (0.428, 0.421), (0.426, 0.316), (0.391, 0.468)]</code></div
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
 <!-- SPECUL:TABBAR:END -->
-<script src="/course/course.js?v=20261218a"></script>
+<script src="/course/course.js?v=bae305b44cdd"></script>
 </body>
 </html>

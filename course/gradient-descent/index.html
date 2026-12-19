@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html data-lang="zh" data-theme="dark" lang="zh-CN">
 <head>
+<meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
 <script defer src="https://learn.specul.com/brand.js?v=0f5068992789"></script>
-<meta charset="utf-8"/>
+
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>优化：梯度下降——模型怎么沿损失下山 | AI 课程</title>
 <meta content="梯度告诉我们哪边是上坡，但知道不等于走到。训练就是沿着梯度一步步下山，走到谷底。这一课拆掉下山要定的三件事：步子多大、地形什么样、惯性怎么帮忙，最后亲手拟合一条曲线。" name="description"/>
@@ -15,7 +16,7 @@
 <meta content="https://learn.specul.com/course/gradient-descent/" property="og:url"/>
 <link href="https://learn.specul.com/brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
-<link rel="stylesheet" href="/course/course.css?v=20261218a"/>
+<link rel="stylesheet" href="/course/course.css?v=287fac9d6cb6"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"优化：梯度下降——模型怎么沿损失下山 | AI 课程","description":"梯度告诉我们哪边是上坡，但知道不等于走到。训练就是沿着梯度一步步下山，走到谷底。这一课拆掉下山要定的三件事：步子多大、地形什么样、惯性怎么帮忙，最后亲手拟合一条曲线。","url":"https://learn.specul.com/course/gradient-descent/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
 <link rel="icon" href="/assets/brand/dandelion-favicon-site.png" type="image/png"/>
 </head>
@@ -296,6 +297,6 @@ print("有 momentum lr=0.02 :", steps_to_target(0.02, 0.9), "步")</code></pre><
 <a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
 <!-- SPECUL:TABBAR:END -->
-<script src="/course/course.js?v=20261218a"></script>
+<script src="/course/course.js?v=bae305b44cdd"></script>
 </body>
 </html>
