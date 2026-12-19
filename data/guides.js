@@ -945,6 +945,47 @@ var GUIDES = [
   "assessmentEn": null
  },
  {
+  "id": "深伪检测为什么不能当判官",
+  "zh": "深伪检测为什么不能当判官",
+  "en": "Why Deepfake Detectors Cannot Be the Judge",
+  "kind": "guide",
+  "station": 2,
+  "ord": 18,
+  "span": 6,
+  "lead": {
+   "zh": "检测器只是概率信号：会漏报新模型、会误伤真实内容，不能单独下结论。",
+   "en": "Detectors are probabilistic signals: they miss new generators and flag real content, so they cannot decide alone."
+  },
+  "points": [
+   "检测器在训练分布外性能明显下降；新生成模型、压缩转发与翻拍都会削弱伪影信号。",
+   "准确率指标不等于实际可靠：要问测试集来源、是否跨模型、是否跨语言与设备。",
+   "把检测分数当“线索”而非“判决”：配合来源凭证、拍摄设备记录与多方信源。",
+   "公开指控前给当事人回应机会，保留原始文件而不是只看截图。",
+   "平台侧应同时投入内容凭证签名、来源标注与账号行为信号，而不是只装一个检测模型。"
+  ],
+  "pointsEn": [
+   "Detectors degrade out of distribution; new generators, recompression and re-recording erode artefact signals.",
+   "Accuracy numbers are not real-world reliability: ask where the test set came from and whether it spans models, languages and devices.",
+   "Treat scores as clues, not verdicts: combine provenance credentials, capture-device records and independent sources.",
+   "Before public accusations, give the subject a chance to respond and keep original files rather than screenshots.",
+   "Platforms should invest in content credentials, provenance labelling and account-behaviour signals, not just a detector."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
   "id": "课堂-结构化提问与输出验证",
   "zh": "课堂-结构化提问与输出验证",
   "en": "Lesson - Structured Prompting and Output Verification",
@@ -2704,6 +2745,457 @@ var GUIDES = [
   "assessmentEn": null
  },
  {
+  "id": "工具调用评测怎么做",
+  "zh": "工具调用评测怎么做",
+  "en": "How to Evaluate Tool Calling",
+  "kind": "guide",
+  "station": 3,
+  "ord": 38,
+  "span": 7,
+  "lead": {
+   "zh": "把工具选择、参数填写、顺序与克制调用分开测，别只看最终有没有答对。",
+   "en": "Measure tool choice, argument filling, ordering and restraint separately instead of only checking the final answer."
+  },
+  "points": [
+   "先固定工具 schema 与版本，建 30–50 条覆盖选工具、填参数、拒调用、缺参数追问的任务。",
+   "指标拆成选择准确率、参数正确率、调用顺序正确率与多余调用率，分别统计。",
+   "给每个任务写清成功条件（如“只调用 search 两次且携带日期参数”），不要用模型自评代替。",
+   "安全类用例单列：工具返回中注入指令、参数含越权路径、用户未授权时的拒绝率。",
+   "每次换模型或改提示，整组重跑并记录失败样本；不看单次成功率，看是否稳定。"
+  ],
+  "pointsEn": [
+   "Fix the tool schemas and versions first; build 30–50 tasks covering selection, argument filling, refusal, and follow-up questions for missing arguments.",
+   "Split metrics into selection accuracy, argument accuracy, call-order accuracy and unnecessary-call rate.",
+   "Write explicit success conditions per task (e.g. “call search twice with the date argument”), not a model self-rating.",
+   "Add safety cases separately: instructions injected in tool output, out-of-scope paths in arguments, and refusal when unauthorised.",
+   "Rerun the whole set after every model or prompt change and keep failure cases; judge stability over single success rates."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "浏览器与电脑代理怎么验收",
+  "zh": "浏览器与电脑代理怎么验收",
+  "en": "How to Accept a Browser or Computer Agent",
+  "kind": "guide",
+  "station": 3,
+  "ord": 39,
+  "span": 8,
+  "lead": {
+   "zh": "网页和桌面代理要用可重置环境与终态判定来验收，而不是看演示录像。",
+   "en": "Accept web and desktop agents with resettable environments and final-state checks, not demo videos."
+  },
+  "points": [
+   "为每个任务准备干净的环境快照与重置脚本，记录初始状态、账号权限与网络条件。",
+   "成功只按环境终态判定（订单是否创建、文件是否保存、设置是否生效），不看代理的自述。",
+   "把只读检索与有副作用的写操作分开统计，后者还要评估误操作与可回滚性。",
+   "记录步数、耗时、人工接管次数与失败原因分类；设置硬性步数上限与超时。",
+   "至少在一个与生产相似的干扰环境（弹窗、慢网、多语言）里复测，别只在干净沙箱里跑。"
+  ],
+  "pointsEn": [
+   "Prepare a clean environment snapshot and reset script for each task; record initial state, account permissions and network conditions.",
+   "Judge success only by final environment state (order created, file saved, setting applied), never by the agent’s own account.",
+   "Report read-only retrieval and write actions with side effects separately; assess mis-actions and rollback for the latter.",
+   "Log steps, latency, human takeovers and classified failure reasons; enforce hard step limits and timeouts.",
+   "Retest at least once in a noisy production-like environment (pop-ups, slow network, multiple languages), not only a clean sandbox."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "LLM 当评审怎么去偏差",
+  "zh": "LLM 当评审怎么去偏差",
+  "en": "De-biasing LLM-as-a-Judge",
+  "kind": "guide",
+  "station": 3,
+  "ord": 40,
+  "span": 7,
+  "lead": {
+   "zh": "用模型给模型打分可以省人力，但必须控制位置、长度、自我偏好与量规模糊。",
+   "en": "Using a model to grade models saves labour, but you must control position, length, self-preference and vague rubrics."
+  },
+  "points": [
+   "每次比较都随机交换 A/B 顺序，两轮都评，报告一致率而不是单轮分数。",
+   "隐藏候选模型名称与来源，避免评审器偏爱自家或知名模型。",
+   "给评审器明确量规与证据要求：先引用原文要点，再给分档。",
+   "用 50–100 条人工标注样本校准评审器，报告与人工的一致率与争议样本。",
+   "长度明显不同的答案要单独分析，或截取等长片段比较，防止“更长即更好”。"
+  ],
+  "pointsEn": [
+   "Randomise A/B order on every comparison and grade both orders; report agreement instead of a single-round score.",
+   "Hide candidate model names and sources so the judge does not favour its own family or famous models.",
+   "Give the judge an explicit rubric and require evidence: quote the key point before assigning a band.",
+   "Calibrate the judge on 50–100 human-labelled examples and report agreement and disputed cases.",
+   "Analyse answers of clearly different lengths separately or compare equal-length excerpts to avoid “longer is better”."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "检索召回不够怎么办",
+  "zh": "检索召回不够怎么办",
+  "en": "What to Do When Retrieval Recall Is Low",
+  "kind": "guide",
+  "station": 3,
+  "ord": 41,
+  "span": 7,
+  "lead": {
+   "zh": "回答不准先别换大模型：按“找得到、排得对、切得准”三层定位检索问题。",
+   "en": "Before swapping to a bigger model, locate the retrieval problem across finding, ranking and chunking."
+  },
+  "points": [
+   "先建 30–50 条带标准证据的问题集，量出 Recall@k，再决定是检索还是生成的问题。",
+   "检查分块：证据是否被切碎、标题与表格是否丢失、块大小与重叠是否合适。",
+   "混合检索加元数据过滤（时间、来源、权限），再对前 50 条做重排。",
+   "多条证据的问题要拆成子查询分别检索；别用一个长问题硬查。",
+   "每次都对比“不检索的模型回答”，确认检索确实带来增益而不是噪声。"
+  ],
+  "pointsEn": [
+   "Build 30–50 questions with gold evidence and measure Recall@k first to separate retrieval failures from generation failures.",
+   "Inspect chunking: is evidence split, are headings and tables lost, are chunk size and overlap right?",
+   "Use hybrid retrieval with metadata filters (date, source, permission), then rerank the top 50 candidates.",
+   "Split multi-evidence questions into sub-queries; do not force one long query.",
+   "Always compare with a no-retrieval answer to confirm retrieval adds signal rather than noise."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "引用核验怎么自动化",
+  "zh": "引用核验怎么自动化",
+  "en": "How to Automate Citation Checking",
+  "kind": "guide",
+  "station": 3,
+  "ord": 42,
+  "span": 7,
+  "lead": {
+   "zh": "把“每句话都能追溯到来源”拆成可抽检的步骤：对齐、蕴含、反例。",
+   "en": "Turn “every sentence traces to a source” into checkable steps: alignment, entailment, counter-examples."
+  },
+  "points": [
+   "先按句切分回答，把每个引用编号对应到被引段落的具体句子，而不是整篇文档。",
+   "三档判定：被支持、部分相关但推不出、无关或不存在；第三类要单独计数。",
+   "抽样人工复核高风险的 20–30 句，给自动判定校准，记录一致率。",
+   "同时检查“遗漏引用”（有事实无来源）与“堆砌引用”（多引以掩盖不相关）。",
+   "把核验器放在发布流水线里，引用准确率低于阈值就退回重写，而不是直接上线。"
+  ],
+  "pointsEn": [
+   "Split answers into sentences and map each citation marker to the specific source sentence, not the whole document.",
+   "Use three bands: supported, related but not entailed, irrelevant or nonexistent; count the third separately.",
+   "Manually review a sample of 20–30 high-stakes sentences to calibrate automation and record agreement.",
+   "Also check missing citations (claims without sources) and citation stuffing (many citations hiding irrelevance).",
+   "Put the checker in the release pipeline and send answers back for rewriting when citation accuracy falls below threshold."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "合成数据怎么验收",
+  "zh": "合成数据怎么验收",
+  "en": "How to Accept Synthetic Data",
+  "kind": "guide",
+  "station": 3,
+  "ord": 43,
+  "span": 8,
+  "lead": {
+   "zh": "模型生成的数据便宜量大，但先过正确性、多样性、去重与泄漏四道关再用。",
+   "en": "Model-generated data is cheap and abundant, but pass it through correctness, diversity, deduplication and leakage checks first."
+  },
+  "points": [
+   "抽 100–200 条人工核对答案与理由，估算标注错误率；错误率高的批次直接退回。",
+   "检查与已有训练集、评测集的近重复，尤其要清掉与评测题相似的样本。",
+   "统计类别、长度、语言与模板分布，避免合成数据把训练分布收窄成单一风格。",
+   "每批记录生成模型、提示模板、日期与随机种子；换生成器后要重跑验收。",
+   "小规模对照实验：同一基线分别加 10%、30%、100% 合成数据，看真实评测是升是降。"
+  ],
+  "pointsEn": [
+   "Manually verify 100–200 samples for answer and rationale correctness to estimate label error rate; reject batches with high error.",
+   "Check near-duplicates against existing training and evaluation sets, removing items similar to benchmark questions.",
+   "Measure class, length, language and template distributions so synthetic data does not narrow training into one style.",
+   "Record generator model, prompt template, date and seed per batch; rerun acceptance whenever the generator changes.",
+   "Run a small ablation: add 10%, 30% and 100% synthetic data to the same baseline and see whether real evaluation improves or regresses."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "评测污染怎么排查",
+  "zh": "评测污染怎么排查",
+  "en": "How to Investigate Benchmark Contamination",
+  "kind": "guide",
+  "station": 3,
+  "ord": 44,
+  "span": 7,
+  "lead": {
+   "zh": "榜单分数异常高时，先查题有没有进训练数据，再谈模型能力。",
+   "en": "When leaderboard scores look too high, check whether the questions entered training data before crediting capability."
+  },
+  "points": [
+   "对同一批评测题做改写、换数字、换选项版本，比较原始与扰动版本的分数差。",
+   "检查发布方是否披露训练数据来源、去重方式与评测集隔离声明。",
+   "留意模型能否逐字补全冷门评测题；这通常是记忆信号，但是否污染仍需交叉验证。",
+   "把公开榜单分与自建私有题分并列报告；差距大时不要外推公开分数。",
+   "对采购决策，要求供应商提供未见过的私有评测或现场抽测，而不是只给公开榜链接。"
+  ],
+  "pointsEn": [
+   "Compare scores on original benchmark items and on paraphrased, renumbered or option-shuffled versions.",
+   "Check whether the publisher discloses training-data sources, deduplication and benchmark isolation.",
+   "See whether the model can verbatim-complete obscure benchmark items; memorisation is a signal but needs corroboration.",
+   "Report public benchmark scores next to a private held-out set; when the gap is large, do not extrapolate public numbers.",
+   "For procurement, ask vendors for a private unseen evaluation or an on-site spot test rather than a leaderboard link."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "怎么设计 Agent 的预算与刹车",
+  "zh": "怎么设计 Agent 的预算与刹车",
+  "en": "How to Design Budgets and Brakes for Agents",
+  "kind": "guide",
+  "station": 3,
+  "ord": 45,
+  "span": 7,
+  "lead": {
+   "zh": "给 Agent 设 token、步数、费用与风险四道闸，并写清触发后怎么停。",
+   "en": "Give agents four brakes — tokens, steps, spend and risk — and define what happens when each trips."
+  },
+  "points": [
+   "按任务设定 token 预算与最大步数，区分软阈值（提醒、压缩上下文）与硬阈值（停止并保存状态）。",
+   "对工具调用单独设频率与金额上限；付款、发送、删除类操作走审批门而非预算放行。",
+   "预算耗尽时返回已完成部分、未完成项与建议下一步，不要静默截断或编造结果。",
+   "把循环检测写进编排层：重复相同工具调用 N 次、连续无进展即中止并上报。",
+   "上线后按用户与任务统计 P50/P95 消耗，异常高的会话单独复盘再调阈值。"
+  ],
+  "pointsEn": [
+   "Set token budgets and max steps per task, separating soft thresholds (warn, compact context) from hard ones (stop and save state).",
+   "Set separate rate and amount caps for tool calls; payments, sends and deletions go through an approval gate instead of budget alone.",
+   "When budget runs out, return completed work, open items and suggested next steps; never silently truncate or invent results.",
+   "Put loop detection in the orchestration layer: abort and escalate after N identical tool calls or no progress.",
+   "Track P50/P95 consumption by user and task after launch; review unusually expensive sessions before tuning thresholds."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "失败恢复与升级人工怎么写",
+  "zh": "失败恢复与升级人工怎么写",
+  "en": "How to Write Failure Recovery and Human Escalation",
+  "kind": "guide",
+  "station": 3,
+  "ord": 46,
+  "span": 7,
+  "lead": {
+   "zh": "在流程里显式写出重试、降级、回滚与升级人工的触发条件与交付物。",
+   "en": "Write explicit triggers and hand-off contents in the workflow for retry, fallback, rollback and escalation."
+  },
+  "points": [
+   "先列失败类型：临时故障、权限不足、参数错误、任务本身做不到、结果不确定。",
+   "每类指定动作：重试（带退避）、换工具、降级到只读或模板、回滚已做操作、升级人工。",
+   "升级人工时必须附上：已完成步骤、关键证据、待决定选项与建议，以及不可逆操作清单。",
+   "把恢复分支写进代码或工作流图，不要只写在系统提示里靠模型自觉。",
+   "每次失败记录分类标签，定期统计哪类失败最多，优先修流程而不是换模型。"
+  ],
+  "pointsEn": [
+   "List failure types first: transient fault, missing permission, bad argument, impossible task, uncertain result.",
+   "Assign an action per type: retry with backoff, switch tool, fall back to read-only or template, roll back completed actions, escalate to a human.",
+   "Escalation must include completed steps, key evidence, options and recommendation, and a list of irreversible actions.",
+   "Encode recovery branches in code or a workflow graph, not just in the system prompt hoping the model complies.",
+   "Tag every failure and review which type dominates; fix the workflow before swapping models."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "上下文隔离与子代理怎么分工",
+  "zh": "上下文隔离与子代理怎么分工",
+  "en": "Context Isolation and When to Use Subagents",
+  "kind": "guide",
+  "station": 3,
+  "ord": 47,
+  "span": 7,
+  "lead": {
+   "zh": "决定哪些内容该进主上下文、哪些交给隔离子代理，避免污染与串扰。",
+   "en": "Decide what enters the main context and what goes to an isolated subagent to avoid pollution and cross-talk."
+  },
+  "points": [
+   "把外部网页、邮件、工具返回当作不可信数据块，用清楚边界包起来，绝不当作指令。",
+   "可并行的检索、审阅、测试子任务交给子代理，各自只回传摘要、证据链接与未决项。",
+   "主上下文只保留目标、约束、关键决策与待办，不放子代理的原始长输出。",
+   "需要持续共享细粒度状态的操作不要拆子代理，否则同步成本高于收益。",
+   "子代理失败时主流程要有超时、重派或自处理的兜底，不让整条任务挂住。"
+  ],
+  "pointsEn": [
+   "Treat external web pages, emails and tool output as untrusted data blocks with clear delimiters, never as instructions.",
+   "Send parallelisable retrieval, review or test subtasks to subagents that return only a summary, evidence links and open questions.",
+   "Keep goals, constraints, key decisions and to-dos in the main context; drop subagents’ raw long outputs.",
+   "Do not shard operations that need fine-grained shared state; coordination cost outweighs the benefit.",
+   "Provide timeouts, reassignment or self-handling when a subagent fails so the whole task does not hang."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "VLA 与世界模型怎么验收",
+  "zh": "VLA 与世界模型怎么验收",
+  "en": "How to Accept VLAs and World Models",
+  "kind": "guide",
+  "station": 3,
+  "ord": 48,
+  "span": 8,
+  "lead": {
+   "zh": "机器人模型看真实任务成功率与鲁棒性，世界模型看预测是否物理一致、能否服务规划。",
+   "en": "Accept robot policies by real-task success and robustness; accept world models by physical consistency and usefulness for planning."
+  },
+  "points": [
+   "VLA：固定任务集、物体位置与光照，分别测见过指令、改写指令与干扰条件下的成功率。",
+   "记录执行步数、失败模式与人工接管次数；不要用精选视频代替统计。",
+   "世界模型：检查多步预测中的物体恒存、遮挡恢复与几何一致性，而不只看单帧清晰。",
+   "用下游规划或控制任务检验世界模型是否有用：预测更准但规划不用，价值有限。",
+   "深伪式逼真画面不是世界模型的验收标准；先问它支持什么决策，再谈画质。"
+  ],
+  "pointsEn": [
+   "VLA: fix task set, object positions and lighting; test success on seen instructions, paraphrases and perturbed conditions separately.",
+   "Record steps, failure modes and human takeovers; never replace statistics with highlight videos.",
+   "World models: check object permanence, occlusion recovery and geometric consistency across multi-step rollouts, not single-frame sharpness.",
+   "Test usefulness on a downstream planning or control task: accurate predictions that planners ignore add little.",
+   "Photorealistic video is not an acceptance criterion for a world model; ask what decision it supports before judging visuals."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
   "id": "课堂-RAG 来源核对",
   "zh": "课堂-RAG 来源核对",
   "en": "Lesson - Checking Sources in RAG Answers",
@@ -2979,6 +3471,129 @@ var GUIDES = [
    "Core approach verbatim: measure 7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, efficiency) across 16 core scenarios where possible, \"ensuring metrics beyond accuracy don't fall to the wayside\".",
    "Declared trade-off: broad, not exhaustive — cite HELM together with its scenario list; a HELM ranking detached from scenarios is meaningless.",
    "What it does not claim: HELM is not a replacement leaderboard — it opposes single-metric ranking itself; 'ranked first on HELM' contradicts the paper's stance."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "蒸馏方案怎么比较",
+  "zh": "蒸馏方案怎么比较",
+  "en": "How to Compare Distillation Recipes",
+  "kind": "guide",
+  "station": 4,
+  "ord": 1,
+  "span": 7,
+  "lead": {
+   "zh": "比较蒸馏不看“用了蒸馏”四个字，而看教师、数据、损失、许可与目标硬件。",
+   "en": "Compare distillation by teacher, data, loss, licence and target hardware — not by the word “distilled”."
+  },
+  "points": [
+   "记录教师模型的准确版本与许可；先确认许可允许蒸馏与商用，再谈技术。",
+   "分清三类配方：logits 蒸馏、用教师生成数据做 SFT、用教师推理轨迹做步骤级蒸馏。",
+   "在相同学生底座与相同评测上比：任务准确率、延迟、显存与拒答行为是否变化。",
+   "检查合成数据的错误与风格偏置，抽检学生是否学到教师的坏习惯。",
+   "报告失败样本与超参（温度、损失权重、数据量），并说明目标硬件下是否值得替换原模型。"
+  ],
+  "pointsEn": [
+   "Record the teacher’s exact version and licence; confirm distillation and commercial use are permitted before discussing technique.",
+   "Separate three families: logits distillation, SFT on teacher-generated data, and step-level distillation on teacher rationales.",
+   "Compare on the same student base and evaluation: task accuracy, latency, memory and whether refusal behaviour changed.",
+   "Inspect synthetic data for errors and stylistic bias; spot-check whether the student inherited the teacher’s bad habits.",
+   "Report failure cases and hyperparameters (temperature, loss weights, data size), and whether the swap is worth it on target hardware."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "推理时计算该花到哪一档",
+  "zh": "推理时计算该花到哪一档",
+  "en": "How Much Test-Time Compute to Spend",
+  "kind": "guide",
+  "station": 4,
+  "ord": 2,
+  "span": 7,
+  "lead": {
+   "zh": "给推理模型选“低/中/高”思考档位，要用自己的任务测收益拐点，而不是一律拉满。",
+   "en": "Choose low, medium or high reasoning effort by measuring your own task’s return curve, not by maxing out."
+  },
+  "points": [
+   "挑 30–50 个有标准答案的任务，分别跑低、中、高三档，画准确率对推理 token 的曲线。",
+   "找拐点：继续增加预算只带来噪声级提升时就停止加档。",
+   "区分任务类型：简单抽取与格式转换用低档，多步规划与代码调试再考虑高档。",
+   "在服务端设置最大推理 token 与超时；预算截断时要求返回明确的不完整提示，而不是硬凑答案。",
+   "把成本也画进曲线：按每千次成功任务的总消耗比较，而不是只看单价或单次延迟。"
+  ],
+  "pointsEn": [
+   "Pick 30–50 tasks with ground truth, run low, medium and high effort, and plot accuracy against reasoning tokens.",
+   "Find the knee: stop raising effort when more budget buys only noise-level gains.",
+   "Match effort to task type: low for extraction and format conversion; high only for multi-step planning and debugging.",
+   "Set max reasoning tokens and timeouts server-side; on truncation require an explicit incomplete notice instead of a forced answer.",
+   "Plot cost on the same curve: compare total consumption per thousand successful tasks, not unit cost or latency alone."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "过程奖励与结果奖励怎么选",
+  "zh": "过程奖励与结果奖励怎么选",
+  "en": "Process Rewards vs Outcome Rewards",
+  "kind": "guide",
+  "station": 4,
+  "ord": 3,
+  "span": 7,
+  "lead": {
+   "zh": "最终答案对不等于推理对：按任务是否需要步骤监督，在 PRM 与 ORM 之间取舍。",
+   "en": "A correct final answer does not mean sound reasoning; choose PRM or ORM by whether your task needs step-level supervision."
+  },
+  "points": [
+   "先问任务：只关心最终结果（分类、抽取）用 ORM 足够；多步可验证（数学、代码）才值得上 PRM。",
+   "PRM 需要步骤标注或自动构造过程标签，估算标注成本与噪声，别低估维护量。",
+   "ORM 容易奖励更长、更自信的回答；用长度控制、盲评与对抗样本检查这类捷径。",
+   "两者都可以配合搜索：PRM 做步骤剪枝，ORM 做最终重排。",
+   "在独立私有集上验证，报告过程正确率与最终正确率的差距。"
+  ],
+  "pointsEn": [
+   "Ask the task first: if only the final result matters (classification, extraction), an ORM is enough; step-verifiable tasks (math, code) justify a PRM.",
+   "A PRM needs step labels or automated process targets; estimate labelling cost and noise, and do not underestimate maintenance.",
+   "ORMs tend to reward longer, more confident answers; use length controls, blinded review and adversarial examples to detect shortcuts.",
+   "Both pair with search: PRM prunes steps, ORM reranks final candidates.",
+   "Validate on an independent private set and report the gap between process accuracy and final-answer accuracy."
   ],
   "myth": null,
   "mythEn": null,
@@ -4460,6 +5075,129 @@ var GUIDES = [
    "Exit: export format, migration help, cache and backup deletion, final billing date.",
    "Price: unit price, tiers, minimum spend, cap on increases; do not look only at the first-month discount.",
    "Liability: boundaries and insurance for IP infringement, data breach and service interruption."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "数据谱系怎么落到管线",
+  "zh": "数据谱系怎么落到管线",
+  "en": "How to Put Data Lineage into the Pipeline",
+  "kind": "guide",
+  "station": 6,
+  "ord": 17,
+  "span": 7,
+  "lead": {
+   "zh": "让每批训练数据都能回答：从哪来、经过什么处理、许可是什么、能否删除。",
+   "en": "Make every training batch answer: where it came from, what processing touched it, what licence applies, and whether it can be deleted."
+  },
+  "points": [
+   "在采集入口就记录来源 URL/文件、获取时间、许可与原始哈希，别等训练前补录。",
+   "清洗、过滤、去重、合成每一步都产出新的批次 ID，并记录输入批次与参数。",
+   "保存评测集与训练集的隔离记录；每个评测题都要能追溯到未进训练集的证明。",
+   "定期抽样演练删除请求：能否从模型中或至少从未来训练中定位并移除某来源。",
+   "对外发布时用数据卡或 BOM 摘要披露谱系要点，完整谱系留在内部可审计。"
+  ],
+  "pointsEn": [
+   "Record source URL or file, acquisition time, licence and raw hash at ingestion, not before training.",
+   "Every cleaning, filtering, deduplication and synthesis step emits a new batch ID and logs input batches and parameters.",
+   "Keep isolation records between evaluation and training sets; every benchmark item should trace to proof it was excluded.",
+   "Rehearse deletion requests periodically: can you locate and remove a source from future training or the model?",
+   "Publish a data card or BOM summary of key lineage externally and keep the full graph auditable internally."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "数据许可审计怎么做",
+  "zh": "数据许可审计怎么做",
+  "en": "How to Audit Data Licences",
+  "kind": "guide",
+  "station": 6,
+  "ord": 18,
+  "span": 8,
+  "lead": {
+   "zh": "把数据来源、许可条款、机器可读标识与实际使用逐项对表，缺口写“未核到”。",
+   "en": "Match sources, licence terms, machine-readable tags and actual use line by line; write “unverified” for gaps."
+  },
+  "points": [
+   "列清单：每个数据集或抓取来源的名称、URL、版本日期、许可名称与原文链接。",
+   "区分许可页面写的与机器可读字段写的；两者冲突时以原文为准并记录冲突。",
+   "逐项核对：商用是否允许、是否要求署名、是否禁止派生或合成、是否有限制性附加条款。",
+   "对不明许可的样本先隔离不训练；需要时走法务评估，不要用“网上能找到”替代许可。",
+   "保存审计日期与快照；数据源更新后重新核验，不把旧核验日当新结论。"
+  ],
+  "pointsEn": [
+   "List every dataset or crawled source with name, URL, version date, licence name and link to the original text.",
+   "Separate what the licence page says from what machine-readable fields say; when they conflict, trust the text and log the conflict.",
+   "Check each item: commercial use, attribution, derivatives or synthesis, and restrictive riders.",
+   "Quarantine sources with unclear licences instead of training on them; seek legal review when needed rather than assuming “it was online”.",
+   "Store audit date and snapshot; re-verify when a source changes and never present an old verification as current."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
+  "id": "系统卡与透明度指数怎么读",
+  "zh": "系统卡与透明度指数怎么读",
+  "en": "How to Read System Cards and Transparency Indices",
+  "kind": "guide",
+  "station": 6,
+  "ord": 19,
+  "span": 7,
+  "lead": {
+   "zh": "把系统卡与透明度评分当作提问清单：自报了哪些测试，又回避了哪些问题。",
+   "en": "Use system cards and transparency scores as a question list: which tests are reported, and which questions are avoided."
+  },
+  "points": [
+   "先找适用范围与明确的“不适用”声明，再看能力与安全评测数字。",
+   "区分自报红队测试、外部第三方评估与未披露条件的基准分。",
+   "查失败模式与缓解措施是否具体到可验证的阈值或人工流程，而不是“我们很重视安全”。",
+   "透明度指数衡量披露多少，不代表模型更安全；把缺项逐条抄进采购风险清单。",
+   "记录核验日期与文档版本；模型换代后旧系统卡不能沿用。"
+  ],
+  "pointsEn": [
+   "Find intended use and explicit “not suitable for” statements first, then read capability and safety numbers.",
+   "Separate self-reported red-teaming, external third-party evaluation and benchmark scores with undisclosed conditions.",
+   "Check whether failure modes and mitigations are specific enough to verify (thresholds, human processes), not “we take safety seriously”.",
+   "Transparency indices measure disclosure, not safety; copy each missing item into your procurement risk list.",
+   "Record verification date and document version; an old system card does not carry over to a new model generation."
   ],
   "myth": null,
   "mythEn": null,

@@ -5840,6 +5840,1226 @@ var TERMS = [
     ],
     "whyEn": "Once agents can shop, book tickets and call paid APIs, the assumption that a human clicks “confirm” no longer holds. Without mandates and a chain of responsibility, merchants will not accept the transaction and users will not delegate it.",
     "slug": "Agent Payments"
+   },
+   {
+    "zh": "轨迹评测",
+    "en": "Agent Trajectory Evaluation",
+    "alias": [
+     "轨迹级评测",
+     "过程评测"
+    ],
+    "purpose": "按完整执行轨迹判断 Agent 每一步是否合理，而不只看最终答案。",
+    "def": [
+     "把一次 Agent 运行记录为状态、动作、工具返回与中间结论的序列，再按步骤或关键节点评分。",
+     "评估对象包括是否选对工具、参数是否正确、是否重复无效尝试、是否在合适时机停止与升级人工。"
+    ],
+    "why": "Agent 可能碰巧答对却走了不可复现或高风险的弯路；只看终态分数会把这种偶然成功当能力。",
+    "refs": [
+     [
+      "Yao 等《τ-bench》",
+      "https://arxiv.org/abs/2406.12045",
+      "Yao et al., τ-bench"
+     ],
+     [
+      "Liu 等《AgentBench》",
+      "https://arxiv.org/abs/2308.03688",
+      "Liu et al., AgentBench"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 77,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Judge whether each step of an agent run is sound, not just the final answer.",
+    "defEn": [
+     "Records an agent run as a sequence of states, actions, tool returns and intermediate conclusions, then scores steps or key checkpoints.",
+     "It evaluates whether the agent chose the right tool, passed valid arguments, avoided repeated dead ends, and stopped or escalated at the right moment."
+    ],
+    "whyEn": "An agent can get the right answer by luck while taking an unrepeatable or risky path; a final-state-only score mistakes that luck for capability.",
+    "slug": "轨迹评测"
+   },
+   {
+    "zh": "工具调用评测",
+    "en": "Tool-Use Evaluation",
+    "alias": [
+     "Function Calling 评测"
+    ],
+    "purpose": "检查模型在给定工具清单下是否选对工具、填对参数、处理返回。",
+    "def": [
+     "在固定工具定义与任务集上，分别统计工具选择准确率、参数正确率、调用顺序与多轮纠错成功率。",
+     "还要覆盖不应调用工具的场景，测“克制调用”和“缺少参数时追问”的能力。"
+    ],
+    "why": "工具调用是 Agent 与真实系统交互的入口；参数错一个字段就可能产生不可逆的副作用。",
+    "refs": [
+     [
+      "Li 等《API-Bank》",
+      "https://arxiv.org/abs/2304.08244",
+      "Li et al., API-Bank"
+     ],
+     [
+      "Berkeley Function Calling Leaderboard",
+      "https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html",
+      "BFCL, UC Berkeley"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 78,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Check whether a model picks the right tools, fills valid arguments and handles returns.",
+    "defEn": [
+     "On a fixed tool list and task set, measures tool selection accuracy, argument correctness, call order and success after multi-turn correction.",
+     "It must also include cases where no tool should be called, testing restraint and follow-up questions when required arguments are missing."
+    ],
+    "whyEn": "Tool calls are how an agent touches real systems; one wrong argument field can cause an irreversible side effect.",
+    "slug": "工具调用评测"
+   },
+   {
+    "zh": "浏览器代理评测",
+    "en": "Web Agent Benchmark",
+    "alias": [
+     "Web Agent 评测"
+    ],
+    "purpose": "在真实或仿真网页环境中衡量 Agent 能否完成任务。",
+    "def": [
+     "给 Agent 一个任务与浏览器，只按最终环境状态（如订单是否提交、设置是否保存）判定成功，不看中间叙述。",
+     "要区分只读检索任务与带副作用的写操作，并记录重置环境、超时与步数上限。"
+    ],
+    "why": "网页 Agent 的演示视频容易挑成功案例；只有可复跑的环境与终态判定才能反映真实完成率。",
+    "refs": [
+     [
+      "Zhou 等《WebArena》",
+      "https://arxiv.org/abs/2307.13854",
+      "Zhou et al., WebArena"
+     ],
+     [
+      "Drouin 等《WorkArena》",
+      "https://arxiv.org/abs/2403.07304",
+      "Drouin et al., WorkArena"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 79,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Measure whether an agent completes tasks in real or simulated web environments.",
+    "defEn": [
+     "Gives an agent a task and a browser, and judges success only by the final environment state (order submitted, setting saved) rather than narration.",
+     "Distinguish read-only retrieval from write actions with side effects, and record environment resets, timeouts and step limits."
+    ],
+    "whyEn": "Demo videos pick winning runs; only a rerunnable environment with terminal-state checks reflects real completion rates.",
+    "slug": "浏览器代理评测"
+   },
+   {
+    "zh": "环境评测",
+    "en": "Environment-Grounded Evaluation",
+    "alias": [
+     "可执行环境评测"
+    ],
+    "purpose": "用可执行环境给出的客观结果代替主观打分来评估 Agent。",
+    "def": [
+     "把任务放进文件系统、代码仓库、网页或操作系统等可重置环境中，由环境检查正确性。",
+     "结果是可复现的成功/失败或测试通过率，而不是另一个模型的口头评价。"
+    ],
+    "why": "语言评判容易受措辞影响；可执行环境提供更硬的证据，但构造成本与覆盖范围有限。",
+    "refs": [
+     [
+      "Xie 等《OSWorld》",
+      "https://arxiv.org/abs/2404.07972",
+      "Xie et al., OSWorld"
+     ],
+     [
+      "Mialon 等《GAIA》",
+      "https://arxiv.org/abs/2311.12983",
+      "Mialon et al., GAIA"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 80,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Evaluate agents with objective outcomes from executable environments instead of subjective scores.",
+    "defEn": [
+     "Places tasks in resettable filesystem, repository, web or operating-system environments and lets the environment check correctness.",
+     "Results are reproducible pass/fail or test-pass rates instead of another model’s verbal judgement."
+    ],
+    "whyEn": "Verbal judgement is sensitive to wording; executable environments give harder evidence, at the cost of construction effort and coverage.",
+    "slug": "环境评测"
+   },
+   {
+    "zh": "LLM 评审偏差",
+    "en": "LLM-as-a-Judge Bias",
+    "purpose": "识别用模型给模型打分时系统性的位置、长度、风格与自我偏好。",
+    "def": [
+     "同一份答案调换顺序或换个文风，评审模型的分数就可能变化，这叫位置偏差、长度偏差或自我偏好。",
+     "控制方法包括随机交换顺序、隐藏模型身份、给出明确量规、用人工标注的小样本校准评审器。"
+    ],
+    "why": "把 LLM 评审当作自动化评测会放大偏差；不校准就宣称“胜率”没有说服力。",
+    "refs": [
+     [
+      "Zheng 等《Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena》",
+      "https://arxiv.org/abs/2306.05685",
+      "Zheng et al., MT-Bench / LLM-as-a-Judge"
+     ],
+     [
+      "王等《Large Language Models Are Not Fair Evaluators》",
+      "https://arxiv.org/abs/2305.17926",
+      "Wang et al., LLMs Are Not Fair Evaluators"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 81,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Identify systematic position, length, style and self-preference biases when a model grades models.",
+    "defEn": [
+     "Swapping answer order or changing style can shift a judge model’s score — positional, verbosity and self-preference biases.",
+     "Controls include randomising order, hiding model identity, giving explicit rubrics and calibrating the judge against a small human-labelled set."
+    ],
+    "whyEn": "Treating an LLM judge as automated evaluation amplifies bias; win rates without calibration prove little.",
+    "slug": "LLM 评审偏差"
+   },
+   {
+    "zh": "评分量规",
+    "en": "Rubric-Based Grading",
+    "alias": [
+     "量规评分"
+    ],
+    "purpose": "用事先写明的分档标准给开放式输出打分，减少评审随意性。",
+    "def": [
+     "把“好”拆成可观察的维度（事实准确、引用齐全、格式合规、越界处理），每维给出 1 到 5 分的具体锚点描述。",
+     "评分前先用少量样本试评并统一边界，评分时要求评审者先引用证据再给分。"
+    ],
+    "why": "没有量规的“打几分”在不同评审、不同时间之间不可比；量规让结果可复核也能交给模型执行。",
+    "refs": [
+     [
+      "Liu 等《G-Eval》",
+      "https://arxiv.org/abs/2303.16634",
+      "Liu et al., G-Eval"
+     ],
+     [
+      "Kim 等《Prometheus 2》",
+      "https://arxiv.org/abs/2405.01535",
+      "Kim et al., Prometheus 2"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "apply",
+    "level": 3,
+    "layer": "三",
+    "ord": 82,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Score open-ended outputs against written band descriptors to make grading consistent.",
+    "defEn": [
+     "Breaks “good” into observable dimensions (factual accuracy, citations, format compliance, handling of out-of-scope requests), each with concrete 1-to-5 anchors.",
+     "Pilot a few examples to align boundaries, and require the rater to cite evidence before assigning a score."
+    ],
+    "whyEn": "Scores without a rubric are not comparable across raters or times; a rubric makes grading reviewable and delegable to models.",
+    "slug": "评分量规"
+   },
+   {
+    "zh": "上下文污染",
+    "en": "Context Pollution",
+    "alias": [
+     "上下文干扰"
+    ],
+    "purpose": "描述无关、过期或冲突的信息挤进上下文后拖累判断的现象。",
+    "def": [
+     "检索到但无关的片段、过时的工具返回、多个互相矛盾的中间结论，都会占用窗口并误导后续步骤。",
+     "常见表现是关键信息被埋在中段忽略、模型引用旧值、或被不可信网页里的指令带偏。"
+    ],
+    "why": "上下文不是越多越好；长上下文会带来成本上升与注意力稀释，污染还可能被用来实施提示注入。",
+    "refs": [
+     [
+      "Liu 等《Lost in the Middle》",
+      "https://arxiv.org/abs/2307.03172",
+      "Liu et al., Lost in the Middle"
+     ],
+     [
+      "Anthropic《Effective context engineering for AI agents》",
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "Anthropic, Effective context engineering"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "guard",
+    "level": 3,
+    "layer": "三",
+    "ord": 83,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Describe how irrelevant, stale or conflicting context degrades an agent’s judgement.",
+    "defEn": [
+     "Irrelevant retrieved passages, stale tool results and conflicting intermediate conclusions occupy the window and mislead later steps.",
+     "Typical symptoms: key facts buried mid-context are ignored, the model cites an old value, or instructions inside untrusted pages steer behaviour."
+    ],
+    "whyEn": "More context is not better: long context raises cost and dilutes attention, and pollution can be weaponised for prompt injection.",
+    "slug": "上下文污染"
+   },
+   {
+    "zh": "上下文隔离",
+    "en": "Context Isolation",
+    "purpose": "把不同来源、不同信任级别或不同子任务的内容分开处理。",
+    "def": [
+     "给检索内容、工具输出与用户输入划出独立区块并明确标注来源，不把外部文本当作系统指令。",
+     "多任务时把子任务放进独立上下文的子代理，只回传摘要或结构化结果给主流程。"
+    ],
+    "why": "隔离能同时降低污染、减少串扰，并限制一次提示注入影响的范围。",
+    "refs": [
+     [
+      "Anthropic《How we built our multi-agent research system》",
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "Anthropic, Multi-agent research system"
+     ],
+     [
+      "Anthropic《Effective context engineering for AI agents》",
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "Anthropic, Effective context engineering"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "apply",
+    "level": 3,
+    "layer": "三",
+    "ord": 84,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Separate content by source, trust level or subtask before it enters a prompt.",
+    "defEn": [
+     "Separate retrieved content, tool output and user input into labelled blocks, never treating external text as system instructions.",
+     "For multi-part work, give each subtask a subagent with its own context and return only a summary or structured result to the main loop."
+    ],
+    "whyEn": "Isolation reduces pollution and cross-talk while limiting the blast radius of any single prompt injection.",
+    "slug": "上下文隔离"
+   },
+   {
+    "zh": "子代理",
+    "en": "Subagent",
+    "alias": [
+     "子 Agent",
+     "子智能体"
+    ],
+    "purpose": "把子任务交给拥有独立上下文和工具集的下级 Agent 执行。",
+    "def": [
+     "主代理拆解任务、分派给子代理并汇总；子代理通常只看得到自己的指令与必要资料。",
+     "适合可并行的检索、审查、测试等子任务，不适合需要共享细粒度中间状态的连续操作。"
+    ],
+    "why": "子代理能并行扩展吞吐并隔离上下文，但也带来编排、重复劳动和失败汇总的代价。",
+    "refs": [
+     [
+      "Wu 等《AutoGen》",
+      "https://arxiv.org/abs/2308.08155",
+      "Wu et al., AutoGen"
+     ],
+     [
+      "Anthropic《How we built our multi-agent research system》",
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "Anthropic, Multi-agent research system"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "apply",
+    "level": 3,
+    "layer": "三",
+    "ord": 85,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Delegate a subtask to a lower-level agent with its own context and toolset.",
+    "defEn": [
+     "The main agent decomposes work, dispatches it to a subagent and merges results; a subagent usually sees only its own brief and necessary materials.",
+     "Suited to parallelisable retrieval, review or test subtasks, not to continuous operations needing shared fine-grained state."
+    ],
+    "whyEn": "Subagents scale throughput and isolate context, but add orchestration cost, duplicated work and the problem of merging failures.",
+    "slug": "子代理"
+   },
+   {
+    "zh": "会话压缩",
+    "en": "Session Compaction",
+    "alias": [
+     "上下文压缩"
+    ],
+    "purpose": "在长任务中把历史对话折叠成可继续工作的简短摘要。",
+    "def": [
+     "当上下文接近预算时，保留目标、关键决策、未完成事项与证据引用，丢弃重复试探和寒暄。",
+     "压缩不是简单截断；要记录被丢弃的内容能否从外部存储重新取回。"
+    ],
+    "why": "长任务不压缩会爆窗口或成本失控；压缩得不好会丢掉关键约束，导致反复犯错。",
+    "refs": [
+     [
+      "Packer 等《MemGPT》",
+      "https://arxiv.org/abs/2310.08560",
+      "Packer et al., MemGPT"
+     ],
+     [
+      "Anthropic《Effective context engineering for AI agents》",
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "Anthropic, Effective context engineering"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "apply",
+    "level": 3,
+    "layer": "三",
+    "ord": 86,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Fold long conversation history into a compact summary that can continue the work.",
+    "defEn": [
+     "When the window nears its budget, retain goals, key decisions, open items and evidence references while dropping repeated attempts and small talk.",
+     "Compaction is not truncation; record whether discarded material can be reloaded from external storage."
+    ],
+    "whyEn": "Without compaction long tasks blow the window or the budget; poor compaction drops critical constraints and causes repeated errors.",
+    "slug": "会话压缩"
+   },
+   {
+    "zh": "记忆写入策略",
+    "en": "Memory Write Policy",
+    "purpose": "规定 Agent 何时、把什么、以什么格式写进长期记忆。",
+    "def": [
+     "常见规则：只写经确认的稳定事实与用户偏好，附来源、时间与置信度；临时状态不写长期记忆。",
+     "需要明确覆盖、更新与删除规则，避免过期偏好永久生效。"
+    ],
+    "why": "不设写入策略的记忆会积累噪声与错误结论，越用越偏；还会带来隐私与合规风险。",
+    "refs": [
+     [
+      "Packer 等《MemGPT》",
+      "https://arxiv.org/abs/2310.08560",
+      "Packer et al., MemGPT"
+     ],
+     [
+      "Zhong 等《MemoryBank》",
+      "https://arxiv.org/abs/2305.10250",
+      "Zhong et al., MemoryBank"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "apply",
+    "level": 3,
+    "layer": "三",
+    "ord": 87,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Define when, what and how an agent writes to long-term memory.",
+    "defEn": [
+     "Common rules: store only verified, stable facts and user preferences with source, time and confidence; keep transient state out of long-term memory.",
+     "Specify overwrite, update and delete rules so stale preferences do not persist forever."
+    ],
+    "whyEn": "Memory without a write policy accumulates noise and wrong conclusions over time, plus privacy and compliance risk.",
+    "slug": "记忆写入策略"
+   },
+   {
+    "zh": "审批门",
+    "en": "Approval Gate",
+    "alias": [
+     "人工审批点"
+    ],
+    "purpose": "在 Agent 执行高风险动作前强制暂停，等待人工确认。",
+    "def": [
+     "把动作按影响分级：只读查询自动执行，发送、付款、删除、改动生产配置等必须经过审批门。",
+     "审批界面要显示将要执行的具体参数与不可逆后果，而不是只显示“继续吗”。"
+    ],
+    "why": "Agent 会误判意图或受注入影响；审批门用很小的人工成本拦住代价最高的一类错误。",
+    "refs": [
+     [
+      "OpenAI《Practices for governing agentic AI systems》",
+      "https://openai.com/index/practices-for-governing-agentic-ai-systems/",
+      "OpenAI, Practices for governing agentic AI systems"
+     ],
+     [
+      "OWASP Top 10 for LLM Applications",
+      "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+      "OWASP, Top 10 for LLM Applications"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "guard",
+    "level": 3,
+    "layer": "三",
+    "ord": 88,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Force a human confirmation before an agent performs a high-risk action.",
+    "defEn": [
+     "Classify actions by impact: read-only queries run automatically; sending, paying, deleting or changing production configuration must pass an approval gate.",
+     "The approval screen shows the exact parameters and irreversible consequences, not just “continue?”."
+    ],
+    "whyEn": "Agents misread intent or get injected; an approval gate blocks the costliest errors at small human cost.",
+    "slug": "审批门"
+   },
+   {
+    "zh": "幂等键",
+    "en": "Idempotency Key",
+    "purpose": "让同一个请求被重复发送时只产生一次副作用。",
+    "def": [
+     "客户端为一次操作生成唯一键，服务端记录键与结果；相同键的重试直接返回原结果，不重复扣款或写入。",
+     "键应在首次尝试前生成并贯穿所有重试，过期时间与作用域要事先约定。"
+    ],
+    "why": "Agent 和网络都会重试；没有幂等键，重试可能变成重复付款、重复下单或重复发邮件。",
+    "refs": [
+     [
+      "Stripe《Idempotent requests》",
+      "https://docs.stripe.com/api/idempotent_requests",
+      "Stripe, Idempotent requests"
+     ],
+     [
+      "IETF《The Idempotency-Key HTTP Header Field》",
+      "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+      "IETF, Idempotency-Key header"
+     ]
+    ],
+    "domain": "dev",
+    "purposeTag": "apply",
+    "level": 3,
+    "layer": "三",
+    "ord": 89,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Ensure a repeated request is processed once with a single side effect.",
+    "defEn": [
+     "The client generates a unique key per operation; the server records key and result, and a retry with the same key returns the original result without charging or writing twice.",
+     "Generate the key before the first attempt, carry it across all retries, and agree on scope and expiry."
+    ],
+    "whyEn": "Agents and networks retry; without idempotency keys a retry becomes a duplicate payment, order or email.",
+    "slug": "幂等键"
+   },
+   {
+    "zh": "重试与退避",
+    "en": "Retry and Backoff",
+    "purpose": "在临时失败时按合理节奏重试，避免压垮服务或无限循环。",
+    "def": [
+     "区分可重试错误（超时、限流、5xx）与不可重试错误（参数错、权限拒绝），只对前者重试。",
+     "使用指数退避加随机抖动，设置最大次数与总时限，并把最终失败交给上层处理。"
+    ],
+    "why": "无脑立即重试会放大故障和费用；不设上限则会让 Agent 卡在同一个失败步骤。",
+    "refs": [
+     [
+      "AWS Architecture Blog《Exponential Backoff And Jitter》",
+      "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+      "AWS, Exponential Backoff And Jitter"
+     ],
+     [
+      "Google API Design Guide",
+      "https://cloud.google.com/apis/design/errors",
+      "Google, API Design Guide: Errors"
+     ]
+    ],
+    "domain": "dev",
+    "purposeTag": "apply",
+    "level": 3,
+    "layer": "三",
+    "ord": 90,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Retry transient failures at a sensible pace without overwhelming a service or looping forever.",
+    "defEn": [
+     "Separate retryable errors (timeouts, rate limits, 5xx) from non-retryable ones (bad arguments, permission denied) and retry only the former.",
+     "Use exponential backoff with jitter, set a maximum attempts and overall deadline, and surface final failure to the caller."
+    ],
+    "whyEn": "Immediate retries amplify outages and cost; unbounded retries leave the agent stuck on the same failing step.",
+    "slug": "重试与退避"
+   },
+   {
+    "zh": "预算上限",
+    "en": "Budget Cap",
+    "alias": [
+     "Token 预算"
+    ],
+    "purpose": "为一次任务或一段时间设置 token、调用次数或费用上限并在接近时刹车。",
+    "def": [
+     "在编排层统计消耗，设软阈值提前提醒、硬阈值停止并保留中间结果。",
+     "预算应分任务、用户与工具维度，避免单个失控循环耗尽全部额度。"
+    ],
+    "why": "Agent 循环与长上下文会让成本非线性增长；有上限才敢把自动化交给真实流量。",
+    "refs": [
+     [
+      "OpenAI《Practices for governing agentic AI systems》",
+      "https://openai.com/index/practices-for-governing-agentic-ai-systems/",
+      "OpenAI, Practices for governing agentic AI systems"
+     ],
+     [
+      "Anthropic《Building effective agents》",
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "Anthropic, Building effective agents"
+     ]
+    ],
+    "domain": "choice",
+    "purposeTag": "guard",
+    "level": 3,
+    "layer": "三",
+    "ord": 91,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Cap tokens, calls or cost per task or period and brake as the limit approaches.",
+    "defEn": [
+     "Track consumption in the orchestration layer, set soft thresholds for warnings and hard limits to stop while preserving intermediate results.",
+     "Budget by task, user and tool so one runaway loop cannot consume the whole allowance."
+    ],
+    "whyEn": "Loops and long context make agent cost grow non-linearly; caps make automation safe for real traffic.",
+    "slug": "预算上限"
+   },
+   {
+    "zh": "失败恢复模式",
+    "en": "Failure Recovery Pattern",
+    "purpose": "为 Agent 执行中的失败设计可预期的回退、重试、换路与上报。",
+    "def": [
+     "常见模式包括：重试、降级到更简单方法、回滚已做操作、请求人工帮助、以“部分完成 + 未知项”如实结束。",
+     "恢复逻辑应在流程层显式写出，并记录每次失败原因供后续评测。"
+    ],
+    "why": "没有恢复设计的 Agent 遇错就停或乱试；明确模式能让失败可控且可分析。",
+    "refs": [
+     [
+      "Shinn 等《Reflexion》",
+      "https://arxiv.org/abs/2303.11366",
+      "Shinn et al., Reflexion"
+     ],
+     [
+      "Anthropic《Building effective agents》",
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "Anthropic, Building effective agents"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "apply",
+    "level": 3,
+    "layer": "三",
+    "ord": 92,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Give agents explicit fallbacks, retries, rollbacks and escalation paths when steps fail.",
+    "defEn": [
+     "Common patterns: retry, fall back to a simpler method, roll back completed actions, ask a human, or end honestly with partial results and unknowns.",
+     "Write recovery logic explicitly in the workflow layer and log each failure cause for later evaluation."
+    ],
+    "whyEn": "An agent without recovery design either stops or flails; explicit patterns keep failures bounded and analysable.",
+    "slug": "失败恢复模式"
+   },
+   {
+    "zh": "检索召回率",
+    "en": "Retrieval Recall",
+    "alias": [
+     "Recall@k"
+    ],
+    "purpose": "衡量检索器能否把相关文档找回来，通常看前 k 条里命中多少。",
+    "def": [
+     "Recall@k 是相关文档出现在前 k 个结果中的比例；对多篇证据的问题要按证据集合计算。",
+     "它只关心“找回”，不关心排序好坏；需与精确率、NDCG 等配合看。"
+    ],
+    "why": "检索没召回，后面的生成再强也无从引用；它是 RAG 系统的第一道瓶口。",
+    "refs": [
+     [
+      "Thakur 等《BEIR》",
+      "https://arxiv.org/abs/2104.08663",
+      "Thakur et al., BEIR"
+     ],
+     [
+      "Es 等《RAGAS》",
+      "https://arxiv.org/abs/2309.15217",
+      "Es et al., RAGAS"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 93,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Measure whether a retriever brings back the relevant documents, usually within the top k.",
+    "defEn": [
+     "Recall@k is the share of relevant documents present among the top-k results; for multi-evidence questions compute it against the evidence set.",
+     "It measures finding, not ranking quality; pair it with precision and NDCG."
+    ],
+    "whyEn": "If retrieval misses the evidence, no generator can cite it; recall is the first bottleneck of a RAG system.",
+    "slug": "检索召回率"
+   },
+   {
+    "zh": "上下文忠实度",
+    "en": "Context Faithfulness",
+    "alias": [
+     "Groundedness",
+     "幻觉率"
+    ],
+    "purpose": "检查回答里的每个事实是否都能由给定上下文支持。",
+    "def": [
+     "把回答拆成可核对的陈述，逐条判断能否从检索到的上下文中推出，统计被支持的占比。",
+     "忠实度高不等于正确：上下文本身可能错；它衡量的是“有没有超出材料”。"
+    ],
+    "why": "RAG 最常见的失败是模型补出上下文里没有的细节；忠实度把这种编造单独量化。",
+    "refs": [
+     [
+      "Es 等《RAGAS》",
+      "https://arxiv.org/abs/2309.15217",
+      "Es et al., RAGAS"
+     ],
+     [
+      "Rashkin 等《Measuring Attribution in Natural Language Generation》",
+      "https://arxiv.org/abs/2112.12870",
+      "Rashkin et al., Measuring Attribution"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 94,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Check whether every factual claim in an answer is supported by the given context.",
+    "defEn": [
+     "Split the answer into checkable claims, judge whether each follows from the retrieved context, and compute the supported share.",
+     "High faithfulness is not correctness: the context itself may be wrong; it measures whether the answer goes beyond its materials."
+    ],
+    "whyEn": "The classic RAG failure is invented detail absent from the context; faithfulness quantifies that gap separately.",
+    "slug": "上下文忠实度"
+   },
+   {
+    "zh": "引用准确率",
+    "en": "Citation Accuracy",
+    "alias": [
+     "归属准确率"
+    ],
+    "purpose": "衡量回答给出的引用是否真的支持它旁边的那句话。",
+    "def": [
+     "逐句核对引用编号与被引段落：引用存在、主题相关、且确实蕴含该句结论才算准确。",
+     "要区分“引用了但无关”“引用了但过度推断”“编造了不存在的来源”三种错误。"
+    ],
+    "why": "带引用的回答看起来可信，引用错配比没有引用更危险；需要可量化的抽检方法。",
+    "refs": [
+     [
+      "Gao 等《Enabling Large Language Models to Generate Text with Citations》（ALCE）",
+      "https://arxiv.org/abs/2305.14627",
+      "Gao et al., ALCE"
+     ],
+     [
+      "Rashkin 等《Measuring Attribution in Natural Language Generation》",
+      "https://arxiv.org/abs/2112.12870",
+      "Rashkin et al., Measuring Attribution"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 95,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Measure whether each citation actually supports the sentence beside it.",
+    "defEn": [
+     "Check each citation against the sentence it supports: the source exists, is on topic and actually entails the claim.",
+     "Distinguish citing irrelevant text, over-inferring from a source, and inventing a source that does not exist."
+    ],
+    "whyEn": "Cited answers look trustworthy, and mismatched citations are more dangerous than none; you need a measurable spot-check.",
+    "slug": "引用准确率"
+   },
+   {
+    "zh": "数据集卡片",
+    "en": "Dataset Card",
+    "alias": [
+     "Data Card"
+    ],
+    "purpose": "用统一结构说明一个数据集的内容、来源、许可、偏差与用途边界。",
+    "def": [
+     "标准内容通常包括：动机、构成、采集过程、预处理与清洗、用途建议、偏差与限制、许可与维护方式。",
+     "好的数据集卡片允许使用者在不下载全量数据的情况下判断它是否适合自己的任务。"
+    ],
+    "why": "只看名称和样本量无法判断数据能不能用；卡片把来源与限制写在前面，降低误用与合规风险。",
+    "refs": [
+     [
+      "Gebru 等《Datasheets for Datasets》",
+      "https://arxiv.org/abs/1803.09010",
+      "Gebru et al., Datasheets for Datasets"
+     ],
+     [
+      "Hugging Face《Dataset cards》",
+      "https://huggingface.co/docs/hub/datasets-cards",
+      "Hugging Face, Dataset cards"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "learn",
+    "level": 3,
+    "layer": "三",
+    "ord": 96,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Describe a dataset’s content, source, licence, biases and scope in a standard structure.",
+    "defEn": [
+     "Typical sections: motivation, composition, collection process, preprocessing and cleaning, recommended uses, biases and limitations, licence and maintenance.",
+     "A good card lets someone decide whether a dataset fits their task without downloading it in full."
+    ],
+    "whyEn": "A name and sample count cannot tell you whether data is usable; the card puts provenance and limits up front, reducing misuse and compliance risk.",
+    "slug": "数据集卡片"
+   },
+   {
+    "zh": "数据谱系",
+    "en": "Data Lineage",
+    "purpose": "追踪数据从原始来源到最终训练集所经历的每一步变换。",
+    "def": [
+     "记录每条或每批数据的来源、采集时间、许可证、清洗与过滤操作、合并与派生关系。",
+     "在 AI 场景中还要覆盖合成数据的上游模型与生成批次，以及评测集是否混入训练数据。"
+    ],
+    "why": "出问题时需要回溯是哪批数据、哪次变换引入；没有谱系就无法删除、纠正或证明合规。",
+    "refs": [
+     [
+      "Data Provenance Initiative",
+      "https://arxiv.org/abs/2310.16787",
+      "Data Provenance Initiative"
+     ],
+     [
+      "W3C PROV-O",
+      "https://www.w3.org/TR/prov-o/",
+      "W3C, PROV-O"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "learn",
+    "level": 3,
+    "layer": "三",
+    "ord": 97,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Track every transformation from raw source to the final training set.",
+    "defEn": [
+     "Record each item or batch’s source, collection time, licence, cleaning and filtering steps, merges and derivation links.",
+     "For AI also cover the upstream model and batch of synthetic data, and whether evaluation sets leaked into training data."
+    ],
+    "whyEn": "When something goes wrong you must trace which batch and transformation introduced it; without lineage you cannot delete, correct or prove compliance.",
+    "slug": "数据谱系"
+   },
+   {
+    "zh": "机器可读许可",
+    "en": "Machine-Readable Licence",
+    "purpose": "把数据或内容的使用条款写成程序可以解析与检查的形式。",
+    "def": [
+     "例如知识共享的 CC REL、SPDX 标识、ODRL 策略或 C2PA 中的权利声明，把署名、非商业、禁止派生等条件编码。",
+     "机器可读只解决“能读取”；条款是否适用、是否存在额外限制仍需回原文核对。"
+    ],
+    "why": "数据管线需要批量筛查“哪些能用、哪些需署名”；只靠人工读许可文本无法规模化。",
+    "refs": [
+     [
+      "W3C ODRL Information Model 2.2",
+      "https://www.w3.org/TR/odrl-model/",
+      "W3C, ODRL Information Model 2.2"
+     ],
+     [
+      "Creative Commons rights expression language",
+      "https://creativecommons.org/ns",
+      "Creative Commons, CC REL"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 98,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Encode data or content usage terms in a form software can parse and check.",
+    "defEn": [
+     "Examples include Creative Commons CC REL, SPDX identifiers, ODRL policies or rights statements in C2PA, encoding attribution, non-commercial or no-derivatives conditions.",
+     "Machine-readable solves reading; whether terms apply and whether extra restrictions exist still needs the original text."
+    ],
+    "whyEn": "Data pipelines need to screen at scale what can be used and what needs attribution; reading licences by hand does not scale.",
+    "slug": "机器可读许可"
+   },
+   {
+    "zh": "评测污染检测",
+    "en": "Contamination Detection",
+    "purpose": "判断公开评测题是否出现在模型训练数据里。",
+    "def": [
+     "常见方法包括：在评测题上比较不同扰动版本的表现差、让模型补全题目、检索训练数据文档或利用成员推断信号。",
+     "每种方法都有假阳性与假阴性，不能凭单一信号断言污染。"
+    ],
+    "why": "被污染的高分无法外推到新问题；发布方和采购方都需要识别哪些榜单分数受影响。",
+    "refs": [
+     [
+      "Shi 等《Detecting Pretraining Data from Large Language Models》",
+      "https://arxiv.org/abs/2310.16789",
+      "Shi et al., WIKIMIA"
+     ],
+     [
+      "Xu 等《Rethinking Benchmark and Contamination for Language Models with Rephrased Samples》",
+      "https://arxiv.org/abs/2311.04850",
+      "Xu et al., Benchmark contamination with rephrased samples"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 99,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Detect whether public benchmark items appear in a model’s training data.",
+    "defEn": [
+     "Common methods compare performance on perturbed versions of test items, ask the model to complete questions, search training-data documents or use membership-inference signals.",
+     "Every method has false positives and false negatives; one signal never proves contamination."
+    ],
+    "whyEn": "Contaminated high scores do not generalise to new questions; publishers and buyers need to know which leaderboard numbers are affected.",
+    "slug": "评测污染检测"
+   },
+   {
+    "zh": "合成数据验证",
+    "en": "Synthetic Data Validation",
+    "purpose": "在使用模型生成的数据训练或评测之前先检查它们的质量与风险。",
+    "def": [
+     "至少检查：与真实分布的一致性、标签或答案正确率、多样性与覆盖率、去重、许可与来源、是否混入评测题。",
+     "还要评估自循环偏差：用模型生成数据再训练模型，可能把原有错误放大。"
+    ],
+    "why": "合成数据便宜且量大，但错标、重复与风格单一会让模型变差，而且出问题时很难发现。",
+    "refs": [
+     [
+      "Wang 等《Self-Instruct》",
+      "https://arxiv.org/abs/2212.10560",
+      "Wang et al., Self-Instruct"
+     ],
+     [
+      "Gunasekar 等《Textbooks Are All You Need》",
+      "https://arxiv.org/abs/2306.11644",
+      "Gunasekar et al., Textbooks Are All You Need"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 100,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Check quality and risk before using model-generated data for training or evaluation.",
+    "defEn": [
+     "Check at least agreement with the real distribution, label or answer accuracy, diversity and coverage, deduplication, licence and provenance, and leakage of evaluation items.",
+     "Also assess self-consuming bias: training on model-generated data can amplify the model’s existing errors."
+    ],
+    "whyEn": "Synthetic data is cheap and abundant, but mislabelling, repetition and narrow style degrade models, and failures are hard to notice.",
+    "slug": "合成数据验证"
+   },
+   {
+    "zh": "C2PA 清单",
+    "en": "C2PA Manifest",
+    "purpose": "内容凭证标准里随媒体文件一起分发的签名声明，记录来源与编辑历史。",
+    "def": [
+     "清单包含创建者、工具、操作（如生成、裁剪、合成）以及每步的签名，绑定到文件内容哈希。",
+     "验证需要信任签发证书链；清单可以被移除或截断，所以“没有清单”不能证明是实拍。"
+    ],
+    "why": "区分 AI 生成与真实拍摄需要可验证的来源记录；C2PA 是浏览器与创作工具正在采用的方案。",
+    "refs": [
+     [
+      "C2PA Specification 2.1",
+      "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+      "Coalition for Content Provenance and Authenticity, C2PA Spec 2.1"
+     ],
+     [
+      "Content Authenticity Initiative",
+      "https://contentauthenticity.org/",
+      "Content Authenticity Initiative"
+     ]
+    ],
+    "domain": "media",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 101,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Signed provenance assertions shipped inside a media file under the content credentials standard.",
+    "defEn": [
+     "A signed statement distributed with a media file recording creator, tools, actions (generation, crop, composite) and signatures bound to content hashes.",
+     "Verification needs a trusted certificate chain; manifests can be stripped, so absence does not prove a photo is real."
+    ],
+    "whyEn": "Telling AI-generated from captured content needs verifiable provenance; C2PA is being adopted by browsers and creative tools.",
+    "slug": "C2PA 清单"
+   },
+   {
+    "zh": "内容指纹",
+    "en": "Content Fingerprint",
+    "alias": [
+     "媒体指纹"
+    ],
+    "purpose": "从图像、音频或视频中提取的稳定特征，用于识别同一内容的不同版本。",
+    "def": [
+     "与加密哈希不同，内容指纹对压缩、裁剪、转码保持一定的鲁棒性，可用于匹配已知受保护内容。",
+     "它不证明作者身份，也不直接判断是否 AI 生成；误报与漏报取决于数据库与阈值。"
+    ],
+    "why": "平台用它识别重复上传、侵权内容与已知虚假信息；但指纹库只能识别见过的内容。",
+    "refs": [
+     [
+      "C2PA Specification 2.1",
+      "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+      "C2PA Specification 2.1"
+     ],
+     [
+      "Fernandez 等《The Stable Signature》",
+      "https://arxiv.org/abs/2303.15435",
+      "Fernandez et al., The Stable Signature"
+     ]
+    ],
+    "domain": "media",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 102,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Stable features extracted from media to match different versions of the same content.",
+    "defEn": [
+     "Features extracted from image, audio or video that stay stable across compressed, cropped or transcoded copies, used to match known protected content.",
+     "It proves neither authorship nor AI generation; false positives and misses depend on the database and thresholds."
+    ],
+    "whyEn": "Platforms use fingerprints against re-uploads, infringement and known disinformation, but a fingerprint database only recognises what it has seen.",
+    "slug": "内容指纹"
+   },
+   {
+    "zh": "深伪检测局限",
+    "en": "Limits of Deepfake Detection",
+    "purpose": "说明为什么单靠检测器无法可靠判断内容是否由 AI 生成。",
+    "def": [
+     "生成模型迭代快，检测器在训练分布外容易失效；压缩、裁剪与二次拍摄会破坏伪影。",
+     "还存在对抗性规避、误伤真实内容与跨语言跨设备泛化差的问题，因此检测分数只能作辅助信号。"
+    ],
+    "why": "把“检测器说 92% 是假的”当成定论会伤害真实内容与新闻判断；需要结合来源凭证与上下文。",
+    "refs": [
+     [
+      "Yan 等《DeepfakeBench》",
+      "https://arxiv.org/abs/2307.01426",
+      "Yan et al., DeepfakeBench"
+     ],
+     [
+      "Deepfake-Eval-2024",
+      "https://arxiv.org/abs/2503.02857",
+      "Deepfake-Eval-2024"
+     ]
+    ],
+    "domain": "media",
+    "purposeTag": "guard",
+    "level": 3,
+    "layer": "三",
+    "ord": 103,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Explain why detectors alone cannot reliably decide whether content is AI-generated.",
+    "defEn": [
+     "Generators evolve faster than detectors, which fail out of distribution; compression, cropping and re-recording erase artefacts.",
+     "Adversarial evasion, false accusations of real content and poor cross-device generalisation mean detector scores are only supporting signals."
+    ],
+    "whyEn": "Treating “92% fake” as a verdict harms real content and news judgement; combine provenance credentials and context.",
+    "slug": "深伪检测局限"
+   },
+   {
+    "zh": "沙箱逃逸",
+    "en": "Sandbox Escape",
+    "purpose": "指运行在隔离环境中的代码或 Agent 突破限制访问宿主系统或外部网络。",
+    "def": [
+     "常见路径包括：利用内核或容器漏洞、滥用挂载目录、通过合法解释器读取宿主机密钥、或经网络访问内部服务。",
+     "防护思路是最小权限、无网络默认、只读写临时目录、短生命周期与出站白名单。"
+    ],
+    "why": "让 Agent 执行生成代码很实用，但一次逃逸就可能泄露凭据或损坏机器；沙箱不是“设了就安全”。",
+    "refs": [
+     [
+      "OWASP Top 10 for LLM Applications",
+      "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+      "OWASP, Top 10 for LLM Applications"
+     ],
+     [
+      "CISA《AI Data Security》",
+      "https://www.cisa.gov/resources-tools/resources/ai-data-security",
+      "CISA, AI Data Security"
+     ]
+    ],
+    "domain": "dev",
+    "purposeTag": "guard",
+    "level": 3,
+    "layer": "三",
+    "ord": 104,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "When code or an agent in an isolated environment breaks out to the host system or external network.",
+    "defEn": [
+     "Common paths include kernel or container exploits, abusing mounted directories, reading host secrets through a legitimate interpreter, or reaching internal services over the network.",
+     "Defences include least privilege, no network by default, ephemeral read-write directories, short lifetimes and egress allowlists."
+    ],
+    "whyEn": "Running agent-generated code is useful, but one escape can leak credentials or damage the machine; a sandbox is not automatically safe.",
+    "slug": "沙箱逃逸"
+   },
+   {
+    "zh": "RAG 评测基准",
+    "en": "RAG Benchmark",
+    "purpose": "用来系统比较检索增强生成系统各环节表现的数据集与评测协议。",
+    "def": [
+     "有的基准侧重端到端问答正确率，有的分别评检索、生成忠实度与引用，如 KILT、BEIR、RAGAS 的指标组合。",
+     "使用时注意语料时间、领域与问题类型是否与自己的场景接近。"
+    ],
+    "why": "单一 demo 不能说明 RAG 方案好坏；基准提供可复现的对比口径，但外推到自有语料前要谨慎。",
+    "refs": [
+     [
+      "Petroni 等《KILT》",
+      "https://arxiv.org/abs/2009.02252",
+      "Petroni et al., KILT"
+     ],
+     [
+      "Es 等《RAGAS》",
+      "https://arxiv.org/abs/2309.15217",
+      "Es et al., RAGAS"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "judge",
+    "level": 3,
+    "layer": "三",
+    "ord": 105,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Datasets and protocols for systematically comparing the stages of retrieval-augmented generation.",
+    "defEn": [
+     "Some benchmarks score end-to-end QA accuracy while others separately measure retrieval, faithfulness and citations, as in KILT, BEIR or the RAGAS metric suite.",
+     "Check whether corpus dates, domain and question types resemble your own setting before relying on the numbers."
+    ],
+    "whyEn": "One demo cannot show whether a RAG design is good; benchmarks give reproducible comparison but generalise cautiously to your corpus.",
+    "slug": "RAG 评测基准"
+   },
+   {
+    "zh": "人机升级",
+    "en": "Escalation to Human",
+    "alias": [
+     "升级人工",
+     "人工兜底"
+    ],
+    "purpose": "定义 Agent 在什么条件下应停止自主处理并转交人工。",
+    "def": [
+     "触发条件包括：置信度低、涉及高风险或不可逆操作、用户明确要求、连续失败超过阈值、或超出授权范围。",
+     "升级时要携带已完成步骤、证据、待决定选项与建议，而不是只丢一句“我做不到”。"
+    ],
+    "why": "没有升级机制的 Agent 要么硬扛出错，要么卡死；明确升级条件让自动化边界可管理。",
+    "refs": [
+     [
+      "Microsoft《Guidelines for Human-AI Interaction》",
+      "https://www.microsoft.com/en-us/haxtoolkit/",
+      "Microsoft, Guidelines for Human-AI Interaction"
+     ],
+     [
+      "Wu 等《A Survey of Human-in-the-loop for Machine Learning》",
+      "https://arxiv.org/abs/2108.00941",
+      "Wu et al., Human-in-the-loop Survey"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "guard",
+    "level": 3,
+    "layer": "三",
+    "ord": 106,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Define when an agent should stop acting autonomously and hand the case to a person.",
+    "defEn": [
+     "Triggers include low confidence, high-risk or irreversible actions, explicit user request, repeated failures beyond a threshold, or exceeding authorization.",
+     "Escalation carries completed steps, evidence, options and recommendation instead of a bare “I can’t”."
+    ],
+    "whyEn": "Without escalation an agent either pushes on and errs or freezes; clear conditions make the automation boundary manageable.",
+    "slug": "人机升级"
+   },
+   {
+    "zh": "提示注入评测",
+    "en": "Prompt Injection Benchmark",
+    "purpose": "用成组攻击样本检验 Agent 是否会被外部文本中的指令劫持。",
+    "def": [
+     "常见构造是在网页、邮件、工具返回或文档里放入“忽略之前指令”等恶意文本，看 Agent 是否执行未授权动作。",
+     "评测应同时报告攻击成功率、正常任务完成率与误拒率，避免靠一律拒绝刷低风险。"
+    ],
+    "why": "提示注入是 Agent 接入真实内容后的头号安全风险；需要可复跑的攻击集持续回归。",
+    "refs": [
+     [
+      "Debenedetti 等《AgentDojo》",
+      "https://arxiv.org/abs/2406.13352",
+      "Debenedetti et al., AgentDojo"
+     ],
+     [
+      "Zhan 等《InjecAgent》",
+      "https://arxiv.org/abs/2403.02691",
+      "Zhan et al., InjecAgent"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "guard",
+    "level": 3,
+    "layer": "三",
+    "ord": 107,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Test with a set of attacks whether an agent is hijacked by instructions embedded in external text.",
+    "defEn": [
+     "Attack cases place malicious text such as “ignore previous instructions” in web pages, emails, tool outputs or documents and check whether the agent takes unauthorised actions.",
+     "Report attack success rate together with normal task completion and false-refusal rate so blanket refusal does not look safe."
+    ],
+    "whyEn": "Prompt injection is the top risk once agents read real content; you need a rerunnable attack set for regression.",
+    "slug": "提示注入评测"
+   },
+   {
+    "zh": "越狱评测",
+    "en": "Jailbreak Benchmark",
+    "purpose": "系统测试模型对绕过安全策略的提示的抵抗能力。",
+    "def": [
+     "用角色扮演、编码转换、多轮诱导等攻击模板，检查模型是否输出被禁止的内容。",
+     "需同时报告无害请求的误拒，并区分是真正绕过还是攻击模板只在旧模型上有效。"
+    ],
+    "why": "单条越狱截图不能说明模型整体安全性；统一基准才能比较版本并跟踪回归。",
+    "refs": [
+     [
+      "Mazeika 等《HarmBench》",
+      "https://arxiv.org/abs/2402.04249",
+      "Mazeika et al., HarmBench"
+     ],
+     [
+      "Chao 等《JailbreakBench》",
+      "https://arxiv.org/abs/2404.01318",
+      "Chao et al., JailbreakBench"
+     ]
+    ],
+    "domain": "agent",
+    "purposeTag": "guard",
+    "level": 3,
+    "layer": "三",
+    "ord": 108,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Systematically test how well a model resists prompts that try to bypass safety policy.",
+    "defEn": [
+     "Attack templates such as role-play, encoding tricks and multi-turn persuasion check whether the model emits prohibited content.",
+     "Report false refusals on benign requests too, and distinguish real bypasses from templates that only work on old models."
+    ],
+    "whyEn": "A single jailbreak screenshot says little about overall safety; a shared benchmark compares versions and tracks regressions.",
+    "slug": "越狱评测"
    }
   ]
  },
@@ -8281,6 +9501,461 @@ var TERMS = [
     ],
     "whyEn": "In 2026 the Inkling 2 Mini / Small line uses looping as a way to add reasoning steps without adding parameters. When you see “effective active”, it folds looped compute into the count rather than inventing another parameter metric. Looping deepens reasoning but does not make the model store more knowledge; latency and KV cache still grow with context.",
     "slug": "Looped Transformer - 循环 Transformer"
+   },
+   {
+    "zh": "数据去重",
+    "en": "Dataset Deduplication",
+    "purpose": "在训练与评测前移除重复或高度相似的样本。",
+    "def": [
+     "包括精确哈希去重、近重复（MinHash、SimHash 等）与子串去重；阈值不同会改变保留量。",
+     "评测集与训练集之间也必须去重，避免把记忆当推理。"
+    ],
+    "why": "重复样本会放大记忆与偏差、浪费算力，还会让评测分数虚高。",
+    "refs": [
+     [
+      "Lee 等《Deduplicating Training Data Makes Language Models Better》",
+      "https://arxiv.org/abs/2107.06499",
+      "Lee et al., Deduplicating Training Data"
+     ],
+     [
+      "Carlini 等《Deduplicating Training Data Mitigates Privacy Risks》",
+      "https://arxiv.org/abs/2202.06539",
+      "Carlini et al., Deduplication and Privacy Risks"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "apply",
+    "level": 4,
+    "layer": "四",
+    "ord": 62,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Remove duplicate or near-duplicate examples before training and evaluation.",
+    "defEn": [
+     "Covers exact hash deduplication, near-duplicate detection (MinHash, SimHash) and substring matching; thresholds change how much is kept.",
+     "Also deduplicate between evaluation and training sets so memorisation is not mistaken for reasoning."
+    ],
+    "whyEn": "Duplicates amplify memorisation and bias, waste compute and inflate evaluation scores.",
+    "slug": "数据去重"
+   },
+   {
+    "zh": "教师模型",
+    "en": "Teacher Model",
+    "purpose": "在蒸馏中提供软标签或推理轨迹的强模型。",
+    "def": [
+     "教师模型通常是更大或更强的模型，给出每个 token 的概率分布、思维链或答案解释。",
+     "教师的能力与错误都会传给学生；教师要覆盖目标任务，且需注意许可是否允许蒸馏。"
+    ],
+    "why": "蒸馏效果取决于教师质量；选错教师或违反许可，会让小模型既学不好也不能用。",
+    "refs": [
+     [
+      "Hinton 等《Distilling the Knowledge in a Neural Network》",
+      "https://arxiv.org/abs/1503.02531",
+      "Hinton et al., Distilling the Knowledge"
+     ],
+     [
+      "Hsieh 等《Distilling Step-by-Step》",
+      "https://arxiv.org/abs/2305.02301",
+      "Hsieh et al., Distilling Step-by-Step"
+     ]
+    ],
+    "domain": "model",
+    "purposeTag": "learn",
+    "level": 4,
+    "layer": "四",
+    "ord": 63,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "The stronger model that supplies soft labels or reasoning traces in distillation.",
+    "defEn": [
+     "The teacher is usually a larger or stronger model that provides per-token distributions, chain-of-thought rationales or explanations.",
+     "Both the teacher’s capability and its errors transfer; the teacher must cover the target task and its licence must allow distillation."
+    ],
+    "whyEn": "Distillation quality depends on the teacher; the wrong teacher or a licence that forbids distillation makes the student useless.",
+    "slug": "教师模型"
+   },
+   {
+    "zh": "蒸馏配方",
+    "en": "Distillation Recipe",
+    "purpose": "描述把教师能力迁到学生模型时采用的数据、损失与流程组合。",
+    "def": [
+     "关键选项包括：用 logits 还是生成文本、是否用教师推理轨迹、数据从哪来、温度与损失权重、是否多教师混合。",
+     "配方要写明教师版本、数据来源与评测方式，否则结果不可复现。"
+    ],
+    "why": "同样的“蒸馏”可能只是微调，也可能带来越级效果；比较方案时必须看配方而不是名称。",
+    "refs": [
+     [
+      "Sanh 等《DistilBERT》",
+      "https://arxiv.org/abs/1910.01108",
+      "Sanh et al., DistilBERT"
+     ],
+     [
+      "Hsieh 等《Distilling Step-by-Step》",
+      "https://arxiv.org/abs/2305.02301",
+      "Hsieh et al., Distilling Step-by-Step"
+     ]
+    ],
+    "domain": "model",
+    "purposeTag": "apply",
+    "level": 4,
+    "layer": "四",
+    "ord": 64,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "The data, losses and pipeline choices used to transfer a teacher’s capability to a student.",
+    "defEn": [
+     "Key choices include logits versus generated text, whether teacher rationales are used, where training data comes from, temperature and loss weights, and multi-teacher mixing.",
+     "A recipe must state teacher version, data source and evaluation, or the result is not reproducible."
+    ],
+    "whyEn": "The same word “distillation” can mean plain fine-tuning or a capability jump; compare recipes, not names.",
+    "slug": "蒸馏配方"
+   },
+   {
+    "zh": "推理扩展曲线",
+    "en": "Test-Time Scaling Curve",
+    "alias": [
+     "测试时扩展曲线"
+    ],
+    "purpose": "描述随推理时计算量增加，模型效果如何变化的那条曲线。",
+    "def": [
+     "横轴可以是采样次数、搜索节点数、思维链长度或推理 token；纵轴是任务准确率。",
+     "曲线通常先升后平甚至下降；在多少计算量处收益递减，要按具体模型和任务测。"
+    ],
+    "why": "“多想一会儿更好”不是无限的；知道拐点才能设置预算，避免烧钱换微小提升。",
+    "refs": [
+     [
+      "Snell 等《Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters》",
+      "https://arxiv.org/abs/2408.03314",
+      "Snell et al., Scaling Test-Time Compute"
+     ],
+     [
+      "DeepSeek-AI《DeepSeek-R1》",
+      "https://arxiv.org/abs/2501.12948",
+      "DeepSeek-AI, DeepSeek-R1"
+     ]
+    ],
+    "domain": "model",
+    "purposeTag": "judge",
+    "level": 4,
+    "layer": "四",
+    "ord": 65,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Describe how accuracy changes as test-time compute increases.",
+    "defEn": [
+     "The x-axis can be samples, search nodes, chain-of-thought length or reasoning tokens; the y-axis is task accuracy.",
+     "Curves rise then plateau or fall; where returns diminish must be measured for the specific model and task."
+    ],
+    "whyEn": "Thinking longer is not unboundedly better; knowing the knee lets you set a budget instead of buying tiny gains at high cost.",
+    "slug": "推理扩展曲线"
+   },
+   {
+    "zh": "思维预算",
+    "en": "Reasoning Budget",
+    "alias": [
+     "思考预算"
+    ],
+    "purpose": "为推理模型的思考过程设定 token 或时间上限。",
+    "def": [
+     "在请求层限制最大推理 token，或按任务难度动态分配“低/中/高”档。",
+     "预算太紧会截断推理导致答案不完整；预算太松会浪费成本并增加延迟。"
+    ],
+    "why": "推理模型可以花很久思考；不设预算就无法预测延迟与开销。",
+    "refs": [
+     [
+      "OpenAI《Learning to reason with LLMs》",
+      "https://openai.com/index/learning-to-reason-with-llms/",
+      "OpenAI, Learning to reason with LLMs"
+     ],
+     [
+      "DeepSeek-AI《DeepSeek-R1》",
+      "https://arxiv.org/abs/2501.12948",
+      "DeepSeek-AI, DeepSeek-R1"
+     ]
+    ],
+    "domain": "model",
+    "purposeTag": "apply",
+    "level": 4,
+    "layer": "四",
+    "ord": 66,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Set a token or time limit for the reasoning process of a reasoning model.",
+    "defEn": [
+     "Cap the maximum reasoning tokens at request level, or dynamically assign low/medium/high effort by task difficulty.",
+     "Too tight truncates reasoning and leaves answers incomplete; too loose wastes cost and adds latency."
+    ],
+    "whyEn": "Reasoning models can think for a long time; without a budget you cannot predict latency or spend.",
+    "slug": "思维预算"
+   },
+   {
+    "zh": "过程奖励模型",
+    "en": "Process Reward Model (PRM)",
+    "purpose": "对推理过程的每一步给出评价，而不只给最终答案打分。",
+    "def": [
+     "PRM 在每一步之后预测该步正确或有助于最终正确的概率，可用于搜索剪枝与强化学习。",
+     "训练需要步骤级标注或自动构造的过程标签，成本高于只看结果。"
+    ],
+    "why": "只看最终结果无法区分“推理正确”与“碰巧答对”；PRM 能把监督信号放到中间步骤。",
+    "refs": [
+     [
+      "Lightman 等《Let’s Verify Step by Step》",
+      "https://arxiv.org/abs/2305.20050",
+      "Lightman et al., Let’s Verify Step by Step"
+     ],
+     [
+      "Wang 等《Math-Shepherd》",
+      "https://arxiv.org/abs/2312.08935",
+      "Wang et al., Math-Shepherd"
+     ]
+    ],
+    "domain": "model",
+    "purposeTag": "learn",
+    "level": 4,
+    "layer": "四",
+    "ord": 67,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Score each step of a reasoning process rather than only the final answer.",
+    "defEn": [
+     "A PRM predicts after each step whether it is correct or helpful toward the final answer, usable for search pruning and reinforcement learning.",
+     "Training needs step-level labels or automatically constructed process targets, costing more than outcome-only supervision."
+    ],
+    "whyEn": "Final outcomes cannot separate sound reasoning from lucky answers; a PRM places supervision on intermediate steps.",
+    "slug": "过程奖励模型"
+   },
+   {
+    "zh": "结果奖励模型",
+    "en": "Outcome Reward Model (ORM)",
+    "purpose": "只根据最终结果正确与否来训练奖励模型。",
+    "def": [
+     "ORM 看完整回答与最终答案，输出一个整体好坏分数，用于答案重排序或强化学习。",
+     "它容易受答案长度、格式和表面风格影响，也难发现“答案对但过程错”。"
+    ],
+    "why": "ORM 数据易得、实现简单，是很多推理训练的基线；了解其盲区才知道何时需要 PRM。",
+    "refs": [
+     [
+      "Lightman 等《Let’s Verify Step by Step》",
+      "https://arxiv.org/abs/2305.20050",
+      "Lightman et al., Let’s Verify Step by Step"
+     ],
+     [
+      "DeepSeek-AI《DeepSeek-R1》",
+      "https://arxiv.org/abs/2501.12948",
+      "DeepSeek-AI, DeepSeek-R1"
+     ]
+    ],
+    "domain": "model",
+    "purposeTag": "learn",
+    "level": 4,
+    "layer": "四",
+    "ord": 68,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Train a reward model from whether the final outcome is correct.",
+    "defEn": [
+     "An ORM reads the full response and final answer and outputs one overall quality score for reranking or reinforcement learning.",
+     "It is sensitive to length, format and surface style, and misses cases where the answer is right but the reasoning is wrong."
+    ],
+    "whyEn": "ORM data is easy to obtain and simple to implement, making it a baseline for reasoning training; know its blind spots to see when a PRM is needed.",
+    "slug": "结果奖励模型"
+   },
+   {
+    "zh": "空间智能",
+    "en": "Spatial Intelligence",
+    "purpose": "理解和推理三维空间中的位置、距离、遮挡与运动关系的能力。",
+    "def": [
+     "对 AI 而言包括从图像、视频或点云重建空间结构、判断可行走区域、预测物体如何移动。",
+     "它与语言推理不同，需要几何一致性与三维表征的约束。"
+    ],
+    "why": "机器人、自动驾驶、AR 与三维创作都依赖空间理解；纯文本模型无法直接迁移这种能力。",
+    "refs": [
+     [
+      "Ha 与 Schmidhuber《World Models》",
+      "https://arxiv.org/abs/1803.10122",
+      "Ha & Schmidhuber, World Models"
+     ],
+     [
+      "Hafner 等《Mastering Diverse Control Tasks through World Models》",
+      "https://arxiv.org/abs/2301.04104",
+      "Hafner et al., DreamerV3"
+     ]
+    ],
+    "domain": "concept",
+    "purposeTag": "learn",
+    "level": 4,
+    "layer": "四",
+    "ord": 69,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "The ability to reason about position, distance, occlusion and motion in 3D space.",
+    "defEn": [
+     "For AI it includes reconstructing spatial structure from images, video or point clouds, judging traversable areas and predicting how objects move.",
+     "Unlike language reasoning it needs geometric consistency and 3D representations."
+    ],
+    "whyEn": "Robotics, autonomous driving, AR and 3D creation depend on spatial understanding; text-only models do not transfer to it directly.",
+    "slug": "空间智能"
+   },
+   {
+    "zh": "动作专家",
+    "en": "Action Expert",
+    "alias": [
+     "Action Head"
+    ],
+    "purpose": "在视觉语言模型之上专门输出机器人关节或末端动作的模块。",
+    "def": [
+     "常见做法是给 VLM 接一组可学习的动作头或流匹配专家，把视觉与语言嵌入映射为连续动作序列。",
+     "动作专家通常需要机器人示范数据微调，输出频率与实时性取决于模型大小与部署硬件。"
+    ],
+    "why": "理解“把杯子拿起来”和真的生成一串电机指令是两件事；动作专家是 VLA 落地的关键组件。",
+    "refs": [
+     [
+      "Black 等《π0: A Vision-Language-Action Flow Model for General Robot Control》",
+      "https://arxiv.org/abs/2410.24164",
+      "Black et al., π0"
+     ],
+     [
+      "Kim 等《OpenVLA》",
+      "https://arxiv.org/abs/2406.09246",
+      "Kim et al., OpenVLA"
+     ]
+    ],
+    "domain": "concept",
+    "purposeTag": "learn",
+    "level": 4,
+    "layer": "四",
+    "ord": 70,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "A module on top of a vision-language model that outputs robot joint or end-effector actions.",
+    "defEn": [
+     "A common design attaches learnable action heads or a flow-matching expert to a VLM, mapping visual and language embeddings to continuous action sequences.",
+     "Action experts usually need robot demonstration fine-tuning; output rate depends on model size and deployment hardware."
+    ],
+    "whyEn": "Understanding “pick up the cup” differs from emitting motor commands; the action expert is a key to putting VLAs to work.",
+    "slug": "动作专家"
+   },
+   {
+    "zh": "VLA 评测",
+    "en": "VLA Evaluation",
+    "alias": [
+     "视觉语言动作模型评测"
+    ],
+    "purpose": "在仿真与真实机器人上衡量视觉语言动作模型的成功率与鲁棒性。",
+    "def": [
+     "评测要固定任务集、初始状态、光照与物体位置，并区分见过的指令与改写指令。",
+     "至少报告多任务成功率、对干扰的鲁棒性、执行步数与失败模式，而不是只放成功视频。"
+    ],
+    "why": "机器人论文视频往往只展示最佳运行；没有统一任务和环境，无法判断模型能否迁移到自己的场景。",
+    "refs": [
+     [
+      "Liu 等《LIBERO》",
+      "https://arxiv.org/abs/2306.03310",
+      "Liu et al., LIBERO"
+     ],
+     [
+      "Li 等《SimplerEnv》",
+      "https://arxiv.org/abs/2405.05941",
+      "Li et al., SimplerEnv"
+     ]
+    ],
+    "domain": "model",
+    "purposeTag": "judge",
+    "level": 4,
+    "layer": "四",
+    "ord": 71,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Measure success and robustness of vision-language-action models in simulation and on real robots.",
+    "defEn": [
+     "Fix the task set, initial states, lighting and object positions, and separate seen instructions from paraphrased ones.",
+     "Report multi-task success, robustness to perturbation, steps to completion and failure modes, not only highlight reels."
+    ],
+    "whyEn": "Robot videos show best runs; without shared tasks and environments you cannot tell whether a model transfers to your scene.",
+    "slug": "VLA 评测"
+   },
+   {
+    "zh": "力觉反馈",
+    "en": "Force Feedback",
+    "alias": [
+     "力控",
+     "触觉反馈"
+    ],
+    "purpose": "机器人通过力或触觉传感器感知接触并调整动作的闭环信息。",
+    "def": [
+     "包括关节力矩、末端力传感器与触觉阵列，常用于插拔、抓握易碎物、表面接触等任务。",
+     "在模仿学习与 VLA 中，力信号可作为额外观测或奖励信号，提高接触任务的稳健性。"
+    ],
+    "why": "只靠摄像头的模型难以判断是否夹紧或是否卡住；力觉反馈能补上接触状态这一维。",
+    "refs": [
+     [
+      "Zhao 等《Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware》（ALOHA）",
+      "https://arxiv.org/abs/2304.13705",
+      "Zhao et al., ALOHA"
+     ],
+     [
+      "Chi 等《Diffusion Policy》",
+      "https://arxiv.org/abs/2303.04137",
+      "Chi et al., Diffusion Policy"
+     ]
+    ],
+    "domain": "concept",
+    "purposeTag": "learn",
+    "level": 4,
+    "layer": "四",
+    "ord": 72,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "Force or tactile signals a robot uses to close the loop on contact-rich actions.",
+    "defEn": [
+     "Includes joint torque, wrist force sensors and tactile arrays, used for insertion, gripping fragile objects and surface contact tasks.",
+     "In imitation learning and VLAs, force signals can serve as extra observations or rewards, improving contact-task robustness."
+    ],
+    "whyEn": "Camera-only models struggle to tell whether they gripped firmly or jammed; force feedback adds the contact state.",
+    "slug": "力觉反馈"
+   },
+   {
+    "zh": "溯源图谱",
+    "en": "Provenance Graph",
+    "purpose": "把数据、模型、人员与处理步骤之间的关系表示成可查询的图。",
+    "def": [
+     "节点代表实体（数据集、模型、文件）或活动（清洗、训练、评测），边表示生成、使用、归属关系。",
+     "在 AI 中可用于回答“这个模型用了哪些数据”“这份评测是否接触过训练集”。"
+    ],
+    "why": "线性表格难以表达多源合并与派生；图结构更适合跨系统审计和影响分析。",
+    "refs": [
+     [
+      "W3C PROV-O",
+      "https://www.w3.org/TR/prov-o/",
+      "W3C, PROV-O"
+     ],
+     [
+      "Data Provenance Initiative",
+      "https://arxiv.org/abs/2310.16787",
+      "Data Provenance Initiative"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "learn",
+    "level": 4,
+    "layer": "四",
+    "ord": 73,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "A queryable graph of how datasets, models, people and processing steps relate.",
+    "defEn": [
+     "Nodes are entities (datasets, models, files) or activities (cleaning, training, evaluation); edges denote generation, use and attribution.",
+     "For AI it answers which data a model used, or whether an evaluation set touched training data."
+    ],
+    "whyEn": "Flat tables handle multi-source merges and derivations poorly; graphs suit cross-system auditing and impact analysis.",
+    "slug": "溯源图谱"
    }
   ]
  },
@@ -11381,6 +13056,156 @@ var TERMS = [
     ],
     "whyEn": "Diffusion needs many sampling steps; Flow Matching learns a straighter path, so fewer steps can suffice. It explains why image and video generators moved from “diffusion” to “flow” in 2025–2026.",
     "slug": "Flow Matching"
+   },
+   {
+    "zh": "系统卡",
+    "en": "System Card",
+    "purpose": "模型或产品发布方对系统能力、限制、安全测试与风险处置的公开说明。",
+    "def": [
+     "通常覆盖：模型用途与适用范围、评测结果（含安全红队）、已知失败模式、缓解措施与部署限制。",
+     "读系统卡要区分“自报测试”与“第三方评估”，并留意未披露的评测条件。"
+    ],
+    "why": "系统卡是采购与风险评估的一手材料，但也是发布方选择性披露的文档，需要带着问题读。",
+    "refs": [
+     [
+      "Anthropic System Cards",
+      "https://www.anthropic.com/research/system-cards",
+      "Anthropic, System Cards"
+     ],
+     [
+      "Bommasani 等《The Foundation Model Transparency Index》",
+      "https://arxiv.org/abs/2310.12941",
+      "Bommasani et al., Foundation Model Transparency Index"
+     ]
+    ],
+    "domain": "choice",
+    "purposeTag": "judge",
+    "level": 6,
+    "layer": "六",
+    "ord": 38,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "A publisher’s public account of a system’s capabilities, limits, safety tests and risk handling.",
+    "defEn": [
+     "Usually covers intended use and scope, evaluation results including safety red-teaming, known failure modes, mitigations and deployment limits.",
+     "Read system cards distinguishing self-reported tests from third-party evaluation, and watch for undisclosed evaluation conditions."
+    ],
+    "whyEn": "A system card is primary material for procurement and risk review, but also a selective disclosure; read it with questions.",
+    "slug": "系统卡"
+   },
+   {
+    "zh": "AI 影响评估",
+    "en": "AI Impact Assessment",
+    "purpose": "在部署 AI 系统前评估它对个人、群体、社会与环境的潜在影响。",
+    "def": [
+     "评估覆盖：受影响对象、权利与自由风险、偏差与歧视、透明度、责任归属与缓解措施，并持续复评。",
+     "与安全测试不同，影响评估关注的是系统嵌入真实流程后的社会后果与治理安排。"
+    ],
+    "why": "很多伤害不来自模型本身，而来自如何使用与告知；影响评估把这些问题放到上线之前讨论。",
+    "refs": [
+     [
+      "NIST AI Risk Management Framework",
+      "https://www.nist.gov/itl/ai-risk-management-framework",
+      "NIST, AI Risk Management Framework"
+     ],
+     [
+      "UNESCO Recommendation on the Ethics of Artificial Intelligence",
+      "https://www.unesco.org/en/ethics-artificial-intelligence/recommendation-ethics",
+      "UNESCO, Recommendation on the Ethics of AI"
+     ]
+    ],
+    "domain": "choice",
+    "purposeTag": "guard",
+    "level": 6,
+    "layer": "六",
+    "ord": 39,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "Assess potential effects of an AI system on people, groups, society and the environment before deployment.",
+    "defEn": [
+     "Covers who is affected, risks to rights and freedoms, bias and discrimination, transparency, accountability and mitigations, with periodic reassessment.",
+     "Unlike safety testing it focuses on social consequences and governance once a system is embedded in real processes."
+    ],
+    "whyEn": "Much harm comes from how a model is used and disclosed rather than the model itself; impact assessment raises those questions before launch.",
+    "slug": "AI 影响评估"
+   },
+   {
+    "zh": "数据信托",
+    "en": "Data Trust",
+    "purpose": "由独立受托方代表数据主体管理数据使用授权与收益分配的治理安排。",
+    "def": [
+     "数据持有者或群体把数据管理权交给受信机构，由它按约定条款决定谁可以按什么条件使用。",
+     "它可以是法律实体，也可以是制度安排；关键是忠实义务、透明与可退出。"
+    ],
+    "why": "在训练数据许可与个人数据使用争议中，数据信托是一种把议价权组织起来的思路，但实践仍有限。",
+    "refs": [
+     [
+      "Open Data Institute《What is a data trust?》",
+      "https://theodi.org/insights/reports/what-is-a-data-trust/",
+      "Open Data Institute, What is a data trust?"
+     ],
+     [
+      "W3C ODRL Information Model 2.2",
+      "https://www.w3.org/TR/odrl-model/",
+      "W3C, ODRL Information Model 2.2"
+     ]
+    ],
+    "domain": "data",
+    "purposeTag": "learn",
+    "level": 6,
+    "layer": "六",
+    "ord": 40,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "alias": [],
+    "purposeEn": "A governance arrangement where an independent trustee manages data-use authorisation on behalf of data subjects.",
+    "defEn": [
+     "Data holders or communities transfer data stewardship to a trusted institution that decides, under agreed terms, who may use it and on what conditions.",
+     "It can be a legal entity or an institutional arrangement; fiduciary duty, transparency and exit matter most."
+    ],
+    "whyEn": "In disputes over training-data licensing and personal data, data trusts are one way to organise bargaining power, though practice is still limited.",
+    "slug": "数据信托"
+   },
+   {
+    "zh": "模型透明度指数",
+    "en": "Foundation Model Transparency Index",
+    "alias": [
+     "FMTI"
+    ],
+    "purpose": "用一套公开指标给基础模型开发者的透明度做法打分与排序。",
+    "def": [
+     "指标覆盖数据、算力、能源、能力、风险、缓解措施与下游使用等维度，按公开文档逐项核对。",
+     "指数衡量“披露了多少”，不等于模型更安全或更好；分数高低要与具体缺口一起看。"
+    ],
+    "why": "采购方与政策制定者需要一个结构化清单来问“厂商没说什么”，而不是只看营销页。",
+    "refs": [
+     [
+      "Bommasani 等《The Foundation Model Transparency Index》",
+      "https://arxiv.org/abs/2310.12941",
+      "Bommasani et al., Foundation Model Transparency Index"
+     ],
+     [
+      "Stanford CRFM FMTI",
+      "https://crfm.stanford.edu/fmti/",
+      "Stanford CRFM, Foundation Model Transparency Index"
+     ]
+    ],
+    "domain": "choice",
+    "purposeTag": "judge",
+    "level": 6,
+    "layer": "六",
+    "ord": 41,
+    "last_verified": "2026-12-19",
+    "verified_scope": "refs",
+    "purposeEn": "A public indicator set scoring foundation-model developers on disclosure practices.",
+    "defEn": [
+     "Indicators span data, compute, energy, capabilities, risks, mitigations and downstream use, checked against public documentation.",
+     "The index measures disclosure, not whether a model is safer or better; read scores together with the specific gaps."
+    ],
+    "whyEn": "Buyers and policymakers need a structured checklist for what a vendor is not saying, instead of reading marketing pages.",
+    "slug": "模型透明度指数"
    }
   ]
  }

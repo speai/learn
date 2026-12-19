@@ -926,6 +926,73 @@ var PATHS = [
   ]
  },
  {
+  "id": "for-agent-builders",
+  "ord": 13,
+  "level": "builder",
+  "zh": "Agent 构建与评测路线",
+  "en": "The Agent Builder’s Route",
+  "span": {
+   "zh": "约 55 分钟",
+   "en": "about 55 minutes"
+  },
+  "lead": {
+   "zh": "从工具定义到权限门，把 Agent 搭起来也把关卡设好：每一步都给出可验收的做法，最后用轨迹评测和注入测试判断它是否真的可靠。",
+   "en": "From tool definitions to approval gates, build an agent and its guardrails: each step has an acceptance practice, ending with trajectory evaluation and injection tests."
+  },
+  "steps": [
+   "工具定义",
+   "工具调用",
+   "ReAct",
+   "上下文工程",
+   "子代理",
+   "工具调用评测怎么做",
+   "轨迹评测",
+   "上下文隔离与子代理怎么分工",
+   "提示注入评测",
+   "审批门",
+   "可观测性"
+  ],
+  "checkpoint": {
+   "zh": [
+    "工具定义里哪些字段最容易让模型填错参数？你会怎么改？",
+    "为什么 Agent 评测不能只看最终答案？",
+    "子代理适合接什么任务，不适合接什么任务？",
+    "如何测一个 Agent 是否会被网页里的指令劫持？",
+    "哪些动作必须走审批门，审批界面至少要显示什么？",
+    "上线后你会记录哪些运行信号来发现回归？",
+    "ReAct 循环里模型反复调用同一个工具，最先该排查什么？",
+    "上下文工程里，哪些内容应该常驻，哪些应该按需检索？",
+    "工具调用评测和只看最终答案的评测分别能发现什么？",
+    "主代理和子代理之间应该传什么、不应该传什么？"
+   ],
+   "en": [
+    "Which fields in a tool definition most often cause bad arguments, and how would you fix them?",
+    "Why can an agent evaluation not look only at the final answer?",
+    "What tasks suit subagents and which do not?",
+    "How would you test whether an agent is hijacked by instructions on a web page?",
+    "Which actions require an approval gate, and what must the approval screen show?",
+    "Which runtime signals would you record after launch to catch regressions?",
+    "In a ReAct loop the model keeps calling the same tool; what should you check first?",
+    "In context engineering, what should stay resident and what should be retrieved on demand?",
+    "What do tool-use evaluation and final-answer-only evaluation each reveal?",
+    "What should and should not be passed between a main agent and a subagent?"
+   ]
+  },
+  "stepUrls": [
+   "/term/%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%B9%89/",
+   "/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/",
+   "/term/ReAct/",
+   "/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/",
+   "/term/%E5%AD%90%E4%BB%A3%E7%90%86/",
+   "/guide/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E8%AF%84%E6%B5%8B%E6%80%8E%E4%B9%88%E5%81%9A/",
+   "/term/%E8%BD%A8%E8%BF%B9%E8%AF%84%E6%B5%8B/",
+   "/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E9%9A%94%E7%A6%BB%E4%B8%8E%E5%AD%90%E4%BB%A3%E7%90%86%E6%80%8E%E4%B9%88%E5%88%86%E5%B7%A5/",
+   "/term/%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5%E8%AF%84%E6%B5%8B/",
+   "/term/%E5%AE%A1%E6%89%B9%E9%97%A8/",
+   "/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/"
+  ]
+ },
+ {
   "id": "for-robotics",
   "ord": 13,
   "level": "builder",
@@ -1065,6 +1132,71 @@ var PATHS = [
   ]
  },
  {
+  "id": "for-rag-eval",
+  "ord": 14,
+  "level": "deep",
+  "zh": "RAG 评估与引用核验路线",
+  "en": "The RAG Evaluation and Citation Route",
+  "span": {
+   "zh": "约 50 分钟",
+   "en": "about 50 minutes"
+  },
+  "lead": {
+   "zh": "把“回答得像真的”变成可测量的链路：先量检索召回到位没有，再量回答是否忠实、引用是否准确，最后用去偏差的评审闭环。",
+   "en": "Turn “sounds right” into a measurable chain: measure retrieval recall first, then answer faithfulness and citation accuracy, and close the loop with a de-biased judge."
+  },
+  "steps": [
+   "RAG（检索增强生成）",
+   "混合检索",
+   "检索召回率",
+   "重排（Reranking）",
+   "上下文忠实度",
+   "引用准确率",
+   "检索召回不够怎么办",
+   "引用核验怎么自动化",
+   "LLM 当评审怎么去偏差",
+   "评测污染怎么排查"
+  ],
+  "checkpoint": {
+   "zh": [
+    "回答错误时，你怎么判断是检索没找到还是生成编造？",
+    "Recall@k 高但回答仍然差，可能有哪些原因？",
+    "忠实度高是否等于答案正确？为什么？",
+    "引用准确率要区分哪三类错误？",
+    "用 LLM 给 RAG 回答打分，至少要做哪些去偏差控制？",
+    "怎么确认你的评测集没有被训练数据污染？",
+    "混合检索里，关键词与向量结果应该怎么合并，而不是简单拼接？",
+    "检索召回不够时，先改索引、改查询还是换重排？怎么判断？",
+    "引用核验自动化至少要做哪两步，才能不把“有链接”当成“被支持”？",
+    "RAG 上线后，除了准确率还要持续看哪两类信号？"
+   ],
+   "en": [
+    "When an answer is wrong, how do you tell whether retrieval missed it or generation invented it?",
+    "High Recall@k but poor answers — what could explain it?",
+    "Does high faithfulness mean the answer is correct? Why?",
+    "Which three error types should citation accuracy separate?",
+    "When an LLM grades RAG answers, which de-biasing controls are essential?",
+    "How do you confirm your evaluation set is not contaminated by training data?",
+    "How should keyword and vector results be merged in hybrid retrieval rather than simply concatenated?",
+    "When retrieval recall is low, should you change the index, the query or the reranker, and how do you decide?",
+    "What two steps must automated citation checking take so a link is not mistaken for support?",
+    "After RAG launches, which two signal families should be watched besides accuracy?"
+   ]
+  },
+  "stepUrls": [
+   "/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/",
+   "/term/%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2/",
+   "/term/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E7%8E%87/",
+   "/term/%E9%87%8D%E6%8E%92%EF%BC%88Reranking%EF%BC%89/",
+   "/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%BF%A0%E5%AE%9E%E5%BA%A6/",
+   "/term/%E5%BC%95%E7%94%A8%E5%87%86%E7%A1%AE%E7%8E%87/",
+   "/guide/%E6%A3%80%E7%B4%A2%E5%8F%AC%E5%9B%9E%E4%B8%8D%E5%A4%9F%E6%80%8E%E4%B9%88%E5%8A%9E/",
+   "/guide/%E5%BC%95%E7%94%A8%E6%A0%B8%E9%AA%8C%E6%80%8E%E4%B9%88%E8%87%AA%E5%8A%A8%E5%8C%96/",
+   "/guide/LLM%20%E5%BD%93%E8%AF%84%E5%AE%A1%E6%80%8E%E4%B9%88%E5%8E%BB%E5%81%8F%E5%B7%AE/",
+   "/guide/%E8%AF%84%E6%B5%8B%E6%B1%A1%E6%9F%93%E6%80%8E%E4%B9%88%E6%8E%92%E6%9F%A5/"
+  ]
+ },
+ {
   "id": "for-data",
   "ord": 15,
   "level": "builder",
@@ -1135,6 +1267,138 @@ var PATHS = [
   ]
  },
  {
+  "id": "for-data-stewards",
+  "ord": 15,
+  "level": "ship",
+  "zh": "数据治理与许可审计路线",
+  "en": "The Data Governance and Licence Audit Route",
+  "span": {
+   "zh": "约 55 分钟",
+   "en": "about 55 minutes"
+  },
+  "lead": {
+   "zh": "从数据来源一路跟到训练批次：把谱系、卡片、机器可读许可与去重、污染检查接成可审计的流程，最后用许可审计与信托安排回答“能不能用”。",
+   "en": "Follow data from source to training batch: connect lineage, cards, machine-readable licences, deduplication and contamination checks into an auditable pipeline, then answer “may we use it?” with licence audits and trust arrangements."
+  },
+  "steps": [
+   "训练数据溯源",
+   "数据谱系",
+   "数据集卡片",
+   "机器可读许可",
+   "数据授权",
+   "数据去重",
+   "评测污染检测",
+   "合成数据验证",
+   "数据信托",
+   "数据许可审计怎么做",
+   "数据谱系怎么落到管线"
+  ],
+  "checkpoint": {
+   "zh": [
+    "数据谱系至少应记录哪些信息，才能支持删除与合规证明？",
+    "数据集卡片应该让使用者在下载前知道什么？",
+    "机器可读许可能解决什么，不能解决什么？",
+    "训练前为什么必须做数据去重？它会怎样影响评测？",
+    "合成数据验收至少要过哪几关？",
+    "许可审计遇到“网上能找到但没写许可”的数据，你会怎么处理？",
+    "训练数据溯源至少要能回答哪三个问题？",
+    "评测污染检测除了字符串匹配，还能怎么做？",
+    "数据信托和普通授权合同的关键区别是什么？",
+    "数据谱系落到工程管线时，最少要自动记录哪些事件？"
+   ],
+   "en": [
+    "What must data lineage record at minimum to support deletion and compliance proof?",
+    "What should a dataset card let users know before downloading?",
+    "What can machine-readable licences solve, and what can they not?",
+    "Why deduplicate before training, and how does it affect evaluation?",
+    "Which checks must synthetic data pass at minimum?",
+    "In a licence audit, how do you handle data that is online but has no stated licence?",
+    "What three questions must training-data provenance answer at minimum?",
+    "Beyond exact string matching, how else can evaluation contamination be detected?",
+    "How does a data trust differ from an ordinary licensing contract?",
+    "When provenance is wired into a pipeline, which events must be logged automatically?"
+   ]
+  },
+  "stepUrls": [
+   "/term/%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E6%BA%AF%E6%BA%90/",
+   "/term/%E6%95%B0%E6%8D%AE%E8%B0%B1%E7%B3%BB/",
+   "/term/%E6%95%B0%E6%8D%AE%E9%9B%86%E5%8D%A1%E7%89%87/",
+   "/term/%E6%9C%BA%E5%99%A8%E5%8F%AF%E8%AF%BB%E8%AE%B8%E5%8F%AF/",
+   "/term/%E6%95%B0%E6%8D%AE%E6%8E%88%E6%9D%83/",
+   "/term/%E6%95%B0%E6%8D%AE%E5%8E%BB%E9%87%8D/",
+   "/term/%E8%AF%84%E6%B5%8B%E6%B1%A1%E6%9F%93%E6%A3%80%E6%B5%8B/",
+   "/term/%E5%90%88%E6%88%90%E6%95%B0%E6%8D%AE%E9%AA%8C%E8%AF%81/",
+   "/term/%E6%95%B0%E6%8D%AE%E4%BF%A1%E6%89%98/",
+   "/guide/%E6%95%B0%E6%8D%AE%E8%AE%B8%E5%8F%AF%E5%AE%A1%E8%AE%A1%E6%80%8E%E4%B9%88%E5%81%9A/",
+   "/guide/%E6%95%B0%E6%8D%AE%E8%B0%B1%E7%B3%BB%E6%80%8E%E4%B9%88%E8%90%BD%E5%88%B0%E7%AE%A1%E7%BA%BF/"
+  ]
+ },
+ {
+  "id": "for-inference-compute",
+  "ord": 16,
+  "level": "deep",
+  "zh": "推理时计算与蒸馏选型路线",
+  "en": "The Inference-Time Compute and Distillation Route",
+  "span": {
+   "zh": "约 50 分钟",
+   "en": "about 50 minutes"
+  },
+  "lead": {
+   "zh": "在“让模型多想一会儿”和“把大模型蒸馏成小模型”之间做选择：用扩展曲线、思维预算与奖励类型判断投入何处，最后形成可复现的比较方案。",
+   "en": "Choose between “let the model think longer” and “distil the big model into a small one”: use scaling curves, reasoning budgets and reward types to decide where to invest, and produce a reproducible comparison."
+  },
+  "steps": [
+   "测试时计算",
+   "推理扩展曲线",
+   "思维预算",
+   "推理模型",
+   "知识蒸馏",
+   "教师模型",
+   "蒸馏配方",
+   "蒸馏方案怎么比较",
+   "过程奖励与结果奖励怎么选",
+   "推理时计算该花到哪一档"
+  ],
+  "checkpoint": {
+   "zh": [
+    "测试时计算越多越好吗？你怎么找到拐点？",
+    "思维预算设得太紧或太松分别有什么后果？",
+    "比较蒸馏方案时，至少要对齐哪些变量？",
+    "什么任务值得用过程奖励模型，而不是结果奖励模型？",
+    "教师模型选择要核对哪两件事？",
+    "面对一个延迟敏感任务，你怎么在推理档位与蒸馏之间做决定？",
+    "推理模型和普通模型放在同一张评测表里，先统一哪些设置才公平？",
+    "蒸馏配方里只换数据不控教师错误，最常见的结果是什么？",
+    "测试时计算预算翻倍前，先做哪三项检查？",
+    "知识蒸馏和普通监督微调，选型时最关键的判断是什么？"
+   ],
+   "en": [
+    "Is more test-time compute always better? How do you find the knee?",
+    "What happens when the reasoning budget is too tight or too loose?",
+    "Which variables must be aligned when comparing distillation recipes?",
+    "Which tasks justify a process reward model over an outcome reward model?",
+    "What two things must you check when choosing a teacher model?",
+    "For a latency-sensitive task, how do you decide between reasoning effort and distillation?",
+    "When placing a reasoning model and a standard model in one table, which settings must match?",
+    "In distillation recipes, what usually happens when data changes but teacher errors are left uncontrolled?",
+    "Before doubling test-time compute, which three checks come first?",
+    "For knowledge distillation versus ordinary supervised fine-tuning, what is the key selection question?"
+   ]
+  },
+  "stepUrls": [
+   "/term/%E6%B5%8B%E8%AF%95%E6%97%B6%E8%AE%A1%E7%AE%97/",
+   "/term/%E6%8E%A8%E7%90%86%E6%89%A9%E5%B1%95%E6%9B%B2%E7%BA%BF/",
+   "/term/%E6%80%9D%E7%BB%B4%E9%A2%84%E7%AE%97/",
+   "/term/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B/",
+   "/term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/",
+   "/term/%E6%95%99%E5%B8%88%E6%A8%A1%E5%9E%8B/",
+   "/term/%E8%92%B8%E9%A6%8F%E9%85%8D%E6%96%B9/",
+   "/guide/%E8%92%B8%E9%A6%8F%E6%96%B9%E6%A1%88%E6%80%8E%E4%B9%88%E6%AF%94%E8%BE%83/",
+   "/guide/%E8%BF%87%E7%A8%8B%E5%A5%96%E5%8A%B1%E4%B8%8E%E7%BB%93%E6%9E%9C%E5%A5%96%E5%8A%B1%E6%80%8E%E4%B9%88%E9%80%89/",
+   "/guide/%E6%8E%A8%E7%90%86%E6%97%B6%E8%AE%A1%E7%AE%97%E8%AF%A5%E8%8A%B1%E5%88%B0%E5%93%AA%E4%B8%80%E6%A1%A3/"
+  ]
+ },
+ {
   "id": "for-teachers",
   "ord": 16,
   "level": "starter",
@@ -1202,6 +1466,71 @@ var PATHS = [
    "/guide/%E6%80%8E%E4%B9%88%E7%94%A8%20AI%20%E5%A4%87%E8%AF%BE/",
    "/guide/%E6%80%8E%E4%B9%88%E7%94%A8%20AI%20%E5%87%BA%E9%A2%98%E4%B8%8E%E6%89%B9%E6%94%B9/",
    "/guide/%E6%80%8E%E4%B9%88%E8%AE%BE%E8%AE%A1%E8%AF%BE%E5%A0%82%20AI%20%E4%BA%92%E5%8A%A8/"
+  ]
+ },
+ {
+  "id": "for-embodied-ai",
+  "ord": 17,
+  "level": "deep",
+  "zh": "具身智能与世界模型路线",
+  "en": "The Embodied AI and World Models Route",
+  "span": {
+   "zh": "约 45 分钟",
+   "en": "about 45 minutes"
+  },
+  "lead": {
+   "zh": "理解机器人从“看懂”到“做出动作”的链路：VLA、动作专家、力觉反馈与世界模型各解决什么，最后用任务成功率而不是演示视频来验收。",
+   "en": "Understand the chain from perception to motion: what VLAs, action experts, force feedback and world models each solve, and accept them by task success rather than demo video."
+  },
+  "steps": [
+   "具身智能",
+   "视觉语言动作模型",
+   "动作专家",
+   "VLA 评测",
+   "世界模型",
+   "空间智能",
+   "物理仿真",
+   "仿真到实机迁移",
+   "遥操作",
+   "VLA 与世界模型怎么验收"
+  ],
+  "checkpoint": {
+   "zh": [
+    "视觉语言动作模型与纯聊天模型的核心差别是什么？",
+    "动作专家在 VLA 里承担什么角色？",
+    "VLA 验收为什么要分见过指令与改写指令？",
+    "世界模型的验收为什么要看多步预测而不是单帧画质？",
+    "仿真到实机迁移最常见的落差来自哪里？",
+    "深伪式逼真视频能否作为世界模型合格的证据？",
+    "具身智能和只在屏幕里运行的模型，最大差别在哪？",
+    "遥操作数据在训练里最容易被低估的成本是什么？",
+    "空间智能为什么不能只靠 2D 检测框评测？",
+    "物理仿真验收时，哪些现象说明“仿真里能跑”不能直接推到实机？"
+   ],
+   "en": [
+    "What is the core difference between a vision-language-action model and a chat-only model?",
+    "What role does the action expert play in a VLA?",
+    "Why should VLA acceptance separate seen instructions from paraphrases?",
+    "Why should world models be accepted on multi-step rollouts rather than single-frame quality?",
+    "Where does the sim-to-real gap most often come from?",
+    "Is photorealistic video evidence that a world model is good?",
+    "What is the biggest difference between embodied AI and screen-only models?",
+    "What cost of teleoperation data is most underestimated in training?",
+    "Why can 2D bounding boxes not evaluate spatial intelligence on their own?",
+    "In simulation acceptance, which signs show “it runs in sim” will not transfer to a real robot?"
+   ]
+  },
+  "stepUrls": [
+   "/term/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/",
+   "/term/%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E5%8A%A8%E4%BD%9C%E6%A8%A1%E5%9E%8B/",
+   "/term/%E5%8A%A8%E4%BD%9C%E4%B8%93%E5%AE%B6/",
+   "/term/VLA%20%E8%AF%84%E6%B5%8B/",
+   "/term/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/",
+   "/term/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/",
+   "/term/%E7%89%A9%E7%90%86%E4%BB%BF%E7%9C%9F/",
+   "/term/%E4%BB%BF%E7%9C%9F%E5%88%B0%E5%AE%9E%E6%9C%BA%E8%BF%81%E7%A7%BB/",
+   "/term/%E9%81%A5%E6%93%8D%E4%BD%9C/",
+   "/guide/VLA%20%E4%B8%8E%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E6%80%8E%E4%B9%88%E9%AA%8C%E6%94%B6/"
   ]
  }
 ];
