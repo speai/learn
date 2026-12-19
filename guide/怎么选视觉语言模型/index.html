@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>怎么选视觉语言模型 · 学 AI 微型指南 | 投机取巧</title>
 <meta content="VLM 不是「什么图都能读」；先分清描述、抽取、计数、定位、读字五类任务，再按任务选。 把任务分成五类：描述、信息抽取、计数、定位坐标、读小字；VLM 强在前两类，弱在后三类。" name="description"/>
@@ -14,13 +14,13 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="../../brand.js?v=0f5068992789"></script>
-<script defer="" src="../../data/paths.js"></script>
-<script defer="" src="../../data/reading.js"></script>
+<script defer="" src="../../brand.js?v=0f5068992789"></script>
+<script defer="" src="../../data/paths.js?v=43d0ecd547b8"></script>
+<script defer="" src="../../data/reading.js?v=b67adbd05183"></script>
 <link href="../../brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="../../learn.css" rel="stylesheet"/>
+<link href="../../learn.css?v=d593632eb4b5" rel="stylesheet"/>
 <style>:root { --accent: var(--gold); }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"怎么选视觉语言模型","description":"VLM 不是「什么图都能读」；先分清描述、抽取、计数、定位、读字五类任务，再按任务选。","url":"https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E9%80%89%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/","inLanguage":"zh-Hans","step":[{"@type":"HowToStep","position":1,"name":"把任务分成五类：描述、信息抽取、计数、定位坐标、读小字；VLM 强在前两类，弱在后三类。"},{"@type":"HowToStep","position":2,"name":"票据、截图、表单读字，优先 OCR 加文本模型，不要只靠 VLM 看图。"},{"@type":"HowToStep","position":3,"name":"需要框选或坐标时，确认模型支持 grounding；普通 VLM 只给文字描述。"},{"@type":"HowToStep","position":4,"name":"验证输入分辨率：小字、表格线在缩图后是否还能读；这常是硬上限。"},{"@type":"HowToStep","position":5,"name":"测幻觉：给它一张没有某物体的图，看它是否承认「看不到」。"},{"@type":"HowToStep","position":6,"name":"用 30–50 张真实业务图盲测，分「答对 / 部分对 / 编造」三档，不只看 demo。"},{"@type":"HowToStep","position":7,"name":"先估单张成本：图像 token 远多于文本 token，批量任务容易被低估。"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"怎么选视觉语言模型","description":"VLM 不是「什么图都能读」；先分清描述、抽取、计数、定位、读字五类任务，再按任务选。 把任务分成五类：描述、信息抽取、计数、定位坐标、读小字；VLM 强在前两类，弱在后三类。","url":"https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E9%80%89%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/","inLanguage":"zh-Hans","step":[{"@type":"HowToStep","position":1,"name":"把任务分成五类：描述、信息抽取、计数、定位坐标、读小字；VLM 强在前两类，弱在后三类。"},{"@type":"HowToStep","position":2,"name":"票据、截图、表单读字，优先 OCR 加文本模型，不要只靠 VLM 看图。"},{"@type":"HowToStep","position":3,"name":"需要框选或坐标时，确认模型支持 grounding；普通 VLM 只给文字描述。"},{"@type":"HowToStep","position":4,"name":"验证输入分辨率：小字、表格线在缩图后是否还能读；这常是硬上限。"},{"@type":"HowToStep","position":5,"name":"测幻觉：给它一张没有某物体的图，看它是否承认「看不到」。"},{"@type":"HowToStep","position":6,"name":"用 30–50 张真实业务图盲测，分「答对 / 部分对 / 编造」三档，不只看 demo。"},{"@type":"HowToStep","position":7,"name":"先估单张成本：图像 token 远多于文本 token，批量任务容易被低估。"}]}</script>
 <link href="https://learn.specul.com/guide/怎么选视觉语言模型/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/guide/怎么选视觉语言模型/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/guide/怎么选视觉语言模型/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--gold)">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
