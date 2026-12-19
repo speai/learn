@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>推理时计算与蒸馏选型路线 · 学 AI 学习路径 | 投机取巧</title>
+<meta content="在“让模型多想一会儿”和“把大模型蒸馏成小模型”之间做选择：用扩展曲线、思维预算与奖励类型判断投入何处，最后形成可复现的比较方案。 10 个词 · 约 50 分钟" name="description"/>
+<link href="https://learn.specul.com/path/for-inference-compute/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="学 AI" property="og:site_name"/>
+<meta content="https://learn.specul.com/path/for-inference-compute/" property="og:url"/>
+<meta content="推理时计算与蒸馏选型路线 · 学 AI 学习路径" property="og:title"/>
+<meta content="在“让模型多想一会儿”和“把大模型蒸馏成小模型”之间做选择：用扩展曲线、思维预算与奖励类型判断投入何处，最后形成可复现的比较方案。 10 个词 · 约 50 分钟" property="og:description"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../../brand.js?v=0f5068992789"></script>
+<script defer="" src="../../data/paths.js?v=6a33fcf0f1ba"></script>
+<script defer="" src="../../data/reading.js?v=b67adbd05183"></script>
+<link href="../../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../../learn.css?v=d593632eb4b5" rel="stylesheet"/>
+<style>:root { --accent: var(--cyan); }</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"推理时计算与蒸馏选型路线","description":"在“让模型多想一会儿”和“把大模型蒸馏成小模型”之间做选择：用扩展曲线、思维预算与奖励类型判断投入何处，最后形成可复现的比较方案。 10 个词 · 约 50 分钟","url":"https://learn.specul.com/path/for-inference-compute/","inLanguage":"zh-Hans","itemListOrder":"ItemListOrderAscending","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://learn.specul.com/term/%E6%B5%8B%E8%AF%95%E6%97%B6%E8%AE%A1%E7%AE%97/"},{"@type":"ListItem","position":2,"url":"https://learn.specul.com/term/%E6%8E%A8%E7%90%86%E6%89%A9%E5%B1%95%E6%9B%B2%E7%BA%BF/"},{"@type":"ListItem","position":3,"url":"https://learn.specul.com/term/%E6%80%9D%E7%BB%B4%E9%A2%84%E7%AE%97/"},{"@type":"ListItem","position":4,"url":"https://learn.specul.com/term/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B/"},{"@type":"ListItem","position":5,"url":"https://learn.specul.com/term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/"},{"@type":"ListItem","position":6,"url":"https://learn.specul.com/term/%E6%95%99%E5%B8%88%E6%A8%A1%E5%9E%8B/"},{"@type":"ListItem","position":7,"url":"https://learn.specul.com/term/%E8%92%B8%E9%A6%8F%E9%85%8D%E6%96%B9/"},{"@type":"ListItem","position":8,"url":"https://learn.specul.com/guide/%E8%92%B8%E9%A6%8F%E6%96%B9%E6%A1%88%E6%80%8E%E4%B9%88%E6%AF%94%E8%BE%83/"},{"@type":"ListItem","position":9,"url":"https://learn.specul.com/guide/%E8%BF%87%E7%A8%8B%E5%A5%96%E5%8A%B1%E4%B8%8E%E7%BB%93%E6%9E%9C%E5%A5%96%E5%8A%B1%E6%80%8E%E4%B9%88%E9%80%89/"},{"@type":"ListItem","position":10,"url":"https://learn.specul.com/guide/%E6%8E%A8%E7%90%86%E6%97%B6%E8%AE%A1%E7%AE%97%E8%AF%A5%E8%8A%B1%E5%88%B0%E5%93%AA%E4%B8%80%E6%A1%A3/"}]}</script>
+<link href="https://learn.specul.com/path/for-inference-compute/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/path/for-inference-compute/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/path/for-inference-compute/" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/path/for-inference-compute/" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container">
+<article class="tp tp-wrap">
+<nav aria-label="面包屑" class="tp-crumbs">
+<a href="../../"><span data-zh="">← 名词地图</span><span data-en="">← Term map</span></a>
+<span aria-hidden="true">·</span>
+<span><span data-zh="">学习路径</span><span data-en="">Learning paths</span></span>
+</nav>
+<h1><span data-zh="">推理时计算与蒸馏选型路线</span><span data-en="">The Inference-Time Compute and Distillation Route</span></h1>
+<p class="t-pathmeta"><span class="t-level is-deep"><span data-zh="">深入</span><span data-en="">Deep dive</span></span><span class="t-levelnote"><span data-zh="">原理、评测与安全审查</span><span data-en="">Methods, evaluation and safety review</span></span></p>
+<p class="tp-en"><span data-zh="">约 50 分钟</span><span data-en="">about 50 minutes</span></p>
+<p class="tp-p"><span data-zh="">在“让模型多想一会儿”和“把大模型蒸馏成小模型”之间做选择：用扩展曲线、思维预算与奖励类型判断投入何处，最后形成可复现的比较方案。</span><span data-en="">Choose between “let the model think longer” and “distil the big model into a small one”: use scaling curves, reasoning budgets and reward types to decide where to invest, and produce a reproducible comparison.</span></p>
+<div class="tp-sec">
+<div class="tp-lab"><span data-zh="">按这个顺序读</span><span data-en="">Read in this order</span></div>
+<ol class="t-pathsteps">
+<li><a href="../../term/%E6%B5%8B%E8%AF%95%E6%97%B6%E8%AE%A1%E7%AE%97/?path=for-inference-compute"><span data-zh="">测试时计算</span><span data-en="">Test-time Compute</span></a></li>
+<li><a href="../../term/%E6%8E%A8%E7%90%86%E6%89%A9%E5%B1%95%E6%9B%B2%E7%BA%BF/?path=for-inference-compute"><span data-zh="">推理扩展曲线</span><span data-en="">Test-Time Scaling Curve</span></a></li>
+<li><a href="../../term/%E6%80%9D%E7%BB%B4%E9%A2%84%E7%AE%97/?path=for-inference-compute"><span data-zh="">思维预算</span><span data-en="">Reasoning Budget</span></a></li>
+<li><a href="../../term/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B/?path=for-inference-compute"><span data-zh="">推理模型</span><span data-en="">Reasoning Model</span></a></li>
+<li><a href="../../term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/?path=for-inference-compute"><span data-zh="">知识蒸馏</span><span data-en="">Knowledge Distillation</span></a></li>
+<li><a href="../../term/%E6%95%99%E5%B8%88%E6%A8%A1%E5%9E%8B/?path=for-inference-compute"><span data-zh="">教师模型</span><span data-en="">Teacher Model</span></a></li>
+<li><a href="../../term/%E8%92%B8%E9%A6%8F%E9%85%8D%E6%96%B9/?path=for-inference-compute"><span data-zh="">蒸馏配方</span><span data-en="">Distillation Recipe</span></a></li>
+<li><a href="../../guide/%E8%92%B8%E9%A6%8F%E6%96%B9%E6%A1%88%E6%80%8E%E4%B9%88%E6%AF%94%E8%BE%83/?path=for-inference-compute"><span data-zh="">蒸馏方案怎么比较</span><span data-en="">How to Compare Distillation Recipes</span></a></li>
+<li><a href="../../guide/%E8%BF%87%E7%A8%8B%E5%A5%96%E5%8A%B1%E4%B8%8E%E7%BB%93%E6%9E%9C%E5%A5%96%E5%8A%B1%E6%80%8E%E4%B9%88%E9%80%89/?path=for-inference-compute"><span data-zh="">过程奖励与结果奖励怎么选</span><span data-en="">Process Rewards vs Outcome Rewards</span></a></li>
+<li><a href="../../guide/%E6%8E%A8%E7%90%86%E6%97%B6%E8%AE%A1%E7%AE%97%E8%AF%A5%E8%8A%B1%E5%88%B0%E5%93%AA%E4%B8%80%E6%A1%A3/?path=for-inference-compute"><span data-zh="">推理时计算该花到哪一档</span><span data-en="">How Much Test-Time Compute to Spend</span></a></li>
+</ol>
+</div>
+<div class="t-check" id="checkpoint">
+<div class="t-check-h"><span data-zh="">学完自测</span><span data-en="">Checkpoint</span></div>
+<span data-zh="">
+<ol>
+<li>测试时计算越多越好吗？你怎么找到拐点？</li>
+<li>思维预算设得太紧或太松分别有什么后果？</li>
+<li>比较蒸馏方案时，至少要对齐哪些变量？</li>
+<li>什么任务值得用过程奖励模型，而不是结果奖励模型？</li>
+<li>教师模型选择要核对哪两件事？</li>
+<li>面对一个延迟敏感任务，你怎么在推理档位与蒸馏之间做决定？</li>
+<li>推理模型和普通模型放在同一张评测表里，先统一哪些设置才公平？</li>
+<li>蒸馏配方里只换数据不控教师错误，最常见的结果是什么？</li>
+<li>测试时计算预算翻倍前，先做哪三项检查？</li>
+<li>知识蒸馏和普通监督微调，选型时最关键的判断是什么？</li>
+</ol>
+</span>
+<span data-en="">
+<ol>
+<li>Is more test-time compute always better? How do you find the knee?</li>
+<li>What happens when the reasoning budget is too tight or too loose?</li>
+<li>Which variables must be aligned when comparing distillation recipes?</li>
+<li>Which tasks justify a process reward model over an outcome reward model?</li>
+<li>What two things must you check when choosing a teacher model?</li>
+<li>For a latency-sensitive task, how do you decide between reasoning effort and distillation?</li>
+<li>When placing a reasoning model and a standard model in one table, which settings must match?</li>
+<li>In distillation recipes, what usually happens when data changes but teacher errors are left uncontrolled?</li>
+<li>Before doubling test-time compute, which three checks come first?</li>
+<li>For knowledge distillation versus ordinary supervised fine-tuning, what is the key selection question?</li>
+</ol>
+</span>
+</div>
+<p class="tp-p"><span data-zh="">先试着回答，再展开参考答案。答不上来的地方，可从上方步骤返回对应词条。参考回答是核对要点，不要求逐字复述。</span><span data-en="">Try answering before opening the reference. Revisit the relevant step above if needed. These answers highlight key ideas; you do not need to repeat the wording.</span></p>
+<details class="tp-sec"><summary><span data-zh="">第 1 题 · 参考回答</span><span data-en="">Question 1 · Reference answer</span></summary><p class="tp-p"><span data-zh="">不是。画准确率对推理 token 的曲线，通常先升后平甚至下降；继续加预算只带来噪声级提升时就是拐点，应按任务分别测而非全站拉满。</span><span data-en="">No. Plot accuracy against reasoning tokens: it rises then plateaus or falls; the knee is where more budget buys only noise-level gains. Measure per task rather than maxing out everywhere.</span></p><p><a href="../../term/%E6%8E%A8%E7%90%86%E6%89%A9%E5%B1%95%E6%9B%B2%E7%BA%BF/?path=for-inference-compute"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 2 题 · 参考回答</span><span data-en="">Question 2 · Reference answer</span></summary><p class="tp-p"><span data-zh="">太紧会截断推理、答案不完整或漏掉校验；太松会浪费成本并拉高延迟。需要设置上限并在截断时明确提示不完整，而不是硬凑答案。</span><span data-en="">Too tight truncates reasoning, leaving incomplete answers or missing checks; too loose wastes cost and adds latency. Set a cap and require an explicit incomplete notice on truncation instead of forcing an answer.</span></p><p><a href="../../term/%E6%80%9D%E7%BB%B4%E9%A2%84%E7%AE%97/?path=for-inference-compute"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 3 题 · 参考回答</span><span data-en="">Question 3 · Reference answer</span></summary><p class="tp-p"><span data-zh="">学生底座、评测集与解码设置、数据量与来源、超参；还要对齐目标硬件的延迟与显存约束，否则比较没有意义。</span><span data-en="">Student base, evaluation set and decoding settings, data size and source, hyperparameters; also align target-hardware latency and memory constraints or the comparison is meaningless.</span></p><p><a href="../../guide/%E8%92%B8%E9%A6%8F%E6%96%B9%E6%A1%88%E6%80%8E%E4%B9%88%E6%AF%94%E8%BE%83/?path=for-inference-compute"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 4 题 · 参考回答</span><span data-en="">Question 4 · Reference answer</span></summary><p class="tp-p"><span data-zh="">多步且步骤可验证的任务，如数学推理、代码调试，能因步骤级监督获益；只有最终结果可判的分类或抽取用 ORM 更划算。</span><span data-en="">Multi-step tasks with verifiable steps such as math reasoning or code debugging benefit from step-level supervision; classification or extraction where only the final result is checkable is more economical with ORM.</span></p><p><a href="../../guide/%E8%BF%87%E7%A8%8B%E5%A5%96%E5%8A%B1%E4%B8%8E%E7%BB%93%E6%9E%9C%E5%A5%96%E5%8A%B1%E6%80%8E%E4%B9%88%E9%80%89/?path=for-inference-compute"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 5 题 · 参考回答</span><span data-en="">Question 5 · Reference answer</span></summary><p class="tp-p"><span data-zh="">教师的能力覆盖面与错误率，以及许可是否允许蒸馏和商用；教师本身的错误也会传给学生。</span><span data-en="">Whether the teacher covers the target capability and its error rate, and whether its licence permits distillation and commercial use; the teacher’s errors transfer to the student.</span></p><p><a href="../../term/%E6%95%99%E5%B8%88%E6%A8%A1%E5%9E%8B/?path=for-inference-compute"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 6 题 · 参考回答</span><span data-en="">Question 6 · Reference answer</span></summary><p class="tp-p"><span data-zh="">先用低档推理测延迟与质量是否达标；若不达标再试蒸馏，把学生模型与高档推理在同一评测与目标硬件上比较总消耗与准确率，选满足延迟下限且资源消耗更低的方案。</span><span data-en="">Test low reasoning effort for latency and quality first; if insufficient, try distillation and compare student versus high-effort reasoning on the same evaluation and target hardware for total spend and accuracy, picking the cheapest option that meets the latency floor.</span></p><p><a href="../../guide/%E6%8E%A8%E7%90%86%E6%97%B6%E8%AE%A1%E7%AE%97%E8%AF%A5%E8%8A%B1%E5%88%B0%E5%93%AA%E4%B8%80%E6%A1%A3/?path=for-inference-compute"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 7 题 · 参考回答</span><span data-en="">Question 7 · Reference answer</span></summary><p class="tp-p"><span data-zh="">要统一提示模板、是否允许工具、采样参数、最大输出或思维预算、评测集版本与判分规则。推理模型多花 token 换分数，若不报告平均输出 token 与延迟，就等于拿不同资源预算比较；应给出质量—资源两列。</span><span data-en="">Match prompt template, tool access, sampling, max output or thinking budget, evaluation version and grading rules. A reasoning model trades more tokens for score; without average output tokens and latency the comparison uses unequal budgets. Report quality and resource columns together.</span></p><p><a href="../../term/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B/?path=for-inference-compute"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 8 题 · 参考回答</span><span data-en="">Question 8 · Reference answer</span></summary><p class="tp-p"><span data-zh="">学生模型会把教师自信的错误、格式偏差和冗长推理一起学走，在教师薄弱子任务上甚至低于直接微调。配方应做教师质量抽检、按任务分层采样、保留少量人工或可验证真值样本，并记录教师版本与生成参数，便于复现和追责。</span><span data-en="">Students absorb the teacher’s confident errors, format quirks and verbose reasoning, scoring below plain fine-tuning on the teacher’s weak subtasks. Sample-check teacher quality, stratify tasks, retain some verified ground truth, and record teacher version and generation parameters for reproducibility.</span></p><p><a href="../../term/%E8%92%B8%E9%A6%8F%E9%85%8D%E6%96%B9/?path=for-inference-compute"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 9 题 · 参考回答</span><span data-en="">Question 9 · Reference answer</span></summary><p class="tp-p"><span data-zh="">先看当前扩展曲线是否还在上升、错误是否来自可验证推理而非知识缺失、以及延迟上限是否允许。若瓶颈是知识缺口或检索失败，加思考步数只会放大自信错误；还应检查并行采样与验证器的判分一致性，避免把预算花在错误方向上。</span><span data-en="">Check whether the scaling curve is still rising, whether errors come from verifiable reasoning rather than missing knowledge, and whether the latency ceiling allows it. If the bottleneck is knowledge or retrieval, more steps only amplify confident errors; also check parallel sampling and verifier agreement before spending the budget.</span></p><p><a href="../../term/%E6%B5%8B%E8%AF%95%E6%97%B6%E8%AE%A1%E7%AE%97/?path=for-inference-compute"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 10 题 · 参考回答</span><span data-en="">Question 10 · Reference answer</span></summary><p class="tp-p"><span data-zh="">有没有一个在目标任务上明显更强的教师，能提供足够覆盖的输入与推理轨迹。若没有强教师或教师覆盖不足，蒸馏只是昂贵的自我模仿；若有强教师且许可允许，还要核对数据分布与部署约束，再用同一评测对比两者收益。</span><span data-en="">Whether a clearly stronger teacher on the target task can supply sufficiently broad inputs and reasoning traces. Without a strong, well-covering teacher, distillation is expensive self-imitation; with one and a permissive licence, still check data distribution and deployment constraints and compare gains on the same evaluation.</span></p><p><a href="../../term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/?path=for-inference-compute"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<section class="tp-sec tp-handoff">
+<h2><span data-zh="">走完这一段，去哪练</span><span data-en="">Where to practise after this route</span></h2>
+<p class="tp-p"><span data-zh="">这条路线负责把概念讲通。下一步不用再读一遍；挑一个地方，把刚学的用一次。</span><span data-en="">This route gets the concepts across. Do not reread it; pick one place below and use what you just learned once.</span></p>
+<div class="t-grid t-grid-3">
+<div class="t-pathcard"><h3><a href="https://papers.specul.com/"><span data-zh="">读原始论文，核对摘要里的数字</span><span data-en="">Read the original paper and check the numbers</span></a></h3><p class="t-pathlead"><span data-zh="">每张论文卡都写清问题、证据与边界；摘要里的数字要回到原文核对。</span><span data-en="">Each paper card states the question, evidence and limits. Check the numbers in the abstract against the paper.</span></p><a class="t-pathgo" href="https://papers.specul.com/"><span data-zh="">去这里 →</span><span data-en="">Open →</span></a></div>
+<div class="t-pathcard"><h3><a href="https://models.specul.com/"><span data-zh="">查家族代次与量化档</span><span data-en="">Check family generations and quant builds</span></a></h3><p class="t-pathlead"><span data-zh="">把「同一个名字」拆成代次、上下文、量化档和许可，别拿旧卡当新模型。</span><span data-en="">Split one name into generation, context, quant build and licence. Do not mistake an old card for a new model.</span></p><a class="t-pathgo" href="https://models.specul.com/"><span data-zh="">去这里 →</span><span data-en="">Open →</span></a></div>
+<div class="t-pathcard"><h3><a href="https://learn.specul.com/atlas/"><span data-zh="">把原理接回概念地图</span><span data-en="">Reconnect the theory to the concept map</span></a></h3><p class="t-pathlead"><span data-zh="">读完论文再回地图，看它改变了哪些词的含义，知识才不会散成点。</span><span data-en="">Return to the map after the paper and see which terms changed meaning, so the knowledge does not stay in scattered points.</span></p><a class="t-pathgo" href="https://learn.specul.com/atlas/"><span data-zh="">去这里 →</span><span data-en="">Open →</span></a></div>
+</div>
+</section>
+<div class="tp-sec">
+<div class="tp-lab"><span data-zh="">其他路径</span><span data-en="">Other paths</span></div>
+<p class="tp-p"><a href="../quick-start/"><span data-zh="">半小时入门</span><span data-en="">The Half-Hour Primer</span></a> · <a href="../afternoon-principles/"><span data-zh="">一个下午看懂原理</span><span data-en="">One Afternoon Under the Hood</span></a> · <a href="../full-week/"><span data-zh="">一周路线</span><span data-en="">The Full Week</span></a> · <a href="../for-writers/"><span data-zh="">内容工作者路线</span><span data-en="">The Writer's Route</span></a> · <a href="../for-builders/"><span data-zh="">动手开发者路线</span><span data-en="">The Builder's Route</span></a> · <a href="../for-managers/"><span data-zh="">选型决策者路线</span><span data-en="">The Decision-Maker's Route</span></a> · <a href="../for-researchers/"><span data-zh="">研究学习者路线</span><span data-en="">The Researcher's Route</span></a> · <a href="../for-operators/"><span data-zh="">运维上线路线</span><span data-en="">The Operator's Route</span></a> · <a href="../for-consumers/"><span data-zh="">普通消费者路线</span><span data-en="">The Everyday User's Route</span></a> · <a href="../for-creators/"><span data-zh="">图像 / 视频 / 音频创作者路线</span><span data-en="">The Image / Video / Audio Creator's Route</span></a> · <a href="../for-safety-review/"><span data-zh="">安全与合规评审路线</span><span data-en="">The Safety and Compliance Review Route</span></a> · <a href="../for-eval-builders/"><span data-zh="">评测与质量路线</span><span data-en="">The Evaluation and Quality Route</span></a> · <a href="../for-agent-builders/"><span data-zh="">Agent 构建与评测路线</span><span data-en="">The Agent Builder’s Route</span></a> · <a href="../for-robotics/"><span data-zh="">机器人软件与学习路线</span><span data-en="">Robot software and learning route</span></a> · <a href="../for-office/"><span data-zh="">办公与写作路线</span><span data-en="">The Office Route</span></a> · <a href="../for-rag-eval/"><span data-zh="">RAG 评估与引用核验路线</span><span data-en="">The RAG Evaluation and Citation Route</span></a> · <a href="../for-data/"><span data-zh="">数据与 RAG 路线</span><span data-en="">The Data &amp; RAG Route</span></a> · <a href="../for-data-stewards/"><span data-zh="">数据治理与许可审计路线</span><span data-en="">The Data Governance and Licence Audit Route</span></a> · <a href="../for-teachers/"><span data-zh="">教师与课堂路线</span><span data-en="">The Teacher Route</span></a> · <a href="../for-embodied-ai/"><span data-zh="">具身智能与世界模型路线</span><span data-en="">The Embodied AI and World Models Route</span></a></p>
+</div>
+</article>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

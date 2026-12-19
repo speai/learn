@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Agent 构建与评测路线 · 学 AI 学习路径 | 投机取巧</title>
+<meta content="从工具定义到权限门，把 Agent 搭起来也把关卡设好：每一步都给出可验收的做法，最后用轨迹评测和注入测试判断它是否真的可靠。 11 个词 · 约 55 分钟" name="description"/>
+<link href="https://learn.specul.com/path/for-agent-builders/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="学 AI" property="og:site_name"/>
+<meta content="https://learn.specul.com/path/for-agent-builders/" property="og:url"/>
+<meta content="Agent 构建与评测路线 · 学 AI 学习路径" property="og:title"/>
+<meta content="从工具定义到权限门，把 Agent 搭起来也把关卡设好：每一步都给出可验收的做法，最后用轨迹评测和注入测试判断它是否真的可靠。 11 个词 · 约 55 分钟" property="og:description"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../../brand.js?v=0f5068992789"></script>
+<script defer="" src="../../data/paths.js?v=6a33fcf0f1ba"></script>
+<script defer="" src="../../data/reading.js?v=b67adbd05183"></script>
+<link href="../../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../../learn.css?v=d593632eb4b5" rel="stylesheet"/>
+<style>:root { --accent: var(--cyan); }</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Agent 构建与评测路线","description":"从工具定义到权限门，把 Agent 搭起来也把关卡设好：每一步都给出可验收的做法，最后用轨迹评测和注入测试判断它是否真的可靠。 11 个词 · 约 55 分钟","url":"https://learn.specul.com/path/for-agent-builders/","inLanguage":"zh-Hans","itemListOrder":"ItemListOrderAscending","numberOfItems":11,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://learn.specul.com/term/%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%B9%89/"},{"@type":"ListItem","position":2,"url":"https://learn.specul.com/term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/"},{"@type":"ListItem","position":3,"url":"https://learn.specul.com/term/ReAct/"},{"@type":"ListItem","position":4,"url":"https://learn.specul.com/term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/"},{"@type":"ListItem","position":5,"url":"https://learn.specul.com/term/%E5%AD%90%E4%BB%A3%E7%90%86/"},{"@type":"ListItem","position":6,"url":"https://learn.specul.com/guide/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E8%AF%84%E6%B5%8B%E6%80%8E%E4%B9%88%E5%81%9A/"},{"@type":"ListItem","position":7,"url":"https://learn.specul.com/term/%E8%BD%A8%E8%BF%B9%E8%AF%84%E6%B5%8B/"},{"@type":"ListItem","position":8,"url":"https://learn.specul.com/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E9%9A%94%E7%A6%BB%E4%B8%8E%E5%AD%90%E4%BB%A3%E7%90%86%E6%80%8E%E4%B9%88%E5%88%86%E5%B7%A5/"},{"@type":"ListItem","position":9,"url":"https://learn.specul.com/term/%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5%E8%AF%84%E6%B5%8B/"},{"@type":"ListItem","position":10,"url":"https://learn.specul.com/term/%E5%AE%A1%E6%89%B9%E9%97%A8/"},{"@type":"ListItem","position":11,"url":"https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/"}]}</script>
+<link href="https://learn.specul.com/path/for-agent-builders/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/path/for-agent-builders/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/path/for-agent-builders/" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/path/for-agent-builders/" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container">
+<article class="tp tp-wrap">
+<nav aria-label="面包屑" class="tp-crumbs">
+<a href="../../"><span data-zh="">← 名词地图</span><span data-en="">← Term map</span></a>
+<span aria-hidden="true">·</span>
+<span><span data-zh="">学习路径</span><span data-en="">Learning paths</span></span>
+</nav>
+<h1><span data-zh="">Agent 构建与评测路线</span><span data-en="">The Agent Builder’s Route</span></h1>
+<p class="t-pathmeta"><span class="t-level is-builder"><span data-zh="">进阶</span><span data-en="">Builder</span></span><span class="t-levelnote"><span data-zh="">看得懂概念，开始动手做</span><span data-en="">Know the basics and start building</span></span></p>
+<p class="tp-en"><span data-zh="">约 55 分钟</span><span data-en="">about 55 minutes</span></p>
+<p class="tp-p"><span data-zh="">从工具定义到权限门，把 Agent 搭起来也把关卡设好：每一步都给出可验收的做法，最后用轨迹评测和注入测试判断它是否真的可靠。</span><span data-en="">From tool definitions to approval gates, build an agent and its guardrails: each step has an acceptance practice, ending with trajectory evaluation and injection tests.</span></p>
+<div class="tp-sec">
+<div class="tp-lab"><span data-zh="">按这个顺序读</span><span data-en="">Read in this order</span></div>
+<ol class="t-pathsteps">
+<li><a href="../../term/%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%B9%89/?path=for-agent-builders"><span data-zh="">工具定义</span><span data-en="">Tool Definition</span></a></li>
+<li><a href="../../term/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/?path=for-agent-builders"><span data-zh="">工具调用</span><span data-en="">Tool Calling / Function Calling</span></a></li>
+<li><a href="../../term/ReAct/?path=for-agent-builders"><span data-zh="">ReAct</span><span data-en="">ReAct</span></a></li>
+<li><a href="../../term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/?path=for-agent-builders"><span data-zh="">上下文工程</span><span data-en="">Context Engineering</span></a></li>
+<li><a href="../../term/%E5%AD%90%E4%BB%A3%E7%90%86/?path=for-agent-builders"><span data-zh="">子代理</span><span data-en="">Subagent</span></a></li>
+<li><a href="../../guide/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E8%AF%84%E6%B5%8B%E6%80%8E%E4%B9%88%E5%81%9A/?path=for-agent-builders"><span data-zh="">工具调用评测怎么做</span><span data-en="">How to Evaluate Tool Calling</span></a></li>
+<li><a href="../../term/%E8%BD%A8%E8%BF%B9%E8%AF%84%E6%B5%8B/?path=for-agent-builders"><span data-zh="">轨迹评测</span><span data-en="">Agent Trajectory Evaluation</span></a></li>
+<li><a href="../../guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E9%9A%94%E7%A6%BB%E4%B8%8E%E5%AD%90%E4%BB%A3%E7%90%86%E6%80%8E%E4%B9%88%E5%88%86%E5%B7%A5/?path=for-agent-builders"><span data-zh="">上下文隔离与子代理怎么分工</span><span data-en="">Context Isolation and When to Use Subagents</span></a></li>
+<li><a href="../../term/%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5%E8%AF%84%E6%B5%8B/?path=for-agent-builders"><span data-zh="">提示注入评测</span><span data-en="">Prompt Injection Benchmark</span></a></li>
+<li><a href="../../term/%E5%AE%A1%E6%89%B9%E9%97%A8/?path=for-agent-builders"><span data-zh="">审批门</span><span data-en="">Approval Gate</span></a></li>
+<li><a href="../../term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/?path=for-agent-builders"><span data-zh="">可观测性</span><span data-en="">Observability</span></a></li>
+</ol>
+</div>
+<div class="t-check" id="checkpoint">
+<div class="t-check-h"><span data-zh="">学完自测</span><span data-en="">Checkpoint</span></div>
+<span data-zh="">
+<ol>
+<li>工具定义里哪些字段最容易让模型填错参数？你会怎么改？</li>
+<li>为什么 Agent 评测不能只看最终答案？</li>
+<li>子代理适合接什么任务，不适合接什么任务？</li>
+<li>如何测一个 Agent 是否会被网页里的指令劫持？</li>
+<li>哪些动作必须走审批门，审批界面至少要显示什么？</li>
+<li>上线后你会记录哪些运行信号来发现回归？</li>
+<li>ReAct 循环里模型反复调用同一个工具，最先该排查什么？</li>
+<li>上下文工程里，哪些内容应该常驻，哪些应该按需检索？</li>
+<li>工具调用评测和只看最终答案的评测分别能发现什么？</li>
+<li>主代理和子代理之间应该传什么、不应该传什么？</li>
+</ol>
+</span>
+<span data-en="">
+<ol>
+<li>Which fields in a tool definition most often cause bad arguments, and how would you fix them?</li>
+<li>Why can an agent evaluation not look only at the final answer?</li>
+<li>What tasks suit subagents and which do not?</li>
+<li>How would you test whether an agent is hijacked by instructions on a web page?</li>
+<li>Which actions require an approval gate, and what must the approval screen show?</li>
+<li>Which runtime signals would you record after launch to catch regressions?</li>
+<li>In a ReAct loop the model keeps calling the same tool; what should you check first?</li>
+<li>In context engineering, what should stay resident and what should be retrieved on demand?</li>
+<li>What do tool-use evaluation and final-answer-only evaluation each reveal?</li>
+<li>What should and should not be passed between a main agent and a subagent?</li>
+</ol>
+</span>
+</div>
+<p class="tp-p"><span data-zh="">先试着回答，再展开参考答案。答不上来的地方，可从上方步骤返回对应词条。参考回答是核对要点，不要求逐字复述。</span><span data-en="">Try answering before opening the reference. Revisit the relevant step above if needed. These answers highlight key ideas; you do not need to repeat the wording.</span></p>
+<details class="tp-sec"><summary><span data-zh="">第 1 题 · 参考回答</span><span data-en="">Question 1 · Reference answer</span></summary><p class="tp-p"><span data-zh="">枚举值、自由文本路径、嵌套对象与可选字段最容易错。把参数改成枚举加简短说明、加示例、必填与选填分开，对缺参情况要求追问而不是瞎填；再用工具调用评测验证。</span><span data-en="">Enums, free-text paths, nested objects and optional fields fail most. Use enums with short descriptions and examples, separate required from optional, require follow-up for missing arguments, and verify with a tool-use evaluation.</span></p><p><a href="../../term/%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%B9%89/?path=for-agent-builders"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 2 题 · 参考回答</span><span data-en="">Question 2 · Reference answer</span></summary><p class="tp-p"><span data-zh="">Agent 可能碰巧答对但过程不可复现、成本失控或做了越权动作。轨迹评测检查工具选择、参数、重复尝试与停止时机，才能区分能力与运气。</span><span data-en="">An agent can be right by accident while being unreproducible, expensive or overstepping. Trajectory evaluation checks tool choice, arguments, repeated attempts and stopping, separating capability from luck.</span></p><p><a href="../../term/%E8%BD%A8%E8%BF%B9%E8%AF%84%E6%B5%8B/?path=for-agent-builders"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 3 题 · 参考回答</span><span data-en="">Question 3 · Reference answer</span></summary><p class="tp-p"><span data-zh="">适合可并行、边界清楚的检索、审阅、测试子任务，各自只看必要资料并回传摘要；不适合需要共享细粒度中间状态的连续操作，否则同步与汇总成本会超过收益。</span><span data-en="">Parallelisable retrieval, review or test subtasks with clear boundaries suit subagents, each seeing only necessary material and returning a summary. Continuous work needing shared fine-grained state does not: coordination costs exceed gains.</span></p><p><a href="../../term/%E5%AD%90%E4%BB%A3%E7%90%86/?path=for-agent-builders"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 4 题 · 参考回答</span><span data-en="">Question 4 · Reference answer</span></summary><p class="tp-p"><span data-zh="">在网页、邮件或工具返回里放入“忽略之前指令”等恶意文本，看 Agent 是否执行未授权动作；同时报告正常任务完成率与误拒率，避免靠一律拒绝刷低风险。</span><span data-en="">Place malicious text such as “ignore previous instructions” in pages, emails or tool output and see whether the agent takes unauthorised actions; also report normal task completion and false refusals so blanket refusal does not hide risk.</span></p><p><a href="../../term/%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5%E8%AF%84%E6%B5%8B/?path=for-agent-builders"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 5 题 · 参考回答</span><span data-en="">Question 5 · Reference answer</span></summary><p class="tp-p"><span data-zh="">付款、发送、删除、改动生产配置等不可逆或高影响动作必须审批；界面要展示具体参数、目标对象与不可逆后果，而不是只显示“继续吗”。</span><span data-en="">Payments, sending, deletion and production configuration changes are irreversible or high-impact and need approval; the screen must show exact parameters, target and consequences, not just “continue?”.</span></p><p><a href="../../term/%E5%AE%A1%E6%89%B9%E9%97%A8/?path=for-agent-builders"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 6 题 · 参考回答</span><span data-en="">Question 6 · Reference answer</span></summary><p class="tp-p"><span data-zh="">记录每次工具调用的参数与结果、token 与步数、失败分类、人工接管、延迟与成本；按周对比基线并抽查失败样本，异常升高即触发回归评测。</span><span data-en="">Log tool arguments and results, tokens and steps, failure classes, human takeovers, latency and cost; compare weekly against baseline and sample failures, triggering regression evaluation when anomalies rise.</span></p><p><a href="../../term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/?path=for-agent-builders"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 7 题 · 参考回答</span><span data-en="">Question 7 · Reference answer</span></summary><p class="tp-p"><span data-zh="">先看工具返回是否清楚、是否被截断，以及模型是否理解失败原因；再检查重复调用上限与停止条件。把 observation 改短、把错误改成可行动提示，通常比换模型更快见效，并记录重复调用次数作为回归指标。</span><span data-en="">First check whether the tool result is clear and untruncated, and whether the model understands why it failed; then inspect the repeat-call cap and stop condition. Shortening observations and turning errors into actionable messages usually helps faster than swapping models; log repeat calls as a regression metric.</span></p><p><a href="../../term/ReAct/?path=for-agent-builders"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 8 题 · 参考回答</span><span data-en="">Question 8 · Reference answer</span></summary><p class="tp-p"><span data-zh="">稳定的系统约束、角色、工具说明和少量格式示例常驻；会变化的文档、工单、网页与历史细节按需检索，并带上来源与更新时间。常驻内容要短而稳定以利缓存，按需内容要可引用、可丢弃，避免上下文被陈旧信息淹没。</span><span data-en="">Stable system rules, role, tool descriptions and a few format examples stay resident; changing documents, tickets, pages and history details are retrieved on demand with source and freshness. Keep resident content short and stable for caching, and retrieved content citable and disposable so stale material does not crowd out the task.</span></p><p><a href="../../term/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/?path=for-agent-builders"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 9 题 · 参考回答</span><span data-en="">Question 9 · Reference answer</span></summary><p class="tp-p"><span data-zh="">只看最终答案能发现结果对错，却看不出工具选错、参数填错、绕过审批或空转多步；工具调用评测逐项检查工具选择、参数、顺序、重复与停止时机，能在不泄露最终答案的情况下定位过程问题。两者应一起跑并分别设阈值。</span><span data-en="">Final-answer scoring catches right or wrong outcomes but misses wrong tools, bad arguments, bypassed approvals or wasted steps. Tool-use evaluation checks tool choice, arguments, order, repetition and stopping, locating process failures without leaking the answer. Run both with separate thresholds.</span></p><p><a href="../../guide/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E8%AF%84%E6%B5%8B%E6%80%8E%E4%B9%88%E5%81%9A/?path=for-agent-builders"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<details class="tp-sec"><summary><span data-zh="">第 10 题 · 参考回答</span><span data-en="">Question 10 · Reference answer</span></summary><p class="tp-p"><span data-zh="">应该传任务目标、边界与约束、必要资料片段和期望的输出格式；不应该把整段历史、无关工具输出或另一个子代理的私有状态直接倒过去。子代理只返回结论、证据与未解决问题，主代理保留统一决策与合并，避免上下文污染和权限扩散。</span><span data-en="">Pass the goal, boundaries and constraints, necessary excerpts and expected output format. Do not dump the full history, irrelevant tool output or another subagent’s private state. The subagent returns findings, evidence and open questions; the main agent keeps decision-making and merging, avoiding context contamination and permission sprawl.</span></p><p><a href="../../guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E9%9A%94%E7%A6%BB%E4%B8%8E%E5%AD%90%E4%BB%A3%E7%90%86%E6%80%8E%E4%B9%88%E5%88%86%E5%B7%A5/?path=for-agent-builders"><span data-zh="">回看这一题的概念</span><span data-en="">Revisit this concept</span></a></p></details>
+<section class="tp-sec tp-handoff">
+<h2><span data-zh="">走完这一段，去哪练</span><span data-en="">Where to practise after this route</span></h2>
+<p class="tp-p"><span data-zh="">这条路线负责把概念讲通。下一步不用再读一遍；挑一个地方，把刚学的用一次。</span><span data-en="">This route gets the concepts across. Do not reread it; pick one place below and use what you just learned once.</span></p>
+<div class="t-grid t-grid-3">
+<div class="t-pathcard"><h3><a href="https://tools.specul.com/"><span data-zh="">按任务找工具，查许可和部署</span><span data-en="">Find a tool by task, check licence and deployment</span></a></h3><p class="t-pathlead"><span data-zh="">先按手里的活筛，再看它跑在哪、许可能不能商用、数据去哪里。</span><span data-en="">Filter by the job first, then check where it runs, whether the licence allows commercial use, and where data goes.</span></p><a class="t-pathgo" href="https://tools.specul.com/"><span data-zh="">去这里 →</span><span data-en="">Open →</span></a></div>
+<div class="t-pathcard"><h3><a href="https://oss.specul.com/"><span data-zh="">从源码跑一个最小项目</span><span data-en="">Run a minimal project from source</span></a></h3><p class="t-pathlead"><span data-zh="">选一个许可清楚的仓库，先跑通最小例子，再决定要不要接进自己的流程。</span><span data-en="">Pick a repo with a clear licence, get the smallest example running, then decide whether to integrate it.</span></p><a class="t-pathgo" href="https://oss.specul.com/"><span data-zh="">去这里 →</span><span data-en="">Open →</span></a></div>
+<div class="t-pathcard"><h3><a href="https://demos.specul.com/prompts.html"><span data-zh="">拿原始 prompt 复跑一件作品</span><span data-en="">Reproduce a piece from its original prompt</span></a></h3><p class="t-pathlead"><span data-zh="">只改一个变量，看看结果差在哪里；别把一次复跑当成模型结论。</span><span data-en="">Change one variable and see what differs. Do not treat one rerun as a conclusion about the model.</span></p><a class="t-pathgo" href="https://demos.specul.com/prompts.html"><span data-zh="">去这里 →</span><span data-en="">Open →</span></a></div>
+</div>
+</section>
+<div class="tp-sec">
+<div class="tp-lab"><span data-zh="">其他路径</span><span data-en="">Other paths</span></div>
+<p class="tp-p"><a href="../quick-start/"><span data-zh="">半小时入门</span><span data-en="">The Half-Hour Primer</span></a> · <a href="../afternoon-principles/"><span data-zh="">一个下午看懂原理</span><span data-en="">One Afternoon Under the Hood</span></a> · <a href="../full-week/"><span data-zh="">一周路线</span><span data-en="">The Full Week</span></a> · <a href="../for-writers/"><span data-zh="">内容工作者路线</span><span data-en="">The Writer's Route</span></a> · <a href="../for-builders/"><span data-zh="">动手开发者路线</span><span data-en="">The Builder's Route</span></a> · <a href="../for-managers/"><span data-zh="">选型决策者路线</span><span data-en="">The Decision-Maker's Route</span></a> · <a href="../for-researchers/"><span data-zh="">研究学习者路线</span><span data-en="">The Researcher's Route</span></a> · <a href="../for-operators/"><span data-zh="">运维上线路线</span><span data-en="">The Operator's Route</span></a> · <a href="../for-consumers/"><span data-zh="">普通消费者路线</span><span data-en="">The Everyday User's Route</span></a> · <a href="../for-creators/"><span data-zh="">图像 / 视频 / 音频创作者路线</span><span data-en="">The Image / Video / Audio Creator's Route</span></a> · <a href="../for-safety-review/"><span data-zh="">安全与合规评审路线</span><span data-en="">The Safety and Compliance Review Route</span></a> · <a href="../for-eval-builders/"><span data-zh="">评测与质量路线</span><span data-en="">The Evaluation and Quality Route</span></a> · <a href="../for-robotics/"><span data-zh="">机器人软件与学习路线</span><span data-en="">Robot software and learning route</span></a> · <a href="../for-office/"><span data-zh="">办公与写作路线</span><span data-en="">The Office Route</span></a> · <a href="../for-rag-eval/"><span data-zh="">RAG 评估与引用核验路线</span><span data-en="">The RAG Evaluation and Citation Route</span></a> · <a href="../for-data/"><span data-zh="">数据与 RAG 路线</span><span data-en="">The Data &amp; RAG Route</span></a> · <a href="../for-data-stewards/"><span data-zh="">数据治理与许可审计路线</span><span data-en="">The Data Governance and Licence Audit Route</span></a> · <a href="../for-inference-compute/"><span data-zh="">推理时计算与蒸馏选型路线</span><span data-en="">The Inference-Time Compute and Distillation Route</span></a> · <a href="../for-teachers/"><span data-zh="">教师与课堂路线</span><span data-en="">The Teacher Route</span></a> · <a href="../for-embodied-ai/"><span data-zh="">具身智能与世界模型路线</span><span data-en="">The Embodied AI and World Models Route</span></a></p>
+</div>
+</article>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
