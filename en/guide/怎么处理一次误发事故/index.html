@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" lang="en">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>How to Handle a Misfire Incident | Learn AI</title>
 <meta content="Treat a misfire (a wrong answer in a customer email, wrong code merged to main) as an incident: stop the bleeding, scope it, then review - do not start…" name="description"/>
@@ -14,11 +14,11 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="/brand.js?v=0f5068992789"></script>
-<script defer="" src="/data/paths.js"></script>
-<script defer="" src="/data/reading.js"></script>
+<script defer="" src="/brand.js?v=0f5068992789"></script>
+<script defer="" src="/data/paths.js?v=43d0ecd547b8"></script>
+<script defer="" src="/data/reading.js?v=b67adbd05183"></script>
 <link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="/learn.css" rel="stylesheet"/>
+<link href="/learn.css?v=d593632eb4b5" rel="stylesheet"/>
 <style>:root { --accent: var(--gold); }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Handle a Misfire Incident | Learn AI","description":"Treat a misfire (a wrong answer in a customer email, wrong code merged to main) as an incident: stop the bleeding, scope it, then review - do not start…","url":"https://learn.specul.com/en/guide/怎么处理一次误发事故/","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"name":"第一步是止血不是分析：撤回或更正已发内容、关掉触发入口、列出已扩散范围，分析放到第二步。"},{"@type":"HowToStep","position":2,"name":"定影响范围要有依据：时间窗、受影响的用户或文件清单、有没有对外发布。列不出清单就写「范围未知」，不要估一个数顶上去。"},{"@type":"HowToStep","position":3,"name":"留证据：原始输入、模型与提示版本、完整输出、当时的调用日志，按事件编号存档；后面所有判断都靠这几样。"},{"@type":"HowToStep","position":4,"name":"分层归因：是模型输出错、检索到的材料错、指令本身有歧义，还是流程里没有复核点——同一种现象对应四种不同修法，别默认是模型的问题。"},{"@type":"HowToStep","position":5,"name":"复盘要落到「改哪一条控制」：新增复核点、收紧权限、把该场景写进边界说明或样本集，每条带负责人和验证方式，而不是写「以后注意」。"},{"@type":"HowToStep","position":6,"name":"举个例子（虚构情境）：输入是自动回复机器人给客户发出的含错误退款期限的邮件 → 处理是按事件流程先关闭该自动回复通道、再清点同时间窗的发送日志 → 结果判断是把模型输出与现行退款条款逐条比对，确认错误来自检索命中了一份过期政策文档 → 下一步是把政策文档版本纳入发布检查、在出口加一道期限字段核对，并记下验证方式。"}]}</script>
 <meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="How to Handle a Misfire Incident | Learn AI" name="twitter:title"/><meta content="Treat a misfire (a wrong answer in a customer email, wrong code merged to main) as an incident: stop the bleeding, scope it, then review - do not start…" name="twitter:description"/><link href="https://learn.specul.com/guide/怎么处理一次误发事故/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/guide/怎么处理一次误发事故/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/guide/怎么处理一次误发事故/" hreflang="x-default" rel="alternate"/></head>

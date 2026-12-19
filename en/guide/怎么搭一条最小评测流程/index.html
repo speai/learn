@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" lang="en">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>How to Set Up a Minimal Evaluation Pipeline | Learn AI</title>
 <meta content="You do not need dozens of benchmarks. A usable evaluation pipeline needs five things: samples, criteria, judgment method, records, reruns." name="description"/>
@@ -14,11 +14,11 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="/brand.js?v=0f5068992789"></script>
-<script defer="" src="/data/paths.js"></script>
-<script defer="" src="/data/reading.js"></script>
+<script defer="" src="/brand.js?v=0f5068992789"></script>
+<script defer="" src="/data/paths.js?v=43d0ecd547b8"></script>
+<script defer="" src="/data/reading.js?v=b67adbd05183"></script>
 <link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="/learn.css" rel="stylesheet"/>
+<link href="/learn.css?v=d593632eb4b5" rel="stylesheet"/>
 <style>:root { --accent: var(--gold); }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Set Up a Minimal Evaluation Pipeline | Learn AI","description":"You do not need dozens of benchmarks. A usable evaluation pipeline needs five things: samples, criteria, judgment method, records, reruns.","url":"https://learn.specul.com/en/guide/怎么搭一条最小评测流程/","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"name":"样本从自己的工作里挑 20–50 条，记下来源与场景，比抄一份公开基准更贴近你的用法；留出一部分不参与改提示，专门用来看改动前后。"},{"@type":"HowToStep","position":2,"name":"口径写成人能直接判的问题：不是「这条回答好不好」，而是「它有没有把材料里没写的期限当成依据」。"},{"@type":"HowToStep","position":3,"name":"判法分两层：机器能判的（字段是否齐、引用编号是否真的存在）先跑脚本；判不了的留人工，并记下人工判了多大比例。"},{"@type":"HowToStep","position":4,"name":"记录要能复盘：模型版本、提示版本、样本集版本、日期、每条的对错与理由，缺哪一格，下次就没法跟这一轮比。"},{"@type":"HowToStep","position":5,"name":"换掉任何一环都用同一套样本复跑；同一输入跑两三遍看波动，波动本身也是记录。"},{"@type":"HowToStep","position":6,"name":"举个例子（虚构数据）：输入是 30 条「合同条款问答」样本 → 处理是脚本查引用编号是否存在、人工判断结论是否与条款一致 → 结果判断是这一批 24/30 条通过（虚构计数，不是实测结果）→ 下一步先看错的是引用缺失还是判断偏差：前者改检索与提示，后者改验收口径，别一起动。"},{"@type":"HowToStep","position":7,"name":"样本会老：用户问法变了、政策文本换了，就补新样本并重标一部分旧样本，否则流程还在跑、量的是过去。"}]}</script>
 <meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="How to Set Up a Minimal Evaluation Pipeline | Learn AI" name="twitter:title"/><meta content="You do not need dozens of benchmarks. A usable evaluation pipeline needs five things: samples, criteria, judgment method, records, reruns." name="twitter:description"/><link href="https://learn.specul.com/guide/怎么搭一条最小评测流程/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/guide/怎么搭一条最小评测流程/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/guide/怎么搭一条最小评测流程/" hreflang="x-default" rel="alternate"/></head>

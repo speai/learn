@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-lang="en" lang="en">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>RAG End to End: From Documents to Answers | Learn AI</title>
 <meta content="Parsing, chunking, embedding, retrieval, reranking, generation and citation — every step fails on its own. This guide strings them into a debuggable…" name="description"/>
@@ -14,11 +14,11 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="/brand.js?v=0f5068992789"></script>
-<script defer="" src="/data/paths.js"></script>
-<script defer="" src="/data/reading.js"></script>
+<script defer="" src="/brand.js?v=0f5068992789"></script>
+<script defer="" src="/data/paths.js?v=43d0ecd547b8"></script>
+<script defer="" src="/data/reading.js?v=b67adbd05183"></script>
 <link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="/learn.css" rel="stylesheet"/>
+<link href="/learn.css?v=d593632eb4b5" rel="stylesheet"/>
 <style>:root { --accent: var(--gold); }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"RAG End to End: From Documents to Answers | Learn AI","description":"Parsing, chunking, embedding, retrieval, reranking, generation and citation — every step fails on its own. This guide strings them into a debuggable…","url":"https://learn.specul.com/en/guide/RAG 全链路：从文档到答案/","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"name":"文档解析与分块：先处理版式、表格与扫描件，再按语义边界切、保留标题与来源；解析错，后面全错。"},{"@type":"HowToStep","position":2,"name":"嵌入与索引：记录模型版本与维度，换嵌入模型要重建索引。"},{"@type":"HowToStep","position":3,"name":"检索：先召回足够多的候选，再用重排模型或规则收窄；只看 top-1 容易漏。"},{"@type":"HowToStep","position":4,"name":"拼上下文：只放相关块，带来源标识；块之间去重，避免同一段重复占 token。"},{"@type":"HowToStep","position":5,"name":"生成与引用：要求答案逐条对应来源；没有来源的句子标为「推断」。"},{"@type":"HowToStep","position":6,"name":"Agentic RAG：让 agent 自己改 query、决定是否再检索、判断资料够不够；代价是步数与成本上升。"},{"@type":"HowToStep","position":7,"name":"评测：分开测召回率、答案正确率与引用正确率，不要只测最终回答。"}]}</script>
 <meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="RAG End to End: From Documents to Answers | Learn AI" name="twitter:title"/><meta content="Parsing, chunking, embedding, retrieval, reranking, generation and citation — every step fails on its own. This guide strings them into a debuggable…" name="twitter:description"/><link href="https://learn.specul.com/guide/RAG 全链路：从文档到答案/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/guide/RAG 全链路：从文档到答案/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/guide/RAG 全链路：从文档到答案/" hreflang="x-default" rel="alternate"/></head>
