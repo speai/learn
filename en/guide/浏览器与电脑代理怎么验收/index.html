@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>How to Accept a Browser or Computer Agent | Learn AI</title>
+<meta content="Accept web and desktop agents with resettable environments and final-state checks, not demo videos." name="description"/>
+<link href="https://learn.specul.com/en/guide/浏览器与电脑代理怎么验收/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Learn AI" property="og:site_name"/>
+<meta content="https://learn.specul.com/en/guide/浏览器与电脑代理怎么验收/" property="og:url"/>
+<meta content="How to Accept a Browser or Computer Agent | Learn AI" property="og:title"/>
+<meta content="Accept web and desktop agents with resettable environments and final-state checks, not demo videos." property="og:description"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=0f5068992789"></script>
+<script defer="" src="/data/paths.js?v=6a33fcf0f1ba"></script>
+<script defer="" src="/data/reading.js?v=b67adbd05183"></script>
+<link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="/learn.css?v=d593632eb4b5" rel="stylesheet"/>
+<style>:root { --accent: var(--gold); }</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Accept a Browser or Computer Agent | Learn AI","description":"Accept web and desktop agents with resettable environments and final-state checks, not demo videos.","url":"https://learn.specul.com/en/guide/浏览器与电脑代理怎么验收/","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"name":"为每个任务准备干净的环境快照与重置脚本，记录初始状态、账号权限与网络条件。"},{"@type":"HowToStep","position":2,"name":"成功只按环境终态判定（订单是否创建、文件是否保存、设置是否生效），不看代理的自述。"},{"@type":"HowToStep","position":3,"name":"把只读检索与有副作用的写操作分开统计，后者还要评估误操作与可回滚性。"},{"@type":"HowToStep","position":4,"name":"记录步数、耗时、人工接管次数与失败原因分类；设置硬性步数上限与超时。"},{"@type":"HowToStep","position":5,"name":"至少在一个与生产相似的干扰环境（弹窗、慢网、多语言）里复测，别只在干净沙箱里跑。"}]}</script>
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="How to Accept a Browser or Computer Agent | Learn AI" name="twitter:title"/><meta content="Accept web and desktop agents with resettable environments and final-state checks, not demo videos." name="twitter:description"/><link href="https://learn.specul.com/guide/浏览器与电脑代理怎么验收/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/guide/浏览器与电脑代理怎么验收/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/guide/浏览器与电脑代理怎么验收/" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--gold)">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a href="https://specul.com/en/">Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/guide/浏览器与电脑代理怎么验收/" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container">
+<article class="tp tp-wrap">
+<nav aria-label="Breadcrumb" class="tp-crumbs">
+<a href="/en/">← Term map</a>
+<span aria-hidden="true">·</span>
+<a href="/en/#layer-3">Stage 3 · Going Deeper</a>
+<span aria-hidden="true">·</span>
+<span>Guide</span>
+</nav>
+<h1>How to Accept a Browser or Computer Agent</h1>
+<p class="tp-en">Guide · about 8 min · refs checked 2026-12-19 (reference links and dates only)</p>
+<p class="tp-p">Accept web and desktop agents with resettable environments and final-state checks, not demo videos.</p>
+<div class="tp-sec">
+<div class="tp-lab">How to</div>
+
+
+Prepare a clean environment snapshot and reset script for each task; record initial state, account permissions and network conditions.
+Judge success only by final environment state (order created, file saved, setting applied), never by the agent’s own account.
+Report read-only retrieval and write actions with side effects separately; assess mis-actions and rollback for the latter.
+Log steps, latency, human takeovers and classified failure reasons; enforce hard step limits and timeouts.
+Retest at least once in a noisy production-like environment (pop-ups, slow network, multiple languages), not only a clean sandbox.
+
+</div>
+<section class="tp-sec"><h2>Example and interpretation</h2><p class="t-sm">A teaching scenario, not a measured or executed site test.</p><p class="tp-p">Pick one read-only lookup and one write task, prepare clean snapshots, script the final-state checks, then rerun once under slow network or pop-up interference.</p></section>
+<section class="tp-sec diagnostic-guide"><h2>How to check your practice</h2><p>Explain the example in your own words, inspect input constraints, then verify against the source. Revisit concepts if you cannot explain why; supply missing dates, fields or permissions; withdraw unsupported conclusions.</p><p><a href="/en/#diagnose-concept">For this topic, start with concept confusion</a> · <a href="/en/#diagnose">See all six scenarios and their reasoning</a></p></section>
+<div class="tp-sec">
+<div class="tp-lab">Terms behind this</div>
+<p class="tp-p"><a class="t-guidechip" href="/en/term/%E6%B5%8F%E8%A7%88%E5%99%A8%E4%BB%A3%E7%90%86%E8%AF%84%E6%B5%8B/">Web Agent Benchmark</a> <a class="t-guidechip" href="/en/term/%E7%8E%AF%E5%A2%83%E8%AF%84%E6%B5%8B/">Environment-Grounded Evaluation</a> <a class="t-guidechip" href="/en/term/Computer%20Use/">Computer Use</a> <a class="t-guidechip" href="/en/term/%E8%BD%A8%E8%BF%B9%E8%AF%84%E6%B5%8B/">Agent Trajectory Evaluation</a> <a class="t-guidechip" href="/en/term/%E5%AE%A1%E6%89%B9%E9%97%A8/">Approval Gate</a></p>
+</div>
+<div class="tp-sec">
+<div class="tp-lab">Sources</div>
+<ul class="tp-refs">
+<li>Zhou et al., WebArena <a href="https://arxiv.org/abs/2307.13854" rel="noopener" target="_blank">↗</a></li>
+<li>Xie et al., OSWorld <a href="https://arxiv.org/abs/2404.07972" rel="noopener" target="_blank">↗</a></li>
+</ul>
+</div>
+<div class="tp-sec">
+<div class="tp-lab">More on these concepts</div>
+<p class="tp-p"><a href="/en/guide/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E8%AF%84%E6%B5%8B%E6%80%8E%E4%B9%88%E5%81%9A/">How to Evaluate Tool Calling</a> · <a href="/en/guide/%E6%80%8E%E4%B9%88%E8%AE%BE%E8%AE%A1%20Agent%20%E7%9A%84%E9%A2%84%E7%AE%97%E4%B8%8E%E5%88%B9%E8%BD%A6/">How to Design Budgets and Brakes for Agents</a> · <a href="/en/guide/%E5%A4%B1%E8%B4%A5%E6%81%A2%E5%A4%8D%E4%B8%8E%E5%8D%87%E7%BA%A7%E4%BA%BA%E5%B7%A5%E6%80%8E%E4%B9%88%E5%86%99/">How to Write Failure Recovery and Human Escalation</a></p>
+</div>
+</article>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/en/">Papers</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/en/">Chain</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/correct.html">Corrections</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
+</nav>
+</body>
+</html>
