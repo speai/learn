@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="https://learn.specul.com/brand.js?v=0f5068992789"></script>
+<script defer src="https://learn.specul.com/brand.js?v=b5b4ab3c7f9b"></script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>归一化与残差：Pre-LN / RMSNorm / 深层稳定性 | AI 课程</title>
@@ -14,13 +14,14 @@
 <meta content="归一化与残差：Pre-LN / RMSNorm / 深层稳定性 | AI 课程" property="og:title"/>
 <meta content="注意力与位置都定了，为什么深层网络还训不动？答案是数值失稳。这一课讲残差连接与归一化：残差给信号留直通通道、归一化给数值调平；Pre-LN 与 Post-LN 的区别、RMSNorm 为什么更快，再用玩具演示看深层稳定性。" property="og:description"/>
 <meta content="https://learn.specul.com/course/normalization-and-residual/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="https://learn.specul.com/learn.css" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="https://learn.specul.com/learn.css?v=4e94a4655d46" rel="stylesheet"/>
 <link rel="stylesheet" href="/course/course.css?v=287fac9d6cb6"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"归一化与残差：Pre-LN / RMSNorm / 深层稳定性 | AI 课程","description":"注意力与位置都定了，为什么深层网络还训不动？答案是数值失稳。这一课讲残差连接与归一化：残差给信号留直通通道、归一化给数值调平；Pre-LN 与 Post-LN 的区别、RMSNorm 为什么更快，再用玩具演示看深层稳定性。","url":"https://learn.specul.com/course/normalization-and-residual/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
 <link rel="icon" href="/assets/brand/dandelion-favicon-site.png" type="image/png"/>
+<link rel="stylesheet" href="../../brand-compat.css?v=67b460933ebc"/>
 </head>
-<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
+<body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <header class="site-header">
 <div class="container site-bar">
