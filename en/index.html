@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="/brand.js?v=0f5068992789"></script>
+<script defer src="/brand.js?v=b5b4ab3c7f9b"></script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Learn AI</title>
@@ -18,10 +18,9 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="/learn.css?v=d593632eb4b5" rel="stylesheet"/>
-<style>:root { --accent: var(--cyan); }
-/* 2026-12-14 — 首页最推荐：课程卡 */
+<link href="/brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="/learn.css?v=4e94a4655d46" rel="stylesheet"/>
+<style>/* 2026-12-14 — 首页最推荐：课程卡 */
 .course-hero-card{display:grid;gap:8px;margin:18px 0 14px;padding:18px 20px;border:1px solid var(--brand-line,rgba(139,124,248,.36));border-radius:16px;background:linear-gradient(135deg,var(--brand-soft,rgba(139,124,248,.10)),transparent 60%);color:var(--ink);text-decoration:none;transition:border-color .18s,transform .18s,box-shadow .18s;max-width:640px}
 .course-hero-card:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.12)}
 .course-hero-badge{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:4px 10px;border-radius:999px;background:var(--brand);color: var(--bg);font-size:11px;font-weight:650;letter-spacing:.04em}
@@ -29,15 +28,15 @@
 .course-hero-card small{color:var(--ink-mid);font-size:13px;line-height:1.55}
 .course-hero-go{justify-self:start;color:var(--brand);font-size:13.5px;font-weight:600}
 .course-hero-card:hover .course-hero-go{text-decoration:underline}
-@media(max-width:620px){.course-hero-card{padding:14px 15px}.course-hero-card b{font-size:16.5px}.course-hero-card small{font-size:12px}}
-</style>
+@media(max-width:620px){.course-hero-card{padding:14px 15px}.course-hero-card b{font-size:16.5px}.course-hero-card small{font-size:12px}}</style>
 <!-- B5（2026-10-09）：名词地图的结构性数据。
        用 DefinedTermSet（术语集）—— 与每个词条页的 DefinedTerm 对应；
        词条数量从数据算不出来（这里是手写页），所以写静态的 260 并由 content-freshness 探针核对
        （content-freshness 已有词条数守卫，改数据时会同时报出来）。 -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","name":"Learn AI","url":"https://learn.specul.com/en/","description":"No need to memorise terms first. See which part you are missing, then read down from there; the six stages and sixteen routes are all on this map.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
-<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Learn AI" name="twitter:title"/><meta content="No need to memorise terms first. See which part you are missing, then read down from there; the six stages and sixteen routes are all on this map." name="twitter:description"/><link href="https://learn.specul.com/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/" hreflang="x-default" rel="alternate"/></head>
-<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Learn AI" name="twitter:title"/><meta content="No need to memorise terms first. See which part you are missing, then read down from there; the six stages and sixteen routes are all on this map." name="twitter:description"/><link href="https://learn.specul.com/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main">Skip to main content</a>
 <!-- SPECUL:HEADER:START -->
 <header class="site-header">
