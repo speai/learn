@@ -3,38 +3,30 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="/brand.js?v=0f5068992789"></script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>AI 入门动画课 · 样章 | 学 AI</title>
 <meta name="robots" content="noindex"/>
 <meta content="#16121f" name="theme-color"/>
-<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
-<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
 <style>
 :root{
   --warn:#fbbf24;--warn-soft:rgba(251,191,36,.15);--stop:#f87171;--stop-soft:rgba(248,113,113,.14);
   --cyan-on:#04121a;
 }
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;line-height: var(--lh-body);font-size:var(--fs-sm)}
-a{color: inherit;text-decoration:none}
-a:hover{text-decoration:underline}
 .wrap{max-width:920px;margin:0 auto;padding:0 22px}
-.site-bar{display:flex;align-items:center;gap: var(--sp-4);flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
-.brand{display: inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:500}
+.site-bar{flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);font-weight:500}
 
-.brand-sub{font-size: 10px;color: var(--ink-faint);font-weight:400}
-.nav-links{display:flex;gap: var(--sp-5);flex-wrap:wrap;font-size:var(--fs-xs);margin-left:auto}
+.brand-sub{font-weight:400}
+.nav-links{flex-wrap:wrap;font-size:var(--fs-xs)}
 .nav-links a{color:var(--ink-mid)}
 .nav-links a[aria-current]{color:var(--ink);border-bottom:2px solid var(--brand)}
-.icon-btn{background: transparent;border:1px solid var(--line);color: var(--ink-mid);border-radius: 999px;padding:5px 11px;cursor:pointer;font-size: var(--fs-xs)}
-.icon-btn:hover{border-color: var(--line-strong)}
-.hero{padding:var(--section-pad) 0 var(--sp-3)}
+.icon-btn{padding:5px 11px;cursor:pointer}
 .kicker{font-size:13px;letter-spacing: .06em;text-transform: none}
-h1{font-size: var(--display-sub);line-height: var(--lh-tight);font-weight: 800}
 .lede{color:var(--ink-mid);max-width: var(--measure-wide);margin:0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}
 .tab{background:var(--bg-panel);border:1px solid var(--line);color:var(--ink-mid);border-radius:10px;padding:9px 15px;cursor:pointer;font-size:var(--fs-xs)}
@@ -113,8 +105,8 @@ h1{font-size: var(--display-sub);line-height: var(--lh-tight);font-weight: 800}
 /* window 魔法盒 */
 .window{position:relative;border:3px dashed #4a86e8;border-radius:18px;background:rgba(255,255,255,.85);padding:14px;margin:12px auto 0;width:min(100%,520px);display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 rgba(74,134,232,.18)}
 .window-head{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#2b6cb0}
-.seg{border-radius: 999px;padding: 6px 12px;font-size:14px;font-weight: 500;width:var(--w);transition: border-color .16s var(--ease), background-color .16s var(--ease), color .16s var(--ease);min-width:96px;border: 1px solid var(--line-mid)}
-.seg.doc{background:#8ce99a}.seg.out{background:#e9ecef;color:#5c6f8a}
+.cd-seg{border-radius: 999px;padding: 6px 12px;font-size:14px;font-weight: 500;width:var(--w);transition: border-color .16s var(--ease), background-color .16s var(--ease), color .16s var(--ease);min-width:96px;border: 1px solid var(--line-mid)}
+.cd-seg.doc{background:#8ce99a}.cd-seg.out{background:#e9ecef;color:#5c6f8a}
 .overflow{background:#ff8787 !important;color:#7a0c0c !important;animation:shake .5s ease-in-out infinite alternate}
 .flash{animation:glow 1s ease-in-out infinite alternate}
 @keyframes shake{to{transform:translateX(5px) rotate(2deg)}}
@@ -131,7 +123,7 @@ h1{font-size: var(--display-sub);line-height: var(--lh-tight);font-weight: 800}
 .dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--line-mid);background:transparent;cursor:pointer;padding:0}
 .dot.on{background:var(--brand);border-color:var(--brand)}
 .time{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink-dim)}
-.note{margin:26px auto 0;max-width:800px;border:1px solid var(--ln);background:var(--bg-raise);border-radius:var(--r-sm);padding:15px 19px}
+.note{margin:26px auto 0;max-width:800px}
 .note h3{font-size:var(--fs-lg);font-weight:500;margin:0 0 8px}
 .note p{margin:6px 0;color:var(--ink-mid);font-size:var(--fs-xs)}
 .note ul{margin:8px 0;padding-left:20px;color:var(--ink-mid);font-size:var(--fs-xs)}
@@ -196,7 +188,7 @@ h1{font-size: var(--display-sub);line-height: var(--lh-tight);font-weight: 800}
   .meter,.window{width:100%}
   .meter-row .lbl{width:62px;font-size:12px}
   .meter-row .val{width:58px;font-size:12px}
-  .seg{font-size:12px;padding:8px 9px;min-width:80px}
+  .cd-seg{font-size:12px;padding:8px 9px;min-width:80px}
   .window-head{font-size:11px}
   .player-bar{gap:6px;margin-top:10px}
   .pbtn{min-width:40px;height:40px}
@@ -317,8 +309,9 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
 }
 
 </style>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
 </head>
-<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--cyan)">
+<body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
 <header class="site-header">
@@ -534,9 +527,9 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
 <h2><span data-zh="">窗口，是模型一次能看见的 token 上限。</span><span data-en="">The window is the maximum tokens the model can see at once.</span></h2>
 <div class="window" style="width:min(100%,520px)">
 <div class="window-head"><span data-zh="">一次请求</span><span data-en="">One request</span><span data-zh="">上限 8,000 token</span><span data-en="">limit 8,000 tokens</span></div>
-<div class="seg" style="--w:30%"><span data-zh="">指令</span><span data-en="">Instruction</span></div>
-<div class="seg doc" style="--w:45%"><span data-zh="">资料</span><span data-en="">Sources</span></div>
-<div class="seg out" style="--w:25%"><span data-zh="">回答的位置</span><span data-en="">Room for answer</span></div>
+<div class="cd-seg" style="--w:30%"><span data-zh="">指令</span><span data-en="">Instruction</span></div>
+<div class="cd-seg doc" style="--w:45%"><span data-zh="">资料</span><span data-en="">Sources</span></div>
+<div class="cd-seg out" style="--w:25%"><span data-zh="">回答的位置</span><span data-en="">Room for answer</span></div>
 </div>
 <div class="caption"><span data-zh="">指令、资料、回答三者加起来，不能超过这条线。</span><span data-en="">Instructions, sources and the answer together must stay under the line.</span></div>
 </div>
@@ -556,8 +549,8 @@ html[data-lang="en"] .fx .brandcard [data-zh]{display:none}
 <h2><span data-zh="">资料加到 9,000 token：超窗了。</span><span data-en="">Sources grow to 9,000 tokens: overflow.</span></h2>
 <div class="window flash" style="width:min(100%,520px)">
 <div class="window-head"><span data-zh="">一次请求</span><span data-en="">One request</span><span data-zh="">上限 8,000</span><span data-en="">limit 8,000</span></div>
-<div class="seg" style="--w:25%"><span data-zh="">指令 200</span><span data-en="">Instruction 200</span></div>
-<div class="seg doc overflow" style="--w:75%"><span data-zh="">资料 9,000 → 被截断</span><span data-en="">Sources 9,000 → truncated</span></div>
+<div class="cd-seg" style="--w:25%"><span data-zh="">指令 200</span><span data-en="">Instruction 200</span></div>
+<div class="cd-seg doc overflow" style="--w:75%"><span data-zh="">资料 9,000 → 被截断</span><span data-en="">Sources 9,000 → truncated</span></div>
 </div>
 <p class="sub"><span data-zh="">被截断的部分，这次请求里完全没有进入模型。</span><span data-en="">The truncated part never entered the model in this request.</span></p>
 <div class="caption"><span data-zh="">不是「记不住」，是「这次没看见」。</span><span data-en="">Not "forgot" — "not seen this time".</span></div>
