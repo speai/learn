@@ -15,31 +15,8 @@
  * 浅底上换成同色系深色版，否则 12px 小字对比度不够。
  * ============================================================ */
 
-/* ─────────────────────────────────────────────────────────────
-   站点强调色 · learn 学 AI — 青（教学、清晰）
-   暗色青配深色前景 8.6:1；亮色青绿配白字 3.7:1
-   暗色主题下强调色很亮，配白字只有 1.6~1.7:1（按钮会糊），
-   所以 --brand-on 用深色前景；亮色主题用深强调色 + 白字。
-   ⚠ 只改这四个变量。中性色与间距必须继承 brand.css ——
-     各站 site.css 的头注释就是这么约定的，改中性色会让六站脱钩。
-   ───────────────────────────────────────────────────────────── */
-
-html:not([data-theme="light"]) {
-  --brand: #8b7cf8;
-  --brand-on:#fff;
-  --brand-soft:rgba(139, 124, 248, .14);
-  --brand-line:rgba(139, 124, 248, .34);
-}
-
-html[data-theme="light"] {
-  /* B6（2026-10-09）：--brand 从 #0d9488 压深到 #0b7c72。
-     同上：它当填充色没问题，但作为**正文文字色**在亮底上只有 3.74:1，不够 AA 的 4.5。
-     新值按「白底 + 各自柔和底」双条件算出（5.05 / 4.53），色相不变。 */
-  --brand: #6d4fd6;
-  --brand-on:#fff;
-  --brand-soft:rgba(109, 79, 214, .08);
-  --brand-line:rgba(109, 79, 214, .28);
-}
+/* 强调色（--brand / --brand-on / --brand-soft / --brand-line）全部继承
+   01-tokens.css 的主题色板；站级 CSS 不再重复定义调色板 token。 */
 
 :root{
   /* 2026-10-03 删除 `--r:10px; --r-s:7px;`——
@@ -48,17 +25,12 @@ html[data-theme="light"] {
      learn.css 的头注释本来就写着「配色与容器全部继承 brand.css」，
      这里连圆角也一并交回去，全站圆角才真正收敛到四档。 */
 
-  /* 功能域配色（深色态） */
-  --d-concept:#a396f9; --d-model:#2fd6c7; --d-dev:#f5c542; --d-agent:#f2789b;
-  --d-data:#6da8ff; --d-media:#5dd39e; --d-infra:#c98fff; --d-choice:#ff9a6b;
+  /* 功能域配色：语义别名 → 01-tokens.css 主题色板，随主题自动切换 */
+  --d-concept: var(--c-layer); --d-model: var(--c-use); --d-dev: var(--c-quant); --d-agent: var(--cat-rose-ink);
+  --d-data: var(--c-form); --d-media: var(--c-state); --d-infra: var(--cat-violet-ink); --d-choice: var(--c-class);
   /* 页面内简写 → 品牌 token */
   --tx:var(--ink); --tx-2:var(--ink-mid); --tx-3:var(--ink-dim);
   --ln:var(--line); --ln-2:var(--line-mid);
-}
-html[data-theme="light"]{
-  /* 功能域配色（浅色态，同色系深色版，保证文字对比度） */
-  --d-concept:#5b4bd6; --d-model:#0d8a80; --d-dev:#8a6300; --d-agent:#b83e68;
-  --d-data:#1f63c4; --d-media:#1c8a63; --d-infra:#7d3fbf; --d-choice:#b4531c;
 }
 /* ⚠ 2026-10-10：删除了 `*,*::before,*::after{box-sizing:border-box}`、
    `body{margin:0;background:var(--bg);color:var(--tx);-webkit-font-smoothing}`
@@ -91,7 +63,7 @@ a:hover{text-decoration:underline}
    h1 属骨架，字距只由 brand.css 一处决定。 */
 .hero h1{margin:0 0 var(--sp-3)}
 .hero p{margin:0 0 9px; color:var(--tx-2); max-width:68ch}
-.hero .lead{color:var(--tx); font-size:17px}
+.hero .lead{color:var(--tx); font-size:var(--lede)}
 .hero-links{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center}
 .hero-links a{font-size:var(--fs-xs)}
 .hero-note{color:var(--tx-3); font-size:var(--fs-xs)}
@@ -105,7 +77,7 @@ a:hover{text-decoration:underline}
   border:1px solid var(--ln); border-radius:var(--r); background: var(--bg-panel);
 }
 .path-h{margin-bottom:14px}
-.path-h h2{margin:0 0 5px; font-size:17px; font-weight:500}
+.path-h h2{margin:0 0 5px; font-size:var(--lede); font-weight:500}
 .path-h p{margin:0; color:var(--tx-2); font-size:var(--fs-xs); max-width:74ch}
 .steps{list-style:none; margin:0; padding:0; counter-reset:none}
 .step{padding:14px 0; border-top:1px solid var(--ln)}
@@ -116,10 +88,9 @@ a:hover{text-decoration:underline}
   /* B5（2026-10-09）：原来是白字配 --vio 底。深色主题下 --vio 是亮青（#3ddbc8），
      白字只有 1.73:1；浅色主题下 --vio 是深紫（#6d4fd6），白字才达标。
      所以分主题写：亮底用深字、暗底用白字。 */
-  background:var(--vio); color:#06080d;
+  background:var(--vio); color:var(--brand-on);
   font-size:var(--fs-xs); display:flex; align-items:center; justify-content:center;
 }
-[data-theme="light"] .step-n{color:#fff}
 .step-txt{min-width:0; flex:1}
 .step-txt b{display:block; font-size:var(--fs-sm); font-weight:500; line-height:1.5}
 .step-take{display:block; color:var(--tx-2); font-size:var(--fs-xs); margin-top:2px}
@@ -160,8 +131,7 @@ a:hover{text-decoration:underline}
   font-family:inherit; white-space:nowrap;
 }
 .seg:hover{border-color:var(--vio); color:var(--vio)}
-.seg[aria-pressed="true"]{background:var(--vio); border-color:var(--vio); color:#06080d}
-[data-theme="light"] .seg[aria-pressed="true"]{color:#fff}
+.seg[aria-pressed="true"]{background:var(--vio); border-color:var(--vio); color:var(--brand-on)}
 .seg:focus-visible{outline:2px solid var(--vio); outline-offset:2px}
 .seg small{opacity:.7; margin-left:5px; font-size:var(--fs-xs)}
 .cbar{
@@ -183,7 +153,7 @@ a:hover{text-decoration:underline}
   display:flex; align-items:baseline; gap:11px; flex-wrap:wrap;
   padding-bottom:9px; margin-bottom:13px; border-bottom:1px solid var(--ln);
 }
-.gh h2{margin:0; font-size:17px; font-weight:500}
+.gh h2{margin:0; font-size:var(--lede); font-weight:500}
 .gh p{margin:0; color:var(--tx-2); font-size:var(--fs-xs); min-width:0}
 .gnum{
   font-size:var(--fs-xs); color:var(--tx-3); background:var(--bg-inset);
@@ -231,7 +201,7 @@ a:hover{text-decoration:underline}
   background:var(--bg-panel); border:1px solid var(--ln);
   border-radius:var(--r); padding:20px 22px; margin-bottom:24px;
 }
-.dintro h2{margin:0 0 6px; font-size:17px; font-weight:500}
+.dintro h2{margin:0 0 6px; font-size:var(--lede); font-weight:500}
 .dintro p{margin:0 0 10px; color:var(--tx-2); font-size:var(--fs-xs)}
 .dintro .warn{
   border-left:2px solid var(--gold); padding-left:12px;
@@ -301,7 +271,7 @@ a:hover{text-decoration:underline}
 /* 无类的 h3（诊断卡、维度视图、JS 生成的列表标题）此前没有本站规则，
    直接吃到浏览器默认 1.17em → 18.72px 半像素。补一条本站整数阶。 */
 h3 { font-size: var(--fs-micro); font-weight: 400; line-height: 1.45; }
-.dh-txt h3{margin:0 0 3px; font-size:21px; font-weight:500; line-height:1.32}
+.dh-txt h3{margin:0 0 3px; font-size:var(--fs-h3); font-weight:500; line-height:1.32}
 .dh-txt .en{font-size:var(--fs-xs); margin:0}
 .dtags{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
 .dtag{
@@ -316,7 +286,7 @@ h3 { font-size: var(--fs-micro); font-weight: 400; line-height: 1.45; }
 .dclose{
   flex-shrink:0; width:44px; height:44px; border-radius:var(--r-sm);
   border:1px solid var(--ln-2); background:var(--bg-inset); color:var(--tx-2);
-  cursor:pointer; font-size:17px; line-height:1; display:grid; place-items:center;
+  cursor:pointer; font-size:var(--lede); line-height:1; display:grid; place-items:center;
   font-family:inherit;
 }
 .dclose:hover{border-color:var(--vio); color:var(--vio)}
@@ -379,7 +349,7 @@ html[data-theme="light"] .ds.p .dslabel{color:var(--vio)}
   margin-top:44px; background:var(--bg-panel);
   border:1px solid var(--ln); border-radius:var(--r); padding:22px 24px;
 }
-.dest h2{margin:0 0 5px; font-size:17px; font-weight:500}
+.dest h2{margin:0 0 5px; font-size:var(--lede); font-weight:500}
 .dest > p{margin:0 0 16px; color:var(--tx-2); font-size:var(--fs-xs)}
 .dgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr)); gap:11px}
 .d{

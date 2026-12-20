@@ -14,15 +14,16 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../../brand.js?v=0f5068992789"></script>
+<script defer="" src="../../brand.js?v=b5b4ab3c7f9b"></script>
 <script defer="" src="../../data/paths.js?v=6a33fcf0f1ba"></script>
 <script defer="" src="../../data/reading.js?v=b67adbd05183"></script>
-<link href="../../brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="../../learn.css?v=d593632eb4b5" rel="stylesheet"/>
-<style>:root { --accent: var(--gold); }</style>
+<link href="../../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../../learn.css?v=4e94a4655d46" rel="stylesheet"/>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"量化、蒸馏、剪枝的区别","description":"三条路线都在「让模型变小」，但动的对象不同：量化降精度、蒸馏换学生、剪枝删结构。 量化：把权重从 FP16 降到 4/8 bit，模型结构不变；显存下降，质量取决于档位与校准数据。","url":"https://learn.specul.com/guide/%E9%87%8F%E5%8C%96%E3%80%81%E8%92%B8%E9%A6%8F%E3%80%81%E5%89%AA%E6%9E%9D%E7%9A%84%E5%8C%BA%E5%88%AB/","inLanguage":"zh-Hans","step":[{"@type":"HowToStep","position":1,"name":"量化：把权重从 FP16 降到 4/8 bit，模型结构不变；显存下降，质量取决于档位与校准数据。"},{"@type":"HowToStep","position":2,"name":"蒸馏：用大模型（教师）的输出训练小模型（学生）；换的是模型，不是精度。"},{"@type":"HowToStep","position":3,"name":"剪枝：删掉部分权重、通道或层；需要再训练/微调，结构真的变小。"},{"@type":"HowToStep","position":4,"name":"代价不同：量化最省事但可能掉质量；蒸馏要训练数据与算力；剪枝要重训且可能破坏能力。"},{"@type":"HowToStep","position":5,"name":"组合顺序：先蒸馏得到小模型，再量化部署；剪枝后通常要微调，再量化。"},{"@type":"HowToStep","position":6,"name":"验收：同任务集对比质量、显存、延迟与成本；不要只比体积。"}]}</script>
-<link href="https://learn.specul.com/guide/量化、蒸馏、剪枝的区别/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/guide/量化、蒸馏、剪枝的区别/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/guide/量化、蒸馏、剪枝的区别/" hreflang="x-default" rel="alternate"/></head>
-<body class="brand-ambient has-tabbar has-tabbar-1row" style="--accent:var(--gold)">
+<link href="https://learn.specul.com/guide/量化、蒸馏、剪枝的区别/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/guide/量化、蒸馏、剪枝的区别/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/guide/量化、蒸馏、剪枝的区别/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <header class="site-header">
 <div class="container site-bar">
