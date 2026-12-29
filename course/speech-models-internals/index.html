@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="https://learn.specul.com/brand.js?v=ce12874e790f"></script>
+<script defer src="https://learn.specul.com/brand.js?v=56a95f790cbd"></script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>语音模型原理：ASR 与 TTS 怎么工作 | AI 课程</title>
@@ -14,12 +14,12 @@
 <meta content="语音模型原理：ASR 与 TTS 怎么工作 | AI 课程" property="og:title"/>
 <meta content="语音不是文本的翻译——它是另一套表示与管线。ASR 把声音变成文字（频谱→编码→解码），TTS 把文字变成声音（文本→音素→频谱→声码器）。这一课讲清语音的三层表示（波形/频谱/梅尔）、两条管线、与文本模型的三个差异，附 numpy 玩具演示。这是多模态的语音一极。" property="og:description"/>
 <meta content="https://learn.specul.com/course/speech-models-internals/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=56a95f790cbd" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css?v=4e94a4655d46" rel="stylesheet"/>
 <link rel="stylesheet" href="/course/course.css?v=287fac9d6cb6"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"语音模型原理：ASR 与 TTS 怎么工作 | AI 课程","description":"语音不是文本的翻译——它是另一套表示与管线。ASR 把声音变成文字（频谱→编码→解码），TTS 把文字变成声音（文本→音素→频谱→声码器）。这一课讲清语音的三层表示（波形/频谱/梅尔）、两条管线、与文本模型的三个差异，附 numpy 玩具演示。这是多模态的语音一极。","url":"https://learn.specul.com/course/speech-models-internals/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
 <link rel="icon" href="/assets/brand/dandelion-favicon-site.png" type="image/png"/>
-<link rel="stylesheet" href="../../brand-compat.css?v=2da744eac879"/>
+<link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
@@ -239,7 +239,7 @@ print("\n完成！ASR：频谱→编码→解码出文字；TTS：文本→音�
 <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">方向相反、管线不同：ASR 是频谱→编码→解码出文字（听），TTS 是文字→音素→频谱→声码器出波形（说）。共享的只是序列建模思想（Transformer 都适用），管线与训练目标完全不同。</span><span data-en="">Opposite directions, different pipelines: ASR is spectrum, encode, decode to text (listening); TTS is text, phonemes, spectrum, vocoder to waveform (speaking). What they share is only the sequence-modeling idea (Transformer applies to both); pipelines and training objectives are completely different.</span></p></div>
 </div></div>
 <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>语音三层表示：波形→频谱图→梅尔频谱——模型吃梅尔频谱不吃波形。</li><li>两条管线：ASR 频谱编码解码出文字；TTS 文本音素频谱声码器出波形。</li><li>三差异：跨模态、序列长、对齐难——语音建模的独特性所在。</li></ul></div>
-<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="C7"><span data-zh="">课程：C7 多模态模型实战</span><span data-en="">Lesson: C7 Multimodal Models in Practice</span></a></li><li><a href="A6"><span data-zh="">课程：A6 音视频</span><span data-en="">Lesson: A6 Audio and Video</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="../multimodal-models-in-practice/"><span data-zh="">课程：C7 多模态模型实战</span><span data-en="">Lesson: C7 Multimodal Models in Practice</span></a></li><li><a href="../audio-video/"><span data-zh="">课程：A6 音视频</span><span data-en="">Lesson: A6 Audio and Video</span></a></li></ul>
 <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2212.04356" rel="noopener"><span data-zh="">Robust Speech Recognition via Large-Scale Weak Supervision（Radford 等，2022，Whisper）</span><span data-en="">Robust Speech Recognition via Large-Scale Weak Supervision (Radford et al., 2022, Whisper)</span></a><small>arXiv · 论文</small></li><li><a href="https://arxiv.org/abs/1712.05884" rel="noopener"><span data-zh="">Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions（Tacotron 2）</span><span data-en="">Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions (Tacotron 2)</span></a><small>arXiv · 论文</small></li></ul>
 <div class="lesson-nav">
 <a href="../l3-selftest-transformer/"><span>← 上一课</span><b>结段自测：把 Transformer 讲给别人听</b></a>
@@ -287,17 +287,12 @@ print("\n完成！ASR：频谱→编码→解码出文字；TTS：文本→音�
       </nav>
     </div>
   </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
 </nav>
 <!-- SPECUL:TABBAR:END -->
 <script src="/course/course.js?v=bae305b44cdd"></script>
