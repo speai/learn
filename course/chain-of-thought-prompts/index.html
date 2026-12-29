@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="https://learn.specul.com/brand.js?v=ce12874e790f"></script>
+<script defer src="https://learn.specul.com/brand.js?v=56a95f790cbd"></script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>思维链提示：让模型「想清楚再答」 | AI 课程</title>
@@ -14,12 +14,12 @@
 <meta content="思维链提示：让模型「想清楚再答」 | AI 课程" property="og:title"/>
 <meta content="模型答错常常是因为没想：一步输出答案，多步推理题就跳步出错。思维链提示让它先想再答——Few-shot 示范步骤、Zero-shot 一句触发、Self-Consistency 多路投票，三种用法加适用边界与成本账，这是提示词侧的最高杠杆。" property="og:description"/>
 <meta content="https://learn.specul.com/course/chain-of-thought-prompts/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=56a95f790cbd" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css?v=4e94a4655d46" rel="stylesheet"/>
 <link rel="stylesheet" href="/course/course.css?v=287fac9d6cb6"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"思维链提示：让模型「想清楚再答」 | AI 课程","description":"模型答错常常是因为没想：一步输出答案，多步推理题就跳步出错。思维链提示让它先想再答——Few-shot 示范步骤、Zero-shot 一句触发、Self-Consistency 多路投票，三种用法加适用边界与成本账，这是提示词侧的最高杠杆。","url":"https://learn.specul.com/course/chain-of-thought-prompts/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script>
 <link rel="icon" href="/assets/brand/dandelion-favicon-site.png" type="image/png"/>
-<link rel="stylesheet" href="../../brand-compat.css?v=2da744eac879"/>
+<link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
@@ -227,7 +227,7 @@ print("\n完成！思维链三用法：Few-shot/Zero-shot/Self-Consistency——
 <div class="mis-yes"><b>✓ <span data-zh="">更准确</span><span data-en="">More accurate</span></b><p><span data-zh="">两者是不同层次：思维链提示是用户侧技巧（在提示词里要求想），推理模型是模型侧能力（训练时长思维链成为默认）。普通模型仍需要用户提示才推理；推理模型默认推理但更贵。按任务复杂度选模型与提示组合。</span><span data-en="">The two are at different levels: chain-of-thought prompting is a user-side skill (asking to think in the prompt); reasoning models are model-side capability (long chain-of-thought trained into default behavior). Ordinary models still need user prompts to reason; reasoning models reason by default but cost more. Choose the model-and-prompt combination by task complexity.</span></p></div>
 </div></div>
 <h2 class="block-title"><span data-zh="">这一课记住三句话</span><span data-en="">Three lines to keep</span></h2><div class="summary-box"><ul><li>思维链三用法：Few-shot 示范步骤、Zero-shot 一句触发、Self-Consistency 多路投票——先想后答。</li><li>适用边界：多步推理才值，简单事实问答别用——CoT 输出 token 多 3-10 倍。</li><li>与推理模型：用户侧技巧与模型侧能力是不同层次，按任务复杂度组合选择。</li></ul></div>
-<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="L1-13"><span data-zh="">课程：L1-13 函数调用</span><span data-en="">Lesson: L1-13 Function Calling</span></a></li><li><a href="L4-06"><span data-zh="">课程：L4-06 推理模型的训练</span><span data-en="">Lesson: L4-06 Training Reasoning Models</span></a></li></ul>
+<h2 class="block-title"><span data-zh="">接着读</span><span data-en="">Read next</span></h2><ul class="src-list"><li><a href="../function-calling/"><span data-zh="">课程：L1-13 函数调用</span><span data-en="">Lesson: L1-13 Function Calling</span></a></li><li><a href="../reasoning-model-training/"><span data-zh="">课程：L4-06 推理模型的训练</span><span data-en="">Lesson: L4-06 Training Reasoning Models</span></a></li></ul>
 <h2 class="block-title"><span data-zh="">依据与出处</span><span data-en="">Sources</span></h2><ul class="src-list"><li><a href="https://arxiv.org/abs/2201.11903" rel="noopener"><span data-zh="">Chain-of-Thought Prompting（Wei 等，2022）</span><span data-en="">Chain-of-Thought Prompting (Wei et al., 2022)</span></a><small>arXiv · 论文</small></li><li><a href="https://arxiv.org/abs/2205.11916" rel="noopener"><span data-zh="">Large Language Models are Zero-Shot Reasoners（Kojima 等，2022）</span><span data-en="">Large Language Models are Zero-Shot Reasoners (Kojima et al., 2022)</span></a><small>arXiv · 论文</small></li></ul>
 <div class="lesson-nav">
 <a href="../function-calling/"><span>← 上一课</span><b>函数调用：让模型学会「动手」</b></a>
@@ -275,17 +275,12 @@ print("\n完成！思维链三用法：Few-shot/Zero-shot/Self-Consistency——
       </nav>
     </div>
   </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a aria-current="page" href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
 </nav>
 <!-- SPECUL:TABBAR:END -->
 <script src="/course/course.js?v=bae305b44cdd"></script>
