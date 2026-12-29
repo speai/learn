@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="https://learn.specul.com/brand.js?v=ce12874e790f"></script>
+<script defer src="https://learn.specul.com/brand.js?v=56a95f790cbd"></script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Where VRAM actually goes | AI Course</title>
@@ -15,12 +15,12 @@
 <meta content="Where VRAM actually goes | AI Course" property="og:title"/>
 <meta content="Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom." property="og:description"/>
 <meta content="https://learn.specul.com/en/course/where-vram-goes/" property="og:url"/>
-<link href="https://learn.specul.com/brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="https://learn.specul.com/brand.css?v=56a95f790cbd" rel="stylesheet"/>
 <link href="https://learn.specul.com/learn.css?v=4e94a4655d46" rel="stylesheet"/>
 <link rel="stylesheet" href="/course/course.css?v=287fac9d6cb6"/>
 <meta content="Learn AI" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Where VRAM actually goes | AI Course" name="twitter:title"/><meta content="Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom." name="twitter:description"/><link href="https://learn.specul.com/course/where-vram-goes/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/course/where-vram-goes/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/course/where-vram-goes/" hreflang="x-default" rel="alternate"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Where VRAM actually goes | AI Course","description":"Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom.","url":"https://learn.specul.com/en/course/where-vram-goes/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://learn.specul.com/"}}</script><link rel="icon" href="/assets/brand/dandelion-favicon-site.png" type="image/png"/>
-<link rel="stylesheet" href="../../../brand-compat.css?v=2da744eac879"/>
+<link rel="stylesheet" href="../../../brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
@@ -190,17 +190,12 @@
       </nav>
     </div>
   </footer>
-<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
-<a aria-current="page" href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
-<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
-<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
-<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
-<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
-<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
-<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
-<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
-<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
 </nav>
 <!-- SPECUL:TABBAR:END -->
 <script src="/course/course-en.js?v=7104cf765164"></script>
