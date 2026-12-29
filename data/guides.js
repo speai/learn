@@ -1880,8 +1880,8 @@ var GUIDES = [
  },
  {
   "id": "怎么搭一条最小评测流程",
-  "zh": "怎么搭一条最小评测流程",
-  "en": "How to Set Up a Minimal Evaluation Pipeline",
+  "zh": "评测流程入门（概念）",
+  "en": "Evaluation pipeline basics (concepts)",
   "kind": "guide",
   "station": 3,
   "ord": 18,
