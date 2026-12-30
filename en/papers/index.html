@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>AI papers | Learn AI</title>
+<meta content="Browse by topic and year, then open the original. Each note states the question, where the evidence sits and which limits the authors admit." name="description"/>
+<link href="https://learn.specul.com/en/papers/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Learn AI" property="og:site_name"/>
+<meta content="https://learn.specul.com/en/papers/" property="og:url"/>
+<meta content="AI papers | Learn AI" property="og:title"/>
+<meta content="Browse by topic and year, then open the original. Each note states the question, where the evidence sits and which limits the authors admit." property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/papers/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/papers/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/papers/brand.js?v=ce1d4fefe239"></script>
+<link href="/papers/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="/papers/site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="/papers/papers.css?v=c97085b00432" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AI papers | Learn AI","description":"Browse by topic and year, then open the original. Each note states the question, where the evidence sits and which limits the authors admit.","url":"https://learn.specul.com/en/papers/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="AI papers | Learn AI" name="twitter:title"/><meta content="Browse by topic and year, then open the original. Each note states the question, where the evidence sits and which limits the authors admit." name="twitter:description"/><link href="https://learn.specul.com/papers/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/papers/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/papers/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/" aria-current="page">Learn</a>
+        <a href="https://tools.specul.com/en/">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/papers/" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/" aria-current="page"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container">
+<header class="site-hero">
+<h1>AI papers</h1>
+<p class="site-hero-deck">137 papers, read by topic, year and type of evidence.</p>
+</header>
+<section class="vz-section" id="evidence">
+<div class="container">
+<div class="vz-head">
+<h2 class="vz-title">What question is each paper answering? <span class="vz-title-sub">evidence map</span></h2>
+<p class="vz-dek">Browse by topic and year, then open the original. Each note states the question, where the evidence sits and which limits the authors admit.</p>
+</div>
+<div class="vz-grid"><figure class="vz-card vz-span-6">
+<figcaption class="vz-cap"><span class="vz-no">01</span><span><b>Topic distribution</b><small>one primary topic per paper</small></span></figcaption>
+<div class="vz-plot"><svg aria-label="Horizontal bar chart" class="vz-svg" role="img" viewbox="0 0 720 574" xmlns="http://www.w3.org/2000/svg">
+<line class="vz-gridline" x1="150" x2="710" y1="41" y2="41"></line>
+<text class="vz-t" x="0" y="40">agents</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-violet)" width="484" x="150" y="25"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="40">25</text>
+<line class="vz-gridline" x1="150" x2="710" y1="75" y2="75"></line>
+<text class="vz-t" x="0" y="74">architecture</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-blue)" width="367.84000000000003" x="150" y="59"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="74">19</text>
+<line class="vz-gridline" x1="150" x2="710" y1="109" y2="109"></line>
+<text class="vz-t" x="0" y="108">efficiency</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-teal)" width="271.04" x="150" y="93"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="108">14</text>
+<line class="vz-gridline" x1="150" x2="710" y1="143" y2="143"></line>
+<text class="vz-t" x="0" y="142">scaling</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-amber)" width="271.04" x="150" y="127"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="142">14</text>
+<line class="vz-gridline" x1="150" x2="710" y1="177" y2="177"></line>
+<text class="vz-t" x="0" y="176">alignment</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-rose)" width="193.60000000000002" x="150" y="161"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="176">10</text>
+<line class="vz-gridline" x1="150" x2="710" y1="211" y2="211"></line>
+<text class="vz-t" x="0" y="210">multimodal</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-lime)" width="193.60000000000002" x="150" y="195"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="210">10</text>
+<line class="vz-gridline" x1="150" x2="710" y1="245" y2="245"></line>
+<text class="vz-t" x="0" y="244">adaptation</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-violet)" width="193.60000000000002" x="150" y="229"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="244">10</text>
+<line class="vz-gridline" x1="150" x2="710" y1="279" y2="279"></line>
+<text class="vz-t" x="0" y="278">reasoning</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-blue)" width="174.23999999999998" x="150" y="263"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="278">9</text>
+<line class="vz-gridline" x1="150" x2="710" y1="313" y2="313"></line>
+<text class="vz-t" x="0" y="312">ai-for-science</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-teal)" width="96.80000000000001" x="150" y="297"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="312">5</text>
+<line class="vz-gridline" x1="150" x2="710" y1="347" y2="347"></line>
+<text class="vz-t" x="0" y="346">data</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-amber)" width="77.44" x="150" y="331"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="346">4</text>
+<line class="vz-gridline" x1="150" x2="710" y1="381" y2="381"></line>
+<text class="vz-t" x="0" y="380">systems</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-rose)" width="77.44" x="150" y="365"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="380">4</text>
+<line class="vz-gridline" x1="150" x2="710" y1="415" y2="415"></line>
+<text class="vz-t" x="0" y="414">generative-media</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-lime)" width="58.08" x="150" y="399"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="414">3</text>
+<line class="vz-gridline" x1="150" x2="710" y1="449" y2="449"></line>
+<text class="vz-t" x="0" y="448">evaluation</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-violet)" width="58.08" x="150" y="433"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="448">3</text>
+<line class="vz-gridline" x1="150" x2="710" y1="483" y2="483"></line>
+<text class="vz-t" x="0" y="482">interpretability</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-blue)" width="58.08" x="150" y="467"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="482">3</text>
+<line class="vz-gridline" x1="150" x2="710" y1="517" y2="517"></line>
+<text class="vz-t" x="0" y="516">robotics</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-teal)" width="58.08" x="150" y="501"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="516">3</text>
+<line class="vz-gridline" x1="150" x2="710" y1="551" y2="551"></line>
+<text class="vz-t" x="0" y="550">speech-audio</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-amber)" width="19.36" x="150" y="535"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="550">1</text></svg></div>
+<p class="vz-foot">Topic shows the main question, not quality; a paper can fit two topics, only the primary one is counted.</p>
+</figure><figure class="vz-card vz-span-6">
+<figcaption class="vz-cap"><span class="vz-no">02</span><span><b>Year distribution</b><small>inferred from arXiv ID</small></span></figcaption>
+<div class="vz-plot"><svg aria-label="Vertical bar chart" class="vz-svg" role="img" viewbox="0 0 620 260" xmlns="http://www.w3.org/2000/svg"><line class="vz-gridline" x1="42" x2="602" y1="202" y2="202"></line><text class="vz-t-dim" text-anchor="end" x="32" y="207">0</text><line class="vz-gridline" x1="42" x2="602" y1="116" y2="116"></line><text class="vz-t-dim" text-anchor="end" x="32" y="121">34</text><line class="vz-gridline" x1="42" x2="602" y1="30" y2="30"></line><text class="vz-t-dim" text-anchor="end" x="32" y="35">67</text>
+<text class="vz-t-strong" text-anchor="middle" x="73.11111111111111" y="190.43283582089552">1</text>
+<rect class="vz-bar" height="2.5671641791044775" rx="8" style="fill:var(--brand)" width="34.84444444444445" x="55.68888888888888" y="199.43283582089552"></rect>
+<text class="vz-t-dim" text-anchor="middle" x="73.11111111111111" y="232">2017</text>
+<text class="vz-t-strong" text-anchor="middle" x="135.33333333333334" y="190.43283582089552">1</text>
+<rect class="vz-bar" height="2.5671641791044775" rx="8" style="fill:var(--brand)" width="34.84444444444445" x="117.91111111111111" y="199.43283582089552"></rect>
+<text class="vz-t-dim" text-anchor="middle" x="135.33333333333334" y="232">2018</text>
+<text class="vz-t-strong" text-anchor="middle" x="197.55555555555557" y="182.73134328358208">4</text>
+<rect class="vz-bar" height="10.26865671641791" rx="8" style="fill:var(--brand)" width="34.84444444444445" x="180.13333333333335" y="191.73134328358208"></rect>
+<text class="vz-t-dim" text-anchor="middle" x="197.55555555555557" y="232">2020</text>
+<text class="vz-t-strong" text-anchor="middle" x="259.77777777777777" y="177.59701492537314">6</text>
+<rect class="vz-bar" height="15.402985074626864" rx="8" style="fill:var(--brand)" width="34.84444444444445" x="242.35555555555555" y="186.59701492537314"></rect>
+<text class="vz-t-dim" text-anchor="middle" x="259.77777777777777" y="232">2021</text>
+<text class="vz-t-strong" text-anchor="middle" x="322" y="159.62686567164178">13</text>
+<rect class="vz-bar" height="33.37313432835821" rx="8" style="fill:var(--brand)" width="34.84444444444445" x="304.5777777777778" y="168.62686567164178"></rect>
+<text class="vz-t-dim" text-anchor="middle" x="322" y="232">2022</text>
+<text class="vz-t-strong" text-anchor="middle" x="384.2222222222222" y="151.92537313432837">16</text>
+<rect class="vz-bar" height="41.07462686567164" rx="8" style="fill:var(--brand)" width="34.84444444444445" x="366.79999999999995" y="160.92537313432837"></rect>
+<text class="vz-t-dim" text-anchor="middle" x="384.2222222222222" y="232">2023</text>
+<text class="vz-t-strong" text-anchor="middle" x="446.4444444444444" y="154.49253731343282">15</text>
+<rect class="vz-bar" height="38.507462686567166" rx="8" style="fill:var(--brand)" width="34.84444444444445" x="429.0222222222222" y="163.49253731343282"></rect>
+<text class="vz-t-dim" text-anchor="middle" x="446.4444444444444" y="232">2024</text>
+<text class="vz-t-strong" text-anchor="middle" x="508.66666666666663" y="157.05970149253733">14</text>
+<rect class="vz-bar" height="35.940298507462686" rx="8" style="fill:var(--brand)" width="34.84444444444445" x="491.2444444444444" y="166.05970149253733"></rect>
+<text class="vz-t-dim" text-anchor="middle" x="508.66666666666663" y="232">2025</text>
+<text class="vz-t-strong" text-anchor="middle" x="570.8888888888889" y="21">67</text>
+<rect class="vz-bar" height="172" rx="8" style="fill:var(--cat-rose)" width="34.84444444444445" x="553.4666666666667" y="30"></rect>
+<text class="vz-t-dim" text-anchor="middle" x="570.8888888888889" y="232">2026</text></svg></div>
+<p class="vz-foot">The 2026 bar grows with the 2026 patch; the inferred year is for distribution only. The paper page has the actual date.</p>
+</figure><figure class="vz-card vz-span-12">
+<figcaption class="vz-cap"><span class="vz-no">03</span><span><b>Four new nodes in 2026</b><small>research, not product</small></span></figcaption>
+<div class="vz-plot"><svg aria-label="Timeline" class="vz-svg" role="img" viewbox="0 0 700 202" xmlns="http://www.w3.org/2000/svg">
+<text class="vz-t-dim" text-anchor="end" x="104" y="27">2026-10-29</text>
+<line class="vz-axis" x1="120" x2="120" y1="10" y2="54"></line>
+<circle cx="120" cy="22" r="6" style="fill:var(--cat-violet)"></circle>
+<text class="vz-t-strong" x="140" y="27">JEPA-PRH · arXiv</text>
+A 109M text JEPA beats a 72B LLM on representation alignment
+<text class="vz-t-dim" text-anchor="end" x="104" y="73">2026-10-07</text>
+<line class="vz-axis" x1="120" x2="120" y1="56" y2="100"></line>
+<circle cx="120" cy="68" r="6" style="fill:var(--cat-rose)"></circle>
+<text class="vz-t-strong" x="140" y="73">Byteification · Nature</text>
+49.1B tokens turn subword models byte-level
+<text class="vz-t-dim" text-anchor="end" x="104" y="119">2026</text>
+<line class="vz-axis" x1="120" x2="120" y1="102" y2="146"></line>
+<circle cx="120" cy="114" r="6" style="fill:var(--cat-amber)"></circle>
+<text class="vz-t-strong" x="140" y="119">Recognition–Refusal · EMNLP</text>
+“Recognising unanswerable” and “safe refusal” are not the same axis
+<text class="vz-t-dim" text-anchor="end" x="104" y="165">2026</text>
+<line class="vz-axis" x1="120" x2="120" y1="148" y2="192"></line>
+<circle cx="120" cy="160" r="6" style="fill:var(--cat-teal)"></circle>
+<text class="vz-t-strong" x="140" y="165">Abstain-R1 · ACL</text>
+Calibrated abstention and post-refusal clarification in a 3B model</svg></div>
+<p class="vz-foot">All four carry “what it does not claim”: Byteification does not claim all tasks improve; JEPA-PRH is representation alignment, not generation quality; recognition–refusal is routing, not general safety; Abstain-R1 is 3B-scale.</p>
+</figure></div>
+<p class="vz-foot vz-foot-wide">Note: years are inferred from arXiv IDs; every entry links the original, and you should read the experiment setup before citing.</p>
+<p class="vz-more"><a href="/en/papers/2026.html">See the 2026 paper patch: Byteification, JEPA-PRH, recognition–refusal, Abstain-R1 →</a></p>
+</div>
+</section>
+<section aria-labelledby="ms-filter-title" class="fx-bar" id="ms-filter">
+<div class="fx-head">
+<span class="fx-title" id="ms-filter-title">What are you looking for?</span>
+<span aria-live="polite" class="fx-count"><b id="ms-filter-count">137</b> shown</span>
+</div>
+<div class="fx-chips" role="group"><button aria-pressed="true" class="fx-chip" data-filter-cat="all" type="button"><span class="fx-dot"></span>All<em class="fx-n">137</em></button><button aria-pressed="false" class="fx-chip" data-cat="alignment" data-filter-cat="alignment" type="button"><span class="fx-dot"></span>Alignment<em class="fx-n">10</em></button><button aria-pressed="false" class="fx-chip" data-cat="agents" data-filter-cat="agents" type="button"><span class="fx-dot"></span>Agents &amp; tools<em class="fx-n">25</em></button><button aria-pressed="false" class="fx-chip" data-cat="efficiency" data-filter-cat="efficiency" type="button"><span class="fx-dot"></span>Efficiency<em class="fx-n">14</em></button><button aria-pressed="false" class="fx-chip" data-cat="ai-for-science" data-filter-cat="ai-for-science" type="button"><span class="fx-dot"></span>AI for science<em class="fx-n">5</em></button><button aria-pressed="false" class="fx-chip" data-cat="architecture" data-filter-cat="architecture" type="button"><span class="fx-dot"></span>Architecture<em class="fx-n">19</em></button><button aria-pressed="false" class="fx-chip" data-cat="generative-media" data-filter-cat="generative-media" type="button"><span class="fx-dot"></span>Generative media<em class="fx-n">3</em></button><button aria-pressed="false" class="fx-chip" data-cat="multimodal" data-filter-cat="multimodal" type="button"><span class="fx-dot"></span>Multimodal<em class="fx-n">10</em></button><button aria-pressed="false" class="fx-chip" data-cat="scaling" data-filter-cat="scaling" type="button"><span class="fx-dot"></span>Scaling laws<em class="fx-n">14</em></button><button aria-pressed="false" class="fx-chip" data-cat="adaptation" data-filter-cat="adaptation" type="button"><span class="fx-dot"></span>Adaptation<em class="fx-n">10</em></button><button aria-pressed="false" class="fx-chip" data-cat="data" data-filter-cat="data" type="button"><span class="fx-dot"></span>Data<em class="fx-n">4</em></button><button aria-pressed="false" class="fx-chip" data-cat="reasoning" data-filter-cat="reasoning" type="button"><span class="fx-dot"></span>Reasoning<em class="fx-n">9</em></button><button aria-pressed="false" class="fx-chip" data-cat="evaluation" data-filter-cat="evaluation" type="button"><span class="fx-dot"></span>Evaluation<em class="fx-n">3</em></button><button aria-pressed="false" class="fx-chip" data-cat="systems" data-filter-cat="systems" type="button"><span class="fx-dot"></span>Systems &amp; infrastructure<em class="fx-n">4</em></button><button aria-pressed="false" class="fx-chip" data-cat="interpretability" data-filter-cat="interpretability" type="button"><span class="fx-dot"></span>Interpretability<em class="fx-n">3</em></button><button aria-pressed="false" class="fx-chip" data-cat="robotics" data-filter-cat="robotics" type="button"><span class="fx-dot"></span>Robotics<em class="fx-n">3</em></button><button aria-pressed="false" class="fx-chip" data-cat="speech-audio" data-filter-cat="speech-audio" type="button"><span class="fx-dot"></span>speech-audio<em class="fx-n">1</em></button></div>
+</section>
+<div hidden="" id="ms-anchors"><span id="abstain-r1-2026"></span><span id="agentbench-2023"></span><span id="awq-2023"></span><span id="bai-2022-constitutional-ai"></span><span id="balcan-2026-misalignment-spiral"></span><span id="baldelli-2026-quasiparticle-nqs"></span><span id="balestriero-2026-jepa-prh"></span><span id="bernini-2026"></span><span id="bitnet158-2024"></span><span id="blip2-2023"></span><span id="brown-2020-gpt3"></span><span id="chain-dora-2026"></span><span id="claude-5-2-2026"></span><span id="contextweaver-2026"></span><span id="craig-2026-hamiltonian-chiral-lattice"></span><span id="dao-2022-flashattention"></span><span id="dapo-2025"></span><span id="dataevolve-2026"></span><span id="dataorchestra-2026"></span><span id="deepseek-r1-2025"></span><span id="deepseek-v2-2024"></span><span id="deepseek-v3-2024"></span><span id="deluca-2026-frontier-desitter"></span><span id="dettmers-2023-qlora"></span><span id="devlin-2019-bert"></span><span id="diff-vf-2026"></span><span id="dit-2022"></span><span id="dosovitskiy-2021-vit"></span><span id="droidprefill-2026"></span><span id="emnlp-2026-recognition-refusal"></span><span id="fedus-2022-switch"></span><span id="flamingo-2022"></span><span id="flashattention3-2024"></span><span id="frantar-2022-gptq"></span><span id="gacc-bench-2026"></span><span id="gemini-4-carbon-2026"></span><span id="gemma3-2025"></span><span id="generative-agents-2023"></span><span id="gpart-2026"></span><span id="gpt-6-2-2026"></span><span id="groundset-2026"></span><span id="grpo-2024"></span><span id="gu-2023-mamba"></span><span id="hibana-2026"></span><span id="hle-2025"></span><span id="ho-2020-ddpm"></span><span id="hoffmann-2022-chinchilla"></span><span id="hu-2021-lora"></span><span id="hybrid-agents-2026"></span><span id="inference-control-plane-2026"></span><span id="interpreting-parameters-2026"></span><span id="jamba-2024"></span><span id="kaplan-2020-scaling-laws"></span><span id="kimi-k2-2025"></span><span id="kimi-k3-1-pro-2026"></span><span id="kirillov-2023-sam"></span><span id="kwon-2023-vllm-pagedattention"></span><span id="leviathan-2023-speculative-decoding"></span><span id="li-2021-prefix-tuning"></span><span id="li-2026-noca"></span><span id="ling-ring-26-2026"></span><span id="liveact-2026"></span><span id="llama3-2024"></span><span id="llava-2023"></span><span id="locate-steer-improve-2026"></span><span id="lora-forgets-2024"></span><span id="mamba2-2024"></span><span id="mi-agent-failures-2026"></span><span id="minimax01-2025"></span><span id="miniskydive-2026"></span><span id="minixhofer-2026-byteification"></span><span id="mobilewan-2026"></span><span id="mosaic-2026"></span><span id="muon-2025"></span><span id="nariq-2026"></span><span id="nsa-2025"></span><span id="obm-2026"></span><span id="omni-diffusion-2026"></span><span id="orpo-2024"></span><span id="osworld-2024"></span><span id="ouyang-2022-instructgpt"></span><span id="peso-lora-2026"></span><span id="zhang-2023-adalora"></span><span id="liu-2024-dora"></span><span id="liu-2022-ia3"></span><span id="qwen-vla-2026"></span><span id="qwen25-vl-2025"></span><span id="qwen3-2025"></span><span id="qwen4-max-2026"></span><span id="radford-2021-clip"></span><span id="radford-2022-whisper"></span><span id="rafailov-2023-dpo"></span><span id="relay-bench-2026"></span><span id="rombach-2022-ldm"></span><span id="router-mem-2026"></span><span id="rtp-llm-2026"></span><span id="rynnvla-latent-2026"></span><span id="s1-2025"></span><span id="scalevla-2026"></span><span id="search-r1-2025"></span><span id="self-rewarding-2024"></span><span id="sensenova-u1-2026"></span><span id="shokry-2026-fidelity-susceptibility"></span><span id="sk-bench-2026"></span><span id="strategist-2026"></span><span id="su-2021-roformer"></span><span id="swe-agent-2024"></span><span id="tencent-hy4-2026"></span><span id="timeout-cascades-2026"></span><span id="titans-2025"></span><span id="toolformer-2023"></span><span id="touvron-2023-llama2"></span><span id="transfusion-2024"></span><span id="unim-2026"></span><span id="vaswani-2017-attention"></span><span id="voyager-2023"></span><span id="wang-2022-self-consistency"></span><span id="wei-2022-chain-of-thought"></span><span id="yao-2022-react"></span><span id="yao-2023-tree-of-thoughts"></span><span id="yarn-2023"></span><span id="agent-venus-2026"></span><span id="the-harness-2026"></span><span id="nanolize-2026"></span><span id="agensh-2026"></span><span id="llm-agents-eda-from-scratch"></span><span id="beating-neural-nets-with-code"></span><span id="speechreader"></span><span id="steergen-wo-tdl"></span><span id="attunekv"></span><span id="memory-as-program"></span><span id="villanova2-technical-report"></span><span id="openai-strong-bsd-2026"></span><span id="blink-static-embeddings"></span><span id="mariner-multi-epoch-mixing"></span><span id="llada3-live-full-duplex"></span><span id="reelvolve-code-video-agents"></span></div>
+<div class="fx-grid" id="ms-grid"></div>
+<p hidden="" id="ms-more-wrap"><button aria-controls="ms-grid" class="fx-chip" id="ms-more" type="button">Show more <em class="fx-n" id="ms-more-n"></em></button></p>
+<noscript><p class="t-sm">Without JavaScript the cards and filters are unavailable; all 137 entries are listed below as plain links. <a href="/en/papers/about.html">How to use this site</a></p><ul class="fx-list"><li><a href="/en/papers/abstain-r1-2026.html">Abstain-R1: Calibrated Abstention and Post-Refusal Clarification via Verifiable RL</a></li><li><a href="/en/papers/agentbench-2023.html">AgentBench: Evaluating LLMs as Agents</a></li><li><a href="/en/papers/awq-2023.html">AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration</a></li><li><a href="/en/papers/bai-2022-constitutional-ai.html">Constitutional AI: Harmlessness from AI Feedback</a></li><li><a href="/en/papers/balcan-2026-misalignment-spiral.html">Can Misalignment Spiral out of Control in AI Agent Teams?</a></li><li><a href="/en/papers/baldelli-2026-quasiparticle-nqs.html">Large scale spectroscopy of quantum matter with quasiparticle neural quantum states</a></li><li><a href="/en/papers/balestriero-2026-jepa-prh.html">Proving and Improving the Platonic Representation Hypothesis with JEPAs</a></li><li><a href="/en/papers/bernini-2026.html">Bernini: Latent Semantic Planning for Video Diffusion</a></li><li><a href="/en/papers/bitnet158-2024.html">The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits</a></li><li><a href="/en/papers/blip2-2023.html">BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models</a></li><li><a href="/en/papers/brown-2020-gpt3.html">Language Models are Few-Shot Learners</a></li><li><a href="/en/papers/chain-dora-2026.html">ChainDoRA: Tensor-Train Factorized Weight-Decomposed Low-Rank Adaptation for Parameter-Efficient LLM Fine-Tuning</a></li><li><a href="/en/papers/claude-5-2-2026.html">Introducing Claude Fable 5.2 and Claude Mythos 5.2</a></li><li><a href="/en/papers/contextweaver-2026.html">ContextWeaver: Selective and Dependency-Structured Memory Construction for LLM Agents</a></li><li><a href="/en/papers/craig-2026-hamiltonian-chiral-lattice.html">Hamiltonian Formulation of Chiral Lattice Gauge Theories</a></li><li><a href="/en/papers/dao-2022-flashattention.html">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a></li><li><a href="/en/papers/dapo-2025.html">DAPO: An Open-Source LLM Reinforcement Learning System at Scale</a></li><li><a href="/en/papers/dataevolve-2026.html">Data Darwinism Part II: DataEvolve — AI can Autonomously Evolve Pretraining Data Curation</a></li><li><a href="/en/papers/dataorchestra-2026.html">DataOrchestra: Learning to Orchestrate Per-Example Curation of Pretraining Data</a></li><li><a href="/en/papers/deepseek-r1-2025.html">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></li><li><a href="/en/papers/deepseek-v2-2024.html">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a></li><li><a href="/en/papers/deepseek-v3-2024.html">DeepSeek-V3 Technical Report</a></li><li><a href="/en/papers/deluca-2026-frontier-desitter.html">A Frontier de Sitter model in M theory</a></li><li><a href="/en/papers/dettmers-2023-qlora.html">QLoRA: Efficient Finetuning of Quantized LLMs</a></li><li><a href="/en/papers/devlin-2019-bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a></li><li><a href="/en/papers/diff-vf-2026.html">Diff-VF: Training-free High-quality Long Video Generation via Diffusion Model</a></li><li><a href="/en/papers/dit-2022.html">Scalable Diffusion Models with Transformers</a></li><li><a href="/en/papers/dosovitskiy-2021-vit.html">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a></li><li><a href="/en/papers/droidprefill-2026.html">Building Fully On-Device GUI Agents with Mobile NPUs</a></li><li><a href="/en/papers/emnlp-2026-recognition-refusal.html">Recognition–Refusal Misalignment in LLMs</a></li><li><a href="/en/papers/fedus-2022-switch.html">Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity</a></li><li><a href="/en/papers/flamingo-2022.html">Flamingo: a Visual Language Model for Few-Shot Learning</a></li><li><a href="/en/papers/flashattention3-2024.html">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision</a></li><li><a href="/en/papers/frantar-2022-gptq.html">GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers</a></li><li><a href="/en/papers/gacc-bench-2026.html">GACC-Bench: Benchmarking Goal-Adaptive Context Compression Ability across Large Language Models</a></li><li><a href="/en/papers/gemini-4-carbon-2026.html">Gemini 4 Carbon Model Card</a></li><li><a href="/en/papers/gemma3-2025.html">Gemma 3 Technical Report</a></li><li><a href="/en/papers/generative-agents-2023.html">Generative Agents: Interactive Simulacra of Human Behavior</a></li><li><a href="/en/papers/gpart-2026.html">GPart: End-to-End Isometric Fine-Tuning via Global Parameter Partitioning</a></li><li><a href="/en/papers/gpt-6-2-2026.html">GPT-6.2 Astra and GPT-6.2 Sol</a></li><li><a href="/en/papers/groundset-2026.html">GroundSet: A Cadastral-Grounded Dataset for Spatial Understanding with Vector Data</a></li><li><a href="/en/papers/grpo-2024.html">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a></li><li><a href="/en/papers/gu-2023-mamba.html">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a></li><li><a href="/en/papers/hibana-2026.html">Hibana: Fast Agentic Inference on Unified-Memory Devices</a></li><li><a href="/en/papers/hle-2025.html">Humanity's Last Exam</a></li><li><a href="/en/papers/ho-2020-ddpm.html">Denoising Diffusion Probabilistic Models</a></li><li><a href="/en/papers/hoffmann-2022-chinchilla.html">Training Compute-Optimal Large Language Models</a></li><li><a href="/en/papers/hu-2021-lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a></li><li><a href="/en/papers/hybrid-agents-2026.html">Hybrid Reasoning Agents</a></li><li><a href="/en/papers/inference-control-plane-2026.html">From Inference Engine to Inference Control Plane: Connecting vLLM, llm-d, and the Evolution of Efficient Distributed LLM Serving</a></li><li><a href="/en/papers/interpreting-parameters-2026.html">Interpreting Language Model Parameters</a></li><li><a href="/en/papers/jamba-2024.html">Jamba: A Hybrid Transformer-Mamba Language Model</a></li><li><a href="/en/papers/kaplan-2020-scaling-laws.html">Scaling Laws for Neural Language Models</a></li><li><a href="/en/papers/kimi-k2-2025.html">Kimi K2: Open Agentic Intelligence</a></li><li><a href="/en/papers/kimi-k3-1-pro-2026.html">Kimi K3.1 Pro: A Step Further at the Intelligence Frontier</a></li><li><a href="/en/papers/kirillov-2023-sam.html">Segment Anything</a></li><li><a href="/en/papers/kwon-2023-vllm-pagedattention.html">Efficient Memory Management for Large Language Model Serving with PagedAttention</a></li><li><a href="/en/papers/leviathan-2023-speculative-decoding.html">Fast Inference from Transformers via Speculative Decoding</a></li><li><a href="/en/papers/li-2021-prefix-tuning.html">Prefix-Tuning: Optimizing Continuous Prompts for Generation</a></li><li><a href="/en/papers/li-2026-noca.html">NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use</a></li><li><a href="/en/papers/ling-ring-26-2026.html">Ling and Ring 2.6 Technical Report: Efficient and Instant Agentic Intelligence at Trillion-Parameter Scale</a></li><li><a href="/en/papers/liveact-2026.html">LiveAct: A Lightweight Full-Duplex Agent Framework with a One-Second Clock for Speech, Actions and Tool Calls</a></li><li><a href="/en/papers/llama3-2024.html">The Llama 3 Herd of Models</a></li><li><a href="/en/papers/llava-2023.html">Visual Instruction Tuning</a></li><li><a href="/en/papers/locate-steer-improve-2026.html">Locate, Steer, and Improve: A Practical Survey of Actionable Mechanistic Interpretability in Large Language Models</a></li><li><a href="/en/papers/lora-forgets-2024.html">LoRA Learns Less and Forgets Less</a></li><li><a href="/en/papers/mamba2-2024.html">Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality</a></li><li><a href="/en/papers/mi-agent-failures-2026.html">Can Mechanistic Interpretability Help Explain LLM Agent Failures? A Case Study on Web Element Hallucination</a></li><li><a href="/en/papers/minimax01-2025.html">MiniMax-01: Scaling Foundation Models with Lightning Attention</a></li><li><a href="/en/papers/miniskydive-2026.html">MiniSkydive: Training-Free Full-Duplex Computer-Use Agents for Real-Time Interaction</a></li><li><a href="/en/papers/minixhofer-2026-byteification.html">Retrofitting language models to operate over bytes (Byteification)</a></li><li><a href="/en/papers/mobilewan-2026.html">MobileWan: Closing the Quality Gap for Mobile Video Diffusion</a></li><li><a href="/en/papers/mosaic-2026.html">Accurate and Efficient Long-Term Memory for LLM Agents</a></li><li><a href="/en/papers/muon-2025.html">Muon is Scalable for LLM Training</a></li><li><a href="/en/papers/nariq-2026.html">NariQ: Sub-3-Bit Quantization for Long-Horizon Agentic Tasks</a></li><li><a href="/en/papers/nsa-2025.html">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention</a></li><li><a href="/en/papers/obm-2026.html">Broadcast, Don't Replicate: Eliminating Weight HBM in Datacenter LLM Serving</a></li><li><a href="/en/papers/omni-diffusion-2026.html">Omni-Diffusion: Unified Multimodal Understanding and Generation with Masked Discrete Diffusion</a></li><li><a href="/en/papers/orpo-2024.html">ORPO: Monolithic Preference Optimization without Reference Model</a></li><li><a href="/en/papers/osworld-2024.html">OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments</a></li><li><a href="/en/papers/ouyang-2022-instructgpt.html">Training language models to follow instructions with human feedback</a></li><li><a href="/en/papers/peso-lora-2026.html">Parameter-Efficient Subspace Optimization for LLM Fine-Tuning</a></li><li><a href="/en/papers/zhang-2023-adalora.html">AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning</a></li><li><a href="/en/papers/liu-2024-dora.html">DoRA: Weight-Decomposed Low-Rank Adaptation</a></li><li><a href="/en/papers/liu-2022-ia3.html">Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning</a></li><li><a href="/en/papers/qwen-vla-2026.html">Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments</a></li><li><a href="/en/papers/qwen25-vl-2025.html">Qwen2.5-VL Technical Report</a></li><li><a href="/en/papers/qwen3-2025.html">Qwen3 Technical Report</a></li><li><a href="/en/papers/qwen4-max-2026.html">Qwen4-Max: Alibaba’s New Flagship Model</a></li><li><a href="/en/papers/radford-2021-clip.html">Learning Transferable Visual Models From Natural Language Supervision</a></li><li><a href="/en/papers/radford-2022-whisper.html">Robust Speech Recognition via Large-Scale Weak Supervision</a></li><li><a href="/en/papers/rafailov-2023-dpo.html">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a></li><li><a href="/en/papers/relay-bench-2026.html">Relay-Bench: Evaluating LLMs on Multi-Domain Reasoning Chains</a></li><li><a href="/en/papers/rombach-2022-ldm.html">High-Resolution Image Synthesis with Latent Diffusion Models</a></li><li><a href="/en/papers/router-mem-2026.html">Stop When Memory Suffices: Evidence-Conditioned Progressive Execution for LLM Agents</a></li><li><a href="/en/papers/rtp-llm-2026.html">RTP-LLM: Building an Evolvable and Reliable LLM Inference Engine at Alibaba Scale</a></li><li><a href="/en/papers/rynnvla-latent-2026.html">RynnVLA-Latent: Scaling Robotic Manipulation Foundation Models with 3D-Grounded Latent Actions</a></li><li><a href="/en/papers/s1-2025.html">s1: Simple test-time scaling</a></li><li><a href="/en/papers/scalevla-2026.html">ScaleVLA: Scaling Vision-Language-Action Models to 552 Billion Parameters</a></li><li><a href="/en/papers/search-r1-2025.html">Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning</a></li><li><a href="/en/papers/self-rewarding-2024.html">Self-Rewarding Language Models</a></li><li><a href="/en/papers/sensenova-u1-2026.html">SenseNova-U1: Unifying Multimodal Understanding and Generation with NEO-unify Architecture</a></li><li><a href="/en/papers/shokry-2026-fidelity-susceptibility.html">Fidelity susceptibility across the long-range Ising phase diagram from Foundation Neural Quantum States</a></li><li><a href="/en/papers/sk-bench-2026.html">sk-bench: A Native-First Benchmark for Evaluating Large Language Models in Slovak</a></li><li><a href="/en/papers/strategist-2026.html">Strategist: Evolving Reasoning with Agents</a></li><li><a href="/en/papers/su-2021-roformer.html">RoFormer: Enhanced Transformer with Rotary Position Embedding</a></li><li><a href="/en/papers/swe-agent-2024.html">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</a></li><li><a href="/en/papers/tencent-hy4-2026.html">Tencent Hy4: Production Release and Open Weights</a></li><li><a href="/en/papers/timeout-cascades-2026.html">Reducing Inference Cost of Coding Agents with Timeout Cascades</a></li><li><a href="/en/papers/titans-2025.html">Titans: Learning to Memorize at Test Time</a></li><li><a href="/en/papers/toolformer-2023.html">Toolformer: Language Models Can Teach Themselves to Use Tools</a></li><li><a href="/en/papers/touvron-2023-llama2.html">Llama 2: Open Foundation and Fine-Tuned Chat Models</a></li><li><a href="/en/papers/transfusion-2024.html">Transfusion: Predict the Next Token and Diffuse Images with One Multi-Modal Model</a></li><li><a href="/en/papers/unim-2026.html">UniM: A Unified Any-to-Any Interleaved Multimodal Benchmark</a></li><li><a href="/en/papers/vaswani-2017-attention.html">Attention Is All You Need</a></li><li><a href="/en/papers/voyager-2023.html">Voyager: An Open-Ended Embodied Agent with Large Language Models</a></li><li><a href="/en/papers/wang-2022-self-consistency.html">Self-Consistency Improves Chain of Thought Reasoning in Language Models</a></li><li><a href="/en/papers/wei-2022-chain-of-thought.html">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a></li><li><a href="/en/papers/yao-2022-react.html">ReAct: Synergizing Reasoning and Acting in Language Models</a></li><li><a href="/en/papers/yao-2023-tree-of-thoughts.html">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</a></li><li><a href="/en/papers/yarn-2023.html">YaRN: Efficient Context Window Extension of Large Language Models</a></li><li><a href="/en/papers/agent-venus-2026.html">Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence</a></li><li><a href="/en/papers/the-harness-2026.html">The Harness: One Agent Harness for Anything that Acts</a></li><li><a href="/en/papers/nanolize-2026.html">Nanolize Code with Agents</a></li><li><a href="/en/papers/agensh-2026.html">Agensh: Scaling Organizational Intelligence to 1,024 Agents</a></li><li><a href="/en/papers/llm-agents-eda-from-scratch.html">LLM Agents Can Beat Commercial EDA Tool from Scratch</a></li><li><a href="/en/papers/beating-neural-nets-with-code.html">Beating Neural Nets with Code</a></li><li><a href="/en/papers/speechreader.html">SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It</a></li><li><a href="/en/papers/steergen-wo-tdl.html">Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies</a></li><li><a href="/en/papers/attunekv.html">AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference</a></li><li><a href="/en/papers/memory-as-program.html">Memory as Program: Should Agents Run Their Experience Instead of Rereading It?</a></li><li><a href="/en/papers/villanova2-technical-report.html">Villanova2: Building Competitive Open LLMs for Five European Languages</a></li><li><a href="/en/papers/openai-strong-bsd-2026.html">The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q (and seven companion manuscripts)</a></li><li><a href="/en/papers/blink-static-embeddings.html">Blink’s Awakening: A Recipe for Fast Static Embedding Models</a></li><li><a href="/en/papers/mariner-multi-epoch-mixing.html">MARINER: Multi-Epoch Data Mixing for Practical LLM Training</a></li><li><a href="/en/papers/llada3-live-full-duplex.html">LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex</a></li><li><a href="/en/papers/reelvolve-code-video-agents.html">Reelvolve: Recursively Self-Evolving Code-Video Agents</a></li></ul></noscript>
+<p><a href="/en/papers/about.html">How to use this site</a></p>
+</div>
+<script src="/papers/catalogue-data.js?v=7d91b4535f34"></script>
+<script>(function(){
+var D=window.__MS_DATA;if(!D)return;
+var bar=document.getElementById('ms-filter'),grid=document.getElementById('ms-grid'),more=document.getElementById('ms-more');
+if(!grid)return;
+var entries=D.entries||[],page=D.pageSize||6,shown=page,cat='all',wrap=more?more.parentNode:null;
+var count=document.getElementById('ms-filter-count');
+var stubBox=document.getElementById('ms-anchors'),stubs={};if(stubBox){var ss=stubBox.getElementsByTagName('span');for(var si=0;si<ss.length;si++)stubs[ss[si].id]=ss[si];}
+function el(tag,cls){var n=document.createElement(tag);if(cls)n.className=cls;return n;}
+function txt(node,value){var s=String(value==null?'':value).split(/\r?\n/);for(var i=0;i<s.length;i++){if(i)node.appendChild(document.createElement('br'));node.appendChild(document.createTextNode(s[i]));}}
+function bi(parent,zh,en){var z=el('span');z.setAttribute('data-zh','');txt(z,zh);parent.appendChild(z);var e=el('span');e.setAttribute('data-en','');txt(e,en);parent.appendChild(e);}
+function link(parent,cls,href,zh,en,arrow){var a=el('a',cls);a.setAttribute('href',href);if(href.slice(0,4)==='http')a.setAttribute('rel','noopener');bi(a,zh,en);if(arrow)a.appendChild(document.createTextNode(' \u2192'));parent.appendChild(a);}
+function card(it){var a=el('article','fx-card');a.setAttribute('id',it.id);a.setAttribute('data-cat',it.cat);
+ var top=el('div','fx-top'),badge=el('span','fx-badge');bi(badge,it.lzh,it.len);top.appendChild(badge);a.appendChild(top);
+ var h=el('h3'),ha=el('a');ha.setAttribute('href',it.id+'.html');ha.setAttribute('rel','noopener');txt(ha,it.tzh);h.appendChild(ha);if(it.ten&&it.ten!==it.tzh){var sub=el('span','fx-sub');sub.appendChild(document.createTextNode(' / '+it.ten));h.appendChild(sub);}a.appendChild(h);
+ var p=el('p');bi(p,it.nzh,it.nen);a.appendChild(p);
+ if(it.specs&&it.specs.length){var dl=el('dl','fx-specs');for(var i=0;i<it.specs.length;i++){var row=el('div'),dt=el('dt'),dd=el('dd');txt(dt,it.specs[i][0]);txt(dd,it.specs[i][1]);row.appendChild(dt);row.appendChild(dd);dl.appendChild(row);}a.appendChild(dl);}
+ if(it.uses&&it.uses.length){var up=el('p','fx-uses');for(var j=0;j<it.uses.length;j++){var ub=el('span','fx-badge');bi(ub,it.uses[j][0],it.uses[j][1]);up.appendChild(ub);if(j<it.uses.length-1)up.appendChild(document.createTextNode(' '));}a.appendChild(up);}
+ var meta=el('div','fx-meta'),m1=el('span'),k1=el('span','fx-key');bi(k1,'许可','Licence');m1.appendChild(k1);m1.appendChild(document.createTextNode(' '+it.lic));meta.appendChild(m1);meta.appendChild(el('span','fx-sep'));
+ var m2=el('span'),k2=el('span','fx-key');bi(k2,'类目','Category');m2.appendChild(k2);m2.appendChild(document.createTextNode(' '));bi(m2,it.lzh,it.len);meta.appendChild(m2);
+ if(it.stzh){meta.appendChild(el('span','fx-sep'));var m3=el('span'),k3=el('span','fx-key');bi(k3,'状态','Status');m3.appendChild(k3);m3.appendChild(document.createTextNode(' '));bi(m3,it.stzh,it.sten);meta.appendChild(m3);}
+ a.appendChild(meta);
+ var links=el('div','fx-card-links');link(links,'fx-source',it.id+'.html','看详情','Open entry',true);link(links,'fx-source',it.url,'去官网','Official page',true);if(it.code)link(links,'fx-source',it.code,'代码','Code',true);a.appendChild(links);
+ return a;
+}
+function filtered(){var out=[];for(var i=0;i<entries.length;i++){if(cat==='all'||entries[i].cat===cat)out.push(entries[i]);}return out;}
+function render(){var list=filtered();while(grid.firstChild)grid.removeChild(grid.firstChild);var frag=document.createDocumentFragment();var end=Math.min(shown,list.length);for(var i=0;i<end;i++){var node=card(list[i]);var st=stubs[node.id];if(st&&st.parentNode){st.parentNode.removeChild(st);stubs[node.id]=null;}frag.appendChild(node);}grid.appendChild(frag);if(count)count.textContent=String(list.length);if(wrap){var left=list.length-end;if(left>0){wrap.hidden=false;var num=document.getElementById('ms-more-n');if(num)num.textContent=String(left);}else{wrap.hidden=true;}}}
+var chips=bar?bar.querySelectorAll('[data-filter-cat]'):[];
+function setCat(v){cat=v;shown=page;for(var i=0;i<chips.length;i++){chips[i].setAttribute('aria-pressed',chips[i].getAttribute('data-filter-cat')===cat?'true':'false');}render();}
+for(var k=0;k<chips.length;k++){chips[k].addEventListener('click',function(){setCat(this.getAttribute('data-filter-cat'));});}
+if(more)more.addEventListener('click',function(){shown+=page;render();});
+var hash=location.hash?location.hash.slice(1):'';if(hash){try{hash=decodeURIComponent(hash);}catch(_){}for(var h=0;h<entries.length;h++){if(entries[h].id===hash&&h>=shown){shown=h+1;break;}}}
+render();
+if(hash){var target=document.getElementById(hash);if(target&&target.scrollIntoView)try{target.scrollIntoView();}catch(_){}}
+})();</script>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+</nav>
+</body>
+</html>

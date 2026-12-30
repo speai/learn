@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Segment Anything | Learn AI</title>
+<meta content="Problem: segmentation is usually split into semantic, instance and panoptic tasks with separate models; can a single “give a prompt, get a mask” task…" name="description"/>
+<link href="https://learn.specul.com/en/papers/kirillov-2023-sam.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Learn AI" property="og:site_name"/>
+<meta content="https://learn.specul.com/en/papers/kirillov-2023-sam.html" property="og:url"/>
+<meta content="Segment Anything | Learn AI" property="og:title"/>
+<meta content="Problem: segmentation is usually split into semantic, instance and panoptic tasks with separate models; can a single “give a prompt, get a mask” task…" property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/papers/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/papers/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/papers/brand.js?v=ce1d4fefe239"></script>
+<link href="/papers/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="/papers/site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="/papers/papers.css?v=c97085b00432" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Segment Anything | Learn AI","description":"Problem: segmentation is usually split into semantic, instance and panoptic tasks with separate models; can a single “give a prompt, get a mask” task…","url":"https://learn.specul.com/en/papers/kirillov-2023-sam.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="Segment Anything | Learn AI" name="twitter:title"/><meta content="Problem: segmentation is usually split into semantic, instance and panoptic tasks with separate models; can a single “give a prompt, get a mask” task…" name="twitter:description"/><link href="https://learn.specul.com/papers/kirillov-2023-sam.html" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/papers/kirillov-2023-sam.html" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/papers/kirillov-2023-sam.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/" aria-current="page">Learn</a>
+        <a href="https://tools.specul.com/en/">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/papers/kirillov-2023-sam.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/" aria-current="page"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container ms-page fx-entry">
+<p class="fx-crumb"><a href="index.html">← Back to AI papers</a></p>
+<div class="fx-top"><span class="fx-badge">Architecture</span></div>
+<h1>Segment Anything</h1>
+<p class="fx-entry-lead">Problem: segmentation is usually split into semantic, instance and panoptic tasks with separate models; can a single “give a prompt, get a mask” task plus prompt engineering cover many segmentation settings?<br/>Where the evidence sits: task, model and data in Sections 3-5; data engine and SA-1B in Section 4; zero-shot evaluation in Sections 6-7 (23 segmentation datasets, edge detection, object proposals, instance segmentation, text-to-mask); limitations in Section 8, immediately before the conclusion.<br/>Stated limits: Section 8 lists six — SAM misses fine structures, occasionally hallucinates small disconnected components, and produces less crisp boundaries than methods that zoom in; dedicated interactive segmentation methods outperform it when many points are given; the heavy image encoder means overall performance is not real-time even though prompt decoding is; text-to-mask is exploratory and not robust; simple prompts for semantic and panoptic segmentation remain unclear; and domain-specific tools will beat SAM in their domains.<br/>What it does not claim: it does not claim SAM beats specialised models on every segmentation task — Section 8 says dedicated interactive methods and domain tools do better; it does not claim text-to-mask is usable, calling it exploratory and not entirely robust; and it does not claim “segment anything” literally, framing the task as promptable segmentation and leaving semantic/panoptic prompting unresolved.</p>
+<section class="fx-entry-sec"><h2>Key specs</h2><dl class="fx-specs"><div><dt>Evidence location</dt><dd>§3–5 Tasks/Models/Data; §6–7 Zero-shot evaluation; §8 Limitations; Conclusion</dd></div><div><dt>Scale</dt><dd>SA-1B: 1B+ masks, 11 million licensed and privacy-compliant images</dd></div><div><dt>Key numbers</dt><dd>Zero-shot evaluation on 23 segmented datasets; a single foreground point can produce high-quality masks.</dd></div><div><dt>Stated limitations</dt><dd>Leaky fine structures, hallucination widgets, fuzzy boundaries, overall non-real-time, text-to-mask instability (§8).</dd></div><div><dt>Reproduction status</dt><dd>Not reproduced</dd></div></dl></section>
+<section class="fx-entry-sec"><h2>What the source says</h2><figure class="fx-evidence">
+<blockquote>over 1 billion masks on 11M licensed and privacy respecting images</blockquote>
+<figcaption><span class="fx-ev-n">1</span> <a href="https://ar5iv.labs.arxiv.org/html/2304.02643" rel="noopener">https://ar5iv.labs.arxiv.org/html/2304.02643</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>It can miss fine structures, hallucinates small disconnected components at times, and does not produce boundaries as crisply as more computationally intensive methods</blockquote>
+<figcaption><span class="fx-ev-n">2</span> <a href="https://ar5iv.labs.arxiv.org/html/2304.02643" rel="noopener">https://ar5iv.labs.arxiv.org/html/2304.02643</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>SAM’s overall performance is not real-time when using a heavy image encoder.</blockquote>
+<figcaption><span class="fx-ev-n">3</span> <a href="https://ar5iv.labs.arxiv.org/html/2304.02643" rel="noopener">https://ar5iv.labs.arxiv.org/html/2304.02643</a></figcaption>
+</figure></section>
+<section class="fx-entry-sec"><h2>Source and licence</h2>
+<dl class="fx-specs">
+<div><dt>Source checked</dt><dd>2026-11-17</dd></div>
+<div><dt>Licence / kind</dt><dd>arxiv-preprint</dd></div>
+<div><dt>Licence evidence</dt><dd><a href="https://arxiv.org/abs/2304.02643" rel="noopener">https://arxiv.org/abs/2304.02643</a></dd></div>
+<div><dt>Category</dt><dd>Architecture</dd></div>
+</dl>
+</section>
+<section class="fx-entry-sec"><h2>How to read the numbers</h2><p>Before citing a score, separate what it measures, how it is scored, what it compares against and whether contamination is controlled. If unsure, go back to the experiment setup in the paper. <a href="https://models.specul.com/en/evals/">See benchmark cards</a> · <a href="https://models.specul.com/en/data/">See dataset cards</a></p></section>
+<section class="fx-entry-sec"><h2>More in this category</h2><ul class="fx-list"><li><a href="/en/papers/balestriero-2026-jepa-prh.html">Proving and Improving the Platonic Representation Hypothesis with JEPAs</a></li><li><a href="/en/papers/deepseek-v2-2024.html">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a></li><li><a href="/en/papers/devlin-2019-bert.html">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a></li></ul></section>
+<section class="fx-entry-sec"><h2>Next step</h2><ul class="fx-list"><li><a href="https://specul.com/en/topic-research.html">Research / reports: from finding papers to citations</a></li><li><a href="https://models.specul.com/en/evals/">See benchmark cards: how to reproduce a score</a></li></ul></section>
+<p><a class="fx-source" href="https://arxiv.org/abs/2304.02643" rel="noopener">Open the official page →</a></p>
+<p class="fx-crumb"><a href="index.html">← Back to AI papers</a></p>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+</nav>
+</body>
+</html>
