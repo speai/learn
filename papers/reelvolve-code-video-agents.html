@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Reelvolve: Recursively Self-Evolving Code-Video Age… · AI 论文</title>
+<meta content="问题：代码-视频 Agent 用 3D 程序搭景并渲染代理视频来引导视频模型，但代码与视频模型之间常出现「跟得不够」或「跟得太死」：视频偏离代码规定的交互时序，或只照搬代理视频的粗糙外观；很难手工制定通用策略决定代码该控制什么、控制到何种粒度。 方法：Reelvolve 把代码的职责从「为单个场景表" name="description"/>
+<link href="https://learn.specul.com/papers/reelvolve-code-video-agents.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Reelvolve: Recursively Self-Evolving Code-Video Agents · AI 论文" property="og:site_name"/>
+<meta content="https://learn.specul.com/papers/reelvolve-code-video-agents.html" property="og:url"/>
+<meta content="Reelvolve: Recursively Self-Evolving Code-Video Age… · AI 论文" property="og:title"/>
+<meta content="问题：代码-视频 Agent 用 3D 程序搭景并渲染代理视频来引导视频模型，但代码与视频模型之间常出现「跟得不够」或「跟得太死」：视频偏离代码规定的交互时序，或只照搬代理视频的粗糙外观；很难手工制定通用策略决定代码该控制什么、控制到何种粒度。 方法：Reelvolve 把代码的职责从「为单个场景表" property="og:description"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="brand.js?v=ce1d4fefe239"></script>
+<link href="brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="papers.css?v=c97085b00432" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Reelvolve: Recursively Self-Evolving Code-Video Agents · AI 论文","description":"问题：代码-视频 Agent 用 3D 程序搭景并渲染代理视频来引导视频模型，但代码与视频模型之间常出现「跟得不够」或「跟得太死」：视频偏离代码规定的交互时序，或只照搬代理视频的粗糙外观；很难手工制定通用策略决定代码该控制什么、控制到何种粒度。 方法：Reelvolve 把代码的职责从「为单个场景表","url":"https://learn.specul.com/papers/reelvolve-code-video-agents.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="https://learn.specul.com/papers/reelvolve-code-video-agents.html" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/papers/reelvolve-code-video-agents.html" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/papers/reelvolve-code-video-agents.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/" aria-current="page"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/papers/reelvolve-code-video-agents.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/" aria-current="page"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container ms-page fx-entry">
+<p class="fx-crumb"><a href="index.html"><span data-zh="">← 返回AI 论文</span><span data-en="">← Back to AI papers</span></a></p>
+<div class="fx-top"><span class="fx-badge"><span data-zh="">Agent 与工具</span><span data-en="">Agents &amp; tools</span></span></div>
+<h1><span data-zh="">Reelvolve: Recursively Self-Evolving Code-Video Agents</span><span data-en="">Reelvolve: Recursively Self-Evolving Code-Video Agents</span></h1>
+<p class="fx-entry-lead"><span data-zh="">问题：代码-视频 Agent 用 3D 程序搭景并渲染代理视频来引导视频模型，但代码与视频模型之间常出现「跟得不够」或「跟得太死」：视频偏离代码规定的交互时序，或只照搬代理视频的粗糙外观；很难手工制定通用策略决定代码该控制什么、控制到何种粒度。<br/>方法：Reelvolve 把代码的职责从「为单个场景表达创作意图」扩展为「支持对视频生成做受控实验并编码可跨任务复用的生产策略」；Agent 在层级化程序演化空间内，根据自身实验证据选择修订粒度（改行为指令、造可复用工具或重构工作流），并用程序与知识的双重继承保留已验证能力与探索洞见；同时提出 CVRSI-Bench 评测代码-视频 Agent 的递归自我改进。<br/>结果（作者自报）：演化同时改善时空控制与视频质量；综合分相对初始 Agent 在 MiniMax H3 上高 7.1%、在 Seedance 2.5 上高 6.0%（arXiv v1，2026-12-28 提交）。<br/>局限：作者自报，无独立复现；结果只覆盖两个视频基座与 CVRSI-Bench；代码/项目页是否开源以项目页为准，本卡未核验训练与推理成本；预印本未证明对真实制作流程的泛化。<br/>它没主张的：不是通用视频生成质量 SOTA；不是任意视频模型都提升 6–7%；不是生产级可靠性保证。</span><span data-en="">Problem: code-video agents stage scenes with 3D programs and render proxy videos to guide video foundation models, but the collaboration suffers from under-following and over-following: the generated video drifts from the interaction timing specified in code or faithfully copies the proxy’s crude appearance; handcrafting a general strategy for what code should control, at what granularity, is hard.<br/>Method: Reelvolve extends code from expressing creative intent for individual scenes to supporting controlled experiments on video generation and encoding production strategies shared across tasks; inside a hierarchical program-evolution space the agent uses evidence from its own experiments to choose revision granularity (refine instructions, build reusable tools or restructure workflows), with dual inheritance of programs and knowledge. The authors also introduce CVRSI-Bench to evaluate recursive self-improvement in code-video agents.<br/>Results (author-reported): evolution improves both spatio-temporal control and video quality; overall score exceeds the initial agent by 7.1% with MiniMax H3 and 6.0% with Seedance 2.5 (arXiv v1, submitted 28 December 2026).<br/>Limits: author-reported with no independent reproduction; results cover only two video backbones and CVRSI-Bench; code availability depends on the project page and was not verified here, nor were training/inference costs; the preprint does not establish generalisation to real production pipelines.<br/>It does not claim: state-of-the-art general video generation, a 6–7% gain on every video model, or production-grade reliability.</span></p>
+<section class="fx-entry-sec"><h2><span data-zh="">官方原文怎么说</span><span data-en="">What the source says</span></h2><figure class="fx-evidence">
+<blockquote>Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models.</blockquote>
+<figcaption><span class="fx-ev-n">1</span> <a href="https://arxiv.org/abs/2612.45391" rel="noopener">https://arxiv.org/abs/2612.45391</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>Its overall score exceeds that of the initial agent by 7.1% with MiniMax H3 and 6.0% with Seedance 2.5.</blockquote>
+<figcaption><span class="fx-ev-n">2</span> <a href="https://arxiv.org/abs/2612.45391" rel="noopener">https://arxiv.org/abs/2612.45391</a></figcaption>
+</figure></section>
+<section class="fx-entry-sec"><h2><span data-zh="">资料与许可</span><span data-en="">Source and licence</span></h2>
+<dl class="fx-specs">
+<div><dt><span data-zh="">资料时间</span><span data-en="">Source checked</span></dt><dd>2026-12-30</dd></div>
+<div><dt><span data-zh="">许可 / 类型</span><span data-en="">Licence / kind</span></dt><dd>arxiv-preprint</dd></div>
+<div><dt><span data-zh="">许可说明</span><span data-en="">Licence evidence</span></dt><dd><a href="https://arxiv.org/abs/2612.45391" rel="noopener">https://arxiv.org/abs/2612.45391</a></dd></div>
+<div><dt><span data-zh="">类目</span><span data-en="">Category</span></dt><dd><span data-zh="">Agent 与工具</span><span data-en="">Agents &amp; tools</span></dd></div>
+</dl>
+</section>
+<section class="fx-entry-sec"><h2><span data-zh="">论文里的数字怎么读</span><span data-en="">How to read the numbers</span></h2><p><span data-zh="">先分清测什么、怎么算、和谁比、有没有数据污染。拿不准就回原文看实验设置。</span><span data-en="">Before citing a score, separate what it measures, how it is scored, what it compares against and whether contamination is controlled. If unsure, go back to the experiment setup in the paper.</span> <a href="https://models.specul.com/evals/"><span data-zh="">看评测基准</span><span data-en="">See benchmark cards</span></a> · <a href="https://models.specul.com/data/"><span data-zh="">看数据集卡</span><span data-en="">See dataset cards</span></a></p></section>
+<section class="fx-entry-sec"><h2><span data-zh="">同类目还有</span><span data-en="">More in this category</span></h2><ul class="fx-list"><li><a href="agentbench-2023.html"><span data-zh="">AgentBench: Evaluating LLMs as Agents</span><span data-en="">AgentBench: Evaluating LLMs as Agents</span></a></li><li><a href="contextweaver-2026.html"><span data-zh="">ContextWeaver: Selective and Dependency-Structured Memory Construction for LLM Agents</span><span data-en="">ContextWeaver: Selective and Dependency-Structured Memory Construction for LLM Agents</span></a></li><li><a href="droidprefill-2026.html"><span data-zh="">DroidPrefill：用手机 NPU 跑完全本地的 GUI agent</span><span data-en="">Building Fully On-Device GUI Agents with Mobile NPUs</span></a></li></ul></section>
+<section class="fx-entry-sec"><h2><span data-zh="">下一步</span><span data-en="">Next step</span></h2><ul class="fx-list"><li><a href="https://specul.com/topic-research.html"><span data-zh="">做研究 / 写报告：从找论文到整理引用</span><span data-en="">Research / reports: from finding papers to citations</span></a></li><li><a href="https://models.specul.com/evals/"><span data-zh="">看评测基准：论文里的分数怎么复现</span><span data-en="">See benchmark cards: how to reproduce a score</span></a></li></ul></section>
+<p><a class="fx-source" href="https://arxiv.org/abs/2612.45391" rel="noopener"><span data-zh="">去官网看原页</span><span data-en="">Open the official page</span> →</a></p>
+<p class="fx-crumb"><a href="index.html"><span data-zh="">← 返回AI 论文</span><span data-en="">← Back to AI papers</span></a></p>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</nav>
+</body>
+</html>
