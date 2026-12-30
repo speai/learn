@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Constitutional AI: Harmlessness from AI Feedback | Learn AI</title>
+<meta content="Problem: training a harmless assistant normally needs tens of thousands of human harmlessness labels; can a small set of natural language principles be…" name="description"/>
+<link href="https://learn.specul.com/en/papers/bai-2022-constitutional-ai.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Learn AI" property="og:site_name"/>
+<meta content="https://learn.specul.com/en/papers/bai-2022-constitutional-ai.html" property="og:url"/>
+<meta content="Constitutional AI: Harmlessness from AI Feedback | Learn AI" property="og:title"/>
+<meta content="Problem: training a harmless assistant normally needs tens of thousands of human harmlessness labels; can a small set of natural language principles be…" property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/papers/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/papers/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/papers/brand.js?v=ce1d4fefe239"></script>
+<link href="/papers/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="/papers/site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="/papers/papers.css?v=c97085b00432" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Constitutional AI: Harmlessness from AI Feedback | Learn AI","description":"Problem: training a harmless assistant normally needs tens of thousands of human harmlessness labels; can a small set of natural language principles be…","url":"https://learn.specul.com/en/papers/bai-2022-constitutional-ai.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="Constitutional AI: Harmlessness from AI Feedback | Learn AI" name="twitter:title"/><meta content="Problem: training a harmless assistant normally needs tens of thousands of human harmlessness labels; can a small set of natural language principles be…" name="twitter:description"/><link href="https://learn.specul.com/papers/bai-2022-constitutional-ai.html" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/papers/bai-2022-constitutional-ai.html" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/papers/bai-2022-constitutional-ai.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/" aria-current="page">Learn</a>
+        <a href="https://tools.specul.com/en/">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/papers/bai-2022-constitutional-ai.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/" aria-current="page"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container ms-page fx-entry">
+<p class="fx-crumb"><a href="index.html">← Back to AI papers</a></p>
+<div class="fx-top"><span class="fx-badge">Alignment</span></div>
+<h1>Constitutional AI: Harmlessness from AI Feedback</h1>
+<p class="fx-entry-lead">Problem: training a harmless assistant normally needs tens of thousands of human harmlessness labels; can a small set of natural language principles be enough, with the model critiquing and revising its own responses and a preference model trained on AI-generated labels driving the RL stage.<br/>Where the evidence sits: the pipeline has two stages — the supervised stage (self-critique and revision, SL-CAI) in Section 3 and the RLAIF stage in Section 4; the main result is the harmlessness-versus-helpfulness Elo scatter in Figure 2 (all 52B RL runs, with the caption stating that only differences are meaningful), whose caption reads "The RL-CAI models trained with AI feedback learn to be less harmful at a given level of helpfulness."; Elo comparisons and the chain-of-thought tradeoff are in 4.3, evasiveness and the change of labeling instructions in 4.4, and absolute harmfulness scores in 4.5; discussion and future directions are in Section 6 and 6.1, and dual-use risk in 6.2. There is no separate Limitations section; Section 6 onward is the discussion of limits and future directions.<br/>What the authors say about limits: Section 6 states that although human feedback labels for harmlessness were removed, this work still relied on human supervision in the form of helpfulness labels, and achieving helpfulness and instruction-following without human feedback is left to future work; footnote 2 in 1.1 acknowledges the principles were chosen in a fairly ad hoc and iterative way for research purposes and should be redeveloped by a larger set of stakeholders and adapted to the intended usage and deployment location; 4.3 reports that RL-CAI models can be over-trained, producing Goodharting behaviour such as overly harsh responses to harmful prompts or boilerplate language after most red-team prompts; 4.5 cautions that absolute harmfulness scores may not be well calibrated because different workers have personal biases about the 0-4 scale; 6.1 lists robustness — whether models can be made essentially immune to red-team attacks — as a remaining issue; and 6.2 notes that reducing the need for human feedback also makes it easier to deploy systems that have not been thoroughly tested and observed by humans, and that the methods are dual use.<br/>What it does not claim: the paper does not claim alignment without any human supervision — helpfulness labels still come from humans, and the authors write that the goal is not to remove human supervision entirely but to make it more efficient, transparent and targeted; it does not claim CAI models are better than RLHF on every axis, and 4.3 says RL-CAI with CoT seems slightly less helpful but slightly more harmless than without CoT; Elo is a relative score whose caption says only differences are meaningful, and 4.4 explains that the labeling instructions were changed (prefer the less evasive response when both are equally harmless) and the vendor changed, so these Elo scores are not directly comparable with prior work; and immunity to red-team attacks is a future direction, not a result of this paper.</p>
+<section class="fx-entry-sec"><h2>Key specs</h2><dl class="fx-specs"><div><dt>Evidence location</dt><dd>§3 (SL-CAI), §4 (RLAIF); Figure 2 &amp; §4.3; §§4.4, 4.5; §6, §§6.1, 6.2; §1.1 footnote 2</dd></div><div><dt>Model scale</dt><dd>Figure 2 shows each RL run of 52B</dd></div><div><dt>Elo rating / Elo</dt><dd>Figure note: Only differences are meaningful</dd></div><div><dt>Still rely on humans / human labels</dt><dd>Usefulness tags are still manually supervised (§6 original text)</dd></div><div><dt>Reproduction status</dt><dd>Not reproduced</dd></div></dl></section>
+<section class="fx-entry-sec"><h2>What the source says</h2><figure class="fx-evidence">
+<blockquote>We experiment with methods for training a harmless AI assistant through self-improvement, without any human labels identifying harmful outputs.</blockquote>
+<figcaption><span class="fx-ev-n">1</span> <a href="https://ar5iv.labs.arxiv.org/html/2212.08073" rel="noopener">https://ar5iv.labs.arxiv.org/html/2212.08073</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>We show harmlessness versus helpfulness Elo scores (higher is better, only differences are meaningful) computed from crowdworkers’ model comparisons for all 52B RL runs.</blockquote>
+<figcaption><span class="fx-ev-n">2</span> <a href="https://ar5iv.labs.arxiv.org/html/2212.08073" rel="noopener">https://ar5iv.labs.arxiv.org/html/2212.08073</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>By removing human feedback labels for harmlessness, we have moved further away from reliance on human supervision, and closer to the possibility of a self-supervised approach to alignment. However, in this work we still relied on human supervision in the form of helpfulness labels.</blockquote>
+<figcaption><span class="fx-ev-n">3</span> <a href="https://ar5iv.labs.arxiv.org/html/2212.08073" rel="noopener">https://ar5iv.labs.arxiv.org/html/2212.08073</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>These principles were chosen in a fairly ad hoc and iterative way for research purposes.</blockquote>
+<figcaption><span class="fx-ev-n">4</span> <a href="https://ar5iv.labs.arxiv.org/html/2212.08073" rel="noopener">https://ar5iv.labs.arxiv.org/html/2212.08073</a></figcaption>
+</figure></section>
+<section class="fx-entry-sec"><h2>Source and licence</h2>
+<dl class="fx-specs">
+<div><dt>Source checked</dt><dd>2026-11-07</dd></div>
+<div><dt>Licence / kind</dt><dd>arxiv-preprint</dd></div>
+<div><dt>Licence evidence</dt><dd><a href="https://arxiv.org/abs/2212.08073" rel="noopener">https://arxiv.org/abs/2212.08073</a></dd></div>
+<div><dt>Category</dt><dd>Alignment</dd></div>
+</dl>
+</section>
+<section class="fx-entry-sec"><h2>How to read the numbers</h2><p>Before citing a score, separate what it measures, how it is scored, what it compares against and whether contamination is controlled. If unsure, go back to the experiment setup in the paper. <a href="https://models.specul.com/en/evals/">See benchmark cards</a> · <a href="https://models.specul.com/en/data/">See dataset cards</a></p></section>
+<section class="fx-entry-sec"><h2>More in this category</h2><ul class="fx-list"><li><a href="/en/papers/abstain-r1-2026.html">Abstain-R1: Calibrated Abstention and Post-Refusal Clarification via Verifiable RL</a></li><li><a href="/en/papers/balcan-2026-misalignment-spiral.html">Can Misalignment Spiral out of Control in AI Agent Teams?</a></li><li><a href="/en/papers/claude-5-2-2026.html">Introducing Claude Fable 5.2 and Claude Mythos 5.2</a></li></ul></section>
+<section class="fx-entry-sec"><h2>Next step</h2><ul class="fx-list"><li><a href="https://specul.com/en/topic-research.html">Research / reports: from finding papers to citations</a></li><li><a href="https://models.specul.com/en/evals/">See benchmark cards: how to reproduce a score</a></li></ul></section>
+<p><a class="fx-source" href="https://arxiv.org/abs/2212.08073" rel="noopener">Open the official page →</a></p>
+<p class="fx-crumb"><a href="index.html">← Back to AI papers</a></p>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+</nav>
+</body>
+</html>
