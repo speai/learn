@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>QLoRA: Efficient Finetuning of Quantized LLMs | Learn AI</title>
+<meta content="Problem: Section 1 notes that regular 16-bit finetuning of a LLaMA 65B model requires more than 780 GB of GPU memory, which does not fit on one card; can…" name="description"/>
+<link href="https://learn.specul.com/en/papers/dettmers-2023-qlora.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Learn AI" property="og:site_name"/>
+<meta content="https://learn.specul.com/en/papers/dettmers-2023-qlora.html" property="og:url"/>
+<meta content="QLoRA: Efficient Finetuning of Quantized LLMs | Learn AI" property="og:title"/>
+<meta content="Problem: Section 1 notes that regular 16-bit finetuning of a LLaMA 65B model requires more than 780 GB of GPU memory, which does not fit on one card; can…" property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/papers/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/papers/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/papers/brand.js?v=ce1d4fefe239"></script>
+<link href="/papers/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="/papers/site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="/papers/papers.css?v=c97085b00432" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"QLoRA: Efficient Finetuning of Quantized LLMs | Learn AI","description":"Problem: Section 1 notes that regular 16-bit finetuning of a LLaMA 65B model requires more than 780 GB of GPU memory, which does not fit on one card; can…","url":"https://learn.specul.com/en/papers/dettmers-2023-qlora.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="QLoRA: Efficient Finetuning of Quantized LLMs | Learn AI" name="twitter:title"/><meta content="Problem: Section 1 notes that regular 16-bit finetuning of a LLaMA 65B model requires more than 780 GB of GPU memory, which does not fit on one card; can…" name="twitter:description"/><link href="https://learn.specul.com/papers/dettmers-2023-qlora.html" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/papers/dettmers-2023-qlora.html" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/papers/dettmers-2023-qlora.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/" aria-current="page">Learn</a>
+        <a href="https://tools.specul.com/en/">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/papers/dettmers-2023-qlora.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/" aria-current="page"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container ms-page fx-entry">
+<p class="fx-crumb"><a href="index.html">← Back to AI papers</a></p>
+<div class="fx-top"><span class="fx-badge">Adaptation</span></div>
+<h1>QLoRA: Efficient Finetuning of Quantized LLMs</h1>
+<p class="fx-entry-lead">Problem: Section 1 notes that regular 16-bit finetuning of a LLaMA 65B model requires more than 780 GB of GPU memory, which does not fit on one card; can the base model be quantised to 4-bit and only low-rank adapters trained while keeping task performance.<br/>Where the evidence sits: the method is in Section 3 (4-bit NormalFloat, Double Quantization, Paged Optimizers); the comparison against full finetuning is in Section 4 — Table 3 covers RoBERTa and T5 from 125M to 3B on GLUE and Super-NaturalInstructions, Table 4 covers LLaMA 7B to 65B on 5-shot MMLU; chatbot evaluation is in Section 5 (Table 5 MMLU, Table 6 Vicuna scores as a percentage of ChatGPT's score judged by GPT-4, Table 7 human and GPT-4 Elo); the limits have a dedicated Section 8 Limitations and Discussion, and reflection on evaluation methodology is in 6.2.<br/>What the authors say about limits: the first paragraph of Section 8 states that despite the evidence that a 4-bit base with LoRA replicates 16-bit full finetuning, they did not establish that QLoRA can match full 16-bit finetuning at the 33B and 65B scales, and leave that to future work because of the immense resource costs; evaluation covers only MMLU, the Vicuna benchmark and the OA benchmark, not BigBench, RAFT or HELM, so generalisation to those is not ensured; only a limited responsible AI evaluation was done (CrowS bias in Table 8) and other bias types are unknown; and other bit-precisions such as 3-bit, or adapter methods other than LoRA, were not evaluated. The abstract itself says current chatbot benchmarks are not trustworthy for accurately evaluating chatbot performance levels, and 6.2 gives the reasons: human annotator agreement is only Fleiss kappa 0.42, GPT-4 shows strong order effects and rates its own outputs higher (Elo 1348 versus 1176 from humans), and sample-level agreement with humans is kappa 0.25.<br/>What it does not claim: the 99.3% figure is a percentage of ChatGPT's score on the Vicuna benchmark as judged by GPT-4 (the Table 6 measure), not human-certified equivalence and not parity across all benchmarks; the paper does not claim lossless equivalence to full finetuning at 33B/65B, and Section 8 explicitly denies that this was established; Guanaco was trained with cross-entropy supervised finetuning only and no RLHF (6.2), so this is not a complete recipe for a ChatGPT-level assistant on 4-bit; and the equivalence result in Section 4 rests on academic benchmarks with established evaluation setups, with the authors cautioning that benchmark scores depend heavily on how similar the finetuning data is to the benchmark data.</p>
+<section class="fx-entry-sec"><h2>Key specs</h2><dl class="fx-specs"><div><dt>Evidence location</dt><dd>§3 (Methods); Table 3, Table 4 (§4); Table 5, Table 6, Table 7 (§5); §6.2; §8 Limitations and Discussion</dd></div><div><dt>GPU memory</dt><dd>Single 48GB GPU fine-tuning 65B (abstract version)</dd></div><div><dt>Guanaco / Vicuna</dt><dd>Reaches 99.3% of ChatGPT-level performance, fine-tuning a single GPU in 24 hours (summary data; Table 6 shows relative scores judged by GPT-4).</dd></div><div><dt>Not established</dt><dd>Catch up 16-bit full fine-tuning on 33B and 65B (§8 original text)</dd></div><div><dt>Reproduction status</dt><dd>Not reproduced</dd></div></dl></section>
+<section class="fx-entry-sec"><h2>What the source says</h2><figure class="fx-evidence">
+<blockquote>We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance.</blockquote>
+<figcaption><span class="fx-ev-n">1</span> <a href="https://ar5iv.labs.arxiv.org/html/2305.14314" rel="noopener">https://ar5iv.labs.arxiv.org/html/2305.14314</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU.</blockquote>
+<figcaption><span class="fx-ev-n">2</span> <a href="https://ar5iv.labs.arxiv.org/html/2305.14314" rel="noopener">https://ar5iv.labs.arxiv.org/html/2305.14314</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>Despite this evidence, we did not establish that QLoRA can match full 16-bit finetuning performance at 33B and 65B scales. Due to the immense resource costs, we leave this study to future work.</blockquote>
+<figcaption><span class="fx-ev-n">3</span> <a href="https://ar5iv.labs.arxiv.org/html/2305.14314" rel="noopener">https://ar5iv.labs.arxiv.org/html/2305.14314</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots.</blockquote>
+<figcaption><span class="fx-ev-n">4</span> <a href="https://ar5iv.labs.arxiv.org/html/2305.14314" rel="noopener">https://ar5iv.labs.arxiv.org/html/2305.14314</a></figcaption>
+</figure></section>
+<section class="fx-entry-sec"><h2>Source and licence</h2>
+<dl class="fx-specs">
+<div><dt>Source checked</dt><dd>2026-11-07</dd></div>
+<div><dt>Licence / kind</dt><dd>arxiv-preprint</dd></div>
+<div><dt>Licence evidence</dt><dd><a href="https://arxiv.org/abs/2305.14314" rel="noopener">https://arxiv.org/abs/2305.14314</a></dd></div>
+<div><dt>Category</dt><dd>Adaptation</dd></div>
+</dl>
+</section>
+<section class="fx-entry-sec"><h2>How to read the numbers</h2><p>Before citing a score, separate what it measures, how it is scored, what it compares against and whether contamination is controlled. If unsure, go back to the experiment setup in the paper. <a href="https://models.specul.com/en/evals/">See benchmark cards</a> · <a href="https://models.specul.com/en/data/">See dataset cards</a></p></section>
+<section class="fx-entry-sec"><h2>More in this category</h2><ul class="fx-list"><li><a href="/en/papers/chain-dora-2026.html">ChainDoRA: Tensor-Train Factorized Weight-Decomposed Low-Rank Adaptation for Parameter-Efficient LLM Fine-Tuning</a></li><li><a href="/en/papers/gpart-2026.html">GPart: End-to-End Isometric Fine-Tuning via Global Parameter Partitioning</a></li><li><a href="/en/papers/hu-2021-lora.html">LoRA: Low-Rank Adaptation of Large Language Models</a></li></ul></section>
+<section class="fx-entry-sec"><h2>Next step</h2><ul class="fx-list"><li><a href="https://specul.com/en/topic-research.html">Research / reports: from finding papers to citations</a></li><li><a href="https://models.specul.com/en/evals/">See benchmark cards: how to reproduce a score</a></li></ul></section>
+<p><a class="fx-source" href="https://arxiv.org/abs/2305.14314" rel="noopener">Open the official page →</a></p>
+<p class="fx-crumb"><a href="index.html">← Back to AI papers</a></p>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+</nav>
+</body>
+</html>
