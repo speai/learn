@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="/brand.js?v=56a95f790cbd"></script>
+<script defer src="/brand.js?v=ce1d4fefe239"></script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Learn AI</title>
@@ -18,7 +18,7 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=56a95f790cbd" rel="stylesheet"/>
+<link href="/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
 <link href="/learn.css?v=4e94a4655d46" rel="stylesheet"/>
 <style>/* 2026-12-14 — 首页最推荐：课程卡 */
 .course-hero-card{display:grid;gap:8px;margin:18px 0 14px;padding:18px 20px;border:1px solid var(--brand-line,rgba(139,124,248,.36));border-radius:16px;background:linear-gradient(135deg,var(--brand-soft,rgba(139,124,248,.10)),transparent 60%);color:var(--ink);text-decoration:none;transition:border-color .18s,transform .18s,box-shadow .18s;max-width:640px}
@@ -48,18 +48,16 @@
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="Site navigation" class="nav-links">
-<a href="https://specul.com/en/">Home</a>
-<a aria-current="page" href="https://learn.specul.com/en/">Learn</a>
-<a href="https://tools.specul.com/en/">Tools</a>
-<a href="https://models.specul.com/en/">Models</a>
-<a href="https://demos.specul.com/en/">Playground</a>
-<a href="https://oss.specul.com/en/">OSS</a>
-<a href="https://hardware.specul.com/en/">Compute</a>
-<a href="https://papers.specul.com/en/">AI Papers</a>
-<a href="https://chain.specul.com/en/">Chain</a>
-<a href="https://nav.specul.com/en/">AI Directory</a>
-</nav>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/" aria-current="page">Learn</a>
+        <a href="https://tools.specul.com/en/">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
@@ -86,17 +84,15 @@
 <button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
-</nav>
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/" aria-current="page"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
 <div class="nav-drawer-foot">
 <p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
 <nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
@@ -106,7 +102,7 @@
 <main id="main">
 <div class="container">
 <section class="site-hero"> <h1>Learn AI</h1> <a class="course-hero-card" href="/en/course/"> <span class="course-hero-badge">Most recommended</span> <b>Learn AI systematically: 159 lessons</b> <small>Seven main stages plus six specialist tracks — follow a route to master AI systematically.</small> <span class="course-hero-go">Start learning →</span> </a> <p class="site-hero-deck">300 terms, 16 routes: look one up, or follow a route.</p> </section>
-<!-- QP:START --><section class="qp" aria-label="AI in pictures"><div class="qp-head"><h2 class="qp-title">AI in pictures</h2><span class="qp-note">4 diagrams, tap to open a term</span></div><div class="qp-grid"><a class="qp-card" href="term/Transformer/"><span class="qp-media qp-media--fit"><img src="../assets/figures/fig-transformer.svg" alt="Transformer architecture diagram" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span>Model basics</span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name">Transformer</b><span class="qp-desc">How attention works, in one picture</span></span></a><a class="qp-card" href="term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/"><span class="qp-media qp-media--fit"><img src="../assets/figures/fig-rag.svg" alt="RAG retrieval-augmented generation diagram" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span>Retrieval</span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name">RAG, explained</b><span class="qp-desc">Retrieve first, answer second</span></span></a><a class="qp-card" href="term/%E6%99%BA%E8%83%BD%E4%BD%93%20-%20Agent/"><span class="qp-media qp-media--fit"><img src="../assets/figures/fig-agent-loop.svg" alt="Agent loop diagram: think, call a tool, observe" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span>Agents</span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name">AI agents</b><span class="qp-desc">It reasons and uses tools</span></span></a><a class="qp-card" href="term/%E6%8F%90%E7%A4%BA%E8%AF%8D/"><span class="qp-media qp-media--fit"><img src="../assets/figures/fig-prompt.svg" alt="Prompt structure diagram" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span>Prompting</span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name">Prompting</b><span class="qp-desc">Four steps to a clear request</span></span></a></div><p class="qp-more"><b>Keep going</b><a href="atlas/">Model timeline and atlas</a><a href="aliases/">Bilingual term index</a></p></section><!-- QP:END -->
+<!-- QP:START --><section class="qp" aria-label="AI in pictures"><div class="qp-head"><h2 class="qp-title">AI in pictures</h2><span class="qp-note">4 diagrams, tap to open a term</span></div><div class="qp-grid"><a class="qp-card" href="term/Transformer/"><span class="qp-media qp-media--fit"><img src="../assets/figures/fig-transformer.svg" alt="Transformer architecture diagram" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span>Model basics</span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name">Transformer</b><span class="qp-desc">How attention works, in one picture</span></span></a><a class="qp-card" href="term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/"><span class="qp-media qp-media--fit"><img src="../assets/figures/fig-rag.svg" alt="RAG retrieval-augmented generation diagram" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span>Retrieval</span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name">RAG, explained</b><span class="qp-desc">Retrieve first, answer second</span></span></a><a class="qp-card" href="term/%E6%99%BA%E8%83%BD%E4%BD%93%20-%20Agent/"><span class="qp-media qp-media--fit"><img src="../assets/figures/fig-agent-loop.svg" alt="Agent loop diagram: think, call a tool, observe" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span>Agents</span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name">AI agents</b><span class="qp-desc">It reasons and uses tools</span></span></a><a class="qp-card" href="term/%E6%8F%90%E7%A4%BA%E8%AF%8D/"><span class="qp-media qp-media--fit"><img src="../assets/figures/fig-prompt.svg" alt="Prompt structure diagram" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span>Prompting</span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name">Prompting</b><span class="qp-desc">Four steps to a clear request</span></span></a><a class="qp-card" href="papers/"><span class="qp-media qp-media--fit"><img src="../papers/assets/visual/cover-transformer.svg" alt="Attention connections illustration for paper notes" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span>Papers</span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name">Paper notes</b><span class="qp-desc">137 papers by question and evidence</span></span></a></div><p class="qp-more"><b>Keep going</b><a href="atlas/">Model timeline and atlas</a><a href="aliases/">Bilingual term index</a></p></section><!-- QP:END -->
 <section id="reading-start">
 <div class="reading-panel start-panel">
 <div class="goal-grid">
@@ -280,8 +276,6 @@
         <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://papers.specul.com/en/">Papers</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://chain.specul.com/en/">Chain</a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
       </nav>
       <nav class="foot-legal" aria-label="Legal and privacy">
