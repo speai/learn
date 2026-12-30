@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>NVIDIA-Labs Open Computer Agent (NOCA): Secure, Sca… · AI 论文</title>
+<meta content="问题：computer-use agent 通过图形界面、浏览器与 shell 操作机器，一边行使用户权限、一边读取任何人可写的内容；核心安全问题不是模型能否被说服，而是模型外的控制能否把行为限制在任务范围内。 证据位置：摘要把“提议”与“权限”分开：模型提出计划、动作与完成判断，模型外任务运行时决" name="description"/>
+<link href="https://learn.specul.com/papers/li-2026-noca.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable… · AI 论文" property="og:site_name"/>
+<meta content="https://learn.specul.com/papers/li-2026-noca.html" property="og:url"/>
+<meta content="NVIDIA-Labs Open Computer Agent (NOCA): Secure, Sca… · AI 论文" property="og:title"/>
+<meta content="问题：computer-use agent 通过图形界面、浏览器与 shell 操作机器，一边行使用户权限、一边读取任何人可写的内容；核心安全问题不是模型能否被说服，而是模型外的控制能否把行为限制在任务范围内。 证据位置：摘要把“提议”与“权限”分开：模型提出计划、动作与完成判断，模型外任务运行时决" property="og:description"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="brand.js?v=ce1d4fefe239"></script>
+<link href="brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="papers.css?v=c97085b00432" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable… · AI 论文","description":"问题：computer-use agent 通过图形界面、浏览器与 shell 操作机器，一边行使用户权限、一边读取任何人可写的内容；核心安全问题不是模型能否被说服，而是模型外的控制能否把行为限制在任务范围内。 证据位置：摘要把“提议”与“权限”分开：模型提出计划、动作与完成判断，模型外任务运行时决","url":"https://learn.specul.com/papers/li-2026-noca.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="https://learn.specul.com/papers/li-2026-noca.html" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/papers/li-2026-noca.html" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/papers/li-2026-noca.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/" aria-current="page"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/papers/li-2026-noca.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/" aria-current="page"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container ms-page fx-entry">
+<p class="fx-crumb"><a href="index.html"><span data-zh="">← 返回AI 论文</span><span data-en="">← Back to AI papers</span></a></p>
+<div class="fx-top"><span class="fx-badge"><span data-zh="">Agent 与工具</span><span data-en="">Agents &amp; tools</span></span></div>
+<h1><span data-zh="">NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use</span><span data-en="">NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use</span></h1>
+<p class="fx-entry-lead"><span data-zh="">问题：computer-use agent 通过图形界面、浏览器与 shell 操作机器，一边行使用户权限、一边读取任何人可写的内容；核心安全问题不是模型能否被说服，而是模型外的控制能否把行为限制在任务范围内。<br/>证据位置：摘要把“提议”与“权限”分开：模型提出计划、动作与完成判断，模型外任务运行时决定哪些提议生效、维护任务状态并判定是否完成；具体含三层——agent 在 OpenShell 沙箱、凭据留在 host、目标机只经认证 controller 访问；完成要求每条需求引用执行中记录的可用观察且无未决动作；图形动作绑定所选观察、派发前记录在途动作、中断后对账而非重放。OSWorld 1.0（360 任务）均分部分分 90.8%；OSWorld 2.1（108 任务）均分部分分 83.0%、完全成功 44.4%（摘要）。<br/>作者自陈局限：评测为 NVIDIA 自报、单次运行非 best-of-N；摘要承认分析列出这些控制仍留给 target 账号的权限路径；OSWorld 2.1 完全成功率不到一半，说明能力仍有限；摘要未报告独立第三方复现或完备的对抗鲁棒性数值。<br/>它没主张的：不是“完全安全”的 computer-use 方案；不是无需人工审批的全自动万能助手；不是已在生产部署验证的产品。</span><span data-en="">Problem: computer-use agents act with a user’s authority through the GUI, browser and shell while reading content anyone may write; the security question is whether controls outside the model can keep effects inside the task scope even if the model is misled.<br/>Where the evidence sits: the abstract separates proposal from authority: models propose plans, actions and completion assessments, while a runtime outside the model decides which proposals take effect, keeps task state and decides completion; it splits authority across an OpenShell sandbox, host-held credentials and authenticated controllers, requires every satisfied requirement to cite an eligible recorded observation with no unresolved action, binds GUI actions to the observation chosen, records in-flight actions before dispatch and reconciles after interruption instead of replaying. OSWorld 1.0 (360 tasks) reaches 90.8% mean partial credit; OSWorld 2.1 (108 tasks) reaches 83.0% mean partial and 44.4% full success (abstract).<br/>What the authors say about limits: evaluation is NVIDIA-reported, single-attempt, not best-of-N; the paper analyses paths to effects the controls leave to the target account; under half of OSWorld 2.1 tasks fully succeed, showing a capability gap; no independent third-party reproduction or exhaustive adversarial-robustness numbers are reported in the abstract.<br/>What it does not claim: a completely secure computer-use solution; a fully autonomous assistant needing no human approval; a production-validated product.</span></p>
+<section class="fx-entry-sec"><h2><span data-zh="">关键参数</span><span data-en="">Key specs</span></h2><dl class="fx-specs"><div><dt>发表 / venue</dt><dd>arXiv:2612.29645 (cs.AI)，2026-12-17</dd></div><div><dt>作者 / authors</dt><dd>Xuelin Li, Abhishek Pillai, Samir Kumar Nayak, Yuan Chen, Samyak Shrimali 等（NVIDIA）</dd></div><div><dt>方法 / method</dt><dd>模型提提议 + 模型外运行时控权限；OpenShell 沙箱；证据约束完成</dd></div><div><dt>OSWorld 1.0</dt><dd>360 任务，均分部分分 90.8%</dd></div><div><dt>OSWorld 2.1</dt><dd>108 任务，均分部分分 83.0%，完全成功 44.4%</dd></div><div><dt>证据位置 / evidence</dt><dd>摘要；方法章节；实验与局限讨论</dd></div><div><dt>复现状态 / reproduction</dt><dd>未复现（未运行 OSWorld 评测）</dd></div></dl></section>
+<section class="fx-entry-sec"><h2><span data-zh="">官方原文怎么说</span><span data-en="">What the source says</span></h2><figure class="fx-evidence">
+<blockquote>NOCA separates proposal from authority: models propose plans, actions, and completion assessments, while a task runtime outside the model decides which proposals take effect, maintains the task state, and determines when the task is complete.</blockquote>
+<figcaption><span class="fx-ev-n">1</span> <a href="https://arxiv.org/abs/2612.29645" rel="noopener">https://arxiv.org/abs/2612.29645</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>NOCA reaches 90.8% mean partial credit on the updated 360-task OSWorld 1.0 suite.</blockquote>
+<figcaption><span class="fx-ev-n">2</span> <a href="https://arxiv.org/abs/2612.29645" rel="noopener">https://arxiv.org/abs/2612.29645</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>On OSWorld 2.1 it ranks first by mean partial score (83.0%) among the leaderboard entries we reviewed, with 44.4% full success on 108 tasks.</blockquote>
+<figcaption><span class="fx-ev-n">3</span> <a href="https://arxiv.org/abs/2612.29645" rel="noopener">https://arxiv.org/abs/2612.29645</a></figcaption>
+</figure></section>
+<section class="fx-entry-sec"><h2><span data-zh="">资料与许可</span><span data-en="">Source and licence</span></h2>
+<dl class="fx-specs">
+<div><dt><span data-zh="">资料时间</span><span data-en="">Source checked</span></dt><dd>2026-12-23</dd></div>
+<div><dt><span data-zh="">许可 / 类型</span><span data-en="">Licence / kind</span></dt><dd>arxiv-preprint</dd></div>
+<div><dt><span data-zh="">许可说明</span><span data-en="">Licence evidence</span></dt><dd><a href="https://arxiv.org/abs/2612.29645" rel="noopener">https://arxiv.org/abs/2612.29645</a></dd></div>
+<div><dt><span data-zh="">类目</span><span data-en="">Category</span></dt><dd><span data-zh="">Agent 与工具</span><span data-en="">Agents &amp; tools</span></dd></div>
+</dl>
+</section>
+<section class="fx-entry-sec"><h2><span data-zh="">论文里的数字怎么读</span><span data-en="">How to read the numbers</span></h2><p><span data-zh="">先分清测什么、怎么算、和谁比、有没有数据污染。拿不准就回原文看实验设置。</span><span data-en="">Before citing a score, separate what it measures, how it is scored, what it compares against and whether contamination is controlled. If unsure, go back to the experiment setup in the paper.</span> <a href="https://models.specul.com/evals/"><span data-zh="">看评测基准</span><span data-en="">See benchmark cards</span></a> · <a href="https://models.specul.com/data/"><span data-zh="">看数据集卡</span><span data-en="">See dataset cards</span></a></p></section>
+<section class="fx-entry-sec"><h2><span data-zh="">同类目还有</span><span data-en="">More in this category</span></h2><ul class="fx-list"><li><a href="agentbench-2023.html"><span data-zh="">AgentBench: Evaluating LLMs as Agents</span><span data-en="">AgentBench: Evaluating LLMs as Agents</span></a></li><li><a href="contextweaver-2026.html"><span data-zh="">ContextWeaver: Selective and Dependency-Structured Memory Construction for LLM Agents</span><span data-en="">ContextWeaver: Selective and Dependency-Structured Memory Construction for LLM Agents</span></a></li><li><a href="droidprefill-2026.html"><span data-zh="">DroidPrefill：用手机 NPU 跑完全本地的 GUI agent</span><span data-en="">Building Fully On-Device GUI Agents with Mobile NPUs</span></a></li></ul></section>
+<section class="fx-entry-sec"><h2><span data-zh="">下一步</span><span data-en="">Next step</span></h2><ul class="fx-list"><li><a href="https://specul.com/topic-research.html"><span data-zh="">做研究 / 写报告：从找论文到整理引用</span><span data-en="">Research / reports: from finding papers to citations</span></a></li><li><a href="https://models.specul.com/evals/"><span data-zh="">看评测基准：论文里的分数怎么复现</span><span data-en="">See benchmark cards: how to reproduce a score</span></a></li></ul></section>
+<p><a class="fx-source" href="https://arxiv.org/abs/2612.29645" rel="noopener"><span data-zh="">去官网看原页</span><span data-en="">Open the official page</span> →</a></p>
+<p class="fx-crumb"><a href="index.html"><span data-zh="">← 返回AI 论文</span><span data-en="">← Back to AI papers</span></a></p>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</nav>
+</body>
+</html>
