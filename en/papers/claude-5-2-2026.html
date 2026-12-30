@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Introducing Claude Fable 5.2 and Claude Mythos 5.2 | Learn…</title>
+<meta content="Problem: Fable 5.2 and Mythos 5.2 share one underlying model — why split them, and where is the safety boundary? Where the evidence sits: the official…" name="description"/>
+<link href="https://learn.specul.com/en/papers/claude-5-2-2026.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Learn AI" property="og:site_name"/>
+<meta content="https://learn.specul.com/en/papers/claude-5-2-2026.html" property="og:url"/>
+<meta content="Introducing Claude Fable 5.2 and Claude Mythos 5.2 | Learn…" property="og:title"/>
+<meta content="Problem: Fable 5.2 and Mythos 5.2 share one underlying model — why split them, and where is the safety boundary? Where the evidence sits: the official…" property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/papers/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/papers/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/papers/brand.js?v=ce1d4fefe239"></script>
+<link href="/papers/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="/papers/site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="/papers/papers.css?v=c97085b00432" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Introducing Claude Fable 5.2 and Claude Mythos 5.2 | Learn…","description":"Problem: Fable 5.2 and Mythos 5.2 share one underlying model — why split them, and where is the safety boundary? Where the evidence sits: the official…","url":"https://learn.specul.com/en/papers/claude-5-2-2026.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="Introducing Claude Fable 5.2 and Claude Mythos 5.2 | Learn…" name="twitter:title"/><meta content="Problem: Fable 5.2 and Mythos 5.2 share one underlying model — why split them, and where is the safety boundary? Where the evidence sits: the official…" name="twitter:description"/><link href="https://learn.specul.com/papers/claude-5-2-2026.html" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/papers/claude-5-2-2026.html" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/papers/claude-5-2-2026.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/" aria-current="page">Learn</a>
+        <a href="https://tools.specul.com/en/">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/papers/claude-5-2-2026.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/" aria-current="page"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container ms-page fx-entry">
+<p class="fx-crumb"><a href="index.html">← Back to AI papers</a></p>
+<div class="fx-top"><span class="fx-badge">Alignment</span></div>
+<h1>Introducing Claude Fable 5.2 and Claude Mythos 5.2</h1>
+<p class="fx-entry-lead">Problem: Fable 5.2 and Mythos 5.2 share one underlying model — why split them, and where is the safety boundary?<br/>Where the evidence sits: the official announcement says Fable carries cyber and biology classifiers that block most high-risk cyber tasks; Mythos is limited to vetted organizations and focuses on cybersecurity engineering; both share one underlying model, with a separate system card.<br/>What the authors say about limits: safety conclusions come from Anthropic’s own prerelease testing and internal evaluations, with no independent third-party reproduction; some capabilities, such as accelerating AI research, were deliberately limited during training and perform only at Opus 5.5 level.<br/>What it does not claim: an unguarded “stronger model”; that every organization can use Mythos; that it is open for all cyber offence and defence tasks.</p>
+<section class="fx-entry-sec"><h2>Key specs</h2><dl class="fx-specs"><div><dt>Release</dt><dd>2026-11-09 (official release page)</dd></div><div><dt>Tiers / tiers</dt><dd>Fable 5.2 (with cybersecurity/biosafety guardrails) / Mythos 5.2 (institution-only verification).</dd></div><div><dt>safety evaluations / safety evals</dt><dd>Pre-release testing + internal evaluation (official stance)</dd></div><div><dt>Evidence location</dt><dd>release page Safety and alignment / Safeguards section</dd></div><div><dt>Reproduction status</dt><dd>Not reproduced (only read official release page)</dd></div></dl></section>
+<section class="fx-entry-sec"><h2>What the source says</h2><figure class="fx-evidence">
+<blockquote>We believe high-stakes risks from misalignment remain low, and the model performed as well as, or better than, our recent models on most alignment measures.</blockquote>
+<figcaption><span class="fx-ev-n">1</span> <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" rel="noopener">https://www.anthropic.com/claude-fable-and-mythos-5-2</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>Fable 5.2’s cyber and biology safeguards are as robust as those of Fable 5.1 but produce fewer unnecessary blocks</blockquote>
+<figcaption><span class="fx-ev-n">2</span> <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" rel="noopener">https://www.anthropic.com/claude-fable-and-mythos-5-2</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>Fable 5.2’s safeguards will block most cybersecurity-related tasks</blockquote>
+<figcaption><span class="fx-ev-n">3</span> <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" rel="noopener">https://www.anthropic.com/claude-fable-and-mythos-5-2</a></figcaption>
+</figure></section>
+<section class="fx-entry-sec"><h2>Source and licence</h2>
+<dl class="fx-specs">
+<div><dt>Source checked</dt><dd>2026-11-19</dd></div>
+<div><dt>Licence / kind</dt><dd>official-release</dd></div>
+<div><dt>Licence evidence</dt><dd><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" rel="noopener">https://www.anthropic.com/claude-fable-and-mythos-5-2</a></dd></div>
+<div><dt>Category</dt><dd>Alignment</dd></div>
+</dl>
+</section>
+<section class="fx-entry-sec"><h2>How to read the numbers</h2><p>Before citing a score, separate what it measures, how it is scored, what it compares against and whether contamination is controlled. If unsure, go back to the experiment setup in the paper. <a href="https://models.specul.com/en/evals/">See benchmark cards</a> · <a href="https://models.specul.com/en/data/">See dataset cards</a></p></section>
+<section class="fx-entry-sec"><h2>More in this category</h2><ul class="fx-list"><li><a href="/en/papers/abstain-r1-2026.html">Abstain-R1: Calibrated Abstention and Post-Refusal Clarification via Verifiable RL</a></li><li><a href="/en/papers/bai-2022-constitutional-ai.html">Constitutional AI: Harmlessness from AI Feedback</a></li><li><a href="/en/papers/balcan-2026-misalignment-spiral.html">Can Misalignment Spiral out of Control in AI Agent Teams?</a></li></ul></section>
+<section class="fx-entry-sec"><h2>Next step</h2><ul class="fx-list"><li><a href="https://specul.com/en/topic-research.html">Research / reports: from finding papers to citations</a></li><li><a href="https://models.specul.com/en/evals/">See benchmark cards: how to reproduce a score</a></li></ul></section>
+<p><a class="fx-source" href="https://www.anthropic.com/claude-fable-and-mythos-5-2" rel="noopener">Open the official page →</a></p>
+<p class="fx-crumb"><a href="index.html">← Back to AI papers</a></p>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+</nav>
+</body>
+</html>
