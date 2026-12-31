@@ -17,8 +17,8 @@
 <link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="brand.js?v=bdf305967330"></script>
-<link href="brand.css?v=bdf305967330" rel="stylesheet"/>
+<script defer="" src="brand.js?v=5d3638eae868"></script>
+<link href="brand.css?v=5d3638eae868" rel="stylesheet"/>
 <link href="site.css?v=ea1ef01f7a54" rel="stylesheet"/>
 <link href="papers.css?v=c97085b00432" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Accurate and Efficient Long-Term Memory for LLM Agents · AI 论文","description":"问题：智能体的长期记忆常用扁平向量库，丢掉事件、人物、关系之间的结构；用 LLM 做记忆分类又太慢，还会在无校验时积累矛盾。 证据位置：摘要提出 MOSAIC，用实体类型图存事件/人物/关系，保留多跳与时序结构；用局部敏感哈希替代 LLM 分类做双路检索；保存时主动比对邻居并处理冲突；LoCoMo ","url":"https://learn.specul.com/papers/mosaic-2026.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
