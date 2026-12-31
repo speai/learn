@@ -88,6 +88,30 @@
 <section class="course-hero">
 <div class="kicker">D3 · Track D · Running models on hardware</div>
 <h1>Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8</h1>
+<figure class="cx cx-flow" id="l-02-quantization-formats-in-depth-flow" data-cx="l-02-quantization-formats-in-depth-flow" data-cx-kind="flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>6 节走完这门的决策路径</span><span data-en>6 sections: the decision path of this lesson</span></b><span class="cx-meta"><span data-zh>节标题取自本课 h2，按原顺序排列</span><span data-en>Section titles taken from this lesson’s h2 headings in order</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">01</span>
+  <span class="cx-step-k"><span data-zh>第 1 节</span><span data-en>Section 1</span></span><span class="cx-step-t"><span data-zh>The craft of compressing size</span><span data-en>The craft of compressing size</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">02</span>
+  <span class="cx-step-k"><span data-zh>第 2 节</span><span data-en>Section 2</span></span><span class="cx-step-t"><span data-zh>Four families of the format map</span><span data-en>Four families of the format map</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">03</span>
+  <span class="cx-step-k"><span data-zh>第 3 节</span><span data-en>Section 3</span></span><span class="cx-step-t"><span data-zh>Hands-on: format map and tier accounts</span><span data-en>Hands-on: format map and tier accounts</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">04</span>
+  <span class="cx-step-k"><span data-zh>第 4 节</span><span data-en>Section 4</span></span><span class="cx-step-t"><span data-zh>bpw tier accounts</span><span data-en>bpw tier accounts</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">05</span>
+  <span class="cx-step-k"><span data-zh>第 5 节</span><span data-en>Section 5</span></span><span class="cx-step-t"><span data-zh>Format-selection decision tree</span><span data-en>Format-selection decision tree</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">06</span>
+  <span class="cx-step-k"><span data-zh>第 6 节</span><span data-en>Section 6</span></span><span class="cx-step-t"><span data-zh>Wrap-up: quality expectations and conclusion</span><span data-en>Wrap-up: quality expectations and conclusion</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>The craft of compressing size</span><span data-en>The craft of compressing size</span></td></tr><tr><th scope="row">2</th><td><span data-zh>Four families of the format map</span><span data-en>Four families of the format map</span></td></tr><tr><th scope="row">3</th><td><span data-zh>Hands-on: format map and tier accounts</span><span data-en>Hands-on: format map and tier accounts</span></td></tr><tr><th scope="row">4</th><td><span data-zh>bpw tier accounts</span><span data-en>bpw tier accounts</span></td></tr><tr><th scope="row">5</th><td><span data-zh>Format-selection decision tree</span><span data-en>Format-selection decision tree</span></td></tr><tr><th scope="row">6</th><td><span data-zh>Wrap-up: quality expectations and conclusion</span><span data-en>Wrap-up: quality expectations and conclusion</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每一节就是一问或一步；完整例子、数字和边界见对应小节及文末「这一课记住三句话」。</span><span data-en>Each section is one question or step; full examples, numbers and limits are in the matching section and the closing takeaways.</span></p>
+</figure>
+
 <p class="deck">The craft of compressing size. This lesson covers quantization formats in depth: a format map (GGUF bound to llama.cpp/Ollama, AWQ/GPTQ bound to vLLM serving, FP8 bound to new cards), bpw tiers and size (16 to 8 to 4 halves size twice), a format-selection decision tree (local GGUF, serving AWQ/GPTQ, new cards FP8), quality expectations (4 bpw is the common baseline) — plus a toy demo of the format map and tier accounts. This is the third lesson of the professional line D hardware line.</p>
 <div class="meta-row">
 <span class="meta-pill">Read <b>16</b> min</span>

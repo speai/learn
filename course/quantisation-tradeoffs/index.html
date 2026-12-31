@@ -89,6 +89,30 @@
 <section class="course-hero">
 <div class="kicker">L18 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
 <h1><span data-zh="">量化：体积、速度与质量</span><span data-en="">Quantisation: size, speed and quality</span></h1>
+<figure class="cx cx-flow" id="l-02-quantisation-tradeoffs-flow" data-cx="l-02-quantisation-tradeoffs-flow" data-cx-kind="flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>6 节走完这门的决策路径</span><span data-en>6 sections: the decision path of this lesson</span></b><span class="cx-meta"><span data-zh>节标题取自本课 h2，按原顺序排列</span><span data-en>Section titles taken from this lesson’s h2 headings in order</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">01</span>
+  <span class="cx-step-k"><span data-zh>第 1 节</span><span data-en>Section 1</span></span><span class="cx-step-t"><span data-zh>量化换了什么</span><span data-en>What quantisation changes</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">02</span>
+  <span class="cx-step-k"><span data-zh>第 2 节</span><span data-en>Section 2</span></span><span class="cx-step-t"><span data-zh>档位不是越低越好</span><span data-en>Lower is not always better</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">03</span>
+  <span class="cx-step-k"><span data-zh>第 3 节</span><span data-en>Section 3</span></span><span class="cx-step-t"><span data-zh>站内的估算口径</span><span data-en>The site's estimation formula</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">04</span>
+  <span class="cx-step-k"><span data-zh>第 4 节</span><span data-en>Section 4</span></span><span class="cx-step-t"><span data-zh>为什么这只是方向估算</span><span data-en>Why this is only directional</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">05</span>
+  <span class="cx-step-k"><span data-zh>第 5 节</span><span data-en>Section 5</span></span><span class="cx-step-t"><span data-zh>怎么选一个档位</span><span data-en>How to pick a level</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">06</span>
+  <span class="cx-step-k"><span data-zh>第 6 节</span><span data-en>Section 6</span></span><span class="cx-step-t"><span data-zh>跑起来之前再看一眼</span><span data-en>One last look before running locally</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>量化换了什么</span><span data-en>What quantisation changes</span></td></tr><tr><th scope="row">2</th><td><span data-zh>档位不是越低越好</span><span data-en>Lower is not always better</span></td></tr><tr><th scope="row">3</th><td><span data-zh>站内的估算口径</span><span data-en>The site's estimation formula</span></td></tr><tr><th scope="row">4</th><td><span data-zh>为什么这只是方向估算</span><span data-en>Why this is only directional</span></td></tr><tr><th scope="row">5</th><td><span data-zh>怎么选一个档位</span><span data-en>How to pick a level</span></td></tr><tr><th scope="row">6</th><td><span data-zh>跑起来之前再看一眼</span><span data-en>One last look before running locally</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每一节就是一问或一步；完整例子、数字和边界见对应小节及文末「这一课记住三句话」。</span><span data-en>Each section is one question or step; full examples, numbers and limits are in the matching section and the closing takeaways.</span></p>
+</figure>
+
 <p class="deck"><span data-zh="">量化把参数从高精度换成低精度，换来更小的体积和更快的加载。代价是质量可能下降，而且下降多少不能靠猜。这一课给出估算方法和边界。</span><span data-en="">Quantisation stores parameters at lower precision, buying a smaller footprint and faster loading. The cost is possible quality loss, and the size of that loss cannot be guessed. This lesson gives an estimation method and its limits.</span></p>
 <div class="meta-row">
 <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>

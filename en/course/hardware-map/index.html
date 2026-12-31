@@ -88,6 +88,30 @@
 <section class="course-hero">
 <div class="kicker">D1 · Track D · Running models on hardware</div>
 <h1>Hardware map: GPU, CPU, NPU, memory, and bandwidth</h1>
+<figure class="cx cx-flow" id="l-02-hardware-map-flow" data-cx="l-02-hardware-map-flow" data-cx-kind="flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>6 节走完这门的决策路径</span><span data-en>6 sections: the decision path of this lesson</span></b><span class="cx-meta"><span data-zh>节标题取自本课 h2，按原顺序排列</span><span data-en>Section titles taken from this lesson’s h2 headings in order</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">01</span>
+  <span class="cx-step-k"><span data-zh>第 1 节</span><span data-en>Section 1</span></span><span class="cx-step-t"><span data-zh>Knowing the hardware that runs models</span><span data-en>Knowing the hardware that runs models</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">02</span>
+  <span class="cx-step-k"><span data-zh>第 2 节</span><span data-en>Section 2</span></span><span class="cx-step-t"><span data-zh>Five hardware division items</span><span data-en>Five hardware division items</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">03</span>
+  <span class="cx-step-k"><span data-zh>第 3 节</span><span data-en>Section 3</span></span><span class="cx-step-t"><span data-zh>Hands-on: memory and bandwidth accounts</span><span data-en>Hands-on: memory and bandwidth accounts</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">04</span>
+  <span class="cx-step-k"><span data-zh>第 4 节</span><span data-en>Section 4</span></span><span class="cx-step-t"><span data-zh>The memory account: parameter count times bytes</span><span data-en>The memory account: parameter count times bytes</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">05</span>
+  <span class="cx-step-k"><span data-zh>第 5 节</span><span data-en>Section 5</span></span><span class="cx-step-t"><span data-zh>The bandwidth account: speed ceiling</span><span data-en>The bandwidth account: speed ceiling</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">06</span>
+  <span class="cx-step-k"><span data-zh>第 6 节</span><span data-en>Section 6</span></span><span class="cx-step-t"><span data-zh>Wrap-up: conclusion and connections</span><span data-en>Wrap-up: conclusion and connections</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>Knowing the hardware that runs models</span><span data-en>Knowing the hardware that runs models</span></td></tr><tr><th scope="row">2</th><td><span data-zh>Five hardware division items</span><span data-en>Five hardware division items</span></td></tr><tr><th scope="row">3</th><td><span data-zh>Hands-on: memory and bandwidth accounts</span><span data-en>Hands-on: memory and bandwidth accounts</span></td></tr><tr><th scope="row">4</th><td><span data-zh>The memory account: parameter count times bytes</span><span data-en>The memory account: parameter count times bytes</span></td></tr><tr><th scope="row">5</th><td><span data-zh>The bandwidth account: speed ceiling</span><span data-en>The bandwidth account: speed ceiling</span></td></tr><tr><th scope="row">6</th><td><span data-zh>Wrap-up: conclusion and connections</span><span data-en>Wrap-up: conclusion and connections</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每一节就是一问或一步；完整例子、数字和边界见对应小节及文末「这一课记住三句话」。</span><span data-en>Each section is one question or step; full examples, numbers and limits are in the matching section and the closing takeaways.</span></p>
+</figure>
+
 <p class="deck">Knowing the hardware that runs models. This lesson covers the hardware map: hardware division of labor (GPU computes, memory holds, bandwidth feeds), the memory account (a 7B fp16 model needs 14GB; int4 only 3.5GB), the bandwidth account (inference speed ceiling equals bandwidth divided by weight size; a 7B model about 64 tokens per second), a hardware-map decision tree (four scenarios: learning/assistant/service/edge, four solutions) — plus a toy demo of the memory and bandwidth accounts. This is the first lesson of the professional line D hardware line.</p>
 <div class="meta-row">
 <span class="meta-pill">Read <b>16</b> min</span>

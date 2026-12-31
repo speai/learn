@@ -89,6 +89,30 @@
 <section class="course-hero">
 <div class="kicker">L17 · <span data-zh="">L4 · 大模型技术栈</span><span data-en="">L4 · The LLM stack</span></div>
 <h1><span data-zh="">显存从哪里来</span><span data-en="">Where VRAM actually goes</span></h1>
+<figure class="cx cx-flow" id="l-02-where-vram-goes-flow" data-cx="l-02-where-vram-goes-flow" data-cx-kind="flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>6 节走完这门的决策路径</span><span data-en>6 sections: the decision path of this lesson</span></b><span class="cx-meta"><span data-zh>节标题取自本课 h2，按原顺序排列</span><span data-en>Section titles taken from this lesson’s h2 headings in order</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">01</span>
+  <span class="cx-step-k"><span data-zh>第 1 节</span><span data-en>Section 1</span></span><span class="cx-step-t"><span data-zh>三份占用，不是一个数</span><span data-en>Three shares, not one number</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">02</span>
+  <span class="cx-step-k"><span data-zh>第 2 节</span><span data-en>Section 2</span></span><span class="cx-step-t"><span data-zh>权重：精度决定基本盘</span><span data-en>Weights: precision sets the baseline</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">03</span>
+  <span class="cx-step-k"><span data-zh>第 3 节</span><span data-en>Section 3</span></span><span class="cx-step-t"><span data-zh>KV 缓存：随长度和并发增长</span><span data-en>KV cache: growing with length and concurrency</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">04</span>
+  <span class="cx-step-k"><span data-zh>第 4 节</span><span data-en>Section 4</span></span><span class="cx-step-t"><span data-zh>运行时余量不能省</span><span data-en>Do not skip runtime headroom</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">05</span>
+  <span class="cx-step-k"><span data-zh>第 5 节</span><span data-en>Section 5</span></span><span class="cx-step-t"><span data-zh>带宽决定生成速度</span><span data-en>Bandwidth sets generation speed</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">06</span>
+  <span class="cx-step-k"><span data-zh>第 6 节</span><span data-en>Section 6</span></span><span class="cx-step-t"><span data-zh>算完账再决定部署</span><span data-en>Do the arithmetic before deploying</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>三份占用，不是一个数</span><span data-en>Three shares, not one number</span></td></tr><tr><th scope="row">2</th><td><span data-zh>权重：精度决定基本盘</span><span data-en>Weights: precision sets the baseline</span></td></tr><tr><th scope="row">3</th><td><span data-zh>KV 缓存：随长度和并发增长</span><span data-en>KV cache: growing with length and concurrency</span></td></tr><tr><th scope="row">4</th><td><span data-zh>运行时余量不能省</span><span data-en>Do not skip runtime headroom</span></td></tr><tr><th scope="row">5</th><td><span data-zh>带宽决定生成速度</span><span data-en>Bandwidth sets generation speed</span></td></tr><tr><th scope="row">6</th><td><span data-zh>算完账再决定部署</span><span data-en>Do the arithmetic before deploying</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每一节就是一问或一步；完整例子、数字和边界见对应小节及文末「这一课记住三句话」。</span><span data-en>Each section is one question or step; full examples, numbers and limits are in the matching section and the closing takeaways.</span></p>
+</figure>
+
 <p class="deck"><span data-zh="">本地跑模型前先算账：权重占一份，键值缓存占一份，运行时还要留余量。上下文越长，第二份涨得越快。这一课教你怎么估。</span><span data-en="">Before running a model locally, count the memory: weights take one share, the key-value cache another, and the runtime needs headroom. Longer context makes the second share grow fast. This lesson shows how to estimate it.</span></p>
 <div class="meta-row">
 <span class="meta-pill"><span data-zh="">阅读约 </span><span data-en="">Read </span><b>8</b><span data-zh=""> 分钟</span><span data-en=""> min</span></span>
