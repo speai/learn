@@ -17,12 +17,12 @@
 <link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="brand.js?v=5d3638eae868"></script>
-<link href="brand.css?v=5d3638eae868" rel="stylesheet"/>
+<script defer="" src="brand.js?v=36c00e4ccd2b"></script>
+<link href="brand.css?v=36c00e4ccd2b" rel="stylesheet"/>
 <link href="site.css?v=ea1ef01f7a54" rel="stylesheet"/>
 <link href="papers.css?v=c97085b00432" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"MARINER: Multi-Epoch Data Mixing for Practical LLM Training · AI 论文","description":"问题：现有数据配比方法只按单 epoch 设计，忽略了多 epoch 训练中数据重复使用与收益饱和；实际预训练又常常 epoch 数大于 1，如何按 token 预算选配比？ 方法：MARINER 用「已消耗 token → 留出损失」的指数饱和近似描述多 epoch 收益递减，以小型代理模型拟合每","url":"https://learn.specul.com/papers/mariner-multi-epoch-mixing.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
-<link href="https://learn.specul.com/papers/mariner-multi-epoch-mixing.html" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/papers/mariner-multi-epoch-mixing.html" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/papers/mariner-multi-epoch-mixing.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
+<link href="https://learn.specul.com/papers/mariner-multi-epoch-mixing.html" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/papers/mariner-multi-epoch-mixing.html" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/papers/mariner-multi-epoch-mixing.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=1ecd6f666868"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
