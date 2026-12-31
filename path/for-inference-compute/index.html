@@ -14,10 +14,10 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../../brand.js?v=ce1d4fefe239"></script>
+<script defer="" src="../../brand.js?v=bdf305967330"></script>
 <script defer="" src="../../data/paths.js?v=6a33fcf0f1ba"></script>
 <script defer="" src="../../data/reading.js?v=b67adbd05183"></script>
-<link href="../../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="../../brand.css?v=bdf305967330" rel="stylesheet"/>
 <link href="../../learn.css?v=4e94a4655d46" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"推理时计算与蒸馏选型路线","description":"在“让模型多想一会儿”和“把大模型蒸馏成小模型”之间做选择：用扩展曲线、思维预算与奖励类型判断投入何处，最后形成可复现的比较方案。 10 个词 · 约 50 分钟","url":"https://learn.specul.com/path/for-inference-compute/","inLanguage":"zh-Hans","itemListOrder":"ItemListOrderAscending","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://learn.specul.com/term/%E6%B5%8B%E8%AF%95%E6%97%B6%E8%AE%A1%E7%AE%97/"},{"@type":"ListItem","position":2,"url":"https://learn.specul.com/term/%E6%8E%A8%E7%90%86%E6%89%A9%E5%B1%95%E6%9B%B2%E7%BA%BF/"},{"@type":"ListItem","position":3,"url":"https://learn.specul.com/term/%E6%80%9D%E7%BB%B4%E9%A2%84%E7%AE%97/"},{"@type":"ListItem","position":4,"url":"https://learn.specul.com/term/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B/"},{"@type":"ListItem","position":5,"url":"https://learn.specul.com/term/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/"},{"@type":"ListItem","position":6,"url":"https://learn.specul.com/term/%E6%95%99%E5%B8%88%E6%A8%A1%E5%9E%8B/"},{"@type":"ListItem","position":7,"url":"https://learn.specul.com/term/%E8%92%B8%E9%A6%8F%E9%85%8D%E6%96%B9/"},{"@type":"ListItem","position":8,"url":"https://learn.specul.com/guide/%E8%92%B8%E9%A6%8F%E6%96%B9%E6%A1%88%E6%80%8E%E4%B9%88%E6%AF%94%E8%BE%83/"},{"@type":"ListItem","position":9,"url":"https://learn.specul.com/guide/%E8%BF%87%E7%A8%8B%E5%A5%96%E5%8A%B1%E4%B8%8E%E7%BB%93%E6%9E%9C%E5%A5%96%E5%8A%B1%E6%80%8E%E4%B9%88%E9%80%89/"},{"@type":"ListItem","position":10,"url":"https://learn.specul.com/guide/%E6%8E%A8%E7%90%86%E6%97%B6%E8%AE%A1%E7%AE%97%E8%AF%A5%E8%8A%B1%E5%88%B0%E5%93%AA%E4%B8%80%E6%A1%A3/"}]}</script>
 <link href="https://learn.specul.com/path/for-inference-compute/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/path/for-inference-compute/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/path/for-inference-compute/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
@@ -97,6 +97,41 @@
 <p class="tp-p"><span data-zh="">在“让模型多想一会儿”和“把大模型蒸馏成小模型”之间做选择：用扩展曲线、思维预算与奖励类型判断投入何处，最后形成可复现的比较方案。</span><span data-en="">Choose between “let the model think longer” and “distil the big model into a small one”: use scaling curves, reasoning budgets and reward types to decide where to invest, and produce a reproducible comparison.</span></p>
 <div class="tp-sec">
 <div class="tp-lab"><span data-zh="">按这个顺序读</span><span data-en="">Read in this order</span></div>
+<figure class="cx cx-flow" data-cx="l-04-for-inference-compute-flow" data-cx-kind="flow" id="l-04-for-inference-compute-flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh="">决策流</span><span data-en="">Decision flow</span></span><b class="cx-title"><span data-zh="">推理时计算与蒸馏选型路线：10 步学习路线</span><span data-en="">The Inference-Time Compute and Distillation Route: a 10-step learning path</span></b><span class="cx-meta"><span data-zh="">学习路径 · 约 50 分钟</span><span data-en="">Learning path · about 50 minutes</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">01</span>
+<span class="cx-step-t"><span data-zh="">测试时计算</span><span data-en="">Test-time Compute</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">02</span>
+<span class="cx-step-t"><span data-zh="">推理扩展曲线</span><span data-en="">Test-Time Scaling Curve</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">03</span>
+<span class="cx-step-t"><span data-zh="">思维预算</span><span data-en="">Reasoning Budget</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">04</span>
+<span class="cx-step-t"><span data-zh="">推理模型</span><span data-en="">Reasoning Model</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">05</span>
+<span class="cx-step-t"><span data-zh="">知识蒸馏</span><span data-en="">Knowledge Distillation</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">06</span>
+<span class="cx-step-t"><span data-zh="">教师模型</span><span data-en="">Teacher Model</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">07</span>
+<span class="cx-step-t"><span data-zh="">蒸馏配方</span><span data-en="">Distillation Recipe</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">08</span>
+<span class="cx-step-t"><span data-zh="">蒸馏方案怎么比较</span><span data-en="">How to Compare Distillation Recipes</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">09</span>
+<span class="cx-step-t"><span data-zh="">过程奖励与结果奖励怎么选</span><span data-en="">Process Rewards vs Outcome Rewards</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">10</span>
+<span class="cx-step-t"><span data-zh="">推理时计算该花到哪一档</span><span data-en="">How Much Test-Time Compute to Spend</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh="">看数据表</span><span data-en="">View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh="">步骤</span><span data-en="">Step</span></th><th scope="col"><span data-zh="">内容</span><span data-en="">What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh="">测试时计算</span><span data-en="">Test-time Compute</span></td></tr><tr><th scope="row">2</th><td><span data-zh="">推理扩展曲线</span><span data-en="">Test-Time Scaling Curve</span></td></tr><tr><th scope="row">3</th><td><span data-zh="">思维预算</span><span data-en="">Reasoning Budget</span></td></tr><tr><th scope="row">4</th><td><span data-zh="">推理模型</span><span data-en="">Reasoning Model</span></td></tr><tr><th scope="row">5</th><td><span data-zh="">知识蒸馏</span><span data-en="">Knowledge Distillation</span></td></tr><tr><th scope="row">6</th><td><span data-zh="">教师模型</span><span data-en="">Teacher Model</span></td></tr><tr><th scope="row">7</th><td><span data-zh="">蒸馏配方</span><span data-en="">Distillation Recipe</span></td></tr><tr><th scope="row">8</th><td><span data-zh="">蒸馏方案怎么比较</span><span data-en="">How to Compare Distillation Recipes</span></td></tr><tr><th scope="row">9</th><td><span data-zh="">过程奖励与结果奖励怎么选</span><span data-en="">Process Rewards vs Outcome Rewards</span></td></tr><tr><th scope="row">10</th><td><span data-zh="">推理时计算该花到哪一档</span><span data-en="">How Much Test-Time Compute to Spend</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh="">步骤顺序、名称取自本页「按这个顺序读」清单；点下方原清单里的条目可直接打开对应词条或指南。</span><span data-en="">Order and titles come from the page’s “Read in this order” list; use the original list below to open each term or guide.</span></p>
+</figure>
 <ol class="t-pathsteps">
 <li><a href="../../term/%E6%B5%8B%E8%AF%95%E6%97%B6%E8%AE%A1%E7%AE%97/?path=for-inference-compute"><span data-zh="">测试时计算</span><span data-en="">Test-time Compute</span></a></li>
 <li><a href="../../term/%E6%8E%A8%E7%90%86%E6%89%A9%E5%B1%95%E6%9B%B2%E7%BA%BF/?path=for-inference-compute"><span data-zh="">推理扩展曲线</span><span data-en="">Test-Time Scaling Curve</span></a></li>

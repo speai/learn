@@ -14,10 +14,10 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="/brand.js?v=ce1d4fefe239"></script>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
 <script defer="" src="/data/paths.js?v=6a33fcf0f1ba"></script>
 <script defer="" src="/data/reading.js?v=b67adbd05183"></script>
-<link href="/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
 <link href="/learn.css?v=4e94a4655d46" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Robot software and learning route | Learn AI","description":"First separate policy, demonstration and simulation, then look at middleware, planning and transfer. The goal is to understand the software and learning…","url":"https://learn.specul.com/en/path/for-robotics/","inLanguage":"en","itemListOrder":"ItemListOrderAscending","numberOfItems":9,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://learn.specul.com/term/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"},{"@type":"ListItem","position":2,"url":"https://learn.specul.com/term/%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%AD%96%E7%95%A5/"},{"@type":"ListItem","position":3,"url":"https://learn.specul.com/term/%E6%A8%A1%E4%BB%BF%E5%AD%A6%E4%B9%A0/"},{"@type":"ListItem","position":4,"url":"https://learn.specul.com/term/%E9%81%A5%E6%93%8D%E4%BD%9C/"},{"@type":"ListItem","position":5,"url":"https://learn.specul.com/term/%E7%89%A9%E7%90%86%E4%BB%BF%E7%9C%9F/"},{"@type":"ListItem","position":6,"url":"https://learn.specul.com/term/%E8%BF%90%E5%8A%A8%E8%A7%84%E5%88%92/"},{"@type":"ListItem","position":7,"url":"https://learn.specul.com/term/%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%AD%E9%97%B4%E4%BB%B6/"},{"@type":"ListItem","position":8,"url":"https://learn.specul.com/term/%E4%BB%BF%E7%9C%9F%E5%88%B0%E5%AE%9E%E6%9C%BA%E8%BF%81%E7%A7%BB/"},{"@type":"ListItem","position":9,"url":"https://learn.specul.com/term/%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E5%8A%A8%E4%BD%9C%E6%A8%A1%E5%9E%8B/"}]}</script>
 <meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Robot software and learning route | Learn AI" name="twitter:title"/><meta content="First separate policy, demonstration and simulation, then look at middleware, planning and transfer. The goal is to understand the software and learning…" name="twitter:description"/><link href="https://learn.specul.com/path/for-robotics/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/path/for-robotics/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/path/for-robotics/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../../brand-compat.css?v=44cdda67decc"/>
@@ -97,6 +97,38 @@
 <p class="tp-p">First separate policy, demonstration and simulation, then look at middleware, planning and transfer. The goal is to understand the software and learning layers behind robot demos, without treating teleoperation or simulation success as real autonomous capability.</p>
 <div class="tp-sec">
 <div class="tp-lab">Read in this order</div>
+<figure class="cx cx-flow" data-cx="l-04-for-robotics-flow" data-cx-kind="flow" id="l-04-for-robotics-flow">
+<figcaption class="cx-cap"><span class="cx-tag">Decision flow</span><b class="cx-title">Robot software and learning route: a 9-step learning path</b><span class="cx-meta">Learning path · about 45 minutes</span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">01</span>
+<span class="cx-step-t">Embodied AI</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">02</span>
+<span class="cx-step-t">Robot Policy</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">03</span>
+<span class="cx-step-t">Imitation Learning</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">04</span>
+<span class="cx-step-t">Teleoperation</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">05</span>
+<span class="cx-step-t">Physics Simulation</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">06</span>
+<span class="cx-step-t">Motion Planning</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">07</span>
+<span class="cx-step-t">Robot Middleware</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">08</span>
+<span class="cx-step-t">Sim-to-Real Transfer</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">09</span>
+<span class="cx-step-t">Vision-Language-Action Model</span>
+</li></ol></div>
+<details class="cx-data"><summary>View data table</summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col">Step</th><th scope="col">What</th></tr></thead><tbody><tr><th scope="row">1</th><td>Embodied AI</td></tr><tr><th scope="row">2</th><td>Robot Policy</td></tr><tr><th scope="row">3</th><td>Imitation Learning</td></tr><tr><th scope="row">4</th><td>Teleoperation</td></tr><tr><th scope="row">5</th><td>Physics Simulation</td></tr><tr><th scope="row">6</th><td>Motion Planning</td></tr><tr><th scope="row">7</th><td>Robot Middleware</td></tr><tr><th scope="row">8</th><td>Sim-to-Real Transfer</td></tr><tr><th scope="row">9</th><td>Vision-Language-Action Model</td></tr></tbody></table></div></details><p class="cx-note">Order and titles come from the page’s “Read in this order” list; use the original list below to open each term or guide.</p>
+</figure>
 <ol class="t-pathsteps">
 <li><a href="/en/term/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/?path=for-robotics">Embodied AI</a></li>
 <li><a href="/en/term/%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%AD%96%E7%95%A5/?path=for-robotics">Robot Policy</a></li>

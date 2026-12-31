@@ -14,10 +14,10 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../../brand.js?v=ce1d4fefe239"></script>
+<script defer="" src="../../brand.js?v=bdf305967330"></script>
 <script defer="" src="../../data/paths.js?v=6a33fcf0f1ba"></script>
 <script defer="" src="../../data/reading.js?v=b67adbd05183"></script>
-<link href="../../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="../../brand.css?v=bdf305967330" rel="stylesheet"/>
 <link href="../../learn.css?v=4e94a4655d46" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"安全与合规评审路线","description":"上线前把风险面、数据面与义务面分开看。先确认会被怎样滥用，再确认数据去了哪里，最后确认你必须留下什么记录。读完应能写出一份带未知项的评审结论。 12 个词 · 约 45 分钟","url":"https://learn.specul.com/path/for-safety-review/","inLanguage":"zh-Hans","itemListOrder":"ItemListOrderAscending","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://learn.specul.com/term/AI%20%E5%AE%89%E5%85%A8/"},{"@type":"ListItem","position":2,"url":"https://learn.specul.com/term/%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5/"},{"@type":"ListItem","position":3,"url":"https://learn.specul.com/term/%E5%81%8F%E5%A5%BD%E5%AF%B9%E9%BD%90/"},{"@type":"ListItem","position":4,"url":"https://learn.specul.com/term/%E6%8B%92%E7%AD%94/"},{"@type":"ListItem","position":5,"url":"https://learn.specul.com/term/%E8%BE%93%E5%87%BA%E8%B6%8A%E7%95%8C%E4%B8%8E%E6%8B%92%E7%AD%94/"},{"@type":"ListItem","position":6,"url":"https://learn.specul.com/term/%E7%BA%A2%E9%98%9F%E6%B5%8B%E8%AF%95/"},{"@type":"ListItem","position":7,"url":"https://learn.specul.com/term/%E6%95%B0%E6%8D%AE%E4%B8%8D%E5%87%BA%E7%BD%91/"},{"@type":"ListItem","position":8,"url":"https://learn.specul.com/term/%E6%95%B0%E6%8D%AE%E9%A9%BB%E7%95%99/"},{"@type":"ListItem","position":9,"url":"https://learn.specul.com/term/%E9%9A%90%E7%A7%81%E4%B8%8E%E5%90%88%E8%A7%84/"},{"@type":"ListItem","position":10,"url":"https://learn.specul.com/term/%E7%94%9F%E6%88%90%E5%BC%8F%20AI%20%E5%90%88%E8%A7%84%E4%B9%89%E5%8A%A1/"},{"@type":"ListItem","position":11,"url":"https://learn.specul.com/term/%E6%B0%B4%E5%8D%B0%E4%B8%8E%E5%86%85%E5%AE%B9%E5%87%AD%E8%AF%81/"},{"@type":"ListItem","position":12,"url":"https://learn.specul.com/term/%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7/"}]}</script>
 <link href="https://learn.specul.com/path/for-safety-review/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/path/for-safety-review/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/path/for-safety-review/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
@@ -97,6 +97,47 @@
 <p class="tp-p"><span data-zh="">上线前把风险面、数据面与义务面分开看。先确认会被怎样滥用，再确认数据去了哪里，最后确认你必须留下什么记录。读完应能写出一份带未知项的评审结论。</span><span data-en="">Split the pre-launch review into risk, data and obligation: how it can be misused, where the data goes, and what records you must keep. Finish with a written review that names unresolved items.</span></p>
 <div class="tp-sec">
 <div class="tp-lab"><span data-zh="">按这个顺序读</span><span data-en="">Read in this order</span></div>
+<figure class="cx cx-flow" data-cx="l-04-for-safety-review-flow" data-cx-kind="flow" id="l-04-for-safety-review-flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh="">决策流</span><span data-en="">Decision flow</span></span><b class="cx-title"><span data-zh="">安全与合规评审路线：12 步学习路线</span><span data-en="">The Safety and Compliance Review Route: a 12-step learning path</span></b><span class="cx-meta"><span data-zh="">学习路径 · 约 45 分钟</span><span data-en="">Learning path · about 45 minutes</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">01</span>
+<span class="cx-step-t"><span data-zh="">AI 安全</span><span data-en="">AI Safety</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">02</span>
+<span class="cx-step-t"><span data-zh="">提示注入</span><span data-en="">Prompt Injection</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">03</span>
+<span class="cx-step-t"><span data-zh="">偏好对齐</span><span data-en="">RLHF / Alignment</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">04</span>
+<span class="cx-step-t"><span data-zh="">拒答</span><span data-en="">Refusal</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">05</span>
+<span class="cx-step-t"><span data-zh="">输出越界与拒答</span><span data-en="">Output Overreach and Refusal</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">06</span>
+<span class="cx-step-t"><span data-zh="">红队测试</span><span data-en="">Red Teaming</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">07</span>
+<span class="cx-step-t"><span data-zh="">数据不出网</span><span data-en="">Data Sovereignty</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">08</span>
+<span class="cx-step-t"><span data-zh="">数据驻留</span><span data-en="">Data Residency</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">09</span>
+<span class="cx-step-t"><span data-zh="">隐私与合规</span><span data-en="">Privacy &amp; Compliance</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">10</span>
+<span class="cx-step-t"><span data-zh="">生成式 AI 合规义务</span><span data-en="">Generative AI Compliance Duties</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">11</span>
+<span class="cx-step-t"><span data-zh="">水印与内容凭证</span><span data-en="">Watermarks and Content Credentials</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">12</span>
+<span class="cx-step-t"><span data-zh="">可观测性</span><span data-en="">Observability</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh="">看数据表</span><span data-en="">View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh="">步骤</span><span data-en="">Step</span></th><th scope="col"><span data-zh="">内容</span><span data-en="">What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh="">AI 安全</span><span data-en="">AI Safety</span></td></tr><tr><th scope="row">2</th><td><span data-zh="">提示注入</span><span data-en="">Prompt Injection</span></td></tr><tr><th scope="row">3</th><td><span data-zh="">偏好对齐</span><span data-en="">RLHF / Alignment</span></td></tr><tr><th scope="row">4</th><td><span data-zh="">拒答</span><span data-en="">Refusal</span></td></tr><tr><th scope="row">5</th><td><span data-zh="">输出越界与拒答</span><span data-en="">Output Overreach and Refusal</span></td></tr><tr><th scope="row">6</th><td><span data-zh="">红队测试</span><span data-en="">Red Teaming</span></td></tr><tr><th scope="row">7</th><td><span data-zh="">数据不出网</span><span data-en="">Data Sovereignty</span></td></tr><tr><th scope="row">8</th><td><span data-zh="">数据驻留</span><span data-en="">Data Residency</span></td></tr><tr><th scope="row">9</th><td><span data-zh="">隐私与合规</span><span data-en="">Privacy &amp; Compliance</span></td></tr><tr><th scope="row">10</th><td><span data-zh="">生成式 AI 合规义务</span><span data-en="">Generative AI Compliance Duties</span></td></tr><tr><th scope="row">11</th><td><span data-zh="">水印与内容凭证</span><span data-en="">Watermarks and Content Credentials</span></td></tr><tr><th scope="row">12</th><td><span data-zh="">可观测性</span><span data-en="">Observability</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh="">步骤顺序、名称取自本页「按这个顺序读」清单；点下方原清单里的条目可直接打开对应词条或指南。</span><span data-en="">Order and titles come from the page’s “Read in this order” list; use the original list below to open each term or guide.</span></p>
+</figure>
 <ol class="t-pathsteps">
 <li><a href="../../term/AI%20%E5%AE%89%E5%85%A8/?path=for-safety-review"><span data-zh="">AI 安全</span><span data-en="">AI Safety</span></a></li>
 <li><a href="../../term/%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5/?path=for-safety-review"><span data-zh="">提示注入</span><span data-en="">Prompt Injection</span></a></li>

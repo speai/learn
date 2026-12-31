@@ -14,10 +14,10 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../../brand.js?v=ce1d4fefe239"></script>
+<script defer="" src="../../brand.js?v=bdf305967330"></script>
 <script defer="" src="../../data/paths.js?v=6a33fcf0f1ba"></script>
 <script defer="" src="../../data/reading.js?v=b67adbd05183"></script>
-<link href="../../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="../../brand.css?v=bdf305967330" rel="stylesheet"/>
 <link href="../../learn.css?v=4e94a4655d46" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"具身智能与世界模型路线","description":"理解机器人从“看懂”到“做出动作”的链路：VLA、动作专家、力觉反馈与世界模型各解决什么，最后用任务成功率而不是演示视频来验收。 10 个词 · 约 45 分钟","url":"https://learn.specul.com/path/for-embodied-ai/","inLanguage":"zh-Hans","itemListOrder":"ItemListOrderAscending","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://learn.specul.com/term/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"},{"@type":"ListItem","position":2,"url":"https://learn.specul.com/term/%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E5%8A%A8%E4%BD%9C%E6%A8%A1%E5%9E%8B/"},{"@type":"ListItem","position":3,"url":"https://learn.specul.com/term/%E5%8A%A8%E4%BD%9C%E4%B8%93%E5%AE%B6/"},{"@type":"ListItem","position":4,"url":"https://learn.specul.com/term/VLA%20%E8%AF%84%E6%B5%8B/"},{"@type":"ListItem","position":5,"url":"https://learn.specul.com/term/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"},{"@type":"ListItem","position":6,"url":"https://learn.specul.com/term/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"},{"@type":"ListItem","position":7,"url":"https://learn.specul.com/term/%E7%89%A9%E7%90%86%E4%BB%BF%E7%9C%9F/"},{"@type":"ListItem","position":8,"url":"https://learn.specul.com/term/%E4%BB%BF%E7%9C%9F%E5%88%B0%E5%AE%9E%E6%9C%BA%E8%BF%81%E7%A7%BB/"},{"@type":"ListItem","position":9,"url":"https://learn.specul.com/term/%E9%81%A5%E6%93%8D%E4%BD%9C/"},{"@type":"ListItem","position":10,"url":"https://learn.specul.com/guide/VLA%20%E4%B8%8E%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E6%80%8E%E4%B9%88%E9%AA%8C%E6%94%B6/"}]}</script>
 <link href="https://learn.specul.com/path/for-embodied-ai/" hreflang="zh-CN" rel="alternate"/><link href="https://learn.specul.com/en/path/for-embodied-ai/" hreflang="en" rel="alternate"/><link href="https://learn.specul.com/path/for-embodied-ai/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
@@ -97,6 +97,41 @@
 <p class="tp-p"><span data-zh="">理解机器人从“看懂”到“做出动作”的链路：VLA、动作专家、力觉反馈与世界模型各解决什么，最后用任务成功率而不是演示视频来验收。</span><span data-en="">Understand the chain from perception to motion: what VLAs, action experts, force feedback and world models each solve, and accept them by task success rather than demo video.</span></p>
 <div class="tp-sec">
 <div class="tp-lab"><span data-zh="">按这个顺序读</span><span data-en="">Read in this order</span></div>
+<figure class="cx cx-flow" data-cx="l-04-for-embodied-ai-flow" data-cx-kind="flow" id="l-04-for-embodied-ai-flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh="">决策流</span><span data-en="">Decision flow</span></span><b class="cx-title"><span data-zh="">具身智能与世界模型路线：10 步学习路线</span><span data-en="">The Embodied AI and World Models Route: a 10-step learning path</span></b><span class="cx-meta"><span data-zh="">学习路径 · 约 45 分钟</span><span data-en="">Learning path · about 45 minutes</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">01</span>
+<span class="cx-step-t"><span data-zh="">具身智能</span><span data-en="">Embodied AI</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">02</span>
+<span class="cx-step-t"><span data-zh="">视觉语言动作模型</span><span data-en="">Vision-Language-Action Model</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">03</span>
+<span class="cx-step-t"><span data-zh="">动作专家</span><span data-en="">Action Expert</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">04</span>
+<span class="cx-step-t"><span data-zh="">VLA 评测</span><span data-en="">VLA Evaluation</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">05</span>
+<span class="cx-step-t"><span data-zh="">世界模型</span><span data-en="">World Model</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">06</span>
+<span class="cx-step-t"><span data-zh="">空间智能</span><span data-en="">Spatial Intelligence</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">07</span>
+<span class="cx-step-t"><span data-zh="">物理仿真</span><span data-en="">Physics Simulation</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">08</span>
+<span class="cx-step-t"><span data-zh="">仿真到实机迁移</span><span data-en="">Sim-to-Real Transfer</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">09</span>
+<span class="cx-step-t"><span data-zh="">遥操作</span><span data-en="">Teleoperation</span></span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">10</span>
+<span class="cx-step-t"><span data-zh="">VLA 与世界模型怎么验收</span><span data-en="">How to Accept VLAs and World Models</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh="">看数据表</span><span data-en="">View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh="">步骤</span><span data-en="">Step</span></th><th scope="col"><span data-zh="">内容</span><span data-en="">What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh="">具身智能</span><span data-en="">Embodied AI</span></td></tr><tr><th scope="row">2</th><td><span data-zh="">视觉语言动作模型</span><span data-en="">Vision-Language-Action Model</span></td></tr><tr><th scope="row">3</th><td><span data-zh="">动作专家</span><span data-en="">Action Expert</span></td></tr><tr><th scope="row">4</th><td><span data-zh="">VLA 评测</span><span data-en="">VLA Evaluation</span></td></tr><tr><th scope="row">5</th><td><span data-zh="">世界模型</span><span data-en="">World Model</span></td></tr><tr><th scope="row">6</th><td><span data-zh="">空间智能</span><span data-en="">Spatial Intelligence</span></td></tr><tr><th scope="row">7</th><td><span data-zh="">物理仿真</span><span data-en="">Physics Simulation</span></td></tr><tr><th scope="row">8</th><td><span data-zh="">仿真到实机迁移</span><span data-en="">Sim-to-Real Transfer</span></td></tr><tr><th scope="row">9</th><td><span data-zh="">遥操作</span><span data-en="">Teleoperation</span></td></tr><tr><th scope="row">10</th><td><span data-zh="">VLA 与世界模型怎么验收</span><span data-en="">How to Accept VLAs and World Models</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh="">步骤顺序、名称取自本页「按这个顺序读」清单；点下方原清单里的条目可直接打开对应词条或指南。</span><span data-en="">Order and titles come from the page’s “Read in this order” list; use the original list below to open each term or guide.</span></p>
+</figure>
 <ol class="t-pathsteps">
 <li><a href="../../term/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/?path=for-embodied-ai"><span data-zh="">具身智能</span><span data-en="">Embodied AI</span></a></li>
 <li><a href="../../term/%E8%A7%86%E8%A7%89%E8%AF%AD%E8%A8%80%E5%8A%A8%E4%BD%9C%E6%A8%A1%E5%9E%8B/?path=for-embodied-ai"><span data-zh="">视觉语言动作模型</span><span data-en="">Vision-Language-Action Model</span></a></li>
