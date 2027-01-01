@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img">
-<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1F5B45"/></marker></defs>
-<rect width="1200" height="600" fill="#F7F5EF"/>
-<rect x="0" y="0" width="1200" height="6" fill="#1F5B45"/>
-<text x="48" y="58" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F5B45" text-anchor="start">SCALE</text>
-<text x="48" y="100" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#1E2A24" text-anchor="start">T = 0.2 → T = 1.2</text>
-<line x1="48" y1="122" x2="1152" y2="122" stroke="#C9D2CB" stroke-width="1"/>
-<rect x="120" y="200" width="120" height="230" rx="8" fill="#1F5B45"/><text x="180" y="458" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#1E2A24" text-anchor="middle">T = 0.2</text><text x="180" y="486" font-family="Inter, sans-serif" font-size="14" fill="#6E7A72" text-anchor="middle">sharp</text><rect x="360" y="292.5" width="120" height="137.5" rx="8" fill="#8A938C"/><text x="420" y="458" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#1E2A24" text-anchor="middle">T = 0.7</text><text x="420" y="486" font-family="Inter, sans-serif" font-size="14" fill="#6E7A72" text-anchor="middle">balanced</text><rect x="600" y="360" width="120" height="70" rx="8" fill="#9C3B2C"/><text x="660" y="458" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#1E2A24" text-anchor="middle">T = 1.2</text><text x="660" y="486" font-family="Inter, sans-serif" font-size="14" fill="#6E7A72" text-anchor="middle">flat</text>
-<text x="48" y="510" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="500" fill="#6E7A72" text-anchor="start">Temperature changes sampling, not the model’s knowledge.</text>
-<text x="48" y="576" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500" fill="#6E7A72" text-anchor="start">Specul · original diagram · CC BY 4.0</text>
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#237A4B"/></marker></defs>
+<rect width="1200" height="600" fill="#FFF8EC"/>
+<rect x="0" y="0" width="1200" height="6" fill="#237A4B"/>
+<text x="48" y="58" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#237A4B" text-anchor="start">SCALE</text>
+<text x="48" y="100" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#2A1A14" text-anchor="start">T = 0.2 → T = 1.2</text>
+<line x1="48" y1="122" x2="1152" y2="122" stroke="#F0DDCC" stroke-width="1"/>
+<rect x="120" y="200" width="120" height="230" rx="8" fill="#237A4B"/><text x="180" y="458" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#2A1A14" text-anchor="middle">T = 0.2</text><text x="180" y="486" font-family="Inter, sans-serif" font-size="14" fill="#6E5548" text-anchor="middle">sharp</text><rect x="360" y="292.5" width="120" height="137.5" rx="8" fill="#826758"/><text x="420" y="458" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#2A1A14" text-anchor="middle">T = 0.7</text><text x="420" y="486" font-family="Inter, sans-serif" font-size="14" fill="#6E5548" text-anchor="middle">balanced</text><rect x="600" y="360" width="120" height="70" rx="8" fill="#C9382D"/><text x="660" y="458" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#2A1A14" text-anchor="middle">T = 1.2</text><text x="660" y="486" font-family="Inter, sans-serif" font-size="14" fill="#6E5548" text-anchor="middle">flat</text>
+<text x="48" y="510" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="500" fill="#6E5548" text-anchor="start">Temperature changes sampling, not the model’s knowledge.</text>
+<text x="48" y="576" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500" fill="#6E5548" text-anchor="start">Specul · original diagram · CC BY 4.0</text>
 </svg>
