@@ -3196,6 +3196,47 @@ var GUIDES = [
   "assessmentEn": null
  },
  {
+  "id": "持续研究型 Agent 怎么验收",
+  "zh": "持续研究型 Agent 怎么验收",
+  "en": "How to Accept a Sustained-Research Agent",
+  "kind": "guide",
+  "station": 3,
+  "ord": 49,
+  "span": 8,
+  "lead": {
+   "zh": "跨会话、跨天的研究型 Agent，验收的不是「它说了什么」，而是它能否把问题、证据、失败和下一步交给下一个人或下一次会话。",
+   "en": "For a research agent that works across sessions and days, acceptance is not what it says but whether it can hand its questions, evidence, failures and next steps to the next person or session."
+  },
+  "points": [
+   "先把研究目标改写成可检查的 claim tree：每个结论、证据、反例和依赖都挂在树上，而不是散落在聊天记录里。",
+   "每条关键结论都要有可追溯的一手来源或可重跑的计算步骤；区分「引用」「推理」「猜测」三种标签。",
+   "对数值与证明步骤做独立复核：脚本重算、区间检查或第二套实现，至少一种不依赖原 Agent 的结果。",
+   "预设预算与停机条件：时间、步数、工具调用次数、人工复核点；到点必须交出状态，而不是无限重试。",
+   "写一份交接摘要：已验证什么、被推翻什么、还缺什么证据、下一步由谁做，并在下一次会话开头先复读它。"
+  ],
+  "pointsEn": [
+   "Rewrite the research goal as a checkable claim tree: every claim, piece of evidence, counterexample and dependency hangs on the tree instead of being scattered across chat logs.",
+   "Give each key claim a traceable primary source or rerunnable computation; label citation, inference and guess separately.",
+   "Recheck numbers and proof steps independently: a script re-run, interval check or second implementation must not depend only on the original agent.",
+   "Set budgets and stopping conditions in advance: time, steps, tool calls and human review points; when the limit is reached, hand over state instead of retrying forever.",
+   "Write a handoff summary: what is verified, what was refuted, which evidence is missing and who does what next; re-read it at the start of the next session."
+  ],
+  "myth": null,
+  "mythEn": null,
+  "fact": null,
+  "factEn": null,
+  "objectives": null,
+  "objectivesEn": null,
+  "materials": null,
+  "materialsEn": null,
+  "steps": null,
+  "stepsEn": null,
+  "misconceptions": null,
+  "misconceptionsEn": null,
+  "assessment": null,
+  "assessmentEn": null
+ },
+ {
   "id": "课堂-RAG 来源核对",
   "zh": "课堂-RAG 来源核对",
   "en": "Lesson - Checking Sources in RAG Answers",
